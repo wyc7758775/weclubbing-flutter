@@ -1,17 +1,28 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.promoter)
+@GetXRouteGetPage(
+  name: UserPageKeys.promoter,
+  binding: CertificationBinding,
+)
 
 ///
 class BecomePromoter extends StatelessWidget {
   ///
+  /// 控制器
+  final _certificationController = Get.find<CertificationController>();
 
   BecomePromoter({Key? key}) : super(key: key);
 
@@ -242,8 +253,20 @@ class BecomePromoter extends StatelessWidget {
                   decoration: const BoxDecoration(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                       color: Color.fromRGBO(248, 248, 248, 1)),
-                  child: DSImage.asset(
-                    'assets/images/icon_positive@2x.png',
+                  child: DSTouchable(
+                    onPress: () {
+                      CameraPage.normal(
+                        context: context,
+                        callback: (value) {
+                          _certificationController.handleOssUpload(
+                            entityList: value,
+                          );
+                        },
+                      );
+                    },
+                    child: DSImage.asset(
+                      'assets/images/icon_positive@2x.png',
+                    ),
                   ),
                 ),
                 Row(
