@@ -868,7 +868,7 @@ class MerchantDetailsHelper {
   }
 
   /// 获取地图数据
-  void getMapData() {
+  Future<void> getMapData() async {
     String tag = "";
     if ((estate.value.orderRealEstateAttach?.estateSurroundingInfos ?? [])
         .isNotEmpty) {
@@ -945,13 +945,15 @@ class MerchantDetailsHelper {
       for (int i = 0; i < mapDataList.length; i++) {
         final item = mapDataList[i];
         final data = item["data"] as RxList<AmapPoisPois>;
-        Get.find<CompanyController>().getProjectMapAround(
-            lat: lat,
-            lng: lng,
-            key: item["key"].toString(),
-            type: item["type"].toString(),
-            radius: 20000,
-            backList: data);
+        final result = await Get.find<CompanyController>().getProjectMapAround(
+          lat: lat,
+          lng: lng,
+          key: item["key"].toString(),
+          type: item["type"].toString(),
+          radius: 20000,
+        );
+
+        data.addAll(result);
       }
     }
   }
