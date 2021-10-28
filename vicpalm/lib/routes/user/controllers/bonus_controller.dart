@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_cou
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/24 10:25
 /// 说明: 奖励金控制器
@@ -15,6 +16,9 @@ class BonusController extends GetxController with PromoteService {
 
   /// 刷新控制器
   EasyRefreshController easyRefreshController = EasyRefreshController();
+
+  /// 刷新控制器
+  DSRefresherController refresherController = DSRefresherController();
 
   /// 初始化
   @override

@@ -63,12 +63,22 @@ class ApiProfit {
   ///  标签树
   static const String tagTree = "/remote/task/tag/tree";
 
-  ///  添加物流模板
-  static const String addFreight = "/order/logisticstemple/addTemplate";
-
-  ///  更新物流模板
-  static const String updateFreight = "/order/logisticstemple/update";
-
   ///  物流模板使用情况即模板关联的商品
   static const String usage = "/order/logisticstemple/update";
+
+  ///  用户收藏列表
+  static const String userCollect = "/remote/userCollect/page";
+
+  ///  用户收藏
+  static const String collect = "/remote/userCollect/collect";
+
+  ///  用户取消收藏
+  static const String cancelCollect = "/remote/userCollect/cancelCollect";
+
+  ///  获取用户浏览活动页面记录
+  static const String getBrowseRecordLists =
+      "/order/browsrecord/getBrowseRecordLists";
+
+  ///  清空用户浏览记录
+  static const String clearBrowRecord = "/order/browsrecord/clearBrowRecord";
 }

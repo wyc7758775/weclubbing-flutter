@@ -54,7 +54,7 @@ Map<String, dynamic> billOutsResponseToJson(BillOutsResponse entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['condition'] = entity.condition;
   data['count'] = entity.count;
-  data['list'] = entity.xList.map((v) => v.toJson()).toList();
+  data['list'] = entity.xList?.map((v) => v.toJson())?.toList();
   data['index'] = entity.index;
   data['limit'] = entity.limit;
   data['page'] = entity.page;

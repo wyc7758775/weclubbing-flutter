@@ -342,7 +342,7 @@ class _GoodsManageListState extends State<GoodsManageList>
           decoration: BoxDecoration(
             boxShadow: [BoxShadow(color: DSColors.black12, blurRadius: 20.0)],
           ),
-          padding: EdgeInsets.fromLTRB(16, 12, 16, safeBottom),
+          padding: EdgeInsets.fromLTRB(0, 12, 0, safeBottom),
           width: MediaQuery.of(context).size.width,
           child: _finalButtonWidget,
         ));

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -867,7 +868,7 @@ class MerchantDetailsHelper {
   }
 
   /// 获取地图数据
-  void getMapData() {
+  Future<void> getMapData() async {
     String tag = "";
     if ((estate.value.orderRealEstateAttach?.estateSurroundingInfos ?? [])
         .isNotEmpty) {
@@ -898,43 +899,43 @@ class MerchantDetailsHelper {
             item["type"] = "公交车站|地铁站";
             item["key"] = "公交车站|地铁站";
             item["icon"] = "assets/images/estate/icon_bus.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "餐饮":
             item["key"] = "餐饮";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_ranstuarant.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "学校":
             item["key"] = "学校";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_school.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "银行":
             item["key"] = "银行";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_bank.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "购物":
             item["key"] = "购物";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_shopping_cart.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "医院":
             item["key"] = "医院";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_hospital.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
           case "机构":
             item["key"] = "机构";
             item["type"] = "";
             item["icon"] = "assets/images/estate/icon_company.png";
-            item["data"] = <dynamic>[].obs;
+            item["data"] = <AmapPoisPois>[].obs;
             break;
         }
 
@@ -943,14 +944,16 @@ class MerchantDetailsHelper {
 
       for (int i = 0; i < mapDataList.length; i++) {
         final item = mapDataList[i];
-        final data = item["data"] as RxList;
-        Get.find<CompanyController>().getProjectMapAround(
-            lat: lat,
-            lng: lng,
-            key: item["key"].toString(),
-            type: item["type"].toString(),
-            radius: 20000,
-            backList: data);
+        final data = item["data"] as RxList<AmapPoisPois>;
+        final result = await Get.find<CompanyController>().getProjectMapAround(
+          lat: lat,
+          lng: lng,
+          key: item["key"].toString(),
+          type: item["type"].toString(),
+          radius: 20000,
+        );
+
+        data.addAll(result);
       }
     }
   }

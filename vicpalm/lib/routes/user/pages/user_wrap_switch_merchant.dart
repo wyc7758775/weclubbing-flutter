@@ -77,8 +77,8 @@ class SwitchMerchant extends StatelessWidget {
           DSTouchable(
               onPress: () async {
                 if (onPressSwtichMerchant != null) {
-                  await onPressSwtichMerchant!();
-                  show();
+                  await onPressSwtichMerchant!(show);
+                  // show();
                 }
               },
               child: Row(
@@ -88,7 +88,7 @@ class SwitchMerchant extends StatelessWidget {
                         data: _userBaseController.currentMerchantInfo.name,
                         style: const TextStyle(fontWeight: FontWeight.w500));
                   }),
-                  const SizedBox(width: 7),
+                  // const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
                   const SizedBox(width: 7),

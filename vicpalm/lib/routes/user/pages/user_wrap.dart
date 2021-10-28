@@ -36,13 +36,15 @@ class _UserWrapState extends State<UserWrap> {
   @override
   void initState() {
     super.initState();
+    // SchedulerBinding.instance!
+    //     .addPostFrameCallback((_) => {_userController.initWidgetBinding()});
   }
 
   @override
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
     _userController.getFilterMerchantList();
-
+    _userController.initWidgetBinding();
     return SizeCacheWidget(
       child: DSRefresher.custom(
         onRefresh: _userController.onRefresh,
@@ -96,38 +98,36 @@ class _UserWrapState extends State<UserWrap> {
   /// 工作台和用户信息界面的切换 下面的主要区域
   Widget _buildContainer(BuildContext context) {
     final _safe = MediaQuery.of(context).padding.bottom;
-    final Map<int, Widget> containerMap = {
-      0: Column(
-        children: [
-          _buildMyIncome(),
-          _buildMyOrder(),
-          _buildSprese(),
+    final Widget businessWidget = Column(
+      children: [
+        _buildMyIncome(),
+        _buildMyOrder(),
+        _buildSprese(),
 
-          _buildBranchManage(),
-          _buildSwitchMerchant(), // 切换企业
-          _buildMemberManage(),
-          _buildHelpAndMarketAndSolution(),
-          _buildCheckInBtn(),
-          _buildFooter()
-        ],
-      ),
-      1: Column(
-        children: [
-          _buildMyIncome(),
-          _buildSprese(),
-          _buildPromoter(myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
-          _buildAccessibility(),
-          _buildCheckInBtn(),
-          _buildFooter()
-        ],
-      )
-    };
+        _buildBranchManage(),
+        _buildSwitchMerchant(), // 切换企业
+        _buildMemberManage(),
+        _buildHelpAndMarketAndSolution(),
+        _buildCheckInBtn(),
+        _buildFooter()
+      ],
+    );
+    final Widget userWidget = Column(
+      children: [
+        _buildMyIncome(),
+        _buildSprese(),
+        _buildPromoter(myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
+        _buildAccessibility(),
+        _buildCheckInBtn(),
+        _buildFooter()
+      ],
+    );
 
     return Padding(
       padding: EdgeInsets.only(bottom: _safe + 88),
-      child: Obx(() =>
-          containerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
-          const SizedBox.shrink()),
+      child: Obx(() => Get.find<UserController>().isMerchantMode
+          ? businessWidget
+          : userWidget),
     );
   }
 
@@ -414,11 +414,11 @@ class _UserWrapState extends State<UserWrap> {
   /// 名片企业的切换
   Widget _buildSwitchMerchant() {
     return FrameSeparateWidget(
-      index: 4,
-      child: SwitchMerchant(
+        index: 4,
+        child: SwitchMerchant(
           key: _userController.keyBySwitchMerchant,
-          onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant),
-    );
+          onPressSwtichMerchant: _userController.onPressScrollToSwitchMerchant,
+        ));
   }
 
   /// 人员管理
@@ -518,7 +518,7 @@ class _UserWrapState extends State<UserWrap> {
           onPress: () {
             Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
           },
-          child: Image.asset(
+          child: DSImage.asset(
             'assets/images/merchant_enter_btn.png',
           ),
         ),

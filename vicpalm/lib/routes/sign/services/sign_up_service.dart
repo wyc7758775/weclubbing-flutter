@@ -1,19 +1,17 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/repositories/sign_repository.dart';
 import 'package:random_string/random_string.dart';
 
 /// 数据层服务
 mixin SignUpService {
   /// app控制器
   final _appController = Get.find<AppController>();
-
-  /// 请求
-  final _signRepository = SignRepository();
 
   /// 统一的四位随机数
   final _getSignUpPhoneCaptchaKey = randomNumeric(4);
@@ -31,9 +29,12 @@ mixin SignUpService {
       // 加密
       final _encryptedUrl = _appController.salt16EncryptorEncrypt(_url);
       // 获取手机验证码秘钥
-      final _result = await _signRepository.getCaptchaSecret(
-        url: _encryptedUrl,
-        key: _appController.rsaEncryptedSalt16!,
+      final _result = await ApiClient().postResult<String>(
+        path: SignApiKeys.getCaptchaSecret,
+        query: <String, dynamic>{
+          'url': _encryptedUrl,
+          'key': _appController.rsaEncryptedSalt16!,
+        },
       );
       // 有效判断
       if (!_result.isDataValid) {
@@ -46,10 +47,13 @@ mixin SignUpService {
       final _secret = _result.data!;
       final _decryptedSecret = _appController.salt16EncryptorDecrypt(_secret);
       // 获取手机验证码
-      final _result2 = await _signRepository.getSignUpPhoneCaptcha(
-        phone: phone,
-        captcha: _decryptedSecret,
-        key: _getSignUpPhoneCaptchaKey,
+      final _result2 = await ApiClient().postResult<String>(
+        path: SignApiKeys.getSignUpPhoneCaptcha,
+        query: <String, dynamic>{
+          'phone': phone,
+          'captcha': _decryptedSecret,
+          'key': _getSignUpPhoneCaptchaKey,
+        },
       );
       // 有效判断, 成功与否 data 为空，所以这里使用 success
       if (!_result2.success) {
@@ -81,10 +85,13 @@ mixin SignUpService {
     required String captcha,
   }) async {
     try {
-      final _result = await _signRepository.validSignUpPhoneCaptcha(
-        phone: phone,
-        captcha: captcha,
-        key: _getSignUpPhoneCaptchaKey,
+      final _result = await ApiClient().postResult<dynamic>(
+        path: SignApiKeys.validSignUpPhoneCaptcha,
+        query: <String, dynamic>{
+          'phone': phone,
+          'captcha': captcha,
+          'key': _getSignUpPhoneCaptchaKey,
+        },
       );
       // 有效判断, 成功与否 data 为空，所以这里使用 success
       if (!_result.success) {
@@ -122,12 +129,15 @@ mixin SignUpService {
         return DC.error(message: '获取加密信息失败');
       }
       final _encryptedPassword = rsaPK.encrypt(password);
-      final _result = await _signRepository.signUpPhonePassword(
-        phone: phone,
-        password: _encryptedPassword,
-        captcha: _signUpPhoneValidCaptcha,
-        validCaptcha: false,
-        key: _appController.rsaEncryptedSalt16!,
+      final _result = await ApiClient().postResult<SignInResponseData>(
+        path: SignApiKeys.signUpPhonePassword,
+        query: <String, dynamic>{
+          'phone': phone,
+          'password': _encryptedPassword,
+          'captcha': _signUpPhoneValidCaptcha,
+          'validCaptcha': false,
+          'key': _appController.rsaEncryptedSalt16!,
+        },
       );
       // 有效判断
       if (_result.isDataValid &&

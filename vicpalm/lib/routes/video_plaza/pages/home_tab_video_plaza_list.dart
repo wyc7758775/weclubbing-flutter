@@ -4,9 +4,9 @@ import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/video_plaza_goods.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -31,6 +31,9 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
 
   final _controller = Get.find<VideoPlazaController>();
 
+  /// 列表控制器
+  final _listController = DSListController<GetVideoPlazaListItem>();
+
   late Worker _refreshWorker;
 
   @override
@@ -38,7 +41,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
     super.initState();
     _refreshWorker = ever(_homeController.refreshHomeTabPageCount, (_) {
       if (mounted) {
-        _controller.listController.silentRefresh();
+        _listController.silentRefresh();
       }
     });
   }
@@ -56,7 +59,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: DSList<GetVideoPlazaListItem>.list(
-        listController: _controller.listController,
+        listController: _listController,
         primary: true,
         refreshable: false,
         dataToJson: (item) => item.toJson(),
@@ -93,7 +96,12 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
       onPress: () {
         Get.toNamed<dynamic>(
           VideoPlazaPageKeys.videoPlazaList,
-          arguments: VideoPlazaListPageProps(data: item, index: index),
+          arguments: VideoPlazaListPageProps(
+            list: _listController.list,
+            pageCount: _listController.pageCount,
+            data: item,
+            index: index,
+          ),
         );
       },
       child: VideoPlazaGoodsView(

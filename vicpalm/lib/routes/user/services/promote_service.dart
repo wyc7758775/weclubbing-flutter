@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/promote_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
@@ -194,7 +195,7 @@ mixin PromoteService {
   /// 获取对公银行卡
   /// * [loading] 类型: bool, 选填,  是否显示loading
   Future<GetMerchantBankCardResponseData?> getMerchantBankCard({
-    bool? loading = true,
+    bool? loading,
   }) async {
     // try {
     //   final _result = await _promoteRepository.getMerchantBankCard();
@@ -500,7 +501,7 @@ mixin PromoteService {
   /// * [items] 类型: String, 必填, 修改字段 /idCard/license/licenseAndBank
   /// * [licenseAndBank] 类型: String, 必填, 营业执照与对公银行卡
   /// * [loading] 类型: bool, 选填, 是否显示loading
-  Future<ApiClientResult?> certSave({
+  Future<ApiClientResult<Map<String, dynamic>>?> certSave({
     required String items,
     required String licenseAndBank,
     bool? loading,
@@ -531,7 +532,7 @@ mixin PromoteService {
     // return _result;
 
     try {
-      final _result = await ApiClient().postResult<ApiClientResult>(
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
         path: PromoteApi.certSave,
         showLoading: loading ?? false,
         query: <String, String>{

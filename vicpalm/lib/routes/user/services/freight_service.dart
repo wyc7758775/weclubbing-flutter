@@ -1,19 +1,17 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/freight_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/usage_info.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/freight_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///收益相关服务
 mixin FreightService {
-  /// 收益接口实例
-  final _freightRepository = FreightRepository();
-
   ///  用户信息
   final _userInfo = UserController();
 
@@ -36,7 +34,7 @@ mixin FreightService {
   ///
   /// 结果：
   ///
-  Future<void> addTemplate({
+  Future<bool> addTemplate({
     required String name,
     required String sourceProvinceCode,
     required String sourceCityCode,
@@ -62,22 +60,24 @@ mixin FreightService {
           'notlogisticAreaList': notlogisticAreaList,
           'payAreaList': payAreaList,
         };
-        ResultInfo? _result;
+
         if (code != null) {
           param.addAll({'code': code});
-          _result = await HttpControl()
-              .post<ResultInfo>(ApiProfit.updateFreight, data: param);
+          final _result = await ApiClient().postResult<dynamic>(
+              path: FreightApi.updateFreight, query: param);
+          return _result.result;
         } else {
-          _result = await HttpControl()
-              .post<ResultInfo>(ApiProfit.addFreight, data: param);
+          final _result = await ApiClient()
+              .postResult<dynamic>(path: FreightApi.addFreight, query: param);
+          return _result.result;
         }
-        DSToast.show(text: _result?.message);
       } else {
         DSToast.show(text: '商家信息为空');
       }
     } catch (e) {
       Logger().debug("addTemplate", error: e);
     }
+    return false;
   }
 
   /// 删除运费模板前查询受影响的货源数量
@@ -92,12 +92,17 @@ mixin FreightService {
   /// * [int] - 受影响的货源数量
   ///
   Future<int> delFreightBefore({required String logsTicTempCode}) async {
-    final _result = await HttpControl().get<int>(
-      '/order/logisticstemple/beforeDel',
-      data: {'logistictempCode': logsTicTempCode},
-      loading: false,
-    );
-    return _result ?? 0;
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: FreightApi.beforeDelFreight,
+        query: <String, dynamic>{'logistictempCode': logsTicTempCode},
+        showLoading: true,
+      );
+      return _result.data ?? 0;
+    } on Exception catch (e) {
+      Logger().debug("delFreightBefore", error: e);
+    }
+    return 0;
   }
 
   /// 删除运费模板
@@ -112,11 +117,16 @@ mixin FreightService {
   /// * [String] - 完成信息
   ///
   Future<String?> delFreight({required String logsTicTempCode}) async {
-    final _result = await HttpControl().post<ResultInfo>(
-      '/order/logisticstemple/delete',
-      data: {'logistictempCode': logsTicTempCode},
-    );
-    return _result?.message;
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: FreightApi.delete,
+        query: <String, dynamic>{'logistictempCode': logsTicTempCode},
+        showLoading: true,
+      );
+      return _result.message;
+    } on Exception catch (e) {
+      Logger().debug("delFreight", error: e);
+    }
   }
 
   /// 查询物流模板相关商品
@@ -130,7 +140,7 @@ mixin FreightService {
   ///
   /// * [UsageInfo] - 如果为null则返回空的实体
   ///
-  Future<UsageInfo> getUsage(
+  Future<ApiClientResult?> getUsage(
       {required String logistictempCode,
       int? pageIndex,
       int? pageLimit}) async {
@@ -143,32 +153,47 @@ mixin FreightService {
         'storeCode': _userInfo.userInfo.merchantCode,
         'statuses': json.encode([1, 2, 4]),
       };
-      final result = await HttpControl()
-          .get<UsageInfo>('/order/product/storePage', data: params);
-      return result ?? UsageInfo();
+      try {
+        final result = await ApiClient()
+            .getResult<dynamic>(path: FreightApi.storePage, query: params);
+        return result;
+      } on Exception catch (e) {
+        Logger().debug("getUsage", error: e);
+      }
     }
-    return UsageInfo();
   }
 
-  // ignore: public_member_api_docs
-  Future<FerightEntity> getFreightList({
-    int? index,
-  }) async {
-    FerightEntity _ferightEntity = FerightEntity();
-    try {
-      final _result = await _freightRepository.getFreightList(
-        index: index ?? 1,
-        storeCode: _userInfo.userInfo.merchantCode!,
-      );
-      if (_result.result && _result.data != null) {
-        _ferightEntity = _result.data!;
-      }
-    } catch (e) {
-      Logger().debug(
-        'FerightEbtity',
-        error: e,
-      );
+  Future<FerightEntity> getFreightList({int? index}) async {
+    if (_userInfo.userInfo.merchantCode != null) {
+      var params = {
+        'index': index,
+        'storeCode': _userInfo.userInfo.merchantCode,
+      };
+      final result = await HttpControl()
+          .get<FerightEntity>('/order/logisticstemple/page', data: params);
+      return result ?? FerightEntity();
     }
-    return _ferightEntity;
+    return FerightEntity();
   }
+  // ignore: public_member_api_docs
+  // Future<FerightEntity> getFreightList({
+  //   int? index,
+  // }) async {
+  //   FerightEntity _ferightEntity = FerightEntity();
+  //   try {
+  //     final _result = await _freightRepository.getFreightList(
+  //       index: index ?? 1,
+  //       storeCode: _userInfo.userInfo.merchantCode!,
+  //     );
+  //     if (_result.result && _result.data != null) {
+  //       _ferightEntity = _result.data!;
+  //     }
+  //   } catch (e) {
+  //     Logger().debug(
+  //       'FerightEbtity',
+  //       error: e,
+  //     );
+  //   }
+  //   return _ferightEntity;
+  // }
 }

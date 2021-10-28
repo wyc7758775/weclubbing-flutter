@@ -28,8 +28,14 @@ class PromoteController extends GetxController with PromoteService {
   /// 收益提现刷新控制器
   EasyRefreshController incomeEasyRefresh = EasyRefreshController();
 
+  /// 收益提现刷新控制器
+  DSRefresherController incomeRefresher = DSRefresherController();
+
   /// 管理刷新控制器
   EasyRefreshController manageEasyRefresh = EasyRefreshController();
+
+  /// 管理刷新控制器
+  DSRefresherController manageRefresher = DSRefresherController();
 
   /// 初始化
   @override
@@ -69,10 +75,10 @@ class PromoteController extends GetxController with PromoteService {
   /// 收益提现请求数据
   Future<void> incomeRequest({bool? loading}) async {
     /// 获取用户金额
-    getSettlementSums(loading: loading);
+    await getSettlementSums(loading: loading);
 
     /// 获取认证数据
-    getCertification(loading: loading);
+    await getCertification(loading: loading);
   }
 
   /// 推广管理请求数据

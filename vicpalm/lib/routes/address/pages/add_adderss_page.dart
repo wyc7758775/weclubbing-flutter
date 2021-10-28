@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -90,7 +91,7 @@ class AddAddressPage extends StatelessWidget {
                 ),
               ),
               const DSDivider(),
-              Container(
+              SizedBox(
                 height: 50,
                 child: Row(
                   children: [
@@ -222,6 +223,18 @@ class AddAddressPage extends StatelessWidget {
 
   /// 选则地址
   void locationPicker() {
-    Get.toNamed<dynamic>(AddressPageKeys.locationPicker);
+    Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!.then((dynamic value) {
+      if (value != null) {
+        value = value as AmapPoisPois;
+        var temp = _editAddressController.customerAddress;
+        temp.provinceName = value.pname;
+        temp.provinceCode = value.pcode;
+        temp.cityName = value.cityname;
+        temp.cityCode = value.citycode;
+        temp.areaName = value.adname;
+        temp.areaCode = value.adcode;
+        _editAddressController.customerAddress = temp;
+      }
+    });
   }
 }

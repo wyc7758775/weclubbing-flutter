@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_groupslist_controller.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 
@@ -12,6 +13,7 @@ class IMBinding implements Bindings {
     Get.lazyPut<IMController>(() {
       return IMController();
     });
+    // Get.lazyPut<IMChatGrouosListController>(() => IMChatGrouosListController());
   }
 }
 

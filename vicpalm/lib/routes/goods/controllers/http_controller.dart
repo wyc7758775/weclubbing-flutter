@@ -283,7 +283,9 @@ class HttpControl {
     if (result) {
       dynamic temp;
       try {
-        if (<T>[] is List<int>) {
+        if (response.data["data"] == null) {
+          temp = null;
+        } else if (<T>[] is List<int>) {
           temp = response.data["data"] as int;
         } else if (<T>[] is double) {
           temp = response.data["data"] as double;

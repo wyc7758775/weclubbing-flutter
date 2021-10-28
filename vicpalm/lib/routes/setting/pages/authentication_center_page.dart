@@ -22,11 +22,16 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService {
 
   // final _login = Get.put(SignController);
 
+  // var list = [
+  //   '手机认证',
+  //   '实名认证',
+  //   '微信认证',
+  //   'Apple认证',
+  // ];
   var list = [
     '手机认证',
     '实名认证',
-    '微信认证',
-    'Apple认证',
+    '微信认证'
   ];
 
   void _getMoreData(int index) {

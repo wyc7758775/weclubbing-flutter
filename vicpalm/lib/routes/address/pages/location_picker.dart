@@ -3,11 +3,12 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
@@ -36,6 +37,9 @@ class _LocationPickerState extends State<LocationPicker> {
   ///
   final controller = Get.find<CompanyController>();
 
+  /// 定位管理器
+  final locationManager = LocationManager();
+
   /// 关键字
   final keyWord = "".obs;
 
@@ -43,44 +47,70 @@ class _LocationPickerState extends State<LocationPicker> {
   int page = 1;
 
   /// 关键词索引
-  final tabIndex = 0.obs;
+  final tabIndex = 99.obs;
 
   /// 当前城市
   final city = "".obs;
 
   /// 经纬度
-  double? lat, lng;
+  final lat = 0.0.obs, lng = 0.0.obs;
+
+  /// 是否移动地图
+  bool isMove = false;
 
   /// 关键词列表
   final titles = ["广场", "美食", "KTV", "商城", "商场", "电影院", "酒吧", "公园", "快餐"];
 
   /// 地图数据
-  final mapDataList = <Map>[].obs;
+  final mapDataList = <AmapPoisPois>[].obs;
+
+  /// 列表控制器
+  final listController = DSListController<AmapPoisPois>();
 
   @override
   void initState() {
     super.initState();
 
-    if (LocationManager().locationInfo["city"] == null) {
-      LocationManager().getLocation(
-          isOnce: true,
-          success: (loc) {
-            if (loc["city"] != null) {
-              initData(loc);
-            } else {
-              getData();
-            }
-          });
-    } else {
-      initData(LocationManager().locationInfo);
-    }
+    locationManager.checkPermission().then((value) {
+      if (value) {
+        if (LocationManager.locationInfo["city"] == null) {
+          locationManager.getLocation(
+              isOnce: true,
+              success: (loc) {
+                if (loc["city"] != null) {
+                  city(loc["city"].toString());
+                  if (_mapController != null) {
+                    _mapController!.moveCamera(
+                        CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
+                  }
+                  initData(loc);
+                } else {
+                  city(Get.find<UserController>().userInfo.cityName ?? "");
+                  listController.callRefresh();
+                }
+              });
+        } else {
+          city(LocationManager.locationInfo["city"].toString());
+          initData(LocationManager.locationInfo);
+        }
+      } else {
+        city(Get.find<UserController>().userInfo.cityName ?? "");
+        listController.callRefresh();
+      }
+    });
   }
 
   void initData(Map<String, Object> loc) {
     if (loc["city"] != null) {
-      lat = loc["lat"] as double;
-      lng = loc["lng"] as double;
-      refresh();
+      final latitude = LocationManager.locationInfo["lat"] == null
+          ? LocationManager.locationInfo["lat"] as double
+          : 0.0;
+      final longitude = LocationManager.locationInfo["lng"] == null
+          ? LocationManager.locationInfo["lng"] as double
+          : 0.0;
+      lat(latitude);
+      lng(longitude);
+      listController.callRefresh();
     }
   }
 
@@ -102,36 +132,63 @@ class _LocationPickerState extends State<LocationPicker> {
   /// 地图创建回调
   void onMapCreated(AMapController controller) {
     _mapController = controller;
-    _mapController!
-        .moveCamera(CameraUpdate.newLatLng(LatLng(lat ?? 0, lng ?? 0)));
+    if (lat.value > 0 && lng.value > 0) {
+      isMove = true;
+      _mapController!.moveCamera(
+          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
+    }
   }
 
+  /// 移动地图停止
+  void _onCameraMoveEnd(CameraPosition? cameraPosition) {
+    if (null == cameraPosition) {
+      return;
+    }
+    if (!isMove) {
+      lat(cameraPosition.target.latitude);
+      lng(cameraPosition.target.longitude);
+      // refresh();
+      listController.callRefresh();
+    } else {
+      isMove = false;
+    }
+  }
+
+  /// 移动地图
+  void _onCameraMove(CameraPosition? cameraPosition) {
+    if (null == cameraPosition) {
+      return;
+    }
+  }
+
+  /*
   /// 刷新
   Future<bool> refresh() async {
-    await getData();
+    await getData(refresh: true);
     return true;
   }
 
   /// 获取数据
-  Future<void> getData({bool refresh = false, String? key}) async {
+  Future<void> getData({bool refresh = false}) async {
     if (refresh) {
       page = 1;
+      mapDataList.clear();
     }
-    if (key != null) {
-      controller.getProjectMapAround(
-          key: key, city: city.value, backList: mapDataList);
-    } else if (keyWordController.text.isNotEmpty) {
+    if (keyWordController.text.isNotEmpty) {
       controller.getProjectMapAround(
           key: keyWordController.text, city: city.value, backList: mapDataList);
     } else {
       controller.getProjectMapAround(
-          lat: lat,
+          lat: lat.value,
           city: city.value,
-          lng: lng,
-          key: titles[tabIndex.value],
+          lng: lng.value,
+          limit: 10,
+          key: tabIndex.value == 99 ? " " : titles[tabIndex.value],
           backList: mapDataList);
     }
   }
+
+   */
 
   /// 搜索条
   Widget getSearch() {
@@ -141,18 +198,32 @@ class _LocationPickerState extends State<LocationPicker> {
       child: Row(
         children: [
           DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage)!
+                  .then((dynamic value) {
+                if (value != null) {
+                  city(value["name"].toString());
+                }
+              });
+            },
             child: Container(
               width: 70,
               margin: const EdgeInsets.only(right: 16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    "南宁",
-                    style: TextStyle(
-                      color: DSColors.black,
-                      fontSize: 14,
-                    ),
+                  Flexible(
+                    child: Obx(() {
+                      return Text(
+                        city.value,
+                        style: TextStyle(
+                          color: DSColors.black,
+                          fontSize: 14,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      );
+                    }),
                   ),
                   Icon(
                     Icons.keyboard_arrow_down_outlined,
@@ -175,7 +246,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 keyWord(value);
                 Future.delayed(const Duration(milliseconds: 1000), () {
                   if (value == keyWordController.text) {
-                    getData();
+                    // refresh();
                   }
                 });
               },
@@ -190,13 +261,17 @@ class _LocationPickerState extends State<LocationPicker> {
   Widget getMap(BuildContext context) {
     return Obx(() {
       final set = <Marker>{};
-      set.add(Marker(position: LatLng(lat ?? 0, lng ?? 0)));
+      if (lat.value > 0 && lng.value > 0) {
+        set.add(Marker(position: LatLng(lat.value, lng.value)));
+      }
       return SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height / 4,
         child: AMapWidget(
           apiKey: AppConfig.aMapKey,
           onMapCreated: onMapCreated,
+          onCameraMoveEnd: _onCameraMoveEnd,
+          onCameraMove: _onCameraMove,
           markers: set,
         ),
       );
@@ -208,31 +283,45 @@ class _LocationPickerState extends State<LocationPicker> {
     return Container(
       height: 50,
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.black9)),
+        border: Border(bottom: BorderSide(color: DSColors.color_F8)),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Row(
-          children: titles.asMap().keys.map((index) {
-            return DSTouchable(
-              onPress: () {
-                tabIndex(index);
-                getData();
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(
-                  titles[index],
-                  style: TextStyle(
-                      fontSize: 12,
-                      color: index == tabIndex.value
-                          ? DSColors.primaryColor
-                          : DSColors.red),
-                ),
-              ),
-            );
-          }).toList(),
-        ),
+        child: Obx(() {
+          return Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: titles.asMap().keys.map((index) {
+                return DSTouchable(
+                  onPress: () {
+                    tabIndex(index);
+                    page = 1;
+                    // refresh();
+                    listController.callRefresh();
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    margin: const EdgeInsets.only(right: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: tabIndex.value == index
+                          ? DSColors.red
+                          : DSColors.white,
+                    ),
+                    child: Text(
+                      titles[index],
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: index == tabIndex.value
+                              ? DSColors.white
+                              : DSColors.red),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          );
+        }),
       ),
     );
   }
@@ -241,47 +330,141 @@ class _LocationPickerState extends State<LocationPicker> {
   Widget getRecord(BuildContext context) {
     return Expanded(
         child: MediaQuery.removePadding(
-            context: context,
-            child: EasyRefresh(
-              onRefresh: refresh,
-              onLoad: getData,
-              child: ListView.builder(
-                itemCount: mapDataList.length,
-                itemBuilder: (BuildContext context, int index) {
-                  final item = mapDataList[index];
-                  return DSTouchable(
-                    onPress: () {
-                      Get.back(result: item);
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: DSColors.color_F8),
-                        ),
-                        color: DSColors.white,
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            item["name"].toString(),
-                            style:
-                                TextStyle(color: DSColors.black, fontSize: 14),
-                          ),
-                          Text(
-                            item["address"].toString(),
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 12),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                },
+      context: context,
+      child: DSList<AmapPoisPois>.list(
+        requestNetworkData: (int pageIndex) async {
+          if (page == 1) {
+            mapDataList.clear();
+          }
+          List<AmapPoisPois> result;
+          if (keyWordController.text.isNotEmpty) {
+            result = await controller.getProjectMapAround(
+                key: keyWordController.text, city: city.value);
+          } else {
+            result = await controller.getProjectMapAround(
+                lat: lat.value,
+                city: city.value,
+                lng: lng.value,
+                limit: 10,
+                key: tabIndex.value == 99 ? " " : titles[tabIndex.value]);
+          }
+
+          mapDataList.addAll(result);
+
+          return DSListRequestNetworkResult<AmapPoisPois>(
+            data: mapDataList,
+          );
+        },
+        itemBuilder: (AmapPoisPois item, int index) {
+          // final item = mapDataList[index];
+          if (index == 0 && _mapController != null) {
+            final temp = item.location.toString().split(",");
+            Future.delayed(const Duration(milliseconds: 300), () {
+              lat(double.parse(temp[1]));
+              lng(double.parse(temp[0]));
+              isMove = true;
+              _mapController!.moveCamera(
+                  CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
+            });
+          }
+          return DSTouchable(
+            onPress: () {
+              Get.back(result: item);
+            },
+            child: Container(
+              margin: const EdgeInsets.symmetric(
+                horizontal: 12,
               ),
-            )));
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(color: DSColors.color_F8),
+                ),
+                color: DSColors.white,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        item.name ?? "",
+                        style: TextStyle(color: DSColors.black, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    item.address ?? "",
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+      /*
+            child: Obx(
+              () {
+                return EasyRefresh(
+                  onRefresh: refresh,
+                  onLoad: getData,
+                  child: ListView.builder(
+                    itemCount: mapDataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = mapDataList[index];
+                      if (index == 0 && _mapController != null) {
+                        final temp = item.location.toString().split(",");
+                        Future.delayed(const Duration(milliseconds: 300), () {
+                          lat(double.parse(temp[1]));
+                          lng(double.parse(temp[0]));
+                          isMove = true;
+                          _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
+                              LatLng(lat.value, lng.value), 14));
+                        });
+                      }
+                      return DSTouchable(
+                        onPress: () {
+                          Get.back(result: item);
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: DSColors.color_F8),
+                            ),
+                            color: DSColors.white,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    item.name ?? "",
+                                    style: TextStyle(
+                                        color: DSColors.black, fontSize: 14),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                item.address ?? "",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 12),
+                              )
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+             */
+    ));
   }
 }

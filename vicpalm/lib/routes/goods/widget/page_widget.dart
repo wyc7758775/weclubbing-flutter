@@ -125,7 +125,10 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onVerticalDragStart: (details) {
+          onVerticalDragEnd: (details) {
+            FocusScope.of(context).requestFocus(FocusNode());
+          },
+          onPanDown: (details) {
             FocusScope.of(context).requestFocus(FocusNode());
           },
           child: body,
@@ -163,8 +166,8 @@ class PageWidget extends StatelessWidget {
             titleLabel ?? "",
             style: TextStyle(
                     fontWeight: FontWeight.normal,
-                    fontSize: 16,
-                    color: DSColors.black)
+                    fontSize: 17,
+                    color: DSColors.black3)
                 .merge(titleStyle),
           ),
       leadingWidth: leadingWidth,

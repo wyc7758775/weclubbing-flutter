@@ -1,6 +1,7 @@
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:flutter/material.dart';
@@ -166,13 +167,13 @@ class MerchantProjectMap extends StatelessWidget {
                     removeBottom: true,
                     child: Obx(() {
                       final map = helper.mapDataList[tabIndex.value];
-                      List list = map["data"] as RxList;
+                      final list = map["data"] as RxList<AmapPoisPois>;
 
                       return ListView.builder(
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: list.length,
                         itemBuilder: (BuildContext context, int index) {
-                          Map item = list[index] as Map;
+                          final item = list[index];
                           return Container(
                             decoration: BoxDecoration(
                                 border: Border(
@@ -187,7 +188,7 @@ class MerchantProjectMap extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        item["name"].toString(),
+                                        item.name ?? "",
                                         style: TextStyle(
                                             fontSize: 14,
                                             color: DSColors.black),
@@ -196,7 +197,7 @@ class MerchantProjectMap extends StatelessWidget {
                                     SizedBox(
                                       width: 80,
                                       child: Text(
-                                        "${item["distance"]}m",
+                                        "${item.distance ?? 0}m",
                                         style: TextStyle(
                                             fontSize: 12,
                                             color: DSColors.black9),
@@ -213,7 +214,7 @@ class MerchantProjectMap extends StatelessWidget {
                                           ? Wrap(
                                               spacing: 6,
                                               runSpacing: 3,
-                                              children: item["address"]
+                                              children: item.address
                                                   .toString()
                                                   .split(";")
                                                   .map((temp) {
@@ -241,7 +242,7 @@ class MerchantProjectMap extends StatelessWidget {
                                               }).toList(),
                                             )
                                           : Text(
-                                              item["address"].toString(),
+                                              item.address ?? "",
                                               style: TextStyle(
                                                   fontSize: 12,
                                                   color: DSColors.black9),

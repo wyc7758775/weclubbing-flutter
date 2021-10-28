@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -163,19 +165,29 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    if (_keyBySwitchMerchant.value.currentContext!.findRenderObject() != null) {
-      // ignore: cast_nullable_to_non_nullable
+    if (_keyBySwitchMerchant.value.currentContext?.findRenderObject() != null) {
       final RenderBox renderBox = _keyBySwitchMerchant.value.currentContext!
           .findRenderObject() as RenderBox;
       _switchMerchantDy(renderBox.localToGlobal(Offset.zero).dy);
     }
+    // ignore: avoid_print
+    print('当前获取到的距离顶部的高度：${_switchMerchantDy.value}');
   }
 
   /// 滑动到企业切换位置
-  Future<void> onPressScrollToSwitchMerchant() async {
-    final double earthierHeight = 44 + _hairBigLakeHeight.value;
-    await _scrollController.animateTo(_switchMerchantDy.value - earthierHeight,
-        duration: const Duration(milliseconds: 200), curve: Curves.decelerate);
+  Future<void> onPressScrollToSwitchMerchant(Function callFn) async {
+    if (!_switchMerchantDy.value.isNaN) {
+      final double earthierHeight = 44 + _hairBigLakeHeight.value;
+      await _scrollController.animateTo(
+          _switchMerchantDy.value - earthierHeight,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.decelerate);
+
+      const timeout = Duration(milliseconds: 0);
+      Timer(timeout, () {
+        callFn();
+      });
+    }
   }
 
   /// 弹出选择企业List

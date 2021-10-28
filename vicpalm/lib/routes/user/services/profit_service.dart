@@ -1,4 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
@@ -9,14 +10,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_sum.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/profit_repository.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 ///收益相关服务
 mixin ProfitService {
-  /// 收益接口实例
-  final _profitRepository = ProfitRepository();
-
   /// 用户控制器
   final _userController = UserController();
 
@@ -26,47 +23,49 @@ mixin ProfitService {
   /// 获取用户银行卡列表
   Future<List<BankcardEntity>> getBankcardList() async {
     List<BankcardEntity> _bankcardEntity = <BankcardEntity>[];
-    // try {
-    //   final _result = await _profitRepository.getBankcardList();
-    //   if (_result.result && _result.data != null) {
-    //     _bankcardEntity = _result.data!;
-    //   }
-    // } catch (e) {
-    //   Logger().debug(e);
-    // }
-
-    final result =
-        await HttpControl().get<List<BankcardEntity>>(ApiProfit.bankCardList);
-    if (result != null) {
-      _bankcardEntity = result;
+    try {
+      final result = await ApiClient()
+          .getResult<List<BankcardEntity>>(path: ApiProfit.bankCardList);
+      if (result.data != null) {
+        _bankcardEntity = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
     }
+
     return _bankcardEntity;
   }
 
   /// 用户是否有支付密码
   Future<bool> personalHavePin() async {
-    /*
     var tag = false;
     try {
-      final _result = await _profitRepository.personalHavePin();
-      if (_result.result && _result.data != null) {
-        tag = _result.data!;
+      final result =
+          await ApiClient().postResult<bool>(path: ApiProfit.havePin);
+      if (result.data != null) {
+        tag = result.data!;
       }
     } catch (e) {
       Logger().debug(e);
     }
     return tag;
-
-     */
-    final result = await HttpControl().post<bool>(ApiProfit.havePin);
-    return result ?? false;
   }
 
   /// 验证用户支付密码
   Future<bool> personalCheckPin(String pin) async {
-    final result =
-        await HttpControl().post<bool>(ApiProfit.checkPin, data: {"pin": pin});
-    return result ?? false;
+    bool tag = false;
+
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: ApiProfit.checkPin, query: <String, String>{"pin": pin});
+      if (result.data != null) {
+        tag = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return tag;
   }
 
   /// 添加银行卡
@@ -123,67 +122,55 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    final result = await HttpControl().post<ResultInfo>(
-      ApiProfit.bankCardAdd,
-      data: data,
-    );
+    bool tag = false;
 
-    return result?.result ?? false;
-  }
-
-  /// 解除绑定
-  /*
-  Future<ApiClientResult<bool>> delBandCard(String id) async {
-    var tag = const ApiClientResult<bool>();
     try {
-      final _result = await _profitRepository.delBankCard(id: id);
-      tag = _result;
+      final result = await ApiClient().postResult<bool>(
+        path: ApiProfit.bankCardAdd,
+        query: data,
+      );
+      if (result.data != null) {
+        tag = result.data!;
+      }
     } catch (e) {
       Logger().debug(e);
     }
     return tag;
   }
 
-   */
+  /// 解除绑定
   Future<bool> delBandCard(String id) async {
-    final result = await HttpControl()
-        .post<ResultInfo>(ApiProfit.bankCardDel, data: {"id": id});
-    return result?.result ?? false;
+    var tag = false;
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: ApiProfit.bankCardDel, query: <String, String>{"id": id});
+      if (result.data != null) {
+        tag = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return tag;
   }
 
   /// 获取未审核金额
   Future<UnExamineInfo> getUnreviewedList(int index, int type) async {
     UnExamineInfo _responseEntity = UnExamineInfo();
-    /*
     try {
-      final _result = await _profitRepository.getUnreviewedList(
-        index: index,
-        limit: 10,
-        pendingStatus: true,
-        mode: type == 0 ? 'order' : "merchant",
-      );
-      if (_result.result && _result.data != null) {
-        _responseEntity = _result.data!;
+      final result = await ApiClient().getResult<UnExamineInfo>(
+          path: ApiProfit.userSettlements,
+          query: <String, dynamic>{
+            "index": index,
+            "limit": 10,
+            "pendingStatus": true,
+            "mode": type == 0 ? 'order' : "merchant"
+          });
+
+      if (result.data != null) {
+        _responseEntity = result.data!;
       }
     } catch (e) {
-      Logger().debug(
-        'getUnreviewedList',
-        error: e,
-      );
-    }
-
-     */
-
-    final result = await HttpControl()
-        .get<UnExamineInfo>(ApiProfit.userSettlements, data: {
-      "index": index,
-      "limit": 10,
-      "pendingStatus": true,
-      "mode": type == 0 ? 'order' : "merchant"
-    });
-
-    if (result != null) {
-      _responseEntity = result;
+      Logger().debug(e);
     }
 
     return _responseEntity;
@@ -215,61 +202,35 @@ mixin ProfitService {
       "types": types,
     };
 
-    final result = await HttpControl()
-        .get<UnExamineInfo>(ApiProfit.userSettlements, data: data);
-
-    if (result != null) {
-      _responseEntity = result;
-    }
-
-    /*
     try {
-      final _result = await _profitRepository.getUnreviewedList(
-        index: index ?? 1,
-        limit: limit ?? 10,
-        waitingStatus: waitingStatus,
-        pendingStatus: pendingStatus,
-        startTime: startTime,
-        endTime: endTime,
-        mode: mode,
-        type: type,
-        types: types,
-      );
-      if (_result.result && _result.data != null) {
-        _responseEntity = _result.data!;
+      final result = await ApiClient().getResult<UnExamineInfo>(
+          path: ApiProfit.userSettlements, query: data);
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
-      Logger().debug(
-        'getUnreviewedList',
-        error: e,
-      );
+      Logger().debug(e);
     }
 
-     */
     return _responseEntity;
   }
 
   /// 获取出账金额、手续费
   Future<UserPayAllSum> getUserPayAllSum({required String mode}) async {
     UserPayAllSum _userPayALLSum = UserPayAllSum();
-    /*
     try {
-      final _result = await _profitRepository.getUserPayAllSum(mode);
-      if (_result.result && _result.data != null) {
-        _userPayALLSum = _result.data!;
+      final result = await ApiClient().postResult<UserPayAllSum>(
+          path: ApiProfit.userPayAllSum, query: <String, String>{"mode": mode});
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
       Logger().debug(
         'getUserPayAllSum',
         error: e,
       );
-    }
-
-     */
-    final result = await HttpControl()
-        .post<UserPayAllSum>(ApiProfit.userPayAllSum, data: {"mode": mode});
-    if (result != null) {
-      _userPayALLSum = result;
     }
     return _userPayALLSum;
   }
@@ -282,36 +243,25 @@ mixin ProfitService {
     String? endTime,
   }) async {
     BillOutsResponse _userPayALLSum = BillOutsResponse();
-    /*
+
     try {
-      final _result = await _profitRepository.getBillList(
-        pageIndex: pageIndex,
-        pageLimit: pageLimit,
-        startTime: startTime,
-        endTime: endTime,
-      );
-      if (_result.result && _result.data != null) {
-        _userPayALLSum = _result.data!;
+      final result = await ApiClient().getResult<BillOutsResponse>(
+          path: ApiProfit.billOutsList,
+          query: <String, dynamic>{
+            "pageIndex": pageIndex,
+            "pageLimit": pageLimit,
+            "startTime": startTime,
+            "endTime": endTime,
+          });
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
       Logger().debug(
         'getUserPayAllSum',
         error: e,
       );
-    }
-
-     */
-
-    final result = await HttpControl()
-        .get<BillOutsResponse>(ApiProfit.billOutsList, data: {
-      "pageIndex": pageIndex,
-      "pageLimit": pageLimit,
-      "startTime": startTime,
-      "endTime": endTime,
-    });
-
-    if (result != null) {
-      _userPayALLSum = result;
     }
 
     return _userPayALLSum;
@@ -320,21 +270,16 @@ mixin ProfitService {
   /// 获取用户提现总计
   Future<String> getUserBillOutSum() async {
     String str = '';
-    /*
+
     try {
-      final _result = await _profitRepository.getUserBilloutSum();
-      if (_result.result) {
-        str = _result.data!['income'].toString();
+      final result =
+          await ApiClient().getResult<Map>(path: ApiProfit.userBillOutSum);
+
+      if (result.data != null) {
+        return result.data!["income"].toString();
       }
     } catch (e) {
       Logger().debug('getUserBilloutSum', error: e);
-    }
-
-     */
-
-    final result = await HttpControl().get<Map>(ApiProfit.userBillOutSum);
-    if (result != null) {
-      str = result['income'].toString();
     }
     return str;
   }
@@ -343,14 +288,17 @@ mixin ProfitService {
   Future<List<UnArrivalInfo>> getOutstandingOrderList(
       String pageIndex, String pageLimit) async {
     List<UnArrivalInfo> _unArrivalInfo = [];
-    /*
+
     try {
-      final _result = await _profitRepository.getOutstandingOrderList(
-        skip: pageIndex,
-        limit: pageLimit,
-      );
-      if (_result.result && _result.data != null) {
-        _unArrivalInfo = _result.data!;
+      final result = await ApiClient().getResult<List<UnArrivalInfo>>(
+          path: ApiProfit.outstandingOrderList,
+          query: <String, String>{
+            "skip": pageIndex,
+            "limit": pageLimit,
+          });
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
       Logger().debug(
@@ -359,105 +307,49 @@ mixin ProfitService {
       );
     }
 
-     */
-    final result = await HttpControl()
-        .get<List<UnArrivalInfo>>(ApiProfit.outstandingOrderList, data: {
-      "skip": pageIndex,
-      "limit": pageLimit,
-    });
-    if (result != null) {
-      _unArrivalInfo = result;
-    }
     return _unArrivalInfo;
   }
 
   /// 获取用户默认银行卡
   Future<DefaultBankCard> getDefaultBankcard() async {
     var defaultBankcard = DefaultBankCard();
-    /*
+
     try {
-      final _result = await _profitRepository.getDefaultBankcard();
-      if (_result.result && _result.data != null) {
-        defaultBankcard = _result.data!;
-      }
+      final result = await ApiClient()
+          .getResult<DefaultBankCard>(path: ApiProfit.bankCardDefault);
+
+      if (result.data != null) {}
     } catch (e) {
       Logger().debug('getDefaultBankcard', error: e);
-    }
-
-     */
-
-    final result =
-        await HttpControl().get<DefaultBankCard>(ApiProfit.bankCardDefault);
-    if (result != null) {
-      defaultBankcard = result;
     }
 
     return defaultBankcard;
   }
 
   /// 用户提现
-  /*
-  Future<ApiClientResult> userPayAll(String bankCardId) async {
-    ApiClientResult apiClientResult =
-        const ApiClientResult<Map<dynamic, dynamic>>();
-    //创建时间对象，获取当前时间
-    final now = DateTime.now();
-    final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
-        .format(format: "yyyy-MM-dd HH:mm:ss");
-    try {
-      apiClientResult = await _profitRepository.userPayAll(
-        mode: "order",
-        memo: '掌创人生个人提现',
-        bankCardId: bankCardId,
-        time: time,
-      );
-    } catch (e) {
-      Logger().debug('userPayAll', error: e);
-    }
-    return apiClientResult;
-  }
-
-   */
-  /// 用户提现
   Future<bool> userPayAll(String bankCardId) async {
     final now = DateTime.now();
     final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
         .format(format: "yyyy-MM-dd HH:mm:ss");
 
-    final result =
-        await HttpControl().post<ResultInfo>(ApiProfit.userPayAll, data: {
-      "mode": "order",
-      "memo": '掌创人生个人提现',
-      "bankCardId": bankCardId,
-      "time": time,
-    });
-
-    return result?.result ?? false;
-  }
-
-  /// 用户提现
-  /*
-  Future<ApiClientResult> merchantPayAll(String bankCardId) async {
-    ApiClientResult apiClientResult =
-        const ApiClientResult<Map<dynamic, dynamic>>();
-    //创建时间对象，获取当前时间
-    final now = DateTime.now();
-    final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
-        .format(format: "yyyy-MM-dd HH:mm:ss");
     try {
-      apiClientResult = await _profitRepository.merchantPayAll(
-        mode: "merchant",
-        memo: '掌创人生企业提现',
-        bankCardId: bankCardId,
-        time: time,
-      );
-    } catch (e) {
-      Logger().debug('userPayAll', error: e);
-    }
-    return apiClientResult;
-  }
+      final result = await ApiClient()
+          .postResult<bool>(path: ApiProfit.userPayAll, query: <String, String>{
+        "mode": "order",
+        "memo": '掌创人生个人提现',
+        "bankCardId": bankCardId,
+        "time": time,
+      });
 
-   */
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return false;
+  }
 
   /// 用户提现
   Future<bool> merchantPayAll(String bankCardId) async {
@@ -465,169 +357,25 @@ mixin ProfitService {
     final time = DateTime.fromMillisecondsSinceEpoch(now.millisecondsSinceEpoch)
         .format(format: "yyyy-MM-dd HH:mm:ss");
 
-    final result =
-        await HttpControl().post<ResultInfo>(ApiProfit.merchantPayAll, data: {
-      "mode": "merchant",
-      "memo": '掌创人生企业提现',
-      "bankCardId": bankCardId,
-      "time": time,
-    });
-
-    return result?.result ?? false;
-  }
-
-  /// 获取收支记录
-  /*
-  Future<UnExamineInfo> getIncomeAndPay({
-    required int typeIndex,
-    int? secondTypeIndex,
-    int? index,
-    int? limit,
-    String? startTime,
-    String? endTime,
-  }) async {
-    ApiClientResult<UnExamineInfo> _result = const ApiClientResult();
     try {
-      // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-      // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+      final result = await ApiClient().postResult<bool>(
+          path: ApiProfit.merchantPayAll,
+          query: <String, String>{
+            "mode": "merchant",
+            "memo": '掌创人生企业提现',
+            "bankCardId": bankCardId,
+            "time": time,
+          });
 
-      final data = {
-        "index": index ?? 1,
-        "limit": limit ?? 10,
-        "startTime": startTime,
-        "endTime": endTime,
-      };
-
-      switch (typeIndex) {
-        case 0:
-          {
-            _result = await _profitRepository.getUnreviewedList(
-                index: index ?? 1,
-                limit: limit ?? 10,
-                startTime: startTime,
-                endTime: endTime,
-                types: "['type_pay','type_income','type_refund']");
-          }
-          break;
-        case 1:
-          {
-            if (secondTypeIndex == 0) {
-              _result = await _profitRepository.getUnreviewedList(
-                  index: index ?? 1,
-                  limit: limit ?? 10,
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  types: "['type_pay','type_income']");
-            }
-            if (secondTypeIndex == 1) {
-              _result = await _profitRepository.getUnreviewedList(
-                  index: index ?? 1,
-                  limit: limit ?? 10,
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  type: 'type_income');
-            }
-            if (secondTypeIndex == 2) {
-              _result = await _profitRepository.getUnreviewedList(
-                  index: index ?? 1,
-                  limit: limit ?? 10,
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  type: 'type_pay',
-                  statuses: "['4']");
-            }
-          }
-          break;
-        case 2:
-          {
-            _result = await _profitRepository.getUnreviewedList(
-                index: index ?? 1,
-                limit: limit ?? 10,
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_pay',
-                statuses: "['4']");
-          }
-          break;
-        case 3:
-          {
-            _result = await _profitRepository.getUnreviewedList(
-                index: index ?? 1,
-                limit: limit ?? 10,
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_income',
-                batchNums:
-                    "['customer_order_income','customer_order_income_supply']");
-          }
-          break;
-        case 4:
-          {
-            //0全部 1全民赚佣 2合伙人提成 3推广收益
-            String? batchNums;
-            switch (secondTypeIndex) {
-              case 0:
-                {
-                  batchNums =
-                      "['customer_order_bonus','customer_order_member_bonus','customer_order_manager_bonus','promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income','customer_order_income','customer_order_income_supply']";
-                }
-                break;
-              case 1:
-                {
-                  batchNums = "['customer_order_bonus']";
-                }
-                break;
-              case 2:
-                {
-                  batchNums =
-                      "['customer_order_member_bonus','customer_order_manager_bonus']";
-                }
-                break;
-              case 3:
-                {
-                  batchNums =
-                      "['promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income']";
-                }
-                break;
-            }
-            _result = await _profitRepository.getUnreviewedList(
-                index: index ?? 1,
-                limit: limit ?? 10,
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_income',
-                batchNums: batchNums);
-          }
-          break;
-        case 5:
-          {
-            _result = await _profitRepository.getUnreviewedList(
-                index: index ?? 1,
-                limit: limit ?? 10,
-                startTime: startTime,
-                endTime: endTime ?? DateTime.now().toString().substring(0, 19),
-                relationType: "relation_type_customer_order",
-                type: "type_refund",
-                statuses: "['1','2','3','4']");
-          }
-          break;
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
-      Logger().debug(
-        'getIncomeAndPay',
-        error: e,
-      );
+      Logger().debug(e);
     }
-    return _result.data!;
-  }
 
-   */
+    return false;
+  }
 
   /// 获取收支记录
   Future<UnExamineInfo> getIncomeAndPay({
@@ -734,142 +482,19 @@ mixin ProfitService {
 
     data.removeWhere((key, value) => value == "" || value == null);
 
-    final result = await HttpControl()
-        .get<UnExamineInfo>(ApiProfit.userSettlements, data: data);
-
-    return result ?? UnExamineInfo();
-  }
-
-  /// 获取收支记录统计
-  /*
-  Future<Map> getSum({
-    required int typeIndex,
-    int? secondTypeIndex,
-    String? startTime,
-    String? endTime,
-  }) async {
-    ApiClientResult<Map<dynamic, dynamic>> _result = const ApiClientResult();
-    Map<dynamic, dynamic> map = <dynamic, dynamic>{};
     try {
-      // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-      // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
-      switch (typeIndex) {
-        case 0:
-          {
-            _result = await _profitRepository.getSum(
-                startTime: startTime,
-                endTime: endTime ?? DateTime.now().toString().substring(0, 19),
-                types: "['type_pay','type_income','type_refund']");
-          }
-          break;
-        case 1:
-          {
-            if (secondTypeIndex == 0) {
-              _result = await _profitRepository.getSum(
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  types: "['type_pay','type_income']");
-            }
-            if (secondTypeIndex == 1) {
-              _result = await _profitRepository.getSum(
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  type: 'type_income');
-            }
-            if (secondTypeIndex == 2) {
-              _result = await _profitRepository.getSum(
-                  startTime: startTime,
-                  endTime: endTime,
-                  relationType: "relation_type_gift",
-                  type: 'type_pay',
-                  statuses: "['4']");
-            }
-          }
-          break;
-        case 2:
-          {
-            _result = await _profitRepository.getSum(
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_pay',
-                statuses: "['4']");
-          }
-          break;
-        case 3:
-          {
-            _result = await _profitRepository.getSum(
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_income',
-                batchNums:
-                    "['customer_order_income','customer_order_income_supply']");
-          }
-          break;
-        case 4:
-          {
-            //0全部 1全民赚佣 2合伙人提成 3推广收益
-            String? batchNums;
-            switch (secondTypeIndex) {
-              case 0:
-                {
-                  batchNums =
-                      "['customer_order_bonus','customer_order_member_bonus','customer_order_manager_bonus','promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income','customer_order_income','customer_order_income_supply']";
-                }
-                break;
-              case 1:
-                {
-                  batchNums = "['customer_order_bonus']";
-                }
-                break;
-              case 2:
-                {
-                  batchNums =
-                      "['customer_order_member_bonus','customer_order_manager_bonus']";
-                }
-                break;
-              case 3:
-                {
-                  batchNums =
-                      "['promoter_income','promoter_owner_income','promoter_owner_super_income','promoter_owner_level3_income']";
-                }
-                break;
-            }
-            _result = await _profitRepository.getSum(
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: 'type_income',
-                batchNums: batchNums);
-          }
-          break;
-        case 5:
-          {
-            _result = await _profitRepository.getSum(
-                startTime: startTime,
-                endTime: endTime,
-                relationType: "relation_type_customer_order",
-                type: "type_refund",
-                statuses: "['1','2','3','4']");
-          }
-          break;
-      }
-      if (_result.result && _result.data != null) {
-        map = _result.data!;
+      final result = await ApiClient().getResult<UnExamineInfo>(
+          path: ApiProfit.userSettlements, query: data);
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
-      Logger().debug(
-        'getIncomeAndPay',
-        error: e,
-      );
+      Logger().debug(e);
     }
-    return map;
-  }
 
-   */
+    return UnExamineInfo();
+  }
 
   /// 获取收支记录统计
   Future<Map> getSum({
@@ -978,59 +603,53 @@ mixin ProfitService {
     // }
 
     data.removeWhere((key, value) => value == "" || value == null);
-
-    final result =
-        await HttpControl().get<Map>(ApiProfit.userSettlementSum, data: data);
-
-    return result ?? <dynamic, dynamic>{};
-  }
-
-  /// 扫描身份证  configure  0正面 1背面
-  /*
-  Future<ApiClientResult<IdCardInfo>> scanIdCard(
-      {required String url, int? configure = 0}) async {
-    ApiClientResult<IdCardInfo> idCardInfo =
-        const ApiClientResult<IdCardInfo>();
     try {
-      final _result = await _profitRepository.scanIdCard(
-          imageUrl: url, configure: configure == 0 ? "face" : "back");
-      if (_result.result && _result.data != null) {
-        idCardInfo = _result;
+      final result = await ApiClient()
+          .getResult<Map>(path: ApiProfit.userSettlementSum, query: data);
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
-      Logger().debug('scanIdCard', error: e);
+      Logger().debug(e);
     }
-    return idCardInfo;
-  }
 
-   */
+    return <dynamic, dynamic>{};
+  }
 
   /// 扫描身份证  configure  0正面 1背面
   Future<IdCardInfo> scanIdCard(
       {required String url, int? configure = 0}) async {
-    final result = await HttpControl().post<IdCardInfo>(ApiProfit.scanIdCard,
-        data: {"imageUrl": url, "configure": configure == 0 ? "face" : "back"});
+    try {
+      final result = await ApiClient().postResult<IdCardInfo>(
+          path: ApiProfit.scanIdCard,
+          query: <String, String>{
+            "imageUrl": url,
+            "configure": configure == 0 ? "face" : "back"
+          });
 
-    return result ?? IdCardInfo();
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return IdCardInfo();
   }
 
   /// 扫描银行卡
   Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
-    /*
     try {
-      final _result = await _profitRepository.scanBankcard(imageUrl: url);
-      if (_result.result && _result.data != null) {
-        return _result.data!;
+      final result = await ApiClient().postResult<Map>(
+          path: ApiProfit.scanBankcard,
+          query: <String, String>{"imageUrl": url});
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (e) {
       Logger().debug('scanBankcard', error: e);
     }
     return <dynamic, dynamic>{};
-
-     */
-
-    final result = await HttpControl()
-        .post<Map>(ApiProfit.scanBankcard, data: {"imageUrl": url});
-    return result ?? <dynamic, dynamic>{};
   }
 }

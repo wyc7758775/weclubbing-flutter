@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
@@ -196,23 +197,25 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取地图周边信息
-  void getProjectMapAround(
-      {double? lat,
-      double? lng,
-      String? city,
-      required String key,
-      String? type,
-      int? limit,
-      int? page,
-      int? radius,
-      required RxList backList}) {
-    getProjectMapAroundService(
-            lat: lat, lng: lng, key: key, type: type, radius: radius)
-        .then((dynamic value) {
-      if (value != null) {
-        backList.addAll(value as List);
-      }
-    });
+  Future<List<AmapPoisPois>> getProjectMapAround({
+    double? lat,
+    double? lng,
+    String? city,
+    required String key,
+    String? type,
+    int? limit,
+    int? page,
+    int? radius,
+  }) async {
+    return await getProjectMapAroundService(
+        lat: lat,
+        lng: lng,
+        key: key,
+        limit: limit,
+        page: page,
+        type: type,
+        city: city,
+        radius: radius);
   }
 
   /// 获取企业资讯

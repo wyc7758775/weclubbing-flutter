@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -126,11 +128,35 @@ class SettingPage extends GetView<SettingController> {
     } else if (index == 4) {
       Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
     } else if (index == 5) {
+      Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"隐私政策"});
     } else if (index == 6) {
+      DSDialog.show(
+          titleText: "预充值说明",
+          labelText:
+          "确定清除缓存吗？",
+          confirmText: "确定",
+          onConfirm: (){
+            final _toastCancel = DSToast.show(type: DSToastType.loading, text: '正在清理缓存……');
+            Timer(Duration(seconds: 2), ()  {
+              print("2秒后执行");
+              _toastCancel();
+              DSToast.show(text:  "清除成功" as String);
+            });
+
+      }
+      );
+
     } else if (index == 7) {
       Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
     } else if (index == 8) {
       Get.find<SignController>().signOut().then((value) => Get.back<void>());
     }
   }
+
+
+
+
+
+
+
 }
