@@ -90,38 +90,46 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
     return PageWidget(
       titleLabel: "企业银行卡",
       backgroundColor: DSColors.color_F8,
-      body: SizedBox(
-        // color: Colors.red,
-        child: Obx(() {
-          return Column(
-            children: [
-              const SizedBox(
-                height: 10,
-              ),
-              entryItem(
-                label: "持卡人姓名",
-                title: _promoteController.merchantBankCard.name ?? "--",
-              ),
-              entryItem(
-                label: "身份证号码",
-                title: _promoteController.merchantBankCard.idCard ?? "--",
-                isShowBorder: false,
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              entryItem(
-                label: "银行卡卡号",
-                title: _promoteController.merchantBankCard.bankCard ?? "--",
-              ),
-              entryItem(
-                label: "银行卡预留手机号",
-                title: _promoteController.merchantBankCard.phone ?? "--",
-                isShowBorder: false,
-              ),
-            ],
+      body: DSLoader(
+        request: () async {
+          await _promoteController.getMerchantBankCards();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return SizedBox(
+            // color: Colors.red,
+            child: Obx(() {
+              return Column(
+                children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  entryItem(
+                    label: "持卡人姓名",
+                    title: _promoteController.merchantBankCard.name ?? "--",
+                  ),
+                  entryItem(
+                    label: "身份证号码",
+                    title: _promoteController.merchantBankCard.idCard ?? "--",
+                    isShowBorder: false,
+                  ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  entryItem(
+                    label: "银行卡卡号",
+                    title: _promoteController.merchantBankCard.bankCard ?? "--",
+                  ),
+                  entryItem(
+                    label: "银行卡预留手机号",
+                    title: _promoteController.merchantBankCard.phone ?? "--",
+                    isShowBorder: false,
+                  ),
+                ],
+              );
+            }),
           );
-        }),
+        },
       ),
     );
   }

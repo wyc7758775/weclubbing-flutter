@@ -177,6 +177,8 @@ import '../../routes/video_plaza/pages/enterprise_video_list.dart' as p40;
 import '../../routes/video_plaza/pages/video_plaza_list.dart' as p41;
 import '../../routes/view_more_list/pages/view_more_list_page.dart' as p145;
 import '../../widgets/protocol/protocol_page.dart' as p150;
+' as p146;
+import '../../widgets/protocol/protocol_page.dart' as p151;
 part 'routes.get_x_route.dart';
 
 // List<GetPage> p = Pages().pages;

@@ -1,6 +1,10 @@
+import 'dart:async';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -76,7 +80,11 @@ class AccountCancelPage extends StatelessWidget {
               height: 40,
               child: ElevatedButton(
                   // color: Colors.blue,
-                  onPressed: () => Navigator.pop(context, "我是返回值"),
+                  onPressed: (){
+
+    Get.toNamed<dynamic>(SettingPageKeys.accountDelete);
+
+    },
                   child: Text("申请注销",
                       style:
                           const TextStyle(color: Colors.white, fontSize: 16.0)),

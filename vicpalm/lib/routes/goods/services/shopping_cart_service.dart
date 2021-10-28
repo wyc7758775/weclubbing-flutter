@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
@@ -61,9 +63,24 @@ mixin ShoppingCartService {
   }
 
   ///获取购物车数量
+  ///
+  /// wzj 2021/10/28 16:26
+  ///
+  /// 参数：
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [String] - 购物车数量
+  ///
   Future<String> getCount() async {
-    final _result = await HttpControl()
-        .get<ResultInfo>(GoodsApi.shoppingCartCount, loading: false);
-    return _result?.data.toString() ?? "";
+    try {
+      final _result =
+          await ApiClient().getResult<String>(path: GoodsApi.shoppingCartCount);
+      return _result.data ?? '';
+    } on Exception catch (e) {
+      Logger().debug('getCount', error: e);
+    }
+    return '';
   }
 }
