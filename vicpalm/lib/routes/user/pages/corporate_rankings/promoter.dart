@@ -258,9 +258,9 @@ class BecomePromoter extends StatelessWidget {
                       CameraPage.normal(
                         context: context,
                         callback: (value) {
-                          _certificationController.handleOssUpload(
-                            entityList: value,
-                          );
+                          // _certificationController.handleOssUpload(
+                          //   entityList: value,
+                          // );
                         },
                       );
                     },
