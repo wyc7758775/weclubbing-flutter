@@ -1,15 +1,14 @@
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-// @GetXRouteGetPage(name: )
+@GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
   ///
 
   EsignProtocolDetails({Key? key}) : super(key: key);
-
-  ///
-  // const CorporateRanKings({Key? key}) : super(key: key);
 
   ///
   void initState() {}

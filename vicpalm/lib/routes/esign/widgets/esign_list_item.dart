@@ -1,5 +1,8 @@
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 协议列表item
@@ -13,6 +16,11 @@ class EsignListItem extends StatelessWidget {
   /// 数据
   final AgreementListItem item;
 
+  /// item点击处理
+  void itemOnPress() {
+    Get.toNamed<dynamic>(EsignPageKeys.protocolDetail);
+  }
+
   @override
   Widget build(BuildContext context) {
     final String? img = item.logoUrl;
@@ -22,76 +30,79 @@ class EsignListItem extends StatelessWidget {
         signDateStr = '有效期' + item.signDate! + '至' + item.dueDate!;
       }
     }
-    return Container(
-      alignment: Alignment.center,
-      constraints: const BoxConstraints(
-          minHeight: 74
-      ),
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        children: [
-          SizedBox(
-            height: 34,
-            width: 34,
-            child: img != null
-                ? DSImage.network(
-                    img,
-                    height: 34,
-                    width: 34,
-                  )
-                : null,
-          ),
-          const SizedBox(
-            width: 12,
-          ),
-          Expanded(
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        "${item.fileName}",
-                        style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 16),
-                      ),
-                    ),
-                  ],
-                ),
-                if (signDateStr.isNotEmpty)
-                  Column(
+    return DSTouchable(
+      onPress: itemOnPress,
+      child: Container(
+        alignment: Alignment.center,
+        constraints: const BoxConstraints(
+            minHeight: 74
+        ),
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            SizedBox(
+              height: 34,
+              width: 34,
+              child: img != null
+                  ? DSImage.network(
+                      img,
+                      height: 34,
+                      width: 34,
+                    )
+                  : null,
+            ),
+            const SizedBox(
+              width: 12,
+            ),
+            Expanded(
+              child: Column(
+                children: [
+                  Row(
                     children: [
-                      const SizedBox(
-                        height: 12,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              signDateStr,
-                              style:
-                              const TextStyle(color: Color(0xff858C96), fontSize: 11),
-                            ),
-                          ),
-                        ],
+                      Expanded(
+                        child: Text(
+                          "${item.fileName}",
+                          style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 16),
+                        ),
                       ),
                     ],
                   ),
-              ],
+                  if (signDateStr.isNotEmpty)
+                    Column(
+                      children: [
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                signDateStr,
+                                style:
+                                const TextStyle(color: Color(0xff858C96), fontSize: 11),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(
-            width: 12,
-          ),
-          Text(
-            "${item.tip}",
-            style: const TextStyle(
-              color: Color(0xff2e6dff),
-              fontSize: 11,
+            const SizedBox(
+              width: 12,
             ),
-          ),
-        ],
+            Text(
+              "${item.tip}",
+              style: const TextStyle(
+                color: Color(0xff2e6dff),
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
