@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -40,6 +41,7 @@ class VideoPlazaListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var a = 0.obs;
     final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
 
@@ -117,35 +119,31 @@ class VideoPlazaListItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis),
                         ),
                       )),
-                      TextButton(
-                        onPressed: () {},
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 5),
-                          height: 25,
-                          width: 45,
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(24)),
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                Color.fromRGBO(225, 141, 69, 1),
-                                Color.fromRGBO(225, 65, 49, 5),
-                              ],
-                            ),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              "关注",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                // fontWeight: FontWeight.w400,
+                      Obx(() {
+                        return TextButton(
+                          onPressed: () {
+                            a = 1 as RxInt;
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 5),
+                            height: 25,
+                            width: 45,
+                            decoration: const BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(24)),
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  Color.fromRGBO(225, 141, 69, 1),
+                                  Color.fromRGBO(225, 65, 49, 5),
+                                ],
                               ),
                             ),
+                            child: Center(child: Attention(a)),
                           ),
-                        ),
-                      ),
+                        );
+                      })
                     ],
                   ),
                 ),
@@ -320,6 +318,27 @@ class VideoPlazaListItem extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget Attention(RxInt a) {
+  if (a == 0) {
+    return Text(
+      "关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
+  } else
+    return Text(
+      "已关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
 }
 
 /// 商品类型
