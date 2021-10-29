@@ -9,8 +9,11 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_cou
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_bank_card_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_expire_mine_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/promote_repository.dart';
 
@@ -809,6 +812,159 @@ mixin PromoteService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getPromoterRelationMerchantList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取我推广已到期的店
+  /// 过期企业管理
+  ///
+  /// * 参数
+  ///
+  /// * [skip] 类型: [String], 必填, 从第x条开始
+  /// * [limit] 类型: [String], 必填, x条/页
+  /// * [merchantCityId] 类型: [String], 选填, 推广城市ID(默认所有城市)
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  ///
+  Future<GetExpireMineResponseData?> getExpireMine({
+    required String skip,
+    required String limit,
+    String? merchantCityId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<GetExpireMineResponseData>(
+        path: PromoteApi.getExpireMineUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "skip": skip,
+          "limit": limit,
+          "merchantCityId": merchantCityId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getExpireMine',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户团队统计信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<GetUserTeamInfoResponseData?> getUserTeamInfo({
+    required String userId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<GetUserTeamInfoResponseData>(
+        path: PromoteApi.getUserTeamInfoUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserTeamInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户的团队数量(个人代理,推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<ApiClientResult<Map<String, dynamic>>?> getUserTeamCount({
+    required String userId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+        path: PromoteApi.getUserTeamCountUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+        },
+      );
+      return _result;
+
+      // if (_result.isDataValid) {
+      //   return _result.data;
+      // }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserTeamCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户团队列表(个人代理,推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [skip] 类型: [int], 必填, 跳过多少条
+  /// * [limit] 类型: [int], 必填, 每页多少条
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  ///
+  Future<List<GetUserTeamListResponseData>?> getUserTeamList({
+    required String userId,
+    required int skip,
+    required int limit,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserTeamListResponseData>>(
+        path: PromoteApi.getUserTeamListUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "skip": skip,
+          "limit": limit,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserTeamList',
         error: error,
         stackTrace: stackTrace,
       );

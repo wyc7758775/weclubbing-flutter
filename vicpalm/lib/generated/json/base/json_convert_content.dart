@@ -307,10 +307,16 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_merchant_b
 import 'package:com_weclubbing_vicpalm/generated/json/get_merchant_bank_card_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_settlement_sum_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_expire_mine_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_expire_mine_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_manage_all_data_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_promoter_relation_merchant_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_user_team_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_user_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/qualification_and_identity_certification_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
@@ -1571,6 +1577,12 @@ class JsonConvert<T> {
       case GetSettlementSumResponseData:
         return getSettlementSumResponseDataFromJson(
             data as GetSettlementSumResponseData, json) as T;
+      case GetExpireMineResponseData:
+        return getExpireMineResponseDataFromJson(
+            data as GetExpireMineResponseData, json) as T;
+      case GetExpireMineResponseDataList:
+        return getExpireMineResponseDataListFromJson(
+            data as GetExpireMineResponseDataList, json) as T;
       case GetManageAllDataResponseEntity:
         return getManageAllDataResponseEntityFromJson(
             data as GetManageAllDataResponseEntity, json) as T;
@@ -1601,6 +1613,18 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantListResponseData:
         return getPromoterRelationMerchantListResponseDataFromJson(
             data as GetPromoterRelationMerchantListResponseData, json) as T;
+      case GetUserTeamInfoResponseData:
+        return getUserTeamInfoResponseDataFromJson(
+            data as GetUserTeamInfoResponseData, json) as T;
+      case GetUserTeamInfoResponseDataIncome:
+        return getUserTeamInfoResponseDataIncomeFromJson(
+            data as GetUserTeamInfoResponseDataIncome, json) as T;
+      case GetUserTeamInfoResponseDataMerchant:
+        return getUserTeamInfoResponseDataMerchantFromJson(
+            data as GetUserTeamInfoResponseDataMerchant, json) as T;
+      case GetUserTeamListResponseData:
+        return getUserTeamListResponseDataFromJson(
+            data as GetUserTeamListResponseData, json) as T;
       case QualificationAndIdentityCertificationEntity:
         return qualificationAndIdentityCertificationEntityFromJson(
             data as QualificationAndIdentityCertificationEntity, json) as T;
@@ -2773,6 +2797,12 @@ class JsonConvert<T> {
       case GetSettlementSumResponseData:
         return getSettlementSumResponseDataToJson(
             data as GetSettlementSumResponseData);
+      case GetExpireMineResponseData:
+        return getExpireMineResponseDataToJson(
+            data as GetExpireMineResponseData);
+      case GetExpireMineResponseDataList:
+        return getExpireMineResponseDataListToJson(
+            data as GetExpireMineResponseDataList);
       case GetManageAllDataResponseEntity:
         return getManageAllDataResponseEntityToJson(
             data as GetManageAllDataResponseEntity);
@@ -2803,6 +2833,18 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantListResponseData:
         return getPromoterRelationMerchantListResponseDataToJson(
             data as GetPromoterRelationMerchantListResponseData);
+      case GetUserTeamInfoResponseData:
+        return getUserTeamInfoResponseDataToJson(
+            data as GetUserTeamInfoResponseData);
+      case GetUserTeamInfoResponseDataIncome:
+        return getUserTeamInfoResponseDataIncomeToJson(
+            data as GetUserTeamInfoResponseDataIncome);
+      case GetUserTeamInfoResponseDataMerchant:
+        return getUserTeamInfoResponseDataMerchantToJson(
+            data as GetUserTeamInfoResponseDataMerchant);
+      case GetUserTeamListResponseData:
+        return getUserTeamListResponseDataToJson(
+            data as GetUserTeamListResponseData);
       case QualificationAndIdentityCertificationEntity:
         return qualificationAndIdentityCertificationEntityToJson(
             data as QualificationAndIdentityCertificationEntity);
@@ -4244,6 +4286,12 @@ class JsonConvert<T> {
     if (type == (GetSettlementSumResponseData).toString()) {
       return GetSettlementSumResponseData().fromJson(json);
     }
+    if (type == (GetExpireMineResponseData).toString()) {
+      return GetExpireMineResponseData().fromJson(json);
+    }
+    if (type == (GetExpireMineResponseDataList).toString()) {
+      return GetExpireMineResponseDataList().fromJson(json);
+    }
     if (type == (GetManageAllDataResponseEntity).toString()) {
       return GetManageAllDataResponseEntity().fromJson(json);
     }
@@ -4273,6 +4321,18 @@ class JsonConvert<T> {
     }
     if (type == (GetPromoterRelationMerchantListResponseData).toString()) {
       return GetPromoterRelationMerchantListResponseData().fromJson(json);
+    }
+    if (type == (GetUserTeamInfoResponseData).toString()) {
+      return GetUserTeamInfoResponseData().fromJson(json);
+    }
+    if (type == (GetUserTeamInfoResponseDataIncome).toString()) {
+      return GetUserTeamInfoResponseDataIncome().fromJson(json);
+    }
+    if (type == (GetUserTeamInfoResponseDataMerchant).toString()) {
+      return GetUserTeamInfoResponseDataMerchant().fromJson(json);
+    }
+    if (type == (GetUserTeamListResponseData).toString()) {
+      return GetUserTeamListResponseData().fromJson(json);
     }
     if (type == (QualificationAndIdentityCertificationEntity).toString()) {
       return QualificationAndIdentityCertificationEntity().fromJson(json);
@@ -6808,6 +6868,18 @@ class JsonConvert<T> {
               (e) => GetSettlementSumResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<GetExpireMineResponseData>[] is M) {
+      return data
+          .map<GetExpireMineResponseData>(
+              (e) => GetExpireMineResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetExpireMineResponseDataList>[] is M) {
+      return data
+          .map<GetExpireMineResponseDataList>(
+              (e) => GetExpireMineResponseDataList().fromJson(e))
+          .toList() as M;
+    }
     if (<GetManageAllDataResponseEntity>[] is M) {
       return data
           .map<GetManageAllDataResponseEntity>(
@@ -6866,6 +6938,30 @@ class JsonConvert<T> {
       return data
           .map<GetPromoterRelationMerchantListResponseData>(
               (e) => GetPromoterRelationMerchantListResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetUserTeamInfoResponseData>[] is M) {
+      return data
+          .map<GetUserTeamInfoResponseData>(
+              (e) => GetUserTeamInfoResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetUserTeamInfoResponseDataIncome>[] is M) {
+      return data
+          .map<GetUserTeamInfoResponseDataIncome>(
+              (e) => GetUserTeamInfoResponseDataIncome().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetUserTeamInfoResponseDataMerchant>[] is M) {
+      return data
+          .map<GetUserTeamInfoResponseDataMerchant>(
+              (e) => GetUserTeamInfoResponseDataMerchant().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetUserTeamListResponseData>[] is M) {
+      return data
+          .map<GetUserTeamListResponseData>(
+              (e) => GetUserTeamListResponseData().fromJson(e))
           .toList() as M;
     }
     if (<QualificationAndIdentityCertificationEntity>[] is M) {
