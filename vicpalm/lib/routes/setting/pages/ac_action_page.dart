@@ -85,12 +85,13 @@ class AcActionPage extends StatelessWidget with UserService {
                     width: 150,
                     height: 40,
                     child: TextField(
-                      keyboardType: TextInputType.number,
+                      keyboardType: TextInputType.phone,
                       onChanged: (String text) =>
                           {print(text), _acActionController.phoneString(text)},
                       controller: TextEditingController(
                           text: userInfo.phone.toString()),
                       enabled: true,
+                      maxLength: 11,
                       textAlign: TextAlign.left,
                       style: const TextStyle(
                         color: Colors.black, //设置字体颜色
@@ -98,6 +99,7 @@ class AcActionPage extends StatelessWidget with UserService {
                       ),
                       obscureText: false,
                       decoration: InputDecoration(
+                          counterText: "",
                           hintText: "请输入手机号",
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(5.0),
@@ -122,6 +124,7 @@ class AcActionPage extends StatelessWidget with UserService {
                     width: 150,
                     height: 40,
                     child: TextField(
+                      keyboardType: TextInputType.number,
                       onChanged: (String text) =>
                           {print(text), _acActionController.code(text)},
                       // controller:
@@ -129,6 +132,7 @@ class AcActionPage extends StatelessWidget with UserService {
                       //     text:"请输入验证码"
                       //     ),
                       enabled: true,
+                      maxLength: 6,
                       textAlign: TextAlign.left,
                       style: const TextStyle(
                         color: Colors.black, //设置字体颜色
@@ -136,6 +140,7 @@ class AcActionPage extends StatelessWidget with UserService {
                       ),
                       obscureText: false,
                       decoration: InputDecoration(
+                          counterText: "",
                           hintText: "请输入验证码",
                           border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(5.0),

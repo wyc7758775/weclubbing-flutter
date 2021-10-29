@@ -1,11 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
-
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -15,9 +16,21 @@ export 'package:com_weclubbing_vicpalm/routes/video_plaza/constants/page_keys.da
 class VideoPlazaListPageProps {
   ///
   VideoPlazaListPageProps({
+    this.fromEnterprise = false,
+    this.list = const <GetVideoPlazaListItem>[],
+    this.pageCount = 1,
     required this.data,
     required this.index,
   });
+
+  ///
+  final bool fromEnterprise;
+
+  ///
+  final List<GetVideoPlazaListItem> list;
+
+  ///
+  final int pageCount;
 
   /// 当前已请求数据列表
   final GetVideoPlazaListItem data;
@@ -38,8 +51,11 @@ class VideoPlazaListPage extends StatefulWidget {
 }
 
 class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
-    with WidgetsBindingObserver {
+    with WidgetsBindingObserver, RouteAware {
   final _controller = Get.find<VideoPlazaController>();
+
+  /// 列表播放控制器
+  late AliPlayerListController _aliPlayerListController;
 
   /// 列表控制器
   final _listController = DSListController<GetVideoPlazaListItem>();
@@ -59,6 +75,9 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
   /// 第一帧是否显示
   bool isFirstRenderShow = false;
 
+  /// 是否当前路由
+  bool get _isCurrentRoute => ModalRoute.of(context)!.isCurrent;
+
   /// 长度
   int get itemCount => _listController.itemCount;
 
@@ -67,56 +86,104 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
 
   @override
   void initState() {
-    ///
-    _listController.addAll(_controller.listController.list);
-    _listController.pageCount = _controller.listController.pageCount;
-
     super.initState();
     WidgetsBinding.instance!.addObserver(this);
     final _args = Get.arguments as VideoPlazaListPageProps;
 
     ///
+    _listController.addAll(_args.list);
+    _listController.pageCount = _args.pageCount;
+
+    ///
     currentIndex = _args.index;
     _pageController = PageController(initialPage: _args.index);
     final configMap = {'mClearFrameWhenStop': true};
-    _controller.aliPlayerListController =
-        AliPlayerListController(url: _args.data.url!);
-    _controller.aliPlayerListController!.aliPlayer.setConfig(configMap);
-    _controller.aliPlayerListController!.aliPlayer.setAutoPlay(true);
-    _controller.aliPlayerListController!.aliPlayer.setLoop(true);
-    _controller.aliPlayerListController!.aliPlayer.setPreloadCount(10);
-    _controller.aliPlayerListController!.aliPlayer.setOnRenderingStart((_) {
+    _aliPlayerListController = AliPlayerListController(
+      url: _args.data.url!,
+      enableMobileNetworkRemind: false,
+    );
+    _aliPlayerListController.aliPlayer.setConfig(configMap);
+    _aliPlayerListController.aliPlayer.setAutoPlay(true);
+    _aliPlayerListController.aliPlayer.setLoop(true);
+    _aliPlayerListController.aliPlayer.setPreloadCount(10);
+    _aliPlayerListController.aliPlayer.setOnRenderingStart((_) {
       Future.delayed(const Duration(milliseconds: 50), () {
-        isFirstRenderShow = true;
-        setState(() {});
+        setState(() {
+          isFirstRenderShow = true;
+        });
       });
     });
-    _controller.aliPlayerListController!.aliPlayer
+    _aliPlayerListController.aliPlayer
         .setOnInfo((infoCode, extraValue, extraMsg, playerId) {});
-    for (final e in _controller.listController.list) {
-      _controller.aliPlayerListController!.aliPlayer
+    for (final e in _args.list) {
+      _aliPlayerListController.aliPlayer
           .addUrlSource(url: e.url!, uid: e.id!.toString());
     }
-    _controller.aliPlayerListController!.aliPlayer
-        .moveTo(uid: _args.data.id!.toString());
+    _aliPlayerListController.aliPlayer.moveTo(uid: _args.data.id!.toString());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routerObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.inactive: // 处于这种状态的应用程序应该假设它们可能在任何时候暂停。
+
+      case AppLifecycleState.paused: // 界面不可见，后台
+
+      case AppLifecycleState.detached: // APP结束时调用
+        if (_isCurrentRoute) {
+          _aliPlayerListController.pause();
+        }
+        break;
+      case AppLifecycleState.resumed: // 从后台切换前台，界面可见
+        SchedulerBinding.instance!.addPostFrameCallback((timeStamp) {
+          if (_isCurrentRoute) {
+            _aliPlayerListController.play();
+          }
+        });
+        break;
+    }
+  }
+
+  /// 跳转到下一页
+  @override
+  void didPushNext() {
+    _aliPlayerListController.pause();
+  }
+
+  /// 跳转当前页
+  @override
+  void didPopNext() {
+    _aliPlayerListController.play();
   }
 
   @override
   void dispose() {
+    routerObserver.unsubscribe(this);
     super.dispose();
     WidgetsBinding.instance!.removeObserver(this);
     _pageController.dispose();
     _listController.dispose();
-    _controller.aliPlayerListController!.aliPlayer.clear();
-    _controller.aliPlayerListController!.dispose();
-    _controller.aliPlayerListController = null;
+    _aliPlayerListController.aliPlayer.clear();
+    _aliPlayerListController.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     const physics = PageScrollPhysics();
-    final _w = MediaQuery.of(context).size.width;
-    final _h = MediaQuery.of(context).size.height;
+    final _w = MediaQuery
+        .of(context)
+        .size
+        .width;
+    final _h = MediaQuery
+        .of(context)
+        .size
+        .height;
     return Scaffold(
       backgroundColor: Colors.black,
       body: NotificationListener(
@@ -125,14 +192,17 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
               notification is ScrollUpdateNotification) {
             final PageMetrics metrics = notification.metrics as PageMetrics;
             playerY.value = metrics.pixels -
-                currentIndex * MediaQuery.of(context).size.height;
+                currentIndex * MediaQuery
+                    .of(context)
+                    .size
+                    .height;
           } else if (notification is ScrollEndNotification) {
             playerY.value = 0.0;
             PageMetrics metrics = notification.metrics as PageMetrics;
             final _nextIndex = metrics.page!.round();
             if (currentIndex != _nextIndex && _nextIndex < itemCount) {
               currentIndex = _nextIndex;
-              moveTo();
+              _moveTo();
             }
           }
           return false;
@@ -151,7 +221,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
                     width: _w,
                     height: _h,
                     child: AliPlayer(
-                      controller: _controller.aliPlayerListController!,
+                      controller: _aliPlayerListController,
                       x: 0,
                       y: playerY.value,
                       showControlsOnInitialize: false,
@@ -169,7 +239,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
               refreshable: false,
               firstRefresh: false,
               enableCheckConnect: false,
-              requestNetworkData: _controller.getVideoPlazaListByPageIndex,
+              requestNetworkData: _requestNetworkData,
               itemBuilder: _buildItem,
             ),
           ],
@@ -180,7 +250,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
 
   Widget _buildItem(GetVideoPlazaListItem item, int index) {
     return VideoPlazaListItem(
-      aliPlayerListController: _controller.aliPlayerListController!,
+      aliPlayerListController: _aliPlayerListController,
       item: item,
       index: index,
       active: currentIndex == index,
@@ -188,12 +258,24 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
     );
   }
 
+  Future<DSListRequestNetworkResult<GetVideoPlazaListItem>> _requestNetworkData(
+      int index) async {
+    final _data = await _controller.getVideoPlazaListByPageIndex(index);
+    final _list = _data.data ?? <GetVideoPlazaListItem>[];
+    for (final e in _list) {
+      _aliPlayerListController.aliPlayer
+          .addUrlSource(url: e.url!, uid: e.id!.toString());
+    }
+    return _data;
+  }
+
   ///
-  void moveTo() async {
-    isFirstRenderShow = false;
-    setState(() {});
-    _controller.aliPlayerListController!.pause();
-    _controller.aliPlayerListController!.aliPlayer
+  void _moveTo() async {
+    setState(() {
+      isFirstRenderShow = false;
+    });
+    _aliPlayerListController.pause();
+    _aliPlayerListController.aliPlayer
         .moveTo(uid: _listController.dataAt(currentIndex)!.id!.toString());
   }
 }

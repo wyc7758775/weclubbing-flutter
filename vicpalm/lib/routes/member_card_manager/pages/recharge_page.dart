@@ -3,7 +3,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recharge_page_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -118,104 +121,17 @@ class RechargePage extends GetView<dynamic>
                     width: 10,
                   )
                 ]),
-            // DSNavBar(
-            //     title: Text("预充值",
-            //         style: TextStyle(
-            //             color: CustomTheme.naviBarTitleColor, //设置字体颜色
-            //             fontSize: CustomTheme.fontSize18,
-            //             fontFamily: CustomTheme.fontFamily //设置字体大小ß
-            //         ))),
+
             body:
                 // Expanded(
                 //
                 //   child:
                 Column(
               children: [
-                // Container(
-                //   decoration: BoxDecoration(
-                //     // color: Color(0xff2F95FB),
-                //     // 底色
-                //     // border: Border.all(
-                //     //   color: Color(0xffffffff), //边框颜色
-                //     //   width: 0, //边框宽度
-                //     // ),
-                //   ),
-                //   height: 104,
-                //   // color: Colors.white,
-                //   child: Row(
-                //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-                //     children: [
-                //       Column(
-                //         mainAxisAlignment: MainAxisAlignment.center,
-                //         children: [
-                //         Row(
-                //           crossAxisAlignment: CrossAxisAlignment.end,
-                //           children: [
-                //             Text("￥",
-                //                 style: TextStyle(
-                //                     color: Colors.white, //设置字体颜色
-                //                     fontSize: CustomTheme.fontSize14,
-                //                     fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                 )),
-                //             Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
-                //               style: TextStyle(
-                //                   color: Colors.white, //设置字体颜色
-                //                   fontSize: CustomTheme.fontSize18,
-                //                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //               ))
-                //           ],
-                //         ),
-                //           SizedBox(height: 5,),
-                //         Text("当前累计充值金额",
-                //             style: TextStyle(
-                //                 color: Colors.white, //设置字体颜色
-                //                 fontSize: CustomTheme.fontSize14,
-                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //             ))
-                //       ],),
-                //       Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
-                //       Column(
-                //         mainAxisAlignment: MainAxisAlignment.center,
-                //         children: [
-                //           Row(
-                //             crossAxisAlignment: CrossAxisAlignment.end,
-                //             children: [
-                //               Text("￥",
-                //                   style: TextStyle(
-                //                       color: Colors.white, //设置字体颜色
-                //                       fontSize: CustomTheme.fontSize14,
-                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                   )),
-                //               Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
-                //                   style: TextStyle(
-                //                       color: Colors.white, //设置字体颜色
-                //                       fontSize: CustomTheme.fontSize18,
-                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                   ))
-                //             ],
-                //           ),
-                //         SizedBox(height: 5,),
-                //         Text("当前可用预充值",
-                //             style: TextStyle(
-                //                 color: Colors.white, //设置字体颜色
-                //                 fontSize: CustomTheme.fontSize14,
-                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //             ))
-                //       ],)
-                //     ],
-                //   ),
-                // ),
 
                 Expanded(
                   child: EasyRefresh(
-                    // onRefresh: () async {
-                    //   // pageIndex = 1;
-                    //   // getDataFromService();
-                    // },
-                    // onLoad: () async {
-                    //   // pageIndex = pageIndex + 1;
-                    //   // getDataFromService();
-                    // },
+
                     child: CustomScrollView(
                       slivers: <Widget>[
                         SliverFixedExtentList(
@@ -274,10 +190,13 @@ class RechargePage extends GetView<dynamic>
                             delegate: SliverChildBuilderDelegate(Cell3,
                                 childCount: 2),
                             itemExtent: 48.0),
-                        SliverFixedExtentList(
-                            delegate: SliverChildBuilderDelegate(Cell4,
-                                childCount: bankCardList.length),
-                            itemExtent: 48.0),
+                        Obx((){return
+                          SliverFixedExtentList(
+                              delegate: SliverChildBuilderDelegate(Cell4,
+                                  childCount: _rechargePageController.bankEntityList.value.length),
+                              itemExtent: 48.0);
+
+                        }),
                         SliverToBoxAdapter(
                           child: Container(
                             padding: EdgeInsets.only(left: 16, right: 16),
@@ -317,45 +236,58 @@ class RechargePage extends GetView<dynamic>
                             // color: Colors.green,
                             child: Column(
                               children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Icon(
-                                      Icons.question_answer,
-                                      color: Color(0xff2F95FB),
-                                    ),
-                                    Text(
-                                      '我了解并同意《充值服务说明》',
-                                      style: TextStyle(
-                                          color: Color(0xff2F95FB),
-                                          fontSize: 12),
-                                    )
-                                  ],
+                                GestureDetector(
+                                  onTap: (){
+                                    Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"预充值说明"});
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: const [
+                                      Icon(
+                                        Icons.question_answer,
+                                        color: Color(0xff2F95FB),
+                                      ),
+                                      Text(
+                                        '我了解并同意《充值服务说明》',
+                                        style: TextStyle(
+                                            color: Color(0xff2F95FB),
+                                            fontSize: 12),
+                                      )
+                                    ],
+                                  ),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   height: 16,
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    if (selectedModel == null ||
-                                        selectedModel.value == null ||
-                                        selectedModel.value.code == null ||
-                                        selectedModel.value.code == "") {
-                                      _rechargePageController.rechargeOptAction(
-                                          channel: "channel_joinpay",
-                                          merchantCode:
-                                              userInfo.merchantCode.toString(),
-                                          amount: selectedPrice.value);
+                                    if (payType.value == "微信支付") {
+                                      _rechargePageController.action();
                                     } else {
-                                      _rechargePageController.rechargeOptAction(
-                                          channel: "channel_joinpay",
-                                          merchantCode:
-                                              userInfo.merchantCode.toString(),
-                                          amount: selectedPrice.value,
-                                          couponCode: (selectedModel.value
-                                                  as CouponList)
-                                              .code
-                                              .toString());
+                                      if (selectedModel == null ||
+                                          selectedModel.value == null ||
+                                          selectedModel.value.code == null ||
+                                          selectedModel.value.code == "") {
+                                        _rechargePageController
+                                            .rechargeOptAction(
+                                                channel: "channel_joinpay",
+                                                merchantCode: userInfo
+                                                    .merchantCode
+                                                    .toString(),
+                                                amount: selectedPrice.value);
+                                      } else {
+                                        _rechargePageController
+                                            .rechargeOptAction(
+                                                channel: "channel_joinpay",
+                                                merchantCode: userInfo
+                                                    .merchantCode
+                                                    .toString(),
+                                                amount: selectedPrice.value,
+                                                couponCode: (selectedModel.value
+                                                        as CouponList)
+                                                    .code
+                                                    .toString());
+                                      }
                                     }
                                   },
                                   child: Container(
@@ -373,7 +305,7 @@ class RechargePage extends GetView<dynamic>
                                       width: MediaQuery.of(context).size.width -
                                           32,
                                       height: 44,
-                                      child: Text(
+                                      child: const Text(
                                         '充值',
                                         style: TextStyle(
                                             color: Colors.white, fontSize: 16),
@@ -732,6 +664,11 @@ class RechargePage extends GetView<dynamic>
     return GestureDetector(
       onTap: () {
         if (index == 1) {
+          Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
+            if (value != null) {
+              _rechargePageController.getBankerCardListAction();
+            }
+          });
         } else {
           this.payType(cellList[index]);
         }
@@ -812,7 +749,7 @@ class RechargePage extends GetView<dynamic>
   Widget Cell4(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        this.payType(bankCardList[index]);
+        this.payType((_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString());
         // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
       },
       child: Container(
@@ -840,17 +777,20 @@ class RechargePage extends GetView<dynamic>
                       SizedBox(
                         width: 8,
                       ),
-                      DSText(
-                          data: bankCardList[index],
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style:
-                              TextStyle(color: Color(0xff37424D), fontSize: 14),
-                          textAlign: TextAlign.center),
+                      Obx((){return
+                        DSText(
+                            data: (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString(),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style:
+                            TextStyle(color: Color(0xff37424D), fontSize: 14),
+                            textAlign: TextAlign.center);
+
+                      }),
                     ],
                   ),
                   Obx(() {
-                    return this.payType.value == bankCardList[index]
+                    return this.payType.value == (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString()
                         ? Row(
                             children: [
                               Icon(

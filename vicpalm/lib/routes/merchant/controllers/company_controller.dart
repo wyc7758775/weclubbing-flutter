@@ -197,7 +197,7 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取地图周边信息
-  void getProjectMapAround({
+  Future<List<AmapPoisPois>> getProjectMapAround({
     double? lat,
     double? lng,
     String? city,
@@ -206,20 +206,16 @@ class CompanyController extends GetxController with CompanyService {
     int? limit,
     int? page,
     int? radius,
-    required RxList<AmapPoisPois> backList,
-  }) {
-    getProjectMapAroundService(
-            lat: lat,
-            lng: lng,
-            key: key,
-            limit: limit,
-            page: page,
-            type: type,
-            city: city,
-            radius: radius)
-        .then((List<AmapPoisPois> value) {
-      backList.addAll(value);
-    });
+  }) async {
+    return await getProjectMapAroundService(
+        lat: lat,
+        lng: lng,
+        key: key,
+        limit: limit,
+        page: page,
+        type: type,
+        city: city,
+        radius: radius);
   }
 
   /// 获取企业资讯

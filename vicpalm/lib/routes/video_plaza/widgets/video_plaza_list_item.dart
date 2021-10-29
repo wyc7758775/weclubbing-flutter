@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +40,7 @@ class VideoPlazaListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
 
     final _w = MediaQuery.of(context).size.width;
@@ -147,49 +149,58 @@ class VideoPlazaListItem extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  height: 45,
-                  width: 45,
-                  margin: const EdgeInsets.fromLTRB(50, 15, 0, 0),
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(30)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color.fromRGBO(225, 141, 69, 1),
-                        Color.fromRGBO(225, 65, 49, 5),
-                      ],
-                    ),
-                  ),
-                  child: TextButton(
-                    child: const Icon(
-                      Icons.corporate_fare,
-                      color: Colors.white,
-                    ),
-                    onPressed: () {
-                      Get.toNamed<dynamic>(UserPageKeys.enterpriseVideoList,
-                          arguments: item);
-                    },
-                  ),
-                ),
-                Container(
-                  height: 45,
-                  width: 45,
-                  margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(30)),
-                    //color: Colors.deepOrangeAccent,
-                  ),
-                  child: TextButton(
-                    onPressed: () {
-                      Get.back<dynamic>();
-                    },
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 30,
-                    ),
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (!_args.fromEnterprise)
+                        Container(
+                          height: 45,
+                          width: 45,
+                          margin: const EdgeInsets.fromLTRB(50, 15, 0, 0),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(30)),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.fromRGBO(225, 141, 69, 1),
+                                Color.fromRGBO(225, 65, 49, 5),
+                              ],
+                            ),
+                          ),
+                          child: TextButton(
+                            child: const Icon(
+                              Icons.corporate_fare,
+                              color: Colors.white,
+                            ),
+                            onPressed: () {
+                              Get.toNamed<dynamic>(
+                                  UserPageKeys.enterpriseVideoList,
+                                  arguments: item);
+                            },
+                          ),
+                        ),
+                      Container(
+                        height: 45,
+                        width: 45,
+                        margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(30)),
+                          //color: Colors.deepOrangeAccent,
+                        ),
+                        child: TextButton(
+                          onPressed: () {
+                            Get.back<dynamic>();
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: Colors.white,
+                            size: 30,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

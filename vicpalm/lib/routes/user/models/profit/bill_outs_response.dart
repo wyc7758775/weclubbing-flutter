@@ -11,7 +11,7 @@ class BillOutsResponse with JsonConvert<BillOutsResponse> {
   // dynamic extend;
   int? count;
   @JSONField(name: "list")
-  late List<BillOutsResponseList> xList;
+  List<BillOutsResponseList>? xList;
   int? index;
   int? limit;
   int? page;

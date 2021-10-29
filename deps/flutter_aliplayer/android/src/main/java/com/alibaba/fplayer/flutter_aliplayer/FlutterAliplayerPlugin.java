@@ -93,7 +93,7 @@ public class FlutterAliplayerPlugin extends PlatformViewFactory
             mFlutterAliPlayerMap.put(createPlayerId, flutterAliPlayer);
           } else if (1 == playerType) {
             // AliListPlayer
-            mFlutterAliListPlayer = new FlutterAliListPlayer(flutterPluginBinding);
+            mFlutterAliListPlayer = new FlutterAliListPlayer(flutterPluginBinding, createPlayerId);
             initListener(mFlutterAliListPlayer);
           }
         }

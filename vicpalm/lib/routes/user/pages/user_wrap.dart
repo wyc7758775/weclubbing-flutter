@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -519,7 +518,7 @@ class _UserWrapState extends State<UserWrap> {
           onPress: () {
             Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
           },
-          child: Image.asset(
+          child: DSImage.asset(
             'assets/images/merchant_enter_btn.png',
           ),
         ),

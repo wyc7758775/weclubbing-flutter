@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
@@ -27,16 +29,13 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   SettlementWithdrawal({Key? key}) : super(key: key);
 
   ///
-  BuildContext? context;
-
-  ///
   final easyRefreshController = EasyRefreshController();
 
   /// 提现金额
   final sum = UserPayAllSum().obs;
 
   /// 页码
-  int pageIndex = 1;
+  // int pageIndex = 1;
 
   /// 数据
   final dataList = <UnExamineInfoList>[].obs;
@@ -44,6 +43,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   /// 传入页面
   final mode = Get.arguments.toString();
 
+  /*
   /// 刷新
   Future<bool> refresh() async {
     await getData(isRefresh: true);
@@ -71,14 +71,19 @@ class SettlementWithdrawal extends GetView<ProfitController> {
     });
   }
 
+   */
+
   @override
   Widget build(BuildContext context) {
+    /*
     if (this.context == null) {
       this.context = context;
       Future.delayed(Duration.zero, () {
         getData(isRefresh: true);
       });
     }
+
+     */
     return PageWidget(
         titleLabel: "结算提现",
         backgroundColor: DSColors.white,
@@ -89,12 +94,40 @@ class SettlementWithdrawal extends GetView<ProfitController> {
               },
               child: DSText(
                 data: "提现记录",
-                style: TextStyle(color: DSColors.black9, fontSize: 12),
+                style: TextStyle(color: DSColors.black6, fontSize: 16),
               ))
         ],
         body: Column(
           children: [
             Expanded(
+              child: DSList<UnExamineInfoList>.list(
+                requestNetworkData: (int page) async {
+                  if (page == 1) {
+                    dataList.clear();
+                    controller
+                        .getUserPayAllSumForSettlement(mode: mode)
+                        .then((value) {
+                      sum(value);
+                    });
+                  }
+
+                  final result = await controller.getSettlementByPage(
+                      pageIndex: page, type: mode);
+
+                  dataList.addAll(result.xList ?? []);
+
+                  return DSListRequestNetworkResult<UnExamineInfoList>(
+                    noMore: dataList.length >= (result.count ?? 0),
+                    data: dataList,
+                  );
+                },
+                itemBuilder: (UnExamineInfoList item, int index) {
+                  return SettlementItem(
+                    info: item,
+                  );
+                },
+              ),
+              /*
               child: Obx(() {
                 return EasyRefresh(
                   onLoad: getData,
@@ -110,18 +143,20 @@ class SettlementWithdrawal extends GetView<ProfitController> {
                   ),
                 );
               }),
+
+               */
             ),
-            getSettlement(),
+            getSettlement(context),
           ],
         ));
   }
 
   /// 操作
-  Widget getSettlement() {
+  Widget getSettlement(BuildContext context) {
     return Container(
       color: DSColors.white,
       padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context!).padding.bottom,
+          bottom: MediaQueryData.fromWindow(window).padding.bottom,
           left: 12,
           right: 12,
           top: 5),
@@ -133,22 +168,20 @@ class SettlementWithdrawal extends GetView<ProfitController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data:
-                        "总计:￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
-                    style: TextStyle(color: DSColors.black9, fontSize: 10),
+                  Text(
+                    "总计:￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
+                    style: TextStyle(color: DSColors.black6, fontSize: 12),
                   ),
                   Row(
                     children: [
-                      DSText(
-                        data: "本次可提现:",
-                        style: TextStyle(color: DSColors.black6, fontSize: 10),
+                      Text(
+                        "本次可提现:",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
                       ),
-                      DSText(
-                        data:
-                            "￥${Util.getPriceInFen2yuan((sum.value.packageAmount ?? 0).toString())}",
+                      Text(
+                        "￥${Util.getPriceInFen2yuan((sum.value.packageAmount ?? 0).toString())}",
                         style: TextStyle(
-                            color: DSColors.color_FF3B30, fontSize: 10),
+                            color: DSColors.color_FF3B30, fontSize: 14),
                       ),
                     ],
                   )
@@ -159,12 +192,12 @@ class SettlementWithdrawal extends GetView<ProfitController> {
           DSTouchable(
             onPress: toWithdrawal,
             child: Container(
-              width: 75,
-              height: 35,
+              width: 120,
+              height: 44,
               decoration: BoxDecoration(
                 color: DSColors.primaryColor,
                 borderRadius: const BorderRadius.all(
-                  Radius.circular(17.5),
+                  Radius.circular(22),
                 ),
               ),
               child: Center(
@@ -219,14 +252,14 @@ class SettlementItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String image = "";
-    if (info.picture.startsWith("http")) {
+    if (info.picture.toString().startsWith("http")) {
       image = info.picture.toString();
-    } else if (info.picture.contains("illustration")) {
+    } else if (info.picture.toString().contains("illustration")) {
       final images = Commons.getGoodsImg(info.picture);
       if (images.isNotEmpty) {
         image = images[0].toString();
       }
-    } else if (info.picture.startsWith("/")) {
+    } else if (info.picture.toString().startsWith("/")) {
       final count = Env().data.apiBaseUrl.lastIndexOf("/");
       final url = Env().data.apiBaseUrl.substring(0, count);
 
@@ -239,23 +272,20 @@ class SettlementItem extends StatelessWidget {
           border: Border(bottom: BorderSide(color: DSColors.color_E5))),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(15)),
-            child: image.isEmpty
-                ? Image.asset(
-                    "assets/images/wallet/wallet_gift.png",
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.cover,
-                  )
-                : Image.network(
-                    image,
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.cover,
-                  ),
-          ),
-          const SizedBox(width: 12),
+          image.isEmpty
+              ? Image.asset(
+                  "assets/images/wallet/wallet_gift.png",
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                )
+              : DSImage.network(
+                  image,
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                ),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,8 +294,8 @@ class SettlementItem extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: DSText(
-                        data: info.title,
+                      child: Text(
+                        info.summary ?? "",
                         style: TextStyle(color: DSColors.black3, fontSize: 14),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -273,7 +303,7 @@ class SettlementItem extends StatelessWidget {
                     ),
                     DSText(
                       data: "￥${info.amountYuan}",
-                      style: TextStyle(fontSize: 18, color: DSColors.black3),
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
                     ),
                   ],
                 ),
@@ -281,14 +311,18 @@ class SettlementItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     DSText(
-                      data:
-                          DateTime.fromMillisecondsSinceEpoch(info.createdTime)
-                              .format(format: "yyyy-MM-dd HH-mm-ss"),
+                      data: DateTime.fromMillisecondsSinceEpoch(
+                              info.createdTime ?? 0)
+                          .format(format: "yyyy-MM-dd HH-mm-ss"),
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                     DSText(
                       data: info.statusName,
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: (info.status == 3 || info.status == 4)
+                              ? DSColors.black6
+                              : DSColors.color_FF3B30),
                     ),
                   ],
                 ),

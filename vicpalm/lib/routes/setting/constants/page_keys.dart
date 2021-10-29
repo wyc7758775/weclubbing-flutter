@@ -43,6 +43,9 @@ class SettingPageKeys {
   ///苹果认证页面
   static const String appleAc = '/AppleAc';
 
+  ///账户注销
+  static const String accountDelete = '/AccountDelete';
+
   ///使用协议页面
   static const String applyAgreement = '/ApplyAgreement';
 

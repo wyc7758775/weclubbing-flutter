@@ -56,4 +56,28 @@ class PromoteApi {
   /// 获取用户推广企业列表
   static String getPromoterRelationMerchantList =
       "/remote/biz/promoter/relation/user/merchant/list";
+
+  /// ***************
+  /// 过期企业
+  /// ***************
+
+  /// 获取过期企业管理
+  static String getExpireMineUrl =
+      "/remote/biz/user/merchant/query/merchant/expire/mine";
+
+  /// ***************
+  /// 代理团队
+  /// ***************
+
+  /// 获取用户团队统计信息
+  static String getUserTeamInfoUrl =
+      "/remote/biz/promoter/relation/user/team/info";
+
+  /// 获取用户的团队数量(个人推广,推广员)
+  static String getUserTeamCountUrl =
+      "/remote/biz/promoter/relation/user/team/count";
+
+  /// 获取用户团队列表(个人代理,推广员)
+  static String getUserTeamListUrl =
+      "/remote/biz/promoter/relation/user/team/list";
 }
