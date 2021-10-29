@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_en
 import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 import 'package:flutter/material.dart';
@@ -22,10 +23,10 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 export 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 
 @GetXRouteGetPage(
-    name: SysMessagePageKeys.sysMsglistPage,
-    binding: SysMessageListPageBinding)
+    name: SysMessagePageKeys.sysMsglistPage, binding: SysMessageListPageBinding)
 class SysMessageListPage extends GetView<dynamic>
     with WidgetsBindingObserver, UserService {
   // const MemberCardListPage({Key? key}) : super(key: key);
@@ -144,7 +145,7 @@ class SysMessageListPage extends GetView<dynamic>
                 },
                 child: ListView.separated(
                     padding:
-                    const EdgeInsets.only(left: 12, right: 12, top: 10),
+                        const EdgeInsets.only(left: 12, right: 12, top: 10),
                     itemCount: _memberCardListController.memberCardList.length,
                     separatorBuilder: (context, index) {
                       return Container(
@@ -169,7 +170,7 @@ class SysMessageListPage extends GetView<dynamic>
                         child: MemberCardListCell(
                           index: index,
                           model:
-                          _memberCardListController.memberCardList[index],
+                              _memberCardListController.memberCardList[index],
                         ),
                       ); //layoutCell(context,index);
                     }),
