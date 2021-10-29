@@ -243,7 +243,13 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
                     width: 8,
                   ),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () async {
+                      var clipboardData = await Clipboard.getData(
+                          Clipboard.kTextPlain); //获取粘贴板中的文本
+                      if (clipboardData != null) {
+                        print(clipboardData); //打印内容
+                      }
+                    },
                     child: Text(
                       "粘贴验证码",
                       style: TextStyle(

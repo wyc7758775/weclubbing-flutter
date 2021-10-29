@@ -35,16 +35,19 @@ class IMChatGrouosListController extends GetxController with IMService {
     return <GetImGroupsListEntityData>[];
   }
 
-  /// 分页加载消息
+  ///
   Future<DSListRequestNetworkResult<GetImGroupsListEntityData>> requestMessages(
       int _pageIndex) async {
-    // if (_pageIndex == 1) {
-    //   _startMessage = null;
-    // }
-    // final result = await getCustomerAddressList();
+    // final result = await getCustomerImGroupsList();
+
+    final _list = await getCustomerImGroupsList();
+    final _arr = <GetImGroupsListEntityData>[];
+    for (final e in _list) {
+      _arr.add(e);
+    }
     return DSListRequestNetworkResult<GetImGroupsListEntityData>(
-      data: list.toList(),
-      noMore: list.isEmpty,
+      data: _arr.toList(),
+      noMore: true,
     );
   }
 }

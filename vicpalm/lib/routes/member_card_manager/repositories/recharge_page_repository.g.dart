@@ -62,7 +62,7 @@ class _RechargePageApis implements RechargePageApis {
     final queryParameters = <String, dynamic>{};
     final _data = <String, dynamic>{};
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<ApiClientResult<dynamic>>(
+        _setStreamType<ApiClientResult<List<BankEntity>>>(
             Options(method: 'GET', headers: <String, dynamic>{}, extra: _extra)
                 .compose(_dio.options, '/remote/bankcard/list',
                     queryParameters: queryParameters, data: _data)

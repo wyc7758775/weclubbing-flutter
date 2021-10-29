@@ -1,5 +1,6 @@
 import 'package:flutter_aliplayer/flutter_aliplayer.dart';
 import 'package:flutter_aliplayer/flutter_aliplayer_factory.dart';
+import 'package:uuid/uuid.dart';
 
 import 'ali_player_controller.dart';
 
@@ -21,7 +22,9 @@ class AliPlayerListController extends AliPlayerController {
           looping: looping ?? true,
           fullScreenByDefault: fullScreenByDefault ?? false,
           enableMobileNetworkRemind: enableMobileNetworkRemind ?? true,
-          aliPlayer: FlutterAliPlayerFactory.createAliListPlayer(),
+          aliPlayer: FlutterAliPlayerFactory.createAliListPlayer(
+            playerId: playerId ?? const Uuid().v4(),
+          ),
         );
 
   /// 阿里云播放器控制器

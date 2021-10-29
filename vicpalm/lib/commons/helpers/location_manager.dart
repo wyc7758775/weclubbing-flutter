@@ -41,7 +41,7 @@ class LocationManager {
     });
   }
 
-  ///
+  /// 定位权限
   Future<bool> checkPermission() async {
     final Map<Permission, PermissionStatus> statuses = await [
       Permission.location,

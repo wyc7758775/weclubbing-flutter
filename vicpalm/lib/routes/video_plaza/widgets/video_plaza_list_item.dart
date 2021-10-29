@@ -1,7 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +41,8 @@ class VideoPlazaListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var a = 0.obs;
+    final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
 
     final _w = MediaQuery.of(context).size.width;
@@ -115,14 +119,45 @@ class VideoPlazaListItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis),
                         ),
                       )),
-                      TextButton(
-                        onPressed: () {},
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 5),
-                          height: 25,
+                      Obx(() {
+                        return TextButton(
+                          onPressed: () {
+                            a = 1 as RxInt;
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 5),
+                            height: 25,
+                            width: 45,
+                            decoration: const BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(24)),
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  Color.fromRGBO(225, 141, 69, 1),
+                                  Color.fromRGBO(225, 65, 49, 5),
+                                ],
+                              ),
+                            ),
+                            child: Center(child: Attention(a)),
+                          ),
+                        );
+                      })
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (!_args.fromEnterprise)
+                        Container(
+                          height: 45,
                           width: 45,
+                          margin: const EdgeInsets.fromLTRB(50, 15, 0, 0),
                           decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(24)),
+                            borderRadius: BorderRadius.all(Radius.circular(30)),
                             gradient: LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -132,64 +167,38 @@ class VideoPlazaListItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          child: const Center(
-                            child: Text(
-                              "关注",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                // fontWeight: FontWeight.w400,
-                              ),
+                          child: TextButton(
+                            child: const Icon(
+                              Icons.corporate_fare,
+                              color: Colors.white,
                             ),
+                            onPressed: () {
+                              Get.toNamed<dynamic>(
+                                  UserPageKeys.enterpriseVideoList,
+                                  arguments: item);
+                            },
+                          ),
+                        ),
+                      Container(
+                        height: 45,
+                        width: 45,
+                        margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(30)),
+                          //color: Colors.deepOrangeAccent,
+                        ),
+                        child: TextButton(
+                          onPressed: () {
+                            Get.back<dynamic>();
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: Colors.white,
+                            size: 30,
                           ),
                         ),
                       ),
                     ],
-                  ),
-                ),
-                Container(
-                  height: 45,
-                  width: 45,
-                  margin: const EdgeInsets.fromLTRB(50, 15, 0, 0),
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(30)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color.fromRGBO(225, 141, 69, 1),
-                        Color.fromRGBO(225, 65, 49, 5),
-                      ],
-                    ),
-                  ),
-                  child: TextButton(
-                    child: const Icon(
-                      Icons.corporate_fare,
-                      color: Colors.white,
-                    ),
-                    onPressed: () {
-                      Get.toNamed<dynamic>(UserPageKeys.enterpriseVideoList,
-                          arguments: item);
-                    },
-                  ),
-                ),
-                Container(
-                  height: 45,
-                  width: 45,
-                  margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(30)),
-                    //color: Colors.deepOrangeAccent,
-                  ),
-                  child: TextButton(
-                    onPressed: () {
-                      Get.back<dynamic>();
-                    },
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 30,
-                    ),
                   ),
                 ),
               ],
@@ -309,6 +318,27 @@ class VideoPlazaListItem extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget Attention(RxInt a) {
+  if (a == 0) {
+    return Text(
+      "关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
+  } else
+    return Text(
+      "已关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
 }
 
 /// 商品类型

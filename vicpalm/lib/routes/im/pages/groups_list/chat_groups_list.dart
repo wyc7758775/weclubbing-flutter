@@ -63,22 +63,16 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
     );
   }
 
-  Widget _placeholderBuilder(GetImGroupsListEntityData? item, int index) {
+  Widget _placeholderBuilder(GetImGroupsListEntityData item, int index) {
     return const SizedBox.shrink();
   }
 
-  Widget _itemBuilder(GetImGroupsListEntityData? item, int index) {
-    // return DSCell(
-    //   leftIconWidget: _imageLeft(item!),
-    //   titleWidget: _titleContent(item!),
-    //   onPress: () => _handlePress(item, index),
-    // );
-
+  Widget _itemBuilder(GetImGroupsListEntityData item, int index) {
     return Column(
       children: <Widget>[
         DSCell(
-          leftIconWidget: _imageLeft(item!),
-          titleWidget: _titleContent(item!),
+          leftIconWidget: _imageLeft(item),
+          titleWidget: _titleContent(item),
           onPress: () => _handlePress(item, index),
         ),
         Row(children: const <Widget>[
@@ -99,9 +93,9 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      child: item?.headimg != null
+      child: item.headimg != null
           ? DSImage.network(
-              item!.headimg!,
+              item.headimg ?? '',
               width: 48,
               height: 48,
             )
@@ -132,16 +126,16 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item!.name,
+        data: item.name ?? '',
       ),
     );
   }
 
   void _handlePress(GetImGroupsListEntityData item, int index) {
-    if (item?.id != null && item!.id != '') {
+    if (item.id != null) {
       print(item.name);
       Get.toNamed<void>(IMPageKeys.imChatDetail,
-          arguments: IMChatDetailPageProps(id: item!.id!));
+          arguments: IMChatDetailPageProps(id: item.id!));
     }
   }
 }

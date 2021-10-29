@@ -90,6 +90,7 @@ class UserCollectionController extends GetxController with UserService {
   // }
 
   ///获取收藏列表
+  ///
   Future<DSListRequestNetworkResult<MyCollectionResponseList>> getData(
       int page) async {
     final List<MyCollectionResponseList> data = [];
