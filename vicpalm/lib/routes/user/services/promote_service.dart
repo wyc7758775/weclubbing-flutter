@@ -195,7 +195,7 @@ mixin PromoteService {
   /// 获取对公银行卡
   /// * [loading] 类型: bool, 选填,  是否显示loading
   Future<GetMerchantBankCardResponseData?> getMerchantBankCard({
-    bool? loading = true,
+    bool? loading,
   }) async {
     // try {
     //   final _result = await _promoteRepository.getMerchantBankCard();

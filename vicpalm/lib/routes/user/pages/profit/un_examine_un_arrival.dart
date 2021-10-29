@@ -117,8 +117,6 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 String time = "";
                 String statusString = "";
 
-                final item = unExamineInfoList[index];
-
                 if ((item.picture ?? "").startsWith("http")) {
                   image = item.picture.toString();
                 } else if (item.picture.toString().contains("illustration")) {
@@ -162,11 +160,10 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 );
               },
               itemBuilder: (UnArrivalInfo item, int index) {
-                final item = unArrivalInfo[index];
+                // final item = unArrivalInfo[index];
                 final image = item.productUrl;
                 final title = item.summary;
-                final money = Util.getPriceInFen2yuan(
-                    unArrivalInfo[index].amount.toString());
+                final money = Util.getPriceInFen2yuan(item.amount.toString());
                 final time = DateTime.fromMillisecondsSinceEpoch(
                         (item.createdTime ?? 0).toInt())
                     .format(format: "yyyy年MM月dd日");

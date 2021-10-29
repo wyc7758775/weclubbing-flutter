@@ -289,9 +289,8 @@ class _MyProfitState extends State<MyProfit> {
 
   /// 操作
   Widget getAction() {
-    final titles = ["赚佣记录", "收支记录", "提现记录", "身份认证", "支付设置"];
+    final titles = ["收支记录", "提现记录", "身份认证", "支付设置"];
     final icons = [
-      "assets/images/my_profit/icon_commission_records.png",
       "assets/images/my_profit/icon_revenue_records.png",
       "assets/images/my_profit/icon_withdrawal_records.png",
       "assets/images/my_profit/icon_identity _authentication.png",
@@ -414,10 +413,8 @@ class _MyProfitState extends State<MyProfit> {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 1) {
-      Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
-    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
-    } else if (index == 3) {
+    } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
   }

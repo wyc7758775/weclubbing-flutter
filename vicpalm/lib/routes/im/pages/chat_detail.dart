@@ -93,6 +93,7 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
                                       reverse: true,
                                       refreshable: false,
                                       cacheable: false,
+                                      enableCheckConnect: false,
                                       frameRenderingPlaceholderBuilder:
                                           _placeholderBuilder,
                                       itemBuilder: _itemBuilder,

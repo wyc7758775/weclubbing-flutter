@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
@@ -65,40 +64,53 @@ class _LocationPickerState extends State<LocationPicker> {
   /// 地图数据
   final mapDataList = <AmapPoisPois>[].obs;
 
+  /// 列表控制器
+  final listController = DSListController<AmapPoisPois>();
+
   @override
   void initState() {
     super.initState();
 
-    if (LocationManager.locationInfo["city"] == null) {
-      locationManager.getLocation(
-          isOnce: true,
-          success: (loc) {
-            if (loc["city"] != null) {
-              city(loc["city"].toString());
-              if (_mapController != null) {
-                _mapController!.moveCamera(
-                    CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
-              }
-              initData(loc);
-            } else {
-              city(Get.find<UserController>().userInfo.cityName ?? "");
-              refresh();
-            }
-          });
-    } else {
-      city(Get.find<UserController>().userInfo.cityName ?? "");
-      refresh();
-    }
-
-    // city(Get.find<UserController>().userInfo.cityName ?? "");
-    // refresh();
+    locationManager.checkPermission().then((value) {
+      if (value) {
+        if (LocationManager.locationInfo["city"] == null) {
+          locationManager.getLocation(
+              isOnce: true,
+              success: (loc) {
+                if (loc["city"] != null) {
+                  city(loc["city"].toString());
+                  if (_mapController != null) {
+                    _mapController!.moveCamera(
+                        CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
+                  }
+                  initData(loc);
+                } else {
+                  city(Get.find<UserController>().userInfo.cityName ?? "");
+                  listController.callRefresh();
+                }
+              });
+        } else {
+          city(LocationManager.locationInfo["city"].toString());
+          initData(LocationManager.locationInfo);
+        }
+      } else {
+        city(Get.find<UserController>().userInfo.cityName ?? "");
+        listController.callRefresh();
+      }
+    });
   }
 
   void initData(Map<String, Object> loc) {
     if (loc["city"] != null) {
-      lat(loc["latitude"] as double);
-      lng(loc["longitude"] as double);
-      refresh();
+      final latitude = LocationManager.locationInfo["lat"] == null
+          ? LocationManager.locationInfo["lat"] as double
+          : 0.0;
+      final longitude = LocationManager.locationInfo["lng"] == null
+          ? LocationManager.locationInfo["lng"] as double
+          : 0.0;
+      lat(latitude);
+      lng(longitude);
+      listController.callRefresh();
     }
   }
 
@@ -135,11 +147,11 @@ class _LocationPickerState extends State<LocationPicker> {
     if (!isMove) {
       lat(cameraPosition.target.latitude);
       lng(cameraPosition.target.longitude);
-      refresh();
+      // refresh();
+      listController.callRefresh();
     } else {
       isMove = false;
     }
-    print('_onCameraMoveEnd===> ${cameraPosition.toMap()}');
   }
 
   /// 移动地图
@@ -147,10 +159,9 @@ class _LocationPickerState extends State<LocationPicker> {
     if (null == cameraPosition) {
       return;
     }
-    // isMove = true;
-    print('onCameraMove===> ${cameraPosition.toMap()}');
   }
 
+  /*
   /// 刷新
   Future<bool> refresh() async {
     await getData(refresh: true);
@@ -176,6 +187,8 @@ class _LocationPickerState extends State<LocationPicker> {
           backList: mapDataList);
     }
   }
+
+   */
 
   /// 搜索条
   Widget getSearch() {
@@ -233,7 +246,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 keyWord(value);
                 Future.delayed(const Duration(milliseconds: 1000), () {
                   if (value == keyWordController.text) {
-                    refresh();
+                    // refresh();
                   }
                 });
               },
@@ -283,7 +296,8 @@ class _LocationPickerState extends State<LocationPicker> {
                   onPress: () {
                     tabIndex(index);
                     page = 1;
-                    refresh();
+                    // refresh();
+                    listController.callRefresh();
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -316,64 +330,141 @@ class _LocationPickerState extends State<LocationPicker> {
   Widget getRecord(BuildContext context) {
     return Expanded(
         child: MediaQuery.removePadding(
-            context: context,
-            child: Obx(() {
-              return EasyRefresh(
-                onRefresh: refresh,
-                onLoad: getData,
-                child: ListView.builder(
-                  itemCount: mapDataList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = mapDataList[index];
-                    if (index == 0 && _mapController != null) {
-                      final temp = item.location.toString().split(",");
-                      Future.delayed(const Duration(milliseconds: 300), () {
-                        lat(double.parse(temp[1]));
-                        lng(double.parse(temp[0]));
-                        isMove = true;
-                        _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
-                            LatLng(lat.value, lng.value), 14));
-                      });
-                    }
-                    return DSTouchable(
-                      onPress: () {
-                        Get.back(result: item);
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(color: DSColors.color_F8),
-                          ),
-                          color: DSColors.white,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Text(
-                                  item.name ?? "",
-                                  style: TextStyle(
-                                      color: DSColors.black, fontSize: 14),
-                                ),
-                              ],
-                            ),
-                            Text(
-                              item.address ?? "",
-                              style: TextStyle(
-                                  color: DSColors.black9, fontSize: 12),
-                            )
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+      context: context,
+      child: DSList<AmapPoisPois>.list(
+        requestNetworkData: (int pageIndex) async {
+          if (page == 1) {
+            mapDataList.clear();
+          }
+          List<AmapPoisPois> result;
+          if (keyWordController.text.isNotEmpty) {
+            result = await controller.getProjectMapAround(
+                key: keyWordController.text, city: city.value);
+          } else {
+            result = await controller.getProjectMapAround(
+                lat: lat.value,
+                city: city.value,
+                lng: lng.value,
+                limit: 10,
+                key: tabIndex.value == 99 ? " " : titles[tabIndex.value]);
+          }
+
+          mapDataList.addAll(result);
+
+          return DSListRequestNetworkResult<AmapPoisPois>(
+            data: mapDataList,
+          );
+        },
+        itemBuilder: (AmapPoisPois item, int index) {
+          // final item = mapDataList[index];
+          if (index == 0 && _mapController != null) {
+            final temp = item.location.toString().split(",");
+            Future.delayed(const Duration(milliseconds: 300), () {
+              lat(double.parse(temp[1]));
+              lng(double.parse(temp[0]));
+              isMove = true;
+              _mapController!.moveCamera(
+                  CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
+            });
+          }
+          return DSTouchable(
+            onPress: () {
+              Get.back(result: item);
+            },
+            child: Container(
+              margin: const EdgeInsets.symmetric(
+                horizontal: 12,
+              ),
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(color: DSColors.color_F8),
                 ),
-              );
-            })));
+                color: DSColors.white,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        item.name ?? "",
+                        style: TextStyle(color: DSColors.black, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    item.address ?? "",
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+      /*
+            child: Obx(
+              () {
+                return EasyRefresh(
+                  onRefresh: refresh,
+                  onLoad: getData,
+                  child: ListView.builder(
+                    itemCount: mapDataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final item = mapDataList[index];
+                      if (index == 0 && _mapController != null) {
+                        final temp = item.location.toString().split(",");
+                        Future.delayed(const Duration(milliseconds: 300), () {
+                          lat(double.parse(temp[1]));
+                          lng(double.parse(temp[0]));
+                          isMove = true;
+                          _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
+                              LatLng(lat.value, lng.value), 14));
+                        });
+                      }
+                      return DSTouchable(
+                        onPress: () {
+                          Get.back(result: item);
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          decoration: BoxDecoration(
+                            border: Border(
+                              bottom: BorderSide(color: DSColors.color_F8),
+                            ),
+                            color: DSColors.white,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    item.name ?? "",
+                                    style: TextStyle(
+                                        color: DSColors.black, fontSize: 14),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                item.address ?? "",
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 12),
+                              )
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+             */
+    ));
   }
 }

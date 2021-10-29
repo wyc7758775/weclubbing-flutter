@@ -35,27 +35,12 @@ class IMChatSetPage extends GetView<dynamic> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  // Container(
-                  //   width: MediaQuery.of(context).size.width,
-                  //   height: 1,
-                  //   color: DSColors.color_E5,
-                  // ),
-                  SizedBox(
-                    height: 905,
-                    child: Row(
-                      children: [
-                        DSImage.asset(
-                          "assets/images/wallet/cardPay.png",
-                          width: 20,
-                        ),
-                        const Text("改改改改"),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.only(left: 8),
-                    child: Column(
-                      children: [],
+                  DSCell(
+                    onPress: () {},
+                    border: false,
+                    titleWidget: DSText(
+                      data: 'aaaa',
+                      style: TextStyle(color: DSColors.red, fontSize: 14),
                     ),
                   ),
                 ],

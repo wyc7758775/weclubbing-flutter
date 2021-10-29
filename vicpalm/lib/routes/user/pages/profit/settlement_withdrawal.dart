@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
@@ -25,9 +27,6 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 class SettlementWithdrawal extends GetView<ProfitController> {
   ///
   SettlementWithdrawal({Key? key}) : super(key: key);
-
-  ///
-  BuildContext? context;
 
   ///
   final easyRefreshController = EasyRefreshController();
@@ -95,7 +94,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
               },
               child: DSText(
                 data: "提现记录",
-                style: TextStyle(color: DSColors.black9, fontSize: 12),
+                style: TextStyle(color: DSColors.black6, fontSize: 16),
               ))
         ],
         body: Column(
@@ -147,17 +146,17 @@ class SettlementWithdrawal extends GetView<ProfitController> {
 
                */
             ),
-            getSettlement(),
+            getSettlement(context),
           ],
         ));
   }
 
   /// 操作
-  Widget getSettlement() {
+  Widget getSettlement(BuildContext context) {
     return Container(
       color: DSColors.white,
       padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context!).padding.bottom,
+          bottom: MediaQueryData.fromWindow(window).padding.bottom,
           left: 12,
           right: 12,
           top: 5),
@@ -169,22 +168,20 @@ class SettlementWithdrawal extends GetView<ProfitController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data:
-                        "总计:￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
-                    style: TextStyle(color: DSColors.black9, fontSize: 10),
+                  Text(
+                    "总计:￥${Util.getPriceInFen2yuan((sum.value.totalAmount ?? 0).toString())}",
+                    style: TextStyle(color: DSColors.black6, fontSize: 12),
                   ),
                   Row(
                     children: [
-                      DSText(
-                        data: "本次可提现:",
-                        style: TextStyle(color: DSColors.black6, fontSize: 10),
+                      Text(
+                        "本次可提现:",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
                       ),
-                      DSText(
-                        data:
-                            "￥${Util.getPriceInFen2yuan((sum.value.packageAmount ?? 0).toString())}",
+                      Text(
+                        "￥${Util.getPriceInFen2yuan((sum.value.packageAmount ?? 0).toString())}",
                         style: TextStyle(
-                            color: DSColors.color_FF3B30, fontSize: 10),
+                            color: DSColors.color_FF3B30, fontSize: 14),
                       ),
                     ],
                   )
@@ -195,12 +192,12 @@ class SettlementWithdrawal extends GetView<ProfitController> {
           DSTouchable(
             onPress: toWithdrawal,
             child: Container(
-              width: 75,
-              height: 35,
+              width: 120,
+              height: 44,
               decoration: BoxDecoration(
                 color: DSColors.primaryColor,
                 borderRadius: const BorderRadius.all(
-                  Radius.circular(17.5),
+                  Radius.circular(22),
                 ),
               ),
               child: Center(
@@ -275,23 +272,20 @@ class SettlementItem extends StatelessWidget {
           border: Border(bottom: BorderSide(color: DSColors.color_E5))),
       child: Row(
         children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(15)),
-            child: image.isEmpty
-                ? Image.asset(
-                    "assets/images/wallet/wallet_gift.png",
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.cover,
-                  )
-                : Image.network(
-                    image,
-                    width: 30,
-                    height: 30,
-                    fit: BoxFit.cover,
-                  ),
-          ),
-          const SizedBox(width: 12),
+          image.isEmpty
+              ? Image.asset(
+                  "assets/images/wallet/wallet_gift.png",
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                )
+              : DSImage.network(
+                  image,
+                  width: 30,
+                  height: 30,
+                  fit: BoxFit.cover,
+                ),
+          const SizedBox(width: 8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,8 +294,8 @@ class SettlementItem extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: DSText(
-                        data: info.title,
+                      child: Text(
+                        info.summary ?? "",
                         style: TextStyle(color: DSColors.black3, fontSize: 14),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -309,7 +303,7 @@ class SettlementItem extends StatelessWidget {
                     ),
                     DSText(
                       data: "￥${info.amountYuan}",
-                      style: TextStyle(fontSize: 18, color: DSColors.black3),
+                      style: TextStyle(fontSize: 14, color: DSColors.black3),
                     ),
                   ],
                 ),
@@ -324,7 +318,11 @@ class SettlementItem extends StatelessWidget {
                     ),
                     DSText(
                       data: info.statusName,
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: (info.status == 3 || info.status == 4)
+                              ? DSColors.black6
+                              : DSColors.color_FF3B30),
                     ),
                   ],
                 ),

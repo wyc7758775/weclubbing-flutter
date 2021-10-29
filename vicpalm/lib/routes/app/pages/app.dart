@@ -1,24 +1,21 @@
-import 'package:com_weclubbing_vicpalm/commons/controllers/theme_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-// import '../../../../deps/weclubbing_design/lib/controllers/theme_controller.dart';
-
 // import 'package:screen_adapter/screen_adapter.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/controllers/l10n_controller.dart';
+import 'package:com_weclubbing_vicpalm/commons/controllers/theme_controller.dart';
 
 // import 'package:com_weclubbing_vicpalm/commons/controllers/screen_controller.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x_routes/routes.dart';
 import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 // import 'package:com_weclubbing_vicpalm/commons/router/router.dart';
 
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-
 import 'package:com_weclubbing_vicpalm/widgets/screen_adapter/screen_adapter.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// app
 class App extends StatefulWidget {
@@ -92,6 +89,7 @@ class _AppState extends State<App> {
             theme: _themeController.themeData,
             navigatorObservers: [
               ...navigatorObservers,
+              routerObserver,
             ],
             builder: (BuildContext context, Widget? child) {
               final Widget _child = transitionBuilder(context, child);
