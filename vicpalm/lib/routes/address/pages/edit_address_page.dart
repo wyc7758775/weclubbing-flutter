@@ -162,6 +162,7 @@ class EditAddressPage extends StatelessWidget {
                                 "${_editAddressController.customerAddress.areaName}",
                                 style: content,
                                 overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
                               ),
                             ),
                           ],

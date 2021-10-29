@@ -16,7 +16,8 @@ export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 @GetXRouteGetPage(
     name: AddressPageKeys.receivingAddressPage, binding: AddressBinding)
 class ReceivingAddressPage extends StatelessWidget {
-  final _addressController = Get.put(AddressController());
+  ///  控制器
+  final _addressController = Get.find<AddressController>();
 
   ///
   ReceivingAddressPage({Key? key}) : super(key: key);

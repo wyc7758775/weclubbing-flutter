@@ -161,7 +161,7 @@ mixin AddressService {
     final List<DSPickerCascadeDataItem> date = <DSPickerCascadeDataItem>[];
     try {
       final _result = await ApiClient().getResult<List<City>>(
-          options: Options(receiveTimeout: 5000),
+          options: Options(receiveTimeout: 10000),
           path: AddressApi.provinceChildren,
           query: <String, String>{'pcode': '01'});
       if (_result.data != null && _result.result) {
@@ -209,5 +209,19 @@ mixin AddressService {
       e.printError();
     }
     return date;
+  }
+
+  ///  wzj 2021/9/6 15:47
+  ///  获取城市选择器三级列表
+  Future<List<City>?> getCity() async {
+    try {
+      final _result = await ApiClient().getResult<List<City>>(
+          options: Options(receiveTimeout: 10000),
+          path: AddressApi.provinceChildren,
+          query: <String, String>{'pcode': '01'});
+      return _result.data;
+    } catch (e) {
+      e.printError();
+    }
   }
 }
