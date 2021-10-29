@@ -61,7 +61,10 @@ class _UserWrapState extends State<UserWrap> {
                 )),
             actions: [_buildAction()],
             background: Stack(
-              children: [_buildTopBackgroundImage(), _buildHeader()],
+              children: [
+                _buildTopBackgroundImage(context),
+                _buildHeader(context)
+              ],
             ),
           ),
           SliverToBoxAdapter(
@@ -73,7 +76,7 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 工作台和用户信息界面的切换 头部主要区域
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     final Map<int, Widget> headerMap = {
       0: Column(
         children: [
@@ -171,30 +174,15 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 头顶的背景图
-  Widget _buildTopBackgroundImage() {
-    return Obx(() => Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+  Widget _buildTopBackgroundImage(BuildContext context) {
+    return Obx(() => SizedBox(
+          width: MediaQuery.of(context).size.width,
           height: Get.find<UserController>().isMerchantMode ? 190 : 270,
           child: DSImage.asset(
             'assets/images/user/topbg.png',
             height: Get.find<UserController>().isMerchantMode ? 190 : 270,
             fit: BoxFit.cover,
           ),
-          // decoration: BoxDecoration(
-          //   image: DecorationImage(
-          //     image: DSImage.asset(
-          //     'assets/images/becomepromoter.png',
-          //     height: 100,
-          //     fit: BoxFit.cover,
-          //   )
-          //   // NetworkImage(
-          //   //     Get.find<UserController>().isMerchantMode
-          //   //         ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
-          //   //         : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
-          //   //   ),
-          //     // fit: BoxFit.cover,
-          //   ),
-          // ))
         ));
   }
 
