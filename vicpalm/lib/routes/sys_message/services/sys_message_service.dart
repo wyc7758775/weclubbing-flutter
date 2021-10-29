@@ -1,0 +1,14 @@
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/agent_details/repositories/agent_details_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/partner_details/models/career_partner_details_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/partner_details/repositories/career_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/subbranch/repositories/subbranch_repository.dart';
+
+/// 数据层服务
+mixin SysMessageService {
+
+}
