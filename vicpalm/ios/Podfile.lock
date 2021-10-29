@@ -58,8 +58,6 @@ PODS:
     - Flutter
   - integration_test (0.0.1):
     - Flutter
-  - kraken (0.6.3):
-    - Flutter
   - libwebp (1.2.0):
     - libwebp/demux (= 1.2.0)
     - libwebp/mux (= 1.2.0)
@@ -139,7 +137,6 @@ DEPENDENCIES:
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
-  - kraken (from `.symlinks/plugins/kraken/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
   - package_info (from `.symlinks/plugins/package_info/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
@@ -211,8 +208,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/image_picker/ios"
   integration_test:
     :path: ".symlinks/plugins/integration_test/ios"
-  kraken:
-    :path: ".symlinks/plugins/kraken/ios"
   mmkv_plugin:
     :path: ".symlinks/plugins/mmkv_plugin/ios"
   package_info:
@@ -268,7 +263,6 @@ SPEC CHECKSUMS:
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
   integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
-  kraken: ef550d17711e45d169a08ea278f96c473a439844
   libwebp: e90b9c01d99205d03b6bb8f2c8c415e5a4ef66f0
   MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
@@ -296,4 +290,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: f4870d6ffd536f0f27e7144beb8484e34f67c795
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.10.2
