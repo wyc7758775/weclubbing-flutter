@@ -291,10 +291,10 @@ mixin UserService {
 
   /// 获取雷达数据
   Future<OverviewUserResponseEntity?> getOverviewByMerchantCode(
-      {String? userId}) async {
+      {String? userId, String? merchantCode}) async {
     try {
       final _result = await _userRepository.getOverview(
-          merchantCode: userInfo.merchantCode ?? '', userId: userId);
+          merchantCode: merchantCode ?? '', userId: userId);
       if (_result.isDataValid) {
         return _result.data!;
       }

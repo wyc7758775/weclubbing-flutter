@@ -45,7 +45,7 @@ class _UserWrapState extends State<UserWrap> {
   Widget build(BuildContext context) {
     _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
     _userController.getFilterMerchantList();
-    _userController.initWidgetBinding();
+    // _userController.initWidgetBinding();
     return SizeCacheWidget(
       child: DSRefresher.custom(
         onRefresh: _userController.onRefresh,
@@ -101,26 +101,48 @@ class _UserWrapState extends State<UserWrap> {
     final _safe = MediaQuery.of(context).padding.bottom;
     final Widget businessWidget = Column(
       children: [
-        _buildMyIncome(),
-        _buildMyOrder(),
-        _buildSprese(),
+        FrameSeparateWidget(
+          index: 0,
+          child: Column(
+            children: [
+              _buildMyIncome(),
+              _buildMyOrder(),
+              _buildSprese(),
 
-        _buildBranchManage(),
-        _buildSwitchMerchant(), // 切换企业
-        _buildMemberManage(),
-        _buildHelpAndMarketAndSolution(),
-        _buildCheckInBtn(),
-        _buildFooter()
+              _buildBranchManage(),
+              _buildSwitchMerchant(), // 切换企业
+            ],
+          ),
+        ),
+        FrameSeparateWidget(
+            index: 1,
+            child: Column(
+              children: [
+                _buildMemberManage(),
+                _buildHelpAndMarketAndSolution(),
+                _buildCheckInBtn(),
+                _buildFooter()
+              ],
+            )),
       ],
     );
     final Widget userWidget = Column(
       children: [
-        _buildMyIncome(),
-        _buildSprese(),
-        _buildPromoter(myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
-        _buildAccessibility(),
-        _buildCheckInBtn(),
-        _buildFooter()
+        FrameSeparateWidget(
+            index: 0,
+            child: Column(
+              children: [
+                _buildMyIncome(),
+                _buildSprese(),
+                _buildPromoter(
+                    myPromoter: _userInfo.userInfo.myPromoter), //成为推广人
+                _buildAccessibility(),
+              ],
+            )),
+        FrameSeparateWidget(
+            child: Column(
+          children: [_buildCheckInBtn(), _buildFooter()],
+        )),
       ],
     );
 
@@ -294,122 +316,111 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 我的收益
   Widget _buildMyIncome() {
-    return FrameSeparateWidget(
-      index: -1,
-      child: GridHasTitle(
-        title: '我的收益',
-        subName: '进入收益',
-        handlePressSubName: () {
-          _userGripController.handlePress('我的收益');
-        },
-        customChildren: Row(
-          children: [
-            IncomeItem(
-              contentText: _getWatting()['num'].toString(),
-              unitText: _getWatting()['unit'].toString(),
-              contansText: '可提现金额',
-            ),
-            IncomeItem(
-              contentText: _getPending()['num'].toString(),
-              unitText: _getPending()['unit'].toString(),
-              contansText: '未审核金额',
-            ),
-            const IncomeItem(
-              contentText: '1',
-              unitText: '',
-              contansText: '银行卡',
-            ),
-          ],
-        ),
+    return GridHasTitle(
+      title: '我的收益',
+      subName: '进入收益',
+      handlePressSubName: () {
+        _userGripController.handlePress('我的收益');
+      },
+      customChildren: Row(
+        children: [
+          IncomeItem(
+            contentText: _getWatting()['num'].toString(),
+            unitText: _getWatting()['unit'].toString(),
+            contansText: '可提现金额',
+          ),
+          IncomeItem(
+            contentText: _getPending()['num'].toString(),
+            unitText: _getPending()['unit'].toString(),
+            contansText: '未审核金额',
+          ),
+          const IncomeItem(
+            contentText: '1',
+            unitText: '',
+            contansText: '银行卡',
+          ),
+        ],
       ),
     );
   }
 
   /// 我的订单
   Widget _buildMyOrder() {
-    return FrameSeparateWidget(
-        index: 1,
-        child: GridHasTitle(
-          title: '我的订单',
-          subName: '全部订单',
-          columnNum: 5,
-          handlePressSubName: () {
-            _userGripController.handlePress('全部订单');
-          },
-          children: _userGripController.iconInOrder(),
-        ));
+    return GridHasTitle(
+      title: '我的订单',
+      subName: '全部订单',
+      columnNum: 5,
+      handlePressSubName: () {
+        _userGripController.handlePress('全部订单');
+      },
+      children: _userGripController.iconInOrder(),
+    );
   }
 
   /// 我的推广
   Widget _buildSprese() {
-    return FrameSeparateWidget(
-      index: 2,
-      child: GridHasTitle(
-        title: '我的推广',
-        columnNum: 3,
-        children: _userGripController.iconInSprese(),
-      ),
+    return GridHasTitle(
+      title: '我的推广',
+      columnNum: 3,
+      children: _userGripController.iconInSprese(),
     );
   }
 
   /// 分店管理
   Widget _buildBranchManage() {
-    return FrameSeparateWidget(
-      index: 3,
-      child: GridHasTitle(
-          title: '分店管理',
-          subName: '查看详情',
-          handlePressSubName: () {
-            _userGripController.handlePress('分店管理');
-          },
-          customChildren: Container(
-            padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
-            child: Column(
-              children: [
-                Row(
-                  children: const [
-                    IncomeItem(
-                        unitText: '元',
-                        column: 2,
-                        contentText: '1.74',
-                        contansText: '总营业额',
-                        align: DivAlign.left,
-                        erthWidth: 16),
-                    IncomeItem(
-                        unitText: '间',
-                        column: 2,
-                        contentText: '2',
-                        contansText: '旗下店铺',
-                        align: DivAlign.left,
-                        erthWidth: 16),
-                  ],
-                ),
-                Container(
-                  height: 16,
-                ),
-                Row(
-                  children: const [
-                    IncomeItem(
-                        unitText: '人',
-                        column: 2,
-                        contentText: '2',
-                        contansText: '本月新增客户',
-                        erthWidth: 16,
-                        align: DivAlign.left),
-                    IncomeItem(
+    return GridHasTitle(
+        title: '分店管理',
+        subName: '查看详情',
+        handlePressSubName: () {
+          _userGripController.handlePress('分店管理');
+        },
+        customChildren: Container(
+          padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
+          child: Column(
+            children: [
+              Row(
+                children: const [
+                  IncomeItem(
+                      unitText: '元',
+                      column: 2,
+                      contentText: '1.74',
+                      contansText: '总营业额',
+                      align: DivAlign.left,
+                      erthWidth: 16),
+                  IncomeItem(
                       unitText: '间',
                       column: 2,
-                      contentText: '0',
-                      contansText: '本月新增店铺',
-                      erthWidth: 16,
+                      contentText: '2',
+                      contansText: '旗下店铺',
                       align: DivAlign.left,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          )),
-    );
+                      erthWidth: 16),
+                ],
+              ),
+              Container(
+                height: 16,
+              ),
+              Row(
+                children: const [
+                  IncomeItem(
+                      unitText: '人',
+                      column: 2,
+                      contentText: '2',
+                      contansText: '本月新增客户',
+                      erthWidth: 16,
+                      align: DivAlign.left),
+                  IncomeItem(
+                    unitText: '间',
+                    column: 2,
+                    contentText: '0',
+                    contansText: '本月新增店铺',
+                    erthWidth: 16,
+                    align: DivAlign.left,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ));
   }
 
   /// 名片企业的切换
@@ -424,86 +435,75 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 人员管理
   Widget _buildMemberManage() {
-    return FrameSeparateWidget(
-      index: 5,
-      child: GridHasTitle(
-        title: '人员管理',
-        subName: '查看详情',
-        handlePressSubName: () {
-          _userGripController.handlePress('人员管理');
-        },
-        customChildren: Obx(() => Row(
-              children: [
-                IncomeItem(
-                  unitText: '人',
-                  column: 4,
-                  contentText:
-                      _userController.managementSasData.role1Count.toString(),
-                  contansText: '事业合伙人',
-                ),
-                IncomeItem(
-                  unitText: '人',
-                  column: 4,
-                  contentText:
-                      _userController.managementSasData.role0Count.toString(),
-                  contansText: '共享合伙人',
-                ),
-                IncomeItem(
-                  unitText: '人',
-                  column: 4,
-                  contentText:
-                      _userController.managementSasData.agent.toString(),
-                  contansText: '代理商',
-                ),
-                IncomeItem(
-                  unitText: '人',
-                  column: 4,
-                  contentText:
-                      _userController.customerDataInOverview.toString(),
-                  contansText: '客户',
-                ),
-              ],
-            )),
-      ),
+    return GridHasTitle(
+      title: '人员管理',
+      subName: '查看详情',
+      handlePressSubName: () {
+        _userGripController.handlePress('人员管理');
+      },
+      customChildren: Obx(() => Row(
+            children: [
+              IncomeItem(
+                unitText: '人',
+                column: 4,
+                contentText:
+                    _userController.managementSasData.role1Count.toString(),
+                contansText: '事业合伙人',
+              ),
+              IncomeItem(
+                unitText: '人',
+                column: 4,
+                contentText:
+                    _userController.managementSasData.role0Count.toString(),
+                contansText: '共享合伙人',
+              ),
+              IncomeItem(
+                unitText: '人',
+                column: 4,
+                contentText: _userController.managementSasData.agent.toString(),
+                contansText: '代理商',
+              ),
+              IncomeItem(
+                unitText: '人',
+                column: 4,
+                contentText: _userController.customerDataInOverview.toString(),
+                contansText: '客户',
+              ),
+            ],
+          )),
     );
   }
 
   /// 帮助中心、资讯广场、解决方案
   Widget _buildHelpAndMarketAndSolution() {
-    return FrameSeparateWidget(
-      index: 6,
-      child: Column(children: [
-        GridHasTitle(
-          title: '帮助中心',
-          isShowBottomBorder: false,
-          children: _userGripController.iconInHelp(),
-        ),
-        GridHasTitle(
-          title: '资讯广场',
-          isShowMarginTop: false,
-          isShowTopBorder: false,
-          isShowBottomBorder: false,
-          children: _userGripController.iconInMarket(),
-        ),
-        GridHasTitle(
-          title: '解决方案',
-          isShowMarginTop: false,
-          isShowTopBorder: false,
-          children: _userGripController.iconInSolution(),
-        )
-      ]),
-    );
+    return Column(children: [
+      GridHasTitle(
+        title: '帮助中心',
+        isShowBottomBorder: false,
+        children: _userGripController.iconInHelp(),
+      ),
+      GridHasTitle(
+        title: '资讯广场',
+        isShowMarginTop: false,
+        isShowTopBorder: false,
+        isShowBottomBorder: false,
+        children: _userGripController.iconInMarket(),
+      ),
+      GridHasTitle(
+        title: '解决方案',
+        isShowMarginTop: false,
+        isShowTopBorder: false,
+        children: _userGripController.iconInSolution(),
+      )
+    ]);
   }
 
   /// 购物环境 - 辅助功能
   Widget _buildAccessibility() {
-    return FrameSeparateWidget(
-      index: 5,
-      child: GridHasTitle(
-        title: '辅助功能',
-        columnNum: 4,
-        children: _userGripController.iconInAccessibility(),
-      ),
+    return GridHasTitle(
+      title: '辅助功能',
+      columnNum: 4,
+      children: _userGripController.iconInAccessibility(),
     );
   }
 

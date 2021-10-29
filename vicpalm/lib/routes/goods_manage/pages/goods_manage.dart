@@ -29,6 +29,7 @@ class GoodsManagePage extends GetView<dynamic> {
 
   @override
   Widget build(BuildContext context) {
+    // 从路由上面获取到的东西
     _currentPageType = Get.parameters["pageType"] ?? '商品管理';
 
     return DefaultTabController(
