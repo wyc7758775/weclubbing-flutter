@@ -98,6 +98,9 @@ class _LocationPickerState extends State<LocationPicker> {
         listController.callRefresh();
       }
     });
+
+    // city("南宁");
+    // listController.callRefresh();
   }
 
   void initData(Map<String, Object> loc) {

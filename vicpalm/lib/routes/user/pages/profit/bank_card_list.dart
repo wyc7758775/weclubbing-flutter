@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
@@ -16,6 +15,7 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 /// 银行卡列表
 @GetXRouteGetPage(name: UserPageKeys.bankCardList, binding: BankCardBinding)
 class BankCardList extends StatefulWidget {
+  ///
   const BankCardList({Key? key}) : super(key: key);
 
   @override
@@ -57,6 +57,7 @@ class _BankCardListState extends State<BankCardList> {
 
   Widget getBankCardList() {
     return DSList<BankcardEntity>.list(
+      footer: getAction(),
       listController: controller.listController,
       requestNetworkData: controller.getBankCardData,
       itemBuilder: (BankcardEntity item, int index) {
