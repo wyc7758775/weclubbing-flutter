@@ -3,6 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
