@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:flutter/foundation.dart';
 
 /// 应用环境配置类型
 class EnvData {
@@ -42,34 +41,34 @@ class Env {
 
   /// 构造
   Env._() {
-    _env = isRelease ? Env.prod : Env.dev;
+    _env = isRelease ? Env._prod : Env._dev;
   }
 
   /// 应用环境配置
   static late EnvData _env;
 
   /// 是否发布
-  static final bool isRelease = kReleaseMode;
+  static const bool isRelease = kReleaseMode;
 
   /// 是否调试
-  static final bool isDebug = !kReleaseMode;
+  static const bool isDebug = !kReleaseMode;
 
   /// 应用调试环境配置
-  static final EnvData dev = EnvData(
+  static final EnvData _dev = EnvData(
     debug: true,
     debugShowCheckedModeBanner: false,
     debugShowMaterialGrid: false,
     debugApiClient: true,
-    apiBaseUrl: Urls.developmentApiUrl,
+    apiBaseUrl: Urls.apiUrl,
   );
 
   /// 应用开发环境配置
-  static final EnvData prod = EnvData(
+  static final EnvData _prod = EnvData(
     debug: false,
     debugShowCheckedModeBanner: false,
     debugShowMaterialGrid: false,
     debugApiClient: false,
-    apiBaseUrl: Urls.releaseApiUrl,
+    apiBaseUrl: Urls.apiUrl,
   );
 
   /// 获取应用环境配置
