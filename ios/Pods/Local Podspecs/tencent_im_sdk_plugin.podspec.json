@@ -1,0 +1,39 @@
+{
+  "name": "tencent_im_sdk_plugin",
+  "version": "1.0.5",
+  "summary": "A new flutter plugin project.",
+  "description": "A new flutter plugin project.",
+  "homepage": "http://example.com",
+  "license": {
+    "file": "../LICENSE"
+  },
+  "authors": {
+    "Your Company": "email@example.com"
+  },
+  "source": {
+    "path": "."
+  },
+  "source_files": "Classes/**/*",
+  "dependencies": {
+    "Flutter": [
+
+    ],
+    "TXIMSDK_Plus_iOS": [
+      "5.4.666"
+    ],
+    "HydraAsync": [
+
+    ]
+  },
+  "platforms": {
+    "ios": "9.0"
+  },
+  "pod_target_xcconfig": {
+    "DEFINES_MODULE": "YES",
+    "VALID_ARCHS[sdk=iphonesimulator*]": "x86_64"
+  },
+  "swift_versions": "5.0",
+  "vendored_frameworks": "**/*.framework",
+  "static_framework": true,
+  "swift_version": "5.0"
+}
