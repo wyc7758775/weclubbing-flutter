@@ -1,6 +1,5 @@
-import 'package:flutter/foundation.dart';
-
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:flutter/foundation.dart';
 
 /// 应用环境配置类型
 class EnvData {
@@ -60,7 +59,7 @@ class Env {
     debugShowCheckedModeBanner: false,
     debugShowMaterialGrid: false,
     debugApiClient: true,
-    apiBaseUrl: Urls.developmentApiUrl,
+    apiBaseUrl: Urls.apiUrl,
   );
 
   /// 应用开发环境配置
@@ -69,7 +68,7 @@ class Env {
     debugShowCheckedModeBanner: false,
     debugShowMaterialGrid: false,
     debugApiClient: false,
-    apiBaseUrl: Urls.releaseApiUrl,
+    apiBaseUrl: Urls.apiUrl,
   );
 
   /// 获取应用环境配置
