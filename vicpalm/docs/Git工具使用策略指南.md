@@ -35,7 +35,7 @@ git pull origin master
 ## 3. 分支的创建和使用
 
 ```zsh
-gut branch dev // 创建分支dev
+git branch dev // 创建分支dev
 git checkout dev // 切换到dev分支，此时当前处于的分支一般来说可以从编辑器右下角中看出来
 ```
 
