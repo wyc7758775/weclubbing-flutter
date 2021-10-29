@@ -15,7 +15,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 class VideoPlazaListItem extends StatelessWidget {
   ///
-  const VideoPlazaListItem({
+  VideoPlazaListItem({
     Key? key,
     required this.aliPlayerListController,
     required this.item,
@@ -39,9 +39,10 @@ class VideoPlazaListItem extends StatelessWidget {
   /// 第一帧是否显示
   final bool isFirstRenderShow;
 
+  final a = 0.obs;
+
   @override
   Widget build(BuildContext context) {
-    var a = 0.obs;
     final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
 
@@ -122,7 +123,7 @@ class VideoPlazaListItem extends StatelessWidget {
                       Obx(() {
                         return TextButton(
                           onPressed: () {
-                            a = 1 as RxInt;
+                            a(1);
                           },
                           child: Container(
                             margin: const EdgeInsets.only(right: 5),
@@ -140,7 +141,7 @@ class VideoPlazaListItem extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            child: Center(child: Attention(a)),
+                            child: Center(child: Attention(a.value)),
                           ),
                         );
                       })
@@ -204,9 +205,8 @@ class VideoPlazaListItem extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(
-            bottom: 50,
-            left: 10,
+          Container(
+            margin: EdgeInsets.fromLTRB(0, 690, 0, 12),
             child: TextButton(
               onPressed: () {
                 Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
@@ -320,7 +320,7 @@ class VideoPlazaListItem extends StatelessWidget {
   }
 }
 
-Widget Attention(RxInt a) {
+Widget Attention(int a) {
   if (a == 0) {
     return Text(
       "关注",

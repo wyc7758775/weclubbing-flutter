@@ -16,7 +16,7 @@ class MemberCardDetailsCell extends StatelessWidget {
       // onTap: (){this.onTapItem(title);},
       // child:
       Container(
-        // color: Colors.white,
+        color: Colors.white,
         width: MediaQuery.of(context).size.width-24,
         height: 48,
         child: buildCommontCell(context,this.title)
