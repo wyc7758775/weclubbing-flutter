@@ -11,6 +11,8 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
+
 
 @GetXRouteGetPage(name: SettingPageKeys.payPswSet,binding: PayPswChangePageBinding)
 class PayPswSettingPage extends GetView<dynamic> {
