@@ -3,7 +3,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
+
 @GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
+
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
   ///
@@ -23,7 +26,7 @@ class EsignProtocolDetails extends StatelessWidget {
     return PageWidget(
       titleLabel: "协议详情",
       body: SingleChildScrollView(
-        child: Column(children: [
+        child: Stack(children: [
           Column(
             children: [
               Center(
@@ -90,14 +93,14 @@ class EsignProtocolDetails extends StatelessWidget {
                 255,
               ),
             ),
-            margin: const EdgeInsets.only(bottom: 16),
+            margin: const EdgeInsets.fromLTRB(16, 500, 16, 0),
             height: 44,
             width: 343,
             child: const Center(
                 child: Text(
-              "签约",
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            )),
+                  "签约",
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                )),
           ),
         ]),
       ),

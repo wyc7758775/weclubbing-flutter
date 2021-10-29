@@ -216,7 +216,7 @@ class AccountDeletePage extends GetView<dynamic> with UserService {
                                         },
                                         textAlignVertical: TextAlignVertical.center,
                                         // key: tfKey ,
-                                        maxLength:index==0?11:index==1?6:30,
+                                        maxLength:index==0?11:index==1?6:20,
                                         keyboardType:index<=1?TextInputType.phone:TextInputType.emailAddress ,
                                         decoration: InputDecoration(
                                             counterText: "",

@@ -15,8 +15,8 @@ import 'package:flutter/foundation.dart';
 class SysMessageListController extends GetxController with SysMessageService  {
 
 
-  final subbranchList = <SubbranchListList>[].obs;
-  final searchSubbranchList = <SubbranchListList>[].obs;
+  // final subbranchList = <SubbranchListList>[].obs;
+  // final searchSubbranchList = <SubbranchListList>[].obs;
 
   /// 构造
   SysMessageListController();

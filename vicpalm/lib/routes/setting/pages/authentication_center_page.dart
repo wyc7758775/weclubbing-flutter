@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,7 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 @GetXRouteGetPage(
     name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
-class AuthenticationCenterPage extends GetView<dynamic> with SignService {
+class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserService {
   /// 设置控制器
   final _authenticCenterController = Get.find<AuthenticCenterController>();
 
@@ -200,13 +201,15 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService {
                                                                 ? "审核不通过"
                                                                 : "去认证")))
                                                     : (index == 2
-                                                        ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
-                                                            ? "已认证"
-                                                            : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
-                                                                ? "审核中"
-                                                                : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
-                                                                    ? "审核不通过"
-                                                                    : "去认证")))
+                                                        ?
+                                            // ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
+                                            //                 ? "已认证"
+                                            //                 : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
+                                            //                     ? "审核中"
+                                            //                     : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
+                                            //                         ? "审核不通过"
+                                            //                         : "去认证")))
+                                            userInfo.unionid != null && userInfo.unionid!.length > 0 ? "已认证":"未认证"
                                                         : (index == 3
                                                             ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
                                                                 ? "已认证"

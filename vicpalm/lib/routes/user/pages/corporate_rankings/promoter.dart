@@ -1,28 +1,29 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/real_name_ac_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 @GetXRouteGetPage(
   name: UserPageKeys.promoter,
-  binding: CertificationBinding,
+  binding: RealnameACBinding,
 )
 
 ///
 class BecomePromoter extends StatelessWidget {
   ///
   /// 控制器
-  final _certificationController = Get.find<CertificationController>();
+  final _realNameACController = Get.find<RealNameACController>();
 
   BecomePromoter({Key? key}) : super(key: key);
 
@@ -246,29 +247,7 @@ class BecomePromoter extends StatelessWidget {
                     ),
                   ],
                 ),
-                Container(
-                  width: 221,
-                  height: 135,
-                  margin: EdgeInsets.only(top: 12),
-                  decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      color: Color.fromRGBO(248, 248, 248, 1)),
-                  child: DSTouchable(
-                    onPress: () {
-                      CameraPage.normal(
-                        context: context,
-                        callback: (value) {
-                          // _certificationController.handleOssUpload(
-                          //   entityList: value,
-                          // );
-                        },
-                      );
-                    },
-                    child: DSImage.asset(
-                      'assets/images/icon_positive@2x.png',
-                    ),
-                  ),
-                ),
+                sfz(1),
                 Row(
                   children: [
                     Container(
@@ -280,17 +259,7 @@ class BecomePromoter extends StatelessWidget {
                     ),
                   ],
                 ),
-                Container(
-                  width: 221,
-                  height: 135,
-                  margin: EdgeInsets.only(top: 12),
-                  decoration: const BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      color: Color.fromRGBO(248, 248, 248, 1)),
-                  child: DSImage.asset(
-                    'assets/images/icon_back@2x.png',
-                  ),
-                ),
+                sfz(0),
               ],
             ),
           ),
@@ -316,5 +285,38 @@ class BecomePromoter extends StatelessWidget {
         ]),
       ),
     );
+  }
+
+  Widget sfz(int index) {
+    return Container(
+        width: 221,
+        height: 135,
+        margin: EdgeInsets.only(top: 12),
+        decoration: const BoxDecoration(
+            borderRadius: BorderRadius.all(Radius.circular(8)),
+            color: Color.fromRGBO(248, 248, 248, 1)),
+        child: Obx(() {
+          return index == 0
+              ? ((_realNameACController.imageF.value != null &&
+                      _realNameACController.imageF.value.id != "0")
+                  ? Image(
+                      image: AssetEntityImageProvider(
+                          _realNameACController.imageF.value,
+                          isOriginal: false),
+                      fit: BoxFit.contain)
+                  : DSImage.asset(
+                      'assets/images/icon_back@2x.png',
+                    ))
+              : ((_realNameACController.imageZ.value != null &&
+                      _realNameACController.imageZ.value.id != "0")
+                  ? Image(
+                      image: AssetEntityImageProvider(
+                          _realNameACController.imageZ.value,
+                          isOriginal: false),
+                      fit: BoxFit.contain)
+                  : DSImage.asset(
+                      'assets/images/icon_positive@2x.png',
+                    ));
+        }));
   }
 }
