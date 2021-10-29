@@ -173,18 +173,29 @@ class _UserWrapState extends State<UserWrap> {
   /// 头顶的背景图
   Widget _buildTopBackgroundImage() {
     return Obx(() => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        height: Get.find<UserController>().isMerchantMode ? 190 : 270,
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: NetworkImage(
-              Get.find<UserController>().isMerchantMode
-                  ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
-                  : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
-            ),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          height: Get.find<UserController>().isMerchantMode ? 190 : 270,
+          child: DSImage.asset(
+            'assets/images/user/topbg.png',
+            height: Get.find<UserController>().isMerchantMode ? 190 : 270,
             fit: BoxFit.cover,
           ),
-        )));
+          // decoration: BoxDecoration(
+          //   image: DecorationImage(
+          //     image: DSImage.asset(
+          //     'assets/images/becomepromoter.png',
+          //     height: 100,
+          //     fit: BoxFit.cover,
+          //   )
+          //   // NetworkImage(
+          //   //     Get.find<UserController>().isMerchantMode
+          //   //         ? 'https://img0.baidu.com/it/u=2986114791,2667770254&fm=26&fmt=auto&gp=0.jpg'
+          //   //         : 'https://mmbiz.qpic.cn/mmbiz_jpg/FQr9XGdo463ryvHIkickKsUpybqXyTKvEjrMGFyjVCUhstdHLicWttLKLL5EIvzoMXURlJicJjMMKtKoEXSicRXk3Q/640?wx_fmt=jpeg&tp=webp&wxfrom=5&wx_lazy=1&wx_co=1',
+          //   //   ),
+          //     // fit: BoxFit.cover,
+          //   ),
+          // ))
+        ));
   }
 
   /// 用户/企业信息
