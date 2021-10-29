@@ -109,6 +109,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.d
 import 'package:com_weclubbing_vicpalm/generated/json/goods_source_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/goods_source_square_repository_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/goods_vip_counpons_response_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/params_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
@@ -743,6 +745,9 @@ class JsonConvert<T> {
         return goodsSourceSquareRepositoryDataListAttachSpecListFromJson(
                 data as GoodsSourceSquareRepositoryDataListAttachSpecList, json)
             as T;
+      case GoodsVipCounponsResponseEntityEntity:
+        return goodsVipCounponsResponseEntityEntityFromJson(
+            data as GoodsVipCounponsResponseEntityEntity, json) as T;
       case ParamsEntity:
         return paramsEntityFromJson(data as ParamsEntity, json) as T;
       case ShoppingCartEntity:
@@ -2062,6 +2067,9 @@ class JsonConvert<T> {
       case GoodsSourceSquareRepositoryDataListAttachSpecList:
         return goodsSourceSquareRepositoryDataListAttachSpecListToJson(
             data as GoodsSourceSquareRepositoryDataListAttachSpecList);
+      case GoodsVipCounponsResponseEntityEntity:
+        return goodsVipCounponsResponseEntityEntityToJson(
+            data as GoodsVipCounponsResponseEntityEntity);
       case ParamsEntity:
         return paramsEntityToJson(data as ParamsEntity);
       case ShoppingCartEntity:
@@ -3351,6 +3359,9 @@ class JsonConvert<T> {
     if (type ==
         (GoodsSourceSquareRepositoryDataListAttachSpecList).toString()) {
       return GoodsSourceSquareRepositoryDataListAttachSpecList().fromJson(json);
+    }
+    if (type == (GoodsVipCounponsResponseEntityEntity).toString()) {
+      return GoodsVipCounponsResponseEntityEntity().fromJson(json);
     }
     if (type == (ParamsEntity).toString()) {
       return ParamsEntity().fromJson(json);
@@ -5210,6 +5221,12 @@ class JsonConvert<T> {
       return data
           .map<GoodsSourceSquareRepositoryDataListAttachSpecList>((e) =>
               GoodsSourceSquareRepositoryDataListAttachSpecList().fromJson(e))
+          .toList() as M;
+    }
+    if (<GoodsVipCounponsResponseEntityEntity>[] is M) {
+      return data
+          .map<GoodsVipCounponsResponseEntityEntity>(
+              (e) => GoodsVipCounponsResponseEntityEntity().fromJson(e))
           .toList() as M;
     }
     if (<ParamsEntity>[] is M) {

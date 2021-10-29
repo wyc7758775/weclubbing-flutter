@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
@@ -154,7 +156,7 @@ class SettlementWithdrawal extends GetView<ProfitController> {
     return Container(
       color: DSColors.white,
       padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom,
+          bottom: MediaQueryData.fromWindow(window).padding.bottom,
           left: 12,
           right: 12,
           top: 5),
