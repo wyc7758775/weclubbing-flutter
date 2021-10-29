@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 
 import 'package:flutter/material.dart';
@@ -13,12 +14,17 @@ import 'package:weclubbing_design/widgets/loader/loader.dart';
 import 'package:weclubbing_design/widgets/popover/popover.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 export 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
+<<<<<<< HEAD
 export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+=======
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
+>>>>>>> 587d07641ee18935b3443502b10be4c457993eae
 
 @GetXRouteGetPage(
-    name: SysMessagePageKeys.sysMsglistPage,
-    binding: SysMessageListPageBinding)
+    name: SysMessagePageKeys.sysMsglistPage, binding: SysMessageListPageBinding)
 class SysMessageListPage extends GetView<dynamic>
     with WidgetsBindingObserver, UserService {
   final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
@@ -308,6 +314,7 @@ class SysMessageListPage extends GetView<dynamic>
                           // await _promoteController.incomeRequest();
                           return const DSLoaderEvent.done();
                         },
+<<<<<<< HEAD
                         onRefresh: () async {
 
                         },
@@ -331,6 +338,76 @@ class SysMessageListPage extends GetView<dynamic>
                               // }
 
                               // mapDataList.addAll(result);
+=======
+                        // key: tfKey ,
+                        // maxLength:12,
+                        textAlignVertical: TextAlignVertical.center,
+                        decoration: const InputDecoration(
+                            hintText: "搜索公司名寻找会员卡",
+                            counterText: "",
+                            // border: OutlineInputBorder(
+                            //     borderRadius:
+                            //         BorderRadius.circular(5.0),
+                            //     borderSide:  BorderSide()),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.transparent),
+                            ),
+                            focusedBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: Colors.transparent),
+                            )),
+                      ),
+                    )),
+              ],
+            ),
+            body: Obx(() {
+              return EasyRefresh(
+                onRefresh: () async {
+                  pageIndex = 1;
+                  getDataFromService();
+                },
+                onLoad: () async {
+                  pageIndex = pageIndex + 1;
+                  getDataFromService();
+                },
+                child: ListView.separated(
+                    padding:
+                        const EdgeInsets.only(left: 12, right: 12, top: 10),
+                    itemCount: _memberCardListController.memberCardList.length,
+                    separatorBuilder: (context, index) {
+                      return Container(
+                        // color: const Color(0xfff5f5f5),
+                        height: 10,
+                      );
+                    },
+                    itemBuilder: (context, index) {
+                      // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                      // if (index == list.length - 1 && list.length < 100) {
+                      //   _getMoreData(index);
+                      // }
+
+                      return GestureDetector(
+                        onTap: () {
+//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+                          Get.toNamed<dynamic>(
+                              MemberCardManagerKeys.memberCardDetailsManager,
+                              arguments: _memberCardListController
+                                  .memberCardList[index]);
+                        },
+                        child: MemberCardListCell(
+                          index: index,
+                          model:
+                              _memberCardListController.memberCardList[index],
+                        ),
+                      ); //layoutCell(context,index);
+                    }),
+              );
+            }),
+          )),
+    );
+
+    // );
+  }
+>>>>>>> 587d07641ee18935b3443502b10be4c457993eae
 
                               return DSListRequestNetworkResult<dynamic>(
                                 data: result,

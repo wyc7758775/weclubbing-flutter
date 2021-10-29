@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -14,7 +15,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 ///
 class VideoPlazaListItem extends StatelessWidget {
   ///
-  const VideoPlazaListItem({
+  VideoPlazaListItem({
     Key? key,
     required this.aliPlayerListController,
     required this.item,
@@ -37,6 +38,8 @@ class VideoPlazaListItem extends StatelessWidget {
 
   /// 第一帧是否显示
   final bool isFirstRenderShow;
+
+  final a = 0.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -117,35 +120,31 @@ class VideoPlazaListItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis),
                         ),
                       )),
-                      TextButton(
-                        onPressed: () {},
-                        child: Container(
-                          margin: const EdgeInsets.only(right: 5),
-                          height: 25,
-                          width: 45,
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(24)),
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                Color.fromRGBO(225, 141, 69, 1),
-                                Color.fromRGBO(225, 65, 49, 5),
-                              ],
-                            ),
-                          ),
-                          child: const Center(
-                            child: Text(
-                              "关注",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                                // fontWeight: FontWeight.w400,
+                      Obx(() {
+                        return TextButton(
+                          onPressed: () {
+                            a(1);
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 5),
+                            height: 25,
+                            width: 45,
+                            decoration: const BoxDecoration(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(24)),
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [
+                                  Color.fromRGBO(225, 141, 69, 1),
+                                  Color.fromRGBO(225, 65, 49, 5),
+                                ],
                               ),
                             ),
+                            child: Center(child: Attention(a.value)),
                           ),
-                        ),
-                      ),
+                        );
+                      })
                     ],
                   ),
                 ),
@@ -206,9 +205,8 @@ class VideoPlazaListItem extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(
-            bottom: 50,
-            left: 10,
+          Container(
+            margin: EdgeInsets.fromLTRB(0, 690, 0, 12),
             child: TextButton(
               onPressed: () {
                 Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
@@ -320,6 +318,27 @@ class VideoPlazaListItem extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget Attention(int a) {
+  if (a == 0) {
+    return Text(
+      "关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
+  } else
+    return Text(
+      "已关注",
+      style: TextStyle(
+        color: Colors.white,
+        fontSize: 10,
+        // fontWeight: FontWeight.w400,
+      ),
+    );
 }
 
 /// 商品类型
