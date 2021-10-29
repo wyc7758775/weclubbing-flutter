@@ -168,11 +168,8 @@ class EditAddressPage extends StatelessWidget {
                         ),
                       )),
                 ),
-                DSTouchable(
-                  onPress: locationPicker,
-                  child: DSImage.asset('assets/images/icon_forward@3x.png',
-                      width: 16, height: 16),
-                ),
+                DSImage.asset('assets/images/icon_forward@3x.png',
+                    width: 16, height: 16),
                 const SizedBox(width: 16),
               ],
             ),
