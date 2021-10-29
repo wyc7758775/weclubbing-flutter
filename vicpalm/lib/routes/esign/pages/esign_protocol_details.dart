@@ -26,7 +26,7 @@ class EsignProtocolDetails extends StatelessWidget {
     return PageWidget(
       titleLabel: "协议详情",
       body: SingleChildScrollView(
-        child: Column(children: [
+        child: Stack(children: [
           Column(
             children: [
               Center(
@@ -93,7 +93,7 @@ class EsignProtocolDetails extends StatelessWidget {
                 255,
               ),
             ),
-            margin: const EdgeInsets.only(bottom: 16),
+            margin: const EdgeInsets.fromLTRB(16, 500, 16, 0),
             height: 44,
             width: 343,
             child: const Center(
