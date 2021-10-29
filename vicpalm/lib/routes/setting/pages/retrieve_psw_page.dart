@@ -249,7 +249,7 @@ class RetrievePswPage extends GetView<dynamic> with UserService{
                                             index==1?codeShow.value:!_retrievePswController
                                                 .passwordVisible
                                                 .value,
-                                            maxLength:index==1?6:30,
+                                            maxLength:index==1?6:20,
 
                                               // obscureText: index==0?false:_retrievePswController.passwordVisible.value,
                                               decoration: InputDecoration(

@@ -32,6 +32,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	if (json['rebateEventProducts'] != null) {
 		data.rebateEventProducts = (json['rebateEventProducts'] as List).map((v) => GetGoodsInfoResponseDataRebateEventProducts().fromJson(v)).toList();
 	}
+	if (json['areaName'] != null) {
+		data.areaName = json['areaName'].toString();
+	}
 	if (json['draft'] != null) {
 		data.draft = json['draft'] is String
 				? int.tryParse(json['draft'])
@@ -99,11 +102,26 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 				? int.tryParse(json['version'])
 				: json['version'].toInt();
 	}
+	if (json['linkman'] != null) {
+		data.linkman = json['linkman'].toString();
+	}
 	if (json['tags'] != null) {
 		data.tags = (json['tags'] as List).map((v) => v.toString()).toList().cast<String>();
 	}
+	if (json['areaCode'] != null) {
+		data.areaCode = json['areaCode'].toString();
+	}
+	if (json['phone'] != null) {
+		data.phone = json['phone'].toString();
+	}
 	if (json['typeCodeEnum'] != null) {
 		data.typeCodeEnum = json['typeCodeEnum'].toString();
+	}
+	if (json['provinceName'] != null) {
+		data.provinceName = json['provinceName'].toString();
+	}
+	if (json['productTypeCode'] != null) {
+		data.productTypeCode = json['productTypeCode'].toString();
 	}
 	if (json['status'] != null) {
 		data.status = json['status'] is String
@@ -118,6 +136,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	}
 	if (json['statusStr'] != null) {
 		data.statusStr = json['statusStr'].toString();
+	}
+	if (json['cityCode'] != null) {
+		data.cityCode = json['cityCode'].toString();
 	}
 	if (json['discountPrice'] != null) {
 		data.discountPrice = json['discountPrice'] is String
@@ -142,6 +163,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	}
 	if (json['favoritesUserId'] != null) {
 		data.favoritesUserId = json['favoritesUserId'].toString();
+	}
+	if (json['cityName'] != null) {
+		data.cityName = json['cityName'].toString();
 	}
 	if (json['rebateEventCode'] != null) {
 		data.rebateEventCode = json['rebateEventCode'].toString();
@@ -183,6 +207,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	}
 	if (json['introduce'] != null) {
 		data.introduce = json['introduce'].toString();
+	}
+	if (json['provinceCode'] != null) {
+		data.provinceCode = json['provinceCode'].toString();
 	}
 	if (json['eventSales'] != null) {
 		data.eventSales = GetGoodsInfoResponseDataRebateEventSales().fromJson(json['eventSales']);
@@ -240,6 +267,7 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['isTimeoutReaded'] = entity.isTimeoutReaded;
 	data['isDraftReaded'] = entity.isDraftReaded;
 	data['rebateEventProducts'] =  entity.rebateEventProducts?.map((v) => v.toJson())?.toList();
+	data['areaName'] = entity.areaName;
 	data['draft'] = entity.draft;
 	data['createdTime'] = entity.createdTime;
 	data['isFavorites'] = entity.isFavorites;
@@ -257,18 +285,25 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['chargeEnum'] = entity.chargeEnum;
 	data['sort'] = entity.sort;
 	data['version'] = entity.version;
+	data['linkman'] = entity.linkman;
 	data['tags'] = entity.tags;
+	data['areaCode'] = entity.areaCode;
+	data['phone'] = entity.phone;
 	data['typeCodeEnum'] = entity.typeCodeEnum;
+	data['provinceName'] = entity.provinceName;
+	data['productTypeCode'] = entity.productTypeCode;
 	data['status'] = entity.status;
 	data['storeCode'] = entity.storeCode;
 	data['code'] = entity.code;
 	data['statusStr'] = entity.statusStr;
+	data['cityCode'] = entity.cityCode;
 	data['discountPrice'] = entity.discountPrice;
 	data['description'] = entity.description;
 	data['title'] = entity.title;
 	data['total'] = entity.total;
 	data['attendNum'] = entity.attendNum;
 	data['favoritesUserId'] = entity.favoritesUserId;
+	data['cityName'] = entity.cityName;
 	data['rebateEventCode'] = entity.rebateEventCode;
 	data['isVipStore'] = entity.isVipStore;
 	data['startTime'] = entity.startTime;
@@ -280,6 +315,7 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['createdUserId'] = entity.createdUserId;
 	data['addressTypeEnum'] = entity.addressTypeEnum;
 	data['introduce'] = entity.introduce;
+	data['provinceCode'] = entity.provinceCode;
 	data['eventSales'] = entity.eventSales?.toJson();
 	data['tagName'] = entity.tagName;
 	data['url'] = entity.url;
@@ -510,6 +546,9 @@ getGoodsInfoResponseDataOnshelfOnshelfSkusFromJson(GetGoodsInfoResponseDataOnshe
 	if (json['properties'] != null) {
 		data.properties = json['properties'].toString();
 	}
+	if (json['skuProperties'] != null) {
+		data.skuProperties = json['skuProperties'].toString();
+	}
 	if (json['status'] != null) {
 		data.status = json['status'] is String
 				? int.tryParse(json['status'])
@@ -538,6 +577,7 @@ Map<String, dynamic> getGoodsInfoResponseDataOnshelfOnshelfSkusToJson(GetGoodsIn
 	data['id'] = entity.id;
 	data['priceYuan'] = entity.priceYuan;
 	data['properties'] = entity.properties;
+	data['skuProperties'] = entity.skuProperties;
 	data['status'] = entity.status;
 	data['storeCode'] = entity.storeCode;
 	return data;
@@ -1337,6 +1377,9 @@ getGoodsInfoResponseDataProductSkusFromJson(GetGoodsInfoResponseDataProductSkus 
 	if (json['properties'] != null) {
 		data.properties = json['properties'].toString();
 	}
+	if (json['skuProperties'] != null) {
+		data.skuProperties = json['skuProperties'].toString();
+	}
 	if (json['status'] != null) {
 		data.status = json['status'] is String
 				? int.tryParse(json['status'])
@@ -1363,6 +1406,7 @@ Map<String, dynamic> getGoodsInfoResponseDataProductSkusToJson(GetGoodsInfoRespo
 	data['priceYuan'] = entity.priceYuan;
 	data['stock'] = entity.stock;
 	data['properties'] = entity.properties;
+	data['skuProperties'] = entity.skuProperties;
 	data['status'] = entity.status;
 	return data;
 }
