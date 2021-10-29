@@ -540,13 +540,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.36.4"
-  fl_umeng:
-    dependency: "direct main"
-    description:
-      name: fl_umeng
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.1.9"
   flustars:
     dependency: transitive
     description:

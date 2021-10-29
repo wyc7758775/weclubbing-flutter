@@ -28,7 +28,6 @@ dependencies:
   extended_text: ^7.0.0
   extended_text_field: ^8.0.0
   fl_chart: ^0.36.3
-  fl_umeng: ^1.1.8
   flutter:
     sdk: flutter
   flutter_aliplayer:
