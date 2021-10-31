@@ -17,6 +17,7 @@ analyzer:
     - '**/generated/**'
     - '**/iconfont.dart'
     - 'wtbase/**'
+    - 'docs/**'
   strong-mode:
     implicit-casts: false
     implicit-dynamic: false
