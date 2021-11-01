@@ -71,7 +71,6 @@ class _BankCardListState extends State<BankCardList> {
                 item: controller.dataList[index],
               ),
             ),
-            if (index == controller.dataList.length - 1) getAction(),
           ],
         );
       },
@@ -84,7 +83,7 @@ class _BankCardListState extends State<BankCardList> {
       onPress: toAddBankCard,
       child: Container(
         height: 64,
-        margin: const EdgeInsets.only(top: 16),
+        margin: const EdgeInsets.only(top: 6),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(12)),
