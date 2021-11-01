@@ -19,6 +19,9 @@ class OrderController extends GetxController with OrderService {
     super.onInit();
   }
 
+  /// 搜索列表控制器
+  final searchListController = DSListController<OrderInfoEntity>();
+
   /// 订单详情
   final _orderInfoEntity = OrderInfoEntity().obs;
 
@@ -99,16 +102,15 @@ class OrderController extends GetxController with OrderService {
     }
   }
 
-  /// 下拉刷新
-  Future<void> onRefresh() async {
-    await Future.delayed(const Duration(seconds: 2), () {
-      return true;
-    });
+  /// 搜索列表
+  void getSearchListByKeywork() {
+    searchListController.refresh();
   }
 
   ///
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index, int orderTagIndex) async {
+    print('分野咩：${index}');
     try {
       String statuses = '[1, 2, 3, 4, 5]';
       String? status;
@@ -119,18 +121,26 @@ class OrderController extends GetxController with OrderService {
           break;
         case 1:
           statuses = '[1]';
+          keyword = '';
           break;
         case 2:
           status = '2';
           statusCode = 'waiting';
+          keyword = '';
           break;
         case 3:
           status = '2';
           statusCode = 'tracking';
+          keyword = '';
           break;
         case 4:
           status = '2';
           statusCode = 'receiving';
+          keyword = '';
+          break;
+        default:
+          statuses = '[1, 2, 3, 4, 5]';
+          keyword = '';
           break;
       }
 

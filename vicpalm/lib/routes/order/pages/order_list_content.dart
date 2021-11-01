@@ -12,6 +12,7 @@ import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 /// 订单列表
+// ignore: must_be_immutable
 class OrderListContent extends StatefulWidget {
   ///
   OrderListContent({Key? key, required this.tagIndex}) : super(key: key);
@@ -31,7 +32,6 @@ class _OrderListContentState extends State<OrderListContent>
   Widget build(BuildContext context) {
     super.build(context);
     return DSList<OrderInfoEntity>.list(
-      // listController: _goodsManageController.shelfGoodsListController,
       padding: EdgeInsets.symmetric(
         horizontal: DSCommonStyles.spacingSm,
         vertical: DSCommonStyles.spacingSm,
