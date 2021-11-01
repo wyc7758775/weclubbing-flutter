@@ -12,7 +12,7 @@ class IMChatGrouosListController extends GetxController with IMService {
   ///
   final _groupList = <GetImGroupsListEntityData>[].obs;
 
-  final str = 0.obs;
+  final str = 3.obs;
 
   final list = <GetImGroupsListEntityData>[].obs;
 
