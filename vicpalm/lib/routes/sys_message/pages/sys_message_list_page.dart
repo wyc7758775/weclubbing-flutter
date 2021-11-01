@@ -1,9 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sys_message/pages/sys_message_list_cell.dart';
 export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -47,7 +51,7 @@ class SysMessageListPage extends GetView<dynamic>
           //   ),
           // ),
             child: Scaffold(
-                backgroundColor: Colors.white,
+                backgroundColor: Color(0xfff0f0f0),
                 appBar: AppBar(
                   leading: new IconButton(
                     icon: new Icon(
@@ -77,12 +81,12 @@ class SysMessageListPage extends GetView<dynamic>
                         child: Container(
                           alignment: Alignment.center,
                           child: Icon(
-                            Icons.settings, size: 24, color: Colors.white,),
+                            Icons.settings, size: 24, color: Colors.grey,),
                           width: 40,
                           height: 40,
                           // padding: EdgeInsets.only(left: 10),
                           decoration: BoxDecoration(
-                            color: Colors.red, // 底色
+                            color: Colors.white, // 底色
                             border: Border.all(
                               color: const Color(0xfff0f0f0), //边框颜色
                               width: 0.5, //边框宽度
@@ -100,18 +104,22 @@ class SysMessageListPage extends GetView<dynamic>
                 Column(children: [
 
                   Container(
+                    padding: EdgeInsets.only(left: 12,right: 12),
+                    color: Colors.white,
                   height: 40,
                   width: MediaQuery
                       .of(context)
                       .size
-                      .width - 20,
+                      .width,
                   child: Row(children: [
                     Container(
+                      color: Colors.white,
                       width: 100,
                       child: Stack(
                         alignment: AlignmentDirectional.centerStart,
                         children: [
                           DSPopoverButton(
+
                             popoverBuilder: (context) {
                               void onPress() {}
 
@@ -120,7 +128,7 @@ class SysMessageListPage extends GetView<dynamic>
                                   color: Colors.white,
                                   // 底色
                                   border: Border.all(
-                                    color: const Color(0xfff0f0f0), //边框颜色
+                                    color: const Color(0xffffffff), //边框颜色
                                     width: 0.5, //边框宽度
                                   ),
                                   // 边色与边宽度
@@ -180,7 +188,7 @@ class SysMessageListPage extends GetView<dynamic>
                               right: 10,
                               child: Icon(
                                 Icons.arrow_drop_down,
-                                color: Colors.white,
+                                color: Colors.grey,
                               )),
                         ],
                       ),
@@ -189,11 +197,11 @@ class SysMessageListPage extends GetView<dynamic>
                       padding: EdgeInsets.only(left: 10, right: 10),
                       height: 24,
                       child: Row(children: [
-                        Image.asset('assets/images/icon_search.png',
-                            width: 12, height: 12),
-                        SizedBox(
-                          width: 10,
-                        ),
+                        // Image.asset('assets/images/icon_search.png',
+                        //     width: 12, height: 12),
+                        // SizedBox(
+                        //   width: 10,
+                        // ),
                         GestureDetector(
                           child: Obx(() {
                             return Container(
@@ -301,97 +309,110 @@ class SysMessageListPage extends GetView<dynamic>
                         //   ),
                         // ]
                       ),
+
                     ),
+                    Container(
+                      width: 60,
+                      child: GestureDetector(
+                        onTap: () {
+                          showDialog<Null>(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return new SimpleDialog(
+                                title: Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    alignment: Alignment.center,
+                                    child: new Text('选择时间')),
+
+                                children: <Widget>[
+
+                                  Container(
+                                    height:60,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceAround,children: [
+                                      new SimpleDialogOption(
+                                        child: new Text('起始日期',style: TextStyle(fontSize: 14)),
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                      ),
+                                      new Text('至',style: TextStyle(fontSize: 12),),
+                                      new SimpleDialogOption(
+                                        child: new Text('结束日期',style: TextStyle(fontSize: 14,color: Colors.blue)),
+                                        onPressed: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                      ),
+                                    ],),
+                                  ),
+                                  Container(height: 1,color: Colors.grey ,),
+                                  SizedBox(height: 10,),
+                                  Container(
+                                    color: Colors.white,
+                                    height:40,
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                                      children: [
+                                        new SimpleDialogOption(
+                                          child: new Text('取消',style: TextStyle(fontSize: 14)),
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                        ),
+                                        Container(height: 40,width: 1,color: Colors.grey ,),
+                                        new SimpleDialogOption(
+                                          child: new Text('确定',style: TextStyle(fontSize: 14,color: Colors.blue)),
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                        ),
+                                      ],),
+                                  )
+
+                                ],
+                              );
+                            },
+                          ).then((val) {
+                            print(val);
+                          });
+                        },
+                        child: Container(
+                          color: Colors.white,
+                          child: new Text('|管理',style: TextStyle(fontSize: 10),),
+
+                        ),
+                      ),
+                    )
                   ]
                   ),
                   ),
                 Expanded(
-                  child: DSLoader.withRefresher(
-                    emptyWidget: Container(color: Colors.red,),
-                        request: () async {
-                          // await _promoteController.incomeRequest();
-                          return const DSLoaderEvent.done();
-                        },
+                  child:  ListView.separated(
+                      padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
+                      itemCount: 10,
+                      separatorBuilder: (context, index) {
+                        return Container(
+                          // color: const Color(0xfff5f5f5),
+                          height: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                        // if (index == list.length - 1 && list.length < 100) {
+                        //   _getMoreData(index);
+                        // }
 
-                        onRefresh: () async {
-
-                        },
-                        builder: (BuildContext context) {
-                          return DSList<dynamic>.list(
-                            requestNetworkData: (int pageIndex) async {
-                              // if (page == 1) {
-                              //   mapDataList.clear();
-                              // }
-                              List<dynamic> result = <dynamic>[];
-                              // if (keyWordController.text.isNotEmpty) {
-                              //   result = await controller.getProjectMapAround(
-                              //       key: keyWordController.text, city: city.value);
-                              // } else {
-                              //   result = await controller.getProjectMapAround(
-                              //       lat: lat.value,
-                              //       city: city.value,
-                              //       lng: lng.value,
-                              //       limit: 10,
-                              //       key: tabIndex.value == 99 ? " " : titles[tabIndex.value]);
-                              // }
-
-                              // mapDataList.addAll(result);
-
-
-                              return DSListRequestNetworkResult<dynamic>(
-                                data: result,
-                              );
-                            },
-                            itemBuilder: (dynamic item, int index) {
-                              // final item = mapDataList[index];
-                              // if (index == 0 && _mapController != null) {
-                              //   final temp = item.location.toString().split(",");
-                              //   Future.delayed(const Duration(milliseconds: 300), () {
-                              //     lat(double.parse(temp[1]));
-                              //     lng(double.parse(temp[0]));
-                              //     isMove = true;
-                              //     _mapController!.moveCamera(
-                              //         CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
-                              //   });
-                              // }
-                              return DSTouchable(
-                                onPress: () {
-                                  Get.back(result: item);
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(vertical: 10),
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(color: DSColors.color_F8),
-                                    ),
-                                    color: DSColors.white,
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "2",
-                                            style: TextStyle(color: DSColors.black, fontSize: 14),
-                                          ),
-                                        ],
-                                      ),
-                                      Text(
-                                        "1",
-                                        style: TextStyle(color: DSColors.black9, fontSize: 12),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ),
+                        return GestureDetector(
+                          onTap: () {
+//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+//                             Get.toNamed<dynamic>(
+                                // MemberCardManagerKeys.memberCardDetailsManager,
+                                // arguments: _memberCardListController
+                                //     .memberCardList[index]);
+                          },
+                          child: SysMessageListCell(cell_index: index,),
+                        ); //layoutCell(context,index);
+                      })
                 )
 
 
@@ -400,5 +421,12 @@ class SysMessageListPage extends GetView<dynamic>
             )
         ));
   }
+
+
+
+
+
+
+
 
 }

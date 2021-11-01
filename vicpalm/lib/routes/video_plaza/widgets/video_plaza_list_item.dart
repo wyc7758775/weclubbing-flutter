@@ -205,97 +205,134 @@ class VideoPlazaListItem extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            margin: EdgeInsets.fromLTRB(0, 690, 0, 12),
-            child: TextButton(
-              onPressed: () {
-                Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                    parameters: {"code": item.eventCodes.toString()});
-              },
+          Positioned(
+            bottom: 35,
+            child: SafeArea(
+              left: true,
+              top: true,
+              right: true,
+              bottom: true,
               child: Container(
-                margin: const EdgeInsets.only(top: 10),
-                height: 80,
-                width: 260,
-                decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(8)),
-                    color: Colors.white),
-                child: Row(
+                width: _w,
+                height: 120,
+                child: Column(
                   children: [
-                    Container(
-                      margin: const EdgeInsets.only(left: 5),
-                      height: 75,
-                      width: 75,
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                        color: Colors.black,
-                      ),
-                      child: images.isNotEmpty
-                          ? Image.network(images[0].toString())
-                          : null,
-                    ),
-                    Container(
-                      margin: const EdgeInsets.only(left: 5),
-                      width: 145,
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(8)),
-                        // color: Colors.white,
-                      ),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
+                    Row(
+                      children: [
+                        TextButton(
+                          onPressed: () {
+                            Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                                parameters: {
+                                  "code": item.eventCodes.toString()
+                                });
+                          },
+                          child: Container(
+                            //margin: const EdgeInsets.only(top: 10),
+                            height: 80,
+                            width: 260,
+                            decoration: const BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(8)),
+                                color: Colors.white),
                             child: Row(
                               children: [
-                                SizedBox(
-                                  height: 22,
-                                  width: 140,
-                                  child: Text(
-                                    "${item.description}",
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                    ),
+                                Container(
+                                  margin: const EdgeInsets.only(left: 5),
+                                  height: 75,
+                                  width: 75,
+                                  decoration: const BoxDecoration(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(8)),
+                                    color: Colors.black,
+                                  ),
+                                  child: images.isNotEmpty
+                                      ? Image.network(images[0].toString())
+                                      : null,
+                                ),
+                                Container(
+                                  margin: const EdgeInsets.only(left: 5),
+                                  width: 145,
+                                  decoration: const BoxDecoration(
+                                    borderRadius:
+                                        BorderRadius.all(Radius.circular(8)),
+                                    // color: Colors.white,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 8),
+                                        child: Row(
+                                          children: [
+                                            SizedBox(
+                                              height: 22,
+                                              width: 140,
+                                              child: Text(
+                                                "${item.description}",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: const TextStyle(
+                                                  fontSize: 16,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 5),
+                                        child: Row(
+                                          children: [
+                                            Text(
+                                              "￥${item.playVolume}",
+                                              style: const TextStyle(
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 5),
+                                                child: Commoditytype(item
+                                                    .orderEvent?.typeCode
+                                                    .toString()),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      )
+                                    ],
                                   ),
                                 ),
+                                Container(
+                                  //color: Colors.white,
+                                  margin: const EdgeInsets.only(top: 50),
+                                  child: const Icon(
+                                    Icons.shopping_cart,
+                                    color: Colors.blue,
+                                  ),
+                                )
                               ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 5),
-                            child: Row(
-                              children: [
-                                Text(
-                                  "￥${item.playVolume}",
-                                  style: const TextStyle(
-                                    color: Colors.red,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Row(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 5),
-                                    child: Commoditytype(
-                                        item.orderEvent?.typeCode.toString()),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                     Container(
-                      //color: Colors.white,
-                      margin: const EdgeInsets.only(top: 50),
-                      child: const Icon(
-                        Icons.shopping_cart,
-                        color: Colors.blue,
+                      margin: EdgeInsets.only(left: 15),
+                      width: _w,
+                      height: 20,
+                      child: Expanded(
+                        child: Text(
+                          "${item.title}",
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 16),
+                        ),
                       ),
                     )
                   ],
@@ -303,17 +340,33 @@ class VideoPlazaListItem extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            bottom: 20,
-            left: 10,
-            child: SafeArea(
-              bottom: true,
-              child: Text(
-                "${item.title}",
-                style: const TextStyle(color: Colors.white, fontSize: 16),
-              ),
-            ),
-          ),
+
+          // Positioned(
+          //   bottom: 20,
+          //   left: 15,
+          //   child: SafeArea(
+          //     left: true,
+          //     top: true,
+          //     right: true,
+          //     bottom: true,
+          //     child: Text(
+          //       "${item.title}",
+          //       style: const TextStyle(color: Colors.white, fontSize: 16),
+          //     ),
+          //   ),
+          // ),
+
+          // Positioned(
+          //   bottom: 20,
+          //   left: 10,
+          //   child: SafeArea(
+          //     bottom: true,
+          //     child: Text(
+          //       "${item.title}",
+          //       style: const TextStyle(color: Colors.white, fontSize: 16),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

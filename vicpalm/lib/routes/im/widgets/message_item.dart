@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_storage/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/special_text/special_text_span_builder.dart';
 import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
@@ -14,9 +13,10 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class IMMessageItem extends StatefulWidget {
   /// 构造
   const IMMessageItem({
+    Key? key,
     this.message,
     required this.index,
-  });
+  }) : super(key: key);
 
   /// 消息
   final EMMessage? message;
@@ -30,7 +30,6 @@ class IMMessageItem extends StatefulWidget {
 
 class _IMMessageItemState extends State<IMMessageItem>
     implements EMMessageStatusListener {
-  final _wbStorage = Get.find<WBStorageController>();
   final _chatDetailController = Get.find<IMChatDetailController>();
 
   EMMessage? get _message => widget.message;
@@ -89,16 +88,11 @@ class _IMMessageItemState extends State<IMMessageItem>
       return const SizedBox.shrink();
     }
     final _isFromMe = _message!.isFromMe;
-    // final _member = _wbStorage.getMerchantGroupMemberByIdFromLocal(
-    //     _message!.conversationId!, _message!.from!);
     final _avatar = Container(
       width: 36,
       height: 36,
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
       clipBehavior: Clip.hardEdge,
-      // child: _member?.headimg != null
-      //     ? DSImage.network(_member!.headimg!.resize.width(80).height(80))
-      //     : null,
     );
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8, bottom: 24),
@@ -117,11 +111,11 @@ class _IMMessageItemState extends State<IMMessageItem>
                     ? CrossAxisAlignment.end
                     : CrossAxisAlignment.start,
                 children: [
-                  // Padding(
-                  //   padding:
-                  //       const EdgeInsets.only(left: 8, right: 8, bottom: 4),
-                  //   child: DSText(data: _member?.name),
-                  // ),
+                  Padding(
+                    padding:
+                        const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+                    child: DSText(data: _message!.from),
+                  ),
                   DSBubbleTheme.merge(
                     data: DSBubbleThemeData(
                       borderWidth: 0,
@@ -186,7 +180,31 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 语音
   Widget? getVoiceWidget() {
-    return const SizedBox.shrink();
+    final _messageBody = _body! as EMVoiceMessageBody;
+    final _d = _messageBody.duration ?? 2;
+    final _w = _d * 30;
+    return SizedBox(
+      width: _w / 2,
+      height: 24,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '$_d"',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+            ),
+          ),
+          const Icon(
+            Icons.record_voice_over_sharp,
+            color: Colors.white,
+            size: 16,
+          ),
+        ],
+      ),
+    );
   }
 
   /// 文件

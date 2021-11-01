@@ -98,54 +98,47 @@ class WithdrawalRecords extends GetView<ProfitController> {
             ),
             child: Row(
               children: [
-                Container(
-                  color: DSColors.color_E5,
-                  height: 45,
-                  constraints: BoxConstraints(
-                      minWidth: MediaQuery.of(context).size.width / 2),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    children: [
-                      DSTouchable(
-                        onPress: () {
-                          showDatePicker(0);
-                        },
-                        child: Obx(() {
-                          return DSText(
-                            data: startTime.value.isEmpty
-                                ? "起始日期"
-                                : startTime.value,
+                DSTouchable(
+                  onPress: () {
+                    showDatePicker();
+                  },
+                  child: Container(
+                    color: DSColors.color_E5,
+                    height: 45,
+                    constraints: BoxConstraints(
+                        minWidth: MediaQuery.of(context).size.width / 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      children: [
+                        Obx(() {
+                          return Text(
+                            startTime.value.isEmpty ? "起始日期" : startTime.value,
                             style:
                                 TextStyle(fontSize: 14, color: DSColors.black3),
                           );
                         }),
-                      ),
-                      const SizedBox(width: 6),
-                      DSText(
-                        data: "至",
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
-                      ),
-                      const SizedBox(width: 6),
-                      DSTouchable(
-                        onPress: () {
-                          showDatePicker(1);
-                        },
-                        child: Obx(() {
-                          return DSText(
-                            data:
-                                endTime.value.isEmpty ? "结束日期" : endTime.value,
+                        const SizedBox(width: 6),
+                        Text(
+                          "至",
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 14),
+                        ),
+                        const SizedBox(width: 6),
+                        Obx(() {
+                          return Text(
+                            endTime.value.isEmpty ? "结束日期" : endTime.value,
                             style:
                                 TextStyle(fontSize: 14, color: DSColors.black3),
                           );
                         }),
-                      ),
-                      const SizedBox(width: 12),
-                      Icon(
-                        Icons.calendar_today_outlined,
-                        size: 25,
-                        color: DSColors.black3,
-                      )
-                    ],
+                        const SizedBox(width: 12),
+                        Icon(
+                          Icons.calendar_today_outlined,
+                          size: 25,
+                          color: DSColors.black3,
+                        )
+                      ],
+                    ),
                   ),
                 ),
                 Expanded(
@@ -243,10 +236,37 @@ class WithdrawalRecords extends GetView<ProfitController> {
   }
 
   /// 弹窗选日期
-  void showDatePicker(int type) {
-    final DateTime? maxDate = endTime.value.isEmpty
-        ? null
-        : DateTime.parse(endTime.value).add(const Duration(days: 1));
+  void showDatePicker() {
+    DSDatetimePicker.show(
+        type: DSDatetimePickerType.date,
+        maxDate: DateTime.now().add(const Duration(
+          hours: 23,
+        )),
+        defaultDate: startTime.value.isEmpty
+            ? DateTime.now().add(const Duration(
+                days: -1,
+              ))
+            : DateTime.parse(startTime.value),
+        onConfirm: (value) {
+          final start = value.format(format: "yyyy-MM-dd");
+
+          DSDatetimePicker.show(
+              type: DSDatetimePickerType.date,
+              minDate: DateTime.parse(start),
+              defaultDate: DateTime.parse(start).add(const Duration(days: 1)),
+              onConfirm: (value) {
+                final end = value.format(format: "yyyy-MM-dd");
+
+                startTime(start);
+                endTime(end);
+
+                listController.callRefresh();
+              });
+        });
+
+    /*
+    final DateTime? maxDate =
+        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
     final DateTime? minDate =
         startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
 
@@ -254,6 +274,17 @@ class WithdrawalRecords extends GetView<ProfitController> {
         type: DSDatetimePickerType.date,
         maxDate: type == 0 ? maxDate : null,
         minDate: type == 1 ? minDate : null,
+        defaultDate: type == 0
+            ? (startTime.value.isEmpty
+                ? DateTime.now().add(const Duration(
+                    days: -2,
+                  ))
+                : DateTime.parse(startTime.value))
+            : (endTime.value.isEmpty
+                ? DateTime.now().add(const Duration(
+                    days: -1,
+                  ))
+                : DateTime.parse(endTime.value)),
         onConfirm: (value) {
           if (type == 0) {
             startTime(value.format(format: "yyyy-MM-dd"));
@@ -263,6 +294,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
           // getData(isRefresh: true);
           listController.callRefresh();
         });
+    */
   }
 
   /// 详情

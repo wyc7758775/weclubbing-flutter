@@ -197,6 +197,59 @@ class RechargePage extends GetView<dynamic>
                               itemExtent: 48.0);
 
                         }),
+
+                        Obx((){
+                          return
+                             SliverToBoxAdapter(
+                              child: GestureDetector(
+                                onTap: (){
+                                  Get.toNamed<dynamic>(UserPageKeys.editBankCard)!
+                                      .then((dynamic value) {
+                                    if (value != null) {
+                                      _rechargePageController.getBankerCardListAction();
+                                    }
+                                  });
+                                      },
+                                child: Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  height: _rechargePageController.bankEntityList.value.length==0?48:0,
+                                  // color: Colors.green,
+                                  child:
+                                  // _rechargePageController.bankEntityList.value.length ==1 ?
+                                  Container(
+                                    padding: EdgeInsets.only(left: 16, right: 16),
+                                    color: Colors.transparent,
+                                    child: Container(
+                                      color: Colors.white,
+                                      padding: EdgeInsets.only(left: 16, right: 16),
+                                      child: Row(
+                                        children: [
+                                          SizedBox(
+                                            width: 28,
+                                          ),
+                                          Image.asset(
+                                            "assets/images/ic_launcher_ios.jpg",
+                                            width: 20,
+                                            height: 20,
+                                          ),
+                                          SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                          '添加银行卡',
+                                          style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                                        )],
+                                      ),
+                                    ),
+                                  )
+                                        // :SizedBox()
+                                  ,
+                                ),
+                              ),
+                            )
+    ;
+                        })
+      ,
                         SliverToBoxAdapter(
                           child: Container(
                             padding: EdgeInsets.only(left: 16, right: 16),
@@ -664,7 +717,8 @@ class RechargePage extends GetView<dynamic>
     return GestureDetector(
       onTap: () {
         if (index == 1) {
-          Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
+          Get.toNamed<dynamic>(UserPageKeys.bankCardList)!
+              .then((dynamic value) {
             if (value != null) {
               _rechargePageController.getBankerCardListAction();
             }

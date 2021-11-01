@@ -10,14 +10,14 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 class PayPswSettingController extends GetxController with SettingService {
   /// 构造
   PayPswSettingController();
-
+final hasPin = false.obs;
   ///验证支付密码是否存在
   Future<ApiClientResult<dynamic>> personHasPinAction({
 
     required PublicCallback block,
   }) async {
 
-    final _toastCancel = DSToast.show(type: DSToastType.loading, text: "请稍等……");
+    // final _toastCancel = DSToast.show(type: DSToastType.loading, text: "请稍等……");
     try {
       // if (index=="1"||index==1){
       //   subbranchList.clear();
@@ -25,23 +25,24 @@ class PayPswSettingController extends GetxController with SettingService {
 
 
       final result = await personHasPinService();
-      print("绑定" + result.toJson().toString());
+      print("支付密码" + result.toJson().toString());
       ApiClientResult<dynamic> model = result;
       final dynamic entity = model.data!;
 
-      await _toastCancel();
+      // await _toastCancel();
       ApiClientResult dic = result as ApiClientResult;
-      DSToast.show(text:  dic.message as String);
-      final bool isOk = dic.result as bool;
+      // DSToast.show(text:  dic.message as String);
+      final bool isOk = dic.data as bool;
       if (isOk){
-        block("");
+        hasPin(true);
+        // block("");
       }else{
-
+hasPin(false);
       }
 
       return result;
     } catch (error, stackTrace) {
-      await _toastCancel();
+      // await _toastCancel();
       Logger().debug(
         '验证',
         error: error,

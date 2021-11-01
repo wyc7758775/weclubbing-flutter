@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.da
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -41,8 +42,17 @@ class _BankCardEditState extends State<BankCardEdit> {
   /// 预留手机号
   final phone = TextEditingController();
 
+  /// 公司名称
+  final merchantName = TextEditingController();
+
+  /// 联行号
+  final businessCode = TextEditingController();
+
   /// 是否默认银行卡
   final isDefault = false.obs;
+
+  /// tabIndex
+  final tabIndex = 0.obs;
 
   @override
   void initState() {
@@ -62,88 +72,169 @@ class _BankCardEditState extends State<BankCardEdit> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: Get.arguments == null ? "添加银行卡" : "编辑银行卡",
-        backgroundColor: DSColors.white,
-        body: Container(
-          padding: const EdgeInsets.only(left: 12),
-          child: Column(
-            children: [
-              getRow(
-                title: "卡号",
-                hint: "请输入银行卡卡号",
-                textEditingController: cardNo,
-                action: DSTouchable(
-                  onPress: cardNoScan,
-                  child: Icon(
-                    Icons.settings_overscan_sharp,
-                    size: 25,
-                    color: DSColors.black6,
+        backgroundColor: DSColors.color_F8,
+        body: Column(
+          children: [
+            getTab(),
+            getPersonal(),
+            const SizedBox(height: 29),
+            DSTouchable(
+                onPress: action,
+                child: Container(
+                  height: 44,
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: BorderRadius.circular(22),
                   ),
-                ),
-              ),
-              getRow(
-                title: "身份证号",
-                hint: "请输入身份证号",
-                textEditingController: id,
-                action: DSTouchable(
-                  onPress: idScan,
-                  child: Icon(
-                    Icons.settings_overscan_sharp,
-                    size: 25,
-                    color: DSColors.black6,
-                  ),
-                ),
-              ),
-              getRow(
-                title: "持卡人",
-                hint: "请输入持卡人姓名",
-                textEditingController: name,
-              ),
-              getRow(
-                color: DSColors.red,
-                title: "银行卡预留的手机号",
-                hint: "请输入银行卡预留的手机号",
-                textEditingController: phone,
-              ),
-              Container(
-                padding: const EdgeInsets.only(right: 12),
-                height: 40,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "设置默认银行卡",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  child: Center(
+                    child: Text(
+                      "确定",
+                      style: TextStyle(color: DSColors.white, fontSize: 15),
                     ),
-                    Obx(() {
-                      return Switch(
-                          activeColor: DSColors.primaryColor,
-                          value: isDefault.value,
-                          onChanged: (value) {
-                            isDefault(value);
-                          });
-                    })
+                  ),
+                ))
+          ],
+        ));
+  }
+
+  Widget getPersonal() {
+    return Obx(() {
+      return Column(
+        children: [
+          getRow(
+            title: "银行卡号",
+            hint: "请输入银行卡卡号",
+            textEditingController: cardNo,
+            action: DSTouchable(
+              onPress: cardNoScan,
+              child: Icon(
+                Icons.settings_overscan_sharp,
+                size: 25,
+                color: DSColors.black6,
+              ),
+            ),
+          ),
+          if (tabIndex.value == 0)
+            getRow(
+              title: "身份证号",
+              hint: "请输入身份证号",
+              textEditingController: id,
+              action: DSTouchable(
+                onPress: idScan,
+                child: Icon(
+                  Icons.settings_overscan_sharp,
+                  size: 25,
+                  color: DSColors.black6,
+                ),
+              ),
+            )
+          else
+            getRow(
+              title: "公司名称",
+              hint: "请输入公司名称",
+              textEditingController: merchantName,
+            ),
+          if (tabIndex.value == 0)
+            getRow(
+              title: "持卡人",
+              hint: "请输入持卡人姓名",
+              textEditingController: name,
+            )
+          else
+            getRow(
+              title: "联行号",
+              hint: "请输入联行号",
+              textEditingController: businessCode,
+            ),
+          getRow(
+            color: DSColors.red,
+            title: "手机号码",
+            hint: "请输入银行卡预留的手机号",
+            textEditingController: phone,
+          ),
+          if (tabIndex.value == 0)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              margin: const EdgeInsets.only(top: 21),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "设置默认银行卡",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: DSColors.black3,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  Obx(() {
+                    return CupertinoSwitch(
+                        activeColor: DSColors.primaryColor,
+                        value: isDefault.value,
+                        onChanged: (value) {
+                          isDefault(value);
+                        });
+                  })
+                ],
+              ),
+            ),
+        ],
+      );
+    });
+  }
+
+  Widget getTab() {
+    final titles = ["个人账户", "对公账户"];
+    return Container(
+      color: DSColors.white,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      margin: const EdgeInsets.only(bottom: 10),
+      child: IntrinsicHeight(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: titles.asMap().keys.map((index) {
+            return Obx(() {
+              return DSTouchable(
+                onPress: () {
+                  tabIndex(index);
+
+                  cardNo.text = "";
+                  id.text = "";
+                  phone.text = "";
+                  name.text = "";
+                  businessCode.text = "";
+                  merchantName.text = "";
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      titles[index],
+                      style: TextStyle(
+                          color: tabIndex.value == index
+                              ? DSColors.primaryColor
+                              : DSColors.black3,
+                          fontSize: 15),
+                    ),
+                    const SizedBox(height: 4),
+                    if (index == tabIndex.value)
+                      Container(
+                        height: 3,
+                        width: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(3),
+                          color: DSColors.primaryColor,
+                        ),
+                      ),
                   ],
                 ),
-              ),
-              const SizedBox(
-                height: 40,
-              ),
-              DSTouchable(
-                  onPress: action,
-                  child: Container(
-                    height: 40,
-                    margin: const EdgeInsets.only(right: 12),
-                    color: DSColors.primaryColor,
-                    child: Center(
-                      child: DSText(
-                        data: "同意协议并绑定",
-                        style: TextStyle(color: DSColors.white),
-                      ),
-                    ),
-                  ))
-            ],
-          ),
-        ));
+              );
+            });
+          }).toList(),
+        ),
+      ),
+    );
   }
 
   /// 内容行
@@ -154,28 +245,32 @@ class _BankCardEditState extends State<BankCardEdit> {
       Widget? action,
       Color? color}) {
     return Container(
-      height: 40,
-      padding: const EdgeInsets.only(right: 12),
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.color_EE))),
+        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+        color: DSColors.white,
+      ),
       child: Row(
         children: [
-          DSText(
-            data: title,
-            style: TextStyle(fontSize: 14, color: color ?? DSColors.black3),
-          ),
-          const SizedBox(
-            width: 12,
+          SizedBox(
+            width: 88,
+            child: Text(
+              title,
+              style: TextStyle(
+                  fontSize: 16,
+                  color: DSColors.black3,
+                  fontWeight: FontWeight.bold),
+            ),
           ),
           Expanded(
             child: TextField(
-              textAlign: TextAlign.right,
               controller: textEditingController,
               decoration: InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
                   hintText: hint,
-                  hintStyle: const TextStyle(fontSize: 14),
+                  hintStyle: TextStyle(fontSize: 16, color: DSColors.black9),
                   contentPadding: EdgeInsets.zero),
             ),
           ),

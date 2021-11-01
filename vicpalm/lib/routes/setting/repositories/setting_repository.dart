@@ -103,7 +103,7 @@ abstract class SettingApis {
 
   /// 微信认证（绑定微信）
   @POST("/remote/personal/profile/login/binding/wechat")
-  Future<ApiClientResult<PersonalAcEntity>> wechatAcActionRepository(
+  Future<ApiClientResult<dynamic>> wechatAcActionRepository(
       {
         @Query("code")required String code,
 
@@ -112,7 +112,7 @@ abstract class SettingApis {
 
   /// 微信认证（解绑微信）
   @POST("/remote/personal/profile/login/unbinding/wechat")
-  Future<ApiClientResult<PersonalAcEntity>> wechatAcUnBindingActionRepository(
+  Future<ApiClientResult<dynamic>> wechatAcUnBindingActionRepository(
       {
         @Query("code")required String code,
 
