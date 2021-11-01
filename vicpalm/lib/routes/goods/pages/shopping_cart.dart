@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
@@ -19,6 +20,9 @@ export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 @GetXRouteGetPage(
     name: GoodsPageKeys.shoppingCartPage, binding: TemplateBinding)
 class ShoppingCart extends StatefulWidget {
+  ///  构造
+  const ShoppingCart({Key? key}) : super(key: key);
+
   @override
   _ShoppingCartState createState() => _ShoppingCartState();
 }
@@ -66,11 +70,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
             ),
           ),
         ),
-        const SizedBox(
-          width: 15,
-        ),
+        const SizedBox(width: 15),
       ],
-      body: Obx(() => getContent()),
+      body: EasyRefresh(
+        child: Obx(() => getContent()),
+        onRefresh: () async {
+          _shoppingCartController.shoppingCartDataList();
+        },
+      ),
       bottomNavigationBar: getBottom(),
     );
   }

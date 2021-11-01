@@ -2,31 +2,43 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///数据服务层
 mixin ShoppingCartService {
   ///获取购物车列表
   Future<List<ShoppingCartEntity>> getShoppingCartList() async {
-    final _result =
-        await HttpControl().get<List<ShoppingCartEntity>>(GoodsApi.cartList);
-    return _result ?? [];
+    try {
+      final _result = await ApiClient().getResult<List<ShoppingCartEntity>>(
+          path: GoodsApi.cartList, showLoading: true);
+      return _result.data ?? [];
+    } on Exception catch (e) {
+      Logger().debug('getShoppingCartList', error: e);
+    }
+    return [];
   }
 
   ///删除购物车
-  Future<void> delShoppingCartList(List<String> list) async {
-    final _result = await HttpControl()
-        .post<ResultInfo>(GoodsApi.delCart, data: {"ids": json.encode(list)});
-    DSToast.show(text: _result?.message);
+  Future<ApiClientResult> delShoppingCartList(List<String> list) async {
+    try {
+      final _result = await ApiClient().postResult<ResultInfo>(
+          path: GoodsApi.delCart,
+          query: <String, String>{"ids": json.encode(list)});
+      return _result;
+    } on Exception catch (e) {
+      Logger().debug('delShoppingCartList', error: e);
+    }
+    return const ApiClientResult<dynamic>();
   }
 
   ///更新购物车数量
   Future<void> upShoppingCartNum(String cartCode, int num) async {
-    await HttpControl().post<ResultInfo>(GoodsApi.updateNum,
-        data: {"cartCode": cartCode, "num": num});
+    await ApiClient().postResult<ResultInfo>(
+        path: GoodsApi.updateNum,
+        query: <String, dynamic>{"cartCode": cartCode, "num": num});
   }
 
   ///添加购物车
