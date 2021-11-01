@@ -277,30 +277,24 @@ class AddAddressPage extends StatelessWidget {
   void locationPicker() {
     Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!
         .then((dynamic value) async {
-      final list = await _editAddressController.getCity();
+      final list = _editAddressController.allCity;
       if (value != null) {
         value = value as AmapPoisPois;
-        // print("value  \n");
-        // print(value.toJson());
-        if (list != null) {
-          final index =
-              list.indexWhere((element) => element.txCode == value.adcode);
-          print("index  \n");
-          print(list[index].toJson());
-          // for (var a in list) {
-          //   if (a.name == value.adname) {
-          //     print("name  \n");
-          //     print(a.toJson());
-          //   }
-          // }
-        }
+        var pIndex =
+            list.indexWhere((element) => element.txCode == value.adcode);
+        var aIndex =
+            list.indexWhere((element) => element.txCode == value.pcode);
+        var cIndex =
+            list.indexWhere((element) => element.name == value.cityname);
         var temp = _editAddressController.customerAddress;
-        temp.provinceName = value.pname;
-        temp.provinceCode = value.pcode;
-        temp.cityName = value.cityname;
-        temp.cityCode = value.citycode;
-        temp.areaName = value.adname;
-        temp.areaCode = value.adcode;
+        temp.provinceName = list[aIndex].name;
+        temp.provinceCode = list[aIndex].code;
+        temp.cityName = list[cIndex].name;
+        temp.cityCode = list[cIndex].code;
+        temp.areaName = list[pIndex].name;
+        temp.areaCode = list[pIndex].code;
+        _textController.text = value.address ?? '';
+        temp.address = value.address;
         _editAddressController.customerAddress = temp;
       }
     });
