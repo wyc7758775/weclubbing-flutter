@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_control
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
@@ -127,32 +128,29 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
   }
 
   /// 群成员，最多显示20个
-  Widget _buildDSGrid() {
-    final _props = Get.arguments as IMChatSettingPageProps;
-    final _groupList = _settingController.getGroupMembers_20(_props.id);
-    print(_props.id);
-    final List<Map<String, String>> list = [
-      {'title': '小铭', 'image': '小铭'},
-      {'title': '小红', 'image': '小铭'},
-      {'title': '小撒', 'image': '小铭'},
-      {'title': '小白', 'image': '小铭'},
-      {'title': '小黑', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小蓝', 'image': '小铭'},
-      {'title': '小艾草', 'image': '小铭'},
-    ];
+  Widget _buildDSGrid(List<EMUserInfo> list) {
+    // final List<Map<String, String>> list = [
+    //   {'title': '小铭', 'image': '小铭'},
+    //   {'title': '小红', 'image': '小铭'},
+    //   {'title': '小撒', 'image': '小铭'},
+    //   {'title': '小白', 'image': '小铭'},
+    //   {'title': '小黑', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小紫', 'image': '小铭'},
+    //   {'title': '小蓝', 'image': '小铭'},
+    //   {'title': '小艾草', 'image': '小铭'},
+    // ];
     final _slivers = <Widget>[];
     for (var i = 0; i < list.length; i++) {
       _slivers.add(
@@ -162,7 +160,7 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
             width: 50,
             height: 50,
           ),
-          text: list[i]['title'],
+          text: list[i].nickName,
           onPress: () {
             Get.toNamed<dynamic>(IMPageKeys.imDeleteMember);
           },
@@ -186,7 +184,7 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
         // clipBehavior: Clip.hardEdge,
         child: DSGridTheme.merge(
           data: const DSGridThemeData(itemHeight: 100),
-          child: _buildDSGrid(),
+          child: Obx(() => _buildDSGrid(_settingController.members_20)),
         ),
       ),
     );

@@ -37,7 +37,7 @@ class EMCursorResult<T> {
     final _list = <T>[];
 
     if (listItemFromJson != null) {
-      for (final v in map['list'] as List<T>) {
+      for (final v in map['list']) {
         if (v != null) {
           _list.add(listItemFromJson(v));
         }

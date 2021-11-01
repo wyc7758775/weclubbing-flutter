@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_setting.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
@@ -45,15 +46,16 @@ class IMChatSettingController extends GetxController with IMService {
   final members = <EMUserInfo>[].obs;
 
   /// 初始化
-  // Future<void> init() async {
-  //   getGroupMembers_20();
-  // }
+  Future<void> init() async {
+    final _props = Get.arguments as IMChatSettingPageProps;
+    getGroupMembers_20(_props.id);
+  }
 
   /// 初始化
   @override
-  Future<void> onInit() async {
+  void onInit() {
+    init();
     super.onInit();
-    // init();
   }
 
   /// 获取群成员列表
