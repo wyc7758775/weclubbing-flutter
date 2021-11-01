@@ -284,7 +284,11 @@ class RealNameACPage extends GetView<dynamic> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          sfz(context, "拍摄/上传身份证国徽面", 0),
+                                          sfz(
+                                              context,
+                                              "拍摄/上传身份证"
+                                              "国徽面",
+                                              0),
                                           sfz(context, "拍摄/上传身份证人像面", 1)
                                         ],
                                       )
