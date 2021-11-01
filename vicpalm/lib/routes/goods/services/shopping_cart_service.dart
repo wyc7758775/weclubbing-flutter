@@ -69,9 +69,9 @@ mixin ShoppingCartService {
       'endDeliveryTime': endDeliveryTime
     };
     queryParameters.removeWhere((key, dynamic value) => value == null);
-    final _result = await HttpControl()
-        .post<ResultInfo>(GoodsApi.addCart, data: queryParameters);
-    return _result == null ? false : _result.result ?? false;
+    final _result = await ApiClient()
+        .postResult<ResultInfo>(path: GoodsApi.addCart, query: queryParameters);
+    return _result.result;
   }
 
   /// 获取购物车数量

@@ -29,4 +29,7 @@ class GoodsPageKeys {
 
   /// 支付成功页
   static const String paySuccess = "/paySuccess";
+
+  /// 提交订单页
+  static const String submitOrder = "/submitOrder";
 }

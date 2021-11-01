@@ -804,8 +804,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     ),
                     DSTouchable(
                       onPress: () {
-                        // _goodsController.collection(_goodsCode);
-                        Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
+                        _goodsController.collection(_goodsCode);
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,

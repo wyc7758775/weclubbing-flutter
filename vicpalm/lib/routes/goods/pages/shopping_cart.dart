@@ -56,8 +56,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
           onPress: () {
             if (_shoppingCartController.status == '编辑') {
               _shoppingCartController.status = '完成';
+              setState(() {});
             } else {
               _shoppingCartController.status = '编辑';
+              setState(() {});
             }
           },
           child: Obx(
@@ -72,12 +74,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
         ),
         const SizedBox(width: 15),
       ],
-      body: EasyRefresh(
-        child: Obx(() => getContent()),
-        onRefresh: () async {
-          _shoppingCartController.shoppingCartDataList();
-        },
-      ),
+      body: Obx(() => getContent()),
       bottomNavigationBar: getBottom(),
     );
   }
@@ -115,123 +112,128 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   ///body
   Widget getContent() {
-    return ListView.builder(
-      itemCount: _shoppingCartController.dataList.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Obx(() {
-          final List list =
-              _shoppingCartController.dataList[index]["list"]! as List;
-          return Column(
-            children: [
-              Container(
-                margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
-                decoration: BoxDecoration(
-                    color: DSColors.white,
-                    borderRadius: BorderRadius.circular(10.0)),
-                child: Column(
-                  children: [
-                    DSTouchable(
-                      onPress: () {
-                        Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-                            arguments: _shoppingCartController
-                                .cartList[index].storeCode);
-                      },
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 50,
-                            child: DSCheckbox(
-                              value: _shoppingCartController.dataList[index]
-                                  ["tag"]! as bool,
-                              onChanged: (val) {
-                                _shoppingCartController.titleSelect(
-                                    val!, index);
-                              },
+    return EasyRefresh(
+        onRefresh: () async {},
+        child: ListView.builder(
+          itemCount: _shoppingCartController.dataList.length,
+          itemBuilder: (BuildContext context, int index) {
+            final List list =
+                _shoppingCartController.dataList[index]["list"]! as List;
+            return Column(
+              children: [
+                Container(
+                  margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+                  decoration: BoxDecoration(
+                      color: DSColors.white,
+                      borderRadius: BorderRadius.circular(10.0)),
+                  child: Column(
+                    children: [
+                      DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(
+                              CompanyPageKeys.companyDetailsPage,
+                              arguments: _shoppingCartController
+                                  .cartList[index].storeCode);
+                        },
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: 50,
+                              child: DSCheckbox(
+                                value: _shoppingCartController.dataList[index]
+                                    ["tag"]! as bool,
+                                onChanged: (val) {
+                                  _shoppingCartController.titleSelect(
+                                      val!, index);
+                                },
+                              ),
                             ),
-                          ),
-                          Container(
-                            width: 15,
-                            height: 15,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(5),
-                              image: DecorationImage(
-                                  image: NetworkImage(_shoppingCartController
-                                      .cartList[index].storePic!),
-                                  fit: BoxFit.cover //铺满全屏
-                                  ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 10,
-                          ),
-                          Flexible(
-                            child: DSText(
-                              data: _shoppingCartController
-                                  .cartList[index].storeName,
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    MediaQuery.removePadding(
-                        context: context,
-                        child: ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: list.length,
-                          padding: const EdgeInsets.only(top: 5, bottom: 10),
-                          itemBuilder: (BuildContext context, int i) {
-                            return Column(
-                              children: [
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 50,
-                                      child: DSCheckbox(
-                                        isDisable: _shoppingCartController
-                                                    .cartList[index]
-                                                    .items[i]
-                                                    .status ==
-                                                0 ||
-                                            _shoppingCartController
-                                                    .cartList[index]
-                                                    .items[i]
-                                                    .stock ==
-                                                0,
-                                        value: (_shoppingCartController
-                                                .dataList[index]["list"]!
-                                            as List)[i] as bool,
-                                        onChanged: (val) {
-                                          _shoppingCartController.selectOne(
-                                              val!, index, i);
-                                        },
-                                      ),
+                            Container(
+                              width: 15,
+                              height: 15,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(5),
+                                image: DecorationImage(
+                                    image: NetworkImage(_shoppingCartController
+                                        .cartList[index].storePic!),
+                                    fit: BoxFit.cover //铺满全屏
                                     ),
-                                    _merchant(index, i),
-                                  ],
-                                ),
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                if (i != list.length - 1)
-                                  const DSDivider(), //控制最后一个商品无分割线
-                              ],
-                            );
-                          },
-                        )),
-                  ],
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            Flexible(
+                              child: DSText(
+                                data: _shoppingCartController
+                                    .cartList[index].storeName,
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      MediaQuery.removePadding(
+                          context: context,
+                          child: ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: list.length,
+                            padding: const EdgeInsets.only(top: 5, bottom: 10),
+                            itemBuilder: (BuildContext context, int i) {
+                              return Column(
+                                children: [
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  Row(
+                                    children: [
+                                      SizedBox(
+                                        width: 50,
+                                        child: DSCheckbox(
+                                          isDisable:
+                                              _shoppingCartController.status ==
+                                                      '完成'
+                                                  ? false
+                                                  : _shoppingCartController
+                                                              .cartList[index]
+                                                              .items[i]
+                                                              .status ==
+                                                          0 ||
+                                                      _shoppingCartController
+                                                              .cartList[index]
+                                                              .items[i]
+                                                              .stock ==
+                                                          0,
+                                          value: (_shoppingCartController
+                                                  .dataList[index]["list"]!
+                                              as List)[i] as bool,
+                                          onChanged: (val) {
+                                            _shoppingCartController.selectOne(
+                                                val!, index, i);
+                                          },
+                                        ),
+                                      ),
+                                      _merchant(index, i),
+                                    ],
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  if (i != list.length - 1)
+                                    const DSDivider(), //控制最后一个商品无分割线
+                                ],
+                              );
+                            },
+                          )),
+                    ],
+                  ),
                 ),
-              ),
-              getFit(index),
-            ],
-          );
-        });
-      },
-    );
+                getFit(index),
+              ],
+            );
+          },
+        ));
   }
 
   ///底部空间，listview滑到底后显示
@@ -367,8 +369,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                 borderRadius: BorderRadius.circular(10),
                                 color: DSColors.black.withOpacity(0.4)),
                             child: Center(
-                              child: DSText(
-                                data: "已失效",
+                              child: Text(
+                                "已失效",
                                 style: TextStyle(
                                     color: DSColors.white,
                                     fontSize: 18,
