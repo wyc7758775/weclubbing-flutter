@@ -15,27 +15,28 @@ class Urls {
   Urls._();
 
   /// api 后缀
-  static const String apiSuffix = '/weclubbing';
+  static const String _apiSuffix = '/weclubbing';
 
   /// 发布环境 api
-  static const String releaseApiUrl = 'https://vicpalm.com$apiSuffix';
+  static const String _releaseApiUrl = 'https://vicpalm.com$_apiSuffix';
 
   /// 开发环境 api
-  static const String developmentApiUrl = 'https://test.vicpalm.com$apiSuffix';
+  static const String _developmentApiUrl =
+      'https://test.vicpalm.com$_apiSuffix';
 
   /// 发布环境媒体资源前缀
-  static const String releaseMediaPrefix = 'https://vicpalm.com$apiSuffix';
+  static const String _releaseMediaPrefix = 'https://vicpalm.com$_apiSuffix';
 
   /// 开发环境媒体资源前缀
   static const String developmentMediaPrefix =
-      'https://test.vicpalm.com$apiSuffix';
+      'https://test.vicpalm.com$_apiSuffix';
 
   /// 根据环境返回 api
-  static String apiUrl = kReleaseMode ? releaseApiUrl : developmentApiUrl;
+  static String apiUrl = kReleaseMode ? _releaseApiUrl : _developmentApiUrl;
 
   /// 根据环境返回媒体资源前缀
   static String mediaPrefix =
-      kReleaseMode ? releaseMediaPrefix : developmentMediaPrefix;
+      kReleaseMode ? _releaseMediaPrefix : developmentMediaPrefix;
 
   /// 协议
 

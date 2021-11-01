@@ -540,13 +540,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.36.4"
-  fl_umeng:
-    dependency: "direct main"
-    description:
-      name: fl_umeng
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "1.1.9"
   flustars:
     dependency: transitive
     description:
@@ -815,13 +808,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.3"
-  kraken:
-    dependency: "direct main"
-    description:
-      name: kraken
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "0.8.4"
   lint:
     dependency: "direct dev"
     description:

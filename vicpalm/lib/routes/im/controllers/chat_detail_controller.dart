@@ -41,6 +41,32 @@ class IMChatDetailController extends GetxController
   EMConversation get conversation => _conversation.value;
   final _conversation = EMConversation().obs;
 
+  final groupName = ''.obs;
+
+  /// 禁止群成员聊天
+  final _switchBanValue = false.obs;
+
+  /// 屏蔽群信息
+  final _switchShieldingValue = false.obs;
+
+  /// 禁止群成员聊天
+  bool get switchBanValue => _switchBanValue.value;
+  set switchBanValue(bool value) {
+    _switchBanValue(value);
+  }
+
+  /// 屏蔽群信息
+  bool get switchShieldingValue => _switchShieldingValue.value;
+  set switchShieldingValue(bool value) {
+    _switchShieldingValue(value);
+  }
+
+  /// 修改群昵称
+  String get changeGroupName => groupName.value;
+  set changeGroupName(String name) {
+    groupName(name);
+  }
+
   /// 初始化
   Future<void> init() async {
     args = Get.arguments as IMChatDetailPageProps;
@@ -177,12 +203,14 @@ class IMChatDetailController extends GetxController
     scrollController.jumpTo(0);
   }
 
-  /// 发送消息
+  /// 发送文本消息
   Future<void> sendTextMessage(String text) async {
     final _text = text.trim();
     if (_text.isNotEmpty && _imController.isSignIn) {
       final _textMessage = EMMessage.createTxtSendMessage(
-          username: conversation.id!, content: _text);
+        username: conversation.id!,
+        content: _text,
+      );
       _textMessage.chatType = _messageType;
       try {
         final _message = await EMClient().chatManager.sendMessage(_textMessage);
@@ -191,6 +219,31 @@ class IMChatDetailController extends GetxController
       } catch (error, stackTrace) {
         Logger().debug(
           'chatDetail sendTextMessage',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+  }
+
+  /// 发送语言消息
+  Future<void> sendVoiceMessage(String path, double time) async {
+    if (_imController.isSignIn) {
+      final _voiceMessage = EMMessage.createVoiceSendMessage(
+        username: conversation.id!,
+        filePath: path,
+        duration: time.toInt(),
+        displayName: '',
+      );
+      _voiceMessage.chatType = _messageType;
+      try {
+        final _message =
+            await EMClient().chatManager.sendMessage(_voiceMessage);
+        listController.insert(0, _message);
+        scrollToFirst();
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'chatDetail sendVoiceMessage',
           error: error,
           stackTrace: stackTrace,
         );

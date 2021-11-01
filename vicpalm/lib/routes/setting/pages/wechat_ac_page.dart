@@ -80,7 +80,7 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
 
   @override
   Widget build(BuildContext context) {
-
+_wechatACController.vcBlock((dynamic v){Navigator.pop(context, "我是返回值");});
     action();
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
@@ -130,7 +130,7 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
               child: ElevatedButton(
 
                 onPressed: () {
-                  model!=null&&(model as PersonalAcEntity).status==2?_wechatACController.unBingdingAction(code: "",block: (dynamic v){}):
+                  userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.unBingdingAction(code: "",block: (dynamic v){Navigator.pop(context, "我是返回值");}):
                   _wechatACController.action();
                 },
 
@@ -160,7 +160,7 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
                     color: Color(0xffFF7F24),
                   ))), //圆角弧度
                 ),
-                child: const Text("解除认证",
+                child:  Text( userInfo.unionid!=null&&userInfo.unionid!.length>0?"解除认证":"去认证",
                     style: TextStyle(color: Colors.white, fontSize: 14.0)),
               ),
             )

@@ -9,6 +9,7 @@ class MemberCardListCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(model.remarks);
     return Container(
       width: MediaQuery.of(context).size.width-24,
       height: 88,
@@ -30,8 +31,10 @@ class MemberCardListCell extends StatelessWidget {
                     maxHeight:78,
                   ),
                   child: DSText(data: model.name,overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
-                    color: Color(0xff27292B), //设置字体颜色
+                    color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                    //设置字体颜色
                     fontSize: 14, //设置字体大小
+
                   )),
                 )
               ],
