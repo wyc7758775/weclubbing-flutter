@@ -57,6 +57,7 @@ class LiveGoodsView extends StatelessWidget {
                     child: bg.isNotEmpty
                         ? DSImage.network(
                             bg,
+                            width: 200,
                             fit: BoxFit.cover,
                           )
                         : const SizedBox.shrink(),
