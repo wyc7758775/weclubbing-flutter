@@ -30,6 +30,9 @@ double _pointerValue = 0;
 /// 聊天详情界面
 @GetXRouteGetPage(name: IMPageKeys.imChatDetail, binding: IMChatDetailBinding)
 class IMChatDetailPage extends GetView<IMChatDetailController> {
+  /// 构造
+  const IMChatDetailPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Material(

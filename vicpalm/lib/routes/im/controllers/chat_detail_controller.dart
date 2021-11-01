@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/widgets/text_selection_controls
 import 'package:flutter/material.dart';
 import 'package:flutter_sound/flutter_sound.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:logger/logger.dart' as logger;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -40,10 +41,12 @@ class IMChatDetailController extends GetxController
   final _voiceCodec = Codec.aacADTS;
 
   /// 语音播放控制器
-  FlutterSoundPlayer? voicePlayer = FlutterSoundPlayer();
+  FlutterSoundPlayer? voicePlayer =
+      FlutterSoundPlayer(logLevel: logger.Level.nothing);
 
   /// 语音录制控制器
-  FlutterSoundRecorder? voiceRecorder = FlutterSoundRecorder();
+  FlutterSoundRecorder? voiceRecorder =
+      FlutterSoundRecorder(logLevel: logger.Level.nothing);
 
   /// 语音录制回调
   StreamSubscription? _voiceRecorderSubscription;
@@ -55,12 +58,12 @@ class IMChatDetailController extends GetxController
       RecordingDisposition(Duration.zero, null).obs;
 
   /// 语音播放控制器是否初始化
-  bool get isSoundPlayerInit => _isSoundPlayerInit.value;
-  final _isSoundPlayerInit = false.obs;
+  bool get isVoicePlayerInit => _isVoicePlayerInit.value;
+  final _isVoicePlayerInit = false.obs;
 
   /// 语音录制控制器是否初始化
-  bool get isSoundRecorderInit => _isSoundRecorderInit.value;
-  final _isSoundRecorderInit = false.obs;
+  bool get isVoiceRecorderInit => _isVoiceRecorderInit.value;
+  final _isVoiceRecorderInit = false.obs;
 
   /// 发送组件
   IMChatSendWidgetState? sendState;
@@ -124,43 +127,77 @@ class IMChatDetailController extends GetxController
       return;
     }
     _conversation(_conv);
-    try {
-      _conv.markAllMessagesAsRead();
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'chatDetail markAllMessagesAsRead',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
     EMClient().chatManager.addListener(this);
     EMClient().chatRoomManager.addChatRoomChangeListener(this);
+    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+      try {
+        _conv!.markAllMessagesAsRead();
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'chatDetail markAllMessagesAsRead',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    });
   }
 
   Future<void> _initSound() async {
-    voicePlayer!.openAudioSession().then((value) {
-      _isSoundPlayerInit(true);
-    });
-    // final status = await Permission.microphone.request();
-    // if (status != PermissionStatus.granted) {
-    //   throw RecordingPermissionException('Microphone permission not granted');
-    // }
-    voiceRecorder!.openAudioSession().then((value) {
-      _isSoundRecorderInit(true);
-      voiceRecorder!.setSubscriptionDuration(const Duration(milliseconds: 100));
-      _voiceRecorderSubscription = voiceRecorder!.onProgress?.listen((e) {
-        _voiceRecordingDisposition(e);
-      });
+    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+      try {
+        voicePlayer!
+            .openAudioSession(focus: AudioFocus.requestFocusAndStopOthers)
+            .then((value) {
+          _isVoicePlayerInit(true);
+        });
+        // final status = await Permission.microphone.request();
+        // if (status != PermissionStatus.granted) {
+        //   throw RecordingPermissionException('Microphone permission not granted');
+        // }
+        voiceRecorder!
+            .openAudioSession(focus: AudioFocus.requestFocusAndStopOthers)
+            .then((value) {
+          _isVoiceRecorderInit(true);
+          voiceRecorder!
+              .setSubscriptionDuration(const Duration(milliseconds: 100));
+          _voiceRecorderSubscription = voiceRecorder!.onProgress?.listen((e) {
+            debugPrint('voice record: $e');
+            _voiceRecordingDisposition(e);
+          });
+        });
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'initSound',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
     });
   }
 
   Future<void> _closeSound() async {
-    voicePlayer!.closeAudioSession();
-    voicePlayer = null;
-    _voiceRecorderSubscription!.cancel();
-    _voiceRecorderSubscription = null;
-    voiceRecorder!.closeAudioSession();
-    voiceRecorder = null;
+    if (!voicePlayer!.isStopped) {
+      stopPlayVoice();
+    }
+    if (!voiceRecorder!.isStopped) {
+      stopRecorderVoice();
+    }
+    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+      try {
+        voicePlayer!.closeAudioSession();
+        voicePlayer = null;
+        _voiceRecorderSubscription!.cancel();
+        _voiceRecorderSubscription = null;
+        voiceRecorder!.closeAudioSession();
+        voiceRecorder = null;
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'closeSound',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    });
   }
 
   @override
@@ -354,37 +391,80 @@ class IMChatDetailController extends GetxController
   }
 
   /// 开始播放语音
-  Future<Duration?> playVoice(
+  Future<Duration?> startPlayVoice(
     String path, {
     TWhenFinished? whenFinished,
   }) async {
     /// TODO 请求系统权限
-    assert(_isSoundPlayerInit.value &&
-        voiceRecorder!.isStopped &&
-        voicePlayer!.isStopped);
-    return voicePlayer!.startPlayer(
-      fromURI: path,
-      codec: _voiceCodec,
-      whenFinished: whenFinished,
-    );
+    if (_isVoicePlayerInit.value) {
+      try {
+        if (!voiceRecorder!.isStopped) {
+          await stopRecorderVoice();
+        }
+        if (!voicePlayer!.isStopped) {
+          await stopPlayVoice();
+        }
+        return voicePlayer!.startPlayer(
+          fromURI: path,
+          codec: _voiceCodec,
+          whenFinished: whenFinished,
+        );
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'startPlayVoice',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
   }
 
   /// 停止播放语音
-  Future<void> stopPlayer() async {
-    return voicePlayer!.stopPlayer();
+  Future<void> stopPlayVoice() async {
+    try {
+      return voicePlayer!.stopPlayer();
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'stopPlayVoice',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 开始录制语音
-  Future<String> startRecordVoice({String? path}) async {
+  Future<String?> startRecordVoice({String? path}) async {
     /// TODO 请求系统权限
-    final _tempDir = await getTemporaryDirectory();
-    final _path = path ?? '${_tempDir.path}/${const Uuid().v4()}.aac';
-    await voiceRecorder!.startRecorder(toFile: _path, codec: _voiceCodec);
-    return _path;
+    try {
+      if (!voicePlayer!.isStopped) {
+        await stopPlayVoice();
+      }
+      if (!voiceRecorder!.isStopped) {
+        await stopRecorderVoice();
+      }
+      final _tempDir = await getTemporaryDirectory();
+      final _path = path ?? '${_tempDir.path}/${const Uuid().v4()}.aac';
+      await voiceRecorder!.startRecorder(toFile: _path, codec: _voiceCodec);
+      return _path;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'startRecordVoice',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 停止录制语音
   Future<String?> stopRecorderVoice() async {
-    return voiceRecorder!.stopRecorder();
+    try {
+      return voiceRecorder!.stopRecorder();
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'stopRecorderVoice',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 }

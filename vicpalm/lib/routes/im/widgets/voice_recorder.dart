@@ -5,12 +5,12 @@ import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_control
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/utils/common_toast.dart';
 
-import 'voice_overlay.dart';
+import 'voice_recorder_overlay.dart';
 
 ///
-class IMVoiceWidget extends StatefulWidget {
+class IMVoiceRecorder extends StatefulWidget {
   /// startRecord 开始录制回调  stopRecord回调
-  const IMVoiceWidget({
+  const IMVoiceRecorder({
     Key? key,
     this.onStartRecord,
     this.onStopRecord,
@@ -39,10 +39,10 @@ class IMVoiceWidget extends StatefulWidget {
   final Decoration? decoration;
 
   @override
-  _IMVoiceWidgetState createState() => _IMVoiceWidgetState();
+  _IMVoiceRecorderState createState() => _IMVoiceRecorderState();
 }
 
-class _IMVoiceWidgetState extends State<IMVoiceWidget> {
+class _IMVoiceRecorderState extends State<IMVoiceRecorder> {
   final _imController = Get.find<IMChatDetailController>();
 
   // 倒计时总时长
@@ -78,7 +78,7 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
   void buildOverLayView(BuildContext context) {
     if (overlayEntry == null) {
       overlayEntry = OverlayEntry(builder: (content) {
-        return IMVoiceOverlay(
+        return IMVoiceRecorderOverlay(
           icon: Column(
             children: <Widget>[
               Container(
@@ -149,6 +149,11 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
     // 显示录音悬浮布局
     buildOverLayView(context);
     _imController.startRecordVoice().then((value) {
+      if (value == null) {
+        /// TODO 开始录音失败
+        hideVoiceView();
+        return;
+      }
       _path = value;
       widget.onStartRecord?.call();
     });
