@@ -181,6 +181,7 @@ class _IMMessageItemState extends State<IMMessageItem>
   /// 语音
   Widget? getVoiceWidget() {
     final _messageBody = _body! as EMVoiceMessageBody;
+    print(_messageBody);
     final _d = _messageBody.duration ?? 2;
     final _w = _d * 30;
     return SizedBox(

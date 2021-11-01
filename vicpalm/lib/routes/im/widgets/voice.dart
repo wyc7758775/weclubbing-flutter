@@ -1,7 +1,8 @@
 import 'dart:async';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_plugin_record/flutter_plugin_record.dart';
 import 'package:flutter_plugin_record/utils/common_toast.dart';
 
 import 'voice_overlay.dart';
@@ -9,24 +10,24 @@ import 'voice_overlay.dart';
 ///
 class IMVoiceWidget extends StatefulWidget {
   /// startRecord 开始录制回调  stopRecord回调
-  const IMVoiceWidget(
-      {Key? key,
-      this.onStartRecord,
-      this.onStopRecord,
-      this.onCancelRecord,
-      this.height,
-      this.decoration,
-      this.margin})
-      : super(key: key);
+  const IMVoiceWidget({
+    Key? key,
+    this.onStartRecord,
+    this.onStopRecord,
+    this.onCancelRecord,
+    this.height,
+    this.decoration,
+    this.margin,
+  }) : super(key: key);
 
   ///
-  final Function? onStartRecord;
+  final VoidCallback? onStartRecord;
 
   ///
-  final Function? onStopRecord;
+  final Function(String path, double duration)? onStopRecord;
 
   ///
-  final Function? onCancelRecord;
+  final VoidCallback? onCancelRecord;
 
   ///
   final double? height;
@@ -42,6 +43,8 @@ class IMVoiceWidget extends StatefulWidget {
 }
 
 class _IMVoiceWidgetState extends State<IMVoiceWidget> {
+  final _imController = Get.find<IMChatDetailController>();
+
   // 倒计时总时长
   final int _countTotal = 12;
   double started = 0.0;
@@ -49,77 +52,26 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
   bool isUp = false;
   String textShow = "按住说话";
   String toastShow = "手指上滑,取消发送";
-  String voiceIco = "images/voice_volume_1.png";
 
-  ///默认隐藏状态
+  // 默认隐藏状态
   bool voiceState = true;
-  FlutterPluginRecord? recordPlugin;
+
+  // FlutterPluginRecord? recordPlugin;
   Timer? _timer;
   int _count = 0;
   OverlayEntry? overlayEntry;
 
+  String _path = '';
+
   @override
   void initState() {
     super.initState();
-    recordPlugin = FlutterPluginRecord();
+  }
 
-    _init();
-
-    ///初始化方法的监听
-    recordPlugin?.responseFromInit.listen((data) {
-      if (data) {
-        print("初始化成功");
-      } else {
-        print("初始化失败");
-      }
-    });
-
-    /// 开始录制或结束录制的监听
-    recordPlugin?.response.listen((data) {
-      if (data.msg == "onStop") {
-        ///结束录制时会返回录制文件的地址方便上传服务器
-        print("onStop  " + data.path!);
-        if (isUp) {
-          widget.onCancelRecord?.call();
-          return;
-        }
-        if (widget.onStopRecord != null) {
-          widget.onStopRecord!(data.path, data.audioTimeLength);
-        }
-      } else if (data.msg == "onStart") {
-        print("onStart --");
-        if (widget.onStartRecord != null) widget.onStartRecord!();
-      }
-    });
-
-    ///录制过程监听录制的声音的大小 方便做语音动画显示图片的样式
-    recordPlugin!.responseFromAmplitude.listen((data) {
-      var voiceData = double.parse(data.msg ?? '');
-      setState(() {
-        if (voiceData > 0 && voiceData < 0.1) {
-          voiceIco = "images/voice_volume_2.png";
-        } else if (voiceData > 0.2 && voiceData < 0.3) {
-          voiceIco = "images/voice_volume_3.png";
-        } else if (voiceData > 0.3 && voiceData < 0.4) {
-          voiceIco = "images/voice_volume_4.png";
-        } else if (voiceData > 0.4 && voiceData < 0.5) {
-          voiceIco = "images/voice_volume_5.png";
-        } else if (voiceData > 0.5 && voiceData < 0.6) {
-          voiceIco = "images/voice_volume_6.png";
-        } else if (voiceData > 0.6 && voiceData < 0.7) {
-          voiceIco = "images/voice_volume_7.png";
-        } else if (voiceData > 0.7 && voiceData < 1) {
-          voiceIco = "images/voice_volume_7.png";
-        } else {
-          voiceIco = "images/voice_volume_1.png";
-        }
-        if (overlayEntry != null) {
-          overlayEntry!.markNeedsBuild();
-        }
-      });
-
-      print("振幅大小   " + voiceData.toString() + "  " + voiceIco);
-    });
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
   }
 
   ///显示录音悬浮布局
@@ -131,25 +83,47 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
             children: <Widget>[
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: _countTotal - _count < 11
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 15.0),
-                          child: Text(
-                            (_countTotal - _count).toString(),
-                            style: const TextStyle(
-                              fontSize: 70.0,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      )
-                    : Image.asset(
-                        voiceIco,
-                        width: 100,
-                        height: 100,
-                        package: 'flutter_plugin_record',
-                      ),
+                child:
+                    // _countTotal - _count < 11
+                    //     ? Center(
+                    //         child: Padding(
+                    //           padding: const EdgeInsets.only(bottom: 15.0),
+                    //           child: Text(
+                    //             (_countTotal - _count).toString(),
+                    //             style: const TextStyle(
+                    //               fontSize: 70.0,
+                    //               color: Colors.white,
+                    //             ),
+                    //           ),
+                    //         ),
+                    //       )
+                    //     :
+                    Obx(() {
+                  final _d = _imController.voiceRecordingDisposition;
+                  final _v = (_d.decibels ?? 0.0) / 120.0;
+                  String _i = "images/voice_volume_1.png";
+                  if (_v > 0 && _v < 0.1) {
+                    _i = "images/voice_volume_2.png";
+                  } else if (_v > 0.2 && _v < 0.3) {
+                    _i = "images/voice_volume_3.png";
+                  } else if (_v > 0.3 && _v < 0.4) {
+                    _i = "images/voice_volume_4.png";
+                  } else if (_v > 0.4 && _v < 0.5) {
+                    _i = "images/voice_volume_5.png";
+                  } else if (_v > 0.5 && _v < 0.6) {
+                    _i = "images/voice_volume_6.png";
+                  } else if (_v > 0.6 && _v < 0.7) {
+                    _i = "images/voice_volume_7.png";
+                  } else if (_v > 0.7 && _v < 1) {
+                    _i = "images/voice_volume_7.png";
+                  }
+                  return Image.asset(
+                    _i,
+                    width: 100,
+                    height: 100,
+                    package: 'flutter_plugin_record',
+                  );
+                }),
               ),
               Text(
                 toastShow,
@@ -167,19 +141,20 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
     }
   }
 
-  void showVoiceView() {
+  Future<void> showVoiceView() async {
     setState(() {
       textShow = "松开结束";
       voiceState = false;
     });
-
-    ///显示录音悬浮布局
+    // 显示录音悬浮布局
     buildOverLayView(context);
-
-    start();
+    _imController.startRecordVoice().then((value) {
+      _path = value;
+      widget.onStartRecord?.call();
+    });
   }
 
-  void hideVoiceView() {
+  Future<void> hideVoiceView() async {
     if (_timer!.isActive) {
       if (_count < 1) {
         CommonToast.showView(
@@ -200,21 +175,25 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
       voiceState = true;
     });
 
-    stop();
+    _imController.stopRecorderVoice().then((value) {
+      if (isUp) {
+        widget.onCancelRecord?.call();
+        return;
+      }
+      if (widget.onStopRecord != null) {
+        widget.onStopRecord!(
+          _path,
+          _imController.voiceRecordingDisposition.duration.inSeconds.toDouble(),
+        );
+      }
+    });
     if (overlayEntry != null) {
       overlayEntry?.remove();
       overlayEntry = null;
     }
-
-    if (isUp) {
-      print("取消发送");
-    } else {
-      print("进行发送");
-    }
   }
 
-  void moveVoiceView() {
-    // print(offset - start);
+  Future<void> moveVoiceView() async {
     setState(() {
       isUp = started - offset > 100 ? true : false;
       if (isUp) {
@@ -227,21 +206,6 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
     });
   }
 
-  ///初始化语音录制的方法
-  void _init() async {
-    recordPlugin?.init();
-  }
-
-  ///开始语音录制的方法
-  void start() async {
-    recordPlugin?.start();
-  }
-
-  ///停止语音录制的方法
-  void stop() {
-    recordPlugin?.stop();
-  }
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -249,7 +213,6 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
         started = details.globalPosition.dy;
         _timer = Timer.periodic(const Duration(milliseconds: 1000), (t) {
           _count++;
-          print('_count is 👉 $_count');
           if (_count == _countTotal) {
             hideVoiceView();
           }
@@ -279,12 +242,5 @@ class _IMVoiceWidgetState extends State<IMVoiceWidget> {
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    recordPlugin?.dispose();
-    _timer?.cancel();
-    super.dispose();
   }
 }
