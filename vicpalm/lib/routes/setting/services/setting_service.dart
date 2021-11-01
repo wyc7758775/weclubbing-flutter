@@ -316,7 +316,7 @@ mixin SettingService {
       //   return _result;
       // // }
       final _result = await ApiClient()
-          .postResult<dynamic>(path: "/remote/personal/profile/login/binding/wechat",query: <String,String>{
+          .postResult<ApiClientResult<dynamic>>(path: "/remote/personal/profile/login/binding/wechat",query: <String,String>{
         "code":code,
         // "captcha":captcha,
         // "phone":phone,
@@ -337,6 +337,7 @@ mixin SettingService {
   ///解绑
   Future<ApiClientResult<dynamic>>wechatAcUnBindingActionService({
     required String code,
+    required String appId,
   }) async {
     try {
 
@@ -350,10 +351,16 @@ mixin SettingService {
       final _result = await ApiClient()
           .postResult<dynamic>(path: "/remote/personal/profile/login/unbinding/wechat",query: <String,String>{
         "code":code,
+        "appId":appId,
         // "captcha":captcha,
         // "phone":phone,
         // "pin":_encryptedPin,
       });
+
+
+
+
+
       return _result;
 
 

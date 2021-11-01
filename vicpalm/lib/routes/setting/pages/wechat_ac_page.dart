@@ -80,9 +80,7 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
 
   @override
   Widget build(BuildContext context) {
-    // _wechatACController.context(context as BuildContext);
-// _wechatACController.vcBlock((dynamic v){Navigator.pop(context, "我是返回值");});
-    // action();
+    userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.binding(true):_wechatACController.binding(false);
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -101,11 +99,13 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
               height: (MediaQuery.of(context).size.width - 32) * 158 / 343,
             ),
             const SizedBox(height: 24),
-            const Text("已认证微信",
-                style: TextStyle(
-                  color: Color(0xff5FA4E9), //设置字体颜色
-                  fontSize: 18, //设置字体大小
-                )),
+             Obx((){return
+               Text(_wechatACController.binding.value==true?"已认证微信":"未认证",
+                   style: TextStyle(
+                     color: Color(0xff5FA4E9), //设置字体颜色
+                     fontSize: 18, //设置字体大小
+                   ));
+             }),
             const SizedBox(height: 15),
             Container(width: 160, height: 0.5, color: const Color(0xffeeeeee)),
             const SizedBox(height: 8),
@@ -132,7 +132,7 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
 
                 onPressed: () {
                   // userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.unBingdingAction(code: "",block: (dynamic v){Navigator.pop(context, "我是返回值");}):
-                  _wechatACController.action();
+                  _wechatACController.action(block: (dynamic v){Navigator.pop(context, "我是返回值");});
                 },
 
                 // =>
@@ -161,8 +161,11 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
                     color: Color(0xffFF7F24),
                   ))), //圆角弧度
                 ),
-                child:  Text( userInfo.unionid!=null&&userInfo.unionid!.length>0?"解除认证":"去认证",
-                    style: TextStyle(color: Colors.white, fontSize: 14.0)),
+                child:
+                Obx((){return
+                  Text( _wechatACController.binding.value==true?"解除认证":"去认证",
+                      style: TextStyle(color: Colors.white, fontSize: 14.0));
+                }),
               ),
             )
           ],
