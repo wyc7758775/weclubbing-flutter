@@ -98,9 +98,9 @@ class EsignProtocolDetails extends StatelessWidget {
             width: 343,
             child: const Center(
                 child: Text(
-                  "签约",
-                  style: TextStyle(color: Colors.white, fontSize: 16),
-                )),
+              "签约",
+              style: TextStyle(color: Colors.white, fontSize: 16),
+            )),
           ),
         ]),
       ),

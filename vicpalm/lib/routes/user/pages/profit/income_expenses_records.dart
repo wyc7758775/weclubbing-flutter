@@ -340,51 +340,50 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             child: Obx(() {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DSTouchable(
-                    onPress: () {
-                      final DateTime? maxDate = endTime.value.isEmpty
-                          ? null
-                          : DateTime.parse(endTime.value)
-                              .add(const Duration(days: 1));
-                      DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          maxDate: maxDate?.add(const Duration(
-                              hours: 23, minutes: 59, seconds: 59)),
-                          onConfirm: (value) {
-                            startTime(value.format(format: "yyyy-MM-dd"));
-                            // getData(isRefresh: true);
-                            listController.callRefresh();
-                          });
-                    },
-                    child: DSText(
-                      data: startTime.value.isEmpty ? "起始日期" : startTime.value,
+              return DSTouchable(
+                onPress: () {
+                  DSDatetimePicker.show(
+                      type: DSDatetimePickerType.date,
+                      maxDate: DateTime.now().add(const Duration(
+                        hours: 23,
+                      )),
+                      defaultDate: startTime.value.isEmpty
+                          ? DateTime.now().add(const Duration(
+                              days: -1,
+                            ))
+                          : DateTime.parse(startTime.value),
+                      onConfirm: (value) {
+                        final start = value.format(format: "yyyy-MM-dd");
+
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            minDate: DateTime.parse(start),
+                            defaultDate: DateTime.parse(start)
+                                .add(const Duration(days: 1)),
+                            onConfirm: (value) {
+                              final end = value.format(format: "yyyy-MM-dd");
+
+                              startTime(start);
+                              endTime(end);
+
+                              listController.callRefresh();
+                            });
+                      });
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      startTime.value.isEmpty ? "起始日期" : startTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
-                  ),
-                  DSTouchable(
-                    onPress: () {
-                      final DateTime? minDate = startTime.value.isEmpty
-                          ? null
-                          : DateTime.parse(startTime.value);
-                      DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          minDate: minDate,
-                          onConfirm: (value) {
-                            endTime(value.format(format: "yyyy-MM-dd"));
-                            // getData(isRefresh: true);
-                            listController.callRefresh();
-                          });
-                    },
-                    child: DSText(
-                      data: endTime.value.isEmpty ? "结束日期" : endTime.value,
+                    Text(
+                      endTime.value.isEmpty ? "结束日期" : endTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             }),
           ),

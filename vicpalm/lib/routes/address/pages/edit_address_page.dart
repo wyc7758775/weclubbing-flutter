@@ -277,16 +277,26 @@ class EditAddressPage extends StatelessWidget {
 
   /// 选则地址
   void locationPicker() {
-    Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!.then((dynamic value) {
+    Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!
+        .then((dynamic value) async {
+      final list = _editAddressController.allCity;
       if (value != null) {
         value = value as AmapPoisPois;
+        var pIndex =
+            list.indexWhere((element) => element.txCode == value.adcode);
+        var aIndex =
+            list.indexWhere((element) => element.txCode == value.pcode);
+        var cIndex =
+            list.indexWhere((element) => element.name == value.cityname);
         var temp = _editAddressController.customerAddress;
-        temp.provinceName = value.pname;
-        temp.provinceCode = value.pcode;
-        temp.cityName = value.cityname;
-        temp.cityCode = value.citycode;
-        temp.areaName = value.adname;
-        temp.areaCode = value.adcode;
+        temp.provinceName = list[aIndex].name;
+        temp.provinceCode = list[aIndex].code;
+        temp.cityName = list[cIndex].name;
+        temp.cityCode = list[cIndex].code;
+        temp.areaName = list[pIndex].name;
+        temp.areaCode = list[pIndex].code;
+        _textController.text = value.address ?? '';
+        temp.address = value.address;
         _editAddressController.customerAddress = temp;
       }
     });

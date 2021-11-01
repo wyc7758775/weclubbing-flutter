@@ -126,6 +126,7 @@ flutter:
     - assets/images/wallet/bankCard/icon/
     - assets/images/estate/
     - assets/images/my_profit/
+    - assets/images/merchant/
     - assets/images/user/
     - assets/
     - assets/json/

@@ -97,9 +97,14 @@ class AddressController extends GetxController with AddressService {
   }
 
   ///编辑地址
-  void toEditAdder(int index) {
-    Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
+  void toEditAdder(int index) async {
+    // Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
+    //     arguments: _customerAddressList[index]);
+    final result = Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
         arguments: _customerAddressList[index]);
+    if (await result == 'refresh') {
+      refreshAddress();
+    }
   }
 
   ///添加地址

@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -14,12 +14,12 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_elite.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_intro.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_live.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_news.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_list.dart';
@@ -118,6 +118,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 工具类
   final helper = MerchantDetailsHelper();
+
+  Offset offsetA = const Offset(15, kToolbarHeight + 100);
 
   /// 初始化tabBar
   void initTitleBarData() {
@@ -269,13 +271,15 @@ class _MerchantDetailsState extends State<MerchantDetails> {
         .getCompanyNewsList(
             merchantCode: merchantCode,
             page: pageIndex++,
-            type: typeList[typeIndex.value])
+            type: typeList.isEmpty ? "all" : typeList[typeIndex.value])
         .then((value) {
       if (value.xList != null) {
         newsDataList.addAll(value.xList!);
         if (newsDataList.length == value.count) {
           easyController.finishLoad(noMore: true);
         }
+      } else {
+        easyController.finishLoad(noMore: true);
       }
     });
   }
@@ -284,6 +288,56 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
+      body: DSLoader(
+        request: () async {
+          await getData();
+
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return Stack(
+            children: [
+              merchantInfo.value.merchant?.template?.templateCode == "estate"
+                  ? getEState()
+                  : getMerchant(),
+              Positioned(
+                left: offsetA.dx,
+                top: offsetA.dy,
+                child: Draggable(
+                    childWhenDragging: Container(),
+                    feedback: Material(
+                      color: Colors.transparent,
+                      child: Image.asset(
+                        "assets/images/merchant/icon_merchant_call.png",
+                        width: 44,
+                        height: 44,
+                      ),
+                    ),
+                    child: DSTouchable(
+                      child: Image.asset(
+                        "assets/images/merchant/icon_merchant_call.png",
+                        width: 44,
+                        height: 44,
+                      ),
+                    ),
+                    onDraggableCanceled: (Velocity velocity, Offset offset) {
+                      double x;
+                      if (offset.dx > MediaQuery.of(context).size.width / 2) {
+                        x = MediaQuery.of(context).size.width - 44 - 15;
+                      } else {
+                        x = 15;
+                      }
+
+                      offsetA = Offset(x, offset.dy);
+
+                      setState(() {});
+                    }),
+              )
+            ],
+          );
+        },
+      ),
+      /*
       body: Obx(() {
         if (merchantInfo.value.merchant == null) {
           return const CompanySkeleton();
@@ -292,6 +346,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             ? getEState()
             : getMerchant();
       }),
+
+       */
     );
   }
 
@@ -319,6 +375,15 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                     child: MerchantSignIn(
                         merchantInfo: merchantInfo.value, isSign: isSign.value),
                   );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  if (merchantInfo.value.merchant?.isLive != 1) {
+                    return MerchantLive(merchantInfo: merchantInfo.value);
+                  } else {
+                    return Container();
+                  }
                 }),
               ),
 
@@ -374,8 +439,12 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       key: helper.newsKey,
       margin: const EdgeInsets.only(left: 16, right: 16, top: 34, bottom: 10),
       child: Text(
-        "最新资讯",
-        style: TextStyle(color: DSColors.black, fontSize: 16),
+        "动态",
+        style: TextStyle(
+          color: DSColors.black,
+          fontSize: 17,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -385,20 +454,25 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     return DSTouchable(
       child: Container(
         margin: const EdgeInsets.only(left: 16, right: 16, top: 24),
-        padding: const EdgeInsets.all(6),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           color: DSColors.white,
         ),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: Image.network(
-                CardCommon.squareImage,
-                width: 48,
-                height: 48,
-                fit: BoxFit.cover,
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: DSColors.color_F2),
+              child: Center(
+                child: Image.asset(
+                  "assets/images/merchant/icon_merchant_go.png",
+                  width: 28,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(width: 8),
