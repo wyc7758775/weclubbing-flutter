@@ -36,8 +36,10 @@ dependencies:
   #  flutter_code_push_next:
   #    path: ../../chimera_flutter_code_push/flutter_code_push_next
   flutter_easyrefresh: ^2.2.1
+  flutter_ffmpeg: ^0.4.2
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
+  flutter_sound: ^8.4.1+1
   fluwx: ^3.6.1+2
   gallery_saver:
     path: ../deps/gallery_saver

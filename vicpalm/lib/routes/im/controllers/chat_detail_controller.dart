@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
@@ -5,7 +7,10 @@ import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/widgets/send.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/widgets/text_selection_controls.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_sound/flutter_sound.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:uuid/uuid.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -31,6 +36,32 @@ class IMChatDetailController extends GetxController
   /// 键盘焦点控制器
   final focusNode = FocusNode();
 
+  /// 音频格式
+  final _voiceCodec = Codec.aacADTS;
+
+  /// 语音播放控制器
+  FlutterSoundPlayer? voicePlayer = FlutterSoundPlayer();
+
+  /// 语音录制控制器
+  FlutterSoundRecorder? voiceRecorder = FlutterSoundRecorder();
+
+  /// 语音录制回调
+  StreamSubscription? _voiceRecorderSubscription;
+
+  /// 语音录制结果
+  RecordingDisposition get voiceRecordingDisposition =>
+      _voiceRecordingDisposition.value;
+  final _voiceRecordingDisposition =
+      RecordingDisposition(Duration.zero, null).obs;
+
+  /// 语音播放控制器是否初始化
+  bool get isSoundPlayerInit => _isSoundPlayerInit.value;
+  final _isSoundPlayerInit = false.obs;
+
+  /// 语音录制控制器是否初始化
+  bool get isSoundRecorderInit => _isSoundRecorderInit.value;
+  final _isSoundRecorderInit = false.obs;
+
   /// 发送组件
   IMChatSendWidgetState? sendState;
 
@@ -41,6 +72,7 @@ class IMChatDetailController extends GetxController
   EMConversation get conversation => _conversation.value;
   final _conversation = EMConversation().obs;
 
+  /// 群昵称
   final groupName = ''.obs;
 
   /// 禁止群成员聊天
@@ -51,24 +83,27 @@ class IMChatDetailController extends GetxController
 
   /// 禁止群成员聊天
   bool get switchBanValue => _switchBanValue.value;
+
   set switchBanValue(bool value) {
     _switchBanValue(value);
   }
 
   /// 屏蔽群信息
   bool get switchShieldingValue => _switchShieldingValue.value;
+
   set switchShieldingValue(bool value) {
     _switchShieldingValue(value);
   }
 
   /// 修改群昵称
   String get changeGroupName => groupName.value;
+
   set changeGroupName(String name) {
     groupName(name);
   }
 
   /// 初始化
-  Future<void> init() async {
+  Future<void> _init() async {
     args = Get.arguments as IMChatDetailPageProps;
     EMConversation? _conv;
     try {
@@ -102,10 +137,37 @@ class IMChatDetailController extends GetxController
     EMClient().chatRoomManager.addChatRoomChangeListener(this);
   }
 
+  Future<void> _initSound() async {
+    voicePlayer!.openAudioSession().then((value) {
+      _isSoundPlayerInit(true);
+    });
+    // final status = await Permission.microphone.request();
+    // if (status != PermissionStatus.granted) {
+    //   throw RecordingPermissionException('Microphone permission not granted');
+    // }
+    voiceRecorder!.openAudioSession().then((value) {
+      _isSoundRecorderInit(true);
+      voiceRecorder!.setSubscriptionDuration(const Duration(milliseconds: 100));
+      _voiceRecorderSubscription = voiceRecorder!.onProgress?.listen((e) {
+        _voiceRecordingDisposition(e);
+      });
+    });
+  }
+
+  Future<void> _closeSound() async {
+    voicePlayer!.closeAudioSession();
+    voicePlayer = null;
+    _voiceRecorderSubscription!.cancel();
+    _voiceRecorderSubscription = null;
+    voiceRecorder!.closeAudioSession();
+    voiceRecorder = null;
+  }
+
   @override
   Future<void> onInit() async {
     super.onInit();
-    await init();
+    _init();
+    _initSound();
   }
 
   /// 初始化
@@ -115,6 +177,7 @@ class IMChatDetailController extends GetxController
     scrollController.dispose();
     textController.dispose();
     focusNode.dispose();
+    _closeSound();
   }
 
   /// 收到消息[messages]
@@ -288,5 +351,40 @@ class IMChatDetailController extends GetxController
       );
     }
     return _list;
+  }
+
+  /// 开始播放语音
+  Future<Duration?> playVoice(
+    String path, {
+    TWhenFinished? whenFinished,
+  }) async {
+    /// TODO 请求系统权限
+    assert(_isSoundPlayerInit.value &&
+        voiceRecorder!.isStopped &&
+        voicePlayer!.isStopped);
+    return voicePlayer!.startPlayer(
+      fromURI: path,
+      codec: _voiceCodec,
+      whenFinished: whenFinished,
+    );
+  }
+
+  /// 停止播放语音
+  Future<void> stopPlayer() async {
+    return voicePlayer!.stopPlayer();
+  }
+
+  /// 开始录制语音
+  Future<String> startRecordVoice({String? path}) async {
+    /// TODO 请求系统权限
+    final _tempDir = await getTemporaryDirectory();
+    final _path = path ?? '${_tempDir.path}/${const Uuid().v4()}.aac';
+    await voiceRecorder!.startRecorder(toFile: _path, codec: _voiceCodec);
+    return _path;
+  }
+
+  /// 停止录制语音
+  Future<String?> stopRecorderVoice() async {
+    return voiceRecorder!.stopRecorder();
   }
 }
