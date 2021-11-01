@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -181,29 +182,44 @@ class _IMMessageItemState extends State<IMMessageItem>
   /// 语音
   Widget? getVoiceWidget() {
     final _messageBody = _body! as EMVoiceMessageBody;
-    print(_messageBody);
     final _d = _messageBody.duration ?? 2;
-    final _w = _d * 30;
-    return SizedBox(
-      width: _w / 2,
-      height: 24,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            '$_d"',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
+    final _w = max<double>(
+      36,
+      min<double>(MediaQuery.of(context).size.width / 2, _d * 20),
+    );
+    return DSTouchable(
+      onPress: () {
+        final _path = _messageBody.localPath ?? _messageBody.remotePath;
+        if (_path != null) {
+          _chatDetailController.startPlayVoice(
+            _path,
+            whenFinished: () {
+              setState(() {});
+            },
+          );
+        }
+      },
+      child: SizedBox(
+        width: _w,
+        height: 24,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '$_d"',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+              ),
             ),
-          ),
-          const Icon(
-            Icons.record_voice_over_sharp,
-            color: Colors.white,
-            size: 16,
-          ),
-        ],
+            const Icon(
+              Icons.record_voice_over_sharp,
+              color: Colors.white,
+              size: 16,
+            ),
+          ],
+        ),
       ),
     );
   }
