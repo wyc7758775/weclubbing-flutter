@@ -11,6 +11,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'chat_setting.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 
@@ -120,11 +122,11 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
   }
 
   Widget _actionsSetting() {
+    final _props = Get.arguments as IMChatDetailPageProps;
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(
-          IMPageKeys.imChatSet,
-        );
+        Get.toNamed<dynamic>(IMPageKeys.imChatSet,
+            arguments: IMChatSettingPageProps(id: _props.id));
       },
       child: Icon(
         Icons.more_horiz_sharp,

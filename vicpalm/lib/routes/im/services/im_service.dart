@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart'
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 
 /// 数据层服务
 mixin IMService {
@@ -86,6 +87,40 @@ mixin IMService {
       e.printError();
     }
     return groupList;
+  }
+
+  ///
+  Future<EMCursorResult<EMUserInfo>> requestGroupMembers(
+    String groupId, {
+    int pageSize = 200,
+    String cursor = '',
+  }) async {
+    EMCursorResult<String>? _result;
+    try {
+      _result = await EMGroupManager().fetchGroupMembers(
+        groupId,
+        pageSize: pageSize,
+        cursor: cursor,
+      );
+      if (_result.list != null && _result.list!.isNotEmpty) {
+        final _result2 =
+            await EMUserInfoManager().fetchUserInfoByUserId(_result.list!);
+        return EMCursorResult<EMUserInfo>(
+          list: _result2,
+          cursor: _result.cursor,
+        );
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'requestGroupMembers',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return EMCursorResult<EMUserInfo>(
+      list: [],
+      cursor: _result?.cursor ?? '',
+    );
   }
 }
 

@@ -72,36 +72,6 @@ class IMChatDetailController extends GetxController
   EMConversation get conversation => _conversation.value;
   final _conversation = EMConversation().obs;
 
-  /// 群昵称
-  final groupName = ''.obs;
-
-  /// 禁止群成员聊天
-  final _switchBanValue = false.obs;
-
-  /// 屏蔽群信息
-  final _switchShieldingValue = false.obs;
-
-  /// 禁止群成员聊天
-  bool get switchBanValue => _switchBanValue.value;
-
-  set switchBanValue(bool value) {
-    _switchBanValue(value);
-  }
-
-  /// 屏蔽群信息
-  bool get switchShieldingValue => _switchShieldingValue.value;
-
-  set switchShieldingValue(bool value) {
-    _switchShieldingValue(value);
-  }
-
-  /// 修改群昵称
-  String get changeGroupName => groupName.value;
-
-  set changeGroupName(String name) {
-    groupName(name);
-  }
-
   /// 初始化
   Future<void> _init() async {
     args = Get.arguments as IMChatDetailPageProps;

@@ -26,7 +26,7 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
-        titleText: '设置',
+        titleText: '删除群成员',
         showLeading: false,
       ),
       body: _getContent(context),
@@ -61,7 +61,7 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
     return Column(
       children: <Widget>[
         DSCell(
-          leftIconWidget: _imageLeft(item),
+          leftIconWidget: _actionsSetting(),
           titleWidget: _titleContent(item),
           onPress: () => _handlePress(item, index),
         ),
@@ -88,8 +88,36 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
         children: [
           Row(
             children: [
-              _getTitle(item),
+              DSImage.network(
+                item.headimg ?? '',
+                width: 48,
+                height: 48,
+              ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _actionsSetting() {
+    return Container(
+      width: 48,
+      height: 48,
+      decoration: BoxDecoration(
+        color: CustomTheme.gray_3,
+        borderRadius: BorderRadius.circular(
+          CustomTheme.borderWidthBase * 4,
+        ),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DSImage.network(
+            'assets/images/im/session_chatIcon.png',
+            width: 48,
+            height: 48,
           ),
         ],
       ),
@@ -104,6 +132,7 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
         children: [
           Row(
             children: [
+              _imageLeft(item),
               _getTitle(item),
             ],
           ),

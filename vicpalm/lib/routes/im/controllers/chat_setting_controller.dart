@@ -1,0 +1,90 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
+
+/// 控制器
+class IMChatSettingController extends GetxController with IMService {
+  /// 初始化
+  IMChatSettingController();
+
+  /// 群昵称
+  final groupName = ''.obs;
+
+  /// 禁止群成员聊天
+  final _switchBanValue = false.obs;
+
+  /// 屏蔽群信息
+  final _switchShieldingValue = false.obs;
+
+  /// 禁止群成员聊天
+  bool get switchBanValue => _switchBanValue.value;
+
+  set switchBanValue(bool value) {
+    _switchBanValue(value);
+  }
+
+  /// 屏蔽群信息
+  bool get switchShieldingValue => _switchShieldingValue.value;
+
+  set switchShieldingValue(bool value) {
+    _switchShieldingValue(value);
+  }
+
+  /// 修改群昵称
+  String get changeGroupName => groupName.value;
+
+  set changeGroupName(String name) {
+    groupName(name);
+  }
+
+  final members_20 = <EMUserInfo>[].obs;
+
+  final members = <EMUserInfo>[].obs;
+
+  /// 初始化
+  // Future<void> init() async {
+  //   getGroupMembers_20();
+  // }
+
+  /// 初始化
+  @override
+  Future<void> onInit() async {
+    super.onInit();
+    // init();
+  }
+
+  /// 获取群成员列表
+  Future<List<EMUserInfo>> getGroupMembers_20(String groupId) async {
+    try {
+      final result = await requestGroupMembers(groupId, pageSize: 20);
+      members_20(result.list ?? []);
+      return result.list ?? [];
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getGroupMembers_20',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return <EMUserInfo>[];
+  }
+
+  /// 获取所有群成员列表
+  Future<List<EMUserInfo>> getAllGroupMembers(String groupId) async {
+    try {
+      final result = await requestGroupMembers(groupId, pageSize: 3000);
+      members(result.list ?? []);
+      return result.list ?? [];
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAllGroupMembers',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return <EMUserInfo>[];
+  }
+}
