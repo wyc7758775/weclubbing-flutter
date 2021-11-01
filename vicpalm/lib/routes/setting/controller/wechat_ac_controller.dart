@@ -5,8 +5,10 @@ import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dar
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/services/setting_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
+import 'package:flutter/material.dart';
 
 import 'package:fluwx/fluwx.dart' as fluwx;
+import 'package:path/path.dart';
 import 'package:random_string/random_string.dart';
 
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -19,6 +21,7 @@ class WechatACController extends GetxController with SignService ,SettingService
   WechatACController();
   /// app控制器
   final _appController = Get.find<AppController>();
+  final vcBlock = (dynamic v){}.obs;
   /// 微信登录验证字段
   String _sendWeChatAuthState = randomNumeric(6);
   /// 微信 open id
@@ -83,7 +86,7 @@ class WechatACController extends GetxController with SignService ,SettingService
       // await commitSignInWechat();
 
       ///去绑定认证
-     bingdingAction(code: res.code.toString());
+     bingdingAction(code: res.code.toString(),block: vcBlock());
 
       return;
     } catch (error, stackTrace) {
@@ -101,7 +104,7 @@ class WechatACController extends GetxController with SignService ,SettingService
   ///绑定
     Future<ApiClientResult<dynamic>> bingdingAction({
       String code="",
-
+      required PublicCallback block,
     }) async {
 
       final _toastCancel = DSToast.show(type: DSToastType.loading, text: '认证中');
@@ -113,18 +116,18 @@ class WechatACController extends GetxController with SignService ,SettingService
 
         final result = await wechatAcActionService(code: code);
         print("绑定" + result.toJson().toString());
-        // ApiClientResult<dynamic> model = result;
-        // final dynamic entity = model.data!;
+        ApiClientResult<dynamic> model = result;
+        final dynamic entity = model.data!;
 
-        // await _toastCancel();
-        // ApiClientResult dic = result as ApiClientResult;
-        // DSToast.show(text:  dic.message as String);
-        // final bool isOk = dic.result as bool;
-        // if (isOk){
-        //   block("");
-        // }else{
-        //
-        // }
+        await _toastCancel();
+        ApiClientResult dic = result as ApiClientResult;
+        DSToast.show(text:  dic.message as String);
+        final bool isOk = dic.result as bool;
+        if (isOk){
+          block("");
+        }else{
+
+        }
 
         return result;
       } catch (error, stackTrace) {
@@ -149,7 +152,7 @@ class WechatACController extends GetxController with SignService ,SettingService
       required PublicCallback block,
     }) async {
 
-      final _toastCancel = DSToast.show(type: DSToastType.loading, text: '认证中');
+      final _toastCancel = DSToast.show(type: DSToastType.loading, text: "解除认证");
       try {
         // if (index=="1"||index==1){
         //   subbranchList.clear();
@@ -158,18 +161,18 @@ class WechatACController extends GetxController with SignService ,SettingService
 
         final result = await wechatAcUnBindingActionService(code: code);
         print("绑定" + result.toJson().toString());
-        // ApiClientResult<dynamic> model = result;
-        // final dynamic entity = model.data!;
+        ApiClientResult<dynamic> model = result;
+        final dynamic entity = model.data!;
 
-        // await _toastCancel();
-        // ApiClientResult dic = result as ApiClientResult;
-        // DSToast.show(text:  dic.message as String);
-        // final bool isOk = dic.result as bool;
-        // if (isOk){
-        //   block("");
-        // }else{
-        //
-        // }
+        await _toastCancel();
+        ApiClientResult dic = result as ApiClientResult;
+        DSToast.show(text:  dic.message as String);
+        final bool isOk = dic.result as bool;
+        if (isOk){
+          block("");
+        }else{
+
+        }
 
 
 

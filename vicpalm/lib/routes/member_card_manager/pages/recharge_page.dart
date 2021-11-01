@@ -121,104 +121,17 @@ class RechargePage extends GetView<dynamic>
                     width: 10,
                   )
                 ]),
-            // DSNavBar(
-            //     title: Text("预充值",
-            //         style: TextStyle(
-            //             color: CustomTheme.naviBarTitleColor, //设置字体颜色
-            //             fontSize: CustomTheme.fontSize18,
-            //             fontFamily: CustomTheme.fontFamily //设置字体大小ß
-            //         ))),
+
             body:
                 // Expanded(
                 //
                 //   child:
                 Column(
               children: [
-                // Container(
-                //   decoration: BoxDecoration(
-                //     // color: Color(0xff2F95FB),
-                //     // 底色
-                //     // border: Border.all(
-                //     //   color: Color(0xffffffff), //边框颜色
-                //     //   width: 0, //边框宽度
-                //     // ),
-                //   ),
-                //   height: 104,
-                //   // color: Colors.white,
-                //   child: Row(
-                //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-                //     children: [
-                //       Column(
-                //         mainAxisAlignment: MainAxisAlignment.center,
-                //         children: [
-                //         Row(
-                //           crossAxisAlignment: CrossAxisAlignment.end,
-                //           children: [
-                //             Text("￥",
-                //                 style: TextStyle(
-                //                     color: Colors.white, //设置字体颜色
-                //                     fontSize: CustomTheme.fontSize14,
-                //                     fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                 )),
-                //             Text(_rechargePageController.total==null?"666":_rechargePageController.total.toString(),
-                //               style: TextStyle(
-                //                   color: Colors.white, //设置字体颜色
-                //                   fontSize: CustomTheme.fontSize18,
-                //                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //               ))
-                //           ],
-                //         ),
-                //           SizedBox(height: 5,),
-                //         Text("当前累计充值金额",
-                //             style: TextStyle(
-                //                 color: Colors.white, //设置字体颜色
-                //                 fontSize: CustomTheme.fontSize14,
-                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //             ))
-                //       ],),
-                //       Container(width: 1,height: 56,color: Color(0xff7BC4FB),),
-                //       Column(
-                //         mainAxisAlignment: MainAxisAlignment.center,
-                //         children: [
-                //           Row(
-                //             crossAxisAlignment: CrossAxisAlignment.end,
-                //             children: [
-                //               Text("￥",
-                //                   style: TextStyle(
-                //                       color: Colors.white, //设置字体颜色
-                //                       fontSize: CustomTheme.fontSize14,
-                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                   )),
-                //               Text(_rechargePageController.balance==null?"666":_rechargePageController.balance.toString(),
-                //                   style: TextStyle(
-                //                       color: Colors.white, //设置字体颜色
-                //                       fontSize: CustomTheme.fontSize18,
-                //                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //                   ))
-                //             ],
-                //           ),
-                //         SizedBox(height: 5,),
-                //         Text("当前可用预充值",
-                //             style: TextStyle(
-                //                 color: Colors.white, //设置字体颜色
-                //                 fontSize: CustomTheme.fontSize14,
-                //                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                //             ))
-                //       ],)
-                //     ],
-                //   ),
-                // ),
 
                 Expanded(
                   child: EasyRefresh(
-                    // onRefresh: () async {
-                    //   // pageIndex = 1;
-                    //   // getDataFromService();
-                    // },
-                    // onLoad: () async {
-                    //   // pageIndex = pageIndex + 1;
-                    //   // getDataFromService();
-                    // },
+
                     child: CustomScrollView(
                       slivers: <Widget>[
                         SliverFixedExtentList(
@@ -329,7 +242,7 @@ class RechargePage extends GetView<dynamic>
                                   },
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
+                                    children: const [
                                       Icon(
                                         Icons.question_answer,
                                         color: Color(0xff2F95FB),
@@ -343,30 +256,38 @@ class RechargePage extends GetView<dynamic>
                                     ],
                                   ),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   height: 16,
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    if (selectedModel == null ||
-                                        selectedModel.value == null ||
-                                        selectedModel.value.code == null ||
-                                        selectedModel.value.code == "") {
-                                      _rechargePageController.rechargeOptAction(
-                                          channel: "channel_joinpay",
-                                          merchantCode:
-                                              userInfo.merchantCode.toString(),
-                                          amount: selectedPrice.value);
+                                    if (payType.value == "微信支付") {
+                                      _rechargePageController.action();
                                     } else {
-                                      _rechargePageController.rechargeOptAction(
-                                          channel: "channel_joinpay",
-                                          merchantCode:
-                                              userInfo.merchantCode.toString(),
-                                          amount: selectedPrice.value,
-                                          couponCode: (selectedModel.value
-                                                  as CouponList)
-                                              .code
-                                              .toString());
+                                      if (selectedModel == null ||
+                                          selectedModel.value == null ||
+                                          selectedModel.value.code == null ||
+                                          selectedModel.value.code == "") {
+                                        _rechargePageController
+                                            .rechargeOptAction(
+                                                channel: "channel_joinpay",
+                                                merchantCode: userInfo
+                                                    .merchantCode
+                                                    .toString(),
+                                                amount: selectedPrice.value);
+                                      } else {
+                                        _rechargePageController
+                                            .rechargeOptAction(
+                                                channel: "channel_joinpay",
+                                                merchantCode: userInfo
+                                                    .merchantCode
+                                                    .toString(),
+                                                amount: selectedPrice.value,
+                                                couponCode: (selectedModel.value
+                                                        as CouponList)
+                                                    .code
+                                                    .toString());
+                                      }
                                     }
                                   },
                                   child: Container(
@@ -384,7 +305,7 @@ class RechargePage extends GetView<dynamic>
                                       width: MediaQuery.of(context).size.width -
                                           32,
                                       height: 44,
-                                      child: Text(
+                                      child: const Text(
                                         '充值',
                                         style: TextStyle(
                                             color: Colors.white, fontSize: 16),

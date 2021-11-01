@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/pay_psw_setting_controller.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,16 +11,20 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.payPswSet)
+
+@GetXRouteGetPage(name: SettingPageKeys.payPswSet,binding: PayPswChangePageBinding)
 class PayPswSettingPage extends GetView<dynamic> {
   // const PayPswSettingPage({Key? key}) : super(key: key);
+  final _payPswSettingController = Get.find<PayPswSettingController>();
 final pswStr = "".obs;
   @override
   Widget build(BuildContext context) {
     // DSDialog.show(
     //   titleText: "dfwq",
     // );
+    _payPswSettingController.personHasPinService();
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: const DSNavBar(

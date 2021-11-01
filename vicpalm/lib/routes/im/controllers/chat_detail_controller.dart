@@ -203,12 +203,14 @@ class IMChatDetailController extends GetxController
     scrollController.jumpTo(0);
   }
 
-  /// 发送消息
+  /// 发送文本消息
   Future<void> sendTextMessage(String text) async {
     final _text = text.trim();
     if (_text.isNotEmpty && _imController.isSignIn) {
       final _textMessage = EMMessage.createTxtSendMessage(
-          username: conversation.id!, content: _text);
+        username: conversation.id!,
+        content: _text,
+      );
       _textMessage.chatType = _messageType;
       try {
         final _message = await EMClient().chatManager.sendMessage(_textMessage);
@@ -217,6 +219,31 @@ class IMChatDetailController extends GetxController
       } catch (error, stackTrace) {
         Logger().debug(
           'chatDetail sendTextMessage',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+  }
+
+  /// 发送语言消息
+  Future<void> sendVoiceMessage(String path, double time) async {
+    if (_imController.isSignIn) {
+      final _voiceMessage = EMMessage.createVoiceSendMessage(
+        username: conversation.id!,
+        filePath: path,
+        duration: time.toInt(),
+        displayName: '',
+      );
+      _voiceMessage.chatType = _messageType;
+      try {
+        final _message =
+            await EMClient().chatManager.sendMessage(_voiceMessage);
+        listController.insert(0, _message);
+        scrollToFirst();
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'chatDetail sendVoiceMessage',
           error: error,
           stackTrace: stackTrace,
         );

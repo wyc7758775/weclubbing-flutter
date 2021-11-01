@@ -3,16 +3,17 @@ import 'dart:ui';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/widgets/voice.dart';
 import 'package:com_weclubbing_vicpalm/widgets/special_text/emoji_text.dart';
 import 'package:com_weclubbing_vicpalm/widgets/special_text/special_text_span_builder.dart';
 import 'package:extended_text_field/extended_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 const _cacheKeyboardHeightKey = 'IM_CACHE_KEYBOARD_HEIGHT_KEY';
-const _defaultDuration = Duration(milliseconds: 50);
+const _defaultDuration = Duration(milliseconds: 250);
 
 /// 聊天详情发送组件
 class IMChatSendWidget extends StatefulWidget {
@@ -50,9 +51,9 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
 
   @override
   void initState() {
+    WidgetsBinding.instance!.addObserver(this);
     _chatDetailController.sendState = this;
     _chatDetailController.focusNode.addListener(_handleFocus);
-    WidgetsBinding.instance!.addObserver(this);
     super.initState();
   }
 
@@ -66,9 +67,9 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
 
   @override
   void dispose() {
+    WidgetsBinding.instance!.removeObserver(this);
     _chatDetailController.sendState = null;
     _chatDetailController.focusNode.removeListener(_handleFocus);
-    WidgetsBinding.instance!.removeObserver(this);
     super.dispose();
   }
 
@@ -117,7 +118,13 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                     height: 32,
                   ),
                   Expanded(
-                    child: _voiceVisible ? _getVoiceField() : _getTextField(),
+                    child: IndexedStack(
+                      index: _voiceVisible ? 1 : 0,
+                      children: [
+                        _getTextField(),
+                        _getVoiceField(),
+                      ],
+                    ),
                   ),
                   const SizedBox(
                     width: 8,
@@ -209,9 +216,22 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
   Widget _getVoiceField() {
     return Container(
       key: _voicedKey,
-      width: double.infinity,
       height: 32,
-      color: Colors.white,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+      ),
+      clipBehavior: Clip.hardEdge,
+      child: IMVoiceWidget(
+        onStartRecord: _handleStartRecord,
+        onStopRecord: _handleStopRecord,
+        onCancelRecord: _handleCancelRecord,
+        height: 32,
+        decoration: const BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(8)),
+        ),
+        margin: EdgeInsets.zero,
+      ),
     );
   }
 
@@ -543,4 +563,15 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
       setState(() {});
     }
   }
+
+  void _handleStartRecord() {}
+
+  void _handleStopRecord(String path, double time) {
+    debugPrint("record path: $path time:${time.toString()} ");
+    DebounceHelper.debounce('im_send_voice', () {
+      _chatDetailController.sendVoiceMessage(path, time);
+    });
+  }
+
+  void _handleCancelRecord() {}
 }

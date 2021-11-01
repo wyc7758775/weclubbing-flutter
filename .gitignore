@@ -14,6 +14,7 @@
 *.ipr
 *.iws
 .idea/
+**/.idea/
 
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
@@ -49,5 +50,9 @@
 *.packages
 
 # get_x_route
+**/get_x_routes/
 **/*.get_x_route.dart
 **/wtbase
+
+.vscode/
+**/.vscode/

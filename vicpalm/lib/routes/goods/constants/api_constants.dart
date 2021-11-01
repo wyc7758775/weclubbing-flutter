@@ -65,4 +65,18 @@ class GoodsApi {
 
   /// 获取购物车数量
   static const String shoppingCartCount = "/order/cart/count";
+
+  /// 获取会员优惠券
+  static const String vipCoupon =
+      "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponPrice";
+
+  /// 提交全名赚佣
+  static const String rebateEventSubmit = "/order/rebateevent/newSkuOrder";
+
+  /// 提交原价商品
+  static const String originalEventSubmit = "/order/originalevent/newSkuOrder";
+
+  /// 提交名片商城商品
+  static const String internalRewardEventSubmit =
+      "/order/internalrewardevent/newSkuOrder";
 }

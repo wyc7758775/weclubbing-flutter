@@ -90,7 +90,7 @@ class _BankCardListState extends State<BankCardList> {
             color: DSColors.white),
         child: Row(
           children: [
-            Container(
+            SizedBox(
               width: 40,
               height: 40,
               // decoration: BoxDecoration(
