@@ -21,7 +21,7 @@ export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
   binding: IMChatGrouosListBinding,
 )
 
-/// 主页聊天标签页
+/// 群组列表
 class IMChatGroupsList extends GetView<IMChatGrouosListController> {
   ///
   // const IMChatGroupsList({Key? key}) : super(key: key);

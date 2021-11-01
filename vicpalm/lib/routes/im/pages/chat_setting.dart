@@ -136,6 +136,7 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
       {'title': '小紫', 'image': '小铭'},
       {'title': '小紫', 'image': '小铭'},
       {'title': '小蓝', 'image': '小铭'},
+      {'title': '小艾草', 'image': '小铭'},
     ];
     final _slivers = <Widget>[];
     for (var i = 0; i < list.length; i++) {
@@ -147,7 +148,9 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
             height: 50,
           ),
           text: list[i]['title'],
-          onPress: () {},
+          onPress: () {
+            Get.toNamed<dynamic>(IMPageKeys.imDeleteMember);
+          },
         ),
       );
     }
