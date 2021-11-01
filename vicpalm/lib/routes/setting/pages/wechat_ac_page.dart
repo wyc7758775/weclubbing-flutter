@@ -23,7 +23,7 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 class WechatACPage extends StatelessWidget with UserService , SignService{
   ///
   // const WechatACPage({Key? key}) : super(key: key);
-  dynamic model = Get.arguments as dynamic;
+  // dynamic model = Get.arguments as dynamic;
   /// app控制器
   final _wechatACController = Get.find<WechatACController>();
   /// app控制器
@@ -80,8 +80,9 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
 
   @override
   Widget build(BuildContext context) {
-_wechatACController.vcBlock((dynamic v){Navigator.pop(context, "我是返回值");});
-    action();
+    // _wechatACController.context(context as BuildContext);
+// _wechatACController.vcBlock((dynamic v){Navigator.pop(context, "我是返回值");});
+    // action();
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -130,7 +131,7 @@ _wechatACController.vcBlock((dynamic v){Navigator.pop(context, "我是返回值"
               child: ElevatedButton(
 
                 onPressed: () {
-                  userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.unBingdingAction(code: "",block: (dynamic v){Navigator.pop(context, "我是返回值");}):
+                  // userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.unBingdingAction(code: "",block: (dynamic v){Navigator.pop(context, "我是返回值");}):
                   _wechatACController.action();
                 },
 
