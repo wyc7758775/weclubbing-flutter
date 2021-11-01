@@ -6,7 +6,9 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
@@ -49,17 +51,20 @@ class OrderItem extends StatelessWidget {
   Widget _buildMerchantInfo() {
     final String companyImage = order.onshelfStore.bgUrls[0];
     final String companyName = order.onshelfStore.name;
+    final OrderInfoItems orderItems = order.items[0];
 
     final String orderStatusText = _orderItemController
         .getOrderStatusText(
             status: order.status,
             addressType: order.addressType,
             endPayTime: order.endPayTime.toDouble(),
+            isSigned: order.isSigned,
             dueTime: order.dueTime,
             onshelfStoreCode: order.onshelfStoreCode,
             merchantCode: _userController.userInfo.merchantCode,
             storeCode: order.storeCode,
-            trackingNumberExist: order.trackingNumberExist)['tagText']
+            trackingNumberExist: order.trackingNumberExist,
+            typeCode: orderItems.typeCode)['tagText']
         .toString();
 
     return SizedBox(
@@ -174,11 +179,11 @@ class OrderItem extends StatelessWidget {
                     ),
                   ],
                 ),
-                // TagTypeGoods(
-                //   typeCode: order.items[0].typeCode,
-                //   addressType: order.addressType,
-                //   goodsPay: order.items[0].eventTypeCode,
-                // ),
+                TagTypeGoods(
+                  typeCode: order.items[0].typeCode,
+                  addressType: order.addressType,
+                  goodsPay: order.items[0].eventTypeCode,
+                ),
               ],
             ),
           ))

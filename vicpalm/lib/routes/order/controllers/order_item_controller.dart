@@ -45,7 +45,9 @@ class OrderItemController extends GetxController {
       String? merchantCode,
       String? storeCode,
       bool? trackingNumberExist,
-      dynamic? afterSale}) {
+      dynamic? afterSale,
+      int? isSigned,
+      String typeCode = ''}) {
     final Map<int, String> statusMap = {
       0: 'status0',
       1: 'status1',
@@ -62,7 +64,9 @@ class OrderItemController extends GetxController {
         merchantCode: merchantCode,
         storeCode: storeCode,
         trackingNumberExist: trackingNumberExist,
-        afterSale: afterSale)[statusMap[status]]() as Map<int, String>;
+        afterSale: afterSale,
+        isSigned: isSigned,
+        typeCode: typeCode)[statusMap[status]]() as Map<int, String>;
 
     final tagText = orderStatusMap[0].toString();
     final replenishText = orderStatusMap[1].toString();
@@ -78,7 +82,9 @@ class OrderItemController extends GetxController {
       String? merchantCode,
       String? storeCode,
       bool? trackingNumberExist,
-      dynamic? afterSale}) {
+      dynamic? afterSale,
+      int? isSigned,
+      String typeCode = 'logistics'}) {
     return <String, dynamic>{
       'status0': () {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
@@ -91,13 +97,14 @@ class OrderItemController extends GetxController {
             orderType: orderType,
             dueTime: dueTime,
             endTime: endTime ?? 0,
-            typeCode: 'logistics',
+            typeCode: typeCode,
             addressType: addressType,
             onshelfStoreCode: onshelfStoreCode ?? '',
             storeCode: storeCode ?? '',
             merchantCode: merchantCode ?? '',
             trackingNumberExist: trackingNumberExist ?? false,
-            afterSale: afterSale);
+            afterSale: afterSale,
+            isSigned: isSigned);
       },
       'status3': () {
         return {0: '订单已完成', 1: '超出付款时间/已取消待付款订单'};
@@ -153,18 +160,18 @@ class OrderItemController extends GetxController {
   }
 
   /// 订单状态2
-  Map<int, String> orderStatus2({
-    bool trackingNumberExist = false,
-    String? orderType,
-    int? dueTime,
-    int? endTime,
-    dynamic? afterSale = true,
-    required String typeCode,
-    required String addressType,
-    required String onshelfStoreCode,
-    required String storeCode,
-    required String merchantCode,
-  }) {
+  Map<int, String> orderStatus2(
+      {bool trackingNumberExist = false,
+      String? orderType,
+      int? dueTime,
+      int? endTime,
+      dynamic? afterSale = true,
+      required String typeCode,
+      required String addressType,
+      required String onshelfStoreCode,
+      required String storeCode,
+      required String merchantCode,
+      int? isSigned}) {
     // 0. 测试，以后删除
     afterSale = false;
     // 1.是否已发货 trackingNumberExist
@@ -190,8 +197,11 @@ class OrderItemController extends GetxController {
             storeCode,
             merchantCode,
             dueTime,
+            endTime,
             orderType,
-            isExpress) as Map<int, String>;
+            isExpress,
+            isSigned) as Map<int, String>;
+
     return {
       0: orderStatus2Map[0].toString(),
       1: orderStatus2Map[1].toString(),
@@ -214,8 +224,10 @@ class OrderItemController extends GetxController {
       String? storeCode,
       String? merchantCode,
       int? dueTime,
+      int? endTime,
       String? orderType,
-      bool? isExpress]) {
+      bool? isExpress,
+      int? isSigned]) {
     final Map<String, dynamic> stategise = <String, dynamic>{
       'merchant': orderStatus2OfEntityProductMerchant,
       'user': orderStatus2OfVirtualProductUser
@@ -230,7 +242,8 @@ class OrderItemController extends GetxController {
             orderType,
             dueTime,
             addressType,
-            isExpress) as Map<int, String>;
+            isExpress,
+            isSigned) as Map<int, String>;
 
     return {
       0: orderStatus2OfEntityProductMap[0].toString(),
@@ -247,7 +260,8 @@ class OrderItemController extends GetxController {
       String? orderType,
       int? dueTime,
       String? addressType,
-      bool? isExpress]) {
+      bool? isExpress,
+      int? isSigned]) {
     String tagText = '待核销';
     String replenishText = '';
     if (hasAgentStore(
@@ -262,7 +276,13 @@ class OrderItemController extends GetxController {
         'merchant_service': orderStatus2OfEntityProductMerchantService, // 到店-到店
       };
       tagText = agentStatusText['merchant_$typeCode'](
-              orderType: orderType ?? '', addressType: addressType ?? '')[0]
+              isExpress: isExpress,
+              orderType: orderType ?? '',
+              onshelfStoreCode: onshelfStoreCode,
+              merchantCode: merchantCode,
+              storeCode: storeCode,
+              isSigned: isSigned,
+              addressType: addressType)[0]
           .toString();
       replenishText = agentStatusText['merchant_$typeCode'](
               orderType: orderType ?? '',
@@ -286,19 +306,18 @@ class OrderItemController extends GetxController {
       {required String orderType,
       required String addressType,
       bool isExpress = false,
-      String? merchantCode,
-      String? onshelfStoreCode,
-      bool isSigned = false,
+      String merchantCode = '',
+      String onshelfStoreCode = '',
+      int isSigned = 1,
       int? dueTime,
       String? storeCode}) {
     String tagText = '待核销';
     String replenishText = '';
 
     final bool isGetChannel =
-        isChannel(storeCode: storeCode ?? '', merchantCode: merchantCode ?? '');
+        isChannel(storeCode: storeCode ?? '', merchantCode: merchantCode);
     final bool isGetAgentStore = isAgentStore(
-        merchantCode: merchantCode ?? '',
-        onshelfStoreCode: onshelfStoreCode ?? '');
+        merchantCode: merchantCode, onshelfStoreCode: onshelfStoreCode);
 
     if (!isExpress) {
       if (orderType == 'customer') {
@@ -314,7 +333,7 @@ class OrderItemController extends GetxController {
         }
       }
     } else {
-      if (isSigned) {
+      if (isSigned == 1) {
         tagText = '待核销';
         if (orderType == 'customer') {
           replenishText = "您还未到店进行核销，请尽快到店进行核销！";
@@ -327,7 +346,7 @@ class OrderItemController extends GetxController {
         }
       } else {
         if (orderType == 'customer') {
-          tagText = "备货中";
+          tagText = "备货中2";
           replenishText = "您已成功支付，卖家正在备货中";
         } else if (orderType == 'merchant') {
           if (!isGetChannel && isGetAgentStore) {
@@ -373,7 +392,8 @@ class OrderItemController extends GetxController {
       String? orderType,
       int? dueTime,
       String? addressType,
-      bool? isExpress]) {
+      bool? isExpress,
+      int? isSigned]) {
     isExpress ??= false;
     String tagText = '';
     String replenishText = '';
@@ -409,15 +429,17 @@ class OrderItemController extends GetxController {
   }
 
   /// 3.订单状态2 虚拟商品类型
-  Map<int, String> orderStatus2OfVirtualProduct([
-    String? typeCode,
-    int? dueTime,
-    int? endTime,
-    String? orderType,
-    String? onshelfStoreCode,
-    String? storeCode,
-    String? merchantCode,
-  ]) {
+  Map<int, String> orderStatus2OfVirtualProduct(
+      [String? addressType,
+      String? typeCode,
+      String? onshelfStoreCode,
+      String? storeCode,
+      String? merchantCode,
+      int? dueTime,
+      int? endTime,
+      String? orderType,
+      bool? isExpress,
+      int? isSigned]) {
     final Map<String, dynamic> virtualOrderMap = <String, dynamic>{
       'deposit': virtualOfdeposit,
       'virtual': virtualOfShelf,
@@ -429,7 +451,10 @@ class OrderItemController extends GetxController {
 
     return {
       0: virtualOrderMap[typeCode](
-              typeCode: typeCode, dueTime: dueTime, endTime: endTime)[0]
+              typeCode: typeCode,
+              dueTime: dueTime,
+              endTime: endTime,
+              merchantCode: merchantCode)[0]
           .toString(),
       1: virtualOrderMap[typeCode](
               orderType: orderType,
@@ -445,6 +470,10 @@ class OrderItemController extends GetxController {
     String? typeCode,
     int? dueTime,
     int? endTime,
+    String? orderType,
+    String? onshelfStoreCode,
+    String? storeCode,
+    String? merchantCode,
   }) {
     final String endTImeData = Util.getEndTimeText(dueTime ?? 0);
 
@@ -457,6 +486,9 @@ class OrderItemController extends GetxController {
     String? onshelfStoreCode,
     String? storeCode,
     String? merchantCode,
+    String? typeCode,
+    int? dueTime,
+    int? endTime,
   }) {
     String replenishText = '';
     if (orderType == 'customer') {
@@ -479,5 +511,7 @@ class OrderItemController extends GetxController {
 
   /**
    * 二、功能按键 
+   * ! 吸取教训，上面使用的策略模式一塌糊涂，写得相当糟糕，还不如if else 清晰明了
    */
+
 }

@@ -281,7 +281,8 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///
   late int price;
-  // late dynamic afterSale;
+  late dynamic afterSale;
+
   ///
   late List<OrderInfoItemsCoupons> coupons;
   // late dynamic eventAddress;

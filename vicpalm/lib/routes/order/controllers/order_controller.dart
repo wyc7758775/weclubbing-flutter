@@ -110,7 +110,6 @@ class OrderController extends GetxController with OrderService {
   ///
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index, int orderTagIndex) async {
-    print('分野咩：${index}');
     try {
       String statuses = '[1, 2, 3, 4, 5]';
       String? status;
