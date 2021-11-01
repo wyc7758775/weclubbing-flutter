@@ -25,9 +25,9 @@ class EsignProtocolDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "协议详情",
-      body: SingleChildScrollView(
-        child: Stack(children: [
-          Column(
+      body: Stack(children: [
+        SingleChildScrollView(
+          child: Column(
             children: [
               Center(
                 child: Container(
@@ -83,27 +83,33 @@ class EsignProtocolDetails extends StatelessWidget {
                   )),
             ],
           ),
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              color: Color.fromARGB(
-                255,
-                46,
-                109,
-                255,
+        ),
+        Positioned(
+          left: 15,
+          bottom: 20,
+          child: SafeArea(
+            bottom: true,
+            child: Container(
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                color: Color.fromARGB(
+                  255,
+                  46,
+                  109,
+                  255,
+                ),
               ),
+              height: 44,
+              width: 343,
+              child: const Center(
+                  child: Text(
+                "签约",
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              )),
             ),
-            margin: const EdgeInsets.fromLTRB(16, 500, 16, 0),
-            height: 44,
-            width: 343,
-            child: const Center(
-                child: Text(
-              "签约",
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            )),
           ),
-        ]),
-      ),
+        ),
+      ]),
     );
   }
 
