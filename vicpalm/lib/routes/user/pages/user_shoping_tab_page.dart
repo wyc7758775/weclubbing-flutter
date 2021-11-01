@@ -372,7 +372,7 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
 
   Widget getAction() {
     final cellWidth = (MediaQuery.of(context).size.width - 30) / 4;
-    final titles = ["收获地址", "版本更新", "分享APP", "学习园地", "协议管理", "优惠券"];
+    final titles = ["收货地址", "版本更新", "分享APP", "学习园地", "协议管理", "优惠券"];
     final icons = [
       Icons.airplanemode_active_outlined,
       Icons.airplanemode_active_outlined,

@@ -26,4 +26,7 @@ class GoodsPageKeys {
 
   /// 商品分类列表
   static const String goodsClassList = "/goodsClassList";
+
+  /// 支付成功页
+  static const String paySuccess = "/paySuccess";
 }

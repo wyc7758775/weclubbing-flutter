@@ -62,7 +62,7 @@ mixin ShoppingCartService {
     return _result == null ? false : _result.result ?? false;
   }
 
-  ///获取购物车数量
+  /// 获取购物车数量
   ///
   /// wzj 2021/10/28 16:26
   ///
