@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
-/// 填写的签署信息
-class EsignSignInfoEntity with JsonConvert<EsignSignInfoEntity> {
+/// 填写的个人签署信息
+class EsignPersonSignInfoEntity with JsonConvert<EsignPersonSignInfoEntity> {
 	///
 	String? createdTime;
 	///

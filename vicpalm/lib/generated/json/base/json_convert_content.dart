@@ -207,6 +207,8 @@ import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.da
 import 'package:com_weclubbing_vicpalm/generated/json/estate_folds_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/event_types_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_person_sign_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/esign_person_sign_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_sources_list_entity.dart';
@@ -315,6 +317,8 @@ import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_ent
 import 'package:com_weclubbing_vicpalm/generated/json/bvideo_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_card_live_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_store_sign_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/esign_store_sign_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_settlement_sum_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_tag_code_response_entity.dart';
@@ -907,6 +911,8 @@ class JsonConvert<T> {
 				return eventTypesEntityFromJson(data as EventTypesEntity, json) as T;
 			case EventTypesTypeList:
 				return eventTypesTypeListFromJson(data as EventTypesTypeList, json) as T;
+			case EsignPersonSignInfoEntity:
+				return esignPersonSignInfoEntityFromJson(data as EsignPersonSignInfoEntity, json) as T;
 			case MerchantInfo:
 				return merchantInfoFromJson(data as MerchantInfo, json) as T;
 			case MerchantInfoMerchant:
@@ -1221,6 +1227,8 @@ class JsonConvert<T> {
 				return bvideoListListOrderEventFromJson(data as BvideoListListOrderEvent, json) as T;
 			case GetCardLiveResponseData:
 				return getCardLiveResponseDataFromJson(data as GetCardLiveResponseData, json) as T;
+			case EsignStoreSignInfoEntity:
+				return esignStoreSignInfoEntityFromJson(data as EsignStoreSignInfoEntity, json) as T;
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataFromJson(data as GetSettlementSumResponseData, json) as T;
 			case GetTagCodeResponseData:
@@ -1838,6 +1846,8 @@ class JsonConvert<T> {
 				return eventTypesEntityToJson(data as EventTypesEntity);
 			case EventTypesTypeList:
 				return eventTypesTypeListToJson(data as EventTypesTypeList);
+			case EsignPersonSignInfoEntity:
+				return esignPersonSignInfoEntityToJson(data as EsignPersonSignInfoEntity);
 			case MerchantInfo:
 				return merchantInfoToJson(data as MerchantInfo);
 			case MerchantInfoMerchant:
@@ -2152,6 +2162,8 @@ class JsonConvert<T> {
 				return bvideoListListOrderEventToJson(data as BvideoListListOrderEvent);
 			case GetCardLiveResponseData:
 				return getCardLiveResponseDataToJson(data as GetCardLiveResponseData);
+			case EsignStoreSignInfoEntity:
+				return esignStoreSignInfoEntityToJson(data as EsignStoreSignInfoEntity);
 			case GetSettlementSumResponseData:
 				return getSettlementSumResponseDataToJson(data as GetSettlementSumResponseData);
 			case GetTagCodeResponseData:
@@ -3050,6 +3062,9 @@ class JsonConvert<T> {
 		if(type == (EventTypesTypeList).toString()){
 			return EventTypesTypeList().fromJson(json);
 		}
+		if(type == (EsignPersonSignInfoEntity).toString()){
+			return EsignPersonSignInfoEntity().fromJson(json);
+		}
 		if(type == (MerchantInfo).toString()){
 			return MerchantInfo().fromJson(json);
 		}
@@ -3520,6 +3535,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GetCardLiveResponseData).toString()){
 			return GetCardLiveResponseData().fromJson(json);
+		}
+		if(type == (EsignStoreSignInfoEntity).toString()){
+			return EsignStoreSignInfoEntity().fromJson(json);
 		}
 		if(type == (GetSettlementSumResponseData).toString()){
 			return GetSettlementSumResponseData().fromJson(json);
@@ -4445,6 +4463,9 @@ class JsonConvert<T> {
 		if(<EventTypesTypeList>[] is M){
 			return data.map<EventTypesTypeList>((e) => EventTypesTypeList().fromJson(e)).toList() as M;
 		}
+		if(<EsignPersonSignInfoEntity>[] is M){
+			return data.map<EsignPersonSignInfoEntity>((e) => EsignPersonSignInfoEntity().fromJson(e)).toList() as M;
+		}
 		if(<MerchantInfo>[] is M){
 			return data.map<MerchantInfo>((e) => MerchantInfo().fromJson(e)).toList() as M;
 		}
@@ -4915,6 +4936,9 @@ class JsonConvert<T> {
 		}
 		if(<GetCardLiveResponseData>[] is M){
 			return data.map<GetCardLiveResponseData>((e) => GetCardLiveResponseData().fromJson(e)).toList() as M;
+		}
+		if(<EsignStoreSignInfoEntity>[] is M){
+			return data.map<EsignStoreSignInfoEntity>((e) => EsignStoreSignInfoEntity().fromJson(e)).toList() as M;
 		}
 		if(<GetSettlementSumResponseData>[] is M){
 			return data.map<GetSettlementSumResponseData>((e) => GetSettlementSumResponseData().fromJson(e)).toList() as M;
