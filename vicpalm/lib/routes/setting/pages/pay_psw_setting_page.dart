@@ -21,6 +21,7 @@ class PayPswSettingPage extends GetView<dynamic> {
   final pswOldStr = "".obs;
 final pswStr = "".obs;
 final psw2Str = "".obs;
+  final pswLength = 0.obs;
   @override
   Widget build(BuildContext context) {
     // DSDialog.show(
@@ -71,10 +72,12 @@ final psw2Str = "".obs;
                 child: Row(children: [
                   // Obx((){return
                     DSField.password(
+
                       maxLength: 6,
                       value: "",
                       visible: false,
                       change: (text){
+
                         print(text);
                         pswStr(text);
                         if (_payPswSettingController.hasPin.value==true){
@@ -92,7 +95,7 @@ final psw2Str = "".obs;
                             psw2Str(text);
                           }
                         }
-
+                        pswLength(text.length);
                       },
                     )
     // ;

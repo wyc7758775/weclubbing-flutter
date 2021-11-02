@@ -39,14 +39,14 @@ class PhoneACPage extends StatelessWidget with UserService {
         child: Column(
           children: [
 
-
-            Image.asset('assets/images/bbb.png',width: MediaQuery.of(context).size.width-32,height: (MediaQuery.of(context).size.width-32)*158/343,),
+            const SizedBox(height: 37),
+            Image.asset('assets/images/setting/zhuxiao_phone.png',width: 48,height: 48,),
 
             const SizedBox(height: 24),
              Text(((model is PersonalAcEntity)&&(model as PersonalAcEntity).status==2)?"已认证的手机号码":(((model is PersonalAcEntity)&&(model as PersonalAcEntity).status==1)?"审核中":"审核不通过"),
                 style: TextStyle(
-                  color: Color(0xff5FA4E9), //设置字体颜色
-                  fontSize: 18, //设置字体大小
+                  color: Color(0xff27292B), //设置字体颜色
+                  fontSize: 15, //设置字体大小
                 )),
             const SizedBox(height: 15),
             Container(width: 160, height: 0.5, color: Color(0xffeeeeee)),
@@ -55,57 +55,42 @@ class PhoneACPage extends StatelessWidget with UserService {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
 
-                Icon(Icons.phone,color: Colors.blue,size: 14.0,),
+                // Icon(Icons.phone,color: Colors.blue,size: 14.0,),
                 // Image.asset('assets/images/ic_launcher_android.png',width: 13,height: 16),
                  Text(userInfo.phone.toString(),
                 style: TextStyle(
-                  color: Color(0xff37424D), //设置字体颜色
-                  fontSize: 14, //设置字体大小
+                  color: Color(0xff2E6DFF), //设置字体颜色
+                  fontSize: 20, //设置字体大小
                 ))],
 
             ),
             const SizedBox(height: 8),
             Container(width: 160, height: 0.5, color: Color(0xffeeeeee)),
-            const SizedBox(height: 70),
+            const SizedBox(height: 40),
             Container(
               // margin: EdgeInsets.only(top: 50),
               width: MediaQuery.of(context).size.width - 32,
-              height: 40,
-              child: ElevatedButton(
+              height: 44,
+              child: GestureDetector(
 
                 // color: Colors.blue,
-                  onPressed: () =>
+                  onTap: () =>
                       // Navigator.pop(context, "我是返回值"),
                   Get.toNamed<dynamic>(SettingPageKeys.phoneAcAction),
 
-                  child: Text("更换手机号码",
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 14.0)),
-                  // shape: const RoundedRectangleBorder(
-                  //     side: BorderSide.none,
-                  //     borderRadius:
-                  //     BorderRadius.all(Radius.circular(20))),
-                  style: ButtonStyle(
-                    backgroundColor:
-                        MaterialStateProperty.all(Colors.blue), //背景颜色
-                    foregroundColor:
-                        MaterialStateProperty.all(Colors.black), //字体颜色
-                    // overlayColor: MaterialStateProperty.all(
-                    //     Color(0xffffffff)), // 高亮色
-                    shadowColor:
-                        MaterialStateProperty.all(Color(0xffffffff)), //阴影颜色
-                    elevation: MaterialStateProperty.all(0), //阴影值
-                    textStyle:
-                        MaterialStateProperty.all(TextStyle(fontSize: 12)), //字体
-                    side: MaterialStateProperty.all(
-                        BorderSide(width: 1, color: Color(0xffCAD0DB))), //边框
-                    shape: MaterialStateProperty.all(const StadiumBorder(
-                        side: BorderSide(
-                      //设置 界面效果
-                      style: BorderStyle.solid,
-                      color: Color(0xffFF7F24),
-                    ))), //圆角弧度
-                  )),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: Container(
+                      width: MediaQuery.of(context).size.width-24,
+                      height: 44,
+                      alignment: Alignment.center,
+                      color: Color(0xff2E6DFF),
+                      child: Text("更换手机号码",
+                          style:
+                              const TextStyle(color: Colors.white, fontSize: 15.0)),
+                    ),
+                  ),
+                  ),
             )
           ],
         ),

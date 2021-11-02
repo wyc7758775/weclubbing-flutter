@@ -50,7 +50,7 @@ class SettingPage extends GetView<SettingController> {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            // const SizedBox(height: 10),
             DSCellGroup(
               border: false,
               children: [
@@ -84,7 +84,7 @@ class SettingPage extends GetView<SettingController> {
                 ),
               ],
             ),
-            const SizedBox(height: 10),
+            // const SizedBox(height: 10),
             DSCellGroup(
               border: false,
               children: [
