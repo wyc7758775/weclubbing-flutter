@@ -2,13 +2,15 @@ import 'dart:convert';
 
 import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/services/service.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class VideoPlazaController extends GetxController with VideoPlazaService {
+class VideoPlazaController extends GetxController
+    with VideoPlazaService, UserService {
   /// 初始化
   VideoPlazaController();
 
