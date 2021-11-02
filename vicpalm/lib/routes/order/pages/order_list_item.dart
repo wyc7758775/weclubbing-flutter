@@ -72,35 +72,40 @@ class OrderItem extends StatelessWidget {
         .toString();
 
     return SizedBox(
-      height: 50,
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(6)),
-            child: Image.network(
-              companyImage,
-              width: 20,
-              height: 20,
-              fit: BoxFit.cover,
-            ),
-          ),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: DSText(
-                data: companyName,
-                style: TextStyle(fontSize: 15, color: DSColors.black),
-                overflow: TextOverflow.ellipsis,
+        height: 50,
+        child: DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                arguments: order.storeCode);
+          },
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                child: Image.network(
+                  companyImage,
+                  width: 20,
+                  height: 20,
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: DSText(
+                    data: companyName,
+                    style: TextStyle(fontSize: 15, color: DSColors.black),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+              DSText(
+                data: orderStatusText,
+                style: TextStyle(color: DSColors.black9, fontSize: 14),
+              ),
+            ],
           ),
-          DSText(
-            data: orderStatusText,
-            style: TextStyle(color: DSColors.black9, fontSize: 14),
-          ),
-        ],
-      ),
-    );
+        ));
   }
 
   /// 订单商品信息
