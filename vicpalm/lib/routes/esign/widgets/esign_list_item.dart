@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,9 @@ class EsignListItem extends StatelessWidget {
 
   /// item点击处理
   void itemOnPress() {
-    Get.toNamed<dynamic>(EsignPageKeys.protocolDetail);
+    final Map<String, dynamic> params = <String, dynamic>{};
+    params['protocolData'] = item;
+    Get.toNamed<dynamic>(EsignPageKeys.protocolDetail, arguments: params);
   }
 
   @override
@@ -62,8 +65,8 @@ class EsignListItem extends StatelessWidget {
                       Expanded(
                         child: Text(
                           "${item.fileName}",
-                          style: const TextStyle(
-                              color: Colors.black,
+                          style: TextStyle(
+                              color: DSColors.black3,
                               fontSize: 16),
                         ),
                       ),

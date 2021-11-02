@@ -581,9 +581,9 @@ class JsonConvert<T> {
             data as AgreementManagementEntity, json) as T;
       case AgreementListItem:
         return agreementListItemFromJson(data as AgreementListItem, json) as T;
-      case EsignSignInfoEntity:
-        return esignSignInfoEntityFromJson(data as EsignSignInfoEntity, json)
-            as T;
+      case EsignPersonSignInfoEntity:
+        return esignPersonSignInfoEntityFromJson(
+            data as EsignPersonSignInfoEntity, json) as T;
       case EsignStoreSignInfoEntity:
         return esignStoreSignInfoEntityFromJson(
             data as EsignStoreSignInfoEntity, json) as T;
@@ -1947,8 +1947,9 @@ class JsonConvert<T> {
             data as AgreementManagementEntity);
       case AgreementListItem:
         return agreementListItemToJson(data as AgreementListItem);
-      case EsignSignInfoEntity:
-        return esignSignInfoEntityToJson(data as EsignSignInfoEntity);
+      case EsignPersonSignInfoEntity:
+        return esignPersonSignInfoEntityToJson(
+            data as EsignPersonSignInfoEntity);
       case EsignStoreSignInfoEntity:
         return esignStoreSignInfoEntityToJson(data as EsignStoreSignInfoEntity);
       case EventTypesEntity:
@@ -3210,8 +3211,8 @@ class JsonConvert<T> {
     if (type == (AgreementListItem).toString()) {
       return AgreementListItem().fromJson(json);
     }
-    if (type == (EsignSignInfoEntity).toString()) {
-      return EsignSignInfoEntity().fromJson(json);
+    if (type == (EsignPersonSignInfoEntity).toString()) {
+      return EsignPersonSignInfoEntity().fromJson(json);
     }
     if (type == (EsignStoreSignInfoEntity).toString()) {
       return EsignStoreSignInfoEntity().fromJson(json);
@@ -4945,9 +4946,10 @@ class JsonConvert<T> {
           .map<AgreementListItem>((e) => AgreementListItem().fromJson(e))
           .toList() as M;
     }
-    if (<EsignSignInfoEntity>[] is M) {
+    if (<EsignPersonSignInfoEntity>[] is M) {
       return data
-          .map<EsignSignInfoEntity>((e) => EsignSignInfoEntity().fromJson(e))
+          .map<EsignPersonSignInfoEntity>(
+              (e) => EsignPersonSignInfoEntity().fromJson(e))
           .toList() as M;
     }
     if (<EsignStoreSignInfoEntity>[] is M) {

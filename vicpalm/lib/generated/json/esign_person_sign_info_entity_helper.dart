@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_person_sign_info_entity.dart';
 
-esignSignInfoEntityFromJson(
-    EsignSignInfoEntity data, Map<String, dynamic> json) {
+esignPersonSignInfoEntityFromJson(
+    EsignPersonSignInfoEntity data, Map<String, dynamic> json) {
   if (json['createdTime'] != null) {
     data.createdTime = json['createdTime'].toString();
   }
@@ -76,7 +76,8 @@ esignSignInfoEntityFromJson(
   return data;
 }
 
-Map<String, dynamic> esignSignInfoEntityToJson(EsignSignInfoEntity entity) {
+Map<String, dynamic> esignPersonSignInfoEntityToJson(
+    EsignPersonSignInfoEntity entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['createdTime'] = entity.createdTime;
   data['modifiedTime'] = entity.modifiedTime;
