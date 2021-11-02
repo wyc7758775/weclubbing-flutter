@@ -219,48 +219,45 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   Future<void> getData() async {
     /// 获取企业详情
-    controller.getCompanyInfo(merchantCode).then((value) {
-      merchantInfo(value);
+    final merchant = await controller.getCompanyInfo(merchantCode);
+    merchantInfo(merchant);
+    if (merchantInfo.value.merchant?.template?.templateCode != "estate") {
+      /// 初始化tabBar   普通企业
+      initTitleBarData();
 
-      if (merchantInfo.value.merchant?.template?.templateCode != "estate") {
-        /// 初始化tabBar   普通企业
-        initTitleBarData();
+      /// 商品列表
+      getGoodsListData();
 
-        /// 商品列表
-        getGoodsListData();
-      }
-    });
+      /// 楼市文档
+      estateController
+          .getProjectDocument(merchantCode: merchantCode)
+          .then((value) {
+        documentList.addAll(value);
+      });
+    }
 
     /// 项目列表
-    estateController.getEstates(storeCode: merchantCode).then((value) {
-      if ((value.xList ?? []).isNotEmpty) {
-        helper.estateList(value.xList!);
-        helper.changeProjectIndex(0);
-      }
-    });
+    final projectList =
+        await estateController.getEstates(storeCode: merchantCode);
+    if ((projectList.xList ?? []).isNotEmpty) {
+      helper.estateList(projectList.xList!);
+      helper.changeProjectIndex(0);
+    }
 
     /// 是否显示签到
-    controller
-        .getMerchantServiceIsVip(merchantCode: merchantCode)
-        .then((value) {
-      showSign(value);
-    });
+    final sign =
+        await controller.getMerchantServiceIsVip(merchantCode: merchantCode);
+
+    showSign(sign);
 
     /// 是否已签到
-    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
-      isSign(value);
-    });
+    final signs =
+        await controller.checkSignInStatus(merchantCode: merchantCode);
+    isSign(signs);
 
     /// 旗下精英数
-    controller.getMerchantElitesCount().then((value) {
-      countParent(value);
-    });
-
-    estateController
-        .getProjectDocument(merchantCode: merchantCode)
-        .then((value) {
-      documentList.addAll(value);
-    });
+    final elites = await controller.getMerchantElitesCount();
+    countParent(elites);
 
     getNewsDataList();
   }
