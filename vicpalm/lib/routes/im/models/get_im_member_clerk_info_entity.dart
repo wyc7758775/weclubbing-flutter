@@ -1,14 +1,6 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
-class GetImMemberClerkInfoEntityEntity
-    with JsonConvert<GetImMemberClerkInfoEntityEntity> {
-  bool? result;
-  String? resultCode;
-  String? message;
-  GetImMemberClerkInfoEntityData? data;
-}
-
 class GetImMemberClerkInfoEntityData
     with JsonConvert<GetImMemberClerkInfoEntityData> {
   ///

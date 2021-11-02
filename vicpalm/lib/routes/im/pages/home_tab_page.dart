@@ -89,7 +89,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         loadable: false,
         enableCheckConnect: false,
         header: const IMHomeHeadWidget(),
-        emptyWidget: const SizedBox.shrink(),
+        emptyWidget: const IMHomeHeadWidget(),
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         requestNetworkData: _imController.getConversations,
         itemBuilder: _itemBuilder,

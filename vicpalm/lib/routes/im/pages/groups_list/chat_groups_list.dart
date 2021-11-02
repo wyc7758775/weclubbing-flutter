@@ -133,7 +133,7 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
       Get.toNamed<void>(
         IMPageKeys.imChatDetail,
         arguments: IMChatDetailPageProps(
-          id: item.id!,
+          id: item.groupId!,
           type: EMConversationType.GroupChat,
         ),
       );
