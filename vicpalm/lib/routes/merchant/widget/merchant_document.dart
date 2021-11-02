@@ -23,7 +23,11 @@ class MerchantDocument extends StatelessWidget {
             children: [
               Text(
                 "楼市资料",
-                style: TextStyle(color: DSColors.black, fontSize: 16),
+                style: TextStyle(
+                  color: DSColors.black,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               Text(
                 "更多资料",
@@ -32,10 +36,10 @@ class MerchantDocument extends StatelessWidget {
             ],
           ),
           const SizedBox(
-            height: 12,
+            height: 8,
           ),
           SizedBox(
-            height: 160,
+            height: 156,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: documentList.length,
@@ -61,8 +65,8 @@ class MerchantDocument extends StatelessWidget {
                     content = Image.network(
                       item.url ?? "",
                       fit: BoxFit.cover,
-                      width: 70,
-                      height: 70,
+                      width: 48,
+                      height: 48,
                     );
                     break;
                   case "2": // 图片类型
@@ -70,14 +74,14 @@ class MerchantDocument extends StatelessWidget {
                         ? Image.asset(
                             "assets/images/estate/picture.png",
                             fit: BoxFit.cover,
-                            width: 70,
-                            height: 70,
+                            width: 48,
+                            height: 48,
                           )
                         : Image.network(
                             item.url ?? "",
                             fit: BoxFit.cover,
-                            width: 70,
-                            height: 70,
+                            width: 48,
+                            height: 48,
                           );
                     break;
                   case "3": // 文档类型
@@ -98,24 +102,24 @@ class MerchantDocument extends StatelessWidget {
                     content = Image.asset(
                       asset,
                       fit: BoxFit.cover,
-                      width: 70,
-                      height: 70,
+                      width: 48,
+                      height: 48,
                     );
                     break;
                   case "4": // 音乐类型
                     content = Image.asset(
                       "assets/images/estate/music.png",
                       fit: BoxFit.cover,
-                      width: 70,
-                      height: 70,
+                      width: 48,
+                      height: 48,
                     );
                     break;
                   case "5": // 3d类型
                     content = Image.asset(
                       "assets/images/estate/panorama.png",
                       fit: BoxFit.cover,
-                      width: 70,
-                      height: 70,
+                      width: 48,
+                      height: 48,
                     );
                     break;
                   default:
@@ -132,9 +136,9 @@ class MerchantDocument extends StatelessWidget {
                   child: Column(
                     children: [
                       Container(
-                        width: 110,
-                        height: 110,
-                        padding: const EdgeInsets.all(20),
+                        width: 112,
+                        padding: const EdgeInsets.only(
+                            left: 32, right: 32, top: 32, bottom: 16),
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
@@ -151,24 +155,28 @@ class MerchantDocument extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                item.title ?? "",
-                                style: TextStyle(
-                                    color: DSColors.black, fontSize: 12),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.title ?? "",
+                                  style: TextStyle(
+                                      color: DSColors.black, fontSize: 13),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        padding:
+                            const EdgeInsets.only(left: 6, right: 6, bottom: 4),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [

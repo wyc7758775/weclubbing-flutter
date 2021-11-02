@@ -9,6 +9,9 @@ class AddressPageKeys {
   ///新增收货地址
   static const String addAddressPage = '/AddAddressPage';
 
+  ///协议管理
+  static const String agreementManagement = '/AgreementManagement';
+
   /// create by 韦斌 on 2021/9/24 10:58
   /// 说明: 城市列表选择
   static const String cityChoosePage = '/CityChoosePage';

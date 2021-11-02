@@ -20,8 +20,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 // import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';

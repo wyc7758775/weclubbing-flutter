@@ -29,7 +29,7 @@ class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
   String? phone;
   String? creditS;
   String? name;
-
+  String? unionid;
   // dynamic? stepInfo;
   String? locationAddr;
   String? merchantTagCode;

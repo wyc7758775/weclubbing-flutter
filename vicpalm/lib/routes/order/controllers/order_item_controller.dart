@@ -43,7 +43,9 @@ class OrderItemController extends GetxController {
       String orderType = 'customer',
       String? onshelfStoreCode,
       String? merchantCode,
-      String? storeCode}) {
+      String? storeCode,
+      bool? trackingNumberExist,
+      dynamic? afterSale}) {
     final Map<int, String> statusMap = {
       0: 'status0',
       1: 'status1',
@@ -58,7 +60,9 @@ class OrderItemController extends GetxController {
         addressType: addressType,
         onshelfStoreCode: onshelfStoreCode,
         merchantCode: merchantCode,
-        storeCode: storeCode)[statusMap[status]]() as Map<int, String>;
+        storeCode: storeCode,
+        trackingNumberExist: trackingNumberExist,
+        afterSale: afterSale)[statusMap[status]]() as Map<int, String>;
 
     final tagText = orderStatusMap[0].toString();
     final replenishText = orderStatusMap[1].toString();
@@ -72,7 +76,9 @@ class OrderItemController extends GetxController {
       {required String addressType,
       String? onshelfStoreCode,
       String? merchantCode,
-      String? storeCode}) {
+      String? storeCode,
+      bool? trackingNumberExist,
+      dynamic? afterSale}) {
     return <String, dynamic>{
       'status0': () {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
@@ -82,15 +88,16 @@ class OrderItemController extends GetxController {
       },
       'status2': () {
         return orderStatus2(
-          orderType: orderType,
-          dueTime: dueTime,
-          endTime: endTime ?? 0,
-          typeCode: 'logistics',
-          addressType: addressType,
-          onshelfStoreCode: onshelfStoreCode ?? '',
-          storeCode: storeCode ?? '',
-          merchantCode: merchantCode ?? '',
-        );
+            orderType: orderType,
+            dueTime: dueTime,
+            endTime: endTime ?? 0,
+            typeCode: 'logistics',
+            addressType: addressType,
+            onshelfStoreCode: onshelfStoreCode ?? '',
+            storeCode: storeCode ?? '',
+            merchantCode: merchantCode ?? '',
+            trackingNumberExist: trackingNumberExist ?? false,
+            afterSale: afterSale);
       },
       'status3': () {
         return {0: '订单已完成', 1: '超出付款时间/已取消待付款订单'};
@@ -151,15 +158,25 @@ class OrderItemController extends GetxController {
     String? orderType,
     int? dueTime,
     int? endTime,
+    dynamic? afterSale = true,
     required String typeCode,
     required String addressType,
     required String onshelfStoreCode,
     required String storeCode,
     required String merchantCode,
   }) {
+    // 0. 测试，以后删除
+    afterSale = false;
     // 1.是否已发货 trackingNumberExist
     final bool isExpress = trackingNumberExist;
-    // 2.有售后状态 && 售后被拒绝 status == 3 => 暂时划掉这层判断，似乎永远进不来
+    // 2. 订单中 的售后情况
+    // if (afterSale) {
+    //   return {
+    //     0: orderStatus2OfAfterSale()[0].toString(),
+    //     1: orderStatus2OfAfterSale()[1].toString(),
+    //   };
+    // }
+    // 3.有售后状态 && 售后被拒绝 status == 3 => 暂时划掉这层判断，似乎永远进不来
     final Map<String, dynamic> stategise = <String, dynamic>{
       'EntityProduct': orderStatus2OfEntityProduct,
       'VirtualProduct': orderStatus2OfVirtualProduct
@@ -178,6 +195,14 @@ class OrderItemController extends GetxController {
     return {
       0: orderStatus2Map[0].toString(),
       1: orderStatus2Map[1].toString(),
+    };
+  }
+
+  /// 订单状态2 - 售后: 订单进心中的时候也可以进行退款操作
+  Map<int, String> orderStatus2OfAfterSale() {
+    return {
+      0: '',
+      1: '',
     };
   }
 
@@ -221,7 +246,8 @@ class OrderItemController extends GetxController {
       String? typeCode = 'logistics',
       String? orderType,
       int? dueTime,
-      String? addressType]) {
+      String? addressType,
+      bool? isExpress]) {
     String tagText = '待核销';
     String replenishText = '';
     if (hasAgentStore(
@@ -353,7 +379,7 @@ class OrderItemController extends GetxController {
     String replenishText = '';
 
     if (orderType == 'customer') {
-      tagText = isExpress ? '正在发货中' : '已付款成功';
+      tagText = isExpress ? '卖家已发货' : '已付款成功';
       replenishText = isExpress ? '卖家已发货，请确定收货！' : '您已付款成功，商家正在抓紧备货发货中！';
     } else if (orderType == 'merchant') {
       final bool isGetChannel = isChannel(

@@ -1,3 +1,4 @@
+import 'package:amap_flutter_base/amap_flutter_base.dart';
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -9,10 +10,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:get/get.dart';
-import 'package:amap_flutter_base/amap_flutter_base.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
@@ -98,16 +98,15 @@ class _LocationPickerState extends State<LocationPicker> {
         listController.callRefresh();
       }
     });
+
+    // city("南宁");
+    // listController.callRefresh();
   }
 
   void initData(Map<String, Object> loc) {
     if (loc["city"] != null) {
-      final latitude = LocationManager.locationInfo["lat"] == null
-          ? LocationManager.locationInfo["lat"] as double
-          : 0.0;
-      final longitude = LocationManager.locationInfo["lng"] == null
-          ? LocationManager.locationInfo["lng"] as double
-          : 0.0;
+      final latitude = loc["lat"] != null ? loc["lat"] as double : 0.0;
+      final longitude = loc["lng"] != null ? loc["lng"] as double : 0.0;
       lat(latitude);
       lng(longitude);
       listController.callRefresh();

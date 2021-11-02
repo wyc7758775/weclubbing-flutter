@@ -66,18 +66,27 @@ class MerchantProjectMap extends StatelessWidget {
 
       return Container(
         margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12, bottom: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: DSColors.white,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "项目周边",
-              style: TextStyle(fontSize: 16, color: DSColors.black),
+              style: TextStyle(
+                fontSize: 17,
+                color: DSColors.black3,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
-                height: 120,
+                height: 132,
                 child: AMapWidget(
                   apiKey: AppConfig.aMapKey,
                   onMapCreated: onMapCreated,
@@ -86,17 +95,12 @@ class MerchantProjectMap extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Container(
-              height: 244,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: DSColors.white,
-              ),
+            SizedBox(
+              height: 245,
               child: Column(
                 children: [
                   SizedBox(
-                    height: 40,
+                    height: 42,
                     child: Obx(() {
                       int count = helper.mapDataList.length > 4
                           ? 4
@@ -126,7 +130,7 @@ class MerchantProjectMap extends StatelessWidget {
                                             ImageIcon(
                                               AssetImage(
                                                   item["icon"].toString()),
-                                              size: 20,
+                                              size: 16,
                                               color: index == tabIndex.value
                                                   ? DSColors.primaryColor
                                                   : DSColors.black9,
@@ -147,7 +151,7 @@ class MerchantProjectMap extends StatelessWidget {
                                       ),
                                       Container(
                                         height: 2,
-                                        width: 20,
+                                        width: 16,
                                         color: index == tabIndex.value
                                             ? DSColors.primaryColor
                                             : null,
@@ -179,7 +183,7 @@ class MerchantProjectMap extends StatelessWidget {
                                 border: Border(
                                     bottom:
                                         BorderSide(color: DSColors.color_E5))),
-                            constraints: const BoxConstraints(minHeight: 70),
+                            constraints: const BoxConstraints(minHeight: 65),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,

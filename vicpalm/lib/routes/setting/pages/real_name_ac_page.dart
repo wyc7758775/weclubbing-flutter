@@ -1,20 +1,15 @@
-import 'dart:ffi';
-
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/real_name_ac_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
-
 import 'package:flutter/material.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/controller/setting_controller.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -25,7 +20,6 @@ class RealNameACPage extends GetView<dynamic> {
   final _realNameACController = Get.find<RealNameACController>();
   Map<String, dynamic> dic = Get.parameters;
   dynamic model = Get.arguments as dynamic;
-
 
   // final _login = Get.put(SignController);
   final FocusNode focusNode = FocusNode();
@@ -93,26 +87,30 @@ class RealNameACPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    if (model != null && (model is PersonalAcEntity) && (model as PersonalAcEntity) != null) {
-      _realNameACController.imageUrlZ("https://img1.baidu.com/it/u=4233525975,1489151226&fm=26&fmt=auto");
-      _realNameACController.imageUrlF("https://img1.baidu.com/it/u=2400892058,1494982090&fm=26&fmt=auto");
-      _realNameACController
-          .name((model as PersonalAcEntity).name != null?(model as PersonalAcEntity).name.toString():"");
+    if (model != null &&
+        (model is PersonalAcEntity) &&
+        (model as PersonalAcEntity) != null) {
+      _realNameACController.imageUrlZ(
+          "https://img1.baidu.com/it/u=4233525975,1489151226&fm=26&fmt=auto");
+      _realNameACController.imageUrlF(
+          "https://img1.baidu.com/it/u=2400892058,1494982090&fm=26&fmt=auto");
+      _realNameACController.name((model as PersonalAcEntity).name != null
+          ? (model as PersonalAcEntity).name.toString()
+          : "");
 
-      _realNameACController
-          .cardNumber((model as PersonalAcEntity).url != null ? (model as PersonalAcEntity).url.toString():"");
+      _realNameACController.cardNumber((model as PersonalAcEntity).url != null
+          ? (model as PersonalAcEntity).url.toString()
+          : "");
 
       if ((model as PersonalAcEntity).operatorTime != null) {
         ///时间戳转时间
-        DateTime createTime = DateTime.fromMillisecondsSinceEpoch(int.parse((model as PersonalAcEntity).operatorTime.toString()));
+        DateTime createTime = DateTime.fromMillisecondsSinceEpoch(
+            int.parse((model as PersonalAcEntity).operatorTime.toString()));
+
         ///该操作调用库转为12时制时间；2020-03-09 12:55:50.000
         String time = createTime.toLocal().toString().substring(0, 10);
-        _realNameACController
-            .cardOperatorTime(time);
+        _realNameACController.cardOperatorTime(time);
       }
-
-
-
     }
 
     return Scaffold(
@@ -183,22 +181,32 @@ class RealNameACPage extends GetView<dynamic> {
                                   child: ElevatedButton(
 
                                       // color: Colors.blue,
-                                      onPressed: (){
+                                      onPressed: () {
                                         // if(model!=null&&((model as PersonalAcEntity).status==2||(model as PersonalAcEntity).status==1)){
                                         //
                                         // }else{
                                         //
                                         // }
                                         print(_realNameACController.name.value);
-                                        print(_realNameACController.cardNumber.value);
-                                        print(_realNameACController.cardOperatorTime.value);
+                                        print(_realNameACController
+                                            .cardNumber.value);
+                                        print(_realNameACController
+                                            .cardOperatorTime.value);
 
-                                        _realNameACController.realNameAcAction(name: _realNameACController.name.value,url:_realNameACController.cardNumber.value ,urls:"_realNameACController.imageF.toString()" ,validST:_realNameACController.cardOperatorTime.value,block: (dynamic v) {
-                                          Navigator.pop(context, "我是返回值");
-                                        } );
+                                        _realNameACController.realNameAcAction(
+                                            name: _realNameACController
+                                                .name.value,
+                                            url: _realNameACController
+                                                .cardNumber.value,
+                                            urls:
+                                                "_realNameACController.imageF.toString()",
+                                            validST: _realNameACController
+                                                .cardOperatorTime.value,
+                                            block: (dynamic v) {
+                                              Navigator.pop(context, "我是返回值");
+                                            });
                                       },
-                                          // Navigator.pop(context, "我是返回值"),
-
+                                      // Navigator.pop(context, "我是返回值"),
 
                                       child: Text(list[index],
                                           style: TextStyle(
@@ -276,7 +284,11 @@ class RealNameACPage extends GetView<dynamic> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          sfz(context, "拍摄/上传身份证国徽面", 0),
+                                          sfz(
+                                              context,
+                                              "拍摄/上传身份证"
+                                              "国徽面",
+                                              0),
                                           sfz(context, "拍摄/上传身份证人像面", 1)
                                         ],
                                       )
@@ -329,23 +341,23 @@ class RealNameACPage extends GetView<dynamic> {
                                                 child: TextField(
                                                   onChanged: (String text) => {
                                                     print(text),
-                                                    index == 2?
-                                                       _realNameACController
-                                                          .name(text)
-                                                    :
-                                                      _realNameACController
-                                                          .cardNumber(text)
+                                                    index == 2
+                                                        ? _realNameACController
+                                                            .name(text)
+                                                        : _realNameACController
+                                                            .cardNumber(text)
                                                   },
-                                                  controller:
-                                                      TextEditingController(
-                                                          text:
-                                                          index == 2?
-                                                          _realNameACController
+                                                  controller: TextEditingController(
+                                                      text: index == 2
+                                                          ? _realNameACController
                                                               .name.value
-                                                              :(index==4?
-                                                          _realNameACController
-                                                              .cardNumber.value:_realNameACController
-                                                          .cardOperatorTime.value)),
+                                                          : (index == 4
+                                                              ? _realNameACController
+                                                                  .cardNumber
+                                                                  .value
+                                                              : _realNameACController
+                                                                  .cardOperatorTime
+                                                                  .value)),
                                                   enabled: index == 1 ||
                                                           index == 3 ||
                                                           index == 5
@@ -427,46 +439,41 @@ class RealNameACPage extends GetView<dynamic> {
                         top: Radius.elliptical(10, 10),
                         bottom: Radius.elliptical(10, 10)), // 也可控件一边圆角大小
                   ),
-                  child:
-                  Obx((){return
-                    index==0?
-                    ((_realNameACController.imageF.value!=null&&_realNameACController.imageF.value.id!="0"
-                            )? Image(
-                                  image: AssetEntityImageProvider(
-
-                                           _realNameACController.imageF.value
-                                          ,
-                                      isOriginal: false),fit: BoxFit.contain) :Image.network(
-
-                              _realNameACController.imageUrlF.value,
-                          height: 160 - 25,
-                          width: (MediaQuery.of(context).size.width -
-                              24 -
-                              10) /
-                              2,
-                          fit: BoxFit.contain,
-                        ))
-                        :
-                    ((_realNameACController.imageZ.value!=null&&_realNameACController.imageZ.value.id!="0"
-                    )? Image(
-                        image: AssetEntityImageProvider(
-
-                            _realNameACController.imageZ.value
-                            ,
-                            isOriginal: false),fit: BoxFit.contain) :Image.network(
-
-                      _realNameACController.imageUrlZ.value,
-                      height: 160 - 25,
-                      width: (MediaQuery.of(context).size.width -
-                          24 -
-                          10) /
-                          2,
-                      fit: BoxFit.contain,
-                    ));
-                  })
-
-
-              )
+                  child: Obx(() {
+                    return index == 0
+                        ? ((_realNameACController.imageF.value != null &&
+                                _realNameACController.imageF.value.id != "0")
+                            ? Image(
+                                image: AssetEntityImageProvider(
+                                    _realNameACController.imageF.value,
+                                    isOriginal: false),
+                                fit: BoxFit.contain)
+                            : Image.network(
+                                _realNameACController.imageUrlF.value,
+                                height: 160 - 25,
+                                width: (MediaQuery.of(context).size.width -
+                                        24 -
+                                        10) /
+                                    2,
+                                fit: BoxFit.contain,
+                              ))
+                        : ((_realNameACController.imageZ.value != null &&
+                                _realNameACController.imageZ.value.id != "0")
+                            ? Image(
+                                image: AssetEntityImageProvider(
+                                    _realNameACController.imageZ.value,
+                                    isOriginal: false),
+                                fit: BoxFit.contain)
+                            : Image.network(
+                                _realNameACController.imageUrlZ.value,
+                                height: 160 - 25,
+                                width: (MediaQuery.of(context).size.width -
+                                        24 -
+                                        10) /
+                                    2,
+                                fit: BoxFit.contain,
+                              ));
+                  }))
             ],
           )),
     );

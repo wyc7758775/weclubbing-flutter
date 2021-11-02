@@ -213,11 +213,13 @@ class PswChangePage extends GetView<dynamic> {
                                                         .toString()),
                                                   },
                                                   keyboardType: TextInputType.emailAddress,
+                                                  maxLength: 20,
                                                   obscureText:
                                                       !_pswChangeController
                                                           .passwordVisible
                                                           .value,
                                                   decoration: InputDecoration(
+                                                    counterText: "",
                                                     hintText: "",
                                                     border: OutlineInputBorder(
                                                         borderRadius:

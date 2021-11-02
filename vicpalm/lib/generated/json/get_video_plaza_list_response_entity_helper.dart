@@ -150,6 +150,11 @@ getVideoPlazaListItemFromJson(
         ? int.tryParse(json['playVolume'])
         : json['playVolume'].toInt();
   }
+  if (json['collect'] != null) {
+    data.collect = json['collect'] is String
+        ? int.tryParse(json['collect'])
+        : json['collect'].toInt();
+  }
   return data;
 }
 
@@ -178,6 +183,7 @@ Map<String, dynamic> getVideoPlazaListItemToJson(GetVideoPlazaListItem entity) {
   data['clerk'] = entity.clerk;
   data['orderEvent'] = entity.orderEvent?.toJson();
   data['playVolume'] = entity.playVolume;
+  data['collect'] = entity.collect;
   return data;
 }
 

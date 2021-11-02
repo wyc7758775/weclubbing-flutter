@@ -74,13 +74,23 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
           child: Scaffold(
             backgroundColor: Colors.transparent,
             appBar: AppBar(
+              leading: new IconButton(
+                icon: new Icon(
+                  Icons.arrow_back_ios,
+                  color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffffffff):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                  //设置字体颜色
+                ),
+                onPressed: () => {Navigator.of(context).pop('刷新')},
+              ),
               elevation: 0,
               backgroundColor: Colors.transparent,
               centerTitle: true,
-              title: const Text(
+              title: Text(
                 "会员卡详情",
                 style: TextStyle(
                   fontSize: 16,
+                  color:model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffffffff):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                  //设置字体颜色
                 ),
               ),
             ),
@@ -130,10 +140,6 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
-
-                              // index == 1 ?  Get.toNamed<dynamic>(
-                              //     MemberCardManagerKeys.ticketListPage):print("object");
 
                               index == 0 || index == 3
                                   ?

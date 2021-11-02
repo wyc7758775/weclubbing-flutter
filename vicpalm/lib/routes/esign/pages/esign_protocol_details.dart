@@ -1,15 +1,17 @@
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-// @GetXRouteGetPage(name: )
+export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
+
+@GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
+
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
   ///
 
   EsignProtocolDetails({Key? key}) : super(key: key);
-
-  ///
-  // const CorporateRanKings({Key? key}) : super(key: key);
 
   ///
   void initState() {}
@@ -23,9 +25,9 @@ class EsignProtocolDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "协议详情",
-      body: SingleChildScrollView(
-        child: Column(children: [
-          Column(
+      body: Stack(children: [
+        SingleChildScrollView(
+          child: Column(
             children: [
               Center(
                 child: Container(
@@ -81,27 +83,33 @@ class EsignProtocolDetails extends StatelessWidget {
                   )),
             ],
           ),
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              color: Color.fromARGB(
-                255,
-                46,
-                109,
-                255,
+        ),
+        Positioned(
+          left: 15,
+          bottom: 20,
+          child: SafeArea(
+            bottom: true,
+            child: Container(
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+                color: Color.fromARGB(
+                  255,
+                  46,
+                  109,
+                  255,
+                ),
               ),
+              height: 44,
+              width: 343,
+              child: const Center(
+                  child: Text(
+                "签约",
+                style: TextStyle(color: Colors.white, fontSize: 16),
+              )),
             ),
-            margin: const EdgeInsets.only(bottom: 16),
-            height: 44,
-            width: 343,
-            child: const Center(
-                child: Text(
-              "签约",
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            )),
           ),
-        ]),
-      ),
+        ),
+      ]),
     );
   }
 

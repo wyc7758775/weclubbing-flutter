@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/controller/pay_psw_setting_controller.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -9,16 +11,22 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.payPswSet)
+
+@GetXRouteGetPage(name: SettingPageKeys.payPswSet,binding: PayPswChangePageBinding)
 class PayPswSettingPage extends GetView<dynamic> {
   // const PayPswSettingPage({Key? key}) : super(key: key);
+  final _payPswSettingController = Get.find<PayPswSettingController>();
+  final pswOldStr = "".obs;
 final pswStr = "".obs;
+final psw2Str = "".obs;
   @override
   Widget build(BuildContext context) {
     // DSDialog.show(
     //   titleText: "dfwq",
     // );
+    _payPswSettingController.personHasPinAction(block: (dynamic v){});
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: const DSNavBar(
@@ -38,71 +46,96 @@ final pswStr = "".obs;
             // crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(height: 88),
-              Text("设置支付密码",
-                  style:
-                      const TextStyle(color: Color(0xff37424D), fontSize: 20.0),
-                  maxLines: 1,
-                  textAlign: TextAlign.center),
+              Obx((){return
+                Text(_payPswSettingController.hasPin.value==false?(pswStr.value.length != 6?"设置支付密码":"确认支付密码"):(pswOldStr.value.length != 6?"验证支付密码":pswStr.value.length != 6?"设置新支付密码":"再次输入新密码"),
+                    style:
+                    const TextStyle(color: Color(0xff37424D), fontSize: 20.0),
+                    maxLines: 1,
+                    textAlign: TextAlign.center);
+
+              }),
               SizedBox(height: 12),
-              Text("请输入6位数字密码",
-                  style:
-                      const TextStyle(color: Color(0xffA0A0A0), fontSize: 14.0),
-                  maxLines: 1,
-                  textAlign: TextAlign.center),
+              Obx((){return
+                Text(    _payPswSettingController.hasPin.value==true&& pswOldStr.value.length != 6?"请输入当前支付密码验证身份":"请输入6位数字密码",
+                    style:
+                    const TextStyle(color: Color(0xffA0A0A0), fontSize: 14.0),
+                    maxLines: 1,
+                    textAlign: TextAlign.center);
+
+              }),
               SizedBox(height: 24),
               Container(
                 margin:EdgeInsets.only(left: 40),
                 color: Colors.white,
                 width: MediaQuery.of(context).size.width-24-24,
                 child: Row(children: [
-              DSField.password(
-                maxLength: 6,
-                value: "",
-visible: false,
-                change: (text){
-                  print(text);
-                  pswStr(text);
-                  if (pswStr.value.length == 6) {
-                    //请求
-                  }
-                },
-              ),
+                  // Obx((){return
+                    DSField.password(
+                      maxLength: 6,
+                      value: "",
+                      visible: false,
+                      change: (text){
+                        print(text);
+                        pswStr(text);
+                        if (_payPswSettingController.hasPin.value==true){
+                          if (pswOldStr.value.length != 6) {
+                            pswOldStr(text);
+                          }else if (pswStr.value.length != 6) {
+                            pswStr(text);
+                          }else if (psw2Str.value.length != 6) {
+                            psw2Str(text);
+                          }
+                        }else{
+                          if (pswStr.value.length != 6) {
+                            pswStr(text);
+                          }else if (psw2Str.value.length != 6) {
+                            psw2Str(text);
+                          }
+                        }
+
+                      },
+                    )
+    // ;
+    //               })
+  ,
           ]),
             ),
+Obx((){
+  return _payPswSettingController.hasPin.value==true? ElevatedButton(
+    // color: Colors.blue,
+      onPressed: (){Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);},
+      // () =>
+      // Navigator.pop(context, "我是返回值"),
+      child: Text("忘记密码",
+          style: const TextStyle(
+              color: Color(0xffA0A0A0), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ),
 
-              ElevatedButton(
-                // color: Colors.blue,
-                  onPressed: (){Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);},
-                  // () =>
-                  // Navigator.pop(context, "我是返回值"),
-                  child: Text("忘记密码",
-                      style: const TextStyle(
-                          color: Color(0xffA0A0A0), fontSize: 12.0),maxLines: 1,textAlign:TextAlign.left ),
+      style: ButtonStyle(
+        backgroundColor:
+        MaterialStateProperty.all(Colors.white),
+        //背景颜色
+        foregroundColor:
+        MaterialStateProperty.all(Color(0xff2F95FB)),
+        //字体颜色
 
-                  style: ButtonStyle(
-                    backgroundColor:
-                    MaterialStateProperty.all(Colors.white),
-                    //背景颜色
-                    foregroundColor:
-                    MaterialStateProperty.all(Color(0xff2F95FB)),
-                    //字体颜色
+        elevation: MaterialStateProperty.all(0),
+        //阴影值
+        textStyle: MaterialStateProperty.all(
+            TextStyle(fontSize: 8)),
+        //字体
+        side: MaterialStateProperty.all(BorderSide(
+            width: 1, color: Colors.white)),
+        //边框
+        shape: MaterialStateProperty.all(
+            const StadiumBorder(
+                side: BorderSide(
+                  //设置 界面效果
+                  style: BorderStyle.solid,
+                  color: Color(0xff2F95FB),
+                ))), //圆角弧度
+      )):SizedBox();
+})
 
-                    elevation: MaterialStateProperty.all(0),
-                    //阴影值
-                    textStyle: MaterialStateProperty.all(
-                        TextStyle(fontSize: 8)),
-                    //字体
-                    side: MaterialStateProperty.all(BorderSide(
-                        width: 1, color: Colors.white)),
-                    //边框
-                    shape: MaterialStateProperty.all(
-                        const StadiumBorder(
-                            side: BorderSide(
-                              //设置 界面效果
-                              style: BorderStyle.solid,
-                              color: Color(0xff2F95FB),
-                            ))), //圆角弧度
-                  ))
         ]),
       ),
 
