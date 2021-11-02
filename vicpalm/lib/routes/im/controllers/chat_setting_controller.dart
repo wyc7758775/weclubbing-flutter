@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_setting.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -45,10 +45,13 @@ class IMChatSettingController extends GetxController with IMService {
 
   final members = <EMUserInfo>[].obs;
 
+  final groupsClerks = <dynamic>[].obs;
+
   /// 初始化
   Future<void> init() async {
     final _props = Get.arguments as IMChatSettingPageProps;
     getGroupMembers_20(_props.id);
+    getMultipleGroupsClerks(1, 10000, _props.id, '10', '433', 'current');
   }
 
   /// 初始化
@@ -88,5 +91,28 @@ class IMChatSettingController extends GetxController with IMService {
       );
     }
     return <EMUserInfo>[];
+  }
+
+  /// 企业名片关联列表（添加群成员）
+  Future<List<dynamic>> getMultipleGroupsClerks(
+    int index,
+    int limit,
+    String groupId,
+    String merchantCode,
+    String userId,
+    String condition,
+  ) async {
+    try {
+      final result = await getMultipleGroupsClerkList(
+          index, limit, groupId, merchantCode, userId, condition);
+      return <dynamic>[];
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAllGroupMembers',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return <dynamic>[];
   }
 }

@@ -20,4 +20,7 @@ class IMPageKeys {
 
   /// 删除群成员
   static const String imDeleteMember = '/imDeleteMember';
+
+  /// 添加群成员
+  static const String imAddMember = '/imAddMember';
 }

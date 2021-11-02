@@ -27,7 +27,7 @@ class IMChatSettingPageProps {
 /// 主页聊天标签页
 class IMChatSetPage extends GetView<IMChatSettingBinding> {
   ///
-  // IMChatSetPage({Key? key}) : super(key: key);
+  IMChatSetPage({Key? key}) : super(key: key);
 
   /// 表单控制器
   final _settingController = Get.put(IMChatSettingController());
@@ -162,7 +162,8 @@ class IMChatSetPage extends GetView<IMChatSettingBinding> {
           ),
           text: list[i].nickName,
           onPress: () {
-            Get.toNamed<dynamic>(IMPageKeys.imDeleteMember);
+            // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember);
+            Get.toNamed<dynamic>(IMPageKeys.imAddMember);
           },
         ),
       );

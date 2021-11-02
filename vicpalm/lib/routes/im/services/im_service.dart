@@ -6,7 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/services_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -89,7 +89,7 @@ mixin IMService {
     return groupList;
   }
 
-  ///
+  /// 获取群成员信息列表
   Future<EMCursorResult<EMUserInfo>> requestGroupMembers(
     String groupId, {
     int pageSize = 200,
@@ -121,6 +121,37 @@ mixin IMService {
       list: [],
       cursor: _result?.cursor ?? '',
     );
+  }
+
+  /// 企业名片关联列表（添加群成员时用）
+  /// groupId 群ID index当前页 limit条数 merchantCode商家code userId群主的userID
+  /// condition 查询条件('all':全部; 'never':从未进入任意企业群; 'current':未进当前群)
+  Future<List> getMultipleGroupsClerkList(
+    int index,
+    int limit,
+    String groupId,
+    String merchantCode,
+    String userId,
+    String condition,
+  ) async {
+    final List groupList = <dynamic>[];
+    try {
+      final _result = await ApiClient().getResult<List<dynamic>>(
+          path: IMServicesKeys.imGroupsClerkList,
+          query: <String, dynamic>{
+            'index': index,
+            "limit": limit,
+            "groupId": groupId,
+            "merchantCode": merchantCode,
+            "userId": userId,
+            "condition": condition,
+          });
+      print(_result);
+      groupList.addAll(_result.data ?? <dynamic>[]);
+    } catch (e) {
+      e.printError();
+    }
+    return groupList;
   }
 }
 

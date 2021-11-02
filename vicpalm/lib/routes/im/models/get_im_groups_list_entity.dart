@@ -92,4 +92,5 @@ class GetImGroupsListEntityData with JsonConvert<GetImGroupsListEntityData> {
   String? mName;
 
   ///
+  late final bool selected;
 }
