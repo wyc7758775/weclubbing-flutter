@@ -31,20 +31,23 @@ class _OrderListContentState extends State<OrderListContent>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return DSList<OrderInfoEntity>.list(
+    return SizeCacheWidget(
+        child: DSList<OrderInfoEntity>.list(
       padding: EdgeInsets.symmetric(
         horizontal: DSCommonStyles.spacingSm,
         vertical: DSCommonStyles.spacingSm,
       ),
       requestNetworkData: (int index) async =>
           _orderController.getOrderList(index, widget.tagIndex),
-      itemBuilder: (item, index) => DSTouchable(
-        onPress: () {
-          Get.to<dynamic>(OrderDetails());
-        },
-        child: OrderItem(order: item),
-      ),
-    );
+      itemBuilder: (item, index) => FrameSeparateWidget(
+          index: index,
+          child: DSTouchable(
+            onPress: () {
+              Get.to<dynamic>(OrderDetails());
+            },
+            child: OrderItem(order: item),
+          )),
+    ));
   }
 
   @override

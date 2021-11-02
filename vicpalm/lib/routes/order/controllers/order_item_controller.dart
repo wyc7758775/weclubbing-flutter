@@ -1,5 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
+import 'package:flutter/widgets.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 订单item控制器
 class OrderItemController extends GetxController {
@@ -27,6 +30,33 @@ class OrderItemController extends GetxController {
   /// 0.3. 是否渠道商
   bool isChannel({required String storeCode, required String merchantCode}) {
     return storeCode == merchantCode;
+  }
+
+  /** 
+  *   到店核销的组合是： service 和 merchant   -> logistics 和 merchant
+  *   物流商品的组合是： logistics 和 user
+  */
+  /// 0.4 是否是到店商品
+  bool isShowService(String typeCode, String addressType) {
+    return typeCode == 'service' ||
+        (typeCode == 'logistics' && addressType == 'merchant');
+  }
+
+  /// 0.5 是否显示扫码核销
+  bool hasCodeServie(
+      String typeCode, String onshelStoreCode, String storeCode, int isSigned) {
+    bool firstCase = typeCode == 'service' ||
+        (typeCode == 'logistics' && onshelStoreCode == storeCode);
+    bool secondCase = isSigned != 0;
+    return firstCase || secondCase;
+  }
+
+  /// 0.6 是否显示确认收货
+  bool hasTakeProduct(
+      String typeCode, String addressType, bool trackingNumberExist) {
+    return typeCode == 'logistics' &&
+        addressType == 'user' &&
+        trackingNumberExist;
   }
 
   /**
@@ -367,14 +397,16 @@ class OrderItemController extends GetxController {
   Map<int, String> orderStatus2OfEntityProductMerchantService(
       {required String orderType,
       required String addressType,
-      bool? isExpress,
-      String? merchantCode,
-      String? onshelfStoreCode,
+      bool isExpress = false,
+      String merchantCode = '',
+      String onshelfStoreCode = '',
+      int isSigned = 1,
       int? dueTime,
       String? storeCode}) {
     String replenishText = '';
     if (orderType == 'customer') {
-      final String tempTime = Util.getEndTimeText(dueTime!);
+      final String tempTime = Util.getEndTimeText(dueTime ?? 0);
+      // final String tempTime = '1';
       replenishText = '自动核销截止倒计时：$tempTime';
     } else if (orderType == 'merchant') {
       replenishText = '买家还未到店进行核销，请尽快联系买家到店进行核销！';
@@ -511,7 +543,130 @@ class OrderItemController extends GetxController {
 
   /**
    * 二、功能按键 
-   * ! 吸取教训，上面使用的策略模式一塌糊涂，写得相当糟糕，还不如if else 清晰明了
+   * ! 吸取教训，上面使用的策略模式一塌糊涂，写得相当糟糕，还不如if else 清晰明了;
+   * ! dart 在使用map的时候，预编译阶段就会判断所有的传参类型
    */
+  /// 用户的操作功能
+  final Map<String, Widget> userButtons = {
+    'imUser': const DSButton(
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
+    'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+    'delete': const DSButton(size: DSButtonSize.medium, text: '删除'),
+    'pay': const DSButton(
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
+    'cancel': const DSButton(size: DSButtonSize.medium, text: '取消订单'),
+    'showQr': const DSButton(
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '出示券码'),
+    'affirmReceipt': const DSButton(
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '确认收货'),
+    'evidence': const DSButton(
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传寄回凭证'),
+    'damage': const DSText(data: '退款将被扣除违约金'),
+    'payment': const DSText(data: '该定金商品不可退款'),
+  };
 
+  /// 用户默认的按钮
+  List<String> target = ['imMerchant', 'delete']; // 目标数组
+
+  /// 商家的操作按钮
+  final Map<String, Widget> merchantButtons = {
+    'imUser': const DSButton(size: DSButtonSize.medium, text: '联系卖家'),
+    'imMerchant': const DSButton(size: DSButtonSize.medium, text: '删除'),
+    'delete': const DSButton(size: DSButtonSize.medium, text: '删除'),
+  };
+
+  ///
+  OrderButtonsEntity conditionMap = OrderButtonsEntity();
+
+  /// 根据条件返回用户订单的按钮
+  List<Widget> getUserButtons(
+      {required int status,
+      required String typeCode,
+      required String addressType,
+      required int isSigned,
+      required bool trackingNumberExist,
+      required int returnAble,
+      required int damagePrice,
+      required String onshelfStoreCode,
+      required String storeCode}) {
+    conditionMap = OrderButtonsEntity(
+        status,
+        typeCode,
+        addressType,
+        isSigned,
+        trackingNumberExist,
+        returnAble,
+        damagePrice,
+        onshelfStoreCode,
+        storeCode);
+
+    if (status == 1) {
+      target = userButtonsByStatus1();
+    } else if (status == 2) {
+      target = userButtonsByStatus2();
+    } else if (status == 3 || status == 4) {
+      target = userButtongByStatus3();
+    } else if (status == 5) {
+      target = userButtonByStatus5();
+    }
+
+    List<Widget> tempList = []; // 占位符
+    userButtons.forEach((key, value) {
+      if (target.contains(key)) {
+        tempList.add(value);
+      }
+    });
+    return tempList;
+  }
+
+  /// status1: await pay
+  List<String> userButtonsByStatus1() {
+    return ['pay', 'cancel'];
+  }
+
+  /// status2: pay after ing
+  List<String> userButtonsByStatus2() {
+    String goodType = Util.getGoodsTypeText(conditionMap.typeCode); // 商品类型
+    if (goodType == 'EntityProduct') {
+      return userButtongsByStatus2InEntityProduct();
+    } else if (goodType == 'VirtualProduct') {
+      return userButtongsByStatus2InVirtualProduct();
+    }
+    return ['pay', 'imMerchant'];
+  }
+
+  /// status2: entityProduct
+  List<String> userButtongsByStatus2InEntityProduct() {
+    List<String> tempList = ['imMerchant'];
+    if (isShowService(conditionMap.typeCode, conditionMap.addressType) &&
+        hasCodeServie(conditionMap.typeCode, conditionMap.onshelfStoreCode,
+            conditionMap.storeCode, conditionMap.isSigned)) {
+      tempList.add('showQr');
+    } else if (hasTakeProduct(conditionMap.typeCode, conditionMap.addressType,
+        conditionMap.trackingNumberExist)) {
+      tempList.add('affirmReceipt');
+    }
+
+    return tempList;
+  }
+
+  /// status2: virtualProduce
+  List<String> userButtongsByStatus2InVirtualProduct() {
+    return ['pay', 'imMerchant'];
+  }
+
+  /// status3 - status4 : cancle or
+  List<String> userButtongByStatus3() {
+    return ['imUser', 'delete'];
+  }
+
+  /// status5: sale after
+  List<String> userButtonByStatus5() {
+    return ['evidence'];
+  }
+
+  /// 根据条件返回商家订单的按钮
+  List<Widget> getMerchantButtons() {
+    return [const DSButton(size: DSButtonSize.medium, text: '联系卖家')];
+  }
 }

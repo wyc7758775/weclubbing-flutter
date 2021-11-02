@@ -39,7 +39,7 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   late OrderInfoUser user;
 
   ///地址
-  late String address;
+  late String address = '';
 
   ///联系人
   late String linkman;

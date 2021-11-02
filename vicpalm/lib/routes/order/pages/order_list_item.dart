@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -41,6 +44,7 @@ class OrderItem extends StatelessWidget {
           _buildMerchantInfo(),
           _buildGoodsInfo(),
           _buildFinalPrice(),
+          _buildAddress(),
           _buildOptions()
         ],
       ),
@@ -240,8 +244,70 @@ class OrderItem extends StatelessWidget {
     );
   }
 
+  /// 核销地址
+  Widget _buildAddress() {
+    if (order.addressType != 'merchant') {
+      return const SizedBox();
+    }
+    final String companyName = order.onshelfStore.name;
+    final String address = order.address;
+    final String lat = order.lat.toString();
+    final String lng = order.lng.toString();
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
+      child: DSTouchable(
+        onPress: () async {
+          Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation, parameters: {
+            "name": companyName,
+            "lat": lat,
+            "lng": lng,
+            "address": address
+          });
+        },
+        child: Row(
+          verticalDirection: VerticalDirection.up,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const DSIcon(
+              icon: Iconfont.iconWallet,
+              size: 20,
+            ),
+            const SizedBox(width: 12),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('核销地址', style: TextStyle(color: Colors.black)),
+                const SizedBox(
+                  height: 4,
+                ),
+                SizedBox(
+                  width: 250,
+                  child: Text('${address}',
+                      overflow: TextOverflow.ellipsis,
+                      softWrap: false,
+                      style: TextStyle(color: Colors.black)),
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
   /// 底部主要功能按钮button
   Widget _buildOptions() {
+    final OrderInfoItems orderItems = order.items[0];
+    List<Widget> finalButtons = _orderItemController.getUserButtons(
+        status: order.status,
+        typeCode: orderItems.typeCode,
+        addressType: order.addressType,
+        isSigned: order.isSigned,
+        trackingNumberExist: order.trackingNumberExist,
+        returnAble: orderItems.returnAble,
+        damagePrice: orderItems.damagePrice,
+        onshelfStoreCode: order.onshelfStoreCode,
+        storeCode: order.storeCode);
     return SizedBox(
       height: 50,
       child: Row(
@@ -249,47 +315,8 @@ class OrderItem extends StatelessWidget {
           Expanded(child: Container()),
           Expanded(
               child: Row(
-            children: [
-              Expanded(
-                  child: DSTouchable(
-                child: Container(
-                  height: 30,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: DSColors.primaryColor),
-                    borderRadius: const BorderRadius.all(Radius.circular(15)),
-                  ),
-                  child: Center(
-                    child: DSText(
-                      data: "联系卖家",
-                      style:
-                          TextStyle(fontSize: 12, color: DSColors.primaryColor),
-                    ),
-                  ),
-                ),
-              )),
-              const SizedBox(
-                width: 16,
-              ),
-              Expanded(
-                child: order.status == 3
-                    ? Container(
-                        height: 30,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.black9),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(15)),
-                        ),
-                        child: Center(
-                          child: DSText(
-                            data: "删除",
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black9),
-                          ),
-                        ),
-                      )
-                    : Container(),
-              ),
-            ],
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: finalButtons,
           )),
         ],
       ),
