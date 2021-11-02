@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -97,7 +99,11 @@ class _WithdrawalState extends State<Withdrawal> {
       }
     }
 
-    /// 再次判断身份审核状态
+    checkUserState();
+  }
+
+  /// 再次判断身份审核状态
+  void checkUserState() {
     controller.getUserIDState().then((value) {
       var total = 0;
       if (sum.value.packageAmount != null) {
@@ -109,7 +115,7 @@ class _WithdrawalState extends State<Withdrawal> {
         }
       }
 
-      if (total > 1000 && controller.userIdState.value.status != 1) {
+      if (total > 1000 && controller.userIdState.value.status != 2) {
         if (controller.userIdState.value.status == 1) {
           DSDialog.show(
               titleText: "提示",
@@ -119,7 +125,11 @@ class _WithdrawalState extends State<Withdrawal> {
           DSDialog.show(
               titleText: "提示",
               messageText: "您的提现金额已经超过1000元，请先进行身份认证。",
-              confirmText: "确认");
+              confirmText: "确认",
+              onConfirm: () {
+                Get.toNamed<dynamic>(UserPageKeys.identityAuthentication)!
+                    .then((dynamic value) {});
+              });
         }
       }
     });
@@ -142,7 +152,7 @@ class _WithdrawalState extends State<Withdrawal> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 12),
+                const SizedBox(height: 8),
                 if (type == "merchant")
                   Container(
                     height: 45,
@@ -168,14 +178,17 @@ class _WithdrawalState extends State<Withdrawal> {
                   ),
                 Container(
                   color: DSColors.white,
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DSText(
-                        data: "提现至银行卡",
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 15),
+                        child: Text(
+                          "提现至银行卡",
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 14),
+                        ),
                       ),
                       Obx(() {
                         if (chooseBankCard.value.id == null) {
@@ -201,7 +214,12 @@ class _WithdrawalState extends State<Withdrawal> {
                           return DSTouchable(
                             onPress: showCardPicker,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 20),
+                              padding: const EdgeInsets.only(
+                                  top: 20, bottom: 20, left: 15, right: 3),
+                              decoration: BoxDecoration(
+                                  border: Border(
+                                      bottom: BorderSide(
+                                          color: DSColors.borderColor))),
                               child: Obx(() {
                                 String codeNo = "";
                                 if (chooseBankCard.value.bankCard != null &&
@@ -229,9 +247,7 @@ class _WithdrawalState extends State<Withdrawal> {
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    const SizedBox(
-                                      width: 15,
-                                    ),
+                                    const SizedBox(width: 13),
                                     Expanded(
                                       child: Column(
                                         crossAxisAlignment:
@@ -239,19 +255,17 @@ class _WithdrawalState extends State<Withdrawal> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          DSText(
-                                            data: card,
+                                          Text(
+                                            card,
                                             style: TextStyle(
-                                                fontSize: 14,
+                                                fontSize: 17,
                                                 color: DSColors.black3),
                                           ),
-                                          DSText(
-                                            data: type == "user"
-                                                ? "个人储户"
-                                                : "对公账户",
+                                          Text(
+                                            type == "user" ? "个人储户" : "对公账户",
                                             style: TextStyle(
-                                                fontSize: 12,
-                                                color: DSColors.black9),
+                                                fontSize: 14,
+                                                color: DSColors.black6),
                                           ),
                                         ],
                                       ),
@@ -259,16 +273,15 @@ class _WithdrawalState extends State<Withdrawal> {
                                     DSText(
                                       data: "24小时内到账",
                                       style: TextStyle(
-                                          fontSize: 12, color: DSColors.black9),
+                                          fontSize: 14, color: DSColors.black6),
                                     ),
-                                    const SizedBox(
-                                      width: 12,
-                                    ),
+                                    const SizedBox(width: 3),
                                     Icon(
                                       Icons.keyboard_arrow_right,
                                       color: DSColors.black9,
                                       size: 20,
                                     ),
+                                    // const SizedBox(width: 3)
                                   ],
                                 );
                               }),
@@ -277,7 +290,7 @@ class _WithdrawalState extends State<Withdrawal> {
                         }
                       }),
                       Container(
-                        padding: const EdgeInsets.only(top: 10),
+                        padding: const EdgeInsets.only(top: 16, left: 15),
                         child: Row(
                           children: [
                             DSText(
@@ -289,15 +302,17 @@ class _WithdrawalState extends State<Withdrawal> {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.only(top: 15, bottom: 25),
+                        padding: const EdgeInsets.only(
+                            top: 8, bottom: 16, left: 15, right: 13),
                         child: Row(
                           children: [
                             Expanded(child: Obx(() {
-                              return DSText(
-                                data: "￥${getTotalAmount()}",
+                              return Text(
+                                "￥${getTotalAmount()}",
                                 style: TextStyle(
-                                  color: DSColors.black,
-                                  fontSize: 20,
+                                  color: DSColors.black3,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 23,
                                 ),
                               );
                             })),
@@ -307,31 +322,33 @@ class _WithdrawalState extends State<Withdrawal> {
                               size: 15,
                             ),
                             const SizedBox(
-                              width: 6,
+                              width: 3,
                             ),
-                            DSText(
-                              data: "不可修改",
+                            Text(
+                              "不可修改",
                               style: TextStyle(
-                                  color: DSColors.primaryColor, fontSize: 10),
+                                  color: DSColors.primaryColor, fontSize: 13),
                             ),
                           ],
                         ),
                       ),
                       Obx(() {
-                        return DSText(
-                          data:
-                              "提现金额平台收取每笔1%+2元金额手续费，已扣除${Util.getPriceInFen2yuan((sum.value.serviceAmount ?? 0).toString())}",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 10),
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Text(
+                            "提现金额平台收取每笔1%+2元金额手续费，已扣除${Util.getPriceInFen2yuan((sum.value.serviceAmount ?? 0).toString())}",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 13),
+                          ),
                         );
                       }),
                       Obx(() {
                         if ((sum.value.taxAmount ?? 0) > 0) {
                           return Container(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            child: DSText(
-                                data:
-                                    "扣除税费金额：${Util.getPriceInFen2yuan(sum.value.taxAmount.toString())}",
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 12, horizontal: 16),
+                            child: Text(
+                                "扣除税费金额：${Util.getPriceInFen2yuan(sum.value.taxAmount.toString())}",
                                 style: TextStyle(
                                     color: DSColors.black9, fontSize: 10)),
                           );
@@ -339,28 +356,26 @@ class _WithdrawalState extends State<Withdrawal> {
                           return Container();
                         }
                       }),
-                      DSTouchable(
-                        onPress: submit,
-                        child: Container(
-                          height: 40,
-                          margin: const EdgeInsets.only(top: 40),
-                          decoration: BoxDecoration(
-                            color: DSColors.primaryColor,
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(20)),
-                          ),
-                          child: Center(
-                            child: DSText(
-                              data: "提现",
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.white),
-                            ),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
-                )
+                ),
+                DSTouchable(
+                  onPress: submit,
+                  child: Container(
+                    height: 40,
+                    margin: const EdgeInsets.only(top: 24, left: 12, right: 12),
+                    decoration: BoxDecoration(
+                      color: DSColors.primaryColor,
+                      borderRadius: const BorderRadius.all(Radius.circular(20)),
+                    ),
+                    child: Center(
+                      child: DSText(
+                        data: "提现",
+                        style: TextStyle(fontSize: 14, color: DSColors.white),
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           );
@@ -391,186 +406,160 @@ class _WithdrawalState extends State<Withdrawal> {
     }
     bankCardController.getBankCard().then((value) {
       final Widget content = Container(
-        height: 311 + MediaQuery.of(context).padding.bottom,
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-        color: DSColors.white,
+        constraints: BoxConstraints(
+          maxHeight: 320 + MediaQueryData.fromWindow(window).padding.bottom,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(12),
+            topRight: Radius.circular(12),
+          ),
+          color: DSColors.white,
+        ),
+        padding: EdgeInsets.only(
+            bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
+                ? 12
+                : MediaQueryData.fromWindow(window).padding.bottom),
         child: Column(
           children: [
             Container(
-              height: 250,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              height: 50,
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      DSTouchable(
-                        onPress: () {
-                          Navigator.pop(context);
-                        },
-                        child: Icon(
-                          Icons.close,
-                          size: 20,
-                          color: DSColors.black9,
-                        ),
-                      ),
-                      DSText(
-                        data: "选择银行卡",
-                        style: TextStyle(color: DSColors.black3, fontSize: 12),
-                      ),
-                      Icon(
-                        Icons.close,
-                        size: 20,
-                        color: DSColors.white,
-                      ),
-                    ],
+                  const SizedBox(
+                    width: 12,
                   ),
-                  Expanded(
-                    child: MediaQuery.removePadding(
-                      removeTop: true,
-                      removeBottom: true,
-                      context: context,
-                      child: Obx(() {
-                        return ListView.builder(
-                          itemCount: bankCardController.dataList.length,
-                          itemBuilder: (BuildContext context, int index) {
-                            final BankcardEntity entity =
-                                bankCardController.dataList[index];
-                            String codeNo = "";
-                            if (entity.bankCard != null) {
-                              final int count = entity.bankCard!.length % 4;
-                              codeNo = entity.bankCard!.substring(
-                                  entity.bankCard!.length - count,
-                                  entity.bankCard!.length);
-                            }
-                            final String card = "${entity.bank}($codeNo)";
-
-                            bool isCheck = index == selectIndex.value;
-                            if (selectIndex.value < 0) {
-                              if (bankCardController.defaultCard.bankCard ==
-                                  entity.bankCard) {
-                                isCheck = true;
-                              }
-                            }
-
-                            final Widget item = DSTouchable(
-                              onPress: () {
-                                selectIndex(index);
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom:
-                                          BorderSide(color: DSColors.color_EE)),
-                                ),
-                                height: 45,
-                                child: Row(
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(17.5)),
-                                      child: Image.asset(
-                                        getBankLogo(entity.bank ?? ""),
-                                        width: 35,
-                                        height: 35,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      width: 12,
-                                    ),
-                                    Expanded(
-                                      child: DSText(
-                                        data: card,
-                                        style: TextStyle(
-                                            color: DSColors.black3,
-                                            fontSize: 14),
-                                      ),
-                                    ),
-                                    Icon(
-                                      Icons.check_circle_outline,
-                                      size: 20,
-                                      color: isCheck
-                                          ? DSColors.primaryColor
-                                          : DSColors.black9,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                            return Column(
-                              children: [
-                                item,
-                                if (index ==
-                                    bankCardController.dataList.length - 1)
-                                  DSTouchable(
-                                      onPress: () {
-                                        Get.toNamed<dynamic>(
-                                            UserPageKeys.editBankCard);
-                                      },
-                                      child: Container(
-                                        height: 45,
-                                        decoration: BoxDecoration(
-                                          border: Border(
-                                              bottom: BorderSide(
-                                                  color: DSColors.color_EE)),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.add_circle,
-                                              size: 30,
-                                              color: DSColors.primaryColor,
-                                            ),
-                                            const SizedBox(
-                                              width: 12,
-                                            ),
-                                            Expanded(
-                                              child: DSText(
-                                                data: "添加银行卡",
-                                                style: TextStyle(
-                                                    color: DSColors.black9,
-                                                    fontSize: 12),
-                                              ),
-                                            ),
-                                            Icon(
-                                              Icons.keyboard_arrow_right,
-                                              size: 20,
-                                              color: DSColors.black9,
-                                            ),
-                                          ],
-                                        ),
-                                      ))
-                              ],
-                            );
-                          },
-                        );
-                      }),
-                    ),
+                  DSTouchable(
+                      child: Text(
+                    "取消",
+                    style: TextStyle(fontSize: 15, color: DSColors.white),
+                  )),
+                  Text(
+                    "选择银行卡",
+                    style: TextStyle(color: DSColors.black3, fontSize: 15),
                   ),
+                  DSTouchable(
+                      child: Text(
+                    "取消",
+                    style: TextStyle(fontSize: 15, color: DSColors.black9),
+                  )),
+                  const SizedBox(
+                    width: 12,
+                  )
                 ],
               ),
             ),
+            Flexible(
+              child: MediaQuery.removePadding(
+                removeTop: true,
+                removeBottom: true,
+                context: context,
+                child: Obx(() {
+                  return ListView.builder(
+                    itemCount: bankCardController.dataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      final BankcardEntity entity =
+                          bankCardController.dataList[index];
+                      String codeNo = "";
+                      if (entity.bankCard != null) {
+                        final int count = entity.bankCard!.length % 4;
+                        codeNo = entity.bankCard!.substring(
+                            entity.bankCard!.length - count,
+                            entity.bankCard!.length);
+                      }
+                      final String card = "${entity.bank}($codeNo)";
+
+                      bool isCheck = index == selectIndex.value;
+                      if (selectIndex.value < 0) {
+                        if (bankCardController.defaultCard.bankCard ==
+                            entity.bankCard) {
+                          isCheck = true;
+                        }
+                      }
+
+                      final Widget item = DSTouchable(
+                        onPress: () {
+                          selectIndex(index);
+                          Navigator.pop(context);
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 9),
+                          margin: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            border: Border(
+                                bottom:
+                                    BorderSide(color: DSColors.borderColor)),
+                          ),
+                          height: 50,
+                          child: Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius: const BorderRadius.all(
+                                    Radius.circular(17.5)),
+                                child: Image.asset(
+                                  getBankLogo(entity.bank ?? ""),
+                                  width: 22,
+                                  height: 22,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 12,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  card,
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 15),
+                                ),
+                              ),
+                              Icon(
+                                Icons.check_circle_outline,
+                                size: 20,
+                                color: isCheck
+                                    ? DSColors.primaryColor
+                                    : DSColors.black9,
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                      return item;
+                    },
+                  );
+                }),
+              ),
+            ),
+            Container(height: 12, color: DSColors.color_F8),
             DSTouchable(
               onPress: () {
                 Get.toNamed<dynamic>(UserPageKeys.bankCardList);
               },
               child: Container(
-                height: 61,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  border: Border(
-                      top: BorderSide(width: 10, color: DSColors.color_F5),
-                      bottom: BorderSide(color: DSColors.color_EE)),
-                ),
+                height: 50,
+                padding: const EdgeInsets.only(left: 24, right: 10),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "管理我的银行卡",
-                      style: TextStyle(color: DSColors.black, fontSize: 18),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Image.asset(
+                        "assets/images/my_profit/icon_my_profit_card_manager.png",
+                        width: 22,
+                      ),
                     ),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                      "管理我的银行卡",
+                      style: TextStyle(color: DSColors.black, fontSize: 16),
+                    ),
+                    Expanded(child: Container()),
                     Icon(
                       Icons.keyboard_arrow_right,
                       size: 20,
@@ -586,6 +575,7 @@ class _WithdrawalState extends State<Withdrawal> {
 
       showModalBottomSheet<dynamic>(
         context: context,
+        backgroundColor: Colors.transparent,
         builder: (BuildContext context) {
           return content;
         },
@@ -666,7 +656,7 @@ class _WithdrawalState extends State<Withdrawal> {
     if ((chooseBankCard.value.bankCard ?? "").isNotEmpty) {
       PaymentPassword.show(
           message: "message",
-          result: (value) {
+          result: (value, pin) {
             controller
                 .withdrawalSubmit(cardId: chooseBankCard.value.id!, mode: type)
                 .then((value) {

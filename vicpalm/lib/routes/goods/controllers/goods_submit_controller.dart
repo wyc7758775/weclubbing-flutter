@@ -403,7 +403,7 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
 
         PaymentPassword.show(
             message: "请输入支付密码",
-            result: (value) {
+            result: (value, pin) {
               if (value) {
                 final rsaPK = _appController.computedRSAPublicKey;
                 //rsaPK.encrypt(value)

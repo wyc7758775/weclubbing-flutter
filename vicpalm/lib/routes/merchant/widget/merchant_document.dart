@@ -15,7 +15,7 @@ class MerchantDocument extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 26),
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
       child: Column(
         children: [
           Row(
@@ -31,13 +31,11 @@ class MerchantDocument extends StatelessWidget {
               ),
               Text(
                 "更多资料",
-                style: TextStyle(color: DSColors.black9, fontSize: 12),
+                style: TextStyle(color: DSColors.black6, fontSize: 12),
               )
             ],
           ),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           SizedBox(
             height: 156,
             child: ListView.builder(

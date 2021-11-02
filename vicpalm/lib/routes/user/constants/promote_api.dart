@@ -80,4 +80,32 @@ class PromoteApi {
   /// 获取用户团队列表(个人代理,推广员)
   static String getUserTeamListUrl =
       "/remote/biz/promoter/relation/user/team/list";
+
+  /// ********************
+  /// 代理人/推广员详情
+  /// ********************
+
+  /// 获取下级用户团队统计信息
+  static String getUserLowerInfoUrl =
+      "/remote/biz/promoter/relation/user/lower/info";
+
+  /// 获取用户推广的分类
+  static String getUserTagListUrl =
+      "/remote/biz/promoter/relation/user/tag/list";
+
+  /// 获取用户已推广的城市
+  static String getUserCityListUrl =
+      "/remote/biz/promoter/relation/user/city/list";
+
+  /// 获取用户推广企业列表
+  static String getUserMerchantCountUrl =
+      "/remote/biz/promoter/relation/user/merchant/count";
+
+  /// 获取下级用户的团队数量(个人代理,推广员)
+  static String getUserLowerTeamCountUrl =
+      "/remote/biz/promoter/relation/user/lower/team/count";
+
+  /// 获取用户推广企业列表
+  static String getUserMerchantListUrl =
+      "/remote/biz/promoter/relation/user/merchant/list";
 }
