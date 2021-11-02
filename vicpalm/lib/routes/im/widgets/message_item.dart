@@ -309,25 +309,37 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 消息进度
   @override
-  void onProgress(int progress) {}
+  void onProgress(int progress) {
+    debugPrint('progress: $progress, message: $_message');
+  }
 
   /// 消息发送失败
   @override
-  void onError(EMError error) {}
+  void onError(EMError error) {
+    debugPrint('error: $error, message: $_message');
+  }
 
   /// 消息发送成功
   @override
-  void onSuccess() {}
+  void onSuccess() {
+    debugPrint('onSuccess message: $_message');
+  }
 
   /// 消息已读
   @override
-  void onReadAck() {}
+  void onReadAck() {
+    debugPrint('onReadAck message: $_message');
+  }
 
   /// 消息已送达
   @override
-  void onDeliveryAck() {}
+  void onDeliveryAck() {
+    debugPrint('onDeliveryAck message: $_message');
+  }
 
   /// 消息状态发生改变
   @override
-  void onStatusChanged() {}
+  void onStatusChanged() {
+    debugPrint('onStatusChanged message: $_message');
+  }
 }

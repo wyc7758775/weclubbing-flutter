@@ -285,10 +285,12 @@ class IMChatDetailController extends GetxController
       );
       _textMessage.chatType = _messageType;
       try {
-        final _message = await EMClient().chatManager.sendMessage(_textMessage);
-        listController.insert(0, _message);
+        listController.insert(0, _textMessage);
         scrollToFirst();
-        _imController.refreshConversations();
+        EMClient()
+            .chatManager
+            .sendMessage(_textMessage)
+            .then((value) => _imController.refreshConversations());
       } catch (error, stackTrace) {
         Logger().debug(
           'sendTextMessage',
@@ -310,11 +312,12 @@ class IMChatDetailController extends GetxController
       );
       _voiceMessage.chatType = _messageType;
       try {
-        final _message =
-            await EMClient().chatManager.sendMessage(_voiceMessage);
-        listController.insert(0, _message);
+        listController.insert(0, _voiceMessage);
         scrollToFirst();
-        _imController.refreshConversations();
+        EMClient()
+            .chatManager
+            .sendMessage(_voiceMessage)
+            .then((value) => _imController.refreshConversations());
       } catch (error, stackTrace) {
         Logger().debug(
           'sendVoiceMessage',
@@ -493,9 +496,12 @@ class IMChatDetailController extends GetxController
             break;
         }
         if (_m != null) {
-          final _sm = await EMClient().chatManager.sendMessage(_m);
-          listController.insert(0, _sm);
           _isSend = true;
+          listController.insert(0, _m);
+          EMClient()
+              .chatManager
+              .sendMessage(_m)
+              .then((value) => _imController.refreshConversations());
         }
       }
       return _isSend;
