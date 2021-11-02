@@ -11,7 +11,8 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 class PaymentPassword {
   ///
   static void show(
-      {required String message, required Function(bool value) result}) {
+      {required String message,
+      required Function(bool value, String pin) result}) {
     final BuildContext context = Get.context!;
     final res = PaymentPasswordView(
       message: message,
@@ -41,7 +42,7 @@ class PaymentPasswordView extends GetView<BankCardController> {
   final Widget? view;
 
   /// 验证回调
-  final Function(bool value) callBack;
+  final Function(bool value, String pin) callBack;
 
   /// 密码
   String password = "";
@@ -148,7 +149,7 @@ class PaymentPasswordView extends GetView<BankCardController> {
   /// 验证密码
   void checkPassword() {
     controller.checkPassword(password).then((value) {
-      callBack(value);
+      callBack(value, password);
       Navigator.pop(context);
     });
   }

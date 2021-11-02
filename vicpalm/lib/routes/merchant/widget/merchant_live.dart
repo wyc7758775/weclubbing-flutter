@@ -4,12 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 企业直播
-class MerchantLive extends StatelessWidget {
+/*
+class MerchantLiveSign extends StatelessWidget {
+
   ///
-  const MerchantLive({Key? key, required this.merchantInfo}) : super(key: key);
+  const MerchantLive({Key? key, required this.merchantInfo,}) : super(key: key);
 
   /// 企业实体
   final CompanyInfo merchantInfo;
+
+  ///
 
   @override
   Widget build(BuildContext context) {
@@ -52,4 +56,6 @@ class MerchantLive extends StatelessWidget {
       ),
     );
   }
+
 }
+   */

@@ -47,8 +47,8 @@ class PswChangePage extends GetView<dynamic> {
             },
             child: const Text("找回密码",
                 style: TextStyle(
-                  color: Colors.black, //设置字体颜色
-                  fontSize: 10, //设置字体大小
+                  color: Color(0xff2E6DFF), //设置字体颜色
+                  fontSize: 12, //设置字体大小
                 )),
           ),
           const SizedBox(
@@ -77,9 +77,7 @@ class PswChangePage extends GetView<dynamic> {
                     separatorBuilder: (context, index) {
                       return Container(
                         color: Color(0xfff5f5f5),
-                        height: index == 0
-                            ? 10
-                            : index == 2
+                        height: index == 2
                                 ? 40
                                 : 0.5,
                       );
@@ -97,9 +95,9 @@ class PswChangePage extends GetView<dynamic> {
                                 // margin: EdgeInsets.only(top: 50),
                                 // width: MediaQuery.of(context).size.width - 100,
                                 height: 40,
-                                child: ElevatedButton(
+                                child: GestureDetector(
                                     // color: Colors.blue,
-                                    onPressed: () {
+                                    onTap: () {
                                       FocusManager.instance.primaryFocus!.unfocus();
                                       if (oldPsw.value.length==0||oldPsw.value=="") {
                                         DSToast.show(text:  "请输入旧密码");
@@ -120,47 +118,24 @@ class PswChangePage extends GetView<dynamic> {
                                             Navigator.pop(context, "我是返回值");
                                           });
                                     },
-                                    child: Text(list[index],
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 14.0)),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(22),
+                                      child: Container(
+                                        width: MediaQuery.of(context).size.width-24,
+                                        height: 44,
+                                        alignment: Alignment.center,
+                                        color: Color(0xff2E6DFF),
+                                        child: Text(list[index],
+                                            style: const TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 14.0)),
+                                      ),
+                                    ),
                                     // shape: const RoundedRectangleBorder(
                                     //     side: BorderSide.none,
                                     //     borderRadius:
                                     //     BorderRadius.all(Radius.circular(20))),
-                                    style: ButtonStyle(
-                                      backgroundColor:
-                                          MaterialStateProperty.all(
-                                              Colors.blue),
-                                      //背景颜色
-                                      foregroundColor:
-                                          MaterialStateProperty.all(
-                                              Colors.black),
-                                      //字体颜色
-                                      overlayColor: MaterialStateProperty.all(
-                                          Color(0xffffffff)),
-                                      // 高亮色
-                                      shadowColor: MaterialStateProperty.all(
-                                          Color(0xffffffff)),
-                                      //阴影颜色
-                                      elevation: MaterialStateProperty.all(0),
-                                      //阴影值
-                                      textStyle: MaterialStateProperty.all(
-                                          TextStyle(fontSize: 12)),
-                                      //字体
-                                      side: MaterialStateProperty.all(
-                                          BorderSide(
-                                              width: 1,
-                                              color: Color(0xffCAD0DB))),
-                                      //边框
-                                      shape: MaterialStateProperty.all(
-                                          const StadiumBorder(
-                                              side: BorderSide(
-                                        //设置 界面效果
-                                        style: BorderStyle.solid,
-                                        color: Color(0xffFF7F24),
-                                      ))), //圆角弧度
-                                    )),
+                                    ),
                               ),
                             )
                           : InkWell(
@@ -180,8 +155,8 @@ class PswChangePage extends GetView<dynamic> {
                                         color: Colors.white,
                                         child: Text(list[index].toString(),
                                             style: TextStyle(
-                                              color: Colors.black, //设置字体颜色
-                                              fontSize: 14, //设置字体大小
+                                              color: Color(0xff27292B), //设置字体颜色
+                                              fontSize: 16, //设置字体大小
                                             )),
                                       ),
                                       Expanded(
@@ -232,51 +207,36 @@ class PswChangePage extends GetView<dynamic> {
                                               }),
                                             ),
 
-                                            Container(
-                                                width: 25,
-                                                height: 25,
-                                                color: Colors.white,
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    _pswChangeController
-                                                        .passwordVisible(
-                                                            !_pswChangeController
-                                                                .passwordVisible
-                                                                .value);
-                                                  },
-                                                  child: Obx(() {
-                                                    return Icon(
-                                                      _pswChangeController
-                                                                  .passwordVisible
-                                                                  .value ==
-                                                              true
-                                                          ? Icons.visibility_outlined
-                                                          : Icons.visibility_off_outlined,
-
-
-
-
-                                                    //   const DSIcon(
-                                                    //     icon: Icons.visibility_off_outlined,
-                                                    //     size: 20,
-                                                    //     color: CustomTheme.gray,
-                                                    //   )
-                                                    //       : const DSIcon(
-                                                    //   icon: Icons.visibility_outlined,
-                                                    //   size: 20,
-                                                    //   color: CustomTheme.gray,
-                                                    // )
-
-
-
-
-                                                      color: Colors.black,
-                                                      size: 12.0,
-                                                      semanticLabel:
-                                                          'Text to announce in accessibility modes',
-                                                    );
-                                                  }),
-                                                )),
+                                            // Container(
+                                            //     width: 25,
+                                            //     height: 25,
+                                            //     color: Colors.white,
+                                            //     child: InkWell(
+                                            //       onTap: () {
+                                            //         _pswChangeController
+                                            //             .passwordVisible(
+                                            //                 !_pswChangeController
+                                            //                     .passwordVisible
+                                            //                     .value);
+                                            //       },
+                                            //       child: Obx(() {
+                                            //         return Icon(
+                                            //           _pswChangeController
+                                            //                       .passwordVisible
+                                            //                       .value ==
+                                            //                   true
+                                            //               ? Icons.visibility_outlined
+                                            //               : Icons.visibility_off_outlined,
+                                            //
+                                            //
+                                            //
+                                            //           color: Colors.black,
+                                            //           size: 12.0,
+                                            //           semanticLabel:
+                                            //               'Text to announce in accessibility modes',
+                                            //         );
+                                            //       }),
+                                            //     )),
                                           ],
                                         ),
                                       )

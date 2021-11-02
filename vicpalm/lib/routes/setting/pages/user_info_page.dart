@@ -19,13 +19,14 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
 
-@GetXRouteGetPage(name: SettingPageKeys.info,binding: UserInfoPageBinding)
-class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserService {
+@GetXRouteGetPage(name: SettingPageKeys.info, binding: UserInfoPageBinding)
+class UserInfoPage extends GetView<dynamic>
+    with WidgetsBindingObserver, UserService {
   // const UserInfoPage({Key? key}) : super(key: key);
   /// 基本信息控制器
   // final _userInfoController = Get.put(UserInfoController());
   final _userInfoController = Get.find<UserInfoController>();
-  static const list = ['头像', '昵称', '性别', '生日', '简介', '', '保存'];
+  static const list = ['头像', '昵称', '性别', '生日', '简介', '保存'];
 
   UserInfoPage({Key? key}) : super(key: key);
 
@@ -41,7 +42,7 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
             : ""); //_userInfoController.sex.value,
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Color(0xfff8f8f8),
       appBar: const DSNavBar(
           title: Text("基本信息",
               style: TextStyle(
@@ -49,47 +50,27 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-      // AppBar(
-      //   title: Text("基本信息",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
       body:
 
-      // Center(
-      //   child:
-      GestureDetector(
-        onTap: (){
+          GestureDetector(
+        onTap: () {
           FocusManager.instance.primaryFocus!.unfocus();
         },
         child: Column(
           children: [
             Expanded(
-              // padding:EdgeInsets.only(top: 0) ,
-              // width: MediaQuery.of(context).size.width,
-              // height: 46*10,
                 child: ListView.separated(
                     padding: const EdgeInsets.only(top: 10),
                     itemCount: list.length,
                     separatorBuilder: (context, index) {
                       return Container(
-                        color: index == 5 ? Colors.white : const Color(0xfff5f5f5),
+                        color:
+                            index == 5 ? Colors.white : const Color(0xfff5f5f5),
                         height: index == 5
                             ? 40
                             : index == 4
-                            ? 0
-                            : 0.5,
+                                ? 0
+                                : 0.5,
                       );
                     },
                     itemBuilder: (context, index) {
@@ -98,182 +79,258 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
                         _getMoreData(index);
                       }
 
-                      return index == 6
-                          ? Padding(
-                        padding: const EdgeInsets.only(left: 12.0, right: 12.0),
-                        child: Container(
-                          // margin: EdgeInsets.only(top: 50),
-                          width: MediaQuery
-                              .of(context)
-                              .size
-                              .width - 24,
-                          height: 40,
-                          child: ElevatedButton(
-                            // color: Colors.blue,
+                      return index == 5
+                          ? Container(
+                              height: 96,
+                              alignment: Alignment.center,
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                    left: 12.0, right: 12.0),
+                                child: Container(
+                                  // margin: EdgeInsets.only(top: 50),
+                                  width: MediaQuery.of(context).size.width - 24,
+                                  height: 40,
+                                  child: GestureDetector(
+                                    // color: Colors.blue,
 
-
-                              onPressed: () {
-
-                                  _userInfoController.setPersonalIntroAction(intro: "wecfewce");
-                                  Navigator.pop(context, "我是返回值");
-                              },
-
-                              style: ButtonStyle(
-                                backgroundColor: MaterialStateProperty.all(Colors.blue),                //背景颜色
-                                foregroundColor: MaterialStateProperty.all(Colors.black),                //字体颜色
-                                overlayColor: MaterialStateProperty.all(const Color(0xffffffff)),                   // 高亮色
-                                shadowColor: MaterialStateProperty.all( const Color(0xffffffff)),                  //阴影颜色
-                                elevation: MaterialStateProperty.all(0),                                     //阴影值
-                                textStyle: MaterialStateProperty.all(const TextStyle(fontSize: 12)),                //字体
-                                side: MaterialStateProperty.all(const BorderSide(width: 1,color: Color(0xffCAD0DB))),//边框
-                                shape: MaterialStateProperty.all(
-                                    const StadiumBorder(
-                                        side: BorderSide(
-                                          //设置 界面效果
-                                          style: BorderStyle.solid,
-                                          color: Color(0xffFF7F24),
-                                        )
-                                    )
-                                ),//圆角弧度
-                              ),
-                            child: Text(list[index],
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 14.0)),
-                          ),
-                        ),
-                      )
-                          : index == 5
-                          ? Padding(
-                        padding:
-                        const EdgeInsets.only(left: 12.0, right: 12.0),
-                        child: TextField(
-                          // onChanged: (String text) => _phone = text,
-                          maxLines: null, //不限制行数
-
-                          maxLength: 50,
-                          decoration: InputDecoration(
-                              hintText: "默认",
-                              border: OutlineInputBorder(
-                                  borderRadius:
-                                  BorderRadius.circular(5.0),
-                                  borderSide: const BorderSide()),
-                              enabledBorder: const OutlineInputBorder(
-                                borderSide:
-                                BorderSide(color: Colors.grey),
-                              ),
-                              focusedBorder: const OutlineInputBorder(
-                                borderSide:
-                                BorderSide(color: Colors.grey),
-                              )),
-                        ),
-                      )
-                          : InkWell(
-                        onTap: () => tapAction(index, context),
-
-                        // (){
-                        //    _settingController.age(_settingController.age.value == 2?1:2);
-                        //  },
-                        child: Container(
-                          color: Colors.white,
-                          height: index == 0 ? 72 : 48,
-                          child: Padding(
-                            padding:
-                            const EdgeInsets.only(left: 12, right: 12),
-                            child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(list[index].toString(),
-                                    style: const TextStyle(
-                                      color: Colors.black, //设置字体颜色
-                                      fontSize: 14, //设置字体大小
-                                    )),
-                                Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.end,
-                                    children: [
-                                      if (index == 0) Container(
-                                        color: const Color(0xffF5F5F5),
-                                        width: 48,
-                                        height: 48,
-                                        child: Obx(() {
-                                          return (_userInfoController.imageUrl.value != null && _userInfoController.imageUrl.value != "")?Image.network(
-                                            _userInfoController.imageUrl.value,
-                                            scale: 2.0,
-                                            width: 48,
-                                            height: 48,
-                                          ):((_userInfoController.image.value.width != 0 && _userInfoController.image.value.height != 0)?Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
-                                            width: 48,
-                                            height: 48,):Image(image: AssetEntityImageProvider(_userInfoController.image.value, isOriginal: false),
-                                            width: 48,
-                                            height: 48,));
-                                        }),
-                                      ) else index == 3
-                                          ? Obx(() {
-                                        return Text(
-                                            _userInfoController
-                                                .age.value
-                                                .substring(
-                                                0, 10),
+                                    onTap: () {
+                                      _userInfoController
+                                          .setPersonalIntroAction(
+                                              intro: "wecfewce");
+                                      Navigator.pop(context, "我是返回值");
+                                    },
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(22),
+                                      child: Container(
+                                        width:
+                                            MediaQuery.of(context).size.width -
+                                                24,
+                                        height: 44,
+                                        alignment: Alignment.center,
+                                        color: Color(0xff2E6DFF),
+                                        child: Text(list[index],
                                             style: const TextStyle(
-                                              color: Color(0xffA0A0A0), //设置字体颜色
-                                              fontSize:
-                                              14, //设置字体大小
-                                            ));
-                                      })
-                                          : (index == 2
-                                          ? Obx(() {
-                                        return Text(
-                                            _userInfoController.sex.value,
-                                            style:
-                                            const TextStyle(
-                                              color: Color(0xffA0A0A0), //设置字体颜色
-                                              fontSize:
-                                              14, //设置字体大小
-                                            ));
-                                      })
-                                          :index==1?
-                                          Obx((){
-                                            return Text(
-                                                // index == 4 ||
-                                                //     index == 5
-                                                //     ? ""
-                                                //     : index == 3
-                                                //     ? _userInfoController
-                                                //     .age
-                                                //     .value
-                                                //     :
-                                                _userInfoController.nickName.value,//list[index].toString(),
-                                                style: const TextStyle(
-                                                  color: Color(0xffA0A0A0), //设置字体颜色
-                                                  fontSize:
-                                                  14, //设置字体大小
-                                                ));
-                      }):const SizedBox()
-
+                                                color: Colors.white,
+                                                fontSize: 15.0)),
                                       ),
-                                      const SizedBox(width: 10),
-                                      AnimatedOpacity(
-                                        duration:
-                                        const Duration(milliseconds: 300),
-                                        opacity:
-                                        index == 4 || index == 5
-                                            ? 0.0
-                                            : 1.0,
-                                        child: const Icon(
-                                          Icons.arrow_forward_ios,
-                                          color: Color(0xffcdcdcd),
-                                          size: 12.0,
-                                          semanticLabel:
-                                          'Text to announce in accessibility modes',
-                                        ),
-                                      )
-                                    ]),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          : InkWell(
+                              onTap: () => tapAction(index, context),
+                              child: Container(
+                                // alignment: index==4?Alignment.topLeft:Alignment.center,
+                                color: Colors.white,
+                                height: index == 4 ? 94 : 48,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 12, right: 12),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: 50,
+                                        height: 48,
+                                        color: Colors.white,
+                                        alignment: Alignment.centerLeft,
+                                        child: Text(list[index].toString(),
+                                            style: const TextStyle(
+                                              color: Color(0xff27292B), //设置字体颜色
+                                              fontSize: 16, //设置字体大小
+                                            )),
+                                      ),
+                                      Container(
+                                        width:
+                                            MediaQuery.of(context).size.width -
+                                                24 -
+                                                50,
+                                        height: index == 4 ? 55 : 48,
+                                        child: index == 4
+                                            ? Container(
+                                                color: Colors.white,
+                                                alignment: Alignment.topLeft,
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 0.0,
+                                                          right: 12.0),
+                                                  child: TextField(
+                                                    // onChanged: (String text) => _phone = text,
+                                                    maxLines: null, //不限制行数
+                                                    style:
+                                                        TextStyle(fontSize: 15),
+                                                    maxLength: 50,
+                                                    decoration: InputDecoration(
+                                                        counterText: "",
+                                                        hintText: "编辑个人简介",
+                                                        border: OutlineInputBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        5.0),
+                                                            borderSide:
+                                                                const BorderSide()),
+                                                        enabledBorder:
+                                                            const OutlineInputBorder(
+                                                          borderSide: BorderSide(
+                                                              color: Colors
+                                                                  .transparent),
+                                                        ),
+                                                        focusedBorder:
+                                                            const OutlineInputBorder(
+                                                          borderSide: BorderSide(
+                                                              color: Colors
+                                                                  .transparent),
+                                                        )),
+                                                  ),
+                                                ),
+                                              )
+                                            : Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                children: [
+                                                    if (index == 0)
+                                                      Container(
+                                                        color: const Color(
+                                                            0xffF5F5F5),
+                                                        width: 36,
+                                                        height: 36,
+                                                        child: Obx(() {
+                                                          return (_userInfoController
+                                                                          .imageUrl
+                                                                          .value !=
+                                                                      null &&
+                                                                  _userInfoController
+                                                                          .imageUrl
+                                                                          .value !=
+                                                                      "")
+                                                              ? Image.network(
+                                                                  _userInfoController
+                                                                      .imageUrl
+                                                                      .value,
+                                                                  scale: 2.0,
+                                                                  width: 36,
+                                                                  height: 36,
+                                                                )
+                                                              : ((_userInfoController
+                                                                              .image
+                                                                              .value
+                                                                              .width !=
+                                                                          0 &&
+                                                                      _userInfoController
+                                                                              .image
+                                                                              .value
+                                                                              .height !=
+                                                                          0)
+                                                                  ? Image(
+                                                                      image: AssetEntityImageProvider(
+                                                                          _userInfoController
+                                                                              .image
+                                                                              .value,
+                                                                          isOriginal:
+                                                                              false),
+                                                                      width: 36,
+                                                                      height:
+                                                                          36,
+                                                                    )
+                                                                  : Image(
+                                                                      image: AssetEntityImageProvider(
+                                                                          _userInfoController
+                                                                              .image
+                                                                              .value,
+                                                                          isOriginal:
+                                                                              false),
+                                                                      width: 36,
+                                                                      height:
+                                                                          36,
+                                                                    ));
+                                                        }),
+                                                      )
+                                                    else
+                                                      index == 3
+                                                          ? Obx(() {
+                                                              return Text(
+                                                                  _userInfoController
+                                                                      .age.value
+                                                                      .substring(
+                                                                          0,
+                                                                          10),
+                                                                  style:
+                                                                      const TextStyle(
+                                                                    color: Color(
+                                                                        0xff27292B),
+                                                                    //设置字体颜色
+                                                                    fontSize:
+                                                                        16, //设置字体大小
+                                                                  ));
+                                                            })
+                                                          : (index == 2
+                                                              ? Obx(() {
+                                                                  return Text(
+                                                                      _userInfoController
+                                                                          .sex
+                                                                          .value,
+                                                                      style:
+                                                                          const TextStyle(
+                                                                        color: Color(
+                                                                            0xff27292B),
+                                                                        //设置字体颜色
+                                                                        fontSize:
+                                                                            16, //设置字体大小
+                                                                      ));
+                                                                })
+                                                              : index == 1
+                                                                  ? Obx(() {
+                                                                      return Text(
+                                                                          // index == 4 ||
+                                                                          //     index == 5
+                                                                          //     ? ""
+                                                                          //     : index == 3
+                                                                          //     ? _userInfoController
+                                                                          //     .age
+                                                                          //     .value
+                                                                          //     :
+                                                                          _userInfoController
+                                                                              .nickName
+                                                                              .value,
+                                                                          //list[index].toString(),
+                                                                          style:
+                                                                              const TextStyle(
+                                                                            color:
+                                                                                Color(0xff27292B),
+                                                                            //设置字体颜色
+                                                                            fontSize:
+                                                                                16, //设置字体大小
+                                                                          ));
+                                                                    })
+                                                                  : const SizedBox()),
+                                                    const SizedBox(width: 10),
+                                                    AnimatedOpacity(
+                                                      duration: const Duration(
+                                                          milliseconds: 300),
+                                                      opacity: index == 4 ||
+                                                              index == 5
+                                                          ? 0.0
+                                                          : 1.0,
+                                                      child: Image.asset(
+                                                          "assets/images/setting/icon_forward.png",
+                                                          width: 15,
+                                                          height: 15),
+                                                    )
+                                                  ]),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
                       //Text("${index}");
                     })),
             // Container(
@@ -310,11 +367,11 @@ class UserInfoPage extends GetView<dynamic> with WidgetsBindingObserver , UserSe
             // })
           ],
         ),
-
       ),
       // ),
     );
   }
+
   //
   // Container _cupertinoDatePicker(CupertinoDatePickerMode mode) {
   //   return Container(
