@@ -81,7 +81,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
     _authenticCenterController.getPersonalPhoneCertFindAction(type: "phone");
     _authenticCenterController.getPersonalRealNameCertFindAction(
         type: "idCard");
-    _authenticCenterController.getPersonalAppleCertFindAction(type: "apple");
+    // _authenticCenterController.getPersonalAppleCertFindAction(type: "apple");
     // _authenticCenterController.getPersonalPhoneCertFindAction(type: "license");
 
     return Scaffold(
@@ -210,13 +210,15 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                             //                         ? "审核不通过"
                                             //                         : "去认证")))
                                             userInfo.unionid != null && userInfo.unionid!.length > 0 ? "已认证":"未认证"
-                                                        : (index == 3
-                                                            ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
-                                                                ? "已认证"
-                                                                : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
-                                                                    ? "审核中"
-                                                                    : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0) ? "审核不通过" : "去认证")))
-                                                            : "去认证"))),
+                                                        : "去认证"
+                                            // (index == 3
+                                            //                 ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
+                                            //                     ? "已认证"
+                                            //                     : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
+                                            //                         ? "审核中"
+                                            //                         : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0) ? "审核不通过" : "去认证")))
+                                            //                 : "去认证")
+                                            )),
                                             style: const TextStyle(
                                               color: Color(0xff5FA4E9), //设置字体颜色
                                               fontSize: 14, //设置字体大小

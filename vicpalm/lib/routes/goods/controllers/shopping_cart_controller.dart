@@ -127,10 +127,11 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         }
       }
     }
-    delShoppingCartList(ids);
+    final _result = await delShoppingCartList(ids);
+    DSToast.show(text: _result.message);
     shoppingCartDataList();
     init();
-    return true;
+    return _result.result;
   }
 
   ///立即结算

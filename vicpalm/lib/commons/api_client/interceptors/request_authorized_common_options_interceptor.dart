@@ -25,9 +25,9 @@ class RequestAuthorizedCommonOptionsInterceptor extends Interceptor {
       _sign = _signController.signInData;
     }
 
-    if (!options.path.contains('login') &&
-        _sign != null &&
-        _sign.principal != null) {
+    if (
+        // !options.path.contains('login') &&
+        _sign != null && _sign.principal != null) {
       // 参数
       options.queryParameters["nonce"] = randomNumeric(32);
       options.queryParameters["principalId"] = _sign.principalId;

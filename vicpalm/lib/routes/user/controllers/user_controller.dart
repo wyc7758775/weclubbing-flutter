@@ -24,7 +24,10 @@ class UserController extends GetxController with UserService {
   @override
   void onInit() {
     super.onInit();
-    if (_signController.isSignIn && userInfo.id != null) {
+    if (_signController.isSignIn &&
+        userInfo.id != null &&
+        userInfo.merchants != null &&
+        userInfo.merchants!.isNotEmpty) {
       _currentMercChantInfo(userInfo.merchants?[0]);
       // getCheckInSt(
       //     checkInET: userInfo.merchants?[0].checkInET,
