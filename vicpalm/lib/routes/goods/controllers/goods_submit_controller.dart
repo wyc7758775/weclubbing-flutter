@@ -404,17 +404,20 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
         PaymentPassword.show(
             message: "请输入支付密码",
             result: (value, pin) {
-              if (value) {
+              final String password = pin ?? "";
+              if (value && password != "") {
                 final rsaPK = _appController.computedRSAPublicKey;
-                //rsaPK.encrypt(value)
                 _payController.paySubmit(
                     model: ProductRequest(
                       orderCode: orderCode,
                       deductBalance: 1,
+                      password: rsaPK!.encrypt(password) as int,
                       // orderCode: "",
                     ),
                     type: BuyType.product,
                     callBack: (value) {});
+              } else {
+                DSToast.show(text: '密码错误');
               }
             });
       } else {

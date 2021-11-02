@@ -71,13 +71,17 @@ class _OrderListState extends State<OrderList>
   }
 
   Widget _buildSearch() {
-    return DSSearchTheme(
-        data: DSSearchThemeData(padding: 20),
-        child: DSSearch(
-          textAlign: TextAlign.center,
-          placeholder: "搜索订单",
-          showIcon: true,
-        ));
+    return DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList);
+        },
+        child: DSSearchTheme(
+            data: DSSearchThemeData(padding: 20),
+            child: DSSearch(
+                textAlign: TextAlign.center,
+                placeholder: "搜索订单",
+                showIcon: true,
+                enable: false)));
   }
 
   /// 订单tags
