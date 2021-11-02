@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
@@ -12,9 +13,13 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-///
 class VideoPlazaListItem extends StatelessWidget {
   ///
+  ///
+  ///
+
+  final _companyController = Get.put(CompanyController());
+
   VideoPlazaListItem({
     Key? key,
     required this.aliPlayerListController,
@@ -39,8 +44,8 @@ class VideoPlazaListItem extends StatelessWidget {
   /// 第一帧是否显示
   final bool isFirstRenderShow;
 
-  final a = 0.obs;
-
+  ///
+  final isLike = false.obs;
   @override
   Widget build(BuildContext context) {
     final _args = Get.arguments as VideoPlazaListPageProps;
@@ -120,31 +125,43 @@ class VideoPlazaListItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis),
                         ),
                       )),
-                      Obx(() {
-                        return TextButton(
-                          onPressed: () {
-                            a(1);
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.only(right: 5),
-                            height: 25,
-                            width: 45,
-                            decoration: const BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(24)),
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Color.fromRGBO(225, 141, 69, 1),
-                                  Color.fromRGBO(225, 65, 49, 5),
-                                ],
-                              ),
+                      TextButton(
+                        onPressed: () {
+                          _companyController
+                              .collectionMerchant(
+                                  merchantCode: item.merchantCode ?? "",
+                                  collection: !isLike.value)
+                              .then((value) {
+                            if (value) {
+                              isLike(!isLike.value);
+                              if (isLike.value) {
+                                DSToast.show(text: "已收藏");
+                              } else {
+                                DSToast.show(text: "已取消收藏");
+                              }
+                            }
+                          });
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 5),
+                          height: 25,
+                          width: 45,
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(24)),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.fromRGBO(225, 141, 69, 1),
+                                Color.fromRGBO(225, 65, 49, 5),
+                              ],
                             ),
-                            child: Center(child: Attention(a.value)),
                           ),
-                        );
-                      })
+                          child: Center(
+                            child: Attention(1),
+                          ),
+                        ),
+                      )
                     ],
                   ),
                 ),
