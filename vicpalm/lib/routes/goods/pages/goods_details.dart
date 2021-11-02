@@ -503,8 +503,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       final String storeCode = goodsInfo.value.storeCode ?? "";
       final int num = buyNum.value;
       final List<String> discountIds = [];
-      for (var i = 0; i < discounts.value.length; i++) {
-        final String id = discounts.value[i].id ?? "";
+      for (var i = 0; i < discounts.length; i++) {
+        final String id = discounts[i].id ?? "";
         if (id != "") {
           discountIds.add(id);
         }
@@ -847,7 +847,16 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     ),
                     DSTouchable(
                       onPress: () {
-                        _goodsController.collection(_goodsCode);
+                        // _goodsController.collection(_goodsCode);
+                        Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
+                            arguments: {
+                              "goodsInfo": goodsInfo.value,
+                              "specData": specData,
+                              "specMap": specMap,
+                            });
+                      },
+                      onLongPress: () {
+                        Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,

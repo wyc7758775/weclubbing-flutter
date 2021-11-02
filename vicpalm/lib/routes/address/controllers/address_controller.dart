@@ -83,7 +83,6 @@ class AddressController extends GetxController with AddressService {
         }
       } else {
         DSToast.show(text: '无收货地址，请先添加');
-        toAddAdder();
       }
     } else {
       DSToast.show(text: 'ID为空，请先登录');
@@ -137,7 +136,6 @@ class AddressController extends GetxController with AddressService {
       }
     } else {
       DSToast.show(text: '无收货地址，请先添加');
-      toAddAdder();
     }
   }
 }
