@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_dele
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_list_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -734,49 +735,63 @@ class _ManagePageState extends State<ManagePage>
           padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
           child: Obx(() {
             return Column(
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  _promoteController.filterList[i]["title"].toString(),
-                  style: const TextStyle(
-                    color: Colors.grey,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      _promoteController.filterList[i]["title"].toString(),
+                      style: const TextStyle(
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(
                   height: 10,
                 ),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: dataList.asMap().keys.map((index) {
-                    return DSTagTheme(
-                      data: DSTagThemeData(
-                        color:
-                            index == _promoteController.filterList[i]["index"]
-                                ? DSColors.primaryColor.withOpacity(0.2)
-                                : DSColors.color_F8,
-                        titleStyle: TextStyle(
-                          fontSize: 12,
-                          color:
-                              index == _promoteController.filterList[i]["index"]
-                                  ? DSColors.primaryColor
-                                  : DSColors.black9,
+                dataList.isEmpty
+                    ? Text(
+                        _promoteController.filterList[i]["noTitle"].toString(),
+                        style: TextStyle(
+                          color: DSColors.black6,
                         ),
+                      )
+                    : Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: dataList.asMap().keys.map((index) {
+                          return DSTagTheme(
+                            data: DSTagThemeData(
+                              color: index ==
+                                      _promoteController.filterList[i]["index"]
+                                  ? DSColors.primaryColor.withOpacity(0.2)
+                                  : DSColors.color_F8,
+                              titleStyle: TextStyle(
+                                fontSize: 12,
+                                color: index ==
+                                        _promoteController.filterList[i]
+                                            ["index"]
+                                    ? DSColors.primaryColor
+                                    : DSColors.black9,
+                              ),
+                            ),
+                            child: DSTag(
+                              title: dataList[index]["value"].toString(),
+                              click: () {
+                                if (index ==
+                                    _promoteController.filterList[i]["index"]) {
+                                  _promoteController.changeFilterTitle(i, -1);
+                                } else {
+                                  _promoteController.changeFilterTitle(
+                                      i, index);
+                                }
+                              },
+                            ),
+                          );
+                        }).toList(),
                       ),
-                      child: DSTag(
-                        title: dataList[index]["value"].toString(),
-                        click: () {
-                          if (index ==
-                              _promoteController.filterList[i]["index"]) {
-                            _promoteController.changeFilterTitle(i, -1);
-                          } else {
-                            _promoteController.changeFilterTitle(i, index);
-                          }
-                        },
-                      ),
-                    );
-                  }).toList(),
-                ),
               ],
             );
           }),
@@ -809,13 +824,16 @@ class _ManagePageState extends State<ManagePage>
                       padding: EdgeInsets.symmetric(
                         horizontal: DSCommonStyles.spacingSm,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          getDateTime(),
-                          getFilter(),
-                        ],
-                      ),
+                      child: Obx(() {
+                        return Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            getDateTime(),
+                            getFilter(),
+                          ],
+                        );
+                      }),
                     ),
                   ),
                 ),
@@ -1200,16 +1218,15 @@ class _ManagePageState extends State<ManagePage>
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (BuildContext context, int index) {
                     final item = _promoteController.merchantList[index];
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        top: 10,
-                        left: DSCommonStyles.spacingSm,
-                        right: DSCommonStyles.spacingSm,
-                      ),
-                      child: MerchantListItem(
-                        item: item,
-                        onItemPress: (params) {},
-                      ),
+                    return MerchantItemPage(
+                      name: item.name,
+                      tagName: item.tagName,
+                      free: item.free,
+                      checkInST: item.checkInST,
+                      checkInET: item.checkInET,
+                      onPress: () {
+                        print('print 09:30: ${item}');
+                      },
                     );
                   },
                 );

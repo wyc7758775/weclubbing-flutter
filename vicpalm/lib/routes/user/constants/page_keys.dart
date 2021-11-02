@@ -60,6 +60,10 @@ class UserPageKeys {
   /// 说明: 代理团队
   static const String promoterTeamPage = "/promoterTeamPage";
 
+  /// create by 韦斌 on 2021/11/1 14:50
+  /// 说明: 代理人详情
+  static const String proxyDetailsPage = "/ProxyDetailsPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 

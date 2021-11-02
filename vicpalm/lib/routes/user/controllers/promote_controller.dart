@@ -224,7 +224,8 @@ class PromoteController extends GetxController with PromoteService {
         },
       ],
       "index": -1,
-      "title": "推广的城市"
+      "title": "推广的城市",
+      "noTitle": "暂未有可选城市",
     },
     {
       "dataList": [
@@ -234,7 +235,8 @@ class PromoteController extends GetxController with PromoteService {
         },
       ],
       "index": -1,
-      "title": "推广的分类"
+      "title": "推广的分类",
+      "noTitle": "暂未有可选分类",
     }
   ].obs;
 
@@ -298,22 +300,22 @@ class PromoteController extends GetxController with PromoteService {
 
         /// 推广的城市
         if (result.promoterRelationCityList != null) {
-          final Map<String, String> cityMap = {};
           result.promoterRelationCityList?.map((e) {
+            final Map<String, String> cityMap = {};
             cityMap["value"] = e.name!;
             cityMap["params"] = e.id!;
+            cityList.add(cityMap);
           }).toList();
-          cityList.add(cityMap);
         }
 
         /// 推广分类
         if (result.promoterRelationTagList != null) {
-          final Map<String, String> tagMap = {};
           result.promoterRelationTagList?.map((e) {
+            final Map<String, String> tagMap = {};
             tagMap["value"] = e.name!;
             tagMap["params"] = e.code!;
+            tagList.add(tagMap);
           }).toList();
-          tagList.add(tagMap);
         }
         filterList[0]["dataList"] = cityList;
         filterList[1]["dataList"] = tagList;
