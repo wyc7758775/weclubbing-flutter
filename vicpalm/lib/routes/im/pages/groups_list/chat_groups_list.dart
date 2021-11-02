@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/groupList_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
@@ -8,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entit
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
-import 'package:keframe/frame_separate_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../chat_detail.dart';
@@ -16,12 +14,11 @@ import '../chat_detail.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/groupList_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 
+/// 群组列表
 @GetXRouteGetPage(
   name: IMPageKeys.imChatGroupsList,
   binding: IMChatGrouosListBinding,
 )
-
-/// 群组列表
 class IMChatGroupsList extends GetView<IMChatGrouosListController> {
   ///
   // const IMChatGroupsList({Key? key}) : super(key: key);
@@ -133,9 +130,13 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
 
   void _handlePress(GetImGroupsListEntityData item, int index) {
     if (item.id != null) {
-      print(item.name);
-      Get.toNamed<void>(IMPageKeys.imChatDetail,
-          arguments: IMChatDetailPageProps(id: item.id!));
+      Get.toNamed<void>(
+        IMPageKeys.imChatDetail,
+        arguments: IMChatDetailPageProps(
+          id: item.id!,
+          type: EMConversationType.GroupChat,
+        ),
+      );
     }
   }
 }

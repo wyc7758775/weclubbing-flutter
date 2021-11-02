@@ -21,10 +21,14 @@ class IMChatDetailPageProps {
   /// 构造
   IMChatDetailPageProps({
     required this.id,
+    required this.type,
   });
 
   /// 会话id
   final String id;
+
+  /// 会话类型
+  final EMConversationType type;
 }
 
 double _pointerValue = 0;
@@ -99,6 +103,7 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
                                       refreshable: false,
                                       cacheable: false,
                                       enableCheckConnect: false,
+                                      emptyWidget: const SizedBox.shrink(),
                                       frameRenderingPlaceholderBuilder:
                                           _placeholderBuilder,
                                       itemBuilder: _itemBuilder,

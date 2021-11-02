@@ -346,10 +346,13 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
         minWidth: double.infinity,
         maxHeight: _animationCurrentHeight,
       ),
-      child: const DSGrid(
+      child: DSGrid(
         children: [
-          DSGridItem(text: '照片'),
-          DSGridItem(text: '视频'),
+          DSGridItem(text: '相册', onPress: _pickAndSendAssets),
+          DSGridItem(
+            text: '拍摄',
+            onPress: _pickFromCameraAndSendAsset,
+          ),
         ],
       ),
     );
@@ -585,4 +588,22 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
   }
 
   void _handleCancelRecord() {}
+
+  void _pickAndSendAssets() {
+    DebounceHelper.debounce('im_pick_and_send_assets', () async {
+      final _success = await _chatDetailController.pickAndSendAssets();
+      if (_success) {
+        hidePanel();
+      }
+    });
+  }
+
+  void _pickFromCameraAndSendAsset() {
+    DebounceHelper.debounce('im_pick_from_camera_and_send_asset', () async {
+      final _success = await _chatDetailController.pickFromCameraAndSendAsset();
+      if (_success) {
+        hidePanel();
+      }
+    });
+  }
 }

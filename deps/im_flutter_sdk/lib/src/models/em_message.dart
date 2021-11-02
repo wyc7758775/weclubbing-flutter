@@ -9,7 +9,6 @@ import '../../im_flutter_sdk.dart';
 import '../em_sdk_method.dart';
 import '../tools/em_extension.dart';
 import '../tools/em_log.dart';
-
 import 'em_error.dart';
 
 /// 消息类型
@@ -754,7 +753,7 @@ class EMFileMessageBody extends EMMessageBody {
     final data = super.toJson();
     data['secret'] = secret;
     data['remotePath'] = remotePath;
-    data['fileSize'] = fileSize;
+    data['fileSize'] = fileSize ?? 0;
     data['localPath'] = localPath;
     data['displayName'] = displayName ?? '';
     data['fileStatus'] = EMFileMessageBody.downloadStatusToInt(
@@ -831,8 +830,8 @@ class EMImageMessageBody extends EMFileMessageBody {
       thumbnailRemotePath = map['thumbnailRemotePath'] as String?;
       thumbnailSecret = map['thumbnailSecret'] as String?;
       sendOriginalImage = map.boolValue('sendOriginalImage');
-      height = map['height'] as double?;
-      width = map['width'] as double?;
+      height = ((map['height'] as num?) ?? 0).toDouble();
+      width = ((map['width'] as num?) ?? 0).toDouble();
       thumbnailStatus = EMFileMessageBody.downloadStatusFromInt(
         (map['thumbnailStatus'] ?? 3) as int,
       );
@@ -900,8 +899,8 @@ class EMVideoMessageBody extends EMFileMessageBody {
       thumbnailLocalPath = map['thumbnailLocalPath'] as String?;
       thumbnailRemotePath = map['thumbnailRemotePath'] as String?;
       thumbnailSecret = map['thumbnailSecret'] as String?;
-      height = map['height'] as double?;
-      width = map['width'] as double?;
+      height = ((map['height'] as num?) ?? 0).toDouble();
+      width = ((map['width'] as num?) ?? 0).toDouble();
       thumbnailStatus = EMFileMessageBody.downloadStatusFromInt(
         (map['thumbnailStatus'] ?? 3) as int,
       );

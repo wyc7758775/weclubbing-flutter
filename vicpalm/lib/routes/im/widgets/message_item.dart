@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
 
@@ -152,8 +153,11 @@ class _IMMessageItemState extends State<IMMessageItem>
   /// 文字
   Widget? getTextWidget() {
     final _messageBody = _body! as EMTextMessageBody;
+    if (_messageBody.content == null || _messageBody.content!.isEmpty) {
+      return null;
+    }
     return ExtendedText(
-      _messageBody.content ?? '',
+      _messageBody.content!,
       style: CustomTheme.title3,
       specialTextSpanBuilder:
           CustomSpecialTextSpanBuilder.defaultCustomSpecialTextSpanBuilder,
@@ -166,12 +170,76 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 图片
   Widget? getImageWidget() {
-    return const SizedBox.shrink();
+    final _messageBody = _body! as EMImageMessageBody;
+    Widget? _image;
+    if (_messageBody.thumbnailLocalPath != null) {
+      _image = DSImage.file(
+        File(_messageBody.thumbnailLocalPath!),
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    } else if (_messageBody.thumbnailRemotePath != null) {
+      _image = DSImage.network(
+        _messageBody.thumbnailRemotePath!,
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    }
+    if (_image == null) {
+      return null;
+    }
+    return DSTouchable(
+      onPress: () {},
+      child: SizedBox(
+        width: 100,
+        height: 100,
+        child: _image,
+      ),
+    );
   }
 
   /// 视频
   Widget? getVideoWidget() {
-    return const SizedBox.shrink();
+    final _messageBody = _body! as EMVideoMessageBody;
+    Widget? _image;
+    if (_messageBody.thumbnailLocalPath != null) {
+      _image = DSImage.file(
+        File(_messageBody.thumbnailLocalPath!),
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    } else if (_messageBody.thumbnailRemotePath != null) {
+      _image = DSImage.network(
+        _messageBody.thumbnailRemotePath!,
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    }
+    if (_image == null) {
+      return null;
+    }
+    return DSTouchable(
+      onPress: () {},
+      child: SizedBox(
+        width: 100,
+        height: 100,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            _image,
+            const Icon(
+              Icons.play_arrow_rounded,
+              color: Colors.white,
+              size: 48,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// 位置
@@ -213,11 +281,11 @@ class _IMMessageItemState extends State<IMMessageItem>
                 fontSize: 16,
               ),
             ),
-            const Icon(
-              Icons.record_voice_over_sharp,
-              color: Colors.white,
-              size: 16,
-            ),
+            // const Icon(
+            //   Icons.record_voice_over_sharp,
+            //   color: Colors.white,
+            //   size: 16,
+            // ),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -12,6 +13,8 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:logger/logger.dart' as logger;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -82,12 +85,11 @@ class IMChatDetailController extends GetxController
     try {
       _conv = await EMClient().chatManager.getConversation(
             args.id,
-            // TODO: 单聊、群聊
-            type: EMConversationType.GroupChat, // Chat
+            type: args.type,
           );
     } catch (error, stackTrace) {
       Logger().debug(
-        'chatDetail getConversation',
+        'getConversation',
         error: error,
         stackTrace: stackTrace,
       );
@@ -104,7 +106,7 @@ class IMChatDetailController extends GetxController
         _conv!.markAllMessagesAsRead();
       } catch (error, stackTrace) {
         Logger().debug(
-          'chatDetail markAllMessagesAsRead',
+          'markAllMessagesAsRead',
           error: error,
           stackTrace: stackTrace,
         );
@@ -286,9 +288,10 @@ class IMChatDetailController extends GetxController
         final _message = await EMClient().chatManager.sendMessage(_textMessage);
         listController.insert(0, _message);
         scrollToFirst();
+        _imController.refreshConversations();
       } catch (error, stackTrace) {
         Logger().debug(
-          'chatDetail sendTextMessage',
+          'sendTextMessage',
           error: error,
           stackTrace: stackTrace,
         );
@@ -311,9 +314,10 @@ class IMChatDetailController extends GetxController
             await EMClient().chatManager.sendMessage(_voiceMessage);
         listController.insert(0, _message);
         scrollToFirst();
+        _imController.refreshConversations();
       } catch (error, stackTrace) {
         Logger().debug(
-          'chatDetail sendVoiceMessage',
+          'sendVoiceMessage',
           error: error,
           stackTrace: stackTrace,
         );
@@ -352,7 +356,7 @@ class IMChatDetailController extends GetxController
       return _list;
     } on EMError catch (error, stackTrace) {
       Logger().debug(
-        'chatDetail loadMessages',
+        'loadMessages',
         error: error,
         stackTrace: stackTrace,
       );
@@ -436,5 +440,130 @@ class IMChatDetailController extends GetxController
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 发送资源，照片、视频
+  Future<bool> sendAsset(AssetEntity asset) async {
+    /// TODO 请求系统权限
+    try {
+      bool _isSend = false;
+      final _originFile = await asset.originFile;
+      if (_originFile != null) {
+        final _filePath = _originFile.path;
+        final _thumbData = await asset.thumbData;
+        String _thumbPath = '';
+        if (_thumbData != null) {
+          final _tempDir = await getTemporaryDirectory();
+          final _path = '${_tempDir.path}/${const Uuid().v4()}.jpg';
+          final _thumbFile = await File(_path).writeAsBytes(_thumbData);
+          _thumbPath = _thumbFile.path;
+        }
+        EMMessage? _m;
+        switch (asset.type) {
+          case AssetType.image:
+            _m = EMMessage.createImageSendMessage(
+              username: conversation.id!,
+              // 原图
+              filePath: _filePath,
+              displayName: '',
+              // 缩略图
+              thumbnailLocalPath: _thumbPath,
+              // 是否原图
+              sendOriginalImage: true,
+              width: asset.width.toDouble(),
+              height: asset.height.toDouble(),
+            );
+            break;
+          case AssetType.video:
+            _m = EMMessage.createVideoSendMessage(
+              username: conversation.id!,
+              // 原图
+              filePath: _filePath,
+              displayName: '',
+              // 缩略图
+              thumbnailLocalPath: _thumbPath,
+              duration: asset.duration,
+              width: asset.width.toDouble(),
+              height: asset.height.toDouble(),
+            );
+            break;
+          case AssetType.audio:
+            break;
+          case AssetType.other:
+            break;
+        }
+        if (_m != null) {
+          final _sm = await EMClient().chatManager.sendMessage(_m);
+          listController.insert(0, _sm);
+          _isSend = true;
+        }
+      }
+      return _isSend;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'sendAsset',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 选取多照片、单视频并发送
+  Future<bool> pickAndSendAssets() async {
+    /// TODO 请求系统权限
+    try {
+      final _assets = await AssetPicker.pickAssets(
+        Get.context!,
+        specialPickerType: SpecialPickerType.wechatMoment,
+      );
+      final _hasAssets = _assets != null && _assets.isNotEmpty;
+      bool _isSend = false;
+      if (_hasAssets) {
+        for (final _asset in _assets!) {
+          _isSend = await sendAsset(_asset);
+        }
+      }
+      if (_isSend) {
+        scrollToFirst();
+        _imController.refreshConversations();
+      }
+      return _hasAssets && _isSend;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'pickAndSendAssets',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 拍摄单照片、录制单视频并发送
+  Future<bool> pickFromCameraAndSendAsset() async {
+    /// TODO 请求系统权限
+    try {
+      final _asset = await CameraPicker.pickFromCamera(
+        Get.context!,
+        enableRecording: true,
+      );
+      final _hasAsset = _asset != null;
+      bool _isSend = false;
+      if (_hasAsset) {
+        _isSend = await sendAsset(_asset!);
+      }
+      if (_isSend) {
+        scrollToFirst();
+        _imController.refreshConversations();
+      }
+      return _hasAsset && _isSend;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'pickFromCameraAndSendAsset',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }

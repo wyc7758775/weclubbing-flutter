@@ -3,13 +3,12 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/im_conversations_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/home_head/home_head.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/im/pages/home_head/home_head.dart';
 
 import 'chat_detail.dart';
 
@@ -81,44 +80,30 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
               ))
         ],
       ),
-      body: Obx(() {
-        final _conversations = _imController.conversations;
-        final _slivers = <Widget>[
-          const SliverToBoxAdapter(
-            child: IMHomeHeadWidget(),
-          )
-        ];
-        final _len = _conversations.length;
-        for (var index = 0; index < _len; index++) {
-          if (_conversations[index].id != null &&
-              _conversations[index].conversation != null) {
-            _slivers.add(
-              SliverToBoxAdapter(
-                child: _itemBuilder(_conversations[index], index),
-              ),
-            );
-          }
-        }
-        return DSRefresher.custom(
-          slivers: _slivers,
-          onRefresh: _imController.getConversations,
-        );
-      }),
-      // DSList<IMConversationEntity>.list(
-      //   listController: _imController.conversationListController,
-      //   cacheable: false,
-      //   firstRefreshWidget: const SizedBox.shrink(),
-      //   frameRenderingPlaceholderBuilder: _placeholderBuilder,
-      //   requestNetworkData: _imController.getConversations,
-      //   itemBuilder: _itemBuilder,
-      // ),
+      body: DSList<IMConversationEntity>.list(
+        listController: _imController.conversationListController,
+        cacheable: false,
+        enableCheckConnect: false,
+        header: const IMHomeHeadWidget(),
+        emptyWidget: const SizedBox.shrink(),
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        requestNetworkData: _imController.getConversations,
+        itemBuilder: _itemBuilder,
+      ),
     );
   }
 
   void handlePress(IMConversationEntity item, int index) {
-    if (item.conversation?.id != null && item.conversation!.id != '') {
-      Get.toNamed<void>(IMPageKeys.imChatDetail,
-          arguments: IMChatDetailPageProps(id: item.conversation!.id!));
+    if (item.conversation?.id != null &&
+        item.conversation!.id != '' &&
+        item.emcType != null) {
+      Get.toNamed<void>(
+        IMPageKeys.imChatDetail,
+        arguments: IMChatDetailPageProps(
+          id: item.conversation!.id!,
+          type: item.emcType!,
+        ),
+      );
     }
   }
 
@@ -168,9 +153,9 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      child: item.info?.headimg != null
+      child: item.avatar != null
           ? DSImage.network(
-              item.info!.headimg!,
+              item.avatar!,
               width: 48,
               height: 48,
             )
@@ -194,7 +179,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.info?.name ?? '',
+        data: item.name ?? '',
       ),
     );
   }
@@ -209,14 +194,19 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
           _result = (_body as EMTextMessageBody).content;
           break;
         case EMMessageBodyType.IMAGE:
+          _result = '[图片]';
           break;
         case EMMessageBodyType.VIDEO:
+          _result = '[视频]';
           break;
         case EMMessageBodyType.LOCATION:
+          _result = '[位置]';
           break;
         case EMMessageBodyType.VOICE:
+          _result = '[语音]';
           break;
         case EMMessageBodyType.FILE:
+          _result = '[文件]';
           break;
         case EMMessageBodyType.CMD:
           break;
