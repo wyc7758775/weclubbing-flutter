@@ -217,7 +217,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/generated/json/goods_manage_reponse_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_member_clerk_info_entity_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_income_count_response_entity_helper.dart';

@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 
 getImMemberClerkInfoEntityEntityFromJson(
     GetImMemberClerkInfoEntityEntity data, Map<String, dynamic> json) {
