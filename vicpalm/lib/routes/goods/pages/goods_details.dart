@@ -49,7 +49,6 @@ class GoodsDetails extends StatefulWidget {
 class _GoodsDetailsState extends State<GoodsDetails> {
   final _goodsController = Get.find<GoodsInfoController>();
   final _addressController = Get.find<AddressController>();
-  //final _submitController = Get.find<GoodsSubmitController>();
   final _submitController = Get.put(GoodsSubmitController());
 
   /// 商品ID
@@ -80,6 +79,12 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   /// 运费模板
   final postageModel = <dynamic, dynamic>{}.obs;
+
+  /// 优惠券
+  final discounts = <GoodsCouponsEntity>[].obs;
+
+  /// vip 优惠券
+  final vipDiscount = GoodsVipCounponsResponseEntityEntity().obs;
 
   @override
   void initState() {
@@ -112,6 +117,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
           specMap(temp.goodsSpecMap);
           specData(temp.goodsSpecList);
           setChooseSpec();
+          getCoupons();
         }
         // _goodsController.clearCachedGoodsInfo();
       });
@@ -123,6 +129,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
           specMap(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecMap);
           specData(_goodsController.goodsInfoMap[_goodsCode]?.goodsSpecList);
           setChooseSpec();
+          getCoupons();
         }
       });
 
@@ -131,6 +138,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
             _addressController.customerChooseAddress.provinceCode ?? "";
         _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
             logistic, buyNum.value, postageModel);
+        //数量变化也重新请求计算一次
+        getCoupons();
       });
     }
   }
@@ -482,6 +491,51 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     });
   }
 
+  ///获取优惠券，普通优惠券和vip前后关联，先后关系
+  void getCoupons() {
+    Future.delayed(Duration.zero, () async {
+      discounts(await _submitController.getCoupons(chooseSpec));
+      final String provinceCode =
+          _addressController.customerChooseAddress.provinceCode ?? "";
+      final List<String> couponCodes = [];
+      final String code = goodsInfo.value.code ?? "";
+      final String productCode = goodsInfo.value.productCode ?? "";
+      final String storeCode = goodsInfo.value.storeCode ?? "";
+      final int num = buyNum.value;
+      final List<String> discountIds = [];
+      for (var i = 0; i < discounts.length; i++) {
+        final String id = discounts[i].id ?? "";
+        if (id != "") {
+          discountIds.add(id);
+        }
+      }
+      vipDiscount(await _submitController.getVipCoupons(code, productCode,
+          storeCode, chooseSpec, provinceCode, couponCodes, discountIds, num));
+    });
+  }
+
+  /// 提交订单
+  void submitOrder() {
+    /// 测试提交支付
+    final coupons = discounts.value;
+    final vipCoupons = vipDiscount.value;
+    const String memo1 = '留言';
+
+    /// 用户编码
+    final userCode =
+        Get.parameters["userCode"] == null ? "" : Get.parameters["userCode"]!;
+    final buyNum1 = buyNum.value;
+    _submitController.submitOrderCheck(
+        goodsInfo.value,
+        chooseSpec,
+        _addressController.customerChooseAddress,
+        coupons,
+        vipCoupons,
+        buyNum1,
+        memo1,
+        userCode);
+  }
+
   /// 备注
   Widget getRemark() {
     return Container(
@@ -582,10 +636,15 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   const SizedBox(
                     width: 8,
                   ),
-                  DSText(
-                    data: "暂无符合条件的优惠券",
-                    style: TextStyle(fontSize: 14, color: DSColors.red),
-                  ),
+                  Obx(() {
+                    return DSText(
+                      data: vipDiscount.value.couponPriceYuan != "" &&
+                              vipDiscount.value.couponPriceYuan != null
+                          ? vipDiscount.value.couponPriceYuan
+                          : '暂无符合条件的优惠券',
+                      style: TextStyle(fontSize: 14, color: DSColors.red),
+                    );
+                  }),
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 18,
@@ -700,23 +759,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         return DSTouchable(
           onPress: () {
             ///Get.toNamed<dynamic>(OrderPageKeys.orderList);
-            /// 测试提交支付
-            late List<GoodsCouponsEntity> coupons;
-            coupons = [];
-            final GoodsVipCounponsResponseEntityEntity vipCoupons =
-                new GoodsVipCounponsResponseEntityEntity();
-            const String memo1 = '留言';
-            const userCode = '1111';
-            const int buyNum1 = 1;
-            _submitController.submitOrderCheck(
-                goodsInfo.value,
-                chooseSpec,
-                _addressController.customerChooseAddress,
-                coupons,
-                vipCoupons,
-                buyNum1,
-                memo1,
-                userCode);
+            submitOrder();
           },
           child: Container(
             height: 40,
@@ -804,7 +847,16 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     ),
                     DSTouchable(
                       onPress: () {
-                        _goodsController.collection(_goodsCode);
+                        // _goodsController.collection(_goodsCode);
+                        Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
+                            arguments: {
+                              "goodsInfo": goodsInfo.value,
+                              "specData": specData,
+                              "specMap": specMap,
+                            });
+                      },
+                      onLongPress: () {
+                        Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,

@@ -2,6 +2,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
@@ -12,9 +14,9 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-///
 class VideoPlazaListItem extends StatelessWidget {
-  ///
+  final _VideoPlazaController = Get.put(VideoPlazaController());
+
   VideoPlazaListItem({
     Key? key,
     required this.aliPlayerListController,
@@ -39,13 +41,13 @@ class VideoPlazaListItem extends StatelessWidget {
   /// 第一帧是否显示
   final bool isFirstRenderShow;
 
-  final a = 0.obs;
-
+  ///
+  final isLike = 0.obs;
   @override
   Widget build(BuildContext context) {
     final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
-
+    isLike(item.collect);
     final _w = MediaQuery.of(context).size.width;
     final _h = MediaQuery.of(context).size.height;
     return Container(
@@ -94,9 +96,8 @@ class VideoPlazaListItem extends StatelessWidget {
                   height: 50,
                   width: 200,
                   decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(25)),
-                    color: Color.fromARGB(250, 19, 28, 67),
-                  ),
+                      borderRadius: BorderRadius.all(Radius.circular(25)),
+                      color: Color.fromARGB(150, 39, 34, 43)),
                   child: Row(
                     children: [
                       ClipRRect(
@@ -120,31 +121,38 @@ class VideoPlazaListItem extends StatelessWidget {
                               overflow: TextOverflow.ellipsis),
                         ),
                       )),
-                      Obx(() {
-                        return TextButton(
-                          onPressed: () {
-                            a(1);
-                          },
-                          child: Container(
-                            margin: const EdgeInsets.only(right: 5),
-                            height: 25,
-                            width: 45,
-                            decoration: const BoxDecoration(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(24)),
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  Color.fromRGBO(225, 141, 69, 1),
-                                  Color.fromRGBO(225, 65, 49, 5),
-                                ],
-                              ),
+                      TextButton(
+                        onPressed: () {
+                          if (item.collect == 0) {
+                            if (item.merchantCode != null) {
+                              _VideoPlazaController.addCollection(
+                                  item.merchantCode!, CollectionType.company);
+                              DSToast.show(text: '收藏成功');
+                            }
+                            isLike(1);
+                            item.collect = 1;
+                          }
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(right: 5),
+                          height: 25,
+                          width: 45,
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(24)),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color.fromRGBO(225, 141, 69, 1),
+                                Color.fromRGBO(225, 65, 49, 5),
+                              ],
                             ),
-                            child: Center(child: Attention(a.value)),
                           ),
-                        );
-                      })
+                          child: Obx(() => Center(
+                                child: Attention(isLike.value),
+                              )),
+                        ),
+                      )
                     ],
                   ),
                 ),
@@ -183,11 +191,12 @@ class VideoPlazaListItem extends StatelessWidget {
                       Container(
                         height: 45,
                         width: 45,
-                        margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
+                        margin: const EdgeInsets.fromLTRB(20, 10, 0, 0),
                         decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(30)),
-                          //color: Colors.deepOrangeAccent,
-                        ),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(30),
+                            ),
+                            color: Color.fromARGB(150, 39, 34, 43)),
                         child: TextButton(
                           onPressed: () {
                             Get.back<dynamic>();
@@ -212,7 +221,7 @@ class VideoPlazaListItem extends StatelessWidget {
               top: true,
               right: true,
               bottom: true,
-              child: Container(
+              child: SizedBox(
                 width: _w,
                 height: 120,
                 child: Column(
@@ -324,15 +333,19 @@ class VideoPlazaListItem extends StatelessWidget {
                       ],
                     ),
                     Container(
-                      margin: EdgeInsets.only(left: 15),
+                      margin: const EdgeInsets.only(left: 15),
                       width: _w,
                       height: 20,
-                      child: Expanded(
-                        child: Text(
-                          "${item.title}",
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 16),
-                        ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${item.title}",
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 16),
+                            ),
+                          ),
+                        ],
                       ),
                     )
                   ],
@@ -373,9 +386,10 @@ class VideoPlazaListItem extends StatelessWidget {
   }
 }
 
+///关注
 Widget Attention(int a) {
   if (a == 0) {
-    return Text(
+    return const Text(
       "关注",
       style: TextStyle(
         color: Colors.white,
@@ -383,8 +397,8 @@ Widget Attention(int a) {
         // fontWeight: FontWeight.w400,
       ),
     );
-  } else
-    return Text(
+  } else {
+    return const Text(
       "已关注",
       style: TextStyle(
         color: Colors.white,
@@ -392,6 +406,7 @@ Widget Attention(int a) {
         // fontWeight: FontWeight.w400,
       ),
     );
+  }
 }
 
 /// 商品类型

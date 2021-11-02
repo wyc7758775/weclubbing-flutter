@@ -50,6 +50,7 @@ class GetVideoPlazaListItem with JsonConvert<GetVideoPlazaListItem> {
   int? clerk;
   GetVideoPlazaListItemOrderEvent? orderEvent;
   int? playVolume;
+  int? collect;
 }
 
 class GetVideoPlazaListItemJsonUrlItem
