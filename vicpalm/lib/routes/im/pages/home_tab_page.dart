@@ -50,6 +50,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final _safe = MediaQuery.of(context).padding.bottom;
     return Scaffold(
       appBar: DSNavBar(
         titleText: '消息',
@@ -81,8 +82,11 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         ],
       ),
       body: DSList<IMConversationEntity>.list(
+        padding: EdgeInsets.only(bottom: _safe + 88 + 16),
         listController: _imController.conversationListController,
         cacheable: false,
+        // refreshable: false,
+        loadable: false,
         enableCheckConnect: false,
         header: const IMHomeHeadWidget(),
         emptyWidget: const SizedBox.shrink(),

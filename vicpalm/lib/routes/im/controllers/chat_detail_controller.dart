@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -103,7 +104,9 @@ class IMChatDetailController extends GetxController
     EMClient().chatRoomManager.addChatRoomChangeListener(this);
     Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
       try {
-        _conv!.markAllMessagesAsRead();
+        _conv!
+            .markAllMessagesAsRead()
+            .then((value) => _imController.refreshConversations());
       } catch (error, stackTrace) {
         Logger().debug(
           'markAllMessagesAsRead',
@@ -368,8 +371,9 @@ class IMChatDetailController extends GetxController
   }
 
   /// 开始播放语音
-  Future<Duration?> startPlayVoice(
-    String path, {
+  Future<Duration?> startPlayVoice({
+    String? localPath,
+    String? remotePath,
     TWhenFinished? whenFinished,
   }) async {
     /// TODO 请求系统权限
@@ -381,8 +385,16 @@ class IMChatDetailController extends GetxController
         if (!voicePlayer!.isStopped) {
           await stopPlayVoice();
         }
+        Uint8List? _data;
+        if (localPath != null) {
+          final _file = File(localPath);
+          if (await _file.exists()) {
+            _data = await _file.readAsBytes();
+          }
+        }
         return voicePlayer!.startPlayer(
-          fromURI: path,
+          fromURI: _data != null && _data.isNotEmpty ? null : remotePath,
+          fromDataBuffer: _data,
           codec: _voiceCodec,
           whenFinished: whenFinished,
         );

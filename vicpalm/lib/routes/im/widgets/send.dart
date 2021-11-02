@@ -13,7 +13,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 const _cacheKeyboardHeightKey = 'IM_CACHE_KEYBOARD_HEIGHT_KEY';
-const _defaultDuration = Duration(milliseconds: 250);
+const _defaultDuration = Duration(milliseconds: 150);
 
 /// 聊天详情发送组件
 class IMChatSendWidget extends StatefulWidget {

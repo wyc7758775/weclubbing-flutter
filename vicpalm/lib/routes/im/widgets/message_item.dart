@@ -16,12 +16,12 @@ class IMMessageItem extends StatefulWidget {
   /// 构造
   const IMMessageItem({
     Key? key,
-    this.message,
+    required this.message,
     required this.index,
   }) : super(key: key);
 
   /// 消息
-  final EMMessage? message;
+  final EMMessage message;
 
   /// 下标
   final int index;
@@ -34,33 +34,32 @@ class _IMMessageItemState extends State<IMMessageItem>
     implements EMMessageStatusListener {
   final _chatDetailController = Get.find<IMChatDetailController>();
 
-  EMMessage? get _message => widget.message;
+  EMMessage get _message => widget.message;
 
-  EMMessageBody? get _body => _message?.body;
+  EMMessageBody? get _body => _message.body;
+
+  bool get _isFromMe => _message.isFromMe;
 
   @override
   void initState() {
-    if (_message != null) {
-      _message!.addMessageStatusListener(this);
-    }
+    _message.addMessageStatusListener(this);
+
     super.initState();
   }
 
   @override
   void dispose() {
-    if (_message != null) {
-      _message!.dispose();
-    }
+    _message.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_message == null || _message!.body == null) {
+    if (_message.body == null) {
       return const SizedBox.shrink();
     }
     Widget? _widget;
-    switch (_message!.body!.type) {
+    switch (_message.body!.type) {
       case EMMessageBodyType.TXT:
         _widget = getTextWidget();
         break;
@@ -89,7 +88,6 @@ class _IMMessageItemState extends State<IMMessageItem>
     if (_widget == null) {
       return const SizedBox.shrink();
     }
-    final _isFromMe = _message!.isFromMe;
     final _avatar = Container(
       width: 36,
       height: 36,
@@ -116,7 +114,7 @@ class _IMMessageItemState extends State<IMMessageItem>
                   Padding(
                     padding:
                         const EdgeInsets.only(left: 8, right: 8, bottom: 4),
-                    child: DSText(data: _message!.from),
+                    child: DSText(data: _message.from),
                   ),
                   DSBubbleTheme.merge(
                     data: DSBubbleThemeData(
@@ -256,28 +254,27 @@ class _IMMessageItemState extends State<IMMessageItem>
       min<double>(MediaQuery.of(context).size.width / 2, _d * 20),
     );
     return DSTouchable(
-      onPress: () {
-        final _path = _messageBody.localPath ?? _messageBody.remotePath;
-        if (_path != null) {
-          _chatDetailController.startPlayVoice(
-            _path,
-            whenFinished: () {
-              setState(() {});
-            },
-          );
-        }
+      onPress: () async {
+        _chatDetailController.startPlayVoice(
+          localPath: _messageBody.localPath,
+          remotePath: _messageBody.remotePath,
+          whenFinished: () {
+            setState(() {});
+          },
+        );
       },
       child: SizedBox(
         width: _w,
         height: 24,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment:
+              _isFromMe ? MainAxisAlignment.end : MainAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               '$_d"',
               style: const TextStyle(
-                color: Colors.white,
+                color: Colors.black,
                 fontSize: 16,
               ),
             ),

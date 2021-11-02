@@ -149,6 +149,9 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
   }
 
   Widget _itemBuilder(EMMessage? item, int index) {
+    if (item == null) {
+      return const SizedBox.shrink();
+    }
     return IMMessageItem(message: item, index: index);
   }
 }
