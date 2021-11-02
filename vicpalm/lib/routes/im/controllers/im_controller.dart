@@ -30,7 +30,10 @@ class IMController extends GetxController
   final _connected = EMClient().connected.obs;
 
   /// 环信是否登录
-  bool get isSignIn => _isSignIn.value;
+  bool get isSignIn =>
+      _isSignIn.value &&
+      accountAvailable &&
+      imAuth.userId! == EMClient().currentUsername;
   final _isSignIn = EMClient().isLoginBefore.obs;
 
   /// 错误代码
@@ -71,15 +74,15 @@ class IMController extends GetxController
     EMClient().addConnectionListener(this);
     // 收消息监听
     EMClient().chatManager.addListener(this);
+    await signInEaseMod();
+    refreshConversations();
   }
 
   /// 初始化
   @override
-  Future<void> onInit() async {
+  void onInit() {
     super.onInit();
-    await init();
-    await signInEaseMod();
-    refreshConversations();
+    init();
   }
 
   /// 初始化
@@ -145,7 +148,7 @@ class IMController extends GetxController
     refreshConversations();
   }
 
-  /// 会话已读`from`是已读的发送方, `to`是已读的接收方ƒ
+  /// 会话已读`from`是已读的发送方, `to`是已读的接收方
   @override
   void onConversationRead(String? from, String? to) {
     Logger().info('onConversationRead');
@@ -158,6 +161,7 @@ class IMController extends GetxController
       try {
         await EMClient().login(imAuth.userId!, imAuth.password!);
         _isSignIn(EMClient().currentUsername != null);
+        _connected(EMClient().connected);
         return true;
       } on EMError catch (error, stackTrace) {
         Logger().debug(
@@ -173,6 +177,10 @@ class IMController extends GetxController
   /// 退出环信
   Future<bool> signOutEaseMod() async {
     _isSignIn(false);
+    _errorCode(0);
+    _conversations.assignAll([]);
+    clearIMAuthAndInfo();
+    refreshConversations();
     try {
       return EMClient().logout();
     } catch (error, stackTrace) {
@@ -202,7 +210,7 @@ class IMController extends GetxController
   /// 获取会话列表
   Future<DSListRequestNetworkResult<IMConversationEntity>> getConversations(
       [int pageIndex = 1]) async {
-    if (!isSignIn || !isConnected) {
+    if (!isSignIn) {
       final _result = await signInEaseMod();
       if (!_result) {
         return _getConversationsResult(pageIndex);
@@ -211,10 +219,11 @@ class IMController extends GetxController
     if (pageIndex == 1) {
       try {
         // 获取环信会话列表
-        final _allConversations = await EMClient()
-            .chatManager
-            .loadAllConversations(); // getConversationsFromServer
+        // getConversationsFromServer
+        final _allConversations =
+            await EMClient().chatManager.loadAllConversations();
         final _nextConversations = <IMConversationEntity>[];
+        // TODO 批量获取群组详情
         for (final _item in _allConversations) {
           if (_item.id != null && _item.id != '') {
             String? _name;

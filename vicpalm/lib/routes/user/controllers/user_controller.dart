@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
@@ -25,7 +24,9 @@ class UserController extends GetxController with UserService {
   void onInit() {
     super.onInit();
     if (_signController.isSignIn && userInfo.id != null) {
-      _currentMercChantInfo(userInfo.merchants?[0]);
+      if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
+        _currentMercChantInfo(userInfo.merchants!.first);
+      }
       // getCheckInSt(
       //     checkInET: userInfo.merchants?[0].checkInET,
       //     CheckInSt: userInfo.merchants?[0].checkInST);

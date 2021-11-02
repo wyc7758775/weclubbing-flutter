@@ -30,6 +30,30 @@ mixin IMService {
           GetSelfImInfoData())
       .obs;
 
+  /// 清除im账号
+  void clearIMAuth() {
+    // 更新
+    _imAuth(GetImAuthData());
+    // 缓存本地
+    ApiClientResult<GetImAuthData>(data: GetImAuthData())
+        .toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+  }
+
+  /// 清除im详情
+  void clearSelfIMInfo() {
+    // 更新
+    _selfIMInfo(GetSelfImInfoData());
+    // 缓存本地
+    ApiClientResult<GetSelfImInfoData>(data: GetSelfImInfoData())
+        .toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+  }
+
+  /// 清除im信息
+  void clearIMAuthAndInfo() {
+    clearIMAuth();
+    clearSelfIMInfo();
+  }
+
   /// 获取登陆 im sdk 的账号密码
   Future<bool> getIMAuthService() async {
     if (_userId != null) {
@@ -41,6 +65,7 @@ mixin IMService {
           _imAuth(_result.data);
           // 缓存本地
           _result.toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+          return true;
         }
       } catch (error, stackTrace) {
         Logger().debug(
@@ -50,6 +75,7 @@ mixin IMService {
         );
       }
     }
+    clearIMAuth();
     return false;
   }
 
@@ -64,6 +90,7 @@ mixin IMService {
           _selfIMInfo(_result.data);
           // 缓存本地
           _result.toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+          return true;
         }
       } catch (error, stackTrace) {
         Logger().debug(
@@ -73,6 +100,7 @@ mixin IMService {
         );
       }
     }
+    clearSelfIMInfo();
     return false;
   }
 
@@ -119,7 +147,7 @@ mixin IMService {
       );
     }
     return EMCursorResult<EMUserInfo>(
-      list: [],
+      list: const [],
       cursor: _result?.cursor ?? '',
     );
   }
@@ -135,7 +163,6 @@ mixin IMService {
     String userId,
     String condition,
   ) async {
-    // final List<GetImMemberClerkInfoEntityDataList> groupList = [];
     try {
       final _result = await ApiClient()
           .getResult<GetImMemberClerkInfoEntityData>(
