@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_setting.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -45,7 +46,7 @@ class IMChatSettingController extends GetxController with IMService {
 
   final members = <EMUserInfo>[].obs;
 
-  final groupsClerks = <dynamic>[].obs;
+  final groupsClerks = <GetImMemberClerkInfoEntityDataList>[].obs;
 
   /// 初始化
   Future<void> init() async {
@@ -94,7 +95,7 @@ class IMChatSettingController extends GetxController with IMService {
   }
 
   /// 企业名片关联列表（添加群成员）
-  Future<List<dynamic>> getMultipleGroupsClerks(
+  Future<List<GetImMemberClerkInfoEntityDataList>> getMultipleGroupsClerks(
     int index,
     int limit,
     String groupId,
@@ -103,9 +104,13 @@ class IMChatSettingController extends GetxController with IMService {
     String condition,
   ) async {
     try {
-      final result = await getMultipleGroupsClerkList(
+      final _result = await getMultipleGroupsClerkData(
           index, limit, groupId, merchantCode, userId, condition);
-      return <dynamic>[];
+      if (_result != null) {
+        groupsClerks(_result.xList ?? []);
+        return _result.xList ?? [];
+      }
+      // return _result;
     } catch (error, stackTrace) {
       Logger().debug(
         'getAllGroupMembers',
@@ -113,6 +118,6 @@ class IMChatSettingController extends GetxController with IMService {
         stackTrace: stackTrace,
       );
     }
-    return <dynamic>[];
+    return <GetImMemberClerkInfoEntityDataList>[];
   }
 }

@@ -1,32 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 
-getImMemberClerkInfoEntityEntityFromJson(
-    GetImMemberClerkInfoEntityEntity data, Map<String, dynamic> json) {
-  if (json['result'] != null) {
-    data.result = json['result'];
-  }
-  if (json['resultCode'] != null) {
-    data.resultCode = json['resultCode'].toString();
-  }
-  if (json['message'] != null) {
-    data.message = json['message'].toString();
-  }
-  if (json['data'] != null) {
-    data.data = GetImMemberClerkInfoEntityData().fromJson(json['data']);
-  }
-  return data;
-}
-
-Map<String, dynamic> getImMemberClerkInfoEntityEntityToJson(
-    GetImMemberClerkInfoEntityEntity entity) {
-  final Map<String, dynamic> data = new Map<String, dynamic>();
-  data['result'] = entity.result;
-  data['resultCode'] = entity.resultCode;
-  data['message'] = entity.message;
-  data['data'] = entity.data?.toJson();
-  return data;
-}
-
 getImMemberClerkInfoEntityDataFromJson(
     GetImMemberClerkInfoEntityData data, Map<String, dynamic> json) {
   if (json['orderKey'] != null) {
