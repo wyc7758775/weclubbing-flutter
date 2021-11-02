@@ -96,9 +96,8 @@ class VideoPlazaListItem extends StatelessWidget {
                   height: 50,
                   width: 200,
                   decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.circular(25)),
-                    color: Color.fromARGB(250, 19, 28, 67),
-                  ),
+                      borderRadius: BorderRadius.all(Radius.circular(25)),
+                      color: Color.fromARGB(150, 39, 34, 43)),
                   child: Row(
                     children: [
                       ClipRRect(
@@ -192,11 +191,12 @@ class VideoPlazaListItem extends StatelessWidget {
                       Container(
                         height: 45,
                         width: 45,
-                        margin: const EdgeInsets.fromLTRB(20, 15, 0, 0),
+                        margin: const EdgeInsets.fromLTRB(20, 10, 0, 0),
                         decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.all(Radius.circular(30)),
-                          //color: Colors.deepOrangeAccent,
-                        ),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(30),
+                            ),
+                            color: Color.fromARGB(150, 39, 34, 43)),
                         child: TextButton(
                           onPressed: () {
                             Get.back<dynamic>();
