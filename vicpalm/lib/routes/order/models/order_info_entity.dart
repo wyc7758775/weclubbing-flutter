@@ -39,7 +39,7 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   late OrderInfoUser user;
 
   ///地址
-  late String address;
+  late String address = '';
 
   ///联系人
   late String linkman;
@@ -281,7 +281,8 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///
   late int price;
-  // late dynamic afterSale;
+  late dynamic afterSale;
+
   ///
   late List<OrderInfoItemsCoupons> coupons;
   // late dynamic eventAddress;
