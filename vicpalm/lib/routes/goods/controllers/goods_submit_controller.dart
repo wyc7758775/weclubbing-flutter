@@ -361,24 +361,24 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
       /// 全民赚佣
       Future.delayed(Duration.zero, () async {
         final oderCode = await rebateEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else if (data.typeCode == 'original') {
       /// 原价商品
       Future.delayed(Duration.zero, () async {
         final oderCode = await originalEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else if (data.typeCode == 'inreward') {
       /// 名片商城
-      if (clerkCode == null || clerkCode == "") {
+      if (clerkCode == "") {
         params['inviteCode'] = _userController.userInfo.code;
       } else {
         params['inviteCode'] = clerkCode;
       }
       Future.delayed(Duration.zero, () async {
         final oderCode = await internalRewardSkuOrderNew(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else {
       DSToast.show(text: '该商品类型不支持购买');
