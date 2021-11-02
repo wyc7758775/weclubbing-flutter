@@ -22,6 +22,15 @@ class GoodsAddress extends GetView<AddressController> {
   ///
   final userController = Get.find<UserController>();
 
+  ///
+  final nameController = TextEditingController();
+
+  ///
+  final phoneController = TextEditingController();
+
+  ///
+  final addController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Obx(() {
@@ -131,28 +140,33 @@ class GoodsAddress extends GetView<AddressController> {
   }
 
   /// 收货地址标题
-  TextStyle get title1 => TextStyle(fontSize: 16, color: DSColors.black6);
+  TextStyle get title1 => TextStyle(fontSize: 14, color: DSColors.black6);
 
   /// 收货地址内容
-  TextStyle get content => TextStyle(fontSize: 16, color: DSColors.black3);
+  TextStyle get content => TextStyle(fontSize: 14, color: DSColors.black3);
 
   ///  地址输入区域
   Widget inPut() {
-    final nameController = TextEditingController();
-    final phoneController = TextEditingController();
-    final addController = TextEditingController();
-
     return Container(
-      padding: const EdgeInsets.only(left: 12, right: 12),
       color: DSColors.white,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text("收货地址", style: content),
           addItem("姓名：", nameController),
           addItem("手机号：", phoneController),
           Row(
             children: [
-              Text("省 市 区", style: title1),
-              Text("XXX", style: content),
+              Text("省 市 区:", style: title1),
+              Text(" ", style: content),
+              Expanded(child: Container()),
+              DSTouchable(
+                  child: Row(
+                children: [
+                  const Icon(Icons.location_on_outlined, size: 20),
+                  Text('定位', style: content),
+                ],
+              ))
             ],
           ),
           addItem("详细地址：", addController),
@@ -166,9 +180,12 @@ class GoodsAddress extends GetView<AddressController> {
     return Row(
       children: [
         Text(title, style: title1),
-        TextField(
-          controller: controller,
-          decoration: const InputDecoration(border: InputBorder.none),
+        Flexible(
+          child: TextField(
+            controller: controller,
+            textAlign: TextAlign.right,
+            decoration: const InputDecoration(border: InputBorder.none),
+          ),
         ),
       ],
     );
