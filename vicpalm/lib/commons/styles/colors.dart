@@ -182,4 +182,9 @@ class DSColors {
   /// 说明: 下划线颜色
   static Color get borderColor =>
       !isDark() ? const Color(0xFFF1F2F5) : const Color(0xFFF1F2F5);
+
+  /// create by 韦斌 on 2021/11/1 11:07
+  /// 说明:
+  static Color get color_767676 =>
+      !isDark() ? const Color(0xFF767676) : const Color(0xFF767676);
 }
