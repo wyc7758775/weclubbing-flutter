@@ -137,7 +137,6 @@ class AddressController extends GetxController with AddressService {
       }
     } else {
       DSToast.show(text: '无收货地址，请先添加');
-      toAddAdder();
     }
   }
 }
