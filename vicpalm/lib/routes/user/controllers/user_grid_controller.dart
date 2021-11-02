@@ -113,7 +113,7 @@ class UserGripController {
         Get.toNamed<dynamic>(OrderPageKeys.orderList,
             arguments: getOrderListIndex(e.toString()));
         break;
-      case '收获地址':
+      case '收货地址':
         Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
         break;
       case '协议管理':
@@ -434,10 +434,10 @@ class UserGripController {
   List<DSGridItem> iconInAccessibility() {
     return [
       DSGridItem(
-        text: "收获地址",
+        text: "收货地址",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('收获地址');
+          _navRoutersPress('收货地址');
         },
       ),
       DSGridItem(

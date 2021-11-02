@@ -12,8 +12,6 @@ import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
-import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
@@ -38,10 +36,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   final back = "".obs;
 
   /// 姓名
-  final name = "".obs;
+  final name = TextEditingController();
 
   /// 证件号码
-  final idNo = "".obs;
+  final idNo = TextEditingController();
 
   /// 证件有效期开始
   final validST = "".obs;
@@ -105,281 +103,129 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
 
     return Container(
       color: DSColors.white,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              DSText(
-                data: "拍摄/上传二代身份证",
-                style: TextStyle(color: DSColors.black, fontSize: 14),
-              ),
-              const SizedBox(
-                width: 8,
-              ),
-              Icon(
-                Icons.error_outline,
-                size: 15,
-                color: controller.userIdState.value.status == 2
-                    ? DSColors.black9
-                    : DSColors.color_d60048,
-              ),
-              DSText(
-                data: controller.userIdState.value.status == 0
-                    ? "审核不通过"
-                    : controller.userIdState.value.status == 1
-                        ? "审核中"
-                        : controller.userIdState.value.status == 2
-                            ? "已认证"
-                            : "未认证",
-                style: TextStyle(
-                    fontSize: 14,
-                    color: controller.userIdState.value.status == 2
-                        ? DSColors.black9
-                        : DSColors.color_d60048),
-              )
-            ],
+          Container(
+            padding: const EdgeInsets.all(12),
+            color: DSColors.color_F8,
+            child: Row(
+              children: [
+                DSText(
+                  data: "拍摄/上传二代身份证",
+                  style: TextStyle(
+                    color: DSColors.black3,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Icon(
+                  Icons.error_outline,
+                  size: 20,
+                  color: controller.userIdState.value.status == 2
+                      ? DSColors.black9
+                      : DSColors.color_FF6300,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  controller.userIdState.value.status == 0
+                      ? "审核不通过"
+                      : controller.userIdState.value.status == 1
+                          ? "审核中"
+                          : controller.userIdState.value.status == 2
+                              ? "已认证"
+                              : "未认证",
+                  style: TextStyle(
+                      fontSize: 14,
+                      color: controller.userIdState.value.status == 2
+                          ? DSColors.black9
+                          : DSColors.color_FF6300),
+                )
+              ],
+            ),
           ),
-          const SizedBox(
-            height: 15,
-          ),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    DSText(
-                      data: "拍摄/上传身份证国徽面",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                    const SizedBox(
-                      height: 6,
-                    ),
-                    DSFilePicker(
-                      column: 1,
-                      cellRatio: 0.6,
-                      fileList: frontList,
-                      callBack: (value) {
-                        if (value.isNotEmpty && value[0].url != null) {
-                          String url = value[0].url!;
-                          front(url);
-                        }
-                      },
-                      addBuilder:
-                          (BuildContext context, Size size, Function action) {
-                        return DSTouchable(
-                          onPress: () {
-                            action();
-                          },
-                          child: Container(
-                            width: size.width,
-                            height: size.height,
-                            decoration: BoxDecoration(
-                                color: DSColors.color_EE,
-                                borderRadius: BorderRadius.circular(12)),
-                            child: Center(
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                    border:
-                                        Border.all(color: DSColors.color_D8),
-                                    color: DSColors.white,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(6))),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.add,
-                                    size: 25,
-                                    color: DSColors.primaryColor,
-                                  ),
-                                ),
+          Container(
+            padding:
+                const EdgeInsets.only(left: 22, right: 22, top: 26, bottom: 18),
+            color: DSColors.white,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    children: [
+                      DSFilePicker(
+                        column: 1,
+                        cellRatio: 92 / 149,
+                        fileList: frontList,
+                        callBack: (value) {
+                          if (value.isNotEmpty && value[0].url != null) {
+                            String url = value[0].url!;
+                            front(url);
+                          }
+                        },
+                        addBuilder:
+                            (BuildContext context, Size size, Function action) {
+                          return DSTouchable(
+                            onPress: () {
+                              action();
+                            },
+                            child: Container(
+                              width: size.width,
+                              height: size.height,
+                              color: DSColors.white,
+                              child: Image.asset(
+                                "assets/images/my_profit/icon_my_profit_national emblem.png",
+                                fit: BoxFit.fill,
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    /*
-                    AliyunOssUploader(
-                      controller: frontController,
-                      props: DSUploaderProps(
-                        gutter: 0,
-                        columnNum: 1,
-                        showUploadWhenMaxCount: false,
-                        value: [],
-                        maxCount: 1,
-                        uploadWidget: ClipRRect(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(8)),
-                          child: front.value.isEmpty
-                              ? Container(
-                                  decoration:
-                                      BoxDecoration(color: DSColors.color_EE),
-                                  child: Center(
-                                    child: Container(
-                                      width: 40,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: DSColors.color_D8),
-                                          color: DSColors.white,
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(6))),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.add,
-                                          size: 25,
-                                          color: DSColors.primaryColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              : Image.network(
-                                  CardCommon.longImage,
-                                  fit: BoxFit.cover,
-                                ),
-                        ),
-                        gridThemeData: DSGridThemeData(
-                            itemHeight:
-                                (MediaQuery.of(context).size.width - 24 - 10) /
-                                    2 *
-                                    90 /
-                                    150),
+                          );
+                        },
                       ),
-                      onChangeSuccess: (value) {
-                        if (value.isNotEmpty) {
-                          front(value[0].url);
-                          submitIdFront(1);
-                        }
-                      },
-                    ),
-
-                     */
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Column(
-                  children: [
-                    DSText(
-                      data: "拍摄/上传身份证人像面",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                    const SizedBox(
-                      height: 6,
-                    ),
-                    DSFilePicker(
-                      column: 1,
-                      cellRatio: 0.6,
-                      fileList: backList,
-                      callBack: (value) {
-                        if (value.isNotEmpty && value[0].url != null) {
-                          String url = value[0].url!;
-                          back(url);
-                        }
-                      },
-                      addBuilder:
-                          (BuildContext context, Size size, Function action) {
-                        return DSTouchable(
-                          onPress: () {
-                            action();
-                          },
-                          child: Container(
-                            width: size.width,
-                            height: size.height,
-                            decoration: BoxDecoration(
-                                color: DSColors.color_EE,
-                                borderRadius: BorderRadius.circular(12)),
-                            child: Center(
-                              child: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                    border:
-                                        Border.all(color: DSColors.color_D8),
-                                    color: DSColors.white,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(6))),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.add,
-                                    size: 25,
-                                    color: DSColors.primaryColor,
-                                  ),
-                                ),
+                const SizedBox(
+                  width: 33,
+                ),
+                Expanded(
+                  child: Column(
+                    children: [
+                      DSFilePicker(
+                        column: 1,
+                        cellRatio: 92 / 149,
+                        fileList: backList,
+                        callBack: (value) {
+                          if (value.isNotEmpty && value[0].url != null) {
+                            String url = value[0].url!;
+                            back(url);
+                          }
+                        },
+                        addBuilder:
+                            (BuildContext context, Size size, Function action) {
+                          return DSTouchable(
+                            onPress: () {
+                              action();
+                            },
+                            child: Container(
+                              width: size.width,
+                              height: size.height,
+                              color: DSColors.white,
+                              child: Image.asset(
+                                "assets/images/my_profit/icon_my_profit_national emblem.png",
+                                fit: BoxFit.fill,
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                    /*
-                    AliyunOssUploader(
-                      controller: backController,
-                      props: DSUploaderProps(
-                        gutter: 0,
-                        columnNum: 1,
-                        showUploadWhenMaxCount: false,
-                        value: [],
-                        maxCount: 1,
-                        uploadWidget: ClipRRect(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(8)),
-                          child: front.value.isEmpty
-                              ? Container(
-                                  decoration:
-                                      BoxDecoration(color: DSColors.color_EE),
-                                  child: Center(
-                                    child: Container(
-                                      width: 40,
-                                      height: 40,
-                                      decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: DSColors.color_D8),
-                                          color: DSColors.white,
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(6))),
-                                      child: Center(
-                                        child: Icon(
-                                          Icons.add,
-                                          size: 25,
-                                          color: DSColors.primaryColor,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              : Image.network(
-                                  CardCommon.longImage,
-                                  fit: BoxFit.cover,
-                                ),
-                        ),
-                        gridThemeData: DSGridThemeData(
-                            itemHeight:
-                                (MediaQuery.of(context).size.width - 24 - 10) /
-                                    2 *
-                                    90 /
-                                    150),
+                          );
+                        },
                       ),
-                      onChangeSuccess: (value) {
-                        if (value.isNotEmpty) {
-                          back(value[0].url);
-                          submitIdFront(0);
-                        }
-                      },
-                    ),
-                    */
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           )
         ],
       ),
@@ -397,115 +243,182 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
               controller.userIdState.value.validET!)
           .format(format: "yyyy.MM.dd"));
     }
-    name(controller.userIdState.value.name);
-    idNo(controller.userIdState.value.url);
+    name.text = controller.userIdState.value.name ?? "";
+    idNo.text = controller.userIdState.value.url ?? "";
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.only(left: 12),
+      margin: const EdgeInsets.only(top: 12, bottom: 25),
       color: DSColors.white,
-      child: DSFieldTheme(
-        data: DSFieldThemeData(
-          paddingHorizontal: 0,
-          titleColor: DSColors.black3,
-          inputColor: DSColors.black3,
-          hintColor: DSColors.black9,
-        ),
-        child: Column(
-          children: [
-            SizedBox(
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.only(right: 12),
+            height: 48,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "证件识别结果",
+                  style: TextStyle(
+                    color: DSColors.black3,
+                    fontSize: 15,
+                  ),
+                ),
+                Text(
+                  "如识别不准确，请手动修改",
+                  style: TextStyle(fontSize: 14, color: DSColors.black6),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            height: 45,
+            padding: const EdgeInsets.only(right: 12),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+            ),
+            child: getKeyInput("姓名", "您的真实姓名", name),
+          ),
+          Container(
               height: 45,
+              padding: const EdgeInsets.only(right: 12),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "证件识别结果",
-                    style: TextStyle(color: DSColors.black3, fontSize: 14),
+                  Text(
+                    "证件类型",
+                    style: TextStyle(color: DSColors.black3, fontSize: 15),
                   ),
-                  DSText(
-                    data: "如识别不准确，请手动修改",
-                    style: TextStyle(fontSize: 12, color: DSColors.black9),
+                  Text(
+                    "身份证",
+                    style: TextStyle(color: DSColors.black6, fontSize: 15),
                   ),
                 ],
-              ),
+              )),
+          Container(
+            height: 45,
+            padding: const EdgeInsets.only(right: 12),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
             ),
-            Container(
-              height: 45,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-              ),
-              child: Center(
-                child: Obx(() {
-                  return DSField.input(
-                    textAlign: TextAlign.end,
-                    title: "姓名",
-                    hint: "您的真实姓名",
-                    value: name.value,
-                    change: (value) {
-                      name(value);
-                    },
-                  );
-                }),
-              ),
+            child: getKeyInput(
+              "证件号码",
+              "请输入证件号码",
+              name,
+              type: TextInputType.number,
             ),
-            Container(
+          ),
+          DSTouchable(
+            onPress: () {
+              DSDatetimePicker.show(
+                  type: DSDatetimePickerType.date,
+                  maxDate: DateTime.now().add(const Duration(
+                    hours: 23,
+                  )),
+                  defaultDate: validST.value.isEmpty
+                      ? DateTime.now().add(const Duration(
+                          days: -2,
+                        ))
+                      : DateTime.parse(validST.value),
+                  onConfirm: (value) {
+                    final start = value.format(format: "yyyy-MM-dd");
+
+                    DSDatetimePicker.show(
+                        type: DSDatetimePickerType.date,
+                        maxDate: DateTime.now().add(const Duration(
+                          hours: 23,
+                        )),
+                        defaultDate: validST.value.isEmpty
+                            ? DateTime.now().add(const Duration(
+                                days: -2,
+                              ))
+                            : DateTime.parse(validET.value),
+                        onConfirm: (value) {
+                          final end = value.format(format: "yyyy-MM-dd");
+
+                          validST(start);
+                          validET(end);
+                        });
+                  });
+            },
+            child: Container(
                 height: 45,
+                padding: const EdgeInsets.only(right: 12),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+                  border:
+                      Border(bottom: BorderSide(color: DSColors.borderColor)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "证件类型",
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    Text(
+                      "证件有效期",
+                      style: TextStyle(
+                        color: DSColors.black3,
+                        fontSize: 15,
+                      ),
                     ),
-                    DSText(
-                      data: "身份证",
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    Expanded(
+                      child: Obx(() {
+                        final effectiveDate = validST.value.isEmpty
+                            ? ""
+                            : "${validST.value}-${validET.value}";
+                        return Text(
+                          effectiveDate,
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 15),
+                          textAlign: TextAlign.end,
+                        );
+                      }),
                     ),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black6,
+                    )
                   ],
                 )),
-            Container(
-              height: 45,
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-              ),
-              child: Center(
-                child: Obx(() {
-                  return DSField.input(
-                    title: "证件号码",
-                    textAlign: TextAlign.end,
-                    value: idNo.value,
-                    hint: "请输入证件号码",
-                    change: (value) {
-                      idNo(value);
-                    },
-                  );
-                }),
-              ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget getKeyInput(
+      String title, String hint, TextEditingController controller,
+      {TextInputType? type}) {
+    return Container(
+      height: 45,
+      decoration: BoxDecoration(
+        border:
+            Border(bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
+      ),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: TextStyle(fontSize: 15, color: DSColors.black3),
+          ),
+          Expanded(
+            child: TextField(
+              keyboardType: type,
+              controller: controller,
+              maxLines: 1,
+              style: TextStyle(color: DSColors.black6, fontSize: 15),
+              textAlign: TextAlign.end,
+              decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  hintText: hint,
+                  hintStyle: TextStyle(color: DSColors.black6, fontSize: 15),
+                  contentPadding: EdgeInsets.zero),
             ),
-            Container(
-                height: 45,
-                decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "证件有效期",
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
-                    ),
-                    Obx(() {
-                      final effectiveDate = "${validST.value}-${validET.value}";
-                      return DSText(
-                        data: effectiveDate,
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
-                      );
-                    }),
-                  ],
-                )),
-          ],
-        ),
+          )
+        ],
       ),
     );
   }
@@ -518,8 +431,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
         .then((value) {
       if (value != null) {
         if (type == 0) {
-          name(value.name);
-          idNo(value.num);
+          name.text = value.name ?? "";
+          idNo.text = value.num ?? "";
         } else {
           if (value.startDate != null) {
             validST(
@@ -539,23 +452,22 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
         DSTouchable(
           onPress: submit,
           child: Container(
-            margin:
-                const EdgeInsets.only(left: 12, right: 12, top: 20, bottom: 40),
-            height: 40,
+            margin: const EdgeInsets.only(left: 12, right: 12, bottom: 24),
+            height: 44,
             decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(20)),
                 color: DSColors.primaryColor),
             child: Center(
               child: DSText(
                 data: "提交审核",
-                style: TextStyle(color: DSColors.white, fontSize: 16),
+                style: TextStyle(color: DSColors.white, fontSize: 15),
               ),
             ),
           ),
         ),
         DSText(
           data: "信息仅用于身份验证，我们保障您的信息安全",
-          style: TextStyle(fontSize: 12, color: DSColors.color_728fc6),
+          style: TextStyle(fontSize: 13, color: DSColors.color_728fc6),
         )
       ],
     );
@@ -569,10 +481,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
     } else if (back.value.isEmpty) {
       DSToast.show(text: "请上传身份证人像面照片");
       return;
-    } else if (name.value.isEmpty) {
+    } else if (name.text.isEmpty) {
       DSToast.show(text: "请输入姓名");
       return;
-    } else if (idNo.value.isEmpty) {
+    } else if (idNo.text.isEmpty) {
       DSToast.show(text: "请输入证件号码");
       return;
     } else if (validST.value.isEmpty || validET.value.isEmpty) {
@@ -581,8 +493,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
     }
     controller
         .submitIdConfirm(
-            name: name.value,
-            url: idNo.value,
+            name: name.text,
+            url: idNo.text,
             urls: [front.value, back.value],
             validST: validST.value,
             validET: validET.value)

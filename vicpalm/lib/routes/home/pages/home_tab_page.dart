@@ -292,7 +292,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                 },
                 onLongPress: () {
                   Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-                      arguments: "664927011885103266");
+                      arguments: "664926568120107131");
                 },
               ),
             ],

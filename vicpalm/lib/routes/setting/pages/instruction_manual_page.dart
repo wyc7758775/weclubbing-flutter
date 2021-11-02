@@ -34,27 +34,13 @@ class InstructionManualPage extends GetView<dynamic> {
     '账户注销',
   ];
 
-  void _getMoreData(int index) {
-    //   Future.delayed(Duration(milliseconds: 300)).then((e) {
-    //     setState(() {
-    //       /*往集合里添加10条数据*/
-    //       indexs.addAll(List.generate(10, (i) {
-    //         return index + i;
-    //       }));
-    //     });
-    //   });
-    // }
-  }
-
   void tapAction(int index, BuildContext context) {
     print(index);
-
     if (index == 0) {
       Get.toNamed<dynamic>(SettingPageKeys.applyAgreement);
     } else if (index == 1) {
       Get.toNamed<dynamic>(SettingPageKeys.aboutUs);
     } else {
-
       Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
     }
   }
@@ -71,47 +57,19 @@ class InstructionManualPage extends GetView<dynamic> {
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-      // AppBar(
-      //   title: Text("使用手册",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
-
-      body:
-          // Center(
-          //   child:
-          Column(
+      body: Column(
         children: [
           Expanded(
-              // padding:EdgeInsets.only(top: 0) ,
-              // width: MediaQuery.of(context).size.width,
-              // height: 46*10,
               child: ListView.separated(
                   padding: EdgeInsets.only(top: 10),
                   itemCount: list.length,
                   separatorBuilder: (context, index) {
                     return Container(
-                      color: Color(0xfff5f5f5),
+                      color: Color(0xffF8F8F8),
                       height: 0.5,
                     );
                   },
                   itemBuilder: (context, index) {
-                    /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                    if (index == list.length - 1 && list.length < 100) {
-                      _getMoreData(index);
-                    }
-
                     return InkWell(
                       onTap: () => tapAction(index, context),
                       child: Container(
@@ -125,31 +83,17 @@ class InstructionManualPage extends GetView<dynamic> {
                               Container(
                                 color: Colors.white,
                                 width:
-                                    MediaQuery.of(context).size.width - 24 - 40,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      width: MediaQuery.of(context).size.width -
-                                          24 -
-                                          40 -
-                                          50,
-                                      child: Text(list[index].toString(),
-                                          style: const TextStyle(
-                                            color: Colors.black, //设置字体颜色
-                                            fontSize: 14, //设置字体大小
-                                          )),
-                                    )
-                                  ],
-                                ),
+                                    MediaQuery.of(context).size.width - 24 - 15,
+                                child: Text(list[index].toString(),
+                                    style: const TextStyle(
+                                      color: Color(0xff27292B), //设置字体颜色
+                                      fontSize: 16, //设置字体大小
+                                    )),
                               ),
-                              const Icon(
-                                Icons.arrow_forward_ios,
-                                color: Color(0xffCDCDCD),
-                                size: 12.0,
-                                semanticLabel:
-                                    'Text to announce in accessibility modes',
-                              ),
+                              Image.asset(
+                                  "assets/images/setting/icon_forward.png",
+                                  width: 15,
+                                  height: 15)
                             ],
                           ),
                         ),

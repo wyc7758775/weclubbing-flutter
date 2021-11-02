@@ -92,9 +92,9 @@ class SettlementWithdrawal extends GetView<ProfitController> {
               onPress: () {
                 Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
               },
-              child: DSText(
-                data: "提现记录",
-                style: TextStyle(color: DSColors.black6, fontSize: 16),
+              child: Text(
+                "提现记录",
+                style: TextStyle(color: DSColors.black6, fontSize: 15),
               ))
         ],
         body: Column(
@@ -154,9 +154,10 @@ class SettlementWithdrawal extends GetView<ProfitController> {
   /// 操作
   Widget getSettlement(BuildContext context) {
     return Container(
-      color: DSColors.white,
       padding: EdgeInsets.only(
-          bottom: MediaQueryData.fromWindow(window).padding.bottom,
+          bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
+              ? 12
+              : MediaQueryData.fromWindow(window).padding.bottom,
           left: 12,
           right: 12,
           top: 5),
@@ -201,8 +202,8 @@ class SettlementWithdrawal extends GetView<ProfitController> {
                 ),
               ),
               child: Center(
-                child: DSText(
-                  data: "结算提现",
+                child: Text(
+                  "结算提现",
                   style: TextStyle(color: DSColors.white, fontSize: 14),
                 ),
               ),
@@ -269,7 +270,7 @@ class SettlementItem extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12),
       padding: const EdgeInsets.symmetric(vertical: 15),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.color_E5))),
+          border: Border(bottom: BorderSide(color: DSColors.borderColor))),
       child: Row(
         children: [
           image.isEmpty
@@ -301,23 +302,25 @@ class SettlementItem extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    DSText(
-                      data: "￥${info.amountYuan}",
+                    Text(
+                      "￥${info.amountYuan}",
                       style: TextStyle(fontSize: 14, color: DSColors.black3),
                     ),
                   ],
                 ),
+                const SizedBox(
+                  height: 4,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: DateTime.fromMillisecondsSinceEpoch(
-                              info.createdTime ?? 0)
+                    Text(
+                      DateTime.fromMillisecondsSinceEpoch(info.createdTime ?? 0)
                           .format(format: "yyyy-MM-dd HH-mm-ss"),
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
-                    DSText(
-                      data: info.statusName,
+                    Text(
+                      info.statusName ?? "",
                       style: TextStyle(
                           fontSize: 12,
                           color: (info.status == 3 || info.status == 4)

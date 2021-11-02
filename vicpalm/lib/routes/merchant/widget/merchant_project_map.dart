@@ -65,19 +65,28 @@ class MerchantProjectMap extends StatelessWidget {
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
+        margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12, bottom: 5),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: DSColors.white,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "项目周边",
-              style: TextStyle(fontSize: 16, color: DSColors.black),
+              style: TextStyle(
+                fontSize: 17,
+                color: DSColors.black3,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
-                height: 120,
+                height: 132,
                 child: AMapWidget(
                   apiKey: AppConfig.aMapKey,
                   onMapCreated: onMapCreated,
@@ -85,18 +94,14 @@ class MerchantProjectMap extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
-            Container(
-              height: 244,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: DSColors.white,
-              ),
+            const SizedBox(height: 18),
+            SizedBox(
+              height: 245,
               child: Column(
                 children: [
                   SizedBox(
-                    height: 40,
+                    height: 31,
+                    // padding: EdgeInsets.only(top: 11),
                     child: Obx(() {
                       int count = helper.mapDataList.length > 4
                           ? 4
@@ -119,35 +124,33 @@ class MerchantProjectMap extends StatelessWidget {
                                   width: width,
                                   child: Column(
                                     children: [
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            ImageIcon(
-                                              AssetImage(
-                                                  item["icon"].toString()),
-                                              size: 20,
-                                              color: index == tabIndex.value
-                                                  ? DSColors.primaryColor
-                                                  : DSColors.black9,
-                                            ),
-                                            const SizedBox(
-                                              width: 2,
-                                            ),
-                                            Text(
-                                              item["title"].toString(),
-                                              style: TextStyle(
-                                                  color: index == tabIndex.value
-                                                      ? DSColors.primaryColor
-                                                      : DSColors.black9,
-                                                  fontSize: 14),
-                                            )
-                                          ],
-                                        ),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          ImageIcon(
+                                            AssetImage(item["icon"].toString()),
+                                            size: 16,
+                                            color: index == tabIndex.value
+                                                ? DSColors.primaryColor
+                                                : DSColors.black9,
+                                          ),
+                                          const SizedBox(
+                                            width: 2,
+                                          ),
+                                          Text(
+                                            item["title"].toString(),
+                                            style: TextStyle(
+                                                color: index == tabIndex.value
+                                                    ? DSColors.primaryColor
+                                                    : DSColors.black9,
+                                                fontSize: 14),
+                                          )
+                                        ],
                                       ),
                                       Container(
+                                        margin: const EdgeInsets.only(top: 4),
                                         height: 2,
-                                        width: 20,
+                                        width: 16,
                                         color: index == tabIndex.value
                                             ? DSColors.primaryColor
                                             : null,
@@ -179,7 +182,7 @@ class MerchantProjectMap extends StatelessWidget {
                                 border: Border(
                                     bottom:
                                         BorderSide(color: DSColors.color_E5))),
-                            constraints: const BoxConstraints(minHeight: 70),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -190,7 +193,7 @@ class MerchantProjectMap extends StatelessWidget {
                                       child: Text(
                                         item.name ?? "",
                                         style: TextStyle(
-                                            fontSize: 14,
+                                            fontSize: 16,
                                             color: DSColors.black),
                                       ),
                                     ),
@@ -212,7 +215,7 @@ class MerchantProjectMap extends StatelessWidget {
                                     Expanded(
                                       child: map["title"].toString() == "交通"
                                           ? Wrap(
-                                              spacing: 6,
+                                              spacing: 4,
                                               runSpacing: 3,
                                               children: item.address
                                                   .toString()
@@ -222,7 +225,7 @@ class MerchantProjectMap extends StatelessWidget {
                                                   padding: const EdgeInsets
                                                           .symmetric(
                                                       vertical: 2,
-                                                      horizontal: 3),
+                                                      horizontal: 4),
                                                   decoration: BoxDecoration(
                                                     border: Border.all(
                                                         color: DSColors
@@ -236,7 +239,7 @@ class MerchantProjectMap extends StatelessWidget {
                                                     style: TextStyle(
                                                         color: DSColors
                                                             .primaryColor,
-                                                        fontSize: 10),
+                                                        fontSize: 11),
                                                   ),
                                                 );
                                               }).toList(),

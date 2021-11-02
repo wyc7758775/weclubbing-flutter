@@ -117,6 +117,7 @@ flutter:
     - assets/images/
     - assets/images/emoji/
     - assets/images/card/
+    - assets/images/e_sign/
     - assets/images/ground/
     - assets/images/home/
     - assets/images/mainhome/
@@ -126,10 +127,12 @@ flutter:
     - assets/images/wallet/bankCard/icon/
     - assets/images/estate/
     - assets/images/my_profit/
+    - assets/images/merchant/
     - assets/images/user/
     - assets/
     - assets/json/
     - assets/images/im/
+    - assets/images/setting/
   fonts:
     - family: Iconfont
       fonts:

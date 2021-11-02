@@ -81,7 +81,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
     _authenticCenterController.getPersonalPhoneCertFindAction(type: "phone");
     _authenticCenterController.getPersonalRealNameCertFindAction(
         type: "idCard");
-    _authenticCenterController.getPersonalAppleCertFindAction(type: "apple");
+    // _authenticCenterController.getPersonalAppleCertFindAction(type: "apple");
     // _authenticCenterController.getPersonalPhoneCertFindAction(type: "license");
 
     return Scaffold(
@@ -145,13 +145,10 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Icon(
-                                  Icons.art_track,
-                                  color: Colors.red,
-                                  size: 12.0,
-                                  semanticLabel:
-                                      'Text to announce in accessibility modes',
-                                ),
+                                Image.asset(
+                                    index==0?"assets/images/setting/icon_phone.png":index==1?"assets/images/setting/icon_real_name.png":"assets/images/setting/icon_weixin.png",
+                                    width: 20,
+                                    height: 20),
                                 SizedBox(
                                   width: 10,
                                 ),
@@ -159,7 +156,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                   color: Colors.white,
                                   width: MediaQuery.of(context).size.width -
                                       24 -
-                                      40,
+                                      30-15,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -167,12 +164,12 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                         width:
                                             MediaQuery.of(context).size.width -
                                                 24 -
-                                                40 -
-                                                50,
+                                                30 -
+                                                50-15,
                                         child: Text(list[index].toString(),
                                             style: const TextStyle(
-                                              color: Colors.black, //设置字体颜色
-                                              fontSize: 14, //设置字体大小
+                                              color: Color(0xff27292B), //设置字体颜色
+                                              fontSize: 16, //设置字体大小
                                             )),
                                       ),
                                       Container(
@@ -202,36 +199,48 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                                                 : "去认证")))
                                                     : (index == 2
                                                         ?
-                                            // ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
-                                            //                 ? "已认证"
-                                            //                 : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
-                                            //                     ? "审核中"
-                                            //                     : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
-                                            //                         ? "审核不通过"
-                                            //                         : "去认证")))
                                             userInfo.unionid != null && userInfo.unionid!.length > 0 ? "已认证":"未认证"
-                                                        : (index == 3
-                                                            ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
-                                                                ? "已认证"
-                                                                : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
-                                                                    ? "审核中"
-                                                                    : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0) ? "审核不通过" : "去认证")))
-                                                            : "去认证"))),
-                                            style: const TextStyle(
-                                              color: Color(0xff5FA4E9), //设置字体颜色
+                                                        : "去认证"
+
+                                            )),
+                                            style: TextStyle(
+                                              color:index == 0
+                                                  ? ((_authenticCenterController.personalPhoneAcEntity != null &&
+                                                  _authenticCenterController
+                                                      .personalPhoneAcEntity
+                                                      .value
+                                                      .status ==
+                                                      2)
+                                                  ? Color(0xff2E6DFF)
+                                                  : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 1)
+                                                  ? Color(0xffff3b30)
+                                                  : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 0)
+                                                  ? Color(0xffff3b30)
+                                                  : Color(0xff858C96))))
+                                                  : (index == 1
+                                                  ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
+                                                  ? Color(0xff2E6DFF)
+                                                  : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
+                                                  ? Color(0xffff3b30)
+                                                  : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
+                                                  ? Color(0xffff3b30)
+                                                  : Color(0xff858C96))))
+                                                  : (index == 2
+                                                  ?
+                                              userInfo.unionid != null && userInfo.unionid!.length > 0 ? Color(0xff2E6DFF):Color(0xff858C96)
+                                                  : Color(0xff858C96)
+
+                                              )), //设置字体颜色
                                               fontSize: 14, //设置字体大小
                                             )),
                                       ),
                                     ],
                                   ),
                                 ),
-                                const Icon(
-                                  Icons.arrow_forward_ios,
-                                  color: Color(0xff5FA4E9),
-                                  size: 12.0,
-                                  semanticLabel:
-                                      'Text to announce in accessibility modes',
-                                ),
+                                Image.asset(
+                                    "assets/images/setting/icon_forward.png",
+                                    width: 15,
+                                    height: 15),
                               ],
                             ),
                           ),

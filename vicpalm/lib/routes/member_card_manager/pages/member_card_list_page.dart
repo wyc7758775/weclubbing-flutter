@@ -66,17 +66,18 @@ class MemberCardListPage extends GetView<dynamic>
         //   ),
         // ),
         child: Scaffold(
-          backgroundColor: Colors.white,
+          backgroundColor: Color(0xffF6F6F6),
           appBar: AppBar(
             leading: new IconButton(
               icon: new Icon(
                 Icons.arrow_back_ios,
-                color: Colors.black,
+                color: Color(0xff37424D),
+                size: 16.0,
               ),
               onPressed: () => {Navigator.of(context).pop('刷新')},
             ),
             elevation: 0,
-            backgroundColor: Colors.transparent,
+            backgroundColor: Colors.white,
             centerTitle: false,
             title: const Text(
               "会员卡",

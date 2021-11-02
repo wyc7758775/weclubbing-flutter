@@ -200,4 +200,9 @@ class BankCardController extends GetxController with ProfitService {
     final bool result = await personalCheckPin(Util.md5(password) ?? "");
     return result;
   }
+
+  /// 扫描银行卡
+  Future<Map<dynamic, dynamic>> getScanBankcard({required String url}) async {
+    return await scanBankcard(url: url);
+  }
 }

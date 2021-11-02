@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -14,7 +14,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_elite.dart';
@@ -24,7 +23,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_news.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_sign_in.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_sign_in_live.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
@@ -119,6 +118,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 工具类
   final helper = MerchantDetailsHelper();
 
+  Offset offsetA = const Offset(15, kToolbarHeight + 100);
+
   /// 初始化tabBar
   void initTitleBarData() {
     final _configs = merchantInfo.value.companyInfoConfig;
@@ -178,7 +179,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   void initState() {
     super.initState();
     merchantCode = Get.arguments == null ? "" : Get.arguments.toString();
-    // /// 房地产
+
+    /// 房地产
     // merchantCode = "664927011885103266";
     //
     // /// 小米
@@ -186,7 +188,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     if (merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
-      getData();
+      // getData();
     }
 
     helper.scrollController.addListener(() {
@@ -265,102 +267,145 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 资讯
   Future<void> getNewsDataList() async {
-    controller
-        .getCompanyNewsList(
-            merchantCode: merchantCode,
-            page: pageIndex++,
-            type: typeList[typeIndex.value])
-        .then((value) {
-      if (value.xList != null) {
-        newsDataList.addAll(value.xList!);
-        if (newsDataList.length == value.count) {
-          easyController.finishLoad(noMore: true);
-        }
+    final value = await controller.getCompanyNewsList(
+        merchantCode: merchantCode,
+        page: pageIndex++,
+        type: typeList.isEmpty ? "all" : typeList[typeIndex.value]);
+
+    if (value.xList != null) {
+      newsDataList.addAll(value.xList!);
+      if (newsDataList.length == value.count) {
+        easyController.finishLoad(noMore: true);
       }
-    });
+    } else {
+      easyController.finishLoad(noMore: true);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
-      body: Obx(() {
-        if (merchantInfo.value.merchant == null) {
-          return const CompanySkeleton();
-        }
-        return merchantInfo.value.merchant?.template?.templateCode == "estate"
-            ? getEState()
-            : getMerchant();
-      }),
+      body: DSLoader(
+        request: () async {
+          await getData();
+
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return merchantInfo.value.merchant?.template?.templateCode == "estate"
+              ? getEState()
+              : getMerchant();
+        },
+      ),
     );
   }
 
   Widget getEState() {
     return Obx(() {
-      return Container(
-        padding: EdgeInsets.only(
-            bottom: MediaQueryData.fromWindow(window).padding.bottom),
-        child: EasyRefresh(
-          onLoad: getNewsDataList,
-          child: CustomScrollView(
-            controller: helper.scrollController,
-            slivers: [
-              /// 头
-              MerchantHeader(merchantInfo: merchantInfo.value, helper: helper),
+      return Stack(
+        children: [
+          Container(
+            padding: EdgeInsets.only(
+                bottom: MediaQueryData.fromWindow(window).padding.bottom),
+            child: EasyRefresh(
+              controller: easyController,
+              onLoad: () async {
+                getNewsDataList();
+              },
+              child: CustomScrollView(
+                controller: helper.scrollController,
+                slivers: [
+                  /// 头
+                  MerchantHeader(
+                      merchantInfo: merchantInfo.value, helper: helper),
 
-              /// 签到
-              SliverToBoxAdapter(
-                child: Obx(() {
-                  if (!showSign.value) {
-                    return Container();
-                  }
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: MerchantSignIn(
-                        merchantInfo: merchantInfo.value, isSign: isSign.value),
-                  );
-                }),
-              ),
+                  SliverToBoxAdapter(
+                      child: MerchantIntro(merchantInfo: merchantInfo.value)),
 
-              /// 精英
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: MerchantElite(
-                      merchantInfo: merchantInfo.value,
-                      countParent: countParent.value),
-                ),
+                  /// 签到
+                  SliverToBoxAdapter(
+                    child: Obx(() {
+                      return MerchantSignInLive(
+                        merchantInfo: merchantInfo.value,
+                        isSign: isSign.value,
+                        showSign: showSign.value,
+                      );
+                    }),
+                  ),
+
+                  /// 精英
+                  SliverToBoxAdapter(
+                    child: MerchantElite(
+                        merchantInfo: merchantInfo.value,
+                        countParent: countParent.value),
+                  ),
+                  SliverToBoxAdapter(
+                    child: getSourceList(),
+                  ),
+                  SliverToBoxAdapter(
+                    child: MerchantProjectList(
+                      helper: helper,
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: MerchantProjectMap(
+                      helper: helper,
+                    ),
+                  ),
+
+                  SliverToBoxAdapter(
+                    child: getGoodsList(),
+                  ),
+                  SliverToBoxAdapter(
+                    child: MerchantDocument(
+                      documentList: documentList,
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: getNewsListTitle(),
+                  ),
+                  SliverToBoxAdapter(
+                    child: getMerchantNewsList(),
+                  ),
+                ],
               ),
-              SliverToBoxAdapter(
-                child: getSourceList(),
-              ),
-              SliverToBoxAdapter(
-                child: MerchantProjectList(
-                  helper: helper,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: MerchantProjectMap(
-                  helper: helper,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: getGoodsList(),
-              ),
-              SliverToBoxAdapter(
-                child: MerchantDocument(
-                  documentList: documentList,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: getNewsListTitle(),
-              ),
-              SliverToBoxAdapter(
-                child: getMerchantNewsList(),
-              ),
-            ],
+            ),
           ),
-        ),
+          Positioned(
+            left: offsetA.dx,
+            top: offsetA.dy,
+            child: Draggable(
+                childWhenDragging: Container(),
+                feedback: Material(
+                  color: Colors.transparent,
+                  child: Image.asset(
+                    "assets/images/merchant/icon_merchant_call.png",
+                    width: 44,
+                    height: 44,
+                  ),
+                ),
+                child: DSTouchable(
+                  child: Image.asset(
+                    "assets/images/merchant/icon_merchant_call.png",
+                    width: 44,
+                    height: 44,
+                  ),
+                ),
+                onDraggableCanceled: (Velocity velocity, Offset offset) {
+                  double x;
+                  if (offset.dx > MediaQuery.of(context).size.width / 2) {
+                    x = MediaQuery.of(context).size.width - 44 - 15;
+                  } else {
+                    x = 15;
+                  }
+
+                  offsetA = Offset(x, offset.dy);
+
+                  setState(() {});
+                }),
+          )
+        ],
       );
     });
   }
@@ -372,10 +417,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     });
     return Container(
       key: helper.newsKey,
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 34, bottom: 10),
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
       child: Text(
-        "最新资讯",
-        style: TextStyle(color: DSColors.black, fontSize: 16),
+        "动态",
+        style: TextStyle(
+          color: DSColors.black,
+          fontSize: 17,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }
@@ -384,21 +433,26 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   Widget getGoodsList() {
     return DSTouchable(
       child: Container(
-        margin: const EdgeInsets.only(left: 16, right: 16, top: 24),
-        padding: const EdgeInsets.all(6),
+        margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           color: DSColors.white,
         ),
         child: Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(4),
-              child: Image.network(
-                CardCommon.squareImage,
-                width: 48,
-                height: 48,
-                fit: BoxFit.cover,
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: DSColors.color_F2),
+              child: Center(
+                child: Image.asset(
+                  "assets/images/merchant/icon_merchant_go.png",
+                  width: 28,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -432,31 +486,21 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 货源列表
   Widget getSourceList() {
-    return Container(
-      height: 80,
-      margin: const EdgeInsets.only(left: 16, right: 16, top: 12),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: const Color(0xffE2F0FF)),
-      child: Stack(
-        children: [
-          Positioned(
-            left: 16,
-            bottom: 12,
-            child: DSTouchable(
-                child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(
-                color: DSColors.primaryColor,
-                borderRadius: BorderRadius.circular(12),
+    return DSTouchable(
+      onPress: () {},
+      child: Container(
+        margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: 351 / 80,
+                child: Image.asset(
+                    "assets/images/merchant/icon_merchant_source.png"),
               ),
-              child: Text(
-                "我要代理",
-                style: TextStyle(fontSize: 12, color: DSColors.white),
-              ),
-            )),
-          )
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -469,26 +513,40 @@ class _MerchantDetailsState extends State<MerchantDetails> {
           slivers: [
             MerchantHeader(merchantInfo: merchantInfo.value, helper: helper),
             SliverToBoxAdapter(
-              child: getCompanyChart(),
-            ),
+                child: MerchantIntro(merchantInfo: merchantInfo.value)),
             SliverToBoxAdapter(
               child: Obx(() {
-                if (!showSign.value) {
-                  return Container();
-                }
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: MerchantSignIn(
-                      merchantInfo: merchantInfo.value, isSign: isSign.value),
+                  child: MerchantSignInLive(
+                      merchantInfo: merchantInfo.value,
+                      isSign: isSign.value,
+                      showSign: showSign.value),
                 );
               }),
             ),
+            SliverToBoxAdapter(
+              child: getCompanyChart(),
+            ),
+            SliverToBoxAdapter(
+              child: MerchantElite(
+                  merchantInfo: merchantInfo.value,
+                  countParent: countParent.value),
+            ),
+            SliverToBoxAdapter(
+                child: MerchantPartner(
+              merchantInfo: merchantInfo.value,
+            )),
+            SliverToBoxAdapter(
+                child: MerchantPartnerNews(
+              merchantInfo: merchantInfo.value,
+            )),
             SliverPersistentHeader(
               pinned: true,
               delegate: CustomSliverDelegate(
                 child: getTabBar(context),
-                minHeight: 50,
-                maxHeight: 50,
+                minHeight: 62,
+                maxHeight: 62,
               ),
             ),
             if (showGoodsList.value)
@@ -525,25 +583,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                   ),
                 ),
               ),
-            if (showNewsList.value)
-              SliverToBoxAdapter(
-                  child: MerchantIntro(merchantInfo: merchantInfo.value)),
-            if (showNewsList.value)
-              SliverToBoxAdapter(
-                child: MerchantElite(
-                    merchantInfo: merchantInfo.value,
-                    countParent: countParent.value),
-              ),
-            if (showNewsList.value)
-              SliverToBoxAdapter(
-                  child: MerchantPartner(
-                merchantInfo: merchantInfo.value,
-              )),
-            if (showNewsList.value)
-              SliverToBoxAdapter(
-                  child: MerchantPartnerNews(
-                merchantInfo: merchantInfo.value,
-              )),
             if (showNewsList.value)
               SliverPersistentHeader(
                   pinned: true,
@@ -716,6 +755,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       }
 
       return Container(
+        margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.only(
@@ -844,6 +884,9 @@ class MerchantDetailsHelper {
 
   /// 资讯列表标题头的key
   final GlobalKey newsKey = GlobalKey();
+
+  /// 最大组件，企业头背景的key，用于计算高度
+  final GlobalKey headerKey = GlobalKey();
 
   /// 项目列表索引
   final projectIndex = 0.obs;

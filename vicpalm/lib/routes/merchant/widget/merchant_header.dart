@@ -1,10 +1,13 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -21,11 +24,10 @@ class MerchantHeader extends StatelessWidget {
     Key? key,
     required this.merchantInfo,
     required this.helper,
-  }) : super(key: key) {
-    if (merchantInfo.merchant?.template?.templateCode != "estate") {
-      maxHeight(400);
-    }
-  }
+  }) : super(key: key);
+
+  ///
+  double maxHeight = 350;
 
   /// 企业实体
   final CompanyInfo merchantInfo;
@@ -36,29 +38,19 @@ class MerchantHeader extends StatelessWidget {
   /// 企业数据控制器
   final controller = Get.find<CompanyController>();
 
-  /// 最大高
-  final maxHeight = 350.0.obs;
-
   /// 是否展示简介
   final showDetail = false.obs;
 
-  /// 最大组件，企业头背景的key，用于计算高度
-  final GlobalKey headerKey = GlobalKey();
-
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      return SliverPersistentHeader(
-          pinned: true,
-          delegate: MerchantHeaderDelegate(
-              maxWidget: getHeader(),
-              minHeight: MediaQueryData.fromWindow(window).padding.top + 45,
-              minWidget: getNav(context),
-              maxHeight: maxHeight.value,
-              changeBack: (value, offset) {
-                helper.headerOffset(offset);
-              }));
-    });
+    return SliverPinnedPersistentHeader(
+        delegate: MySliverPinnedPersistentHeaderDelegate(
+            maxExtentProtoType: getHeader(),
+            minExtentProtoType: getNav(context),
+            changeBack: (value, offset, height) {
+              maxHeight = height;
+              helper.headerOffset(offset);
+            }));
   }
 
   /// 导航
@@ -66,9 +58,10 @@ class MerchantHeader extends StatelessWidget {
     return Container(
       padding:
           EdgeInsets.only(top: MediaQueryData.fromWindow(window).padding.top),
+      height: MediaQueryData.fromWindow(window).padding.top + 50,
       child: Obx(() {
-        double opacity = helper.headerOffset.value <= maxHeight.value
-            ? helper.headerOffset.value / (maxHeight.value)
+        double opacity = helper.headerOffset.value <= maxHeight
+            ? helper.headerOffset.value / (maxHeight)
             : 1;
 
         return Row(
@@ -80,8 +73,8 @@ class MerchantHeader extends StatelessWidget {
               },
               child: Container(
                 margin: const EdgeInsets.only(left: 12, right: 30),
-                width: 30,
-                height: 30,
+                width: 32,
+                height: 32,
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(50)),
                     color: opacity == 1
@@ -98,36 +91,78 @@ class MerchantHeader extends StatelessWidget {
               getTabBar(context),
             Row(
               children: [
-                DSTouchable(
-                  onPress: () {},
-                  child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(50)),
-                        color: opacity == 1
-                            ? DSColors.white
-                            : DSColors.black.withOpacity(0.5)),
-                    child: Center(
-                      child: DSIcon(
-                        icon: Icons.star_border,
-                        size: 20,
-                        color: opacity == 1
-                            ? (helper.isFavorites.value
-                                ? DSColors.yellow_600
-                                : DSColors.black)
-                            : (helper.isFavorites.value
-                                ? DSColors.yellow_600
-                                : DSColors.white),
+                if (merchantInfo.merchant?.template?.templateCode == "estate")
+                  DSTouchable(
+                    onPress: () {
+                      controller
+                          .collectionMerchant(
+                              merchantCode: merchantInfo.merchant?.code ?? "",
+                              collection: !helper.isFavorites.value)
+                          .then((value) {
+                        if (value) {
+                          helper.isFavorites(!helper.isFavorites.value);
+                        }
+                      });
+                    },
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(50)),
+                          color: opacity == 1
+                              ? DSColors.white
+                              : DSColors.black.withOpacity(0.5)),
+                      child: Center(
+                        child: Obx(() {
+                          return DSIcon(
+                            icon: helper.isFavorites.value
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            size: 20,
+                            color: opacity == 1
+                                ? (helper.isFavorites.value
+                                    ? DSColors.yellow_600
+                                    : DSColors.black)
+                                : (helper.isFavorites.value
+                                    ? DSColors.yellow_600
+                                    : DSColors.white),
+                          );
+                        }),
+                      ),
+                    ),
+                  )
+                else
+                  DSTouchable(
+                    onPress: () {
+                      Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+                    },
+                    child: DSBadge(
+                      content: Get.find<ShoppingCartController>().count,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(50)),
+                            color: opacity == 1
+                                ? DSColors.white
+                                : DSColors.black.withOpacity(0.5)),
+                        child: Center(
+                          child: DSIcon(
+                            icon: Iconfont.iconShoppingCart,
+                            size: 20,
+                            color:
+                                opacity == 1 ? DSColors.black : DSColors.white,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Container(
                   margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 30,
-                  height: 30,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(50)),
                       color: opacity == 1
@@ -211,8 +246,8 @@ class MerchantHeader extends StatelessWidget {
     }
 
     return Obx(() {
-      double opacity = helper.headerOffset.value <= maxHeight.value
-          ? helper.headerOffset.value / maxHeight.value
+      double opacity = helper.headerOffset.value <= maxHeight
+          ? helper.headerOffset.value / maxHeight
           : 1;
       return Opacity(
         opacity: opacity,
@@ -233,8 +268,8 @@ class MerchantHeader extends StatelessWidget {
   /// 企业头背景
   Widget getHeader() {
     return Obx(() {
-      double opacity = helper.headerOffset.value <= maxHeight.value
-          ? helper.headerOffset.value / maxHeight.value
+      double opacity = helper.headerOffset.value <= maxHeight
+          ? helper.headerOffset.value / maxHeight
           : 1;
 
       final company = merchantInfo.merchant;
@@ -272,10 +307,9 @@ class MerchantHeader extends StatelessWidget {
                 }).toList(),
               ),
               if (merchantInfo.merchant?.template?.templateCode == "estate")
-                Positioned(left: 0, right: 0, top: 250, child: getEstateIntro())
+                getEstateIntro()
               else
-                Positioned(
-                    left: 0, right: 0, top: 250, child: getMerchantIntro()),
+                getMerchantIntro(),
             ],
           ),
         ),
@@ -297,159 +331,90 @@ class MerchantHeader extends StatelessWidget {
 
     final shortName = merchantInfo.merchant?.shortName ?? "";
 
-    final intro = merchantInfo.merchant?.intro ?? "";
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      margin: const EdgeInsets.only(left: 16, right: 16),
+      margin: const EdgeInsets.only(left: 16, right: 16, top: 240),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: DSColors.white,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Column(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.only(top: 18),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    headImage,
-                    width: 36,
-                    height: 36,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                    child: Column(
-                  children: [
-                    Row(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(
+              headImage,
+              width: 36,
+              height: 36,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+              child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Flexible(
+                      child: Text(
+                    name,
+                    style: TextStyle(
+                        color: DSColors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16),
+                  )),
+                  Container(
+                    margin: const EdgeInsets.only(left: 8, top: 2),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
+                    decoration: BoxDecoration(
+                        color: DSColors.black3,
+                        borderRadius: BorderRadius.circular(20)),
+                    child: Row(
                       children: [
-                        Flexible(
-                            child: Text(
-                          name,
+                        Icon(
+                          Icons.star,
+                          color: DSColors.yellow_600,
+                          size: 15,
+                        ),
+                        Text(
+                          shortName,
                           style: TextStyle(
-                              color: DSColors.black,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16),
-                        )),
-                        Container(
-                          margin: const EdgeInsets.only(left: 8),
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 3, horizontal: 6),
-                          decoration: BoxDecoration(
-                              color: DSColors.black3,
-                              borderRadius: BorderRadius.circular(20)),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.star,
-                                color: DSColors.yellow_600,
-                                size: 15,
-                              ),
-                              Text(
-                                shortName,
-                                style: TextStyle(
-                                    fontSize: 10, color: DSColors.yellow_600),
-                              ),
-                            ],
-                          ),
+                              fontSize: 10, color: DSColors.yellow_600),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 7),
-                    Row(
-                      children: [
-                        Text(
-                          tagName,
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 12),
-                        ),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Container(
-                          height: 10,
-                          width: 1,
-                          color: DSColors.black9,
-                        ),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          follow,
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 12),
-                        ),
-                      ],
-                    )
-                  ],
-                ))
-              ],
-            ),
-          ),
-          const SizedBox(height: 15),
-          Container(
-            padding: const EdgeInsets.only(bottom: 12),
-            decoration: BoxDecoration(
-              border: Border(
-                  bottom: BorderSide(width: 1, color: DSColors.color_F8)),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                    child: Text(
-                  "简介:$intro",
-                  maxLines: showDetail.value ? null : 1,
-                  style: TextStyle(color: DSColors.black9),
-                )),
-                DSTouchable(
-                    onPress: () {
-                      showDetail(!showDetail.value);
-                      getHeaderHeight();
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7),
-                      child: Icon(
-                        showDetail.value
-                            ? Icons.keyboard_arrow_up
-                            : Icons.keyboard_arrow_down,
-                        size: 20,
-                        color: DSColors.black9,
-                      ),
-                    ))
-              ],
-            ),
-          ),
-          if (merchantInfo.merchant?.isLive == 1)
-            SizedBox(
-              height: 50,
-              child: Row(
+                  ),
+                ],
+              ),
+              const SizedBox(height: 7),
+              Row(
                 children: [
-                  Icon(
-                    Icons.video_call,
-                    size: 30,
-                    color: DSColors.primaryColor,
+                  Text(
+                    tagName,
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
                   ),
                   const SizedBox(
                     width: 8,
                   ),
-                  Expanded(
-                      child: Text(
-                    "我正在直播中，快来看看吧",
-                    style:
-                        TextStyle(color: DSColors.primaryColor, fontSize: 12),
-                  )),
-                  Icon(
-                    Icons.equalizer,
-                    color: DSColors.primaryColor,
-                    size: 20,
+                  Container(
+                    height: 10,
+                    width: 1,
+                    color: DSColors.black9,
+                  ),
+                  const SizedBox(
+                    width: 8,
+                  ),
+                  Text(
+                    follow,
+                    style: TextStyle(color: DSColors.black9, fontSize: 12),
                   ),
                 ],
-              ),
-            )
+              )
+            ],
+          ))
         ],
       ),
     );
@@ -470,19 +435,19 @@ class MerchantHeader extends StatelessWidget {
     // final shortName = merchantInfo.merchant?.shortName ?? "";
 
     return Container(
-      color: DSColors.color_F8,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      height: 130,
+      margin: const EdgeInsets.only(top: 240, left: 12, right: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: DSColors.white,
+      ),
       child: Column(
         children: [
           Container(
-            height: 84,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                  topRight: Radius.circular(8), topLeft: Radius.circular(8)),
-              color: DSColors.white,
-            ),
+                border:
+                    Border(bottom: BorderSide(color: DSColors.borderColor))),
             child: IntrinsicHeight(
               child: Row(
                 children: [
@@ -500,8 +465,8 @@ class MerchantHeader extends StatelessWidget {
                                 child: Text(
                                   name,
                                   style: TextStyle(
-                                      fontSize: 14,
-                                      color: DSColors.black,
+                                      fontSize: 16,
+                                      color: DSColors.black3,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -521,18 +486,16 @@ class MerchantHeader extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              DSText(
-                                data: tagName,
+                              Text(
+                                tagName,
                                 style: TextStyle(
-                                    fontSize: 10, color: DSColors.black6),
+                                    fontSize: 12, color: DSColors.black6),
                               ),
-                              const SizedBox(
-                                width: 15,
-                              ),
-                              DSText(
-                                data: "$follow关注",
+                              const SizedBox(width: 16),
+                              Text(
+                                follow,
                                 style: TextStyle(
-                                    fontSize: 10, color: DSColors.black6),
+                                    fontSize: 12, color: DSColors.black6),
                               ),
                             ],
                           )
@@ -545,21 +508,9 @@ class MerchantHeader extends StatelessWidget {
             ),
           ),
           Container(
-            height: 1,
-            color: DSColors.color_E5,
-            child: Row(),
-          ),
-          Container(
-            height: 45,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                  bottomRight: Radius.circular(8),
-                  bottomLeft: Radius.circular(8)),
-              color: DSColors.white,
-            ),
+            padding: const EdgeInsets.all(12),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 DSTouchable(
                   onPress: () {
@@ -589,9 +540,7 @@ class MerchantHeader extends StatelessWidget {
                             : DSColors.black6,
                         size: 20,
                       ),
-                      const SizedBox(
-                        width: 5,
-                      ),
+                      const SizedBox(width: 4),
                       DSText(
                         data: "收藏企业",
                         style: TextStyle(
@@ -612,9 +561,7 @@ class MerchantHeader extends StatelessWidget {
                         color: DSColors.black6,
                         size: 20,
                       ),
-                      const SizedBox(
-                        width: 5,
-                      ),
+                      const SizedBox(width: 4),
                       DSText(
                         data: "致电联系",
                         style: TextStyle(color: DSColors.black6, fontSize: 12),
@@ -626,14 +573,15 @@ class MerchantHeader extends StatelessWidget {
                   onPress: () {},
                   child: Row(
                     children: [
-                      DSText(
-                        data: "企业展示",
-                        style: TextStyle(color: DSColors.black6, fontSize: 12),
-                      ),
                       Icon(
-                        Icons.keyboard_arrow_right,
+                        Icons.sports_baseball,
                         color: DSColors.black6,
                         size: 18,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        "企业展示",
+                        style: TextStyle(color: DSColors.black6, fontSize: 12),
                       ),
                     ],
                   ),
@@ -644,12 +592,6 @@ class MerchantHeader extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  /// 获取实际最大高度
-  void getHeaderHeight() {
-    final temp = headerKey.currentContext!.findRenderObject() as RenderBox;
-    maxHeight(temp.size.height);
   }
 }
 
@@ -715,4 +657,62 @@ class MerchantHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) => true;
+}
+
+///
+class MySliverPinnedPersistentHeaderDelegate
+    extends SliverPinnedPersistentHeaderDelegate {
+  ///
+  MySliverPinnedPersistentHeaderDelegate({
+    required Widget minExtentProtoType,
+    required Widget maxExtentProtoType,
+    required this.changeBack,
+  }) : super(
+          minExtentProtoType: minExtentProtoType,
+          maxExtentProtoType: maxExtentProtoType,
+        );
+
+  /// 高度变化回调
+  final Function(double opacity, double offset, double height)? changeBack;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, double? minExtent,
+      double maxExtent, bool overlapsContent) {
+    final double opacity =
+        shrinkOffset / maxExtent >= 1 ? 1 : shrinkOffset / maxExtent;
+    if (changeBack != null) {
+      changeBack!(opacity, shrinkOffset, maxExtent);
+    }
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value:
+          opacity == 1 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      child: Container(
+        color: DSColors.white,
+        height: maxExtent,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                // height: maxExtent,
+                child: maxExtentProtoType),
+            Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: minExtent,
+                child: minExtentProtoType),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(SliverPinnedPersistentHeaderDelegate oldDelegate) {
+    return true;
+  }
 }
