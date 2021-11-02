@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +31,9 @@ class _BankCardEditState extends State<BankCardEdit> {
 
   /// 控制器
   BankCardController controller = Get.find<BankCardController>();
+
+  /// 收益控制器
+  final profitController = Get.find<ProfitController>();
 
   /// 卡号
   final cardNo = TextEditingController();
@@ -162,10 +167,7 @@ class _BankCardEditState extends State<BankCardEdit> {
                 children: [
                   Text(
                     "设置默认银行卡",
-                    style: TextStyle(
-                        fontSize: 16,
-                        color: DSColors.black3,
-                        fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 15, color: DSColors.black3),
                   ),
                   Obx(() {
                     return CupertinoSwitch(
@@ -246,9 +248,10 @@ class _BankCardEditState extends State<BankCardEdit> {
       Color? color}) {
     return Container(
       height: 48,
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.only(left: 12),
+      margin: const EdgeInsets.only(right: 12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+        border: Border(bottom: BorderSide(color: DSColors.borderColor)),
         color: DSColors.white,
       ),
       child: Row(
@@ -257,10 +260,7 @@ class _BankCardEditState extends State<BankCardEdit> {
             width: 88,
             child: Text(
               title,
-              style: TextStyle(
-                  fontSize: 16,
-                  color: DSColors.black3,
-                  fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 15, color: DSColors.black3),
             ),
           ),
           Expanded(
@@ -270,7 +270,7 @@ class _BankCardEditState extends State<BankCardEdit> {
                   isDense: true,
                   border: InputBorder.none,
                   hintText: hint,
-                  hintStyle: TextStyle(fontSize: 16, color: DSColors.black9),
+                  hintStyle: TextStyle(fontSize: 15, color: DSColors.black9),
                   contentPadding: EdgeInsets.zero),
             ),
           ),
@@ -285,10 +285,32 @@ class _BankCardEditState extends State<BankCardEdit> {
   }
 
   /// 银行卡扫描
-  void cardNoScan() {}
+  Future<void> cardNoScan() async {
+    AliyunController().pickerFile(
+        context: context,
+        max: 1,
+        pickBack: (urls) {
+          if (urls.isNotEmpty) {
+            controller.getScanBankcard(url: urls[0]).then((value) {
+              cardNo.text = value["number"].toString();
+            });
+          }
+        });
+  }
 
   /// 身份证扫描
-  void idScan() {}
+  void idScan() {
+    AliyunController().pickerFile(
+        context: context,
+        max: 1,
+        pickBack: (urls) {
+          if (urls.isNotEmpty) {
+            profitController.getIdMsgByImage(urls[0], 0).then((value) {
+              id.text = value?.num ?? "";
+            });
+          }
+        });
+  }
 
   /// 操作
   void action() {
@@ -318,7 +340,7 @@ class _BankCardEditState extends State<BankCardEdit> {
   void showPassword() {
     PaymentPassword.show(
         message: "绑定银行卡",
-        result: (value) {
+        result: (value, pin) {
           if (value) {
             submit();
           }
