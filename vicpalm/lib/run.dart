@@ -1,17 +1,14 @@
-import 'package:fl_umeng/fl_umeng.dart';
+import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:fluwx/fluwx.dart' as fluwx;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
-import 'package:fluwx/fluwx.dart' as fluwx;
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 
 import 'constants/app_config.dart';
-
 import 'widgets/screen_adapter/screen_adapter.dart';
 
 /// app入口
@@ -24,15 +21,6 @@ Future<void> run() async {
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
-
-  /// TODO: 注册友盟
-  if (kReleaseMode) {
-    initWithUM(
-      androidAppKey: '60bbafb24d0228352bbd14f0',
-      iosAppKey: '60bbaf1b799cce47f936317c',
-      channel: 'main',
-    );
-  }
 
   try {
     String cryptKey = 'weclubbing_storage';

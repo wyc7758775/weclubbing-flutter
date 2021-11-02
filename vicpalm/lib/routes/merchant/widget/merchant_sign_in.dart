@@ -25,20 +25,20 @@ class MerchantSignIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        height: 55,
+        height: 60,
         margin: const EdgeInsets.only(left: 12, right: 12, top: 10),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(10)),
             color: DSColors.white),
         child: Obx(() {
-          if (signIn.value) {
+          if (!signIn.value) {
             return Row(
               children: [
-                Icon(
-                  Icons.today_outlined,
-                  color: DSColors.black9,
-                  size: 30,
+                Image.asset(
+                  "assets/images/merchant/icon_Signin_calendar.png",
+                  width: 28,
+                  height: 28,
                 ),
                 const SizedBox(
                   width: 8,
@@ -57,7 +57,7 @@ class MerchantSignIn extends StatelessWidget {
                       color: DSColors.black9),
                   child: Center(
                     child: Text(
-                      "签到",
+                      "已签到",
                       style: TextStyle(fontSize: 12, color: DSColors.white),
                     ),
                   ),
@@ -67,10 +67,10 @@ class MerchantSignIn extends StatelessWidget {
           } else {
             return Row(
               children: [
-                Icon(
-                  Icons.today_outlined,
-                  color: DSColors.primaryColor,
-                  size: 30,
+                Image.asset(
+                  "assets/images/merchant/icon_Signin_calendar.png",
+                  width: 28,
+                  height: 28,
                 ),
                 const SizedBox(
                   width: 8,
@@ -78,7 +78,7 @@ class MerchantSignIn extends StatelessWidget {
                 Expanded(
                     child: Text(
                   "签到领积分",
-                  style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
+                  style: TextStyle(fontSize: 15, color: DSColors.primaryColor),
                 )),
                 DSTouchable(
                     onPress: () {
@@ -86,12 +86,14 @@ class MerchantSignIn extends StatelessWidget {
                           .merchantSignIn(
                               merchantCode: merchantInfo.merchant?.code ?? "")
                           .then((value) {
-                        signIn(value);
+                        if (value) {
+                          signIn(false);
+                        }
                       });
                     },
                     child: Container(
-                      width: 65,
-                      height: 30,
+                      width: 50,
+                      height: 28,
                       decoration: BoxDecoration(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(17.5)),
@@ -99,7 +101,7 @@ class MerchantSignIn extends StatelessWidget {
                       child: Center(
                         child: DSText(
                           data: "签到",
-                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                          style: TextStyle(fontSize: 12, color: DSColors.white),
                         ),
                       ),
                     ))

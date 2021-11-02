@@ -107,6 +107,9 @@ userInfoResponseDataFromJson(UserInfoResponseData data, Map<String, dynamic> jso
 	if (json['name'] != null) {
 		data.name = json['name'].toString();
 	}
+	if (json['unionid'] != null) {
+		data.unionid = json['unionid'].toString();
+	}
 	if (json['locationAddr'] != null) {
 		data.locationAddr = json['locationAddr'].toString();
 	}
@@ -230,6 +233,7 @@ Map<String, dynamic> userInfoResponseDataToJson(UserInfoResponseData entity) {
 	data['phone'] = entity.phone;
 	data['creditS'] = entity.creditS;
 	data['name'] = entity.name;
+	data['unionid'] = entity.unionid;
 	data['locationAddr'] = entity.locationAddr;
 	data['merchantTagCode'] = entity.merchantTagCode;
 	data['status'] = entity.status;

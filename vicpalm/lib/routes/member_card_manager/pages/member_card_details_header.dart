@@ -57,7 +57,8 @@ class MemberCardDetailsHeader extends StatelessWidget {
                               Container(
                                 constraints:BoxConstraints(maxWidth: MediaQuery.of(context).size.width-24-24-48-10-40),
                                 child: DSText(data: (model!=null&&model.name!=null)?model.name.toString():"",overflow:TextOverflow.clip,maxLines: 3,style: TextStyle(
-                                  color: Color(0xffffffff), //设置字体颜色
+                                  color: model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff333333):model.remarks=="black"?Color(0xffffffff):Color(0xffffff), //设置字体颜色
+                                   //设置字体颜色
                                   fontSize: 12, //设置字体大小
                                 )),
                               ),
@@ -85,18 +86,56 @@ class MemberCardDetailsHeader extends StatelessWidget {
 
                           Stack(children: [
                             Row(children: [
-                              Container(color: Colors.white.withAlpha(100),height: 2,width: 128*0.8,),
+
+
+    // percent = Math.floor(percent * 100) / 100
+    // if (percent > 1) {
+    // percent = 1;
+    // }
+    // percent *= 10
+
+                              (model!=null&&model.growthValue!=null&&model.vipLevelInfo!=null&&model.vipLevelInfo!.initVal!=null&&model.vipLevelInfo!=null&&model.vipLevelInfo!.finalVal!=null)?
+                              Container(color: (model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff) //设置字体颜色
+                                  //设置字体颜色
+                                  ).withAlpha(100),height: 2,width: 128*(((model.growthValue! - (model.vipLevelInfo!.initVal as int)) / ((model.vipLevelInfo!.finalVal as int) - (model.vipLevelInfo!.initVal as int))*100/100)>=1?1:((model.growthValue! - (model.vipLevelInfo!.initVal as int)) / ((model.vipLevelInfo!.finalVal as int) - (model.vipLevelInfo!.initVal as int))*100/100)),):SizedBox(),
                               ClipRRect(borderRadius: BorderRadius.circular(1.5),child: Container(color: Colors.white.withAlpha(100),height: 3,width: 3,)),
                             ],),
-                            Container(color: Colors.white.withAlpha(30),height: 2,width: 128+2,),
+                            Container(color: (model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff) //设置字体颜色
+                                //设置字体颜色
+                                ).withAlpha(30),height: 2,width: 128+2,),
                           ],),
 
 
+                          Row(children: [
+                            DSText(data: (model!=null&&model.nextVipLevelInfo!=null)?"升级VIP"+model.nextVipLevelInfo!.serialNum.toString()+"还需":"升级VIP还需",overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
+                              color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                              //设置字体颜色
 
-                          DSText(data: (model!=null&&model.tips!=null)?model.tips:"",overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
-                            color: Color(0xffffffff), //设置字体颜色
-                            fontSize: 11, //设置字体大小
-                          ))
+                              fontSize: 11, //设置字体大小
+                            )),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Container(
+                                color:(model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff) //设置字体颜色
+                                    //设置字体颜色
+                                 ).withAlpha(30) ,
+                                alignment: Alignment.center,
+                                child: DSText(data: (model!=null&&model.growthValue!=null&&model.nextVipLevelInfo!=null&&model.nextVipLevelInfo!.initVal!=null)?(model.nextVipLevelInfo!.initVal! - (model.growthValue as int)).toString():"",overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
+                                  color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                                  //设置字体颜色
+                                  fontSize: 11, //设置字体大小
+                                )),
+                              ),
+                            ),
+                            DSText(data:"成长值",overflow:TextOverflow.clip,maxLines: 5,style: TextStyle(
+                              color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                              //设置字体颜色
+                              fontSize: 11, //设置字体大小
+                            ))
+
+
+    ],),
+
                         ],)
 
                       ,
@@ -126,7 +165,8 @@ class MemberCardDetailsHeader extends StatelessWidget {
                       Container(
                         width: 1,
                         height: 48,
-                        color: Colors.white,
+                        color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                        //设置字体颜色
                       ),
                       // Obx((){return
                       buildItem(context, model!=null&&model.growthValue!=null?model.growthValue as int:0, "成长值"),
@@ -134,7 +174,9 @@ class MemberCardDetailsHeader extends StatelessWidget {
                       Container(
                         width: 1,
                         height: 48,
-                        color: Colors.white,
+                        color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                        //设置字体颜色
+
                       ),
                       // Obx((){return
                       // buildItem(context, model!=null&&model.growthValue!=null?model.growthValue as int:0, "成长值"),
@@ -177,7 +219,8 @@ class MemberCardDetailsHeader extends StatelessWidget {
                   alignment: Alignment.center,
                   constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-12*4-2)/3,minWidth: (MediaQuery.of(context).size.width-12*4-2)/3,maxHeight: 35),
                   child: DSText(data: value.toString(),overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
-                    color: Color(0xffffffff), //设置字体颜色
+                    color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                    //设置字体颜色
                     fontSize: 16, //设置字体大小
                   )),
                 ),
@@ -185,7 +228,8 @@ class MemberCardDetailsHeader extends StatelessWidget {
                   alignment: Alignment.center,
                   constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-12*4-2)/3,minWidth: (MediaQuery.of(context).size.width-12*4-2)/3,maxHeight: 20),
                   child: DSText(data: title,overflow:TextOverflow.clip,maxLines: 1,style: TextStyle(
-                    color: Color(0xffffffff), //设置字体颜色
+                    color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffEDDBB9):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                    //设置字体颜色
                     fontSize: 12, //设置字体大小
                   )),
                 )

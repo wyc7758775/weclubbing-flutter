@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
@@ -80,8 +82,8 @@ class MerchantHeader extends StatelessWidget {
               },
               child: Container(
                 margin: const EdgeInsets.only(left: 12, right: 30),
-                width: 30,
-                height: 30,
+                width: 32,
+                height: 32,
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(50)),
                     color: opacity == 1
@@ -98,36 +100,78 @@ class MerchantHeader extends StatelessWidget {
               getTabBar(context),
             Row(
               children: [
-                DSTouchable(
-                  onPress: () {},
-                  child: Container(
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(50)),
-                        color: opacity == 1
-                            ? DSColors.white
-                            : DSColors.black.withOpacity(0.5)),
-                    child: Center(
-                      child: DSIcon(
-                        icon: Icons.star_border,
-                        size: 20,
-                        color: opacity == 1
-                            ? (helper.isFavorites.value
-                                ? DSColors.yellow_600
-                                : DSColors.black)
-                            : (helper.isFavorites.value
-                                ? DSColors.yellow_600
-                                : DSColors.white),
+                if (merchantInfo.merchant?.template?.templateCode == "estate")
+                  DSTouchable(
+                    onPress: () {
+                      controller
+                          .collectionMerchant(
+                              merchantCode: merchantInfo.merchant?.code ?? "",
+                              collection: !helper.isFavorites.value)
+                          .then((value) {
+                        if (value) {
+                          helper.isFavorites(!helper.isFavorites.value);
+                        }
+                      });
+                    },
+                    child: Container(
+                      width: 30,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(50)),
+                          color: opacity == 1
+                              ? DSColors.white
+                              : DSColors.black.withOpacity(0.5)),
+                      child: Center(
+                        child: Obx(() {
+                          return DSIcon(
+                            icon: helper.isFavorites.value
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            size: 20,
+                            color: opacity == 1
+                                ? (helper.isFavorites.value
+                                    ? DSColors.yellow_600
+                                    : DSColors.black)
+                                : (helper.isFavorites.value
+                                    ? DSColors.yellow_600
+                                    : DSColors.white),
+                          );
+                        }),
+                      ),
+                    ),
+                  )
+                else
+                  DSTouchable(
+                    onPress: () {
+                      Get.toNamed<dynamic>(GoodsPageKeys.shoppingCartPage);
+                    },
+                    child: DSBadge(
+                      content: Get.find<ShoppingCartController>().count,
+                      child: Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(50)),
+                            color: opacity == 1
+                                ? DSColors.white
+                                : DSColors.black.withOpacity(0.5)),
+                        child: Center(
+                          child: DSIcon(
+                            icon: Iconfont.iconShoppingCart,
+                            size: 20,
+                            color:
+                                opacity == 1 ? DSColors.black : DSColors.white,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
                 Container(
                   margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 30,
-                  height: 30,
+                  width: 32,
+                  height: 32,
                   decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(50)),
                       color: opacity == 1
@@ -423,33 +467,6 @@ class MerchantHeader extends StatelessWidget {
               ],
             ),
           ),
-          if (merchantInfo.merchant?.isLive == 1)
-            SizedBox(
-              height: 50,
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.video_call,
-                    size: 30,
-                    color: DSColors.primaryColor,
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  Expanded(
-                      child: Text(
-                    "我正在直播中，快来看看吧",
-                    style:
-                        TextStyle(color: DSColors.primaryColor, fontSize: 12),
-                  )),
-                  Icon(
-                    Icons.equalizer,
-                    color: DSColors.primaryColor,
-                    size: 20,
-                  ),
-                ],
-              ),
-            )
         ],
       ),
     );

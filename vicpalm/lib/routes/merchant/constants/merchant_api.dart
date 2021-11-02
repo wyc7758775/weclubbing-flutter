@@ -50,5 +50,5 @@ class MerchantApi {
       '/cloud/vip/system/vip/system/signInCheckStatus';
 
   /// 用户在商家首页签到
-  static const String signIn = '/cloud/vip/system/vip/system/signInCheckStatus';
+  static const String signIn = '/cloud/vip/system/vip/system/signIn';
 }

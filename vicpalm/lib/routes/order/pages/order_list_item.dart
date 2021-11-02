@@ -58,7 +58,8 @@ class OrderItem extends StatelessWidget {
             dueTime: order.dueTime,
             onshelfStoreCode: order.onshelfStoreCode,
             merchantCode: _userController.userInfo.merchantCode,
-            storeCode: order.storeCode)['tagText']
+            storeCode: order.storeCode,
+            trackingNumberExist: order.trackingNumberExist)['tagText']
         .toString();
 
     return SizedBox(

@@ -24,8 +24,11 @@ class UserController extends GetxController with UserService {
   @override
   void onInit() {
     super.onInit();
-    if (_signController.isSignIn && userInfo.id != null) {
-      // _currentMercChantInfo(userInfo.merchants?[0]);
+    if (_signController.isSignIn &&
+        userInfo.id != null &&
+        userInfo.merchants != null &&
+        userInfo.merchants!.isNotEmpty) {
+      _currentMercChantInfo(userInfo.merchants?[0]);
       // getCheckInSt(
       //     checkInET: userInfo.merchants?[0].checkInET,
       //     CheckInSt: userInfo.merchants?[0].checkInST);
@@ -60,7 +63,7 @@ class UserController extends GetxController with UserService {
   /// 设置是否企业
   set isMerchantMode(bool value) => _isMerchantMode(value);
 
-  /// 设置是否企业监听器
+  /// 设置是否是企业监听器
   Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
     return ever(_isMerchantMode, callback);
   }
@@ -165,7 +168,7 @@ class UserController extends GetxController with UserService {
 
   /// 初始化企业切换的坐标点
   void initScrollController() {
-    if (_keyBySwitchMerchant.value.currentContext?.findRenderObject() != null) {
+    if (_keyBySwitchMerchant.value.currentContext!.findRenderObject() != null) {
       final RenderBox renderBox = _keyBySwitchMerchant.value.currentContext!
           .findRenderObject() as RenderBox;
       _switchMerchantDy(renderBox.localToGlobal(Offset.zero).dy);
@@ -276,11 +279,14 @@ class UserController extends GetxController with UserService {
   Future<void> getOverviewByMerchantCodeInUser() async {
     try {
       String? userId;
+      String merchantCode =
+          _currentMercChantInfo.value.code ?? userInfo.merchantCode.toString();
       if (_currentMercChantInfo.value.role == 'clerk_manager' ||
           _currentMercChantInfo.value.role == 'clerk_normal') {
         userId = userInfo.id;
       }
-      final _result = await getOverviewByMerchantCode(userId: userId ?? '');
+      final _result = await getOverviewByMerchantCode(
+          userId: userId, merchantCode: merchantCode);
 
       _overviewData(_result);
       _customerDataInOverview(_result!.sumCustomercount.toString());

@@ -93,8 +93,12 @@ import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_mercha
 import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_merchant_tag_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_mangaement_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/agreement_mangaement_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/agreement_management_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_person_sign_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/esign_person_sign_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_store_sign_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/esign_store_sign_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/event_types_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
@@ -572,21 +576,17 @@ class JsonConvert<T> {
       case DynamicNewsTypeModelEntity:
         return dynamicNewsTypeModelEntityFromJson(
             data as DynamicNewsTypeModelEntity, json) as T;
-      case AgreementMangaementEntity:
-        return agreementMangaementEntityFromJson(
-            data as AgreementMangaementEntity, json) as T;
-      case AgreementMangaementSignList:
-        return agreementMangaementSignListFromJson(
-            data as AgreementMangaementSignList, json) as T;
-      case AgreementMangaementRegionAgentList:
-        return agreementMangaementRegionAgentListFromJson(
-            data as AgreementMangaementRegionAgentList, json) as T;
-      case AgreementMangaementPromoteList:
-        return agreementMangaementPromoteListFromJson(
-            data as AgreementMangaementPromoteList, json) as T;
-      case AgreementMangaementCheckinList:
-        return agreementMangaementCheckinListFromJson(
-            data as AgreementMangaementCheckinList, json) as T;
+      case AgreementManagementEntity:
+        return agreementManagementEntityFromJson(
+            data as AgreementManagementEntity, json) as T;
+      case AgreementListItem:
+        return agreementListItemFromJson(data as AgreementListItem, json) as T;
+      case EsignSignInfoEntity:
+        return esignSignInfoEntityFromJson(data as EsignSignInfoEntity, json)
+            as T;
+      case EsignStoreSignInfoEntity:
+        return esignStoreSignInfoEntityFromJson(
+            data as EsignStoreSignInfoEntity, json) as T;
       case EventTypesEntity:
         return eventTypesEntityFromJson(data as EventTypesEntity, json) as T;
       case EventTypesTypeList:
@@ -1942,21 +1942,15 @@ class JsonConvert<T> {
       case DynamicNewsTypeModelEntity:
         return dynamicNewsTypeModelEntityToJson(
             data as DynamicNewsTypeModelEntity);
-      case AgreementMangaementEntity:
-        return agreementMangaementEntityToJson(
-            data as AgreementMangaementEntity);
-      case AgreementMangaementSignList:
-        return agreementMangaementSignListToJson(
-            data as AgreementMangaementSignList);
-      case AgreementMangaementRegionAgentList:
-        return agreementMangaementRegionAgentListToJson(
-            data as AgreementMangaementRegionAgentList);
-      case AgreementMangaementPromoteList:
-        return agreementMangaementPromoteListToJson(
-            data as AgreementMangaementPromoteList);
-      case AgreementMangaementCheckinList:
-        return agreementMangaementCheckinListToJson(
-            data as AgreementMangaementCheckinList);
+      case AgreementManagementEntity:
+        return agreementManagementEntityToJson(
+            data as AgreementManagementEntity);
+      case AgreementListItem:
+        return agreementListItemToJson(data as AgreementListItem);
+      case EsignSignInfoEntity:
+        return esignSignInfoEntityToJson(data as EsignSignInfoEntity);
+      case EsignStoreSignInfoEntity:
+        return esignStoreSignInfoEntityToJson(data as EsignStoreSignInfoEntity);
       case EventTypesEntity:
         return eventTypesEntityToJson(data as EventTypesEntity);
       case EventTypesTypeList:
@@ -3210,20 +3204,17 @@ class JsonConvert<T> {
     if (type == (DynamicNewsTypeModelEntity).toString()) {
       return DynamicNewsTypeModelEntity().fromJson(json);
     }
-    if (type == (AgreementMangaementEntity).toString()) {
-      return AgreementMangaementEntity().fromJson(json);
+    if (type == (AgreementManagementEntity).toString()) {
+      return AgreementManagementEntity().fromJson(json);
     }
-    if (type == (AgreementMangaementSignList).toString()) {
-      return AgreementMangaementSignList().fromJson(json);
+    if (type == (AgreementListItem).toString()) {
+      return AgreementListItem().fromJson(json);
     }
-    if (type == (AgreementMangaementRegionAgentList).toString()) {
-      return AgreementMangaementRegionAgentList().fromJson(json);
+    if (type == (EsignSignInfoEntity).toString()) {
+      return EsignSignInfoEntity().fromJson(json);
     }
-    if (type == (AgreementMangaementPromoteList).toString()) {
-      return AgreementMangaementPromoteList().fromJson(json);
-    }
-    if (type == (AgreementMangaementCheckinList).toString()) {
-      return AgreementMangaementCheckinList().fromJson(json);
+    if (type == (EsignStoreSignInfoEntity).toString()) {
+      return EsignStoreSignInfoEntity().fromJson(json);
     }
     if (type == (EventTypesEntity).toString()) {
       return EventTypesEntity().fromJson(json);
@@ -4943,34 +4934,26 @@ class JsonConvert<T> {
               (e) => DynamicNewsTypeModelEntity().fromJson(e))
           .toList() as M;
     }
-    if (<AgreementMangaementEntity>[] is M) {
+    if (<AgreementManagementEntity>[] is M) {
       return data
-          .map<AgreementMangaementEntity>(
-              (e) => AgreementMangaementEntity().fromJson(e))
+          .map<AgreementManagementEntity>(
+              (e) => AgreementManagementEntity().fromJson(e))
           .toList() as M;
     }
-    if (<AgreementMangaementSignList>[] is M) {
+    if (<AgreementListItem>[] is M) {
       return data
-          .map<AgreementMangaementSignList>(
-              (e) => AgreementMangaementSignList().fromJson(e))
+          .map<AgreementListItem>((e) => AgreementListItem().fromJson(e))
           .toList() as M;
     }
-    if (<AgreementMangaementRegionAgentList>[] is M) {
+    if (<EsignSignInfoEntity>[] is M) {
       return data
-          .map<AgreementMangaementRegionAgentList>(
-              (e) => AgreementMangaementRegionAgentList().fromJson(e))
+          .map<EsignSignInfoEntity>((e) => EsignSignInfoEntity().fromJson(e))
           .toList() as M;
     }
-    if (<AgreementMangaementPromoteList>[] is M) {
+    if (<EsignStoreSignInfoEntity>[] is M) {
       return data
-          .map<AgreementMangaementPromoteList>(
-              (e) => AgreementMangaementPromoteList().fromJson(e))
-          .toList() as M;
-    }
-    if (<AgreementMangaementCheckinList>[] is M) {
-      return data
-          .map<AgreementMangaementCheckinList>(
-              (e) => AgreementMangaementCheckinList().fromJson(e))
+          .map<EsignStoreSignInfoEntity>(
+              (e) => EsignStoreSignInfoEntity().fromJson(e))
           .toList() as M;
     }
     if (<EventTypesEntity>[] is M) {

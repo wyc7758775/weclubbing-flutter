@@ -176,14 +176,8 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
   @override
   Widget build(BuildContext context) {
     const physics = PageScrollPhysics();
-    final _w = MediaQuery
-        .of(context)
-        .size
-        .width;
-    final _h = MediaQuery
-        .of(context)
-        .size
-        .height;
+    final _w = MediaQuery.of(context).size.width;
+    final _h = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: Colors.black,
       body: NotificationListener(
@@ -192,10 +186,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
               notification is ScrollUpdateNotification) {
             final PageMetrics metrics = notification.metrics as PageMetrics;
             playerY.value = metrics.pixels -
-                currentIndex * MediaQuery
-                    .of(context)
-                    .size
-                    .height;
+                currentIndex * MediaQuery.of(context).size.height;
           } else if (notification is ScrollEndNotification) {
             playerY.value = 0.0;
             PageMetrics metrics = notification.metrics as PageMetrics;

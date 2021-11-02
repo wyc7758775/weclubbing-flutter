@@ -660,7 +660,7 @@ mixin CompanyService {
   Future<bool> signInCheckStatus({required String merchantCode}) async {
     if (_userController.userInfo.code != null) {
       var parameter = {
-        'merchantCode': merchantCode,
+        'storeCode': merchantCode,
         'userCode': _userController.userInfo.code!
       };
       try {
@@ -696,7 +696,7 @@ mixin CompanyService {
         final _result = await ApiClient().getResult<dynamic>(
             path: MerchantApi.signIn,
             query: <String, String>{
-              'merchantCode': merchantCode,
+              'storeCode': merchantCode,
               'userCode': _userController.userInfo.code!
             });
         return _result;

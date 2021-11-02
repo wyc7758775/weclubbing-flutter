@@ -284,10 +284,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                     onPress: () {
                       if (widget.delBack != null) {
                         widget.delBack!(
-                            index: i,
-                            path: widget.type == WidgetType.loc
-                                ? item.path!
-                                : item.url!);
+                            index: i, path: item.url ?? item.path ?? "");
                       }
                       fileList.remove(item);
                       if (item.uploadId != null) {
