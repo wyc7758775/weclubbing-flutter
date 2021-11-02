@@ -247,12 +247,13 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
     idNo.text = controller.userIdState.value.url ?? "";
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.only(left: 12),
       margin: const EdgeInsets.only(top: 12, bottom: 25),
       color: DSColors.white,
       child: Column(
         children: [
-          SizedBox(
+          Container(
+            padding: const EdgeInsets.only(right: 12),
             height: 48,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -260,9 +261,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 Text(
                   "证件识别结果",
                   style: TextStyle(
-                      color: DSColors.black3,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold),
+                    color: DSColors.black3,
+                    fontSize: 15,
+                  ),
                 ),
                 Text(
                   "如识别不准确，请手动修改",
@@ -273,36 +274,36 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
           ),
           Container(
             height: 45,
+            padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
             ),
             child: getKeyInput("姓名", "您的真实姓名", name),
           ),
           Container(
               height: 45,
+              padding: const EdgeInsets.only(right: 12),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
                     "证件类型",
-                    style: TextStyle(
-                        color: DSColors.black3,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16),
+                    style: TextStyle(color: DSColors.black3, fontSize: 15),
                   ),
                   Text(
                     "身份证",
-                    style: TextStyle(color: DSColors.black6, fontSize: 16),
+                    style: TextStyle(color: DSColors.black6, fontSize: 15),
                   ),
                 ],
               )),
           Container(
             height: 45,
+            padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
             ),
             child: getKeyInput(
               "证件号码",
@@ -346,15 +347,20 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             },
             child: Container(
                 height: 45,
+                padding: const EdgeInsets.only(right: 12),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+                  border:
+                      Border(bottom: BorderSide(color: DSColors.borderColor)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "证件有效期",
-                      style: TextStyle(color: DSColors.black3, fontSize: 16),
+                      style: TextStyle(
+                        color: DSColors.black3,
+                        fontSize: 15,
+                      ),
                     ),
                     Expanded(
                       child: Obx(() {
@@ -364,7 +370,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                         return Text(
                           effectiveDate,
                           style:
-                              TextStyle(color: DSColors.black3, fontSize: 16),
+                              TextStyle(color: DSColors.black3, fontSize: 15),
                           textAlign: TextAlign.end,
                         );
                       }),
@@ -389,29 +395,26 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
       height: 45,
       decoration: BoxDecoration(
         border:
-            Border(bottom: BorderSide(width: 0.5, color: DSColors.color_EE)),
+            Border(bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
       ),
       child: Row(
         children: [
           Text(
             title,
-            style: TextStyle(
-                fontSize: 16,
-                color: DSColors.black3,
-                fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 15, color: DSColors.black3),
           ),
           Expanded(
             child: TextField(
               keyboardType: type,
               controller: controller,
               maxLines: 1,
-              style: TextStyle(color: DSColors.black6, fontSize: 16),
+              style: TextStyle(color: DSColors.black6, fontSize: 15),
               textAlign: TextAlign.end,
               decoration: InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
                   hintText: hint,
-                  hintStyle: TextStyle(color: DSColors.black6, fontSize: 16),
+                  hintStyle: TextStyle(color: DSColors.black6, fontSize: 15),
                   contentPadding: EdgeInsets.zero),
             ),
           )

@@ -332,7 +332,7 @@ class WithdrawalItem extends StatelessWidget {
       height: 70,
       margin: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.color_E5))),
+          border: Border(bottom: BorderSide(color: DSColors.borderColor))),
       child: Row(
         children: [
           ClipRRect(
@@ -365,8 +365,8 @@ class WithdrawalItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  DSText(
-                    data: date,
+                  Text(
+                    date,
                     style: TextStyle(color: DSColors.black9, fontSize: 12),
                   ),
                 ],
