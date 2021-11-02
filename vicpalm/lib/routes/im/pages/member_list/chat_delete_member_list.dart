@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_groupslist_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -9,14 +8,16 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
-export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
-@GetXRouteGetPage(name: IMPageKeys.imDeleteMember, binding: IMChatDetailBinding)
+@GetXRouteGetPage(
+    name: IMPageKeys.imDeleteMember, binding: IMChatSettingBinding)
 
 /// 主页聊天标签页
-class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
+class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
   ///
   IMChatDeleteMemberList({Key? key}) : super(key: key);
 

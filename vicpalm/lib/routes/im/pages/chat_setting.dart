@@ -11,8 +11,6 @@ import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.d
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
-@GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatSettingBinding)
-
 /// 跳转设置详情界面路由参数
 class IMChatSettingPageProps {
   /// 构造
@@ -24,10 +22,12 @@ class IMChatSettingPageProps {
   final String id;
 }
 
+@GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatSettingBinding)
+
 /// 主页聊天标签页
-class IMChatSetPage extends GetView<IMChatDetailController> {
+class IMChatSetPage extends GetView<IMChatSettingBinding> {
   ///
-  IMChatSetPage({Key? key}) : super(key: key);
+  // IMChatSetPage({Key? key}) : super(key: key);
 
   /// 表单控制器
   final _settingController = Get.put(IMChatSettingController());
