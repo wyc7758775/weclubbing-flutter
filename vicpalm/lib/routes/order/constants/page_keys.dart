@@ -14,4 +14,7 @@ class OrderPageKeys {
 
   /// 订单物流
   static const String orderLogistics = '/OrderLogistics';
+
+  /// 订单搜索
+  static const String orderSearchList = '/orderSearch';
 }

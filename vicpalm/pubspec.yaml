@@ -132,6 +132,7 @@ flutter:
     - assets/
     - assets/json/
     - assets/images/im/
+    - assets/images/setting/
   fonts:
     - family: Iconfont
       fonts:
