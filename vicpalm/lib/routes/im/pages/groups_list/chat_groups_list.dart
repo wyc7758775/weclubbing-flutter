@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/groupList_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_groupslist_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';

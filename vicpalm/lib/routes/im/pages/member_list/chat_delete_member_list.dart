@@ -1,22 +1,23 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_groupslist_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
-export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
-@GetXRouteGetPage(name: IMPageKeys.imDeleteMember, binding: IMChatDetailBinding)
+@GetXRouteGetPage(
+    name: IMPageKeys.imDeleteMember, binding: IMChatSettingBinding)
 
 /// 主页聊天标签页
-class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
+class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
   ///
   IMChatDeleteMemberList({Key? key}) : super(key: key);
 
@@ -61,7 +62,7 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
     return Column(
       children: <Widget>[
         DSCell(
-          leftIconWidget: _actionsSetting(),
+          leftIconWidget: _selectBox(item),
           titleWidget: _titleContent(item),
           onPress: () => _handlePress(item, index),
         ),
@@ -100,39 +101,40 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
     );
   }
 
-  Widget _actionsSetting() {
+  Widget _selectBox(GetImGroupsListEntityData item) {
+    var imageAsset = 'assets/images/im/im_selector_default.png';
+    if (item.selected) {
+      imageAsset = 'assets/images/im/im_selector.png';
+    }
     return Container(
-      width: 48,
-      height: 48,
+      width: 40,
+      height: 40,
       decoration: BoxDecoration(
-        color: CustomTheme.gray_3,
+        // color: CustomTheme.gray_3,
         borderRadius: BorderRadius.circular(
-          CustomTheme.borderWidthBase * 4,
+          CustomTheme.borderWidthBase * 10,
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          DSImage.network(
-            'assets/images/im/session_chatIcon.png',
-            width: 48,
-            height: 48,
-          ),
-        ],
+      child: DSImage.asset(
+        imageAsset,
+        width: 20,
+        height: 20,
       ),
     );
   }
 
   Widget _titleContent(GetImGroupsListEntityData item) {
     return Padding(
-      padding: const EdgeInsets.only(left: CustomTheme.space8),
+      padding: const EdgeInsets.only(left: 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
+              // _selectBox(),
               _imageLeft(item),
+              const SizedBox(width: 12),
               _getTitle(item),
             ],
           ),
@@ -155,7 +157,10 @@ class IMChatDeleteMemberList extends GetView<IMChatDetailController> {
 
   void _handlePress(GetImGroupsListEntityData item, int index) {
     if (item.id != null) {
-      print(item.name);
+      item.selected != item.selected;
+      // setState(() {
+      //
+      // });
       // Get.toNamed<void>(IMPageKeys.imChatDetail,
       //     arguments: IMChatDetailPageProps(id: item.id!));
     }
