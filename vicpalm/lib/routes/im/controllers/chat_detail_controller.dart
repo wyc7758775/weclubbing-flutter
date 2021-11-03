@@ -9,7 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/widgets/send.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/widgets/text_selection_controls.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_sound/flutter_sound.dart';
+import 'package:flutter_sound_lite/flutter_sound.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:logger/logger.dart' as logger;
 import 'package:path_provider/path_provider.dart';
@@ -275,7 +275,9 @@ class IMChatDetailController extends GetxController
 
   /// 滚动到首条消息
   void scrollToFirst() {
-    scrollController.jumpTo(0);
+    if (scrollController.hasClients) {
+      scrollController.jumpTo(0);
+    }
   }
 
   /// 发送文本消息

@@ -33,6 +33,7 @@ class IMController extends GetxController
   bool get isSignIn =>
       _isSignIn.value &&
       accountAvailable &&
+      EMClient().currentUsername != null &&
       imAuth.userId! == EMClient().currentUsername;
   final _isSignIn = EMClient().isLoginBefore.obs;
 
@@ -157,7 +158,7 @@ class IMController extends GetxController
 
   /// 登录环信
   Future<bool> signInEaseMod() async {
-    if (accountAvailable) {
+    if (!isSignIn) {
       try {
         await EMClient().login(imAuth.userId!, imAuth.password!);
         _isSignIn(EMClient().currentUsername != null);
@@ -180,9 +181,10 @@ class IMController extends GetxController
     _errorCode(0);
     _conversations.assignAll([]);
     clearIMAuthAndInfo();
-    refreshConversations();
     try {
-      return EMClient().logout();
+      final _result = await EMClient().logout();
+      refreshConversations();
+      return _result;
     } catch (error, stackTrace) {
       Logger().debug(
         'signOutEaseMod',
