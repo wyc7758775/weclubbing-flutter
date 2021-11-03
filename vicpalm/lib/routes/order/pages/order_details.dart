@@ -1,49 +1,78 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+import 'order_detail_product.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+
+@GetXRouteGetPage(name: OrderPageKeys.orderDetail, binding: OrderListBinding)
 
 /// 订单详情
 class OrderDetails extends GetView<dynamic> {
+  ///
+  OrderDetails({Key? key}) : super(key: key);
+
+  ///
+  final _orderController = Get.find<OrderController>();
+
+  @override
+  void initState() {}
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-        titleLabel: "订单详情",
-        action: [
-          DSTouchable(
-              child: Icon(
-            Icons.headset_mic_outlined,
-            size: 35,
-            color: DSColors.black3,
-          ))
-        ],
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: _refresh,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        getOrderState(),
-                        getConsignee(),
-                        getLogistics(),
-                        getGoodsList(),
-                        getOrderMessage(),
-                      ],
-                    ),
-                  ),
+      titleLabel: "订单详情",
+      action: [
+        DSTouchable(
+            child: Icon(
+          Icons.headset_mic_outlined,
+          size: 25,
+          color: DSColors.black3,
+        ))
+      ],
+      body: DSLoader(request: () async {
+        await _orderController.getOrderInfo(Get.parameters['code'].toString());
+        return const DSLoaderEvent.done();
+      }, builder: (BuildContext context) {
+        return _buildContainer();
+      }),
+    );
+  }
+
+  Widget _buildContainer() {
+    return SafeArea(
+      child: Column(
+        children: [
+          Expanded(
+            child: RefreshIndicator(
+              onRefresh: _refresh,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    getOrderState(),
+                    getConsignee(),
+                    getLogistics(),
+                    getGoodsList(),
+                    getOrderMessage(),
+                  ],
                 ),
               ),
-              getAction(),
-            ],
+            ),
           ),
-        ));
+          getAction(),
+        ],
+      ),
+    );
   }
 
   Future<void> _refresh() async {
@@ -241,235 +270,8 @@ class OrderDetails extends GetView<dynamic> {
 
   /// 商品信息
   Widget getGoodsList() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(10)),
-        color: DSColors.white,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 50,
-            child: Row(
-              children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  child: Image.network(
-                    "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                    width: 20,
-                    height: 20,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: DSText(
-                      data: "掌创推荐",
-                      style: TextStyle(fontSize: 15, color: DSColors.black),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.only(bottom: 30),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
-            ),
-            child: IntrinsicHeight(
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    child: Image.network(
-                      "http://n.sinaimg.cn/sinacn20190510s/87/w1080h607/20190510/0017-hwsffzc3790152.jpg",
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Expanded(
-                      child: Container(
-                    margin: const EdgeInsets.only(left: 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                    child: DSText(
-                                  data: "疼讯公司 - 虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币虚拟货币",
-                                  style: TextStyle(
-                                      fontSize: 14, color: DSColors.black3),
-                                  overflow: TextOverflow.ellipsis,
-                                )),
-                                const SizedBox(
-                                  width: 40,
-                                ),
-                                DSText(
-                                  data: "￥18.66",
-                                  style: TextStyle(
-                                      fontSize: 14, color: DSColors.black3),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                DSText(
-                                  data: "20币(个)",
-                                  style: TextStyle(
-                                      fontSize: 14, color: DSColors.black9),
-                                ),
-                                DSText(
-                                  data: "X1",
-                                  style: TextStyle(
-                                      fontSize: 14, color: DSColors.black9),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        Wrap(
-                          spacing: 10,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: 2, horizontal: 4),
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(5)),
-                                color: DSColors.primaryColor.withOpacity(0.2),
-                              ),
-                              child: DSText(
-                                data: "物流商品",
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.primaryColor),
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  vertical: 2, horizontal: 4),
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(5)),
-                                color: DSColors.primaryColor.withOpacity(0.2),
-                              ),
-                              child: DSText(
-                                data: "全民赚佣",
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.primaryColor),
-                              ),
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ))
-                ],
-              ),
-            ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
-            ),
-            height: 105,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "商品总价",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                    DSText(
-                      data: "￥72.00",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "商品运费",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                    DSText(
-                      data: "免邮",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "分享优惠",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                    DSText(
-                      data: "-￥0.00",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          SizedBox(
-            height: 90,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "实付金额",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
-                    ),
-                    DSText(
-                      data: "￥72.00",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
-                    ),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "订单总额",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
-                    ),
-                    DSText(
-                      data: "￥72.00",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
+    return OrderDetailProduct(
+        orderDetailEntity: _orderController.orderInfoEntity);
   }
 
   /// 订单信息
