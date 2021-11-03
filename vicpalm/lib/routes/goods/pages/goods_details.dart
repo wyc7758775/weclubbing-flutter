@@ -517,7 +517,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 提交订单
   void submitOrder() {
     /// 测试提交支付
-    final coupons = discounts.value;
+    final coupons = discounts;
     final vipCoupons = vipDiscount.value;
     const String memo1 = '留言';
 

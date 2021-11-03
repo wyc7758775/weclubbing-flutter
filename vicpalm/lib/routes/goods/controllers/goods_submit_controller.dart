@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
@@ -15,7 +16,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 
 ///提交订单控制器
 class GoodsSubmitController extends GetxController with GoodsSubmitService {
@@ -361,24 +361,24 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
       /// 全民赚佣
       Future.delayed(Duration.zero, () async {
         final oderCode = await rebateEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else if (data.typeCode == 'original') {
       /// 原价商品
       Future.delayed(Duration.zero, () async {
         final oderCode = await originalEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else if (data.typeCode == 'inreward') {
       /// 名片商城
-      if (clerkCode == null || clerkCode == "") {
+      if (clerkCode == "") {
         params['inviteCode'] = _userController.userInfo.code;
       } else {
         params['inviteCode'] = clerkCode;
       }
       Future.delayed(Duration.zero, () async {
         final oderCode = await internalRewardSkuOrderNew(params);
-        checkVipBalance(oderCode, data, vipCoupons, false);
+        checkVipBalance(oderCode, data, vipCoupons, true);
       });
     } else {
       DSToast.show(text: '该商品类型不支持购买');
@@ -404,17 +404,20 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
         PaymentPassword.show(
             message: "请输入支付密码",
             result: (value, pin) {
-              if (value) {
+              final String password = pin;
+              if (value && password != "") {
                 final rsaPK = _appController.computedRSAPublicKey;
-                //rsaPK.encrypt(value)
                 _payController.paySubmit(
                     model: ProductRequest(
                       orderCode: orderCode,
                       deductBalance: 1,
+                      password: rsaPK!.encrypt(password) as int,
                       // orderCode: "",
                     ),
                     type: BuyType.product,
                     callBack: (value) {});
+              } else {
+                DSToast.show(text: '密码错误');
               }
             });
       } else {

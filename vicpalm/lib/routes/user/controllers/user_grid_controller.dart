@@ -114,7 +114,7 @@ class UserGripController {
             arguments: getOrderListIndex(e.toString()));
         break;
       case '收货地址':
-        Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
         break;
       case '协议管理':
         Get.toNamed<dynamic>(EsignPageKeys.agreementManagement);
