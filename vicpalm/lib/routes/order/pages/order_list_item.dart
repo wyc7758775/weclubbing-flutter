@@ -311,7 +311,7 @@ class OrderItem extends StatelessWidget {
         trackingNumberExist: order.trackingNumberExist,
         returnAble: orderItems.returnAble,
         damagePrice: orderItems.damagePrice,
-        onshelfStoreCode: order.onshelfStoreCode,
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
     return SizedBox(
       height: 50,
