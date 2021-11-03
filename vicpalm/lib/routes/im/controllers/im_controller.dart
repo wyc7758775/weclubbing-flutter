@@ -32,7 +32,6 @@ class IMController extends GetxController
   /// 环信是否登录
   bool get isSignIn =>
       _isSignIn.value &&
-      accountAvailable &&
       EMClient().currentUsername != null &&
       imAuth.userId! == EMClient().currentUsername;
   final _isSignIn = EMClient().isLoginBefore.obs;
@@ -76,9 +75,8 @@ class IMController extends GetxController
       EMClient().addConnectionListener(this);
       // 收消息监听
       EMClient().chatManager.addListener(this);
-      final _result = await signInEaseMod();
       refreshConversations();
-      return _result;
+      return true;
     } catch (error, stackTrace) {
       Logger().debug(
         'init',
@@ -93,7 +91,7 @@ class IMController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    init();
+    init().then((value) => signInEaseMod());
   }
 
   /// 关闭
@@ -175,9 +173,13 @@ class IMController extends GetxController
   Future<bool> signInEaseMod() async {
     if (!accountAvailable) {
       close();
-      return init();
+      await init();
     }
-    if (accountAvailable && !isSignIn) {
+    if (!accountAvailable) {
+      await signOutEaseMod();
+      return false;
+    }
+    if (!isSignIn) {
       try {
         await EMClient().login(imAuth.userId!, imAuth.password!);
         _isSignIn(EMClient().currentUsername != null);
