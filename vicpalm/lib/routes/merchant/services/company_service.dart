@@ -426,7 +426,7 @@ mixin CompanyService {
     queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyNews>(
-        path: MerchantApi.merchantStatus,
+        path: MerchantApi.newsList,
         query: queryParameters,
       );
       if (_result.isDataValid) {

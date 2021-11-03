@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class AddressController extends GetxController with AddressService {
@@ -65,27 +64,15 @@ class AddressController extends GetxController with AddressService {
     //初始用户地址列表并遍历获取默认地址
     if (_userController.userInfo.id != null) {
       _customerAddressList(await getCustomerAddressList());
-      var tag = 0;
       if (_customerAddressList.isNotEmpty) {
         // ignore: avoid_function_literals_in_foreach_calls
         _customerAddressList.forEach((element) {
           if (element.isDefault == 1) {
-            tag++;
             _customerAddress(element);
             _customerChooseAddress(element);
           }
         });
-        if (tag == 0) {
-          //用户没有默认地址的情况下给定列表第一个
-          _customerAddress(_customerAddressList[0]);
-          _customerChooseAddress(_customerAddressList[0]);
-          tag = 0;
-        }
-      } else {
-        DSToast.show(text: '无收货地址，请先添加');
       }
-    } else {
-      DSToast.show(text: 'ID为空，请先登录');
     }
   }
 
@@ -97,8 +84,6 @@ class AddressController extends GetxController with AddressService {
 
   ///编辑地址
   void toEditAdder(int index) async {
-    // Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
-    //     arguments: _customerAddressList[index]);
     final result = Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
         arguments: _customerAddressList[index]);
     if (await result == 'refresh') {
@@ -106,36 +91,18 @@ class AddressController extends GetxController with AddressService {
     }
   }
 
-  ///添加地址
-  void toAddAdder() {
-    Get.toNamed<dynamic>(
-      AddressPageKeys.addAddressPage,
-    );
-  }
-
   ///刷新客户地址列表
   Future<void> refreshAddress() async {
     List<CustomerAddress> newList = _customerAddressList;
-
     newList = (await getCustomerAddressList());
     _customerAddressList.assignAll(newList);
-    var tag = 0;
     if (_customerAddressList.isNotEmpty) {
       for (var element in _customerAddressList) {
         if (element.isDefault == 1) {
-          tag++;
           _customerAddress(element);
           _customerChooseAddress(element);
         }
       }
-      if (tag == 0) {
-        //用户没有默认地址的情况下给定列表第一个
-        _customerAddress(_customerAddressList[0]);
-        _customerChooseAddress(_customerAddressList[0]);
-        tag = 0;
-      }
-    } else {
-      DSToast.show(text: '无收货地址，请先添加');
     }
   }
 }

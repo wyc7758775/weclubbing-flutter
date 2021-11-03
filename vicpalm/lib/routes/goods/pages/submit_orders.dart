@@ -42,8 +42,7 @@ class SubmitOrder extends StatefulWidget {
 class _SubmitOrderState extends State<SubmitOrder> {
   final _goodsController = Get.find<GoodsInfoController>();
   final _addressController = Get.find<AddressController>();
-  //final _submitController = Get.find<GoodsSubmitController>();
-  final _submitController = Get.put(GoodsSubmitController());
+  final _submitController = Get.find<GoodsSubmitController>();
 
   /// 商品ID
   late String _goodsCode;
@@ -75,6 +74,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 运费模板
   final postageModel = <dynamic, dynamic>{}.obs;
 
+  /// 标签
+  final addressTypeStr = "".obs;
+
   @override
   void initState() {
     super.initState();
@@ -84,6 +86,31 @@ class _SubmitOrderState extends State<SubmitOrder> {
     specMap(Get.arguments["specMap"] as Map<String, Map<String, dynamic>>);
     setChooseSpec();
     _goodsCode = goodsInfo.value.code ?? '';
+
+    if (goodsInfo.value.product?.typeCode != null) {
+      switch (goodsInfo.value.product?.typeCode) {
+        case "service":
+          addressTypeStr("到店商品");
+          break;
+        case "logistics":
+          addressTypeStr("物流商品");
+          if (goodsInfo.value.addressType == "user") {
+            addressTypeStr("物流商品");
+          } else if (goodsInfo.value.addressType == "merchant") {
+            addressTypeStr("到店商品");
+          }
+          break;
+        case "virtual":
+          addressTypeStr("虚拟商品");
+          break;
+        case "deposit":
+          addressTypeStr("定金");
+          break;
+        case "estate":
+          addressTypeStr("定金商品");
+          break;
+      }
+    }
 
     /// 添加对商品池的数据监听，
     _goodsController.addGoodsInfoMapListener(() {
@@ -209,6 +236,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                 const BorderRadius.all(Radius.circular(3))),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Flexible(
                               child: DSText(
