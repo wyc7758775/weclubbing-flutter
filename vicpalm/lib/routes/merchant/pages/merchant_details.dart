@@ -74,7 +74,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   final countParent = 0.obs;
 
   /// 资讯列表页码
-  int pageIndex = 1;
+  int newsPageIndex = 1;
 
   /// 资讯列表控制器
   final easyController = EasyRefreshController();
@@ -92,7 +92,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   final currentIndex = 0.obs;
 
   /// 商品列表页码
-  int page = 1;
+  int goodsPageIndex = 1;
 
   /// 是否显示商品列表
   final showGoodsList = false.obs;
@@ -106,8 +106,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 商品列表
   List<CompanyGoodsList> goodsList = <CompanyGoodsList>[].obs;
 
-  /// 动态分类
-  final typeList = <String>[].obs;
+  // /// 动态分类
+  // final typeList = <String>[].obs;
 
   /// 动态分类索引
   final typeIndex = 0.obs;
@@ -209,8 +209,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 获取商品列表
   void getGoodsListData() {
     controller
-        .getMerchantGoodsList(merchantCode: merchantCode, page: page)
+        .getMerchantGoodsList(merchantCode: merchantCode, page: goodsPageIndex)
         .then((value) {
+      if (goodsPageIndex == 1) {
+        goodsList.clear();
+      }
       if (value.xList.isNotEmpty) {
         goodsList.addAll(value.xList);
       }
@@ -264,11 +267,15 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 资讯
   Future<void> getNewsDataList() async {
-    final value = await controller.getCompanyNewsList(
-        merchantCode: merchantCode,
-        page: pageIndex++,
-        type: typeList.isEmpty ? "all" : typeList[typeIndex.value]);
+    final type = (merchantInfo.value.companyNewsTypes ?? []).isNotEmpty
+        ? merchantInfo.value.companyNewsTypes![typeIndex.value].type ?? ""
+        : "";
 
+    final value = await controller.getCompanyNewsList(
+        merchantCode: merchantCode, page: newsPageIndex, type: type);
+    if (newsPageIndex == 1) {
+      newsDataList.clear();
+    }
     if (value.xList != null) {
       newsDataList.addAll(value.xList!);
       if (newsDataList.length == value.count) {
@@ -538,12 +545,13 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                 child: MerchantPartnerNews(
               merchantInfo: merchantInfo.value,
             )),
+            const SliverToBoxAdapter(child: SizedBox(height: 12)),
             SliverPersistentHeader(
               pinned: true,
               delegate: CustomSliverDelegate(
                 child: getTabBar(context),
-                minHeight: 62,
-                maxHeight: 62,
+                minHeight: 50,
+                maxHeight: 50,
               ),
             ),
             if (showGoodsList.value)
@@ -584,7 +592,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               SliverPersistentHeader(
                   pinned: true,
                   delegate: CustomSliverDelegate(
-                      minHeight: 97, maxHeight: 97, child: getNewsType())),
+                      minHeight: 60, maxHeight: 60, child: getNewsType())),
             if (showNewsList.value)
               SliverToBoxAdapter(
                 child: getMerchantNewsList(),
@@ -602,6 +610,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          /*
           Container(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               margin: const EdgeInsets.only(top: 10),
@@ -612,6 +621,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                     fontSize: 16,
                     color: DSColors.black),
               )),
+          */
           getTypeView(),
         ],
       ),
@@ -644,6 +654,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               child: DSTag(
                 click: () {
                   classIndex.value = index;
+                  goodsPageIndex = 1;
                   getGoodsListData();
                 },
                 title: _goodsType.typeList[index].name ?? "",
@@ -670,6 +681,10 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               child: DSTag(
                 click: () {
                   typeIndex.value = index;
+                  newsPageIndex = 1;
+                  Future.delayed(Duration.zero, () {
+                    getNewsDataList();
+                  });
                 },
                 title: _newsType[index].typeName ?? "",
               ));
@@ -752,7 +767,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.only(

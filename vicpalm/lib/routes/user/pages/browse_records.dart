@@ -45,6 +45,10 @@ class _BrowseRecordsState extends State<BrowseRecords>
         tabController =
             TabController(length: _controller.tabList.length, vsync: this);
 
+        tabController!.addListener(() {
+          _controller.tabIndex = tabController!.index;
+        });
+
         setState(() {});
       });
       // _refresh();
@@ -88,7 +92,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
             },
             child: DSText(
               data: "一键清空",
-              style: TextStyle(fontSize: 12, color: DSColors.black3),
+              style: TextStyle(fontSize: 16, color: DSColors.primaryColor),
             ))
       ],
       titleLabel: "浏览记录",
@@ -230,13 +234,20 @@ class _BrowseRecordsState extends State<BrowseRecords>
 
  */
 
-  Widget getContent() {
+  Widget getListView(int index) {
     return DSList<BrowseRecordsResponseList>.waterfallFlow(
-        listController: _controller.listController,
-        requestNetworkData: _controller.getData,
+        requestNetworkData: (int page) async {
+          final result = await _controller.getBrowseRecord(
+              _controller.tabList[index].code, page.toString());
+
+          return DSListRequestNetworkResult<BrowseRecordsResponseList>(
+            noMore: result.xList == null || result.xList!.isEmpty,
+            data: result.xList,
+          );
+        },
         waterfallFlowCrossAxisCount: 2,
-        waterfallFlowCrossAxisSpacing: 10,
-        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 8,
+        waterfallFlowMainAxisSpacing: 8,
         itemBuilder: (BrowseRecordsResponseList? item, int index) {
           final _goods = item!.orderEvent;
           final _company = _goods?.merchant;
@@ -268,6 +279,18 @@ class _BrowseRecordsState extends State<BrowseRecords>
             ),
           );
         });
+  }
+
+  Widget getContent() {
+    if (tabController == null) {
+      return Container();
+    }
+    return TabBarView(
+        controller: tabController,
+        children: _controller.tabList.asMap().keys.map((i) {
+          return getListView(i);
+        }).toList());
+
     /*
     return Obx(() {
       return EasyRefresh(
@@ -330,9 +353,64 @@ class _BrowseRecordsState extends State<BrowseRecords>
         if (_controller.tabList.isEmpty) {
           return Container();
         }
+
+        List<Widget> list = [];
+
+        for (int i = 0; i < _controller.tabList.length; i++) {
+          final item = _controller.tabList[i];
+          list.add(DSTouchable(
+              onPress: () {
+                _controller.tabIndex = i;
+                tabController!.index = i;
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    item.name ?? "",
+                    style: TextStyle(
+                        fontSize: 15,
+                        color: i == _controller.tabIndex
+                            ? DSColors.primaryColor
+                            : DSColors.black3),
+                  ),
+                  const SizedBox(height: 4),
+                  if (i == _controller.tabIndex)
+                    Container(
+                      width: 20,
+                      height: 3,
+                      color: DSColors.primaryColor,
+                    )
+                ],
+              )));
+        }
+
+        if (_controller.tabList.length > 5) {
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Container(
+              padding: const EdgeInsets.only(left: 12, top: 12, bottom: 12),
+              child: Wrap(
+                spacing: 24,
+                children: list,
+              ),
+            ),
+          );
+        } else {
+          return Container(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: list,
+            ),
+          );
+        }
+
+        /*
         return TabBar(
           controller: tabController,
           labelColor: DSColors.primaryColor,
+          labelStyle: const TextStyle(fontSize: 15),
           unselectedLabelColor: DSColors.black3,
           isScrollable: true,
           indicatorSize: TabBarIndicatorSize.label,
@@ -345,6 +423,8 @@ class _BrowseRecordsState extends State<BrowseRecords>
             );
           }).toList(),
         );
+
+         */
       }),
     );
   }

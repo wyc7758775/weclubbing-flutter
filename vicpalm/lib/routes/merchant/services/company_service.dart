@@ -375,15 +375,15 @@ mixin CompanyService {
   Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
-    var prame = <String, dynamic>{
+    var parame = <String, dynamic>{
       'merchantCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
-    prame.removeWhere((key, dynamic value) => value == null);
+    parame.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage, query: prame);
+          path: MerchantApi.storeHomePage, query: parame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
