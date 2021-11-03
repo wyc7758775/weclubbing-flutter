@@ -40,6 +40,7 @@ class Page1 extends GetView<dynamic> with UserService {
   Map<String, dynamic> dic = Get.parameters;
   @override
   Widget build(BuildContext context) {
+    getDataFromService();
     return Expanded(
       child: Obx(() {
         return EasyRefresh(
@@ -400,15 +401,20 @@ class CouponListPage extends GetView<dynamic> with UserService {
     if (dic["select"] != null && dic["select"] == "true") {
       _couponListController.selectedModelID(dic["id"] as String);
     }
-
+    print(userInfo.id);
     dic["select"] != null && dic["select"] == "true"
+        ? dic["sku"] != null && dic["sku"] == "true"
         ? _couponListController.getcheckPreChangeReturnCouponListAction(
+      userCode: userInfo.code.toString(),
+      storeCode: (dic["storeCode"] as String),
+      price: (dic["price"] as String),
+    ) : _couponListController.getcheckPreChangeReturnCouponListAction(
             userCode: userInfo.code.toString(),
             storeCode: (dic["storeCode"] as String),
             price: (dic["price"] as String),
           )
         :
-        print("object");
+        print(userInfo.id);
     // _couponListController.getCouponListAction(
     //         userCode: userInfo.code.toString(),
     //         //userInfo.code.toString(),
@@ -457,10 +463,17 @@ class CouponListPage extends GetView<dynamic> with UserService {
                             },
                             child: Container(
                               alignment: Alignment.center,
-                              child: Icon(
-                                Icons.delete,
-                                color: Colors.black,
-                              ),
+                              child:
+
+                              Image.asset(
+                                'assets/images/membercard/icon_delete.png',
+                                width: 104,
+                                height: 104,
+                              )
+                              // Icon(
+                              //   Icons.delete,
+                              //   color: Colors.black,
+                              // ),
                             ),
                           );
                   }),
