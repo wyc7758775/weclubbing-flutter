@@ -5,4 +5,8 @@ class IMServicesKeys {
 
   // 企业名片关联列表（添加群成员时用）
   static const imGroupsClerkList = '/im//multiple/groups/clerkPage';
+
+  // 企业名片关联列表（添加群成员时用）
+  static const imbranchNotAll =
+      '/remote/biz/user/merchant/branch/list/all/but/branch/not/all';
 }

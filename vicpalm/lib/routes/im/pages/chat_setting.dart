@@ -25,7 +25,7 @@ class IMChatSettingPageProps {
 @GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatSettingBinding)
 
 /// 主页聊天标签页
-class IMChatSetPage extends GetView<IMChatSettingBinding> {
+class IMChatSetPage extends GetView<IMChatSettingController> {
   ///
   IMChatSetPage({Key? key}) : super(key: key);
 
@@ -162,8 +162,8 @@ class IMChatSetPage extends GetView<IMChatSettingBinding> {
           ),
           text: list[i].nickName,
           onPress: () {
-            // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember);
-            Get.toNamed<dynamic>(IMPageKeys.imAddMember);
+            // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
+            Get.toNamed<dynamic>(IMPageKeys.iMChatSelectedMerchants);
           },
         ),
       );

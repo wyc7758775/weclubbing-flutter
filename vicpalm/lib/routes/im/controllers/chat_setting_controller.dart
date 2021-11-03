@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entit
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_setting.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 
@@ -23,6 +24,9 @@ class IMChatSettingController extends GetxController with IMService {
 
   /// 禁止群成员聊天
   bool get switchBanValue => _switchBanValue.value;
+
+  ///用户控制器
+  final _userController = Get.find<UserController>();
 
   set switchBanValue(bool value) {
     _switchBanValue(value);

@@ -47,12 +47,16 @@ class IMChatAddMemberList extends GetView<GitHubLanguagePage> {
   //   super.dispose();
   // }
 
-  void loadData() async {
+  void loadGroupsClerkData() async {
     originList = _settingController.groupsClerks().map((v) {
       Languages model = Languages.fromJson(v.toJson());
       final String tag = PinyinHelper.getFirstWordPinyin(model.name)
           .substring(0, 1)
           .toUpperCase();
+      model.id = v.id;
+      model.headimg = v.headimg;
+      model.merchantCode = v.merchantCode;
+      model.userId = v.userId;
       print(tag);
       if (RegExp("[A-Z]").hasMatch(tag)) {
         model.tagIndex = tag;
@@ -87,7 +91,7 @@ class IMChatAddMemberList extends GetView<GitHubLanguagePage> {
 
   @override
   Widget build(BuildContext context) {
-    loadData();
+    // loadData();
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '添加成员',
@@ -98,10 +102,6 @@ class IMChatAddMemberList extends GetView<GitHubLanguagePage> {
   }
 
   Widget _getContent(BuildContext context) {
-    // print('_settingController.groupsClerks');
-    // List<GetImMemberClerkInfoEntityDataList> list =
-    //     _settingController.groupsClerks;
-    // print(_settingController.groupsClerks[0].name);
     return SafeArea(
       child: Column(
         children: [

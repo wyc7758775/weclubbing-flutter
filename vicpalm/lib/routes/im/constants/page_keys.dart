@@ -23,4 +23,7 @@ class IMPageKeys {
 
   /// 添加群成员
   static const String imAddMember = '/imAddMember';
+
+  /// 选择企业（添加群成员用）
+  static const String iMChatSelectedMerchants = '/iMChatSelectedMerchants';
 }
