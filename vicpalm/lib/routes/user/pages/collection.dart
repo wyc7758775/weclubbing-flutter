@@ -1,7 +1,9 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -15,6 +17,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'dart:math';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -71,25 +74,16 @@ class _CollectionState extends State<Collection>
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      /*
       action: [
         DSTouchable(
-          child: Container(
-            width: 20,
-            height: 20,
-            color: Colors.red,
-            child: Center(
-              child: Icon(
-                Icons.search,
-                color: DSColors.white,
-                size: 10,
-              ),
+          child: Center(
+            child: Image.asset(
+              "assets/images/icon_search.png",
+              width: 20,
             ),
           ),
         )
       ],
-
-       */
       titleLabel: "我的收藏",
       body: Container(
         padding: EdgeInsets.only(
@@ -340,11 +334,17 @@ class _CollectionItemState extends State<CollectionItem> {
               children: [
                 DSTouchable(
                   onPress: () {
+                    // if (widget.itemInfo.info?.status != 2){
+                    //   return;
+                    // }
                     if (widget.itemInfo.type == 0) {
                       /// 跳转企业
+                      Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                          arguments: widget.itemInfo.storeCode);
                     } else if (widget.itemInfo.type == 1) {
                       /// 跳转商品
-
+                      Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                          parameters: {"code": widget.itemInfo.code ?? ""});
                     } else if (widget.itemInfo.type == 3) {
                       /// 跳转动态
                       Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
@@ -359,11 +359,30 @@ class _CollectionItemState extends State<CollectionItem> {
                           borderRadius: const BorderRadius.all(
                             Radius.circular(6),
                           ),
-                          child: Image.network(
-                            _picture,
-                            width: 72,
-                            height: 72,
-                            fit: BoxFit.cover,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Image.network(
+                                _picture,
+                                width: 72,
+                                height: 72,
+                                fit: BoxFit.cover,
+                              ),
+                              if (widget.itemInfo.info?.status != 2)
+                                Container(
+                                  width: 72,
+                                  height: 72,
+                                  color: DSColors.black.withOpacity(0.3),
+                                  child: Center(
+                                    child: Text(
+                                      "收藏已过期",
+                                      maxLines: 2,
+                                      style: TextStyle(
+                                          color: DSColors.white, fontSize: 13),
+                                    ),
+                                  ),
+                                )
+                            ],
                           ),
                         ),
                       const SizedBox(width: 8),
@@ -375,6 +394,8 @@ class _CollectionItemState extends State<CollectionItem> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                       Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Flexible(
                                             child: Text(
@@ -384,7 +405,11 @@ class _CollectionItemState extends State<CollectionItem> {
                                                   "",
                                               style: TextStyle(
                                                   fontSize: 14,
-                                                  color: DSColors.black),
+                                                  color: widget.itemInfo.info
+                                                              ?.status ==
+                                                          2
+                                                      ? DSColors.black3
+                                                      : DSColors.black9),
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis,
                                             ),
@@ -413,12 +438,16 @@ class _CollectionItemState extends State<CollectionItem> {
                                       const SizedBox(height: 12),
                                       Row(
                                         children: [
-                                          Icon(Icons.fireplace),
+                                          Image.asset(
+                                            "assets/images/icon_fire.png",
+                                            width: 14,
+                                          ),
                                           const SizedBox(
                                             width: 4,
                                           ),
                                           Text(
-                                            "1234",
+                                            (widget.itemInfo.info?.hot ?? 0)
+                                                .toString(),
                                             style: TextStyle(
                                                 fontSize: 14,
                                                 color: DSColors.black6),
@@ -426,12 +455,17 @@ class _CollectionItemState extends State<CollectionItem> {
                                           const SizedBox(
                                             width: 25,
                                           ),
-                                          Icon(Icons.fireplace),
+                                          Image.asset(
+                                            "assets/images/icon_position.png",
+                                            width: 14,
+                                          ),
                                           const SizedBox(
                                             width: 4,
                                           ),
                                           Text(
-                                            "1234m",
+                                            getDistance(
+                                                widget.itemInfo.info?.lat,
+                                                widget.itemInfo.info?.lng),
                                             style: TextStyle(
                                                 fontSize: 14,
                                                 color: DSColors.black6),
@@ -441,102 +475,137 @@ class _CollectionItemState extends State<CollectionItem> {
                                       const SizedBox(height: 4),
                                       Row(
                                         children: [
-                                          Text("本地排名 1",
+                                          Text(
+                                              "本地排名 ${widget.itemInfo.info?.hotRankLocal ?? 0}",
                                               style: TextStyle(
                                                   color: DSColors.black6,
-                                                  fontSize: 14)),
+                                                  fontSize: 12)),
                                           const SizedBox(width: 12),
-                                          Text("行业排名 1",
+                                          Text(
+                                              "行业排名 ${widget.itemInfo.info?.hotRankProvince ?? 0}",
                                               style: TextStyle(
                                                   color: DSColors.black6,
-                                                  fontSize: 14)),
+                                                  fontSize: 12)),
                                           Expanded(child: Container()),
-                                          Icon(Icons.camera),
+                                          if (widget
+                                                  .itemInfo.info?.liveStatus ==
+                                              1)
+                                            DSImage.asset(
+                                              "assets/images/icon_live.png",
+                                              height: 14,
+                                              width: 14,
+                                            ),
                                           const SizedBox(
                                             width: 6,
                                           ),
-                                          Text(
-                                            "直播中…",
-                                            style: TextStyle(
-                                                color: DSColors.primaryColor,
-                                                fontSize: 11),
-                                          )
+                                          if (widget
+                                                  .itemInfo.info?.liveStatus ==
+                                              1)
+                                            Text(
+                                              "直播中…",
+                                              style: TextStyle(
+                                                  color: DSColors.primaryColor,
+                                                  fontSize: 11),
+                                            )
                                         ],
                                       )
                                     ])
                               : widget.itemInfo.type == 1
 
                                   /// 商品
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                widget.itemInfo.info?.eventInfo
-                                                        ?.title ??
-                                                    widget
-                                                        .itemInfo.info?.name ??
-                                                    "",
-                                                style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: DSColors.black),
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
+                                  ? Container(
+                                      constraints:
+                                          const BoxConstraints(minHeight: 72),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Flexible(
+                                                child: Text(
+                                                  widget.itemInfo.info
+                                                          ?.eventInfo?.title ??
+                                                      widget.itemInfo.info
+                                                          ?.name ??
+                                                      "",
+                                                  style: TextStyle(
+                                                      fontSize: 14,
+                                                      color: widget
+                                                                  .itemInfo
+                                                                  .info
+                                                                  ?.status ==
+                                                              2
+                                                          ? DSColors.black3
+                                                          : DSColors.black9),
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
                                               ),
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Text(
-                                                  "￥",
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    color:
-                                                        DSColors.color_FF6300,
+                                            ],
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Row(
+                                                children: [
+                                                  Text(
+                                                    "￥",
+                                                    style: TextStyle(
+                                                      fontSize: 12,
+                                                      color:
+                                                          DSColors.color_FF6300,
+                                                    ),
                                                   ),
-                                                ),
-                                                Text(
-                                                  "1234",
-                                                  style: TextStyle(
-                                                      fontSize: 16,
-                                                      color: DSColors
-                                                          .color_FF6300),
-                                                ),
-                                              ],
-                                            ),
-                                            Container(
-                                              margin: const EdgeInsets.only(
-                                                  left: 8),
-                                              padding:
-                                                  const EdgeInsets.symmetric(
+                                                  Text(
+                                                    (widget.itemInfo.info
+                                                                ?.minPrice ??
+                                                            0)
+                                                        .toString(),
+                                                    style: TextStyle(
+                                                        fontSize: 16,
+                                                        color: DSColors
+                                                            .color_FF6300),
+                                                  ),
+                                                ],
+                                              ),
+                                              if ((widget.itemInfo.info
+                                                          ?.tagName ??
+                                                      "")
+                                                  .isNotEmpty)
+                                                Container(
+                                                  margin: const EdgeInsets.only(
+                                                      left: 8),
+                                                  padding: const EdgeInsets
+                                                          .symmetric(
                                                       horizontal: 6,
                                                       vertical: 2),
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(20),
-                                                color: DSColors.primaryColor
-                                                    .withOpacity(0.2),
-                                              ),
-                                              child: Text(
-                                                widget.itemInfo.info?.tagName ??
-                                                    "",
-                                                style: TextStyle(
-                                                  color: DSColors.primaryColor,
-                                                ),
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ],
+                                                  decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            20),
+                                                    color: DSColors.primaryColor
+                                                        .withOpacity(0.2),
+                                                  ),
+                                                  child: Text(
+                                                    widget.itemInfo.info
+                                                            ?.tagName ??
+                                                        "",
+                                                    style: TextStyle(
+                                                      color:
+                                                          DSColors.primaryColor,
+                                                    ),
+                                                  ),
+                                                )
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     )
                                   : widget.itemInfo.type == 3
 
@@ -546,6 +615,12 @@ class _CollectionItemState extends State<CollectionItem> {
                                               "",
                                           overflow: TextOverflow.ellipsis,
                                           maxLines: 3,
+                                          style: TextStyle(
+                                              color: widget.itemInfo.info
+                                                          ?.status ==
+                                                      2
+                                                  ? DSColors.black3
+                                                  : DSColors.black9),
                                         )
                                       : Container())
                     ],
@@ -775,5 +850,32 @@ class _CollectionItemState extends State<CollectionItem> {
         ],
       ),
     );
+  }
+
+  String getDistance(double? lat1, double? lng1) {
+    /// 单位：米
+    /// def ：地球半径
+
+    if (LocationManager.locationInfo["city"] == null ||
+        (lat1 ?? 0) <= 0 ||
+        (lng1 ?? 0) <= 0) {
+      return "未获取到定位";
+    }
+
+    double lat2 = LocationManager.locationInfo["lat"] as double;
+    double lng2 = LocationManager.locationInfo["lng"] as double;
+    double def = 6378137.0;
+    double radLat1 = _rad(lat1!);
+    double radLat2 = _rad(lat2);
+    double a = radLat1 - radLat2;
+    double b = _rad(lng1!) - _rad(lng2);
+    double s = 2 *
+        asin(sqrt(pow(sin(a / 2), 2) +
+            cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
+    return (s * def).roundToDouble().toString() + "m";
+  }
+
+  double _rad(double d) {
+    return d * pi / 180.0;
   }
 }

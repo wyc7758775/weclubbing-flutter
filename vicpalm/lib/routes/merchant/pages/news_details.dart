@@ -151,7 +151,9 @@ class NewsDetails extends GetView<CompanyController> {
             }
           }
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: DSColors.borderColor))),
+            padding: const EdgeInsets.only(left: 16, right: 16, top: 12),
             child: Stack(
               children: [
                 Container(),
@@ -170,7 +172,7 @@ class NewsDetails extends GetView<CompanyController> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,50 +180,27 @@ class NewsDetails extends GetView<CompanyController> {
                                 Text(
                                   companyName,
                                   style: TextStyle(
-                                      fontSize: 12, color: DSColors.black3),
+                                      fontSize: 15,
+                                      color: DSColors.black3,
+                                      fontWeight: FontWeight.bold),
                                 ),
-                                const SizedBox(height: 2),
                                 Text(
                                   _time,
                                   style: TextStyle(
-                                      fontSize: 12, color: DSColors.black9),
+                                      fontSize: 12, color: DSColors.black6),
                                 ),
                               ],
                             ),
-                          ),
-                          DSTouchable(
-                              onPress: collection,
-                              child: Obx(() {
-                                return Row(
-                                  children: [
-                                    Icon(
-                                        isLike.value
-                                            ? Icons.favorite
-                                            : Icons.favorite_border,
-                                        size: 15,
-                                        color: isLike.value
-                                            ? DSColors.red
-                                            : DSColors.black9),
-                                    const SizedBox(width: 2),
-                                    Text(
-                                      isLike.value ? "已收藏" : "收藏",
-                                      style: TextStyle(
-                                          color: DSColors.black3, fontSize: 12),
-                                    )
-                                  ],
-                                );
-                              }))
+                          )
                         ],
                       ),
-                      const SizedBox(
-                        height: 8,
-                      ),
+                      const SizedBox(height: 12),
                       Text(
                         introduce,
                         style: TextStyle(color: DSColors.black3, fontSize: 14),
                       ),
                       const SizedBox(
-                        height: 4,
+                        height: 12,
                       ),
                       Column(
                         children: fileList.map((map) {
@@ -278,29 +257,45 @@ class NewsDetails extends GetView<CompanyController> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         DSTouchable(
-                            onPress: share,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: DSColors.black.withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
+                            onPress: collection,
+                            child: Obx(() {
+                              return Column(
                                 children: [
-                                  DSIcon(
-                                    icon: Iconfont.iconShareBack,
-                                    color: DSColors.white,
-                                    size: 20,
-                                  ),
+                                  Icon(
+                                      isLike.value
+                                          ? Icons.star
+                                          : Icons.star_border,
+                                      size: 30,
+                                      color: isLike.value
+                                          ? DSColors.yellow_600
+                                          : DSColors.black6),
+                                  const SizedBox(width: 4),
                                   Text(
-                                    " 分享",
+                                    "收藏",
                                     style: TextStyle(
-                                        color: DSColors.white, fontSize: 12),
-                                  ),
+                                        color: DSColors.black6, fontSize: 12),
+                                  )
                                 ],
-                              ),
+                              );
+                            })),
+                        DSTouchable(
+                            onPress: share,
+                            child: Column(
+                              children: [
+                                DSIcon(
+                                  icon: Iconfont.iconShareBack,
+                                  color: DSColors.black6,
+                                  size: 20,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  " 分享",
+                                  style: TextStyle(
+                                      color: DSColors.black6, fontSize: 12),
+                                ),
+                              ],
                             )),
+                        /*
                         DSTouchable(
                             onPress: contact,
                             child: Container(
@@ -325,6 +320,8 @@ class NewsDetails extends GetView<CompanyController> {
                                 ],
                               ),
                             )),
+
+                         */
                       ],
                     ))
               ],

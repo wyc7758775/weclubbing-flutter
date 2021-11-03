@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -181,12 +182,14 @@ class CompanyNewsItem extends StatelessWidget {
                         Expanded(
                           child: Row(
                             children: [
-                              Text(
-                                _companyName,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: DSColors.black,
-                                    fontWeight: FontWeight.bold),
+                              Expanded(
+                                child: Text(
+                                  _companyName,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: DSColors.black,
+                                      fontWeight: FontWeight.bold),
+                                ),
                               ),
                               tag,
                             ],
@@ -417,9 +420,7 @@ class CompanyNewsItem extends StatelessWidget {
                 height: 64,
               ),
             ),
-            const SizedBox(
-              width: 8,
-            ),
+            const SizedBox(width: 8),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -432,23 +433,12 @@ class CompanyNewsItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 1),
-                        decoration: BoxDecoration(
-                          color: DSColors.primaryColor.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          "到店自提",
-                          style: TextStyle(
-                              color: DSColors.primaryColor, fontSize: 11),
-                        ),
-                      )
-                    ],
-                  ),
+                  const SizedBox(height: 2),
+                  TagTypeGoods(
+                      goodsPay: item.typeCode,
+                      addressType: item.addressType,
+                      typeCode: item.product?.typeCode),
+                  const SizedBox(height: 4),
                   Row(
                     children: [
                       Text(

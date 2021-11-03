@@ -520,7 +520,8 @@ mixin CompanyService {
   Future<CompanyNewsList?> getNewsInfo({required String id}) async {
     try {
       final _result = await ApiClient().getResult<CompanyNewsList>(
-          path: MerchantApi.newInfo, query: <String, String>{'newsId': id});
+          path: MerchantApi.newInfo,
+          query: <String, dynamic>{'newsId': id, 'setMerchant': true});
       if (_result.result && _result.data != null) {
         return _result.data!;
       }
