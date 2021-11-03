@@ -199,7 +199,7 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
   /// 标题栏tabBar
   Widget getTabBar(BuildContext context, double opacity) {
     return Obx(() {
-      final List<String> titles = ["商品", "详情", "购买"];
+      final List<String> titles = ["商品", "详情"];
 
       final List<Widget> list = [];
 
@@ -210,14 +210,14 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
           },
           child: Column(
             children: [
-              DSText(
-                data: titles[i],
+              Text(
+                titles[i],
                 style: TextStyle(
-                    fontSize: 18,
-                    color: _goodsController.currentIndex == i
-                        ? DSColors.color_27292B
-                        : DSColors.color_858C96,
-                    fontWeight: FontWeight.bold),
+                  fontSize: 14,
+                  color: _goodsController.currentIndex == i
+                      ? DSColors.color_27292B
+                      : DSColors.color_858C96,
+                ),
               ),
               if (_goodsController.currentIndex == i)
                 Container(
@@ -248,10 +248,10 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
                   width: 24,
                 ),
                 list[1],
-                const SizedBox(
-                  width: 24,
-                ),
-                list[2],
+                // const SizedBox(
+                //   width: 24,
+                // ),
+                // list[2],
               ],
             ),
           ),

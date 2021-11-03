@@ -19,7 +19,7 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   /// tab索引
-  final _tabIndex = 99.obs;
+  final _tabIndex = 0.obs;
 
   /// tab索引
   int get tabIndex => _tabIndex.value;
@@ -31,8 +31,7 @@ class BrowseRecordsController extends GetxController with UserService {
   int get page => _page.value;
 
   ///刷新控制器
-  final DSListController<BrowseRecordsResponseList> listController =
-      DSListController<BrowseRecordsResponseList>();
+  final listController = DSListController<BrowseRecordsResponseList>();
 
   /// 页码
   set page(int value) {
@@ -46,11 +45,6 @@ class BrowseRecordsController extends GetxController with UserService {
   /// tab索引
   set tabIndex(int value) {
     _tabIndex(value);
-    _page(1);
-    // dataList.clear();
-    // getBrowseRecord(tabList[value].code, page.toString());
-    // getData(page);
-    listController.callRefresh();
   }
 
   ///tabList
@@ -127,20 +121,9 @@ class BrowseRecordsController extends GetxController with UserService {
     });
   }
 
-  /// 获取浏览记录
-  Future<DSListRequestNetworkResult<BrowseRecordsResponseList>> getData(
-      int page) async {
-    // final List<BrowseRecordsResponseList> data = [];
-
-    final result = await getUserBrowseRecord(
-        tabIndex == 99 ? "all" : tabList[_tabIndex.value].code!,
-        page.toString());
-
-    // data.addAll(result.xList ?? []);
-
-    return DSListRequestNetworkResult<BrowseRecordsResponseList>(
-      noMore: result.xList == null || result.xList!.isEmpty,
-      data: result.xList,
-    );
+  ///获取全部收藏
+  Future<BrowseRecordsResponseEntity> getBrowseRecord(
+      String? catalog, String pageIndex) async {
+    return await getUserBrowseRecord(catalog ?? "all", pageIndex);
   }
 }

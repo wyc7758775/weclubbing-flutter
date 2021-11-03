@@ -382,7 +382,7 @@ class _MyProfitState extends State<MyProfit> {
       /// 跳转未到账
       Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 1);
     } else if (index == 2) {
-      /// 身份认证
+      /// 银行卡列表
       Get.toNamed<dynamic>(UserPageKeys.bankCardList);
     }
   }
