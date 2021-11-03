@@ -8,11 +8,32 @@ class DSLoaderController with Diagnosticable {
   }
 
   /// 事件流控制器
-  final StreamController<DSLoaderEvent> _stateController =
+  final StreamController<DSLoaderEvent> streamController =
       StreamController<DSLoaderEvent>();
 
   /// 事件流
-  Stream<DSLoaderEvent> get streamEvent => _stateController.stream;
+  Stream<DSLoaderEvent> get streamEvent => streamController.stream;
+
+  /// 最后一次事件
+  DSLoaderEvent lastEvent = const DSLoaderEvent.initState();
+
+  /// 是否初始化
+  bool get isInitState => lastEvent.state == DSLoaderState.initState;
+
+  /// 是否加载中
+  bool get isLoading => lastEvent.state == DSLoaderState.loading;
+
+  /// 是否离线
+  bool get isOffline => lastEvent.state == DSLoaderState.offline;
+
+  /// 是否出错
+  bool get isError => lastEvent.state == DSLoaderState.error;
+
+  /// 是否空
+  bool get isEmpty => lastEvent.state == DSLoaderState.empty;
+
+  /// 是否结束
+  bool get isDone => lastEvent.state == DSLoaderState.done;
 
   /// 初始化事件
   Future<DSLoaderEvent> initState({String? message}) async {
@@ -50,7 +71,7 @@ class DSLoaderController with Diagnosticable {
     String? message,
   }) async {
     final _event = DSLoaderEvent(state: state, message: message);
-    _stateController.add(_event);
+    streamController.add(_event);
     return _event;
   }
 
@@ -58,13 +79,13 @@ class DSLoaderController with Diagnosticable {
   Future<DSLoaderEvent> setEvent({
     required DSLoaderEvent event,
   }) async {
-    _stateController.add(event);
+    streamController.add(event);
     return event;
   }
 
   /// 销毁
   void dispose() {
-    _stateController.close();
+    streamController.close();
   }
 
   @override
@@ -76,14 +97,14 @@ class DSLoaderController with Diagnosticable {
       return false;
     }
     return other is DSLoaderController &&
-        other._stateController == _stateController &&
+        other.streamController == streamController &&
         other.streamEvent == streamEvent;
   }
 
   @override
   int get hashCode {
     return hashValues(
-      _stateController,
+      streamController,
       streamEvent,
     );
   }

@@ -158,7 +158,7 @@ class IMController extends GetxController
 
   /// 登录环信
   Future<bool> signInEaseMod() async {
-    if (!isSignIn) {
+    if (accountAvailable && !isSignIn) {
       try {
         await EMClient().login(imAuth.userId!, imAuth.password!);
         _isSignIn(EMClient().currentUsername != null);

@@ -36,16 +36,12 @@ PODS:
     - AliPlayerSDK_iOS (= 5.4.0)
     - Flutter
     - MJExtension
-  - flutter_ffmpeg/audio-lts (0.4.2):
-    - Flutter
-    - mobile-ffmpeg-audio (= 4.4.LTS)
   - flutter_plugin_record (0.0.1):
     - Flutter
-  - flutter_sound (8.4.1):
+  - flutter_sound_core (8.4.2)
+  - flutter_sound_lite (8.4.2):
     - Flutter
-    - flutter_sound_core (= 8.4.1)
-    - mobile-ffmpeg-audio (= 4.4.LTS)
-  - flutter_sound_core (8.4.1)
+    - flutter_sound_core (= 8.4.2)
   - fluwx (0.0.1):
     - Flutter
     - WechatOpenSDK_Fuck (~> 1.9.2)
@@ -78,7 +74,6 @@ PODS:
     - Flutter
     - MMKV (>= 1.2.10)
   - MMKVCore (1.2.10)
-  - mobile-ffmpeg-audio (4.4.LTS)
   - package_info (0.0.1):
     - Flutter
   - package_info_plus (0.4.5):
@@ -130,9 +125,8 @@ DEPENDENCIES:
   - device_info (from `.symlinks/plugins/device_info/ios`)
   - Flutter (from `Flutter`)
   - flutter_aliplayer (from `.symlinks/plugins/flutter_aliplayer/ios`)
-  - flutter_ffmpeg/audio-lts (from `.symlinks/plugins/flutter_ffmpeg/ios`)
   - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
-  - flutter_sound (from `.symlinks/plugins/flutter_sound/ios`)
+  - flutter_sound_lite (from `.symlinks/plugins/flutter_sound_lite/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
@@ -168,7 +162,6 @@ SPEC REPOS:
     - MJExtension
     - MMKV
     - MMKVCore
-    - mobile-ffmpeg-audio
     - Reachability
     - Sentry
     - WechatOpenSDK_Fuck
@@ -194,12 +187,10 @@ EXTERNAL SOURCES:
     :path: Flutter
   flutter_aliplayer:
     :path: ".symlinks/plugins/flutter_aliplayer/ios"
-  flutter_ffmpeg:
-    :path: ".symlinks/plugins/flutter_ffmpeg/ios"
   flutter_plugin_record:
     :path: ".symlinks/plugins/flutter_plugin_record/ios"
-  flutter_sound:
-    :path: ".symlinks/plugins/flutter_sound/ios"
+  flutter_sound_lite:
+    :path: ".symlinks/plugins/flutter_sound_lite/ios"
   fluwx:
     :path: ".symlinks/plugins/fluwx/ios"
   gallery_saver:
@@ -256,10 +247,9 @@ SPEC CHECKSUMS:
   device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
   Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
   flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
-  flutter_ffmpeg: 3ec3912c74649851e6c3b1885511eef78142ac4f
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
-  flutter_sound: b7014fe313752229842d83a7bbd81e19e70124f6
-  flutter_sound_core: bc4f63bc1ef33371b709513a2e3e9fb7a09f07bb
+  flutter_sound_core: 55a1665e7ef8cdb95ab9dd06581c746dd9c96e48
+  flutter_sound_lite: dc418fa70c21fd9783ae93925b10041bca2df469
   fluwx: c192ef1ea3617badb813fa1a761ffc5c9c12208a
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
@@ -272,7 +262,6 @@ SPEC CHECKSUMS:
   MMKV: 76033b9ace2006623308910a3afcc0e25eba3140
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: b00e7a09ec77a1b916aef336eedd3b99ec249978
-  mobile-ffmpeg-audio: 1e0a053f8a6de57114e50ff48b3a85ff1c60f902
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
   path_provider: d1e9807085df1f9cc9318206cd649dc0b76be3de
@@ -290,6 +279,6 @@ SPEC CHECKSUMS:
   webview_flutter_wkwebview: 44aa025fbcf6730d808f1e0d86a5af5ac25fa8de
   WechatOpenSDK_Fuck: aa8f4b0af902837e887a1d40c62f06c060c1dc98
 
-PODFILE CHECKSUM: df54f1c1f6cf86a6485d6b0462f322c9cd0508fe
+PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2
