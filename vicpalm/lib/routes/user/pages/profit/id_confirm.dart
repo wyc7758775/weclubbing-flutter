@@ -310,7 +310,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             child: getKeyInput(
               "证件号码",
               "请输入证件号码",
-              name,
+              idNo,
               type: TextInputType.number,
             ),
           ),
