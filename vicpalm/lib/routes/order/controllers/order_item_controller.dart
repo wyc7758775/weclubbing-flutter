@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -546,8 +547,10 @@ class OrderItemController extends GetxController {
    * ! 吸取教训，上面使用的策略模式一塌糊涂，写得相当糟糕，还不如if else 清晰明了;
    * ! dart 在使用map的时候，预编译阶段就会判断所有的传参类型
    */
+
   /// 用户的操作功能
   final Map<String, Widget> userButtons = {
+    'emptyView': const DSText(data: ''),
     'imUser': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
     'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
@@ -560,9 +563,15 @@ class OrderItemController extends GetxController {
     'affirmReceipt': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '确认收货'),
     'evidence': const DSButton(
-        type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传寄回凭证'),
+        type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
     'damage': const DSText(data: '退款将被扣除违约金'),
-    'payment': const DSText(data: '该定金商品不可退款'),
+    'payment': const Expanded(
+      child: Text(
+        '该定金商品不可退款',
+        textAlign: TextAlign.right,
+        style: TextStyle(color: Colors.red),
+      ),
+    ),
   };
 
   /// 用户默认的按钮
@@ -646,13 +655,29 @@ class OrderItemController extends GetxController {
         conditionMap.trackingNumberExist)) {
       tempList.add('affirmReceipt');
     }
+    if (tempList.length < 2) {
+      tempList.add('emptyView');
+    }
 
     return tempList;
   }
 
   /// status2: virtualProduce
   List<String> userButtongsByStatus2InVirtualProduct() {
-    return ['pay', 'imMerchant'];
+    List<String> tempList = [];
+    userButtons['damage'] =
+        DSText(data: '退款将被扣除违约金${conditionMap.damagePrice}');
+    if (conditionMap.returnAble == 1 && conditionMap.damagePrice != null) {
+      tempList.add('damage');
+    } else if (conditionMap.returnAble == 0) {
+      tempList.add('payment');
+    }
+
+    if (tempList.isEmpty) {
+      tempList.add('imMerchant');
+    }
+
+    return tempList;
   }
 
   /// status3 - status4 : cancle or
@@ -662,7 +687,7 @@ class OrderItemController extends GetxController {
 
   /// status5: sale after
   List<String> userButtonByStatus5() {
-    return ['evidence'];
+    return ['evidence', 'imMerchant'];
   }
 
   /// 根据条件返回商家订单的按钮
