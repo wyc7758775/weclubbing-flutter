@@ -406,13 +406,13 @@ class CouponListPage extends GetView<dynamic> with UserService {
         ? dic["sku"] != null && dic["sku"] == "true"
         ? _couponListController.getcheckPreChangeReturnCouponListSKUAction(
       userCode: userInfo.code.toString(),
-      storeCode: (dic["storeCode"] as String),
-      eventCode: (dic["eventCode"] as String),
-      onshelfCode: (dic["onshelfCode"] as String),
-      properties: (dic["properties"] as String),
-      provinceCode: (dic["provinceCode"] as String),
-      number: (dic["number"] as String),
-      productCode: (dic["productCode"] as String),
+      storeCode: dic["storeCode"]!=null?(dic["storeCode"] as String):"",
+      eventCode: dic["eventCode"]!=null?(dic["eventCode"] as String):"",
+      onshelfCode: dic["onshelfCode"]!=null?(dic["onshelfCode"] as String):"",
+      properties: dic["properties"]!=null?(dic["properties"] as String):"",
+      provinceCode: dic["provinceCode"]!=null?(dic["provinceCode"] as String):"",
+      number: dic["number"]!=null?(dic["number"] as String):"",
+      productCode: dic["productCode"]!=null?(dic["productCode"] as String):"",
     ) : _couponListController.getcheckPreChangeReturnCouponListAction(
             userCode: userInfo.code.toString(),
             storeCode: (dic["storeCode"] as String),

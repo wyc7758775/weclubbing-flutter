@@ -88,7 +88,7 @@ mixin CouponListService {
   }) async {
     try {
       final _result = await ApiClient()
-          .postResult<dynamic>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
+          .getResult<dynamic>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
         "userCode":userCode,
         "storeCode":storeCode,
         "eventCode":eventCode,
