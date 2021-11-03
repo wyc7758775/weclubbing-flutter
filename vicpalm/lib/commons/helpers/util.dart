@@ -45,7 +45,7 @@ class Util {
     final double filtterYuan = tempPrice / 100;
     final String finalyPrice = sample
         ? filterRadixPoint(filtterYuan).toString()
-        : filtterYuan.toString();
+        : filterZeroPoint(filtterYuan);
 
     return finalyPrice;
   }
@@ -53,6 +53,22 @@ class Util {
   /// 删除掉转化后的小数点
   static int filterRadixPoint(double p) {
     return p.truncate();
+  }
+
+  /// 小数点后面只有一位需要补全一个0
+  static String filterZeroPoint(double num, [int postion = 2]) {
+    String tempNum = '0';
+    if ((num.toString().length - num.toString().lastIndexOf(".") - 1) <
+        postion) {
+      tempNum = num.toStringAsFixed(postion)
+          .substring(0, num.toString().lastIndexOf(".") + postion + 1)
+          .toString();
+    } else {
+      tempNum = num.toString()
+          .substring(0, num.toString().lastIndexOf(".") + postion + 1)
+          .toString();
+    }
+    return tempNum;
   }
 
   /// 倒计时，精确到秒; params为时间戳,13位
