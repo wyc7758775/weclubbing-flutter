@@ -14,6 +14,7 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:logger/logger.dart' as logger;
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
+import 'package:video_compress/video_compress.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -102,23 +103,25 @@ class IMChatDetailController extends GetxController
     _conversation(_conv);
     EMClient().chatManager.addListener(this);
     EMClient().chatRoomManager.addChatRoomChangeListener(this);
-    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
-      try {
-        _conv!
-            .markAllMessagesAsRead()
-            .then((value) => _imController.refreshConversations());
-      } catch (error, stackTrace) {
-        Logger().debug(
-          'markAllMessagesAsRead',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
-    });
+    if (_conv.unreadCount > 0) {
+      Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
+        try {
+          _conv!
+              .markAllMessagesAsRead()
+              .then((value) => _imController.refreshConversations());
+        } catch (error, stackTrace) {
+          Logger().debug(
+            'markAllMessagesAsRead',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
+      });
+    }
   }
 
   Future<void> _initSound() async {
-    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+    Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
       try {
         voicePlayer!
             .openAudioSession(focus: AudioFocus.requestFocusAndStopOthers)
@@ -157,7 +160,7 @@ class IMChatDetailController extends GetxController
     if (!voiceRecorder!.isStopped) {
       stopRecorderVoice();
     }
-    Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+    Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
       try {
         voicePlayer!.closeAudioSession();
         voicePlayer = null;
@@ -492,17 +495,24 @@ class IMChatDetailController extends GetxController
             );
             break;
           case AssetType.video:
-            _m = EMMessage.createVideoSendMessage(
-              username: conversation.id!,
-              // 原图
-              filePath: _filePath,
-              displayName: '',
-              // 缩略图
-              thumbnailLocalPath: _thumbPath,
-              duration: asset.duration,
-              width: asset.width.toDouble(),
-              height: asset.height.toDouble(),
+            final _c = await VideoCompress.compressVideo(
+              _filePath,
+              quality: VideoQuality.LowQuality,
+              deleteOrigin: false,
             );
+            if (_c != null && _c.path != null && _c.path!.isNotEmpty) {
+              _m = EMMessage.createVideoSendMessage(
+                username: conversation.id!,
+                // 原图
+                filePath: _c.path!,
+                displayName: '',
+                // 缩略图
+                thumbnailLocalPath: _thumbPath,
+                duration: asset.duration,
+                width: asset.width.toDouble(),
+                height: asset.height.toDouble(),
+              );
+            }
             break;
           case AssetType.audio:
             break;
@@ -532,6 +542,7 @@ class IMChatDetailController extends GetxController
   /// 选取多照片、单视频并发送
   Future<bool> pickAndSendAssets() async {
     /// TODO 请求系统权限
+    DSOverlayFutureFunc? _cancelToast;
     try {
       final _assets = await AssetPicker.pickAssets(
         Get.context!,
@@ -540,6 +551,7 @@ class IMChatDetailController extends GetxController
       final _hasAssets = _assets != null && _assets.isNotEmpty;
       bool _isSend = false;
       if (_hasAssets) {
+        _cancelToast = DSToast.show(type: DSToastType.loading);
         for (final _asset in _assets!) {
           _isSend = await sendAsset(_asset);
         }
@@ -548,6 +560,7 @@ class IMChatDetailController extends GetxController
         scrollToFirst();
         _imController.refreshConversations();
       }
+      await _cancelToast?.call();
       return _hasAssets && _isSend;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -556,12 +569,14 @@ class IMChatDetailController extends GetxController
         stackTrace: stackTrace,
       );
     }
+    await _cancelToast?.call();
     return false;
   }
 
   /// 拍摄单照片、录制单视频并发送
   Future<bool> pickFromCameraAndSendAsset() async {
     /// TODO 请求系统权限
+    DSOverlayFutureFunc? _cancelToast;
     try {
       final _asset = await CameraPicker.pickFromCamera(
         Get.context!,
@@ -570,12 +585,14 @@ class IMChatDetailController extends GetxController
       final _hasAsset = _asset != null;
       bool _isSend = false;
       if (_hasAsset) {
+        _cancelToast = DSToast.show(type: DSToastType.loading);
         _isSend = await sendAsset(_asset!);
       }
       if (_isSend) {
         scrollToFirst();
         _imController.refreshConversations();
       }
+      await _cancelToast?.call();
       return _hasAsset && _isSend;
     } catch (error, stackTrace) {
       Logger().debug(
@@ -584,6 +601,7 @@ class IMChatDetailController extends GetxController
         stackTrace: stackTrace,
       );
     }
+    await _cancelToast?.call();
     return false;
   }
 }

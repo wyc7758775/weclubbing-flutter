@@ -157,7 +157,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      child: item.avatar != null
+      child: item.avatar != null && item.avatar!.isNotEmpty
           ? DSImage.network(
               item.avatar!,
               width: 48,

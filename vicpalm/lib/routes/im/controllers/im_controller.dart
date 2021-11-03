@@ -175,6 +175,7 @@ class IMController extends GetxController
       close();
       await init();
     }
+    // TODO 不可以强制退出，只在需要退出的时候退出
     if (!accountAvailable) {
       await signOutEaseMod();
       return false;
