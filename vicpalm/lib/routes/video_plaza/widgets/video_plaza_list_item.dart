@@ -132,6 +132,7 @@ class VideoPlazaListItem extends StatelessWidget {
                             isLike(1);
                             item.collect = 1;
                           }
+                          DSToast.show(text: '您已收藏');
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 5),
@@ -276,7 +277,7 @@ class VideoPlazaListItem extends StatelessWidget {
                                               height: 22,
                                               width: 140,
                                               child: Text(
-                                                "${item.description}",
+                                                "${item.title}",
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
@@ -340,7 +341,7 @@ class VideoPlazaListItem extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              "${item.title}",
+                              "${item.description}",
                               style: const TextStyle(
                                   color: Colors.white, fontSize: 16),
                             ),

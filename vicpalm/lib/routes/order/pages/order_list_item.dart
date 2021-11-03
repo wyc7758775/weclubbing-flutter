@@ -320,6 +320,7 @@ class OrderItem extends StatelessWidget {
           Expanded(child: Container()),
           Expanded(
               child: Row(
+            // crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: finalButtons,
           )),
