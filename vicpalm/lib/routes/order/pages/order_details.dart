@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/pages/order_detail_express.d
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_detail_memo.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_detail_order_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_detail_user.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -277,52 +278,33 @@ class OrderDetails extends GetView<dynamic> {
 
   /// 获取操作
   Widget getAction() {
+    final OrderInfoItems orderItems = _orderController.orderInfoEntity.items[0];
+    var order = _orderController.orderInfoEntity;
+    List<Widget> finalButtons = _orderItemController.getUserButtons(
+        status: order.status,
+        typeCode: orderItems.typeCode,
+        addressType: order.addressType,
+        isSigned: order.isSigned,
+        trackingNumberExist: order.trackingNumberExist,
+        returnAble: orderItems.returnAble,
+        damagePrice: orderItems.damagePrice,
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
+        storeCode: order.storeCode);
+
     return Container(
-      color: DSColors.white,
-      padding: EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: DSColors.color_E5)),
+        color: DSColors.white,
+      ),
       height: 50,
       child: Row(
         children: [
           Expanded(child: Container()),
           Expanded(
               child: Row(
-            children: [
-              Expanded(
-                  child: DSTouchable(
-                child: Container(
-                  height: 30,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: DSColors.black3),
-                    borderRadius: const BorderRadius.all(Radius.circular(15)),
-                  ),
-                  child: Center(
-                    child: DSText(
-                      data: "删除订单",
-                      style: TextStyle(fontSize: 12, color: DSColors.black3),
-                    ),
-                  ),
-                ),
-              )),
-              const SizedBox(
-                width: 16,
-              ),
-              Expanded(
-                  child: DSTouchable(
-                child: Container(
-                  height: 30,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: DSColors.black3),
-                    borderRadius: const BorderRadius.all(Radius.circular(15)),
-                  ),
-                  child: Center(
-                    child: DSText(
-                      data: "联系卖家",
-                      style: TextStyle(fontSize: 12, color: DSColors.black3),
-                    ),
-                  ),
-                ),
-              )),
-            ],
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: finalButtons,
           )),
         ],
       ),

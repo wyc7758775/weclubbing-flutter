@@ -24,12 +24,20 @@ class OrderDetailAddress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // todo: 等待封装,或者转化思路
+    final String currentTypeCode =
+        Util.getGoodsTypeText(orderDetailEntity.items[0].typeCode);
+    bool isShowUserInfo = orderDetailEntity.addressType == 'merchant' &&
+            orderDetailEntity.status > 1 ||
+        currentTypeCode == 'VirtualProduct';
+
+    final double height = isShowUserInfo ? 0 : 15;
     return Stack(
       children: [
-        // Container(
-        //   height: 15,
-        //   color: DSColors.primaryColor,
-        // ),
+        Container(
+          height: height,
+          color: DSColors.primaryColor,
+        ),
         _buildAddress()
       ],
     );

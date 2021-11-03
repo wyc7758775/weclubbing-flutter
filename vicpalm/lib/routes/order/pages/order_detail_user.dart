@@ -105,7 +105,7 @@ class OrderDetailUserInfo extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.library_add_outlined,
+                              Icons.local_phone,
                               color: DSColors.primaryColor,
                               size: 25,
                             ),
