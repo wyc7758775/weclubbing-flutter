@@ -404,10 +404,15 @@ class CouponListPage extends GetView<dynamic> with UserService {
     print(userInfo.id);
     dic["select"] != null && dic["select"] == "true"
         ? dic["sku"] != null && dic["sku"] == "true"
-        ? _couponListController.getcheckPreChangeReturnCouponListAction(
+        ? _couponListController.getcheckPreChangeReturnCouponListSKUAction(
       userCode: userInfo.code.toString(),
       storeCode: (dic["storeCode"] as String),
-      price: (dic["price"] as String),
+      eventCode: (dic["eventCode"] as String),
+      onshelfCode: (dic["onshelfCode"] as String),
+      properties: (dic["properties"] as String),
+      provinceCode: (dic["provinceCode"] as String),
+      number: (dic["number"] as String),
+      productCode: (dic["productCode"] as String),
     ) : _couponListController.getcheckPreChangeReturnCouponListAction(
             userCode: userInfo.code.toString(),
             storeCode: (dic["storeCode"] as String),
@@ -457,18 +462,19 @@ class CouponListPage extends GetView<dynamic> with UserService {
                   Obx(() {
                     return this.tabIndex.value == 0
                         ? SizedBox()
-                        : InkWell(
+                        : GestureDetector(
                             onTap: () {
                               // Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
                             },
                             child: Container(
                               alignment: Alignment.center,
+                                width: 40,
+                                height: 40,
                               child:
-
                               Image.asset(
                                 'assets/images/membercard/icon_delete.png',
-                                width: 104,
-                                height: 104,
+                                width: 16,
+                                height: 16,
                               )
                               // Icon(
                               //   Icons.delete,
