@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
@@ -43,7 +44,8 @@ class _OrderListContentState extends State<OrderListContent>
           index: index,
           child: DSTouchable(
             onPress: () {
-              Get.to<dynamic>(OrderDetails());
+              Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+                  parameters: {'code': item.code});
             },
             child: OrderItem(order: item),
           )),
