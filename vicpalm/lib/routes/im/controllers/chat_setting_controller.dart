@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchants_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_setting.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -25,7 +26,7 @@ class IMChatSettingController extends GetxController with IMService {
   /// 禁止群成员聊天
   bool get switchBanValue => _switchBanValue.value;
 
-  ///用户控制器
+  /// 用户信息控制器
   final _userController = Get.find<UserController>();
 
   set switchBanValue(bool value) {
@@ -52,11 +53,15 @@ class IMChatSettingController extends GetxController with IMService {
 
   final groupsClerks = <GetImMemberClerkInfoEntityDataList>[].obs;
 
+  final imSelectedMerchants = <GetImSelectedMerchantsEntity>[].obs;
+
   /// 初始化
   Future<void> init() async {
     final _props = Get.arguments as IMChatSettingPageProps;
     getGroupMembers_20(_props.id);
-    getMultipleGroupsClerks(1, 10000, _props.id, '10', '433', 'current');
+    if (_userController.userInfo.merchantCode != null) {
+      getImSelectedMerchants(_userController.userInfo.merchantCode.toString());
+    }
   }
 
   /// 初始化
@@ -108,8 +113,14 @@ class IMChatSettingController extends GetxController with IMService {
     String condition,
   ) async {
     try {
+      /// _userController.userInfo.id.toString临时，后面改
       final _result = await getMultipleGroupsClerkData(
-          index, limit, groupId, merchantCode, userId, condition);
+          index,
+          limit,
+          groupId,
+          merchantCode,
+          userId = _userController.userInfo.id.toString(),
+          condition);
       if (_result != null) {
         groupsClerks(_result.xList ?? []);
         return _result.xList ?? [];
@@ -117,11 +128,34 @@ class IMChatSettingController extends GetxController with IMService {
       // return _result;
     } catch (error, stackTrace) {
       Logger().debug(
-        'getAllGroupMembers',
+        'getMultipleGroupsClerkData',
         error: error,
         stackTrace: stackTrace,
       );
     }
     return <GetImMemberClerkInfoEntityDataList>[];
+  }
+
+  /// 添加群成员时选择一个企业
+  Future<List<GetImSelectedMerchantsEntity>> getImSelectedMerchants(
+      String merchantCode,
+      {int hidden = 1,
+      bool checkMerchantType = false}) async {
+    try {
+      final _result = await getImSelectedMerchantsList(merchantCode,
+          hidden: hidden, checkMerchantType: checkMerchantType);
+      if (_result.isNotEmpty) {
+        imSelectedMerchants(_result);
+        return _result;
+      }
+      // return _result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getImSelectedMerchants',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return <GetImSelectedMerchantsEntity>[];
   }
 }

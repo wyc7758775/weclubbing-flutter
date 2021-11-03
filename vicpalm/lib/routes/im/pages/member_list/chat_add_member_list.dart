@@ -17,6 +17,17 @@ import 'chat_member_list.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
+/// 跳转添加成员界面路由参数
+class IMChatAddMemberProps {
+  /// 构造
+  IMChatAddMemberProps({
+    required this.code,
+  });
+
+  /// 会话id
+  final String code;
+}
+
 @GetXRouteGetPage(name: IMPageKeys.imAddMember, binding: IMChatSettingBinding)
 
 /// 主页聊天标签页
@@ -26,6 +37,9 @@ class IMChatAddMemberList extends GetView<GitHubLanguagePage> {
 
   /// 表单控制器
   final _settingController = Get.put(IMChatSettingController());
+
+  // _settingController.getMultipleGroupsClerks(
+  //     1, 10000, _props.id, item.code.toString(), '433', 'current');
 
   final ItemScrollController itemScrollController = ItemScrollController();
 
@@ -95,7 +109,6 @@ class IMChatAddMemberList extends GetView<GitHubLanguagePage> {
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '添加成员',
-        showLeading: false,
       ),
       body: _getContent(context),
     );

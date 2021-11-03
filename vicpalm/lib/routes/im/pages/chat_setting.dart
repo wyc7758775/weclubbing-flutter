@@ -8,6 +8,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
+import 'member_list/chat_selected_merchants_list.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
@@ -129,28 +131,7 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
 
   /// 群成员，最多显示20个
   Widget _buildDSGrid(List<EMUserInfo> list) {
-    // final List<Map<String, String>> list = [
-    //   {'title': '小铭', 'image': '小铭'},
-    //   {'title': '小红', 'image': '小铭'},
-    //   {'title': '小撒', 'image': '小铭'},
-    //   {'title': '小白', 'image': '小铭'},
-    //   {'title': '小黑', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小紫', 'image': '小铭'},
-    //   {'title': '小蓝', 'image': '小铭'},
-    //   {'title': '小艾草', 'image': '小铭'},
-    // ];
+    final _props = Get.arguments as IMChatSettingPageProps;
     final _slivers = <Widget>[];
     for (var i = 0; i < list.length; i++) {
       _slivers.add(
@@ -164,6 +145,12 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
           onPress: () {
             // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
             Get.toNamed<dynamic>(IMPageKeys.iMChatSelectedMerchants);
+            Get.toNamed<void>(
+              IMPageKeys.iMChatSelectedMerchants,
+              // arguments: IMChatSelectedMerchantsProps(
+              //   id: _props.id,
+              // ),
+            );
           },
         ),
       );

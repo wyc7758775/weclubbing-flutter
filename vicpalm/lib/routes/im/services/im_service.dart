@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/constants/services_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchants_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -182,6 +183,30 @@ mixin IMService {
       e.printError();
     }
     return null;
+  }
+
+  /// 群分店企业列表
+  Future<List<GetImSelectedMerchantsEntity>> getImSelectedMerchantsList(
+      String merchantCode,
+      {int hidden = 1,
+      bool checkMerchantType = false}) async {
+    // final List<GetImSelectedMerchantsEntity> merchantsList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetImSelectedMerchantsEntity>>(
+              path: IMServicesKeys.imbranchNotAll,
+              query: <String, dynamic>{
+            'merchantCode': merchantCode,
+            "hidden": hidden,
+            "checkMerchantType": checkMerchantType,
+          });
+      if (_result.isDataValid) {
+        return _result.data ?? [];
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return <GetImSelectedMerchantsEntity>[];
   }
 }
 
