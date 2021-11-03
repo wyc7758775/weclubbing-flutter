@@ -46,37 +46,47 @@ class IMController extends GetxController
   final _conversations = <IMConversationEntity>[].obs;
 
   /// 初始化
-  Future<void> init() async {
-    await getIMAuthService();
-    await getSelfIMInfoService();
-    // 配置环信
-    const options = EMOptions(appKey: AppConfig.easeMobAppKey);
-    // final config = EMPushConfig();
-    // // 配置推送信息
-    // config
-    //   // 苹果推送
-    //   ..enableAPNs('')
-    //   // 谷歌推送
-    //   ..enableFCM('')
-    //   // 华为推送
-    //   ..enableHWPush()
-    //   // 魅族推送
-    //   ..enableMeiZuPush('', '')
-    //   // 小米推送
-    //   ..enableMiPush('', '')
-    //   // oppo 推送
-    //   ..enableOppPush('', '')
-    //   // vivo 推送
-    //   ..enableVivoPush();
-    // options.pushConfig = config;
-    // 初始化环信
-    await EMClient().init(options);
-    // 连接监听
-    EMClient().addConnectionListener(this);
-    // 收消息监听
-    EMClient().chatManager.addListener(this);
-    await signInEaseMod();
-    refreshConversations();
+  Future<bool> init() async {
+    try {
+      await getIMAuthService();
+      await getSelfIMInfoService();
+      // 配置环信
+      const options = EMOptions(appKey: AppConfig.easeMobAppKey);
+      // final config = EMPushConfig();
+      // // 配置推送信息
+      // config
+      //   // 苹果推送
+      //   ..enableAPNs('')
+      //   // 谷歌推送
+      //   ..enableFCM('')
+      //   // 华为推送
+      //   ..enableHWPush()
+      //   // 魅族推送
+      //   ..enableMeiZuPush('', '')
+      //   // 小米推送
+      //   ..enableMiPush('', '')
+      //   // oppo 推送
+      //   ..enableOppPush('', '')
+      //   // vivo 推送
+      //   ..enableVivoPush();
+      // options.pushConfig = config;
+      // 初始化环信
+      await EMClient().init(options);
+      // 连接监听
+      EMClient().addConnectionListener(this);
+      // 收消息监听
+      EMClient().chatManager.addListener(this);
+      final _result = await signInEaseMod();
+      refreshConversations();
+      return _result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'init',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 
   /// 初始化
@@ -86,12 +96,17 @@ class IMController extends GetxController
     init();
   }
 
+  /// 关闭
+  void close() {
+    EMClient().removeConnectionListener(this);
+    EMClient().chatManager.removeListener(this);
+  }
+
   /// 初始化
   @override
   void onClose() {
     super.onClose();
-    EMClient().removeConnectionListener(this);
-    EMClient().chatManager.removeListener(this);
+    close();
   }
 
   /// 连接成功
@@ -158,12 +173,16 @@ class IMController extends GetxController
 
   /// 登录环信
   Future<bool> signInEaseMod() async {
+    if (!accountAvailable) {
+      close();
+      return init();
+    }
     if (accountAvailable && !isSignIn) {
       try {
         await EMClient().login(imAuth.userId!, imAuth.password!);
         _isSignIn(EMClient().currentUsername != null);
         _connected(EMClient().connected);
-        return true;
+        return isSignIn;
       } on EMError catch (error, stackTrace) {
         Logger().debug(
           'signInEaseMod',
