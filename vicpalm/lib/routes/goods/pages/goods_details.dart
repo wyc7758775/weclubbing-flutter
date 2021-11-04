@@ -19,7 +19,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart'
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
@@ -825,9 +824,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 DSTouchable(
                   onPress: () {
                     _goodsController.collection(_goodsCode);
-                  },
-                  onLongPress: () {
-                    Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -224,7 +224,7 @@ class GoodsAddress extends GetView<AddressController> {
           ),
           addItem("详细地址：", addController),
           SizedBox(
-              height: 35,
+              height: 30,
               child: DSCheckbox(
                 padding: EdgeInsets.zero,
                 value: true,

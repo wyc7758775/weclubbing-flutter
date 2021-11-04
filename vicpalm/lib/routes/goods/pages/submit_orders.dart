@@ -434,7 +434,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   isDense: true,
                   border: InputBorder.none,
                   hintText: "可填写你对商品的要求(选填)",
-                  hintStyle: TextStyle(color: DSColors.color_CC, fontSize: 14),
+                  hintStyle: TextStyle(color: DSColors.black9, fontSize: 14),
                   contentPadding: EdgeInsets.zero),
             ),
           )
@@ -469,8 +469,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
         child: Column(
           children: [
             const ThirdPartyPayPopups(), // 韦斌 修改日期: 2021.10.18 17:32
-            getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
-                DSColors.black9, 14, 14),
+            if (addressTypeStr.value == "到店商品")
+              getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
+                  DSColors.black9, 14, 14),
             getKeyValue("商品总价", "￥$total" "0", DSColors.black3, DSColors.black9,
                 14, 14),
             getKeyValue("商品折扣", "￥$zeKou" "0", DSColors.black3, DSColors.black9,
@@ -615,14 +616,15 @@ class _SubmitOrderState extends State<SubmitOrder> {
               height: 24,
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: DSColors.primaryColor,
+                  color: DSColors.main_color_blue,
                 ),
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
               ),
               child: Center(
-                child: DSText(
-                  data: "充值",
-                  style: TextStyle(color: DSColors.primaryColor, fontSize: 14),
+                child: Text(
+                  "充值",
+                  style:
+                      TextStyle(color: DSColors.main_color_blue, fontSize: 14),
                 ),
               ),
             ),
@@ -664,7 +666,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
       margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       height: 48,
       child: DSTouchable(
-        onPress: () {},
+        onPress: () {
+          submitOrder();
+        },
         child: Container(
           height: 45,
           decoration: BoxDecoration(
