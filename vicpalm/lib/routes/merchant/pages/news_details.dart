@@ -152,7 +152,8 @@ class NewsDetails extends GetView<CompanyController> {
           }
           return Container(
             decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: DSColors.borderColor))),
+                border: Border(
+                    top: BorderSide(width: 0.5, color: DSColors.borderColor))),
             padding: const EdgeInsets.only(left: 16, right: 16, top: 12),
             child: Stack(
               children: [

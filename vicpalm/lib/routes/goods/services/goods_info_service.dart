@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
@@ -368,5 +370,25 @@ mixin GoodsInfoService {
       );
     }
     return res;
+  }
+
+  /// 分享后提交已分享
+  Future<bool> submitSharedService({required String eventCode}) async {
+    var result = false;
+    try {
+      final temp = await ApiClient().postResult<String>(
+          path: GoodsApi.submitShared,
+          query: <String, String>{"eventCode": eventCode});
+      if (temp.result && temp.data != null) {
+        result = true;
+      }
+    } catch (e, s) {
+      Logger().debug(
+        'submitSharedService',
+        error: e,
+        stackTrace: s,
+      );
+    }
+    return result;
   }
 }

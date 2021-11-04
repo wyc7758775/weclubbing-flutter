@@ -38,7 +38,7 @@ class MerchantSignInLive extends StatelessWidget {
         children: [
           getSign(),
           Container(
-            height: 1,
+            height: 0.5,
             color: DSColors.borderColor,
             margin: const EdgeInsets.symmetric(horizontal: 12),
           ),

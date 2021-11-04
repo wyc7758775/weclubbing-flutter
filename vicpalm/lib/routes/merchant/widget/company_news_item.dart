@@ -88,11 +88,8 @@ class CompanyNewsItem extends StatelessWidget {
             getHeader(),
             getContent(),
             getGoodsItem(),
-            Container(
-              margin: const EdgeInsets.only(top: 12),
+            SizedBox(
               height: 41,
-              decoration: BoxDecoration(
-                  border: Border(top: BorderSide(color: DSColors.borderColor))),
               child: CompanyNewsTool(
                 newsInfo: news,
                 showLike: false,
@@ -147,13 +144,14 @@ class CompanyNewsItem extends StatelessWidget {
           CheckInConstantsKeys.checkInTypeNameMap[merchantType].toString();
     }
     Widget tag = Container(
+      margin: const EdgeInsets.only(top: 2),
       padding: const EdgeInsets.symmetric(horizontal: 3),
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           color: DSColors.color_FFB74D),
       child: Text(
-        tagName,
-        style: const TextStyle(fontSize: 6),
+        "自控",
+        style: const TextStyle(fontSize: 11),
       ),
     );
 
@@ -161,6 +159,7 @@ class CompanyNewsItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: IntrinsicHeight(
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
               borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -178,22 +177,35 @@ class CompanyNewsItem extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Expanded(
+                              Flexible(
                                 child: Text(
                                   _companyName,
                                   style: TextStyle(
-                                      fontSize: 12,
-                                      color: DSColors.black,
+                                      fontSize: 14,
+                                      color: DSColors.black3,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
+                              const SizedBox(width: 4),
                               tag,
                             ],
                           ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          _time,
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black6),
                         ),
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -213,15 +225,6 @@ class CompanyNewsItem extends StatelessWidget {
                             ),
                           ),
                         )
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Text(
-                          _time,
-                          style:
-                              TextStyle(fontSize: 10, color: DSColors.black6),
-                        ),
                       ],
                     )
                   ],
@@ -328,7 +331,7 @@ class CompanyNewsItem extends StatelessWidget {
                 Expanded(
                   child: Text(
                     introduce,
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                    style: TextStyle(fontSize: 15, color: DSColors.black3),
                   ),
                 ),
               ],
@@ -337,25 +340,25 @@ class CompanyNewsItem extends StatelessWidget {
             Stack(
               alignment: Alignment.center,
               children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 12),
-                  child: Row(
-                    children: [
-                      Expanded(
+                Row(
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
                         child: Image.network(
                           fileUrls[0],
                           fit: BoxFit.fitWidth,
                         ),
                       ),
-                      Obx(() {
-                        return isVertical.value
-                            ? Expanded(
-                                child: Container(),
-                              )
-                            : Container();
-                      }),
-                    ],
-                  ),
+                    ),
+                    Obx(() {
+                      return isVertical.value
+                          ? Expanded(
+                              child: Container(),
+                            )
+                          : Container();
+                    }),
+                  ],
                 ),
                 if (fileList[0]["isVideo"] != null)
                   Center(

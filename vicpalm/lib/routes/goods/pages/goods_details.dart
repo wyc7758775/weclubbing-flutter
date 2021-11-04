@@ -161,12 +161,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
               return CustomScrollView(
                 controller: _goodsController.scrollController,
                 slivers: [
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: GoodsHeader(
-                        minHeight: MediaQuery.of(context).padding.top + 50,
-                        maxHeight: MediaQuery.of(context).size.width,
-                        goodsCode: _goodsCode),
+                  GoodsHeader(
+                    goodsInfo: goodsInfo.value,
+                    maxHeight: MediaQuery.of(context).size.width,
                   ),
                   SliverToBoxAdapter(
                     child: getGoodsMessage(),
@@ -758,12 +755,14 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 操作
   Widget getAction() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      margin: EdgeInsets.only(
+      color: DSColors.white,
+      padding: EdgeInsets.only(
+          left: 12,
+          right: 12,
+          top: 12,
           bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
-              ? 12
-              : MediaQueryData.fromWindow(window).padding.bottom),
-      height: 48,
+              ? 24
+              : (MediaQueryData.fromWindow(window).padding.bottom + 12)),
       child: Row(
         children: [
           Expanded(
@@ -825,12 +824,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
                 DSTouchable(
                   onPress: () {
-                    // _goodsController.collection(_goodsCode);
-                    Get.toNamed<dynamic>(GoodsPageKeys.submitOrder, arguments: {
-                      "goodsInfo": goodsInfo.value,
-                      "specData": specData,
-                      "specMap": specMap,
-                    });
+                    _goodsController.collection(_goodsCode);
                   },
                   onLongPress: () {
                     Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
@@ -878,8 +872,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                             color: DSColors.primaryColor.withOpacity(0.5),
                           ),
                           child: Center(
-                            child: DSText(
-                              data: "加入购物车",
+                            child: Text(
+                              "加入购物车",
                               style: TextStyle(
                                   color: DSColors.white, fontSize: 13),
                             ),
@@ -890,9 +884,12 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     Expanded(
                       child: DSTouchable(
                         onPress: () {
-                          if (goodsInfo.value.code != null) {
-                            Get.toNamed<dynamic>(OrderPageKeys.orderList);
-                          }
+                          Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
+                              arguments: {
+                                "goodsInfo": goodsInfo.value,
+                                "specData": specData,
+                                "specMap": specMap,
+                              });
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -902,8 +899,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                             color: DSColors.primaryColor,
                           ),
                           child: Center(
-                            child: DSText(
-                              data: "立即购买",
+                            child: Text(
+                              "立即购买",
                               style: TextStyle(
                                   color: DSColors.white, fontSize: 13),
                             ),

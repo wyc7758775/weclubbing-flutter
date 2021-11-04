@@ -372,6 +372,11 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     return getGoodsSpecList(productCode);
   }
 
+  /// 分享后提交已分享
+  Future<bool> submitShared({required String eventCode}) async {
+    return await submitSharedService(eventCode: eventCode);
+  }
+
   /// 1、获取普通优惠券
   Future<List<GoodsCouponsEntity>> getGoodsCouponsLists(
     String onshelfCode,
