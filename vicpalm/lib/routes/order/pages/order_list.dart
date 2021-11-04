@@ -4,12 +4,17 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_content.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+
+import 'order_list_all.dart';
+import 'order_list_pay.dart';
+import 'order_list_receiving.dart';
+import 'order_list_service.dart';
+import 'orer_list_tracking.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -106,12 +111,12 @@ class _OrderListState extends State<OrderList>
     return Expanded(
       child: TabBarView(
         controller: _tabController,
-        children: [
-          OrderListContent(tagIndex: 0),
-          OrderListContent(tagIndex: 1),
-          OrderListContent(tagIndex: 2),
-          OrderListContent(tagIndex: 3),
-          OrderListContent(tagIndex: 4),
+        children: const [
+           OrderListAll(),
+           OrderListPay(),
+           OrderListService(),
+           OrderListTracking(),
+           OrderListReceiving(),
         ],
       ),
     );

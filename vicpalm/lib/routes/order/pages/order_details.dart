@@ -124,13 +124,7 @@ class OrderDetails extends GetView<dynamic> {
     final String couponCode = _orderController.getCouponCodes();
     return DSTouchable(
         onPress: () {
-          DSDialog.show(
-              titleText: '消费二维码',
-              cancelText: null,
-              contentWidget: QrImage(
-                data: couponCode,
-                padding: EdgeInsets.zero,
-              ));
+          _orderController.qrShow(couponCode);
         },
         child: Container(
           margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
@@ -280,7 +274,52 @@ class OrderDetails extends GetView<dynamic> {
   Widget getAction() {
     final OrderInfoItems orderItems = _orderController.orderInfoEntity.items[0];
     var order = _orderController.orderInfoEntity;
-    List<Widget> finalButtons = _orderItemController.getUserButtons(
+    final String couponCode = _orderController.getCouponCodes();
+    final Map<String, Widget> userButtons = {
+      'emptyView': const DSText(data: ''),
+      'imUser': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
+      'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      'delete': DSButton(
+          onPress: () {
+            _orderController.delet(order);
+          },
+          size: DSButtonSize.medium,
+          text: '删除'),
+      'pay': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
+      'cancel': DSButton(
+          onPress: () {
+            _orderController.cancle(order);
+          },
+          size: DSButtonSize.medium,
+          text: '取消订单'),
+      'showQr': DSButton(
+          onPress: () {
+            _orderController.qrShow(couponCode);
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '出示券码'),
+      'affirmReceipt': DSButton(
+          onPress: () {
+            _orderController.receipt(order);
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '确认收货'),
+      'evidence': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
+      'damage': const DSText(data: '退款将被扣除违约金'),
+      'payment': const Expanded(
+        child: Text(
+          '该定金商品不可退款',
+          textAlign: TextAlign.right,
+          style: TextStyle(color: Colors.red),
+        ),
+      ),
+    };
+    List<String> target = _orderItemController.getUserButtons(
         status: order.status,
         typeCode: orderItems.typeCode,
         addressType: order.addressType,
@@ -290,7 +329,12 @@ class OrderDetails extends GetView<dynamic> {
         damagePrice: orderItems.damagePrice,
         onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
-
+    List<Widget> tempList = []; // 占位符
+    userButtons.forEach((key, value) {
+      if (target.contains(key)) {
+        tempList.add(value);
+      }
+    });
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
@@ -304,7 +348,7 @@ class OrderDetails extends GetView<dynamic> {
           Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: finalButtons,
+            children: tempList,
           )),
         ],
       ),
