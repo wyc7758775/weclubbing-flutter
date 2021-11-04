@@ -43,10 +43,19 @@ class MerchantElite extends StatelessWidget {
           Expanded(
             child: Container(),
           ),
-          Text(
-            "$countStr人",
-            style: TextStyle(fontSize: 18, color: DSColors.black),
-          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                countStr.toString(),
+                style: TextStyle(fontSize: 18, color: DSColors.black),
+              ),
+              Text(
+                "人",
+                style: TextStyle(fontSize: 16, color: DSColors.black),
+              ),
+            ],
+          )
         ],
       ),
     );

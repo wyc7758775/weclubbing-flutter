@@ -37,6 +37,10 @@ class PromoteController extends GetxController with PromoteService {
   /// 管理刷新控制器
   DSRefresherController manageRefresher = DSRefresherController();
 
+  /// 列表刷新控制器
+  final listController =
+      DSListController<GetPromoterRelationMerchantListResponseData>();
+
   /// 初始化
   @override
   void onInit() {
@@ -110,6 +114,17 @@ class PromoteController extends GetxController with PromoteService {
   ///
   set manageCurrentIndex(int value) {
     _manageCurrentIndex(value);
+  }
+
+  /// 时间下标
+  final _timeCurrentIndex = 0.obs;
+
+  /// 获取时间下标
+  int get timeCurrentIndex => _timeCurrentIndex.value;
+
+  /// 设置时间下标
+  set timeCurrentIndex(int value) {
+    _timeCurrentIndex(value);
   }
 
   /// 认证数据
@@ -388,6 +403,53 @@ class PromoteController extends GetxController with PromoteService {
         _merchantList.addAll(value);
       }
     });
+  }
+
+  /// 获取用户推广企业列表
+  Future<
+      DSListRequestNetworkResult<
+          GetPromoterRelationMerchantListResponseData>> getDatas(
+    int page,
+  ) async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
+    }
+
+    print(
+        'print 18:02: ${startDT.isNotEmpty ? DateTime.parse(startDT).format(format: "yyyyMMdd") : ""}');
+
+    const int limit = 20;
+    final int skip = (page - 1) * limit;
+
+    final _result = await getPromoterRelationMerchantList(
+      limit: limit,
+      skip: skip,
+      userId: userId!,
+      startDT: startDT.isNotEmpty
+          ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+          : "",
+      endDT: endDT.isNotEmpty
+          ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+          : "",
+      // merchantCityId: handleParams(index: 0),
+      // tagCode: handleParams(index: 1),
+    );
+
+    if (_result != null) {
+      return DSListRequestNetworkResult(
+        noMore: _result.isEmpty,
+        data: _result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 
   /// 审核状态

@@ -95,7 +95,7 @@ class MerchantItemPage extends StatelessWidget {
                 vertical: DSCommonStyles.spacingSm,
               ),
               width: MediaQuery.of(context).size.width,
-              height: 1,
+              height: 0.5,
               color: DSColors.borderColor,
             ),
             Row(

@@ -130,7 +130,7 @@ class PromoterTeamController extends GetxController with PromoteService {
 
       return DSListRequestNetworkResult(
         noMore: result.isEmpty,
-        data: userTeamList,
+        data: result,
       );
     }
 

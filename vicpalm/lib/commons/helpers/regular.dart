@@ -34,4 +34,9 @@ class Regular {
   static bool isSixNum(String value) {
     return RegExp(r"^\d{6}$").hasMatch(value);
   }
+
+  /// 验证是否是数字
+  static bool isNum(String value) {
+    return RegExp(r"^[0-9]*$").hasMatch(value);
+  }
 }

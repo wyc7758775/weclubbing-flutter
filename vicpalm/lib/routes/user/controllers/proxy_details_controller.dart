@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
@@ -30,6 +31,7 @@ class ProxyDetailsController extends GetxController with PromoteService {
     getUserLowerInfos();
     getUserTagLists();
     getUserCityLists();
+    getUserLowerTeamCounts();
     getUserMerchantCounts();
   }
 
@@ -109,6 +111,18 @@ class ProxyDetailsController extends GetxController with PromoteService {
   /// 设置下级用户的团队数量(个人代理,推广员)
   set userMerchantList(List<GetUserMerchantListResponseData> value) {
     _userMerchantList(value);
+  }
+
+  /// 代理人详情-旗下推广员
+  final _userLowerTeamList = <GetUserLowerTeamListResponseData>[].obs;
+
+  /// 获取代理人详情-旗下推广员
+  List<GetUserLowerTeamListResponseData> get userLowerTeamList =>
+      _userLowerTeamList;
+
+  /// 设置代理人详情-旗下推广员
+  set userLowerTeamList(List<GetUserLowerTeamListResponseData> value) {
+    _userLowerTeamList(value);
   }
 
   /// 筛选类型
@@ -332,7 +346,61 @@ class ProxyDetailsController extends GetxController with PromoteService {
 
       return DSListRequestNetworkResult(
         noMore: result.isEmpty,
-        data: userMerchantList,
+        data: result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
+  }
+
+  /// 获取下级用户的团队数量(个人代理,推广员)
+  Future<DSListRequestNetworkResult<GetUserLowerTeamListResponseData>>
+      getUserLowerTeamLists(
+    int page,
+  ) async {
+    if ((_userController.userId ?? "").isEmpty) {
+      DSToast.show(text: "用户id为空");
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
+    }
+
+    var item = GetUserTeamListResponseData();
+    if (info["item"] != null) {
+      item = info["item"] as GetUserTeamListResponseData;
+    }
+
+    if ((item.id ?? "").isEmpty) {
+      DSToast.show(text: "下级id为空");
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
+    }
+
+    final int skip = (page - 1) * 20;
+
+    final result = await getUserLowerTeamList(
+      userId: _userController.userId!,
+      lowerId: item.id!,
+      skip: skip,
+      limit: 20,
+    );
+
+    if (result != null) {
+      if (page == 1) {
+        userLowerTeamList.clear();
+      }
+
+      userLowerTeamList.addAll(result);
+
+      return DSListRequestNetworkResult(
+        noMore: result.isEmpty,
+        data: result,
       );
     }
 

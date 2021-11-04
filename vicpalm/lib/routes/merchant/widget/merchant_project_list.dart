@@ -160,7 +160,7 @@ class MerchantProjectList extends StatelessWidget {
                       ),
                     ),
                     Baseline(
-                      baseline: 15,
+                      baseline: 13,
                       baselineType: TextBaseline.alphabetic,
                       child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 8),
@@ -287,10 +287,15 @@ class MerchantProjectList extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.location_on_outlined,
-                      size: 20,
-                      color: DSColors.black3,
+                    Container(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Image.asset(
+                        "assets/images/icon_position.png",
+                        width: 16,
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 4,
                     ),
                     Expanded(
                         child: Text(

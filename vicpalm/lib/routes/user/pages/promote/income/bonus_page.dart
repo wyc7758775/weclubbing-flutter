@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bonus_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bonus_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_page_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -52,8 +53,10 @@ class _BonusPageState extends State<BonusPage> {
               return getFilter();
             },
             builder: (_, show) {
-              return SizedBox(
+              return Container(
                 width: (MediaQuery.of(context).size.width - 32) / 3,
+                height: 42,
+                // color: Colors.orange,
                 child: GestureDetector(
                   onTap: () {
                     show();
@@ -63,8 +66,8 @@ class _BonusPageState extends State<BonusPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _bonusController.filterList[index]["dataList"]
+                        child: Text(
+                          _bonusController.filterList[index]["dataList"]
                                   [_bonusController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -80,8 +83,10 @@ class _BonusPageState extends State<BonusPage> {
               );
             },
             activeBuilder: (_, show) {
-              return SizedBox(
+              return Container(
                 width: (MediaQuery.of(context).size.width - 32) / 3,
+                height: 42,
+                // color: Colors.blue,
                 child: GestureDetector(
                   onTap: () {
                     show();
@@ -91,8 +96,8 @@ class _BonusPageState extends State<BonusPage> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Flexible(
-                        child: DSText(
-                          data: _bonusController.filterList[index]["dataList"]
+                        child: Text(
+                          _bonusController.filterList[index]["dataList"]
                                   [_bonusController.filterList[index]["index"]]
                                   ["value"]
                               .toString(),
@@ -123,7 +128,7 @@ class _BonusPageState extends State<BonusPage> {
           ["dataList"] as List<Map<String, dynamic>>;
 
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.only(
             bottomRight: Radius.circular(12),
@@ -135,8 +140,8 @@ class _BonusPageState extends State<BonusPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DSText(
-              data: _bonusController.filterList[i]["hint"].toString(),
+            Text(
+              _bonusController.filterList[i]["hint"].toString(),
               style: TextStyle(
                 fontSize: 14,
                 color: DSColors.black3,
@@ -226,11 +231,12 @@ class _BonusPageState extends State<BonusPage> {
                           onConfirm: (value) {
                             _bonusController
                                 .startTime(value.format(format: "yyyy-MM-dd"));
+                            // _bonusController.getIncomeCounts();
                             // getData(isRefresh: true);
                           });
                     },
-                    child: DSText(
-                      data: _bonusController.startTime.value.isEmpty
+                    child: Text(
+                      _bonusController.startTime.value.isEmpty
                           ? "起始日期"
                           : _bonusController.startTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
@@ -248,11 +254,12 @@ class _BonusPageState extends State<BonusPage> {
                           onConfirm: (value) {
                             _bonusController
                                 .endTime(value.format(format: "yyyy-MM-dd"));
+                            // _bonusController.getIncomeCounts();
                             // getData(isRefresh: true);
                           });
                     },
-                    child: DSText(
-                      data: _bonusController.endTime.value.isEmpty
+                    child: Text(
+                      _bonusController.endTime.value.isEmpty
                           ? "结束日期"
                           : _bonusController.endTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
@@ -273,9 +280,8 @@ class _BonusPageState extends State<BonusPage> {
               children: [
                 Flexible(
                   child: Obx(() {
-                    return DSText(
-                      data:
-                          "限时奖励金￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.incomeWait ?? 0.0).toString())}",
+                    return Text(
+                      "限时奖励金￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.incomeWait ?? 0.0).toString())}",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                       textAlign: TextAlign.end,
@@ -287,9 +293,8 @@ class _BonusPageState extends State<BonusPage> {
                 ),
                 Flexible(
                   child: Obx(() {
-                    return DSText(
-                      data:
-                          "已获得￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.income ?? 0.0).toString())}",
+                    return Text(
+                      "已获得￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.income ?? 0.0).toString())}",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                       textAlign: TextAlign.end,
@@ -307,81 +312,149 @@ class _BonusPageState extends State<BonusPage> {
   /// 数据列表
   Widget getRecords() {
     return Expanded(
-      child: DSRefresher(
-        onLoad: _bonusController.getData,
-        onRefresh: _bonusController.refreshs,
-        controller: _bonusController.refresherController,
-        child: ListView.builder(
-          itemCount: _bonusController.incomePage.length,
-          itemBuilder: (BuildContext context, int index) {
-            final item = _bonusController.incomePage[index];
-            return DSTouchable(
-              onPress: () {},
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_EE)),
-                ),
-                height: 85,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: item.name,
-                                  style: TextStyle(
-                                    color: DSColors.black3,
-                                    fontSize: 14,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                              DSText(
-                                data:
-                                    "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
-                                style: TextStyle(
-                                    fontSize: 16, color: DSColors.color_d60048),
-                              )
-                            ],
-                          ),
-                          DSText(
-                            data: DateTime.fromMillisecondsSinceEpoch(
-                                    item.timeST ?? 0)
-                                .format(format: "yyyy年MM月dd日 HH:mm:ss"),
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 12),
-                          ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: DSText(
-                                  data: item.statusName,
-                                  style: TextStyle(
-                                    color: DSColors.primaryColor,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+      child: DSList<GetIncomePageResponseData>.list(
+        listController: _bonusController.listController,
+        requestNetworkData: _bonusController.getDatas,
+        itemBuilder: (GetIncomePageResponseData item, int index) {
+          return DSTouchable(
+            onPress: () {},
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
               ),
-            );
-          },
-        ),
+              height: 85,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item.name ?? "",
+                                style: TextStyle(
+                                  color: DSColors.black3,
+                                  fontSize: 14,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            Text(
+                              "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
+                              style: TextStyle(
+                                  fontSize: 16, color: DSColors.color_d60048),
+                            )
+                          ],
+                        ),
+                        Text(
+                          DateTime.fromMillisecondsSinceEpoch(item.timeST ?? 0)
+                              .format(format: "yyyy年MM月dd日 HH:mm:ss"),
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 12),
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item.statusName ?? "",
+                                style: TextStyle(
+                                  color: DSColors.primaryColor,
+                                  fontSize: 12,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
+    // return Expanded(
+    //   child: DSRefresher(
+    //     onLoad: _bonusController.getData,
+    //     onRefresh: _bonusController.refreshs,
+    //     controller: _bonusController.refresherController,
+    //     child: ListView.builder(
+    //       itemCount: _bonusController.incomePage.length,
+    //       itemBuilder: (BuildContext context, int index) {
+    //         final item = _bonusController.incomePage[index];
+    //         return DSTouchable(
+    //           onPress: () {},
+    //           child: Container(
+    //             margin: const EdgeInsets.symmetric(horizontal: 12),
+    //             decoration: BoxDecoration(
+    //               border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+    //             ),
+    //             height: 85,
+    //             child: Row(
+    //               children: [
+    //                 Expanded(
+    //                   child: Column(
+    //                     crossAxisAlignment: CrossAxisAlignment.start,
+    //                     mainAxisAlignment: MainAxisAlignment.center,
+    //                     children: [
+    //                       Row(
+    //                         children: [
+    //                           Expanded(
+    //                             child: Text(
+    //                               item.name ?? "",
+    //                               style: TextStyle(
+    //                                 color: DSColors.black3,
+    //                                 fontSize: 14,
+    //                               ),
+    //                               maxLines: 1,
+    //                               overflow: TextOverflow.ellipsis,
+    //                             ),
+    //                           ),
+    //                           Text(
+    //                             "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
+    //                             style: TextStyle(
+    //                                 fontSize: 16, color: DSColors.color_d60048),
+    //                           )
+    //                         ],
+    //                       ),
+    //                       Text(
+    //                         DateTime.fromMillisecondsSinceEpoch(
+    //                                 item.timeST ?? 0)
+    //                             .format(format: "yyyy年MM月dd日 HH:mm:ss"),
+    //                         style:
+    //                             TextStyle(color: DSColors.black9, fontSize: 12),
+    //                       ),
+    //                       Row(
+    //                         children: [
+    //                           Expanded(
+    //                             child: Text(
+    //                               item.statusName ?? "",
+    //                               style: TextStyle(
+    //                                 color: DSColors.primaryColor,
+    //                                 fontSize: 12,
+    //                               ),
+    //                             ),
+    //                           ),
+    //                         ],
+    //                       ),
+    //                     ],
+    //                   ),
+    //                 ),
+    //               ],
+    //             ),
+    //           ),
+    //         );
+    //       },
+    //     ),
+    //   ),
+    // );
   }
 
   // /// 数据列表
@@ -403,10 +476,16 @@ class _BonusPageState extends State<BonusPage> {
           Row(
             children: filterMenuBarView(),
           ),
+          Container(
+            width: MediaQuery.of(context).size.width,
+            height: 1,
+            color: DSColors.borderColor,
+          ),
           getDateTime(),
-          Obx(() {
-            return getRecords();
-          }),
+          // Obx(() {
+          //   return getRecords();
+          // }),
+          getRecords(),
         ],
       ),
     );

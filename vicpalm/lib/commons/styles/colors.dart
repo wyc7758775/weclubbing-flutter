@@ -187,4 +187,14 @@ class DSColors {
   /// 说明:
   static Color get color_767676 =>
       !isDark() ? const Color(0xFF767676) : const Color(0xFF767676);
+
+  /// create by 韦斌 on 2021/11/1 11:07
+  /// 说明:
+  static Color get color_494949 =>
+      !isDark() ? const Color(0xFF494949) : const Color(0xFF494949);
+
+  /// create by 韦斌 on 2021/11/1 11:07
+  /// 说明:
+  static Color get color_DADEE2 =>
+      !isDark() ? const Color(0xFFDADEE2) : const Color(0xFFDADEE2);
 }

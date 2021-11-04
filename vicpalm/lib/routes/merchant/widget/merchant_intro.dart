@@ -36,16 +36,16 @@ class MerchantIntro extends StatelessWidget {
           Container(
             padding: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 16,
-                  color: DSColors.black9,
+                Image.asset(
+                  "assets/images/icon_position.png",
+                  width: 20,
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 16),
                 Expanded(
                     child: Text(
                   address,
@@ -66,7 +66,8 @@ class MerchantIntro extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 13),
                       decoration: BoxDecoration(
                         border: Border(
-                            left: BorderSide(color: DSColors.borderColor)),
+                            left: BorderSide(
+                                width: 0.5, color: DSColors.borderColor)),
                       ),
                       child: Column(
                         children: [
@@ -91,13 +92,12 @@ class MerchantIntro extends StatelessWidget {
               child: Obx(() {
                 return Row(
                   children: [
-                    Icon(
-                      Icons.list_alt_rounded,
-                      color: DSColors.black9,
-                      size: 16,
+                    Image.asset(
+                      "assets/images/icon_synopsis.png",
+                      width: 20,
                     ),
                     const SizedBox(
-                      width: 6,
+                      width: 16,
                     ),
                     Expanded(
                       child: DSText(
