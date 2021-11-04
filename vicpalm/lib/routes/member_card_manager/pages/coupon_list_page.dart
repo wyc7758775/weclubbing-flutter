@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -463,9 +464,13 @@ class CouponListPage extends GetView<dynamic> with UserService {
                     return this.tabIndex.value == 0
                         ? SizedBox()
                         : GestureDetector(
-                            onTap: () {
-                              // Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
-                            },
+                      onTap: () {
+                        DSDialog.show(
+                            titleText: "预充值说明",
+                            labelText:
+                            "是否全部删除已使用/已失效记录？",
+                            confirmText: "确认删除");
+                      },
                             child: Container(
                               alignment: Alignment.center,
                                 width: 40,
