@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'order_detail_product.dart';
@@ -87,6 +88,7 @@ class OrderDetails extends GetView<dynamic> {
                         orderDetailEntity: _orderController.orderInfoEntity),
                     _buildCouponCode(), // 消费券码
                     _buildVirtualCode(), // 虚拟串号
+                    _buildOrderUser(),
                     OrderDetailProduct(
                         orderDetailEntity:
                             _orderController.orderInfoEntity), // 商品信息
@@ -205,6 +207,60 @@ class OrderDetails extends GetView<dynamic> {
                   ],
                 ),
               ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  /// 下单的商家信息
+  Widget _buildOrderUser() {
+    Map<String, String> data =
+        _orderController.getLinkMan(_orderController.orderInfoEntity);
+    return Container(
+      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  data['merchantName'] ?? '',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: DSColors.black),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                        child: DSText(
+                      data: data['phone'] ?? '',
+                      style: TextStyle(fontSize: 12, color: DSColors.black),
+                    )),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          DSTouchable(
+            onPress: () {
+              launch("tel://${data['phone']}");
+            },
+            child: Icon(
+              Icons.local_phone,
+              color: DSColors.primaryColor,
+              size: 25,
             ),
           )
         ],

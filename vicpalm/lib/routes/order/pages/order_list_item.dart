@@ -126,7 +126,7 @@ class OrderItem extends StatelessWidget {
     final String goodsName = items.productName;
     final String goodsSku = items.skuName;
     final String num = items.num.toString();
-    final String price = (items.price / 100).toDouble().toString();
+    final String price = Util.getPriceInFen2yuan(items.price.toString());
     return IntrinsicHeight(
       child: Row(
         children: [

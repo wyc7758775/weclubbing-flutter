@@ -291,6 +291,10 @@ class OrderController extends GetxController with OrderService, MainService {
 
   /// 获取消费券码
   String getCouponCodes([OrderInfoEntity? data]) {
+    if (_orderItemController.isAgentStockUp(data ?? _orderInfoEntity.value)) {
+      return '*********';
+    }
+
     OrderInfoEntity tempOrderInfoEnity = data ?? _orderInfoEntity.value;
     List<String> tempData = [];
     for (var i in tempOrderInfoEnity.items) {
@@ -349,6 +353,19 @@ class OrderController extends GetxController with OrderService, MainService {
     }
 
     return expressCode;
+  }
+
+  /// 获取联系商家的信息
+  Map<String, String> getLinkMan(OrderInfoEntity order) {
+    String merchantName = order.onshelfStore.name;
+    String phone = order.onshelfStore.phone;
+    if (order.addressType == 'merchant' &&
+        order.items[0].typeCode == 'logistics') {
+      merchantName = order.linkman;
+      phone = order.phone;
+    }
+
+    return {'merchantName': merchantName, 'phone': phone};
   }
 
   /// 搜索列表

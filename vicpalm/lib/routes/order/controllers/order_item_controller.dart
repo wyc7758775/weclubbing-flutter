@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -58,6 +59,25 @@ class OrderItemController extends GetxController {
     return typeCode == 'logistics' &&
         addressType == 'user' &&
         trackingNumberExist;
+  }
+
+  /// 0.7 是否在备货中
+  bool isAgentStockUp(OrderInfoEntity order) {
+    bool isStockUp = false;
+
+    if (order.items.isNotEmpty) {
+      if (order.items[0].typeCode == 'logistics' &&
+          order.addressType == 'merchant') {
+        if (hasAgentStore(
+                onshelfStoreCode: order.onshelfStoreCode ?? '',
+                storeCode: order.storeCode) &&
+            order.isSigned == 0) {
+          isStockUp = true;
+        }
+      }
+    }
+
+    return isStockUp;
   }
 
   /**

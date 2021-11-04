@@ -68,7 +68,7 @@ class OrderDetailUserInfo extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+                  border: Border(bottom: BorderSide(color: DSColors.color_F8)),
                 ),
                 child: Row(
                   children: [

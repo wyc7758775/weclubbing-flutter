@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -133,7 +134,6 @@ class OrderDetailProduct extends StatelessWidget {
                               data: orderItem.eventTitle,
                               style: TextStyle(
                                   fontSize: 13, color: DSColors.black3),
-                              // overflow: TextOverflow.ellipsis,
                             )),
                             const SizedBox(
                               width: 40,
@@ -196,15 +196,16 @@ class OrderDetailProduct extends StatelessWidget {
     return Column(
       children: [
         Container(
+          padding: EdgeInsets.only(bottom: DSCommonStyles.spacingSm),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+            border: Border(bottom: BorderSide(color: DSColors.color_F8)),
           ),
           height: 105,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _buildRow('商品总价', totalPrice),
-              _buildRow('商品运费', carriage),
+              _buildRow('商品运费', carriage, carriage == '免邮'),
               _buildRow('分享优惠', discountsCoupons),
               _buildRow('使用券', vipCoupons),
               _buildRow('预充值抵扣', balance),
@@ -250,7 +251,8 @@ class OrderDetailProduct extends StatelessWidget {
   }
 
   /// 公共组件
-  Widget _buildRow(String name, String value) {
+  Widget _buildRow(String name, String value, [bool isShowUnit = false]) {
+    final String data = isShowUnit ? value : '-￥$value';
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -259,7 +261,7 @@ class OrderDetailProduct extends StatelessWidget {
           style: TextStyle(fontSize: 12, color: DSColors.black9),
         ),
         DSText(
-          data: "-￥$value",
+          data: data,
           style: TextStyle(fontSize: 12, color: DSColors.black9),
         ),
       ],
