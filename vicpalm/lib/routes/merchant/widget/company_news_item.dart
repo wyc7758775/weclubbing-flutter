@@ -193,7 +193,7 @@ class CompanyNewsItem extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              tag,
+                              // tag,
                             ],
                           ),
                         ),
@@ -336,6 +336,8 @@ class CompanyNewsItem extends StatelessWidget {
                 ),
               ],
             ),
+          if (fileUrls.isNotEmpty && introduce.isNotEmpty)
+            const SizedBox(height: 8),
           if (fileUrls.length == 1)
             Stack(
               alignment: Alignment.center,
@@ -380,11 +382,14 @@ class CompanyNewsItem extends StatelessWidget {
                   spacing: 4,
                   runSpacing: 4,
                   children: fileUrls.map((item) {
-                    return Image.network(
-                      item.toString(),
-                      width: cell,
-                      height: cell,
-                      fit: BoxFit.cover,
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: Image.network(
+                        item.toString(),
+                        width: cell,
+                        height: cell,
+                        fit: BoxFit.cover,
+                      ),
                     );
                   }).toList(),
                 );

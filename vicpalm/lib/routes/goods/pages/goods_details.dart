@@ -17,7 +17,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
@@ -160,10 +159,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     }
     if (temp != null) {
       goodsInfo(temp.goodsInfo);
-      specMap(temp.goodsSpecMap);
-      specData(temp.goodsSpecList);
-      setChooseSpec();
-      getCoupons();
+      // specMap(temp.goodsSpecMap);
+      // specData(temp.goodsSpecList);
+      // setChooseSpec();
+      // getCoupons();
     }
   }
 
