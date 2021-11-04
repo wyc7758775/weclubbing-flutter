@@ -207,9 +207,10 @@ class _ManagePageState extends State<ManagePage>
                   color: DSColors.black6,
                 ),
               ),
-              progressView(progress: 11 / 12 * 100),
+              progressView(progress: 0),
               Text(
-                "${_promoteController.manageAllData.agentPartnerStatus?.yearCount ?? 0}/${_promoteController.manageAllData.agentPartnerStatus?.minYearCount ?? 0}",
+                // "${_promoteController.manageAllData.agentPartnerStatus?.yearCount ?? 0}/${_promoteController.manageAllData.agentPartnerStatus?.minYearCount ?? 0}",
+                "${_promoteController.manageAllData.agentPartnerStatus?.minYearCount ?? 0}/${_promoteController.manageAllData.agentPartnerStatus?.yearCount ?? 0}",
                 style: TextStyle(
                   color: DSColors.black6,
                 ),

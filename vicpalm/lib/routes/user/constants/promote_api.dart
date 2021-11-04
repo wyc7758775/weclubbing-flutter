@@ -115,4 +115,7 @@ class PromoteApi {
 
   /// 保存请求参数,参数随便添加
   static String getParamsSaveUrl = "/remote/biz/params/save";
+
+  /// 生成小程序二维码
+  static String getWxmlQrcodeMapUrl = "/remote/wechat/wxmlQrcodeMap";
 }
