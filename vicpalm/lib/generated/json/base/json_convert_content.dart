@@ -323,6 +323,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_city_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_tag_list_response_entity.dart';
@@ -1638,6 +1640,9 @@ class JsonConvert<T> {
       case GetUserLowerInfoResponseDataMerchant:
         return getUserLowerInfoResponseDataMerchantFromJson(
             data as GetUserLowerInfoResponseDataMerchant, json) as T;
+      case GetUserLowerTeamListResponseData:
+        return getUserLowerTeamListResponseDataFromJson(
+            data as GetUserLowerTeamListResponseData, json) as T;
       case GetUserMerchantListResponseData:
         return getUserMerchantListResponseDataFromJson(
             data as GetUserMerchantListResponseData, json) as T;
@@ -2874,6 +2879,9 @@ class JsonConvert<T> {
       case GetUserLowerInfoResponseDataMerchant:
         return getUserLowerInfoResponseDataMerchantToJson(
             data as GetUserLowerInfoResponseDataMerchant);
+      case GetUserLowerTeamListResponseData:
+        return getUserLowerTeamListResponseDataToJson(
+            data as GetUserLowerTeamListResponseData);
       case GetUserMerchantListResponseData:
         return getUserMerchantListResponseDataToJson(
             data as GetUserMerchantListResponseData);
@@ -4380,6 +4388,9 @@ class JsonConvert<T> {
     }
     if (type == (GetUserLowerInfoResponseDataMerchant).toString()) {
       return GetUserLowerInfoResponseDataMerchant().fromJson(json);
+    }
+    if (type == (GetUserLowerTeamListResponseData).toString()) {
+      return GetUserLowerTeamListResponseData().fromJson(json);
     }
     if (type == (GetUserMerchantListResponseData).toString()) {
       return GetUserMerchantListResponseData().fromJson(json);
@@ -7026,6 +7037,12 @@ class JsonConvert<T> {
       return data
           .map<GetUserLowerInfoResponseDataMerchant>(
               (e) => GetUserLowerInfoResponseDataMerchant().fromJson(e))
+          .toList() as M;
+    }
+    if (<GetUserLowerTeamListResponseData>[] is M) {
+      return data
+          .map<GetUserLowerTeamListResponseData>(
+              (e) => GetUserLowerTeamListResponseData().fromJson(e))
           .toList() as M;
     }
     if (<GetUserMerchantListResponseData>[] is M) {

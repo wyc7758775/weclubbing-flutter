@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
@@ -44,27 +45,25 @@ class _IncomePageState extends State<IncomePage> {
                   vertical: 2,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.grey.withAlpha(50),
+                  color: DSColors.color_F8,
                   borderRadius: BorderRadius.circular(100),
                 ),
-                child: DSText(
-                  data: hint,
-                  style: const TextStyle(
+                child: Text(
+                  hint ?? "",
+                  style: TextStyle(
                     fontSize: 12,
+                    color: DSColors.color_494949,
                   ),
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(
-                  top: 10,
-                  left: 10,
-                  right: 10,
+                padding: EdgeInsets.only(
+                  top: DSCommonStyles.spacingMd,
+                  // left: 10,
+                  // right: 10,
                 ),
-                child: DSText(
-                  data: text != null
-                      ? "¥ ${Util.getPriceInFen2yuan(text)}"
-                      : "0.00",
-                  // data: "¥ 0.00",
+                child: Text(
+                  text ?? "0",
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: color ?? DSColors.primaryColor,
@@ -83,14 +82,15 @@ class _IncomePageState extends State<IncomePage> {
   Widget amountDisplayAreaView() {
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.symmetric(
-        vertical: 10,
-        horizontal: 12,
+      padding: EdgeInsets.only(
+        left: DSCommonStyles.spacingSm,
+        top: DSCommonStyles.spacingMd,
+        right: DSCommonStyles.spacingSm,
       ),
       child: Column(
         children: [
           Container(
-            height: 160,
+            height: 155,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               gradient: LinearGradient(
@@ -112,10 +112,10 @@ class _IncomePageState extends State<IncomePage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const DSText(
-                        data: "可提现推广收益(元)",
+                      Text(
+                        "可提现推广收益(元)",
                         style: TextStyle(
-                          color: Colors.white,
+                          color: DSColors.white,
                           fontSize: 12,
                         ),
                       ),
@@ -137,8 +137,11 @@ class _IncomePageState extends State<IncomePage> {
                               color: Colors.white,
                               size: 15,
                             ),
-                            DSText(
-                              data: "金额问题",
+                            SizedBox(
+                              width: 8,
+                            ),
+                            Text(
+                              "金额问题",
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,
@@ -151,8 +154,8 @@ class _IncomePageState extends State<IncomePage> {
                   ),
                 ),
                 Container(
-                  height: 1,
-                  color: Colors.white,
+                  height: 0.5,
+                  color: DSColors.white.withOpacity(0.1),
                 ),
                 Expanded(
                   child: Column(
@@ -161,9 +164,8 @@ class _IncomePageState extends State<IncomePage> {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 20),
                         child: Obx(() {
-                          return DSText(
-                            data: _promoteController
-                                        .settlementSum.merchantWaiting !=
+                          return Text(
+                            _promoteController.settlementSum.merchantWaiting !=
                                     null
                                 ? Util.getPriceInFen2yuan(_promoteController
                                     .settlementSum.merchantWaiting!
@@ -206,17 +208,18 @@ class _IncomePageState extends State<IncomePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(
-              top: 29,
+            padding: EdgeInsets.only(
+              top: 30,
+              bottom: DSCommonStyles.spacingMd,
             ),
             child: Row(
               children: [
                 Obx(() {
                   return unreviewedAndPendingIncomeItem(
                     hint: "未审核金额",
-                    text:
+                    text: Util.getPriceInFen2yuan(
                         (_promoteController.settlementSum.merchantPending ?? 0)
-                            .toString(),
+                            .toString()),
                     onPress: () {
                       Get.toNamed<dynamic>(
                         UserPageKeys.unExamineUnArrival,
@@ -226,90 +229,107 @@ class _IncomePageState extends State<IncomePage> {
                   );
                 }),
                 Container(
-                  width: 1,
-                  height: 30,
-                  color: Colors.grey,
+                  width: 0.5,
+                  height: 60,
+                  color: DSColors.borderColor,
                 ),
                 Obx(() {
                   return unreviewedAndPendingIncomeItem(
                     hint: "待收入",
-                    text: (_promoteController.settlementSum.incomeWait ?? 0)
-                        .toString(),
+                    text: Util.getPriceInFen2yuan(
+                        (_promoteController.settlementSum.incomeWait ?? 0)
+                            .toString()),
                     color: Colors.black,
                     onPress: () {
                       Get.toNamed<dynamic>(UserPageKeys.bonusPage);
                     },
                   );
                 }),
+                Container(
+                  width: 0.5,
+                  height: 60,
+                  color: DSColors.borderColor,
+                ),
+                Obx(() {
+                  return unreviewedAndPendingIncomeItem(
+                    hint: "企业银行卡",
+                    text:
+                        "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
+                    color: Colors.black,
+                    onPress: () {
+                      Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
+                    },
+                  );
+                }),
               ],
             ),
           ),
-          DSTouchable(
-            onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
-            },
-            child: Container(
-              height: 35,
-              margin: const EdgeInsets.only(
-                top: 16,
-              ),
-              padding: const EdgeInsets.only(
-                right: 16,
-              ),
-              decoration: BoxDecoration(
-                color: DSColors.color_F8,
-                borderRadius: BorderRadius.circular(5),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  ClipPath(
-                    clipper: Tailoring(),
-                    child: Container(
-                      height: 35,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(5),
-                          bottomLeft: Radius.circular(5),
-                        ),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFFFFCF58),
-                            Color(0xFFFFE194),
-                          ],
-                        ),
-                      ),
-                      alignment: Alignment.center,
-                      child: const DSText(
-                        data: "企业银行卡",
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Obx(() {
-                    return Flexible(
-                      child: DSText(
-                        data:
-                            "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 20,
-                        ),
-                      ),
-                    );
-                  }),
-                ],
-              ),
-            ),
-          ),
+          // DSTouchable(
+          //   onPress: () {
+          //     Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
+          //   },
+          //   child: Container(
+          //     height: 35,
+          //     margin: const EdgeInsets.only(
+          //       top: 16,
+          //     ),
+          //     padding: const EdgeInsets.only(
+          //       right: 16,
+          //     ),
+          //     decoration: BoxDecoration(
+          //       color: DSColors.color_F8,
+          //       borderRadius: BorderRadius.circular(5),
+          //     ),
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //       children: [
+          //         ClipPath(
+          //           clipper: Tailoring(),
+          //           child: Container(
+          //             height: 35,
+          //             padding: const EdgeInsets.symmetric(
+          //               horizontal: 20,
+          //             ),
+          //             decoration: const BoxDecoration(
+          //               borderRadius: BorderRadius.only(
+          //                 topLeft: Radius.circular(5),
+          //                 bottomLeft: Radius.circular(5),
+          //               ),
+          //               gradient: LinearGradient(
+          //                 begin: Alignment.topCenter,
+          //                 end: Alignment.bottomCenter,
+          //                 colors: [
+          //                   Color(0xFFFFCF58),
+          //                   Color(0xFFFFE194),
+          //                 ],
+          //               ),
+          //             ),
+          //             alignment: Alignment.center,
+          //             child: const Text(
+          //               "企业银行卡",
+          //               style: TextStyle(
+          //                 fontSize: 14,
+          //                 color: Colors.white,
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //         Obx(() {
+          //           return Flexible(
+          //             child: Text(
+          //
+          //                   "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
+          //               overflow: TextOverflow.ellipsis,
+          //               style: const TextStyle(
+          //                 fontSize: 20,
+          //               ),
+          //             ),
+          //           );
+          //         }),
+          //       ],
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -345,8 +365,8 @@ class _IncomePageState extends State<IncomePage> {
   //       color: bgColors,
   //       borderRadius: BorderRadius.circular(10),
   //     ),
-  //     child: DSText(
-  //       data: text,
+  //     child: Text(
+  //        text,
   //       style: TextStyle(
   //         fontSize: 10,
   //         color: textColor,
@@ -367,71 +387,73 @@ class _IncomePageState extends State<IncomePage> {
       color: DSColors.white,
       child: DSTouchable(
         onPress: onPress,
-        child: Container(
-          height: 45,
-          margin: const EdgeInsets.symmetric(
-            horizontal: 12,
-          ),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: isShowBorder
-                  ? BorderSide(
-                      // width: 1,
-                      color: DSColors.color_E5,
-                    )
-                  : BorderSide.none,
+        child: Column(
+          children: [
+            Container(
+              height: 48,
+              margin: const EdgeInsets.symmetric(
+                horizontal: 12,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Row(
+                      children: [
+                        Icon(
+                          icon,
+                          color: DSColors.primaryColor,
+                          size: 20,
+                        ),
+                        const SizedBox(
+                          width: 8,
+                        ),
+                        Flexible(
+                          child: Text(
+                            labelLeft ?? "",
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.normal,
+                              color: DSColors.black,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Flexible(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 5,
+                            ),
+                            // color: Colors.red,
+                            alignment: Alignment.centerRight,
+                            child: labelRight ?? Container(),
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios_outlined,
+                          color: DSColors.black9,
+                          size: 12,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                child: Row(
-                  children: [
-                    Icon(
-                      icon,
-                      color: const Color(0xFF2E6DFF),
-                      size: 20,
-                    ),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Flexible(
-                      child: DSText(
-                        data: labelLeft,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.normal,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+            if (isShowBorder)
+              Container(
+                width: MediaQuery.of(context).size.width,
+                margin: const EdgeInsets.only(left: 12),
+                height: 0.5,
+                color: DSColors.borderColor,
               ),
-              Flexible(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                        ),
-                        // color: Colors.red,
-                        alignment: Alignment.centerRight,
-                        child: labelRight ?? Container(),
-                      ),
-                    ),
-                    Icon(
-                      Icons.arrow_forward_ios_outlined,
-                      color: DSColors.black9,
-                      size: 15,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          ],
         ),
       ),
     );
@@ -442,15 +464,17 @@ class _IncomePageState extends State<IncomePage> {
     return Column(
       children: [
         itemView(
-            labelLeft: "提现记录",
-            onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
-            }),
+          labelLeft: "提现记录",
+          onPress: () {
+            Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+          },
+        ),
         itemView(
-            labelLeft: "奖励金",
-            onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.bonusPage);
-            }),
+          labelLeft: "奖励金",
+          onPress: () {
+            Get.toNamed<dynamic>(UserPageKeys.bonusPage);
+          },
+        ),
         Obx(() {
           return itemView(
               labelLeft: "实名认证",
@@ -499,8 +523,8 @@ class _IncomePageState extends State<IncomePage> {
     //     iconTheme: const IconThemeData(
     //       color: Colors.black, //修改颜色
     //     ),
-    //     title: DSText(
-    //       data: "收益提现",
+    //     title: Text(
+    //        "收益提现",
     //       style: TextStyle(
     //         color: DSColors.black,
     //         fontSize: 16,
