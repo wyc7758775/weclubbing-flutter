@@ -45,7 +45,7 @@ class OrderItem extends StatelessWidget {
           _buildGoodsInfo(),
           _buildFinalPrice(),
           _buildAddress(),
-          _buildOptions()
+          buildOptions()
         ],
       ),
     );
@@ -273,8 +273,9 @@ class OrderItem extends StatelessWidget {
           verticalDirection: VerticalDirection.up,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const DSIcon(
-              icon: Iconfont.iconWallet,
+            Icon(
+              Icons.location_on_outlined,
+              color: DSColors.primaryColor,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -287,10 +288,10 @@ class OrderItem extends StatelessWidget {
                 ),
                 SizedBox(
                   width: 250,
-                  child: Text('${address}',
+                  child: Text(address,
                       overflow: TextOverflow.ellipsis,
                       softWrap: false,
-                      style: TextStyle(color: Colors.black)),
+                      style: const TextStyle(color: Colors.black)),
                 ),
               ],
             )
@@ -301,7 +302,7 @@ class OrderItem extends StatelessWidget {
   }
 
   /// 底部主要功能按钮button
-  Widget _buildOptions() {
+  Widget buildOptions() {
     final OrderInfoItems orderItems = order.items[0];
     List<Widget> finalButtons = _orderItemController.getUserButtons(
         status: order.status,
@@ -311,7 +312,7 @@ class OrderItem extends StatelessWidget {
         trackingNumberExist: order.trackingNumberExist,
         returnAble: orderItems.returnAble,
         damagePrice: orderItems.damagePrice,
-        onshelfStoreCode: order.onshelfStoreCode,
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
     return SizedBox(
       height: 50,
@@ -320,6 +321,7 @@ class OrderItem extends StatelessWidget {
           Expanded(child: Container()),
           Expanded(
               child: Row(
+            // crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: finalButtons,
           )),

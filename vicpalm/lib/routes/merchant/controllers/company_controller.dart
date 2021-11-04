@@ -98,17 +98,6 @@ class CompanyController extends GetxController with CompanyService {
     _showDetails(value);
   }
 
-  /// 动态详情
-  final _newsDetails = CompanyNewsList().obs;
-
-  /// 动态详情
-  CompanyNewsList get newsDetails => _newsDetails.value;
-
-  /// 动态详情
-  set newsDetails(CompanyNewsList value) {
-    _newsDetails(value);
-  }
-
   /// 获取企业信息
   Future<CompanyInfo> getCompanyInfo(String merchantCode) async {
     /// 记录访问
@@ -229,5 +218,10 @@ class CompanyController extends GetxController with CompanyService {
   Future<CompanyGoods> getMerchantGoodsList(
       {required String merchantCode, required int page}) async {
     return await getCompanyGoods(merchantCode, page);
+  }
+
+  /// 获取动态详情
+  Future<CompanyNewsList?> getNewsInfoById({required String id}) async {
+    return await getNewsInfo(id: id);
   }
 }

@@ -14,12 +14,14 @@ class GoodsIntroduce extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.only(top: 12),
+      color: DSColors.white,
       padding: const EdgeInsets.only(top: 15, bottom: 8, left: 12, right: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(
-            data: "商品详情",
+          Text(
+            "商品详情",
             style: TextStyle(
                 fontSize: 15,
                 color: DSColors.black3,
@@ -29,8 +31,8 @@ class GoodsIntroduce extends StatelessWidget {
             height: 8,
           ),
           if ((goods.description ?? "").isNotEmpty)
-            DSText(
-              data: goods.description,
+            Text(
+              goods.description ?? "",
               style: TextStyle(fontSize: 13, color: DSColors.black3),
             ),
         ],

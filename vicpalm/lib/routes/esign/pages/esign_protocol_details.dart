@@ -19,7 +19,6 @@ export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
-
   /// 协议数据
   late AgreementListItem protocolData;
 
@@ -38,7 +37,7 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   ///跳转填写签约信息
-  void onPressSignType (int signIde) {
+  void onPressSignType(int signIde) {
     final Map<String, dynamic> params = <String, dynamic>{};
     params['protocolData'] = protocolData;
     params['signIde'] = signIde;
@@ -46,36 +45,41 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   /// 下载/分享协议
-  void downLoadFile () {
-
-  }
+  void downLoadFile() {}
 
   ///跳转填写签约信息
-  void goSign (BuildContext context) {
+  void goSign(BuildContext context) {
     // 弹窗选择协议类型
     if (protocolData.allowSignIde == 0) {
       DSActionSheet.show(
           cancelText: '取消',
           fullWidth: true,
           child: getProtocolTypeSelect(context));
-    }else if (protocolData.allowSignIde == 1) {
+    } else if (protocolData.allowSignIde == 1) {
       onPressSignType(EsignConstantsKeys.person);
-    }else if (protocolData.allowSignIde == 2) {
+    } else if (protocolData.allowSignIde == 2) {
       onPressSignType(EsignConstantsKeys.company);
     }
   }
 
   /// 按钮点击
-  void btnOnPress (BuildContext context) {
-    if (protocolData.signStatus == 0 || protocolData.signStatus == 3 || protocolData.signStatus == 5) { //待签约/完善 升级签约 重新签约
+  void btnOnPress(BuildContext context) {
+    if (protocolData.signStatus == 0 ||
+        protocolData.signStatus == 3 ||
+        protocolData.signStatus == 5) {
+      //待签约/完善 升级签约 重新签约
       goSign(context);
-    }else if (protocolData.signStatus == 1) { //已签约
+    } else if (protocolData.signStatus == 1) {
+      //已签约
       downLoadFile();
-    }else if (protocolData.signStatus == 6) { //审核中
-
-    }else if (protocolData.signStatus == 2) { //审核失败
+    } else if (protocolData.signStatus == 6) {
+      //审核中
+      Get.toNamed<dynamic>(EsignPageKeys.underreview);
+    } else if (protocolData.signStatus == 2) {
+      //审核失败
       goSign(context);
-    }else if (protocolData.signStatus == 7) {  //可签约
+    } else if (protocolData.signStatus == 7) {
+      //可签约
       //跳转第三方签约
     }
   }

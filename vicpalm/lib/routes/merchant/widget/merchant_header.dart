@@ -556,10 +556,9 @@ class MerchantHeader extends StatelessWidget {
                   onPress: () {},
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.phone_in_talk_outlined,
-                        color: DSColors.black6,
-                        size: 20,
+                      Image.asset(
+                        "assets/images/icon_call.png",
+                        width: 20,
                       ),
                       const SizedBox(width: 4),
                       DSText(
@@ -573,10 +572,9 @@ class MerchantHeader extends StatelessWidget {
                   onPress: () {},
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.sports_baseball,
-                        color: DSColors.black6,
-                        size: 18,
+                      Image.asset(
+                        "assets/images/icon_earth.png",
+                        width: 20,
                       ),
                       const SizedBox(width: 4),
                       Text(

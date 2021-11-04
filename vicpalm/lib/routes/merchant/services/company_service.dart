@@ -375,15 +375,15 @@ mixin CompanyService {
   Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
-    var prame = <String, dynamic>{
+    var parame = <String, dynamic>{
       'merchantCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
-    prame.removeWhere((key, dynamic value) => value == null);
+    parame.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage, query: prame);
+          path: MerchantApi.storeHomePage, query: parame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -426,7 +426,7 @@ mixin CompanyService {
     queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyNews>(
-        path: MerchantApi.merchantStatus,
+        path: MerchantApi.newsList,
         query: queryParameters,
       );
       if (_result.isDataValid) {
@@ -520,7 +520,8 @@ mixin CompanyService {
   Future<CompanyNewsList?> getNewsInfo({required String id}) async {
     try {
       final _result = await ApiClient().getResult<CompanyNewsList>(
-          path: MerchantApi.newInfo, query: <String, String>{'newsId': id});
+          path: MerchantApi.newInfo,
+          query: <String, dynamic>{'newsId': id, 'setMerchant': true});
       if (_result.result && _result.data != null) {
         return _result.data!;
       }

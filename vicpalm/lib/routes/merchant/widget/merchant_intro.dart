@@ -68,12 +68,18 @@ class MerchantIntro extends StatelessWidget {
                         border: Border(
                             left: BorderSide(color: DSColors.borderColor)),
                       ),
-                      child: Center(
-                        child: Text(
-                          "导航",
-                          style:
-                              TextStyle(fontSize: 12, color: DSColors.black6),
-                        ),
+                      child: Column(
+                        children: [
+                          Image.asset(
+                            "assets/images/icon_merchant_navigator.png",
+                            width: 16,
+                          ),
+                          Text(
+                            "导航",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black6),
+                          )
+                        ],
                       ),
                     ))
               ],

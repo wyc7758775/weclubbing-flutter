@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 
 
 /// 绑定类
@@ -11,5 +12,6 @@ class AuthenticCenterBinding implements Bindings {
     Get.lazyPut<AuthenticCenterController>(() {
       return AuthenticCenterController();
     });
+    Get.lazyPut<ProfitController>(() => ProfitController());
   }
 }

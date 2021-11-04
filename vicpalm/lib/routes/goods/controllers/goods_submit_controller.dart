@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
@@ -15,7 +16,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 
 ///提交订单控制器
 class GoodsSubmitController extends GetxController with GoodsSubmitService {
@@ -404,17 +404,20 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
         PaymentPassword.show(
             message: "请输入支付密码",
             result: (value, pin) {
-              if (value) {
+              final String password = pin;
+              if (value && password != "") {
                 final rsaPK = _appController.computedRSAPublicKey;
-                //rsaPK.encrypt(value)
                 _payController.paySubmit(
                     model: ProductRequest(
                       orderCode: orderCode,
                       deductBalance: 1,
+                      password: rsaPK!.encrypt(password) as int,
                       // orderCode: "",
                     ),
                     type: BuyType.product,
                     callBack: (value) {});
+              } else {
+                DSToast.show(text: '密码错误');
               }
             });
       } else {
