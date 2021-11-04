@@ -851,9 +851,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   onPress: () {
                     _goodsController.collection(_goodsCode);
                   },
-                  onLongPress: () {
-                    Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
-                  },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

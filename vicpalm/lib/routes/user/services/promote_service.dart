@@ -1272,7 +1272,7 @@ mixin PromoteService {
   /// * [inviteCode] 类型: [String], 选填, inviteCode
   ///
   /// * [loading] 类型: [bool], 选填, 是否显示loading
-  Future<void> getParamsSave({
+  Future<String?> getParamsSave({
     String? appId,
     String? scene,
     String? page,
@@ -1283,7 +1283,7 @@ mixin PromoteService {
     bool? loading,
   }) async {
     try {
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<String>(
         path: PromoteApi.getParamsSaveUrl,
         showLoading: loading ?? false,
         query: <String, dynamic>{
@@ -1296,13 +1296,57 @@ mixin PromoteService {
           "inviteCode": inviteCode,
         },
       );
-
       if (_result.isDataValid) {
-        // return _result.data;
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
         'getParamsSave',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 保存请求参数, 参数随便添加
+  ///
+  /// * [userId] 类型: [String], 必填, 接收用户ID
+  /// * [scene] 类型: [String], 必填, 场景
+  /// * [page] 类型: [String], 必填, 页面
+  ///
+  /// * [appId] 类型: [String], 选填, appId
+  /// * [size] 类型: [String], 选填, 尺寸
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<String?> getWxmlQrcodeMap({
+    required String userId,
+    required String scene,
+    required String page,
+    String? appId,
+    String? size,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<String>(
+        path: PromoteApi.getWxmlQrcodeMapUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "scene": scene,
+          "page": page,
+          "appId": appId,
+          "size": size,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getWxmlQrcodeMap',
         error: error,
         stackTrace: stackTrace,
       );

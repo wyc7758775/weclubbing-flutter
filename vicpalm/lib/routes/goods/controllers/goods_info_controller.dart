@@ -222,7 +222,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
           } else if (item["areaType"].toString() == "2") {
             /// 付费
             logistic = true;
-            price = item["basicPrice"] as double;
+            price = (item["basicPrice"] as int).toDouble();
             if (value["chargeType"] != null &&
                 value["chargeType"].toString() == "1") {
               int weight = 1;

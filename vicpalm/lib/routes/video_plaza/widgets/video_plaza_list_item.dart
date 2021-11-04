@@ -216,7 +216,7 @@ class VideoPlazaListItem extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: 35,
+            bottom: 24,
             child: SafeArea(
               left: true,
               top: true,
@@ -224,7 +224,7 @@ class VideoPlazaListItem extends StatelessWidget {
               bottom: true,
               child: SizedBox(
                 width: _w,
-                height: 120,
+                height: 140,
                 child: Column(
                   children: [
                     Row(
@@ -333,20 +333,27 @@ class VideoPlazaListItem extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Container(
-                      margin: const EdgeInsets.only(left: 15),
-                      width: _w,
-                      height: 20,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              "${item.description}",
-                              style: const TextStyle(
-                                  color: Colors.white, fontSize: 16),
+                    Flexible(
+                      child: Container(
+                        margin: const EdgeInsets.only(left: 15),
+                        //color: Colors.red,
+                        width: _w,
+                        //height: 40,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "${item.description}",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                maxLines: 2,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     )
                   ],

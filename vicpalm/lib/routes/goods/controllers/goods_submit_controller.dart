@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
@@ -415,7 +416,11 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
                       // orderCode: "",
                     ),
                     type: BuyType.product,
-                    callBack: (value) {});
+                    callBack: (value) {
+                      value
+                          ? Get.toNamed<dynamic>(GoodsPageKeys.paySuccess)
+                          : null;
+                    });
               } else {
                 DSToast.show(text: '密码错误');
               }
@@ -430,7 +435,9 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
               // orderCode: "",
             ),
             type: BuyType.product,
-            callBack: (value) {});
+            callBack: (value) {
+              value ? Get.toNamed<dynamic>(GoodsPageKeys.paySuccess) : null;
+            });
       }
     }
   }
