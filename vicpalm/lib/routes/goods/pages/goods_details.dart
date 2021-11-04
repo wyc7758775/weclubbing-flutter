@@ -19,11 +19,9 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart'
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
-// import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
@@ -98,6 +96,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     // _goodsCode = "1635927104127109997";
     //_goodsCode = "1635727131426104653";
 
+    /*
+
     if (_goodsCode.isEmpty) {
       DSToast.show(text: "错误的商品Code");
     } else {
@@ -144,46 +144,67 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         getCoupons();
       });
     }
+
+     */
+  }
+
+  Future<void> getData() async {
+    /// 由于缓存数据转实体类
+    GoodsInfo? temp = _goodsController.getGoodsInfoByEventCode(_goodsCode);
+
+    if (temp == null) {
+      temp = (await _goodsController.getGoodsInfoFromRemote(_goodsCode)).data;
+    } else {
+      /// 无论是否本地有缓存，都要调用一次服务器请求以刷新数据
+      _goodsController.getGoodsInfoFromRemote(_goodsCode);
+    }
+    if (temp != null) {
+      goodsInfo(temp.goodsInfo);
+      specMap(temp.goodsSpecMap);
+      specData(temp.goodsSpecList);
+      setChooseSpec();
+      getCoupons();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Expanded(
-            child: Obx(() {
-              if (goodsInfo.value.code == null) {
-                return GoodsSkeleton(
-                  goodsCode: _goodsCode,
-                );
-              }
-              return CustomScrollView(
-                controller: _goodsController.scrollController,
-                slivers: [
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: GoodsHeader(
-                        minHeight: MediaQuery.of(context).padding.top + 50,
-                        maxHeight: MediaQuery.of(context).size.width,
-                        goodsCode: _goodsCode),
-                  ),
-                  SliverToBoxAdapter(
-                    child: getGoodsMessage(),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Container(
-                      key: _goodsController.key1,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          getGoodsIntroduce(),
-                          getGoodsImages(),
-                        ],
+      body: DSLoader(
+        request: () async {
+          if (_goodsCode.isEmpty) {
+            return const DSLoaderEvent.error(message: "错误的商品Code");
+          }
+          await getData();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return Column(
+            children: [
+              Expanded(
+                child: CustomScrollView(
+                  controller: _goodsController.scrollController,
+                  slivers: [
+                    GoodsHeader(
+                      goodsInfo: goodsInfo.value,
+                      maxHeight: MediaQuery.of(context).size.width,
+                    ),
+                    SliverToBoxAdapter(
+                      child: getGoodsMessage(),
+                    ),
+                    SliverToBoxAdapter(
+                      child: Container(
+                        key: _goodsController.key1,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            getGoodsIntroduce(),
+                            getGoodsImages(),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  /*
+                    /*
                   SliverToBoxAdapter(
                     child: Container(
                       key: _goodsController.key2,
@@ -208,12 +229,13 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   )
 
                    */
-                ],
-              );
-            }),
-          ),
-          getAction(),
-        ],
+                  ],
+                ),
+              ),
+              getAction(),
+            ],
+          );
+        },
       ),
     );
   }
@@ -758,12 +780,14 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 操作
   Widget getAction() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      margin: EdgeInsets.only(
+      color: DSColors.white,
+      padding: EdgeInsets.only(
+          left: 12,
+          right: 12,
+          top: 12,
           bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
-              ? 12
-              : MediaQueryData.fromWindow(window).padding.bottom),
-      height: 48,
+              ? 24
+              : (MediaQueryData.fromWindow(window).padding.bottom + 12)),
       child: Row(
         children: [
           Expanded(
@@ -825,15 +849,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                 ),
                 DSTouchable(
                   onPress: () {
-                    // _goodsController.collection(_goodsCode);
-                    Get.toNamed<dynamic>(GoodsPageKeys.submitOrder, arguments: {
-                      "goodsInfo": goodsInfo.value,
-                      "specData": specData,
-                      "specMap": specMap,
-                    });
-                  },
-                  onLongPress: () {
-                    Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
+                    _goodsController.collection(_goodsCode);
                   },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -878,8 +894,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                             color: DSColors.primaryColor.withOpacity(0.5),
                           ),
                           child: Center(
-                            child: DSText(
-                              data: "加入购物车",
+                            child: Text(
+                              "加入购物车",
                               style: TextStyle(
                                   color: DSColors.white, fontSize: 13),
                             ),
@@ -890,9 +906,12 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     Expanded(
                       child: DSTouchable(
                         onPress: () {
-                          if (goodsInfo.value.code != null) {
-                            Get.toNamed<dynamic>(OrderPageKeys.orderList);
-                          }
+                          Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
+                              arguments: {
+                                "goodsInfo": goodsInfo.value,
+                                "specData": specData,
+                                "specMap": specMap,
+                              });
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -902,8 +921,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                             color: DSColors.primaryColor,
                           ),
                           child: Center(
-                            child: DSText(
-                              data: "立即购买",
+                            child: Text(
+                              "立即购买",
                               style: TextStyle(
                                   color: DSColors.white, fontSize: 13),
                             ),

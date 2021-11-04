@@ -14,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_man
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_city_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_tag_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
@@ -1208,6 +1209,144 @@ mixin PromoteService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getUserMerchantList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取下级用户的团队列表(个人代理、推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [lowerId] 类型: [String], 必填, 下级id
+  /// * [skip] 类型: [int], 必填, 跳过多少条
+  /// * [limit] 类型: [int], 必填, 每页多少条
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<List<GetUserLowerTeamListResponseData>?> getUserLowerTeamList({
+    required String userId,
+    required String lowerId,
+    required int skip,
+    required int limit,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserLowerTeamListResponseData>>(
+        path: PromoteApi.getUserLowerTeamListUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "lowerId": lowerId,
+          "skip": skip,
+          "limit": limit,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserLowerTeamList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 保存请求参数, 参数随便添加
+  ///
+  /// * [appId] 类型: [String], 选填, appId
+  /// * [scene] 类型: [String], 选填, scene
+  /// * [page] 类型: [String], 选填, page
+  /// * [size] 类型: [String], 选填, size
+  /// * [userId] 类型: [String], 选填, userId
+  /// * [userCode] 类型: [String], 选填, userCode
+  /// * [inviteCode] 类型: [String], 选填, inviteCode
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<String?> getParamsSave({
+    String? appId,
+    String? scene,
+    String? page,
+    String? size,
+    String? userId,
+    String? userCode,
+    String? inviteCode,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: PromoteApi.getParamsSaveUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "appId": appId,
+          "scene": scene,
+          "page": page,
+          "size": size,
+          "userId": userId,
+          "userCode": userCode,
+          "inviteCode": inviteCode,
+        },
+      );
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getParamsSave',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 保存请求参数, 参数随便添加
+  ///
+  /// * [userId] 类型: [String], 必填, 接收用户ID
+  /// * [scene] 类型: [String], 必填, 场景
+  /// * [page] 类型: [String], 必填, 页面
+  ///
+  /// * [appId] 类型: [String], 选填, appId
+  /// * [size] 类型: [String], 选填, 尺寸
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<String?> getWxmlQrcodeMap({
+    required String userId,
+    required String scene,
+    required String page,
+    String? appId,
+    String? size,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<String>(
+        path: PromoteApi.getWxmlQrcodeMapUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "scene": scene,
+          "page": page,
+          "appId": appId,
+          "size": size,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getWxmlQrcodeMap',
         error: error,
         stackTrace: stackTrace,
       );

@@ -270,7 +270,8 @@ class SettlementItem extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 12),
       padding: const EdgeInsets.symmetric(vertical: 15),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.borderColor))),
+          border: Border(
+              bottom: BorderSide(width: 0.5, color: DSColors.borderColor))),
       child: Row(
         children: [
           image.isEmpty

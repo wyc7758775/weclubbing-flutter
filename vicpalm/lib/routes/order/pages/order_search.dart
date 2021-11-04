@@ -93,7 +93,7 @@ class _OrderSearchState extends State<OrderSearch> {
             onPress: () {
               Get.to<dynamic>(OrderDetails());
             },
-            child: OrderItem(order: item),
+            child: OrderItem(order: item, listController: _orderController.searchListController,),
           )),
     ));
   }

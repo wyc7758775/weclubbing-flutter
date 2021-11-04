@@ -924,6 +924,16 @@ class GetGoodsInfoResponseDataProduct
 
   ///
   int? houseEventCount;
+
+  ///
+  GetGoodsInfoResponseDataProductOrderRealEstateAttach? orderRealEstateAttach;
+}
+
+///
+class GetGoodsInfoResponseDataProductOrderRealEstateAttach
+    with JsonConvert<GetGoodsInfoResponseDataProductOrderRealEstateAttach> {
+  String? panoramicUrl;
+  String? coverImg;
 }
 
 ///

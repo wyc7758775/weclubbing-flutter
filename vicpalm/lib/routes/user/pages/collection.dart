@@ -629,8 +629,9 @@ class _CollectionItemState extends State<CollectionItem> {
                 Container(
                   margin: const EdgeInsets.only(top: 12),
                   decoration: BoxDecoration(
-                    border:
-                        Border(top: BorderSide(color: DSColors.borderColor)),
+                    border: Border(
+                        top: BorderSide(
+                            width: 0.5, color: DSColors.borderColor)),
                   ),
                   height: 32,
                   child: Row(

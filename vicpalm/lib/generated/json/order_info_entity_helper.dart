@@ -476,6 +476,19 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
         ? int.tryParse(json['payPrice'])
         : json['payPrice'].toInt();
   }
+  if (json['eventAddress'] != null) {
+    data.eventAddress = json['eventAddress'].toString();
+  }
+  if (json['eventLng'] != null) {
+    data.eventLng = json['eventLng'] is String
+        ? int.tryParse(json['eventLng'])
+        : json['eventLng'].toInt();
+  }
+  if (json['eventLat'] != null) {
+    data.eventLat = json['eventLat'] is String
+        ? int.tryParse(json['eventLat'])
+        : json['eventLat'].toInt();
+  }
   return data;
 }
 
@@ -506,6 +519,9 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
   data['balanceAmount'] = entity.balanceAmount;
   data['autoFinishTime'] = entity.autoFinishTime;
   data['payPrice'] = entity.payPrice;
+  data['eventAddress'] = entity.eventAddress;
+  data['eventLng'] = entity.eventLng;
+  data['eventLat'] = entity.eventLat;
   return data;
 }
 

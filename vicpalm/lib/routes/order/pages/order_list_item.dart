@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -11,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -23,11 +25,16 @@ class OrderItem extends StatelessWidget {
   ///用户控制器
   final _userController = UserController();
 
+  final _orderController = OrderController();
+
   ///
-  OrderItem({Key? key, required this.order}) : super(key: key);
+  OrderItem({Key? key, required this.order, required this.listController}) : super(key: key);
 
   ///
   final OrderInfoEntity order;
+
+  ///
+  final DSListController<OrderInfoEntity> listController;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +52,7 @@ class OrderItem extends StatelessWidget {
           _buildGoodsInfo(),
           _buildFinalPrice(),
           _buildAddress(),
-          _buildOptions()
+          buildOptions()
         ],
       ),
     );
@@ -273,8 +280,9 @@ class OrderItem extends StatelessWidget {
           verticalDirection: VerticalDirection.up,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const DSIcon(
-              icon: Iconfont.iconWallet,
+            Icon(
+              Icons.location_on_outlined,
+              color: DSColors.primaryColor,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -287,10 +295,10 @@ class OrderItem extends StatelessWidget {
                 ),
                 SizedBox(
                   width: 250,
-                  child: Text('${address}',
+                  child: Text(address,
                       overflow: TextOverflow.ellipsis,
                       softWrap: false,
-                      style: TextStyle(color: Colors.black)),
+                      style: const TextStyle(color: Colors.black)),
                 ),
               ],
             )
@@ -301,9 +309,56 @@ class OrderItem extends StatelessWidget {
   }
 
   /// 底部主要功能按钮button
-  Widget _buildOptions() {
+  /// todo: 这里有待封装
+  Widget buildOptions() {
+    final String couponCode = _orderController.getCouponCodes(order);
+    final Map<String, Widget> userButtons = {
+      'emptyView': const DSText(data: ''),
+      'imUser': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
+      'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      'delete': DSButton(
+          onPress: () async {
+            final loadingFn = DSToast.show(type: DSToastType.loading);
+             await _orderController.delet(order);
+            listController.refresh();
+            // await Future<void>.delayed(const Duration(seconds: 1));
+            await loadingFn();
+          },
+          size: DSButtonSize.medium,
+          text: '删除'),
+      'pay': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
+      'cancel': const DSButton(size: DSButtonSize.medium, text: '取消订单'),
+      'showQr': DSButton(
+          onPress: () {
+            _orderController.qrShow(couponCode);
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '出示券码'),
+      'affirmReceipt': DSButton(
+          onPress: () async {
+            final loadingFn = DSToast.show(type: DSToastType.loading);
+            await _orderController.receipt(order);
+            await loadingFn();
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '确认收货'),
+      'evidence': const DSButton(
+          type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
+      'damage': const DSText(data: '退款将被扣除违约金'),
+      'payment': const Expanded(
+        child: Text(
+          '该定金商品不可退款',
+          textAlign: TextAlign.right,
+          style: TextStyle(color: Colors.red),
+        ),
+      ),
+    };
     final OrderInfoItems orderItems = order.items[0];
-    List<Widget> finalButtons = _orderItemController.getUserButtons(
+    List<String> target = _orderItemController.getUserButtons(
         status: order.status,
         typeCode: orderItems.typeCode,
         addressType: order.addressType,
@@ -311,8 +366,14 @@ class OrderItem extends StatelessWidget {
         trackingNumberExist: order.trackingNumberExist,
         returnAble: orderItems.returnAble,
         damagePrice: orderItems.damagePrice,
-        onshelfStoreCode: order.onshelfStoreCode,
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
+    List<Widget> tempList = []; // 占位符
+    userButtons.forEach((key, value) {
+      if (target.contains(key)) {
+        tempList.add(value);
+      }
+    });
     return SizedBox(
       height: 50,
       child: Row(
@@ -322,7 +383,7 @@ class OrderItem extends StatelessWidget {
               child: Row(
             // crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: finalButtons,
+            children: tempList,
           )),
         ],
       ),

@@ -548,19 +548,22 @@ class OrderItemController extends GetxController {
    * ! dart 在使用map的时候，预编译阶段就会判断所有的传参类型
    */
 
+  ///
+  OrderButtonsEntity conditionMap = OrderButtonsEntity();
+
   /// 用户的操作功能
   final Map<String, Widget> userButtons = {
     'emptyView': const DSText(data: ''),
     'imUser': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
     'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
-    'delete': const DSButton(size: DSButtonSize.medium, text: '删除'),
+    'delete': DSButton(size: DSButtonSize.medium, text: '删除'),
     'pay': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
     'cancel': const DSButton(size: DSButtonSize.medium, text: '取消订单'),
     'showQr': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '出示券码'),
-    'affirmReceipt': const DSButton(
+    'affirmReceipt': DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '确认收货'),
     'evidence': const DSButton(
         type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
@@ -584,11 +587,8 @@ class OrderItemController extends GetxController {
     'delete': const DSButton(size: DSButtonSize.medium, text: '删除'),
   };
 
-  ///
-  OrderButtonsEntity conditionMap = OrderButtonsEntity();
-
   /// 根据条件返回用户订单的按钮
-  List<Widget> getUserButtons(
+  List<String> getUserButtons(
       {required int status,
       required String typeCode,
       required String addressType,
@@ -619,13 +619,13 @@ class OrderItemController extends GetxController {
       target = userButtonByStatus5();
     }
 
-    List<Widget> tempList = []; // 占位符
-    userButtons.forEach((key, value) {
-      if (target.contains(key)) {
-        tempList.add(value);
-      }
-    });
-    return tempList;
+    // List<Widget> tempList = []; // 占位符
+    // userButtons.forEach((key, value) {
+    //   if (target.contains(key)) {
+    //     tempList.add(value);
+    //   }
+    // });
+    return target;
   }
 
   /// status1: await pay

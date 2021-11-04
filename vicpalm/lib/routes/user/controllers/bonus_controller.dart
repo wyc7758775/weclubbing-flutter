@@ -20,6 +20,9 @@ class BonusController extends GetxController with PromoteService {
   /// 刷新控制器
   DSRefresherController refresherController = DSRefresherController();
 
+  /// 列表刷新控制器
+  final listController = DSListController<GetIncomePageResponseData>();
+
   /// 初始化
   @override
   void onInit() {
@@ -31,7 +34,7 @@ class BonusController extends GetxController with PromoteService {
   Future<void> init() async {
     Future.delayed(Duration.zero, () {
       getIncomeCounts();
-      getData(isRefresh: true);
+      // getData(isRefresh: true);
     });
   }
 
@@ -110,7 +113,8 @@ class BonusController extends GetxController with PromoteService {
   /// 修改数组下标
   void changeFilterTitle(int index, int sort) async {
     filterList[index]["index"] = sort;
-    await getData(isRefresh: true);
+    // await getData(isRefresh: true);
+    listController.refresh();
   }
 
   /// 待收入列表
@@ -155,11 +159,33 @@ class BonusController extends GetxController with PromoteService {
       status: handleParams(),
       timeType: handleParams(index: 1),
     ).then((value) {
-      log('print 20:02: ${value}');
       if (value != null) {
         _incomePage.addAll(value);
       }
     });
+  }
+
+  /// 获取数据
+  Future<DSListRequestNetworkResult<GetIncomePageResponseData>> getDatas(
+    int page,
+  ) async {
+    final _result = await getIncomePage(
+      index: page,
+      status: handleParams(),
+      timeType: handleParams(index: 1),
+    );
+
+    if (_result != null) {
+      return DSListRequestNetworkResult(
+        noMore: _result.isEmpty,
+        data: _result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 
   /// 收入统计

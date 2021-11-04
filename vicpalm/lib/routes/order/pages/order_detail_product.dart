@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
@@ -92,7 +93,7 @@ class OrderDetailProduct extends StatelessWidget {
         json.decode(fileJson) as Map<String, dynamic>;
     final String eventImage = file['illustration'][0] as String;
 
-    final String price = (orderItem.price / 100).toDouble().toString();
+    final String price = Util.getPriceInFen2yuan(orderItem.price.toString());
     final String skuName = orderItem.skuName;
     return Container(
       padding: const EdgeInsets.only(bottom: 20),

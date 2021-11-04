@@ -222,7 +222,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
           } else if (item["areaType"].toString() == "2") {
             /// 付费
             logistic = true;
-            price = item["basicPrice"] as double;
+            price = (item["basicPrice"] as int).toDouble();
             if (value["chargeType"] != null &&
                 value["chargeType"].toString() == "1") {
               int weight = 1;
@@ -370,6 +370,11 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   Future<List<GetGoodsSpecListResponseData>> getGoodsSpecLists(
       String productCode) async {
     return getGoodsSpecList(productCode);
+  }
+
+  /// 分享后提交已分享
+  Future<bool> submitShared({required String eventCode}) async {
+    return await submitSharedService(eventCode: eventCode);
   }
 
   /// 1、获取普通优惠券

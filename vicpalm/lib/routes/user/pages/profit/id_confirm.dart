@@ -278,7 +278,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             height: 45,
             padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: getKeyInput("姓名", "您的真实姓名", name),
           ),
@@ -286,7 +287,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
               height: 45,
               padding: const EdgeInsets.only(right: 12),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -305,7 +308,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             height: 45,
             padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: getKeyInput(
               "证件号码",
@@ -351,8 +355,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 height: 45,
                 padding: const EdgeInsets.only(right: 12),
                 decoration: BoxDecoration(
-                  border:
-                      Border(bottom: BorderSide(color: DSColors.borderColor)),
+                  border: Border(
+                      bottom:
+                          BorderSide(width: 0.5, color: DSColors.borderColor)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
