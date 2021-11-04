@@ -75,20 +75,21 @@ mixin CouponListService {
 
   /// 会员卡列表
   Future<ApiClientResult<List<CouponList>>>getcheckPreChangeReturnCouponListSKUService({
-    String userCode="",
-    String storeCode="",
-    String eventCode="",
-    String onshelfCode="",
-    String properties="",
-    String productCode="",
-    String number="",
-    String provinceCode="",
+    required String userCode,
+    required String storeCode,
+    required String eventCode,
+    required String onshelfCode,
+    required String properties,
+    required String productCode,
+    required String number,
+    required String provinceCode,
 
 
   }) async {
+    final List<CouponList> addressList = [];
     try {
       final _result = await ApiClient()
-          .getResult<dynamic>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
+          .getResult<List<CouponList>>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
         "userCode":userCode,
         "storeCode":storeCode,
         "eventCode":eventCode,
@@ -99,11 +100,10 @@ mixin CouponListService {
         "provinceCode":provinceCode,
       });
 
+      print("获取用户可用的预充值优惠券列表" + _result.toJson().toString());
 
+      return _result;
 
-
-
-      return ApiClientResult<List<CouponList>>();
 
     } catch (error, stackTrace) {
       Logger().debug(

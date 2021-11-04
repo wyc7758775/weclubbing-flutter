@@ -46,19 +46,37 @@ merchantCode: merchantCode
 
     /// 充值
     Future<ApiClientResult<dynamic>>rechargeOptService({
-      String merchantCode="",
+      required String merchantCode,
       String couponCode="",
-      String amount="",
+      required String amount,
+      required String frpCode,
       String channel="channel_joinpay",
+      String bankCard="",
+
 }) async {
     try {
-    final _result = await _rechargePageRepository.merchantMemberBalanceRechargeRepository(
-merchantCode: merchantCode,couponCode: couponCode,
-      amount: amount,channel: channel
-    );
-    if (_result.isDataValid) {
+
+
+//     final _result = await _rechargePageRepository.merchantMemberBalanceRechargeRepository(
+// merchantCode: merchantCode,couponCode: couponCode,
+//       amount: amount,channel: channel
+//     );
+//     if (_result.isDataValid) {
+//     return _result;
+//     }
+
+
+    final _result = await ApiClient()
+        .postResult<dynamic>(path: "/order/atest/merchantMemberBalance/recharge",query: <String,String>{
+      "merchantCode":merchantCode,
+      "couponCode":couponCode,
+      "amount":amount,
+      "channel":channel,
+      "frpCode":frpCode,
+      "bankCard":bankCard,
+    });
     return _result;
-    }
+
     } catch (error, stackTrace) {
     Logger().debug(
     '',

@@ -11,4 +11,7 @@ class EsignPageKeys {
 
   /// 审核中页面
   static const String underreview = '/underreview';
+
+  /// 第三方签约界面
+  static const String htmlContent = '/htmlContent';
 }

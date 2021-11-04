@@ -42,7 +42,7 @@ class UnderReview extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                margin: EdgeInsets.only(top: 10),
+                margin: const EdgeInsets.only(top: 10),
                 child: ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(30)),
                   child: DSImage.asset(
@@ -54,15 +54,15 @@ class UnderReview extends StatelessWidget {
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 10),
-                child: DSText(
+                margin: const EdgeInsets.only(top: 10),
+                child: const DSText(
                   data: "审核中",
                   style: TextStyle(fontSize: 16),
                 ),
               ),
               Container(
-                margin: EdgeInsets.only(top: 10),
-                child: DSText(
+                margin: const EdgeInsets.only(top: 10),
+                child: const DSText(
                   data: "信息已提交正在审核，审核通过后即可签约",
                   style: TextStyle(fontSize: 14),
                 ),

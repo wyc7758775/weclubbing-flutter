@@ -123,7 +123,11 @@ class GoodsAddress extends GetView<AddressController> {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: address,
+                                  data:
+                                      "${controller.customerChooseAddress.provinceName}"
+                                      "${controller.customerChooseAddress.cityName}"
+                                      "${controller.customerChooseAddress.areaName}"
+                                      "$address",
                                   style: TextStyle(
                                     color: DSColors.black6,
                                     fontSize: 12,
@@ -220,7 +224,7 @@ class GoodsAddress extends GetView<AddressController> {
           ),
           addItem("详细地址：", addController),
           SizedBox(
-              height: 35,
+              height: 30,
               child: DSCheckbox(
                 padding: EdgeInsets.zero,
                 value: true,

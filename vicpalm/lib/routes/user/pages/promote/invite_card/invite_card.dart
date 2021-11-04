@@ -1,26 +1,25 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/third_party_pay/page/select_pay_panel.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_card_binding.dart';
 
 /// create by 韦斌 on 2021/8/19 15:02
 /// 说明: 邀请名片
 @GetXRouteGetPage(
   name: UserPageKeys.inviteCardPage,
+  binding: InviteCardBinding,
 )
 class InviteCardPage extends StatefulWidget {
   /// 构造函数
@@ -31,67 +30,14 @@ class InviteCardPage extends StatefulWidget {
 }
 
 class _InviteCardPageState extends State<InviteCardPage> {
-  ///用户控制器
+  /// 用户控制器
   final _userController = Get.find<UserController>();
+
+  /// 邀请名片控制器
+  final _inviteCardController = Get.find<InviteCardController>();
 
   @override
   Widget build(BuildContext context) {
-    // return Scaffold(
-    //   backgroundColor: const Color(0xFFF8F8F8),
-    //   appBar: AppBar(
-    //     elevation: 0.0,
-    //     backgroundColor: Colors.white,
-    //     iconTheme: const IconThemeData(
-    //       color: Colors.black, //修改颜色
-    //     ),
-    //     title: DSText(
-    //       data: "邀请开通名片",
-    //       style: TextStyle(
-    //         color: DSColors.black,
-    //         fontSize: 16,
-    //         fontWeight: FontWeight.normal,
-    //       ),
-    //     ),
-    //     centerTitle: true,
-    //     actions: [
-    //       GestureDetector(
-    //         onTap: () {
-    //           // SmsPopup.show(
-    //           //   data: SmsPopupModel(
-    //           //     orderType: "orderType",
-    //           //     orderCode: "orderCode",
-    //           //     payerCardNo: "bankcardData.idCard!",
-    //           //     payerName: "bankcardData.name!",
-    //           //     payerBankCardNo: "bankcardData.bankCard!",
-    //           //     payerMobile: "bankcardData.phone!",
-    //           //     bankName: "bankName",
-    //           //     amount: "item.amount!",
-    //           //     icon: " bankIcon",
-    //           //   ),
-    //           //   result: (value) {},
-    //           // );
-    //         },
-    //         child: Padding(
-    //           padding: EdgeInsets.only(right: 16),
-    //           child: Icon(
-    //             Icons.ios_share,
-    //             color: DSColors.primaryColor,
-    //             size: 20,
-    //           ),
-    //         ),
-    //       )
-    //     ],
-    //   ),
-    //   body: Column(
-    //     children: [
-    //       DSImage.asset(
-    //         "",
-    //         width: MediaQuery.of(context).size.width,
-    //         height: MediaQuery.of(context).size.height,
-    //       ),
-    //     ],
-    //   ),
-    // );
     return PageWidget(
         titleLabel: "邀请开通名片",
         action: [
@@ -138,17 +84,33 @@ class _InviteCardPageState extends State<InviteCardPage> {
               ),
               child: Row(
                 children: [
-                  DSTouchable(
-                    onPress: () {
-                      print('print 11:37: }');
-                    },
-                    child: DSImage.network(
-                      CardCommon.imgUrlOne,
-                      width: 72,
-                      height: 72,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
+                  Obx(() {
+                    return _inviteCardController.qrUrl.isEmpty
+                        ? DSTouchable(
+                            onPress: () {
+                              _inviteCardController.getParamsSaves();
+                            },
+                            child: Container(
+                              width: 72,
+                              height: 72,
+                              alignment: Alignment.center,
+                              color: DSColors.white,
+                              child: Text(
+                                "二维码为空",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: DSColors.black,
+                                ),
+                              ),
+                            ),
+                          )
+                        : DSImage.network(
+                            CardCommon.imgUrlOne,
+                            width: 72,
+                            height: 72,
+                            fit: BoxFit.cover,
+                          );
+                  }),
                   const SizedBox(
                     width: 8,
                   ),
