@@ -480,6 +480,10 @@ class PayController extends GetxController with PayService {
   }) async {
     if (item.needPay != null && !item.needPay!) {
       DSToast.show(text: "免支付模式,支付已完成");
+      if (payBack != null) {
+        payBack!(true);
+        payBack = null;
+      }
       return;
     }
 
@@ -521,6 +525,10 @@ class PayController extends GetxController with PayService {
   }) {
     if (item.needPay != null && !item.needPay!) {
       DSToast.show(text: "免支付模式,支付已完成");
+      if (payBack != null) {
+        payBack!(true);
+        payBack = null;
+      }
       return;
     }
 

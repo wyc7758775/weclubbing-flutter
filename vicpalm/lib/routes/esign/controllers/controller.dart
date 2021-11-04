@@ -24,21 +24,49 @@ class EsignController extends GetxController with EsignService {
   /// 列表控制器
   final listController = DSListController<List<AgreementListItem>>();
 
+  ///获取用户id
+  String? getUserId () {
+    final _signController = Get.find<SignController>();
+    final _userController = Get.find<UserController>();
+    if (!_signController.isSignIn) {
+      return null;
+    }else {
+      return _userController.userInfo.id;
+    }
+  }
+
+  /// 获取签署链接
+  Future<String?> getSignUrl(AgreementListItem protocolData) async {
+    String? userId = getUserId();
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return null;
+    }
+    if (protocolData.templateId == null) {
+      return null;
+    }
+    final _result = await getJudgeStatus(templateId:protocolData.templateId!, userId:userId, countyCode:protocolData.countyCode);
+    if (_result != null) {
+      return _result;
+    }
+    return null;
+  }
+
   /// 获取视频广场列表
   Future<DSListRequestNetworkResult<List<AgreementListItem>>> getAgreementList(
       int index) async {
-    final _signController = Get.find<SignController>();
-    final _userController = Get.find<UserController>();
     final _arr = <List<AgreementListItem>>[];
-    if (!_signController.isSignIn) {
+    String? userId = getUserId();
+    if (userId == null) {
       DSToast.show(text: "用户id为空!");
       return DSListRequestNetworkResult<List<AgreementListItem>>(
         noMore: true,
         data: _arr,
       );
     }
+
     final _result =
-        await getAgreementListService(userId: _userController.userInfo.id!);
+        await getAgreementListService(userId: userId);
     final _data = _result.data;
     if (_data != null) {
       _arr.add(_data.signList ?? []);
