@@ -77,6 +77,7 @@ class _GoodsHeaderState extends State<GoodsHeader> {
   @override
   Widget build(BuildContext context) {
     return SliverPersistentHeader(
+        pinned: true,
         delegate: MerchantHeaderDelegate(
             maxWidget: getSwiper(),
             minWidget: getNav(),

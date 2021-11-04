@@ -130,16 +130,7 @@ class OrderController extends GetxController with OrderService, MainService {
     }
   }
 
-  ///客户取消订单
-  Future<void> cancelOrder(String code) async {
-    if (_userController.userInfo.id != null) {
-      await delOrderByCode(code);
-    } else {
-      DSToast.show(text: '用户ID为空，请先登录');
-    }
-  }
-
-  ///客户完成订单
+  /// 客户完成订单
   Future<void> finish(String code) async {
     if (_userController.userInfo.id != null) {
       await finishOrder(code);
@@ -367,43 +358,13 @@ class OrderController extends GetxController with OrderService, MainService {
 
   /// 获取订单列表数据
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
-      int index, int orderTagIndex) async {
+      int index) async {
     try {
       String statuses = '[1, 2, 3, 4, 5]';
       String? status;
       String? statusCode;
-      switch (orderTagIndex) {
-        case 0:
-          statuses = '[1, 2, 3, 4, 5]';
-          break;
-        case 1:
-          statuses = '[1]';
-          keyword = '';
-          break;
-        case 2:
-          status = '2';
-          statusCode = 'waiting';
-          keyword = '';
-          break;
-        case 3:
-          status = '2';
-          statusCode = 'tracking';
-          keyword = '';
-          break;
-        case 4:
-          status = '2';
-          statusCode = 'receiving';
-          keyword = '';
-          break;
-        default:
-          statuses = '[1, 2, 3, 4, 5]';
-          keyword = '';
-          break;
-      }
-
       final result = await getAllOrderList(
           "$index", keyword, statuses, status, statusCode);
-
       return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
@@ -419,21 +380,15 @@ class OrderController extends GetxController with OrderService, MainService {
 
   /// 确认收货
   Future<void> receipt(OrderInfoEntity data) async {
-    DSDialog.show(
-        titleText: '确认收货',
-        messageText: '确认收货后将会自动完成订单。',
-        onConfirm: () async {
-          try {
-            await finishOrder(data.items[0].code);
-            print('成功的确认收货！');
-          } catch (error, stackTrace) {
-            Logger().debug(
-              'getOrderList',
-              error: error,
-              stackTrace: stackTrace,
-            );
-          }
-        });
+    try {
+      await finishOrder(data.items[0].code);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 删除
@@ -449,12 +404,30 @@ class OrderController extends GetxController with OrderService, MainService {
     }
   }
 
+  /// 获取订单数组
+  String getOrderCodes(OrderInfoEntity data) {
+    String tempCodes = '';
+    List<String> codes = [];
+
+    for (var order in data.items) {
+      codes.add(order.code);
+    }
+    tempCodes = codes.join(',').toString();
+
+    return tempCodes;
+  }
+
   /// 取消订单
-  void cancle(OrderInfoEntity data) {
-    DSDialog.show(
-      titleText: '取消该订单',
-      messageText: '取消该订单后不会留存有记录',
-    );
+  Future<void> cancel(OrderInfoEntity data) async {
+    try {
+      await cancelOrder(getOrderCodes(data));
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 消费二维码

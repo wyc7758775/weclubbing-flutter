@@ -290,7 +290,7 @@ class OrderDetails extends GetView<dynamic> {
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
       'cancel': DSButton(
           onPress: () {
-            _orderController.cancle(order);
+            _orderController.cancel(order);
           },
           size: DSButtonSize.medium,
           text: '取消订单'),

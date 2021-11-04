@@ -23,7 +23,7 @@ class LogisticsEntity with JsonConvert<LogisticsEntity> {
 
   ///物流节点列表
   @JSONField(name: "list")
-  late List<LogisticsList> xList;
+  late List<LogisticsList> xList = [];
 
   ///物流代码
   String? com;

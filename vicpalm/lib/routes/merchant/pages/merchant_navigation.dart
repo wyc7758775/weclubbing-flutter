@@ -90,17 +90,22 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
             ),
           ),
           Container(
-            height: 50 + MediaQueryData.fromWindow(window).padding.bottom,
+            // height: 50 + MediaQueryData.fromWindow(window).padding.bottom,
             padding: EdgeInsets.only(
-                bottom: MediaQueryData.fromWindow(window).padding.bottom,
+                top: 12,
+                bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
+                    ? 24
+                    : MediaQueryData.fromWindow(window).padding.bottom + 12,
                 left: 16,
                 right: 16),
             color: DSColors.white,
             child: Row(
               children: [
-                Text(
-                  address ?? "",
-                  style: TextStyle(color: DSColors.black3, fontSize: 10),
+                Expanded(
+                  child: Text(
+                    address ?? "",
+                    style: TextStyle(color: DSColors.black3, fontSize: 15),
+                  ),
                 )
               ],
             ),
@@ -165,9 +170,11 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Text(
-                          map["title"].toString(),
-                          style: TextStyle(color: DSColors.black),
+                        Expanded(
+                          child: Text(
+                            map["title"].toString(),
+                            style: TextStyle(color: DSColors.black),
+                          ),
                         )
                       ],
                     ),

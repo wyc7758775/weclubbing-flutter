@@ -106,8 +106,8 @@ class MerchantSignInLive extends StatelessWidget {
               children: [
                 Image.asset(
                   "assets/images/merchant/icon_merchant_sign.png",
-                  width: 24,
-                  height: 24,
+                  width: 28,
+                  height: 28,
                 ),
                 const SizedBox(
                   width: 8,
