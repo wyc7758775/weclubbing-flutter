@@ -2,6 +2,7 @@ import 'package:camera/camera.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/services/main_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
@@ -13,7 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'order_item_controller.dart';
 
 /// 控制器
-class OrderController extends GetxController with OrderService {
+class OrderController extends GetxController with OrderService, MainService {
   /// 初始化
   OrderController();
 
@@ -436,24 +437,16 @@ class OrderController extends GetxController with OrderService {
   }
 
   /// 删除
-  Future<void> delet(OrderInfoEntity data)  async{
-    DSDialog.show(
-        titleText: '删除该订单',
-        messageText: '删除该订单后不会留存有记录',
-        onConfirm: () async {
-          print('删除订单：');
-          try {
-            await finishOrder(data.items[0].code);
-            print('成功的确认收货！');
-            goodsListController.load();
-          } catch (error, stackTrace) {
-            Logger().debug(
-              'getOrderList',
-              error: error,
-              stackTrace: stackTrace,
-            );
-          }
-        });
+  Future<void> delete(OrderInfoEntity data) async {
+    try {
+      await deleteOrder(data.items[0].code);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 取消订单
