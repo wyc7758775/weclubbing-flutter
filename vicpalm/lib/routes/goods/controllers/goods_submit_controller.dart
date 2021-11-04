@@ -436,7 +436,7 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
             ),
             type: BuyType.product,
             callBack: (value) {
-              value ? Get.toNamed<dynamic>(GoodsPageKeys.paySuccess) : null;
+              Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
             });
       }
     }
