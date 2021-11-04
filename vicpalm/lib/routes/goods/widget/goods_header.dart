@@ -9,14 +9,18 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_co
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 ///
 class GoodsHeader extends StatefulWidget {
@@ -46,7 +50,9 @@ class _GoodsHeaderState extends State<GoodsHeader> {
   /// 控制器
   final _goodsController = Get.find<GoodsInfoController>();
 
-  late VideoPlayerController _controller;
+  AliPlayerController? _controller;
+
+  String? _snapshot;
 
   /// 视频连接
   String? videoUlr;
@@ -58,11 +64,13 @@ class _GoodsHeaderState extends State<GoodsHeader> {
     videoUlr = Commons.getGoodsVideo(widget.goodsInfo.fileJson);
 
     if ((videoUlr ?? "").isNotEmpty) {
-      _controller = VideoPlayerController.network(//定义连接器内容，这里初学者可能有点难懂下面详细讲
-          videoUlr!)
-        ..initialize().then((a) {
-          setState(() {});
-        });
+      _controller = AliPlayerController(
+        url: videoUlr!,
+        autoPlay: true,
+        looping: true,
+      );
+      _snapshot = OssHelper.snapshotVideo(_controller!.url);
+      setState(() {});
     }
   }
 
@@ -84,8 +92,8 @@ class _GoodsHeaderState extends State<GoodsHeader> {
     return Obx(() {
       final _goods = widget.goodsInfo;
 
-      final List images = Commons.getGoodsImg(_goods.fileJson ?? "");
-
+      final List images =
+          Commons.checkGoodsImages(Commons.getGoodsImg(_goods.fileJson ?? ""));
       return Opacity(
         opacity: 1 - opCity.value,
         child: Stack(
@@ -93,6 +101,7 @@ class _GoodsHeaderState extends State<GoodsHeader> {
           children: [
             if (showIndex.value == 0)
               DSSwipe(
+                indicatorPosition: Alignment.bottomRight,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 650,
@@ -116,52 +125,61 @@ class _GoodsHeaderState extends State<GoodsHeader> {
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  VideoPlayer(_controller),
-                  DSTouchable(
-                      onPress: () {
-                        _controller.play();
-                      },
-                      child: Icon(
-                        Icons.play_circle_outline,
-                        size: 30,
-                        color: DSColors.white,
-                      ))
+                  AliPlayer(
+                    controller: _controller!,
+                    allowFullScreen: false,
+                    deviceOrientationsOnEnterFullScreen: const [
+                      DeviceOrientation.landscapeLeft,
+                      DeviceOrientation.landscapeRight,
+                    ],
+                    deviceOrientationsAfterFullScreen: const [
+                      DeviceOrientation.portraitUp,
+                    ],
+                    firstFrameImage: _snapshot,
+                  ),
                 ],
               )
             else if (showIndex.value == 2)
               Container(),
-            Positioned(
-                bottom: 12,
-                child: SizedBox(
-                  width: 160,
+            if ((_goods.product?.orderRealEstateAttach?.coverImg ?? "")
+                    .isNotEmpty ||
+                (videoUlr ?? "").isNotEmpty)
+              Positioned(
+                  bottom: 12,
                   child: Obx(() {
                     return Row(
                       children: [
-                        DSTouchable(
-                          onPress: () {
-                            showIndex(2);
-                          },
-                          child: Container(
-                            width: 40,
-                            height: 20,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: showIndex.value == 2
-                                    ? DSColors.primaryColor
-                                    : DSColors.white.withOpacity(0.2)),
-                            child: Center(
-                              child: Text(
-                                "VR看房",
-                                style: TextStyle(
-                                    color: showIndex.value == 2
-                                        ? DSColors.white
-                                        : DSColors.black3,
-                                    fontSize: 10),
+                        if ((_goods.product?.orderRealEstateAttach?.coverImg ??
+                                "")
+                            .isNotEmpty)
+                          DSTouchable(
+                            onPress: () {
+                              showIndex(2);
+                            },
+                            child: Container(
+                              width: 40,
+                              height: 20,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  color: showIndex.value == 2
+                                      ? DSColors.primaryColor
+                                      : DSColors.white.withOpacity(0.2)),
+                              child: Center(
+                                child: Text(
+                                  "VR看房",
+                                  style: TextStyle(
+                                      color: showIndex.value == 2
+                                          ? DSColors.white
+                                          : DSColors.black3,
+                                      fontSize: 10),
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 20),
+                        if ((_goods.product?.orderRealEstateAttach?.coverImg ??
+                                "")
+                            .isNotEmpty)
+                          const SizedBox(width: 20),
                         if ((videoUlr ?? "").isNotEmpty)
                           DSTouchable(
                             onPress: () {
@@ -202,6 +220,7 @@ class _GoodsHeaderState extends State<GoodsHeader> {
                         DSTouchable(
                           onPress: () {
                             showIndex(0);
+                            _controller?.stop();
                           },
                           child: Container(
                             width: 40,
@@ -225,8 +244,7 @@ class _GoodsHeaderState extends State<GoodsHeader> {
                         ),
                       ],
                     );
-                  }),
-                ))
+                  }))
           ],
         ),
       );

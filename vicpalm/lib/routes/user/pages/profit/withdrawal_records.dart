@@ -90,78 +90,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
       titleLabel: "提现记录",
       body: Column(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              border: Border(
-                  top: BorderSide(color: DSColors.color_E5),
-                  bottom: BorderSide(color: DSColors.color_E5)),
-            ),
-            child: Row(
-              children: [
-                DSTouchable(
-                  onPress: () {
-                    showDatePicker();
-                  },
-                  child: Container(
-                    color: DSColors.color_E5,
-                    height: 45,
-                    constraints: BoxConstraints(
-                        minWidth: MediaQuery.of(context).size.width / 2),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      children: [
-                        Obx(() {
-                          return Text(
-                            startTime.value.isEmpty ? "起始日期" : startTime.value,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
-                          );
-                        }),
-                        const SizedBox(width: 6),
-                        Text(
-                          "至",
-                          style:
-                              TextStyle(color: DSColors.black3, fontSize: 14),
-                        ),
-                        const SizedBox(width: 6),
-                        Obx(() {
-                          return Text(
-                            endTime.value.isEmpty ? "结束日期" : endTime.value,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
-                          );
-                        }),
-                        const SizedBox(width: 12),
-                        Icon(
-                          Icons.calendar_today_outlined,
-                          size: 25,
-                          color: DSColors.black3,
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Obx(() {
-                          return DSText(
-                            data:
-                                "共计￥${Util.getPriceInFen2yuan(controller.withdrawalSum)}",
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 12),
-                          );
-                        }),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          getDateTime(),
           Expanded(
             child: DSList<BillOutsResponseList>.list(
               listController: listController,
@@ -175,15 +104,15 @@ class WithdrawalRecords extends GetView<ProfitController> {
                     endTime: endTime.value.isEmpty ? null : endTime.value,
                     pageIndex: pageIndex);
 
-                dataList.addAll(result.xList ?? []);
+                // dataList.addAll(result.xList ?? []);
 
                 return DSListRequestNetworkResult<BillOutsResponseList>(
-                  noMore: dataList.length >= (result.count ?? 0),
-                  data: dataList,
+                  noMore: result.xList == null || (result.xList ?? []).isEmpty,
+                  data: result.xList,
                 );
               },
               itemBuilder: (BillOutsResponseList item, int index) {
-                final item = dataList[index];
+                // final item = dataList[index];
                 return DSTouchable(
                   onPress: () {
                     toDetails(index);
@@ -229,6 +158,86 @@ class WithdrawalRecords extends GetView<ProfitController> {
             }),
 
              */
+          )
+        ],
+      ),
+    );
+  }
+
+  ///
+  Widget getDateTime() {
+    return Container(
+      height: 58,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: DSColors.color_F2)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(right: 12),
+            child: Obx(() {
+              return DSTouchable(
+                onPress: () {
+                  DSDatetimePicker.show(
+                      type: DSDatetimePickerType.date,
+                      maxDate: DateTime.now().add(const Duration(
+                        hours: 23,
+                      )),
+                      defaultDate: startTime.value.isEmpty
+                          ? DateTime.now().add(const Duration(
+                              days: -1,
+                            ))
+                          : DateTime.parse(startTime.value),
+                      onConfirm: (value) {
+                        final start = value.format(format: "yyyy-MM-dd");
+
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            minDate: DateTime.parse(start),
+                            defaultDate: DateTime.parse(start)
+                                .add(const Duration(days: 1)),
+                            onConfirm: (value) {
+                              final end = value.format(format: "yyyy-MM-dd");
+
+                              startTime(start);
+                              endTime(end);
+
+                              listController.callRefresh();
+                            });
+                      });
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      startTime.value.isEmpty ? "起始日期" : startTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
+                    ),
+                    Text(
+                      endTime.value.isEmpty ? "结束日期" : endTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ),
+          Icon(
+            Icons.keyboard_arrow_down,
+            size: 20,
+            color: DSColors.black6,
+          ),
+          Expanded(
+            child: Obx(() {
+              return Text(
+                "共计￥${Util.getPriceInFen2yuan(controller.withdrawalSum)}",
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
+                textAlign: TextAlign.end,
+              );
+            }),
           )
         ],
       ),
