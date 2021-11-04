@@ -282,7 +282,7 @@ class OrderDetails extends GetView<dynamic> {
       'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
       'delete': DSButton(
           onPress: () {
-            _orderController.delet(order);
+            // _orderController.delete(order);
           },
           size: DSButtonSize.medium,
           text: '删除'),
