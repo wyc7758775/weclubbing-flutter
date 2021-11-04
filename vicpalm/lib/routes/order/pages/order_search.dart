@@ -86,14 +86,17 @@ class _OrderSearchState extends State<OrderSearch> {
         vertical: DSCommonStyles.spacingSm,
       ),
       requestNetworkData: (int index) async =>
-          _orderController.getOrderList(index, 0),
+          _orderController.getOrderList(index),
       itemBuilder: (item, index) => FrameSeparateWidget(
           index: index,
           child: DSTouchable(
             onPress: () {
               Get.to<dynamic>(OrderDetails());
             },
-            child: OrderItem(order: item, listController: _orderController.searchListController,),
+            child: OrderItem(
+              order: item,
+              listController: _orderController.searchListController,
+            ),
           )),
     ));
   }
