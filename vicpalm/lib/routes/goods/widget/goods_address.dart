@@ -123,7 +123,11 @@ class GoodsAddress extends GetView<AddressController> {
                             children: [
                               Expanded(
                                 child: DSText(
-                                  data: address,
+                                  data:
+                                      "${controller.customerChooseAddress.provinceName}"
+                                      "${controller.customerChooseAddress.cityName}"
+                                      "${controller.customerChooseAddress.areaName}"
+                                      "$address",
                                   style: TextStyle(
                                     color: DSColors.black6,
                                     fontSize: 12,
