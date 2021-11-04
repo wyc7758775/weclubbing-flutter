@@ -317,6 +317,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/generated/json/company_goods_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/bankcard_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_tag_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_tag_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_partner_details_model_entity.dart';
@@ -335,6 +337,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_tag_c
 import 'package:com_weclubbing_vicpalm/generated/json/get_tag_code_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/params_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
@@ -1083,6 +1087,10 @@ class JsonConvert<T> {
       case GetGoodsInfoResponseDataProduct:
         return getGoodsInfoResponseDataProductFromJson(
             data as GetGoodsInfoResponseDataProduct, json) as T;
+      case GetGoodsInfoResponseDataProductOrderRealEstateAttach:
+        return getGoodsInfoResponseDataProductOrderRealEstateAttachFromJson(
+            data as GetGoodsInfoResponseDataProductOrderRealEstateAttach,
+            json) as T;
       case GetGoodsInfoResponseDataProductSkus:
         return getGoodsInfoResponseDataProductSkusFromJson(
             data as GetGoodsInfoResponseDataProductSkus, json) as T;
@@ -1638,6 +1646,9 @@ class JsonConvert<T> {
             data as CompanyGoodsListMerchant, json) as T;
       case BankcardEntity:
         return bankcardEntityFromJson(data as BankcardEntity, json) as T;
+      case GetUserLowerTeamListResponseData:
+        return getUserLowerTeamListResponseDataFromJson(
+            data as GetUserLowerTeamListResponseData, json) as T;
       case GetUserTagListResponseData:
         return getUserTagListResponseDataFromJson(
             data as GetUserTagListResponseData, json) as T;
@@ -1697,6 +1708,8 @@ class JsonConvert<T> {
             data as GetTagCodeResponseData, json) as T;
       case GetSelfImInfoData:
         return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
+      case OrderDeleteEntity:
+        return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
       case ParamsEntity:
         return paramsEntityFromJson(data as ParamsEntity, json) as T;
       case SettlementEntity:
@@ -2400,6 +2413,9 @@ class JsonConvert<T> {
       case GetGoodsInfoResponseDataProduct:
         return getGoodsInfoResponseDataProductToJson(
             data as GetGoodsInfoResponseDataProduct);
+      case GetGoodsInfoResponseDataProductOrderRealEstateAttach:
+        return getGoodsInfoResponseDataProductOrderRealEstateAttachToJson(
+            data as GetGoodsInfoResponseDataProductOrderRealEstateAttach);
       case GetGoodsInfoResponseDataProductSkus:
         return getGoodsInfoResponseDataProductSkusToJson(
             data as GetGoodsInfoResponseDataProductSkus);
@@ -2889,6 +2905,9 @@ class JsonConvert<T> {
         return companyGoodsListMerchantToJson(data as CompanyGoodsListMerchant);
       case BankcardEntity:
         return bankcardEntityToJson(data as BankcardEntity);
+      case GetUserLowerTeamListResponseData:
+        return getUserLowerTeamListResponseDataToJson(
+            data as GetUserLowerTeamListResponseData);
       case GetUserTagListResponseData:
         return getUserTagListResponseDataToJson(
             data as GetUserTagListResponseData);
@@ -2941,6 +2960,8 @@ class JsonConvert<T> {
         return getTagCodeResponseDataToJson(data as GetTagCodeResponseData);
       case GetSelfImInfoData:
         return getSelfImInfoDataToJson(data as GetSelfImInfoData);
+      case OrderDeleteEntity:
+        return orderDeleteEntityToJson(data as OrderDeleteEntity);
       case ParamsEntity:
         return paramsEntityToJson(data as ParamsEntity);
       case SettlementEntity:
@@ -3785,6 +3806,11 @@ class JsonConvert<T> {
     if (type == (GetGoodsInfoResponseDataProduct).toString()) {
       return GetGoodsInfoResponseDataProduct().fromJson(json);
     }
+    if (type ==
+        (GetGoodsInfoResponseDataProductOrderRealEstateAttach).toString()) {
+      return GetGoodsInfoResponseDataProductOrderRealEstateAttach()
+          .fromJson(json);
+    }
     if (type == (GetGoodsInfoResponseDataProductSkus).toString()) {
       return GetGoodsInfoResponseDataProductSkus().fromJson(json);
     }
@@ -4394,6 +4420,9 @@ class JsonConvert<T> {
     if (type == (BankcardEntity).toString()) {
       return BankcardEntity().fromJson(json);
     }
+    if (type == (GetUserLowerTeamListResponseData).toString()) {
+      return GetUserLowerTeamListResponseData().fromJson(json);
+    }
     if (type == (GetUserTagListResponseData).toString()) {
       return GetUserTagListResponseData().fromJson(json);
     }
@@ -4456,6 +4485,9 @@ class JsonConvert<T> {
     }
     if (type == (GetSelfImInfoData).toString()) {
       return GetSelfImInfoData().fromJson(json);
+    }
+    if (type == (OrderDeleteEntity).toString()) {
+      return OrderDeleteEntity().fromJson(json);
     }
     if (type == (ParamsEntity).toString()) {
       return ParamsEntity().fromJson(json);
@@ -5950,6 +5982,13 @@ class JsonConvert<T> {
               (e) => GetGoodsInfoResponseDataProduct().fromJson(e))
           .toList() as M;
     }
+    if (<GetGoodsInfoResponseDataProductOrderRealEstateAttach>[] is M) {
+      return data
+          .map<GetGoodsInfoResponseDataProductOrderRealEstateAttach>((e) =>
+              GetGoodsInfoResponseDataProductOrderRealEstateAttach()
+                  .fromJson(e))
+          .toList() as M;
+    }
     if (<GetGoodsInfoResponseDataProductSkus>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataProductSkus>(
@@ -7050,6 +7089,12 @@ class JsonConvert<T> {
           .map<BankcardEntity>((e) => BankcardEntity().fromJson(e))
           .toList() as M;
     }
+    if (<GetUserLowerTeamListResponseData>[] is M) {
+      return data
+          .map<GetUserLowerTeamListResponseData>(
+              (e) => GetUserLowerTeamListResponseData().fromJson(e))
+          .toList() as M;
+    }
     if (<GetUserTagListResponseData>[] is M) {
       return data
           .map<GetUserTagListResponseData>(
@@ -7170,6 +7215,11 @@ class JsonConvert<T> {
     if (<GetSelfImInfoData>[] is M) {
       return data
           .map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderDeleteEntity>[] is M) {
+      return data
+          .map<OrderDeleteEntity>((e) => OrderDeleteEntity().fromJson(e))
           .toList() as M;
     }
     if (<ParamsEntity>[] is M) {

@@ -1,16 +1,19 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
+import 'package:weclubbing_design/widgets/loader/loader.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
@@ -19,14 +22,24 @@ export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
 ///协议详情
 class EsignProtocolDetails extends StatelessWidget {
-
   /// 协议数据
   late AgreementListItem protocolData;
+
+  /// 控制器
+  final controller = Get.find<EsignController>();
+
+  /// 签约链接
+  late String signUrl;
 
   ///
   EsignProtocolDetails({Key? key}) : super(key: key) {
     final dynamic protocolDataParams = Get.arguments['protocolData'];
     protocolData = protocolDataParams as AgreementListItem;
+    controller.getSignUrl(protocolData).then((value) {
+      if (value != null) {
+        signUrl = value;
+      }
+    });
   }
 
   ///
@@ -38,7 +51,7 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   ///跳转填写签约信息
-  void onPressSignType (int signIde) {
+  void onPressSignType(int signIde) {
     final Map<String, dynamic> params = <String, dynamic>{};
     params['protocolData'] = protocolData;
     params['signIde'] = signIde;
@@ -46,37 +59,47 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   /// 下载/分享协议
-  void downLoadFile () {
-
-  }
+  void downLoadFile() {}
 
   ///跳转填写签约信息
-  void goSign (BuildContext context) {
+  void goSign(BuildContext context) {
     // 弹窗选择协议类型
     if (protocolData.allowSignIde == 0) {
       DSActionSheet.show(
           cancelText: '取消',
           fullWidth: true,
           child: getProtocolTypeSelect(context));
-    }else if (protocolData.allowSignIde == 1) {
+    } else if (protocolData.allowSignIde == 1) {
       onPressSignType(EsignConstantsKeys.person);
-    }else if (protocolData.allowSignIde == 2) {
+    } else if (protocolData.allowSignIde == 2) {
       onPressSignType(EsignConstantsKeys.company);
     }
   }
 
   /// 按钮点击
-  void btnOnPress (BuildContext context) {
-    if (protocolData.signStatus == 0 || protocolData.signStatus == 3 || protocolData.signStatus == 5) { //待签约/完善 升级签约 重新签约
+  void btnOnPress(BuildContext context) {
+    if (protocolData.signStatus == 0 ||
+        protocolData.signStatus == 3 ||
+        protocolData.signStatus == 5) {
+      //待签约/完善 升级签约 重新签约
       goSign(context);
-    }else if (protocolData.signStatus == 1) { //已签约
+    } else if (protocolData.signStatus == 1) {
+      //已签约
       downLoadFile();
-    }else if (protocolData.signStatus == 6) { //审核中
-
-    }else if (protocolData.signStatus == 2) { //审核失败
+    } else if (protocolData.signStatus == 6) {
+      //审核中
+      Get.toNamed<dynamic>(EsignPageKeys.underreview);
+    } else if (protocolData.signStatus == 2) {
+      //审核失败
       goSign(context);
-    }else if (protocolData.signStatus == 7) {  //可签约
+    } else if (protocolData.signStatus == 7) {
+      //可签约
       //跳转第三方签约
+      if (signUrl.isNotEmpty) {
+        final Map<String, String> params = <String, String>{};
+        params['signUrl'] = signUrl;
+        Get.toNamed<dynamic>(EsignPageKeys.htmlContent, arguments: params);
+      }
     }
   }
 

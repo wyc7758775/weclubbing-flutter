@@ -14,6 +14,10 @@ class MerchantApi {
   static const String newsTypeList =
       '/remote/biz/user/merchant/news/published/type/list';
 
+  /// 商家已发布动态列表
+  static const String newsList =
+  "/remote/biz/user/merchant/news/page";
+
   /// 商家已发布商品类型
   static const String eventTypeList = '/order/eventType/getEventTypes';
 

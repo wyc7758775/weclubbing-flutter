@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -11,6 +13,7 @@ class PayPswSettingController extends GetxController with SettingService {
   /// 构造
   PayPswSettingController();
 final hasPin = false.obs;
+  final hasPinTrue = false.obs;
   ///验证支付密码是否存在
   Future<ApiClientResult<dynamic>> personHasPinAction({
 
@@ -50,6 +53,78 @@ hasPin(false);
       );
     }
 
+    return ApiClientResult<dynamic>();
+  }
+
+
+  ///验证旧支付密码是否正确
+  Future<ApiClientResult<dynamic>> personPinRightAction({
+    required String pin,
+    required PublicCallback block,
+  }) async {
+
+    // final _toastCancel = DSToast.show(type: DSToastType.loading, text: "请稍等……");
+    try {
+      // if (index=="1"||index==1){
+      //   subbranchList.clear();
+      // }
+
+
+      final result = await personPinRightService(pin: pin);
+      print("支付密码" + result.toJson().toString());
+      ApiClientResult<dynamic> model = result;
+      final dynamic entity = model.data!;
+
+      // await _toastCancel();
+      ApiClientResult dic = result as ApiClientResult;
+      DSToast.show(text:  dic.message as String);
+      final bool isOk = dic.data as bool;
+      if (isOk){
+        hasPinTrue(true);
+        // block("");
+      }else{
+        hasPinTrue(false);
+      }
+
+      return result;
+    } catch (error, stackTrace) {
+      // await _toastCancel();
+      Logger().debug(
+        '验证',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return ApiClientResult<dynamic>();
+  }
+
+
+
+  Future<ApiClientResult<dynamic>> reSetPayPswWithOldPswAction({
+    // String captcha="",
+    String pin="",
+    required PublicCallback block
+  }) async {
+    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
+    Timer(Duration(seconds: 2), ()  {
+      print("2秒后执行");
+      _toastCancel();
+    });
+    try {
+      ApiClientResult result = await reSetPayPswWithOldPswService3(pin: pin );
+      print("重置支付密码" + result.toJson().toString());
+      _toastCancel();
+      if (result.result == true){
+        block(result.result);
+      }else{
+
+      }
+      DSToast.show(text:  result.message as String);
+    } catch (e) {
+      _toastCancel();
+      e.printError();
+    }
     return ApiClientResult<dynamic>();
   }
 

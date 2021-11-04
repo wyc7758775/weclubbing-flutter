@@ -109,6 +109,12 @@ class DSColors {
   static Color get red => !isDark() ? Colors.red : Colors.red;
 
   ///
+  static Color get red1 => !isDark() ? const Color(0xffFF3954) : const Color(0xffFF3954);
+
+  ///
+  static Color get red2 => !isDark() ? const Color(0xffff6767) : const Color(0xffff6767);
+
+  ///
   static Color get color_E5 =>
       !isDark() ? const Color(0xffe5e5e5) : const Color(0xffe5e5e5);
 
@@ -187,4 +193,14 @@ class DSColors {
   /// 说明:
   static Color get color_767676 =>
       !isDark() ? const Color(0xFF767676) : const Color(0xFF767676);
+
+  /// create by 韦斌 on 2021/11/1 11:07
+  /// 说明:
+  static Color get color_494949 =>
+      !isDark() ? const Color(0xFF494949) : const Color(0xFF494949);
+
+  /// create by 韦斌 on 2021/11/1 11:07
+  /// 说明:
+  static Color get color_DADEE2 =>
+      !isDark() ? const Color(0xFFDADEE2) : const Color(0xFFDADEE2);
 }

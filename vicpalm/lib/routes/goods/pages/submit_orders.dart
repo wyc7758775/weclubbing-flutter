@@ -12,15 +12,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_re
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
@@ -28,9 +29,14 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/submit_order_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 ///  提交订单页
-@GetXRouteGetPage(name: GoodsPageKeys.submitOrder, binding: SubmitOrderBindings)
+@GetXRouteGetPage(
+  name: GoodsPageKeys.submitOrder,
+  binding: SubmitOrderBindings,
+  middlewares: [MustSignIn],
+)
 class SubmitOrder extends StatefulWidget {
   ///
   const SubmitOrder({Key? key}) : super(key: key);
@@ -42,8 +48,7 @@ class SubmitOrder extends StatefulWidget {
 class _SubmitOrderState extends State<SubmitOrder> {
   final _goodsController = Get.find<GoodsInfoController>();
   final _addressController = Get.find<AddressController>();
-  //final _submitController = Get.find<GoodsSubmitController>();
-  final _submitController = Get.put(GoodsSubmitController());
+  final _submitController = Get.find<GoodsSubmitController>();
 
   /// 商品ID
   late String _goodsCode;
@@ -75,6 +80,18 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 运费模板
   final postageModel = <dynamic, dynamic>{}.obs;
 
+  /// 标签
+  final addressTypeStr = "".obs;
+
+  /// 选中会员预测值
+  final chooseVip = true.obs;
+
+  /// 优惠券
+  final discounts = <GoodsCouponsEntity>[].obs;
+
+  /// vip 优惠券
+  final vipDiscount = GoodsVipCounponsResponseEntityEntity().obs;
+
   @override
   void initState() {
     super.initState();
@@ -84,6 +101,36 @@ class _SubmitOrderState extends State<SubmitOrder> {
     specMap(Get.arguments["specMap"] as Map<String, Map<String, dynamic>>);
     setChooseSpec();
     _goodsCode = goodsInfo.value.code ?? '';
+    getCoupons();
+    if (goodsInfo.value.product?.typeCode != null) {
+      switch (goodsInfo.value.product?.typeCode) {
+        case "service":
+          addressTypeStr("到店商品");
+          break;
+        case "logistics":
+          addressTypeStr("物流商品");
+          if (goodsInfo.value.addressType == "user") {
+            addressTypeStr("物流商品");
+          } else if (goodsInfo.value.addressType == "merchant") {
+            addressTypeStr("到店商品");
+          }
+          break;
+        case "virtual":
+          addressTypeStr("虚拟商品");
+          break;
+        case "deposit":
+          addressTypeStr("定金");
+          break;
+        case "estate":
+          addressTypeStr("定金商品");
+          break;
+      }
+    }
+
+    final String provinceCode =
+        _addressController.customerChooseAddress.provinceCode ?? "";
+    _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+        logistic, buyNum.value, postageModel);
 
     /// 添加对商品池的数据监听，
     _goodsController.addGoodsInfoMapListener(() {
@@ -119,10 +166,12 @@ class _SubmitOrderState extends State<SubmitOrder> {
                 return Column(
                   children: [
                     getGoodsAttr(),
-                    getAddress(),
+                    if (addressTypeStr.value == "物流商品") getAddress(),
                     getRemark(),
                     getPay(),
-                    getRecharge(),
+                    if (goodsInfo.value.isVipStore == "1" &&
+                        goodsInfo.value.currentUserIsEventStoreVip == "1")
+                      getRecharge(),
                   ],
                 );
               }),
@@ -209,6 +258,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                 const BorderRadius.all(Radius.circular(3))),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Flexible(
                               child: DSText(
@@ -384,7 +434,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   isDense: true,
                   border: InputBorder.none,
                   hintText: "可填写你对商品的要求(选填)",
-                  hintStyle: TextStyle(color: DSColors.color_CC, fontSize: 14),
+                  hintStyle: TextStyle(color: DSColors.black9, fontSize: 14),
                   contentPadding: EdgeInsets.zero),
             ),
           )
@@ -395,6 +445,20 @@ class _SubmitOrderState extends State<SubmitOrder> {
 
   /// 支付相关
   Widget getPay() {
+    var zeKou = 0.00;
+    if (discounts.isNotEmpty) {
+      for (var list in discounts) {
+        var num = 1;
+        if (list.operation == "add") {
+          num = 1;
+        } else if (list.operation == "add_and_multiply") {
+          num = buyNum.value;
+        }
+        // value非空  空的肯定是接口问题
+        zeKou = zeKou + list.value! * num;
+      }
+      zeKou = zeKou / 100;
+    }
     return Obx(() {
       final String total =
           (((chooseSpec["price"] as int) / 100) * buyNum.value).toString();
@@ -404,55 +468,26 @@ class _SubmitOrderState extends State<SubmitOrder> {
         color: DSColors.white,
         child: Column(
           children: [
-            // Container(
-            //   height: 45,
-            //   decoration: BoxDecoration(
-            //     border: Border(
-            //       bottom: BorderSide(
-            //         color: DSColors.color_E5,
-            //       ),
-            //     ),
-            //   ),
-            //   child: Row(
-            //     children: [
-            //       Expanded(
-            //           child: DSText(
-            //         data: "支付方式",
-            //         style: TextStyle(fontSize: 14, color: DSColors.black),
-            //       )),
-            //       DSIcon(
-            //         icon: DSIcons.wechat,
-            //         color: DSColors.green,
-            //         size: 20,
-            //       ),
-            //       const SizedBox(
-            //         width: 8,
-            //       ),
-            //       DSText(
-            //         data: "微信支付",
-            //         style: TextStyle(fontSize: 14, color: DSColors.black),
-            //       ),
-            //       Icon(
-            //         Icons.keyboard_arrow_right,
-            //         size: 20,
-            //         color: DSColors.black6,
-            //       )
-            //     ],
-            //   ),
-            // ),
             const ThirdPartyPayPopups(), // 韦斌 修改日期: 2021.10.18 17:32
-            getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
-                DSColors.black9, 14, 14),
-            getKeyValue(
-                "商品总价", "￥950.00", DSColors.black3, DSColors.black9, 14, 14),
-            Obx(() {
-              return getKeyValue("物流计费", "￥${postage.value}", DSColors.black3,
-                  DSColors.black9, 14, 14);
-            }),
-            Container(
+            if (addressTypeStr.value == "到店商品")
+              getKeyValue("核销截止时间", "$finishTime天内", DSColors.black3,
+                  DSColors.black9, 14, 14),
+            getKeyValue("商品总价", "￥$total" "0", DSColors.black3, DSColors.black9,
+                14, 14),
+            getKeyValue("商品折扣", "￥$zeKou" "0", DSColors.black3, DSColors.black9,
+                14, 14),
+            if (addressTypeStr.value == "物流商品")
+              Obx(() {
+                return getKeyValue(
+                    "物流计费",
+                    "￥${double.parse(postage.value) / 100}0",
+                    DSColors.black3,
+                    DSColors.black9,
+                    14,
+                    14);
+              }),
+            SizedBox(
               height: 45,
-              decoration: BoxDecoration(
-                  border: Border(bottom: BorderSide(color: DSColors.color_E5))),
               child: Row(
                 children: [
                   Expanded(
@@ -463,10 +498,49 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   const SizedBox(
                     width: 8,
                   ),
-                  DSText(
-                    data: "暂无符合条件的优惠券",
-                    style: TextStyle(fontSize: 14, color: DSColors.red),
-                  ),
+                  Obx(() {
+                    if (vipDiscount.value.couponPriceYuan != "" &&
+                        vipDiscount.value.couponPriceYuan != null) {
+                      return DSTouchable(
+                        onPress: () {
+                          print(vipDiscount);
+                          print(discounts);
+                          print("aa");
+                          Get.toNamed<dynamic>(
+                              MemberCardManagerKeys.ticketListPage,
+                              parameters: {
+                                "select": "true",
+                                "id": "0",
+                                "storeCode":
+                                    goodsInfo.value.merchant?.code ?? "",
+                                "price": "123",
+                                "sku": "true",
+                                "eventCode": goodsInfo.value.code ?? '',
+                                "onshelfCode":
+                                    chooseSpec["onshelfCode"] as String,
+                                "properties":
+                                    chooseSpec["properties"] as String,
+                                "productCode":
+                                    goodsInfo.value.productCode ?? "",
+                                "number": buyNum.value.toString(),
+                                "provinceCode": _addressController
+                                        .customerAddress.provinceCode ??
+                                    ""
+                              }, arguments: (dynamic v) {
+                            print(v);
+                          });
+                        },
+                        child: DSImage.asset(
+                          'assets/images/allow_coupon@3x.png',
+                          height: 24,
+                          width: 86,
+                        ),
+                      );
+                    } else {
+                      return Text('暂无符合条件的优惠券',
+                          style: TextStyle(fontSize: 14, color: DSColors.red));
+                    }
+                  }),
                   Icon(
                     Icons.keyboard_arrow_right,
                     size: 18,
@@ -476,7 +550,12 @@ class _SubmitOrderState extends State<SubmitOrder> {
               ),
             ),
             getKeyValue(
-                "订单总价", "￥$total", DSColors.black3, DSColors.red, 14, 14,
+                "订单总价",
+                "￥${(((chooseSpec["price"] as int) / 100) * buyNum.value) - zeKou + (double.parse(postage.value) / 100)}",
+                DSColors.black3,
+                DSColors.red,
+                16,
+                16,
                 isWeight: true),
           ],
         ),
@@ -487,29 +566,34 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 会员充值
   Widget getRecharge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+      margin: const EdgeInsets.fromLTRB(0, 12, 0, 19),
       decoration: BoxDecoration(
         border: Border(
             top: BorderSide(color: DSColors.color_F8, width: 10),
             bottom: BorderSide(color: DSColors.color_F8, width: 10)),
+        color: DSColors.white,
       ),
-      height: 76,
+      height: 56,
       child: Row(
         children: [
-          Icon(
-            Icons.check_circle,
-            color: DSColors.primaryColor,
-            size: 20,
-          ),
-          const SizedBox(
-            width: 8,
-          ),
-          Expanded(
-            child: DSText(
-              data: "使用会员卡预充值抵扣",
-              style: TextStyle(color: DSColors.black3, fontSize: 14),
+          SizedBox(
+            width: 200,
+            child: Obx(
+              () => DSCheckbox(
+                value: chooseVip.value,
+                padding: EdgeInsets.zero,
+                title: DSText(
+                  data: "使用会员卡预充值抵扣",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                ),
+                onChanged: (v) {
+                  chooseVip(v);
+                },
+              ),
             ),
           ),
+          Expanded(child: Container()),
           DSTouchable(
             onPress: () {
               // Get.put(PayController()).paySubmit(
@@ -532,14 +616,15 @@ class _SubmitOrderState extends State<SubmitOrder> {
               height: 24,
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: DSColors.primaryColor,
+                  color: DSColors.main_color_blue,
                 ),
                 borderRadius: const BorderRadius.all(Radius.circular(12)),
               ),
               child: Center(
-                child: DSText(
-                  data: "充值",
-                  style: TextStyle(color: DSColors.primaryColor, fontSize: 14),
+                child: Text(
+                  "充值",
+                  style:
+                      TextStyle(color: DSColors.main_color_blue, fontSize: 14),
                 ),
               ),
             ),
@@ -576,345 +661,73 @@ class _SubmitOrderState extends State<SubmitOrder> {
 
   /// 操作
   Widget getAction() {
-    return Obx(() {
-      if (_goodsController.isEnd) {
-        return DSTouchable(
-          onPress: () {
-            ///Get.toNamed<dynamic>(OrderPageKeys.orderList);
-            /// 测试提交支付
-            late List<GoodsCouponsEntity> coupons;
-            coupons = [];
-            final GoodsVipCounponsResponseEntityEntity vipCoupons =
-                GoodsVipCounponsResponseEntityEntity();
-            const String memo1 = '留言';
-            const userCode = '1111';
-            const int buyNum1 = 1;
-            _submitController.submitOrderCheck(
-                goodsInfo.value,
-                chooseSpec,
-                _addressController.customerChooseAddress,
-                coupons,
-                vipCoupons,
-                buyNum1,
-                memo1,
-                userCode);
-          },
-          child: Container(
-            height: 40,
-            decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(18)),
-                color: DSColors.primaryColor),
-            margin: EdgeInsets.only(
-                left: 16,
-                right: 16,
-                bottom: MediaQuery.of(context).padding.bottom),
-            child: Center(
-              child: Text(
-                "立即支付",
-                style: TextStyle(color: DSColors.white, fontSize: 16),
-              ),
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+      height: 48,
+      child: DSTouchable(
+        onPress: () {
+          submitOrder();
+        },
+        child: Container(
+          height: 45,
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(25)),
+            color: DSColors.main_color_blue,
+          ),
+          child: Center(
+            child: Text(
+              "立即支付",
+              style: TextStyle(color: DSColors.white, fontSize: 16),
             ),
           ),
-        );
-      } else {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          margin:
-              EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-          height: 48,
-          child: DSTouchable(
-            onPress: () {
-              if (goodsInfo.value.code != null) {
-                Get.toNamed<dynamic>(OrderPageKeys.orderList);
-              }
-            },
-            child: Container(
-              height: 45,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(25)),
-                color: DSColors.main_color_blue,
-              ),
-              child: Center(
-                child: Text(
-                  "立即支付",
-                  style: TextStyle(color: DSColors.white, fontSize: 16),
-                ),
-              ),
-            ),
-          ),
-        );
+        ),
+      ),
+    );
+  }
+
+  ///获取优惠券，普通优惠券和vip前后关联，先后关系
+  void getCoupons() {
+    Future.delayed(Duration.zero, () async {
+      discounts(await _submitController.getCoupons(chooseSpec));
+      final String provinceCode =
+          _addressController.customerChooseAddress.provinceCode ?? "";
+      final List<String> couponCodes = [];
+      final String code = goodsInfo.value.code ?? "";
+      final String productCode = goodsInfo.value.productCode ?? "";
+      final String storeCode = goodsInfo.value.storeCode ?? "";
+      final int num = buyNum.value;
+      final List<String> discountIds = [];
+      for (var i = 0; i < discounts.length; i++) {
+        final String id = discounts[i].id ?? "";
+        if (id != "") {
+          discountIds.add(id);
+        }
       }
+      vipDiscount(await _submitController.getVipCoupons(code, productCode,
+          storeCode, chooseSpec, provinceCode, couponCodes, discountIds, num));
     });
   }
 
-  /// 弹出购物车
-  void showAttr() {
-    final Widget content = Obx(() {
-      final String url = chooseSpec["url"].toString();
-      final String price = ((chooseSpec["price"] as int) / 100).toString();
-      final int stock = chooseSpec["stock"] as int;
-      final String title = specData[0].productSpecs?[specList[0]].value ?? "";
-      // final String damagePrice =
-      //     ((chooseSpec["damagePrice"] as int) / 100).toDouble().toString();
-      // final String suggestedPriceYuan =
-      //     chooseSpec["suggestedPriceYuan"].toString();
-      // final String referencePrice = chooseSpec["referencePrice"].toString();
-      // final String discountPrice = chooseSpec["discountPrice"].toString();
-      // final String bonus = chooseSpec["bonus"].toString();
-      // final String managerBonus = chooseSpec["managerBonus"].toString();
+  /// 提交订单
+  void submitOrder() {
+    /// 测试提交支付
+    final coupons = discounts;
+    final vipCoupons = vipDiscount.value;
+    const String memo1 = '留言';
 
-      return Container(
-        height: MediaQuery.of(context).size.height * 0.6,
-        width: MediaQuery.of(context).size.width,
-        color: Colors.transparent,
-        child: Column(
-          children: [
-            SizedBox(
-              height: 100,
-              child: Stack(
-                children: [
-                  Container(
-                    height: 80,
-                    margin: const EdgeInsets.only(top: 20),
-                    padding: const EdgeInsets.only(left: 128, right: 16),
-                    decoration: BoxDecoration(
-                      color: DSColors.white,
-                      borderRadius: const BorderRadius.only(
-                          topRight: Radius.circular(12),
-                          topLeft: Radius.circular(12)),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: DSText(
-                                data: "￥$price",
-                                style: TextStyle(
-                                    color: DSColors.color_FF6300, fontSize: 14),
-                              ),
-                            ),
-                            DSTouchable(
-                              onPress: () {
-                                Navigator.pop(context);
-                              },
-                              child: Icon(
-                                Icons.close,
-                                size: 25,
-                                color: DSColors.black3,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 2,
-                        ),
-                        DSText(
-                          data: "库存$stock",
-                          style: TextStyle(color: DSColors.black6, fontSize: 8),
-                        ),
-                        const SizedBox(
-                          height: 3,
-                        ),
-                        DSText(
-                          data: title,
-                          style: TextStyle(color: DSColors.black, fontSize: 10),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                      left: 16,
-                      top: 0,
-                      child: SizedBox(
-                        width: 100,
-                        height: 100,
-                        child: ClipRRect(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(5)),
-                          child: Image.network(
-                            url,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ))
-                ],
-              ),
-            ),
-            Expanded(
-              child: Container(
-                color: DSColors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Column(
-                        children: specData.asMap().keys.map((item) {
-                          return Container(
-                            padding: const EdgeInsets.only(top: 12, bottom: 12),
-                            child: Obx(() {
-                              return Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SizedBox(
-                                      width: 40,
-                                      child: DSText(
-                                        data: specData[item].name,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            color: DSColors.black3),
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: Wrap(
-                                        spacing: 12,
-                                        runSpacing: 10,
-                                        children:
-                                            (specData[item].productSpecs ?? [])
-                                                .asMap()
-                                                .keys
-                                                .map((index) {
-                                          return DSTagTheme(
-                                            data: DSTagThemeData(
-                                              titleStyle: TextStyle(
-                                                  color: index == specList[item]
-                                                      ? DSColors.primaryColor
-                                                      : DSColors.black3,
-                                                  fontSize: 10),
-                                              color: index == specList[item]
-                                                  ? DSColors.primaryColor
-                                                      .withOpacity(0.1)
-                                                  : DSColors.color_F2,
-                                            ),
-                                            child: DSTag(
-                                              isFold: false,
-                                              title: specData[item]
-                                                  .productSpecs![index]
-                                                  .value
-                                                  .toString(),
-                                              click: () {
-                                                specList[item] = index;
-                                                setChooseSpec();
-                                              },
-                                            ),
-                                          );
-                                        }).toList(),
-                                      ),
-                                    ),
-                                  ]);
-                            }),
-                          );
-                        }).toList(),
-                      ),
-                      Container(
-                        height: 50,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            top: BorderSide(
-                              color: DSColors.color_F8,
-                            ),
-                            bottom: BorderSide(
-                              color: DSColors.color_F8,
-                            ),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            DSText(
-                              data: "购买数量",
-                              style: TextStyle(
-                                  fontSize: 18,
-                                  color: DSColors.black,
-                                  fontWeight: FontWeight.bold),
-                            ),
-                            DSStepperTheme(
-                              data: DSStepperThemeData(
-                                contentHeight: 25,
-                                contentWidth: 40,
-                              ),
-                              child: DSStepper(
-                                value: buyNum.value,
-                                min: 0,
-                                max: stock.toDouble(),
-                                change: (value) {
-                                  buyNum(int.parse(value));
-
-                                  final String provinceCode = _addressController
-                                          .customerChooseAddress.provinceCode ??
-                                      "";
-                                  _goodsController.calculationPostage(
-                                      provinceCode,
-                                      chooseSpec,
-                                      postage,
-                                      logistic,
-                                      buyNum.value,
-                                      postageModel);
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.only(
-                  top: 10,
-                  left: 12,
-                  right: 12,
-                  bottom: MediaQuery.of(context).padding.bottom),
-              decoration: BoxDecoration(
-                border:
-                    Border(top: BorderSide(width: 8, color: DSColors.color_E5)),
-                color: DSColors.white,
-              ),
-              child: DSTouchable(
-                onPress: () {
-                  _goodsController
-                      .addShoppingCart(
-                          _goodsCode,
-                          chooseSpec["properties"].toString(),
-                          chooseSpec["onshelfCode"].toString(),
-                          buyNum.value)
-                      .then((value) {
-                    if (value) {
-                      Navigator.pop(context);
-                    }
-                  });
-                },
-                child: Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: DSColors.primaryColor,
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  ),
-                  child: Center(
-                    child: DSText(
-                      data: "加入购物车",
-                      style: TextStyle(fontSize: 14, color: DSColors.white),
-                    ),
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
-      );
-    });
-
-    showMaterialModalBottomSheet<dynamic>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        builder: (BuildContext context) {
-          return content;
-        });
+    /// 用户编码
+    final userCode =
+        Get.parameters["userCode"] == null ? "" : Get.parameters["userCode"]!;
+    final buyNum1 = buyNum.value;
+    _submitController.submitOrderCheck(
+        goodsInfo.value,
+        chooseSpec,
+        _addressController.customerChooseAddress,
+        coupons,
+        vipCoupons,
+        buyNum1,
+        memo1,
+        userCode);
   }
 }

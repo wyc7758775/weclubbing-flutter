@@ -6,9 +6,11 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/proxy_details_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/proxy_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/promoters_item_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -787,14 +789,16 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
   }
 
   /// 统计视图
-  Widget countView() {
+  Widget countView({
+    String text = "",
+  }) {
     return Container(
       width: MediaQuery.of(context).size.width,
       height: 48,
       alignment: Alignment.center,
       color: DSColors.white,
       child: Text(
-        "入驻 ${_proxyDetailsController.userMerchantCount} 家",
+        text,
         style: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
@@ -815,7 +819,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
           ),
           child: filterMenuBarView(),
         ),
-        countView(),
+        countView(text: "入驻${_proxyDetailsController.userMerchantCount}家"),
         Expanded(
           child: DSList<GetUserMerchantListResponseData>.list(
             requestNetworkData: _proxyDetailsController.getUserMerchantLists,
@@ -839,10 +843,31 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
 
   /// 旗下推广员
   Widget subsidiaryPromotersView() {
-    return Container(
-      width: MediaQuery.of(context).size.width,
-      height: 1000,
-      color: Colors.blue,
+    return Column(
+      children: [
+        countView(text: "旗下人数 ${_proxyDetailsController.userLowerTeamCount}"),
+        Expanded(
+          child: DSList<GetUserLowerTeamListResponseData>.list(
+            requestNetworkData: _proxyDetailsController.getUserLowerTeamLists,
+            itemBuilder: (GetUserLowerTeamListResponseData item, int index) {
+              return PromotersItemView(
+                headImg: item.headimg ?? "",
+                nickname: item.nickname,
+                mobile: item.mobile,
+                isPartner: item.partner == 1,
+                promoters: item.promoters.toString(),
+                merchants: item.merchants.toString(),
+                onPress: () {
+                  Get.toNamed<dynamic>(
+                    UserPageKeys.proxyDetailsPage,
+                    arguments: {"item": item},
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 

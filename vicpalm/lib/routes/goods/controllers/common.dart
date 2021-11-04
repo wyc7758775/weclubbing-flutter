@@ -46,4 +46,59 @@ class Commons {
     }
     return result;
   }
+
+  /// 获取商品视频
+  static String getGoodsVideo(String? jsonStr) {
+    String result = "";
+    if (jsonStr == null) {
+      return result;
+    }
+    try {
+      final map = json.decode(jsonStr) as Map<String, dynamic>;
+      final list = map["illustration"] as List<dynamic>;
+
+      for (final temp in list) {
+        if (temp.toString().endsWith(".mp4") ||
+            temp.toString().endsWith(".3gp") ||
+            temp.toString().endsWith(".avi") ||
+            temp.toString().endsWith(".mpeg") ||
+            temp.toString().endsWith(".mov") ||
+            temp.toString().endsWith(".m4v") ||
+            temp.toString().endsWith(".flv") ||
+            temp.toString().endsWith(".MP4") ||
+            temp.toString().endsWith(".3GP") ||
+            temp.toString().endsWith(".AVI") ||
+            temp.toString().endsWith(".MPEG") ||
+            temp.toString().endsWith(".MOV") ||
+            temp.toString().endsWith(".M4V") ||
+            temp.toString().endsWith(".FLV")) {
+          result = temp.toString();
+        }
+      }
+    } catch (e) {
+      Logger().debug("json转换异常${e.toString()}");
+    }
+
+    return result;
+  }
+
+  /// 剔除非图片链接
+  static List<String> checkGoodsImages(List<dynamic> list) {
+    List<String> result = [];
+    for (var temp in list) {
+      if (temp.toString().endsWith(".jpg") ||
+          temp.toString().endsWith(".bmp") ||
+          temp.toString().endsWith(".jpeg") ||
+          temp.toString().endsWith(".png") ||
+          temp.toString().endsWith(".JPG") ||
+          temp.toString().endsWith(".BMP") ||
+          temp.toString().endsWith(".JPEG") ||
+          temp.toString().endsWith(".PNG") ||
+          temp.toString().endsWith(".gif") ||
+          temp.toString().endsWith(".GIF")) {
+        result.add(temp.toString());
+      }
+    }
+    return result;
+  }
 }

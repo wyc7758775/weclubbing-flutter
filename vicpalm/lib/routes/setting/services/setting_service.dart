@@ -254,6 +254,42 @@ mixin SettingService {
   }
 
 
+  ///重置支付密码
+
+  Future<ApiClientResult<dynamic>> reSetPayPswWithOldPswService3({
+    // required String captcha,
+    required String pin
+  }) async {
+
+    try {
+
+      final rsaPK = _appController.computedRSAPublicKey;
+      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
+        DSToast.show(text:  "获取加密信息失败");
+        ApiClientResult<dynamic>();
+      }else{
+        final _encryptedPin = rsaPK.encrypt(pin);
+
+        final _result = await ApiClient()
+            .postResult<dynamic>(path: "/remote/personal/pin/reset",query: <String,String>{
+          // "key":key,
+          // "captcha":captcha,
+          "pin":_encryptedPin,
+        });
+        return _result;
+      }
+
+
+
+
+    } catch (e) {
+      e.printError();
+    }
+    return ApiClientResult<dynamic>();
+  }
+
+
+
   ///手机验证
   Future<ApiClientResult>phoneAcActionService({
 
@@ -483,7 +519,7 @@ mixin SettingService {
 
 
 
-  ///账户注销
+  ///是否有支付密码
   Future<ApiClientResult<dynamic>> personHasPinService(
       // {
       //   required String captcha,
@@ -521,6 +557,42 @@ mixin SettingService {
   }
 
 
+  ///旧支付密码是否正确
+  Future<ApiClientResult<dynamic>> personPinRightService(
+      {
+      //   required String captcha,
+        required String pin,
+      //   required String phone
+      }
+      ) async {
+
+    try {
+
+      final rsaPK = _appController.computedRSAPublicKey;
+      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
+        DSToast.show(text:  "获取加密信息失败");
+        ApiClientResult<dynamic>();
+      }else{
+        final _encryptedPin = rsaPK.encrypt(pin);
+
+      final _result = await ApiClient()
+          .postResult<dynamic>(path: "/remote/personal/checkPin",query: <String,String>{
+        // "key":key,
+        // "captcha":captcha,
+        // "phone":phone,
+        "pin":_encryptedPin,
+      });
+      return _result;
+      }
+
+
+
+
+    } catch (e) {
+      e.printError();
+    }
+    return ApiClientResult<dynamic>();
+  }
 
 
 

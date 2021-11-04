@@ -88,7 +88,7 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
                   topRight: Radius.circular(10),
                 ),
                 child: SizedBox(
-                  height: MediaQuery.of(context).size.height / 1.5,
+                  height: 360,
                   child: SelectPayPanel(
                     cancel: cancel,
                   ),
@@ -113,8 +113,8 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
           ),
           child: Row(
             children: [
-              DSText(
-                data: "支付方式",
+              Text(
+                "支付方式",
                 style: TextStyle(fontSize: 14, color: DSColors.black),
               ),
               const SizedBox(

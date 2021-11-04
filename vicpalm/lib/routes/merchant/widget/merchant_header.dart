@@ -224,11 +224,11 @@ class MerchantHeader extends StatelessWidget {
             DSText(
               data: titles[i],
               style: TextStyle(
-                  fontSize: 18,
-                  color: helper.tabIndex.value == i
-                      ? DSColors.color_27292B
-                      : DSColors.color_858C96,
-                  fontWeight: FontWeight.bold),
+                fontSize: 17,
+                color: helper.tabIndex.value == i
+                    ? DSColors.primaryColor
+                    : DSColors.color_858C96,
+              ),
             ),
             if (helper.tabIndex.value == i)
               Container(
@@ -256,7 +256,7 @@ class MerchantHeader extends StatelessWidget {
           children: [
             list[0],
             const SizedBox(
-              width: 24,
+              width: 32,
             ),
             list[1],
           ],
@@ -430,7 +430,7 @@ class MerchantHeader extends StatelessWidget {
 
     final follow = "${merchantInfo.merchant?.followCount ?? 0}关注";
 
-    final tagName = merchantInfo.merchant?.tagNameBig ?? "";
+    final tagName = merchantInfo.merchant?.tagName ?? "";
 
     // final shortName = merchantInfo.merchant?.shortName ?? "";
 
@@ -446,13 +446,17 @@ class MerchantHeader extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 12),
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-                border:
-                    Border(bottom: BorderSide(color: DSColors.borderColor))),
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor))),
             child: IntrinsicHeight(
               child: Row(
                 children: [
-                  Image.network(headImage,
-                      width: 40, height: 40, fit: BoxFit.cover),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: Image.network(headImage,
+                        width: 40, height: 40, fit: BoxFit.cover),
+                  ),
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.only(left: 6),
@@ -508,7 +512,7 @@ class MerchantHeader extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -547,7 +551,7 @@ class MerchantHeader extends StatelessWidget {
                             color: helper.isFavorites.value
                                 ? DSColors.red
                                 : DSColors.black6,
-                            fontSize: 12),
+                            fontSize: 13),
                       )
                     ],
                   ),
@@ -556,15 +560,14 @@ class MerchantHeader extends StatelessWidget {
                   onPress: () {},
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.phone_in_talk_outlined,
-                        color: DSColors.black6,
-                        size: 20,
+                      Image.asset(
+                        "assets/images/icon_call.png",
+                        width: 20,
                       ),
                       const SizedBox(width: 4),
                       DSText(
                         data: "致电联系",
-                        style: TextStyle(color: DSColors.black6, fontSize: 12),
+                        style: TextStyle(color: DSColors.black6, fontSize: 13),
                       )
                     ],
                   ),
@@ -573,15 +576,14 @@ class MerchantHeader extends StatelessWidget {
                   onPress: () {},
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.sports_baseball,
-                        color: DSColors.black6,
-                        size: 18,
+                      Image.asset(
+                        "assets/images/icon_earth.png",
+                        width: 20,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         "企业展示",
-                        style: TextStyle(color: DSColors.black6, fontSize: 12),
+                        style: TextStyle(color: DSColors.black6, fontSize: 13),
                       ),
                     ],
                   ),

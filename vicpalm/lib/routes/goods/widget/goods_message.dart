@@ -1,21 +1,29 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/tag/tag.dart';
-import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:get/get.dart';
 
 /// 商品信息
 class GoodsMessage extends StatelessWidget {
   ///
-  const GoodsMessage({Key? key, required this.goods}) : super(key: key);
+  GoodsMessage({Key? key, required this.goods}) : super(key: key);
 
   ///
   final GetGoodsInfoResponseData goods;
 
+  /// 控制器
+  final controller = Get.find<GoodsInfoController>();
+
+  /// 是否已分享
+  final isShare = false.obs;
+
   @override
   Widget build(BuildContext context) {
+    checkShared();
+
     /// 商品名称
     final _title = goods.title ?? "";
 
@@ -29,7 +37,7 @@ class GoodsMessage extends StatelessWidget {
     final int days =
         difference.inDays > 0 ? difference.inDays : -difference.inDays;
     final _endTime =
-        days > 365 ? "长期有效" : _timeService.format(format: "YYYY年MM月DD日HH:mm");
+        days > 365 ? "长期有效" : _timeService.format(format: "yyyy年MM月dd日HH:mm");
 
     /// 是否支持退货
     final _returnAble = goods.product?.returnAble == 1 ? "支持退货" : "不可退货";
@@ -93,6 +101,10 @@ class GoodsMessage extends StatelessWidget {
             ? "分享成交赚佣：￥${goods.bonusYuan}"
             : "";
 
+    final _share = (goods.discountPrice ?? 0) > 0
+        ? "购买前先分享，购买享受￥${(goods.discountPrice ?? 0) / 100}优惠"
+        : "";
+
     /// 标签
     String _addressTypeStr = "";
     if (goods.product?.typeCode != null) {
@@ -121,71 +133,85 @@ class GoodsMessage extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
-      decoration: BoxDecoration(
-          border:
-              Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
-          color: DSColors.white),
+      padding: const EdgeInsets.all(12),
+      color: DSColors.white,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                DSText(
-                  data: "￥",
-                  style: TextStyle(color: DSColors.color_FF6300, fontSize: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                "￥",
+                style: TextStyle(
+                  color: DSColors.color_FF3B30,
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
                 ),
-                DSText(
-                  data: _price,
-                  style: TextStyle(color: DSColors.color_FF6300, fontSize: 18),
+              ),
+              Text(
+                _price,
+                style: TextStyle(
+                  color: DSColors.color_FF3B30,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(
-                  width: 8,
+              ),
+              const SizedBox(width: 8),
+              if (_originalPrice.isNotEmpty)
+                Text(
+                  "￥$_originalPrice",
+                  style: TextStyle(
+                      color: DSColors.black6,
+                      fontSize: 11,
+                      decoration: TextDecoration.lineThrough),
                 ),
-                if (_originalPrice.isNotEmpty)
-                  DSText(
-                    data: "￥$_originalPrice",
-                    style: TextStyle(
-                        color: DSColors.black9,
-                        fontSize: 12,
-                        decoration: TextDecoration.lineThrough),
-                  ),
-                Expanded(child: Container()),
-                DSText(
-                  data: _endTime,
-                  style: TextStyle(fontSize: 12, color: DSColors.black9),
-                ),
-              ],
-            ),
+              Expanded(child: Container()),
+              Text(
+                _endTime,
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
+              ),
+            ],
           ),
+          const SizedBox(height: 12),
           if (_bonus.isNotEmpty)
-            DSTagTheme(
-              data: DSTagThemeData(
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    topRight: Radius.circular(2),
+                    bottomRight: Radius.circular(8),
+                    bottomLeft: Radius.circular(2)),
                 color: DSColors.color_FF6300.withOpacity(0.1),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                titleStyle:
-                    TextStyle(fontSize: 8, color: DSColors.color_FF6300),
-              ),
-              child: DSTag(
-                title: _bonus,
-                isFold: false,
               ),
             ),
-          Container(
-            padding: const EdgeInsets.only(top: 10, bottom: 10),
-            child: Row(
-              children: [
-                Expanded(
-                    child: DSText(
-                  data: _title,
-                  style: TextStyle(fontSize: 14, color: DSColors.black3),
-                ))
-              ],
-            ),
+          if (_bonus.isNotEmpty) const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                  child: Text(
+                _title,
+                style: TextStyle(
+                    fontSize: 15,
+                    color: DSColors.black3,
+                    fontWeight: FontWeight.bold),
+              ))
+            ],
           ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                  child: Text(
+                "该商品不参与优惠券活动，不可用预充值支付",
+                style: TextStyle(
+                  color: DSColors.color_FF3B30,
+                  fontSize: 12,
+                ),
+              ))
+            ],
+          ),
+          const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -200,12 +226,10 @@ class GoodsMessage extends StatelessWidget {
                           children: [
                             Icon(
                               Icons.check_circle_outline,
-                              size: 12,
+                              size: 14,
                               color: DSColors.black9,
                             ),
-                            const SizedBox(
-                              width: 5,
-                            ),
+                            const SizedBox(width: 4),
                             DSText(
                               data: tag,
                               style: TextStyle(
@@ -222,12 +246,10 @@ class GoodsMessage extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.check_circle_outline,
-                          size: 12,
+                          size: 14,
                           color: DSColors.black9,
                         ),
-                        const SizedBox(
-                          width: 5,
-                        ),
+                        const SizedBox(width: 4),
                         DSText(
                           data: _addressTypeStr,
                           style:
@@ -243,12 +265,10 @@ class GoodsMessage extends StatelessWidget {
                         children: [
                           Icon(
                             Icons.check_circle_outline,
-                            size: 12,
+                            size: 14,
                             color: DSColors.black9,
                           ),
-                          const SizedBox(
-                            width: 5,
-                          ),
+                          const SizedBox(width: 4),
                           DSText(
                             data: _addressTypeStr,
                             style:
@@ -263,88 +283,154 @@ class GoodsMessage extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.help_outline,
-                    size: 12,
+                    size: 14,
                     color: DSColors.black9,
                   ),
-                  const SizedBox(
-                    width: 5,
-                  ),
+                  const SizedBox(width: 4),
                   DSText(
                     data: "玩法说明",
-                    style: TextStyle(fontSize: 12, color: DSColors.black9),
+                    style: TextStyle(fontSize: 12, color: DSColors.black6),
                   ),
                 ],
               ),
             ],
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 10),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_F2)),
+          const SizedBox(height: 12),
+          if (_share.isNotEmpty)
+            DSTouchable(
+              onPress: shareAction,
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: DSColors.color_FF3B30.withOpacity(0.05),
+                ),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      "assets/images/icon_share_discount.png",
+                      width: 42,
+                      height: 16,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      _share,
+                      style:
+                          TextStyle(color: DSColors.color_FF3B30, fontSize: 11),
+                    ),
+                    Expanded(child: Container()),
+                    Obx(() {
+                      return Text(
+                        isShare.value ? "已分享" : "分享",
+                        style: TextStyle(
+                            color: DSColors.color_FF3B30, fontSize: 11),
+                      );
+                    }),
+                  ],
+                ),
+              ),
             ),
+          if (_share.isNotEmpty) const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    color: DSColors.black6.withOpacity(0.1)),
+                child: Text(
+                  _returnAble,
+                  style: TextStyle(color: DSColors.black6, fontSize: 12),
+                ),
+              ),
+              if (_totalNum.isNotEmpty)
+                Text(
+                  _totalNum,
+                  style: TextStyle(color: DSColors.black3, fontSize: 12),
+                ),
+              if (_penalty.isNotEmpty)
+                Text(
+                  _penalty,
+                  style: TextStyle(color: DSColors.black3, fontSize: 12),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Text(
+                "需在12月30日23:59前核销使用",
+                style: TextStyle(color: DSColors.black6, fontSize: 11),
+              ),
+              Expanded(child: Container()),
+              Icon(Icons.help_outline, size: 12, color: DSColors.black6),
+              const SizedBox(width: 4),
+              Text(
+                "核销期限说明",
+                style: TextStyle(color: DSColors.black6, fontSize: 11),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          DSTouchable(
+            onPress: () {},
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSTagTheme(
-                  data: DSTagThemeData(
-                    borderRadius: 4,
-                    color: DSColors.color_F2,
-                    titleStyle: TextStyle(color: DSColors.black3, fontSize: 10),
-                  ),
-                  child: DSTag(
-                    title: _returnAble,
-                  ),
+                Text(
+                  "导航",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
-                if (_totalNum.isNotEmpty)
-                  DSText(
-                    data: _totalNum,
-                    style: TextStyle(color: DSColors.black, fontSize: 10),
-                  ),
-                if (_penalty.isNotEmpty)
-                  DSText(
-                    data: _penalty,
-                    style: TextStyle(color: DSColors.black, fontSize: 10),
-                  ),
+                Text("距离你2.5km",
+                    style: TextStyle(color: DSColors.black6, fontSize: 14))
               ],
             ),
           ),
-          SizedBox(
-            height: 44,
-            child: Row(
-              children: [
-                DSText(
-                  data: "运费",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                const SizedBox(
-                  width: 9,
-                ),
-                DSText(
-                  data: "天津发货",
-                  style: TextStyle(color: DSColors.black9, fontSize: 12),
-                ),
-                const SizedBox(
-                  width: 6,
-                ),
-                DSText(
-                  data: "包邮",
-                  style: TextStyle(color: DSColors.black9, fontSize: 12),
-                ),
-                Expanded(child: Container()),
-                DSText(
-                  data: "详情",
-                  style: TextStyle(color: DSColors.black, fontSize: 12),
-                ),
-                Icon(
-                  Icons.keyboard_arrow_right,
-                  size: 15,
-                  color: DSColors.black6,
-                ),
-              ],
-            ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Image.asset(
+                "assets/images/icon_address.png",
+                width: 20,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Text(
+                "广西壮族自治区南宁市良庆区金龙路18号云星钱隆首府7-116",
+                style: TextStyle(color: DSColors.black3, fontSize: 14),
+              )),
+              const SizedBox(width: 12),
+              Icon(
+                Icons.keyboard_arrow_right,
+                size: 20,
+                color: DSColors.black6,
+              )
+            ],
           ),
         ],
       ),
     );
+  }
+
+  /// 分享后调用已分享
+  void shareAction() {
+    controller.submitShared(eventCode: goods.code ?? "").then((value) {
+      if (value) {
+        checkShared();
+      }
+    });
+  }
+
+  /// 检查是否已分享
+  void checkShared() {
+    controller
+        .getGoodsCouponsLists(
+            goods.onshelfCode ?? "", goods.product?.skus?[0].properties ?? "")
+        .then((value) {
+      if (value.isNotEmpty) {
+        isShare(true);
+      }
+    });
   }
 }

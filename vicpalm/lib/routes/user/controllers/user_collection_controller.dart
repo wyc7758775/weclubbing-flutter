@@ -91,12 +91,12 @@ class UserCollectionController extends GetxController with UserService {
 
   ///获取收藏列表
   ///
-  Future<DSListRequestNetworkResult<MyCollectionResponseList>> getData(
-      int page) async {
+  Future<MyCollectionResponseEntity> getUserCollectionData(
+      int type, int page) async {
     final List<MyCollectionResponseList> data = [];
 
     String temp = "";
-    switch (_typeIndex.value) {
+    switch (type) {
       case 1:
         temp = 'company';
         break;
@@ -109,12 +109,7 @@ class UserCollectionController extends GetxController with UserService {
     }
     final result = await getCollection(temp, keyword, page, '10');
 
-    _dataList.addAll(result.xList ?? []);
-
-    return DSListRequestNetworkResult<MyCollectionResponseList>(
-      noMore: data.length >= (result.count ?? 0),
-      data: data,
-    );
+    return result;
   }
   /*
   Future<void> getCollectionList() async {
@@ -140,15 +135,15 @@ class UserCollectionController extends GetxController with UserService {
 
    */
 
-  ///批量管理选中item
-  void selectItem(int index) {
-    _dataList[index].isChoose = true;
-  }
-
-  ///批量管理取消选中item
-  void unSelectItem(int index) {
-    _dataList[index].isChoose = false;
-  }
+  // ///批量管理选中item
+  // void selectItem(int index) {
+  //   _dataList[index].isChoose = true;
+  // }
+  //
+  // ///批量管理取消选中item
+  // void unSelectItem(int index) {
+  //   _dataList[index].isChoose = false;
+  // }
 
   ///批量删除
   // Future<void> delList() async {
@@ -175,14 +170,14 @@ class UserCollectionController extends GetxController with UserService {
   // }
 
   ///tab改变
-  Future<void> tabChange(int index) async {
-    typeIndex = index;
-    if (pageIndex == 1) {
-      _dataList.clear();
-    }
-    // getCollectionList();
-    listController.callRefresh();
-  }
+  // Future<void> tabChange(int index) async {
+  //   typeIndex = index;
+  //   if (pageIndex == 1) {
+  //     _dataList.clear();
+  //   }
+  //   // getCollectionList();
+  //   listController.callRefresh();
+  // }
 
   ///删除收藏
   Future<void> deleteCollection(int index) async {

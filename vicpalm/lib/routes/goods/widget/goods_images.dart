@@ -17,6 +17,7 @@ class GoodsImages extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
+        color: DSColors.white,
         border: Border(bottom: BorderSide(width: 12, color: DSColors.color_E5)),
       ),
       child: Column(

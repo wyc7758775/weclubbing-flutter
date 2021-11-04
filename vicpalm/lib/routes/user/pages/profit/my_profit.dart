@@ -235,8 +235,9 @@ class _MyProfitState extends State<MyProfit> {
                         decoration: BoxDecoration(
                             border: index != 2
                                 ? Border(
-                                    right:
-                                        BorderSide(color: DSColors.borderColor))
+                                    right: BorderSide(
+                                        width: 0.5,
+                                        color: DSColors.borderColor))
                                 : null),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -316,7 +317,9 @@ class _MyProfitState extends State<MyProfit> {
               height: 48,
               decoration: BoxDecoration(
                 border: index != titles.length - 1
-                    ? Border(bottom: BorderSide(color: DSColors.borderColor))
+                    ? Border(
+                        bottom:
+                            BorderSide(width: 0.5, color: DSColors.borderColor))
                     : null,
               ),
               child: Row(
@@ -382,7 +385,7 @@ class _MyProfitState extends State<MyProfit> {
       /// 跳转未到账
       Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 1);
     } else if (index == 2) {
-      /// 身份认证
+      /// 银行卡列表
       Get.toNamed<dynamic>(UserPageKeys.bankCardList);
     }
   }

@@ -47,7 +47,7 @@ class PromoterOverdueController extends GetxController with PromoteService {
 
     return DSListRequestNetworkResult(
       noMore: (result?.count ?? 0) <= expireMineList.length,
-      data: expireMineList,
+      data: result?.xList,
     );
   }
 }

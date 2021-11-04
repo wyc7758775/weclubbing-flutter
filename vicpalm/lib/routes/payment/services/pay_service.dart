@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bank_sms_response_entity.dart';
@@ -116,7 +117,7 @@ mixin PayService {
     // int? password,
     // int? cleartext,
     required ProductRequest model,
-    bool showLoading = true,
+    bool showLoading = false,
     bool showErrorToast = true,
   }) async {
     try {
@@ -950,7 +951,7 @@ mixin PayService {
   ///
   /// * [showErrorToast] 类型: bool, 选填, 是否显示操作信息
   /// * [showLoading] 类型: bool, 选填, 是否显示loading
-  Future<BankSmsResponseData?> verifyBankSms({
+  Future<ApiClientResult<BankSmsResponseData>?> verifyBankSms({
     required String orderCode,
     required String orderType,
     required String payerName,
@@ -958,7 +959,7 @@ mixin PayService {
     required String payerBankCardNo,
     required String payerMobile,
     required String smsCode,
-    bool showErrorToast = true,
+    bool showErrorToast = false,
     bool showLoading = true,
   }) async {
     try {
@@ -978,9 +979,7 @@ mixin PayService {
         },
       );
 
-      if (_result.isDataValid) {
-        return _result.data!;
-      }
+      return _result;
     } on Exception catch (e) {
       Logger().debug('verifyBankSms', error: e);
     }

@@ -140,6 +140,35 @@ class PayController extends GetxController with PayService {
     _orderType(value);
   }
 
+  /// 内部保存类型
+  BuyType? internalType;
+
+  /// 内部保存请求model
+  dynamic internalModel;
+
+  /// 是否重复请求短信
+  int isRedundant = 0;
+
+  /// 弹窗数据源
+  final _smsPopupModelData = SmsPopupModel(
+    orderCode: '',
+    payerName: '',
+    payerCardNo: '',
+    orderType: '',
+    payerMobile: '',
+    bankName: '',
+    amount: '',
+    payerBankCardNo: '',
+  ).obs;
+
+  /// 获取弹窗数据源
+  SmsPopupModel get smsPopupModelData => _smsPopupModelData.value;
+
+  /// 设置弹窗数据源
+  set smsPopupModelData(SmsPopupModel value) {
+    _smsPopupModelData(value);
+  }
+
   /// 支付回调
   Function(bool result)? payBack;
 
@@ -175,35 +204,35 @@ class PayController extends GetxController with PayService {
         if (value.weixinApp ?? false) {
           temp.add({
             "value": "微信支付",
-            "icon": "assets/images/wallet/WeChat.png",
+            "icon": "assets/images/payment/icon_WeChat.png",
             "params": "",
             "type": "WEIXIN_APP",
           });
         } else if (value.weixinApp2 ?? false) {
           temp.add({
             "value": "微信支付",
-            "icon": "assets/images/wallet/WeChat.png",
+            "icon": "assets/images/payment/icon_WeChat.png",
             "params": "",
             "type": "WEIXIN_APP2",
           });
         } else if (value.weixinApp3 ?? false) {
           temp.add({
             "value": "微信支付",
-            "icon": "assets/images/wallet/WeChat.png",
+            "icon": "assets/images/payment/icon_WeChat.png",
             "params": "",
             "type": "WEIXIN_APP3",
           });
         } else if (value.alipayH5 ?? false) {
           temp.add({
             "value": "支付宝",
-            "icon": "assets/images/wallet/WeChat.png",
+            "icon": "assets/images/payment/icon_WeChat.png",
             "params": "",
             "type": "ALIPAY_H5",
           });
         } else if (value.alipayNative ?? false) {
           temp.add({
             "value": "支付宝",
-            "icon": "assets/images/wallet/WeChat.png",
+            "icon": "assets/images/payment/icon_WeChat.png",
             "params": "",
             "type": "ALIPAY_NATIVE",
           });
@@ -249,7 +278,7 @@ class PayController extends GetxController with PayService {
         /// 添加进临时变量
         temp.add(<String, dynamic>{
           "value": "${item.bank ?? ""}$bankCard",
-          "icon": "assets/images/wallet/bankCard/icon/default.png",
+          "icon": "assets/images/payment/icon_after_sales.png",
           "params": item,
           "type": "BANK",
         });
@@ -304,6 +333,12 @@ class PayController extends GetxController with PayService {
     required dynamic model,
     Function(bool result)? callBack,
   }) {
+    /// 设置内部类型
+    internalType = type;
+
+    /// 设置内部请求model
+    internalModel = model;
+
     /// 如果现在的下标为-1的话,则表示无支付通道
     if (currentIndex == -1) {
       DSToast.show(text: "暂无可用支付通道");
@@ -317,8 +352,8 @@ class PayController extends GetxController with PayService {
             [methodList[currentIndex]["index"]]["type"]
         .toString();
 
-    if (type == BuyType.product) {
-      final temp = model as ProductRequest;
+    if (internalType == BuyType.product) {
+      final temp = internalModel as ProductRequest;
       temp.frpCode = selectPay;
 
       /// 判断订单是否存在
@@ -331,7 +366,6 @@ class PayController extends GetxController with PayService {
         DSToast.show(text: "frpCode为空, 暂无可用支付通道");
         return;
       }
-
       productPay(
         model: temp,
       ).then((value) {
@@ -339,7 +373,7 @@ class PayController extends GetxController with PayService {
           judgeThirdOrBankType(item: value);
         }
       });
-    } else if (type == BuyType.shopping) {
+    } else if (internalType == BuyType.shopping) {
       ///购物车
       final temp = model as ShoppingRequest;
       temp.frpCode = selectPay;
@@ -358,18 +392,18 @@ class PayController extends GetxController with PayService {
           judgeThirdOrBankType(item: value);
         }
       });
-    } else if (type == BuyType.checkIn) {
-    } else if (type == BuyType.checkInClerk365) {
-    } else if (type == BuyType.renew) {
-    } else if (type == BuyType.upgrade) {
-    } else if (type == BuyType.service) {
-    } else if (type == BuyType.merchantStep) {
-    } else if (type == BuyType.userPay) {
-    } else if (type == BuyType.merchantTypeBuy) {
-    } else if (type == BuyType.gift) {
-    } else if (type == BuyType.agentLevel) {
-    } else if (type == BuyType.memberRecharge) {
-    } else if (type == BuyType.redEnvelope) {}
+    } else if (internalType == BuyType.checkIn) {
+    } else if (internalType == BuyType.checkInClerk365) {
+    } else if (internalType == BuyType.renew) {
+    } else if (internalType == BuyType.upgrade) {
+    } else if (internalType == BuyType.service) {
+    } else if (internalType == BuyType.merchantStep) {
+    } else if (internalType == BuyType.userPay) {
+    } else if (internalType == BuyType.merchantTypeBuy) {
+    } else if (internalType == BuyType.gift) {
+    } else if (internalType == BuyType.agentLevel) {
+    } else if (internalType == BuyType.memberRecharge) {
+    } else if (internalType == BuyType.redEnvelope) {}
 
     // if (selectType == "third") {
     //   /// ******************
@@ -464,6 +498,10 @@ class PayController extends GetxController with PayService {
   }) async {
     if (item.needPay != null && !item.needPay!) {
       DSToast.show(text: "免支付模式,支付已完成");
+      if (payBack != null) {
+        payBack!(true);
+        payBack = null;
+      }
       return;
     }
 
@@ -505,6 +543,10 @@ class PayController extends GetxController with PayService {
   }) {
     if (item.needPay != null && !item.needPay!) {
       DSToast.show(text: "免支付模式,支付已完成");
+      if (payBack != null) {
+        payBack!(true);
+        payBack = null;
+      }
       return;
     }
 
@@ -554,6 +596,27 @@ class PayController extends GetxController with PayService {
         icon: bankIcon,
       );
 
+      /// 设置弹窗数据源
+      _smsPopupModelData(smsPopupModel);
+
+      /// 弹出短信验证窗口
+      void showSmsWindow() {
+        SmsPopup.show(
+          data: smsPopupModel,
+          result: (value) {
+            if (value) {
+              isRedundant = 0;
+              pollOrderState();
+            }
+          },
+          getSmsTap: () {
+            print('print 11:34: }');
+            isRedundant = isRedundant + 1;
+            paySubmit(type: internalType!, model: internalModel);
+          },
+        );
+      }
+
       getBankSms(
         orderCode: item.orderNo!,
         orderType: item.orderType!,
@@ -567,14 +630,9 @@ class PayController extends GetxController with PayService {
               value.params!.raStatus != null &&
               value.params!.raStatus == "100") {
             /// 弹出短信输入窗口
-            SmsPopup.show(
-              data: smsPopupModel,
-              result: (value) {
-                if (value) {
-                  pollOrderState();
-                }
-              },
-            );
+            if (isRedundant == 0) {
+              showSmsWindow();
+            }
           }
         }
       });

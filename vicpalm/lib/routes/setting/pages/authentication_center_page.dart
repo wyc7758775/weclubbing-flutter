@@ -4,8 +4,9 @@ import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -66,8 +67,9 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
         }
       }
     } else if (index == 1) {
-      Get.toNamed<dynamic>(SettingPageKeys.realNameAc,
-          arguments: _authenticCenterController.personalRealNameAcEntity.value);
+      // Get.toNamed<dynamic>(SettingPageKeys.realNameAc,
+      //     arguments: _authenticCenterController.personalRealNameAcEntity.value);
+      Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     } else if (index == 2) {
       Get.toNamed<dynamic>(SettingPageKeys.wechatAc);
     } else if (index == 3) {

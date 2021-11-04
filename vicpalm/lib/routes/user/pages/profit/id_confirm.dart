@@ -164,6 +164,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             front(url);
+                            submitIdFront(0);
                           }
                         },
                         addBuilder:
@@ -201,6 +202,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             back(url);
+                            submitIdFront(1);
                           }
                         },
                         addBuilder:
@@ -276,7 +278,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             height: 45,
             padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: getKeyInput("姓名", "您的真实姓名", name),
           ),
@@ -284,7 +287,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
               height: 45,
               padding: const EdgeInsets.only(right: 12),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -303,12 +308,13 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             height: 45,
             padding: const EdgeInsets.only(right: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: getKeyInput(
               "证件号码",
               "请输入证件号码",
-              name,
+              idNo,
               type: TextInputType.number,
             ),
           ),
@@ -349,8 +355,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 height: 45,
                 padding: const EdgeInsets.only(right: 12),
                 decoration: BoxDecoration(
-                  border:
-                      Border(bottom: BorderSide(color: DSColors.borderColor)),
+                  border: Border(
+                      bottom:
+                          BorderSide(width: 0.5, color: DSColors.borderColor)),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

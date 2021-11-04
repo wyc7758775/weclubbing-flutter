@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
@@ -16,15 +18,18 @@ class SmsPopup {
   static void show({
     required SmsPopupModel data,
     required Function(bool value) result,
+    Function()? getSmsTap,
   }) {
     final BuildContext context = Get.context!;
     Get.put(PayController()).inputController.text = "";
     final res = SmsPopupPage(
       data: data,
       callBack: result,
+      getSmsTap: getSmsTap,
     );
     showMaterialModalBottomSheet<dynamic>(
         context: context,
+        enableDrag: false,
         backgroundColor: DSColors.black.withOpacity(0.3),
         builder: (BuildContext context) {
           return res;
@@ -38,6 +43,7 @@ class SmsPopupPage extends StatefulWidget {
   SmsPopupPage({
     required this.callBack,
     required this.data,
+    this.getSmsTap,
     Key? key,
   }) : super(key: key);
 
@@ -47,6 +53,9 @@ class SmsPopupPage extends StatefulWidget {
   /// 验证回调
   final Function(bool value) callBack;
 
+  /// 验证回调
+  final Function()? getSmsTap;
+
   @override
   _SmsPopupPageState createState() => _SmsPopupPageState();
 }
@@ -54,6 +63,24 @@ class SmsPopupPage extends StatefulWidget {
 class _SmsPopupPageState extends State<SmsPopupPage> {
   /// 控制器
   final _payController = Get.put(PayController());
+
+  ///
+  Timer? _timer;
+
+  /// 倒计时
+  int _countdownTime = 0;
+
+  /// 错误信息
+  String errorStr = "";
+
+  /// 是否已经风控(达到请求上限)
+  bool isWindControl = false;
+
+  @override
+  void initState() {
+    super.initState();
+    startCountdownTimer();
+  }
 
   /// 线
   Widget lineView() {
@@ -73,9 +100,27 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
   final _outlineInputBorder = const OutlineInputBorder(
     gapPadding: 0,
     borderSide: BorderSide(
-      color: Colors.grey,
+      color: Colors.transparent,
     ),
   );
+
+  void startCountdownTimer() {
+    const oneSec = Duration(seconds: 1);
+
+    _countdownTime = 60;
+
+    _timer = Timer.periodic(oneSec, (value) {
+      setState(() {
+        if (_countdownTime < 1) {
+          _timer!.cancel();
+        } else {
+          _countdownTime = _countdownTime - 1;
+        }
+      });
+    });
+
+    setState(() {});
+  }
 
   /// 窗口
   Widget windowView() {
@@ -83,10 +128,9 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
       children: [
         Container(
           width: MediaQuery.of(context).size.width,
-          // height: 300,
           padding: EdgeInsets.symmetric(
             horizontal: DSCommonStyles.spacingSm,
-            // vertical: DSCommonStyles.spacingSm,
+            vertical: 20,
           ),
           decoration: BoxDecoration(
             color: DSColors.white,
@@ -94,70 +138,54 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
           ),
           child: Column(
             children: [
-              Padding(
-                padding: EdgeInsets.all(DSCommonStyles.spacingSm),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Icon(
-                      Icons.close,
-                      size: 20,
-                      color: Colors.transparent,
-                    ),
-                    const Text(
-                      "输入支付短信验证码",
-                      style: TextStyle(
-                        // color: DSColors.white,
-                        fontSize: 16,
-                      ),
-                    ),
-                    DSTouchable(
-                        onPress: () {
-                          _payController.inputController.text = "";
-                          Navigator.pop(context);
-                        },
-                        child: Icon(
-                          Icons.close,
-                          // size: 20,
-                          color: DSColors.black3,
-                        )),
-                  ],
+              const Text(
+                "输入支付短信验证码",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              lineView(),
               Padding(
-                padding:
-                    EdgeInsets.symmetric(vertical: DSCommonStyles.spacingSm),
+                padding: EdgeInsets.only(
+                  top: DSCommonStyles.spacingMd,
+                ),
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       "支付金额",
                       style: TextStyle(
-                        color: Colors.grey,
+                        color: DSColors.black3,
                       ),
+                    ),
+                    const SizedBox(
+                      height: 7,
                     ),
                     Text(
                       "¥ ${Util.getPriceInFen2yuan(widget.data.amount)}",
-                      maxLines: 1,
+                      maxLines: 2,
                       style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w500,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ],
                 ),
               ),
-              lineView(),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
+              SizedBox(
+                height: DSCommonStyles.spacingSm,
+              ),
+              SizedBox(
+                height: 48,
+                // color: Colors.redAccent,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
                       "支付卡号",
                       style: TextStyle(
-                          // fontSize: 12,
-                          ),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(
                       width: 8,
@@ -190,16 +218,6 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
                   ],
                 ),
               ),
-              Row(
-                children: const [
-                  Text(
-                    "支付短信验证已发送",
-                    style: TextStyle(
-                      fontSize: 10,
-                    ),
-                  ),
-                ],
-              ),
               const SizedBox(
                 height: 8,
               ),
@@ -220,14 +238,16 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
                       ],
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
-                        hintText: "短信验证码",
-                        fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        hintText: "请输入短信验证码",
+                        // fillColor: Colors.grey[50], //背景颜色，必须结合filled: true,才有效
+                        fillColor:
+                            Colors.transparent, //背景颜色，必须结合filled: true,才有效
                         filled: true, //重点，必须设置为true，fillColor才有效
                         isCollapsed:
                             true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 8,
-                          vertical: 10,
+                          vertical: 13,
                         ), //内容内边距，影响高度
                         border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
                         focusedBorder: _outlineInputBorder,
@@ -242,34 +262,118 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
                   const SizedBox(
                     width: 8,
                   ),
-                  GestureDetector(
-                    onTap: () async {
-                      var clipboardData = await Clipboard.getData(
-                          Clipboard.kTextPlain); //获取粘贴板中的文本
-                      if (clipboardData != null) {
-                        print(clipboardData); //打印内容
-                      }
-                    },
-                    child: Text(
-                      "粘贴验证码",
-                      style: TextStyle(
-                        color: DSColors.blue,
+                  if (_countdownTime < 1)
+                    GestureDetector(
+                      onTap: () async {
+                        if (isWindControl) {
+                          DSToast.show(text: "今日请求短信次数已达上限,请次日再试");
+                          return;
+                        }
+
+                        if (widget.getSmsTap != null) {
+                          widget.getSmsTap!();
+                        }
+
+                        /// 将错误信息设为空
+                        errorStr = "";
+
+                        startCountdownTimer();
+                      },
+                      child: Container(
+                        height: 48,
+                        // color: Colors.orange,
+                        alignment: Alignment.center,
+                        child: Text(
+                          "重新获取",
+                          style: TextStyle(
+                            color: DSColors.primaryColor,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  if (_countdownTime != 0)
+                    GestureDetector(
+                      onTap: () async {
+                        var clipboardData = await Clipboard.getData(
+                            Clipboard.kTextPlain); //获取粘贴板中的文本
+                        if (clipboardData != null) {
+                          if ((clipboardData.text ?? "").isEmpty) {
+                            return;
+                          }
+
+                          if (!Regular.isNum(clipboardData.text ?? "")) {
+                            DSToast.show(text: "验证码不为6位数字");
+                            return;
+                          }
+
+                          if ((clipboardData.text ?? "").length != 6) {
+                            DSToast.show(text: "验证码不为6位数");
+                            return;
+                          }
+                          // _payController.inputController.text = "";
+
+                          _payController.inputController.text =
+                              clipboardData.text!;
+                        }
+                      },
+                      child: Container(
+                        height: 48,
+                        // color: Colors.red,
+                        alignment: Alignment.center,
+                        child: Text(
+                          "粘贴验证码",
+                          style: TextStyle(
+                            color: DSColors.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ),
                 ],
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  children: [
+                    Text(
+                      _countdownTime == 0
+                          ? "点击上方按钮获取验证码"
+                          : "(${_countdownTime}s)后可重新发送",
+                      style: TextStyle(
+                        color: DSColors.black6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        errorStr.isEmpty ? "短信验证码已发送" : errorStr,
+                        style: TextStyle(
+                          color: errorStr.isEmpty
+                              ? DSColors.black6
+                              : DSColors.color_FF3B30,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               GestureDetector(
                 onTap: submit,
                 child: Container(
-                  height: 36,
-                  margin: EdgeInsets.only(
-                    top: 8,
-                    bottom: DSCommonStyles.spacingMd,
+                  height: 40,
+                  margin: const EdgeInsets.only(
+                    left: 8,
+                    top: 12,
+                    right: 8,
                   ),
                   decoration: BoxDecoration(
                     color: DSColors.primaryColor,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -296,15 +400,51 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
       // onVerticalDragStart: (details) {
       //   FocusScope.of(context).requestFocus(FocusNode());
       // },
-      child: Container(
-        color: Colors.transparent,
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: DSCommonStyles.spcingLg,
-            right: DSCommonStyles.spcingLg,
-            top: kToolbarHeight + MediaQuery.of(context).padding.top,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: Container(
+            color: Colors.transparent,
+            // color: Colors.orange,
+            alignment: Alignment.center,
+            child: Padding(
+              padding: const EdgeInsets.only(
+                left: 34,
+                right: 34,
+                // top: kToolbarHeight + MediaQuery.of(context).padding.top,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    windowView(),
+                    DSTouchable(
+                      onPress: () {
+                        _payController.inputController.text = "";
+                        _payController.isRedundant = 0;
+                        widget.callBack(false);
+
+                        if (_timer != null) {
+                          _timer!.cancel();
+                        }
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        width: 43,
+                        height: 43,
+                        // color: Colors.blue,
+                        child: Icon(
+                          Icons.close,
+                          // size: 20,
+                          color: DSColors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          child: windowView(),
         ),
       ),
     );
@@ -312,6 +452,11 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
 
   /// 提交数据
   void submit() {
+    if (isWindControl) {
+      DSToast.show(text: "今日请求短信次数已达上限,请次日再试");
+      return;
+    }
+
     if (_payController.inputController.value.text.length != 6) {
       DSToast.show(text: "请输入正确的验证码");
       return;
@@ -324,30 +469,56 @@ class _SmsPopupPageState extends State<SmsPopupPage> {
 
     FocusScope.of(context).requestFocus(FocusNode());
 
-    Navigator.pop(context);
-
     _payController
         .verifyBankSms(
-      orderCode: widget.data.orderCode,
-      orderType: widget.data.orderType,
-      payerName: widget.data.payerName,
-      payerCardNo: widget.data.payerCardNo,
-      payerBankCardNo: widget.data.payerBankCardNo,
-      payerMobile: widget.data.payerMobile,
+      orderCode: _payController.smsPopupModelData.orderCode,
+      orderType: _payController.smsPopupModelData.orderType,
+      payerName: _payController.smsPopupModelData.payerName,
+      payerCardNo: _payController.smsPopupModelData.payerCardNo,
+      payerBankCardNo: _payController.smsPopupModelData.payerBankCardNo,
+      payerMobile: _payController.smsPopupModelData.payerMobile,
       smsCode: _payController.inputController.value.text,
     )
         .then((value) {
       if (value != null) {
-        if (value.params != null && value.params!.raStatus == "100") {
-          widget.callBack(true);
-          return;
+        _payController.inputController.text = "";
+        if (value.result) {
+          if (value.data?.params != null &&
+              value.data?.params?.raStatus == "100") {
+            widget.callBack(true);
+            Navigator.pop(context);
+            if (_timer != null) {
+              _timer!.cancel();
+            }
+            return;
+          } else if (value.data?.params != null &&
+              value.data?.params?.raStatus == "101") {
+            if ((value.data?.params?.rbMsg ?? "").contains("报文参数缺失")) {
+              errorStr = "验证码输入错误";
+              return;
+            }
+            if ((value.data?.params?.rbMsg ?? "").contains("触发风控")) {
+              errorStr = "今日请求短信次数已达上限,请次日再试";
+              isWindControl = true;
+              return;
+            }
+          }
+
+          errorStr = value.data?.params?.rbMsg ?? "验证失败";
+        } else {
+          errorStr = value.message ?? "验证失败";
         }
-
-        DSToast.show(text: value.params?.rbMsg ?? "支付失败");
-
-        widget.callBack(false);
       }
+
       _payController.inputController.text = "";
     });
+  }
+
+  @override
+  void dispose() {
+    if (_timer != null) {
+      _timer!.cancel();
+    }
+    super.dispose();
   }
 }
