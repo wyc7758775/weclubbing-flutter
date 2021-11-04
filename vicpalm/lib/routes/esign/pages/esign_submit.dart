@@ -5,7 +5,8 @@ import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/submit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/'
+    'goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

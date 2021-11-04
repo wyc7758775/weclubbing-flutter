@@ -246,14 +246,14 @@ class CouponListController extends GetxController with CouponListService {
   ///  获取用户可用的预充值优惠券列表
   Future<ApiClientResult<List<CouponList>>>
       getcheckPreChangeReturnCouponListSKUAction({
-    String userCode = "",
-    String storeCode = "",
-    String eventCode = "",
-    String onshelfCode = "",
-    String properties = "",
-    String productCode = "",
-    String number = "",
-    String provinceCode = "",
+    required String userCode,
+    required String storeCode,
+    required String eventCode,
+    required String onshelfCode,
+    required String properties,
+    required String productCode,
+    required String number,
+    required String provinceCode,
   }) async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
     Timer(Duration(seconds: 2), () {
@@ -272,6 +272,7 @@ class CouponListController extends GetxController with CouponListService {
         onshelfCode: onshelfCode,
         productCode: productCode,
         properties: properties,
+        number: number,
         provinceCode: provinceCode
       );
       _toastCancel();

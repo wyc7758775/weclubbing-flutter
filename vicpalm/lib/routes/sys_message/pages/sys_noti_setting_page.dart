@@ -35,6 +35,19 @@ class SysMessageSettingListPage extends GetView<dynamic>
       .obs;
   final endtTime =
       (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
+
+  var list = [
+    '订单消息',
+    '打赏消息',
+    '企业消息',
+    '入驻消息',
+    '名片消息',
+    '货源消息',
+    '商品消息',
+    '代理消息',
+    '动态消息',
+    '其它消息'
+  ];
   final typeList = <Map<String, Object>>[
     {"title": "全部消息"},
     {
@@ -156,12 +169,12 @@ class SysMessageSettingListPage extends GetView<dynamic>
                     Expanded(
                         child: ListView.separated(
                             padding: const EdgeInsets.only(
-                                left: 12, right: 12, top: 10),
-                            itemCount: 10,
+                                left: 0, right: 0, top: 10),
+                            itemCount: list.length,
                             separatorBuilder: (context, index) {
                               return Container(
                                 // color: const Color(0xfff5f5f5),
-                                height: 10,
+                                height: 0,
                               );
                             },
                             itemBuilder: (context, index) {
@@ -178,7 +191,7 @@ class SysMessageSettingListPage extends GetView<dynamic>
                                   // arguments: _memberCardListController
                                   //     .memberCardList[index]);
                                 },
-                                child: cell(index),
+                                child: cell(context,index),
                               ); //layoutCell(context,index);
                             }))
                   ],
@@ -186,8 +199,29 @@ class SysMessageSettingListPage extends GetView<dynamic>
   }
 
 
-  Widget cell(int cell_index){
-    return Container(height: 72,color: Colors.white,);
+  Widget cell(BuildContext context,int cell_index){
+    return Container(height: 72,color: Colors.white,padding: EdgeInsets.only(left:12,right:12),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+       Container(
+         constraints: BoxConstraints(
+           maxWidth: (MediaQuery.of(context).size.width-12*2-100),
+           // maxHeight: 46
+         ),
+         child: DSText(
+            data: list[cell_index],
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            style: TextStyle(color: Color(0xff484848), fontSize: 15),
+            textAlign: TextAlign.left),
+       ),
+      Switch(value: true,activeTrackColor: Colors.grey ,inactiveThumbColor: Colors.grey,onChanged: (bool){
+
+      })
+
+    ],),
+    );
   }
 
 

@@ -791,7 +791,8 @@ class _OrderTakeState extends State<OrderTake> {
                 Expanded(
                   child: DSTouchable(
                     onPress: () {
-                      _orderTackController.test();
+                      //_orderTackController.getVipCoupon();
+                      _orderTackController.submitCart();
                     },
                     child: Container(
                       height: 40,

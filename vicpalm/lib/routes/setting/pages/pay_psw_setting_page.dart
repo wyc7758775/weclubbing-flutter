@@ -73,7 +73,7 @@ final psw2Str = "".obs;
                 Obx((){return
                   Row(children: [
 
-                    _payPswSettingController.hasPin.value==true&&pswOldStr.value.length != 6?(DSField.password(
+                    (_payPswSettingController.hasPin.value==true&&pswOldStr.value.length != 6)||(_payPswSettingController.hasPinTrue.value==false&&_payPswSettingController.hasPin.value==true&&pswOldStr.value.length == 6)?(DSField.password(
                           maxLength: 6,
                           value: pswOldStr.value,
                           visible: false,
@@ -81,13 +81,15 @@ final psw2Str = "".obs;
                             print(text);
                             pswOldStr(text);
                             print("1旧密码"+text);
+pswOldStr.value.length==6?
+_payPswSettingController.personPinRightAction(pin: pswOldStr.value, block: (dynamic v){
 
-
+}):print("object");
                             //
                           },
                         )):(SizedBox()),
 
-                        pswOldStr.value.length==6&&pswStr.value.length != 6?(DSField.password(
+                        pswOldStr.value.length==6&&pswStr.value.length != 6&&_payPswSettingController.hasPinTrue.value==true?(DSField.password(
                           maxLength: 6,
                           value: pswStr.value,
                           visible: false,
@@ -106,6 +108,25 @@ final psw2Str = "".obs;
                             print(text);
                             psw2Str(text);
                             print("1确认密码"+text);
+                            ///
+                            ///
+                            ///
+                            if (pswOldStr.value.length==6){
+                              if (pswStr.value.length==0||pswStr.value==""){
+                                DSToast.show(text:  "请输入密码");
+                                return;
+                              }else if (psw2Str.value.length==0||psw2Str.value==""){
+                                DSToast.show(text:  "请确认密码");
+                                return;
+                              }else if (psw2Str.value!=psw2Str.value){
+                                DSToast.show(text:  "新密码不一致");
+                                return;
+                              }
+                              _payPswSettingController.reSetPayPswWithOldPswAction(pin: pswStr.value, block: (dynamic v){
+
+                              });
+                            }
+                            ;
                             ///
                           },
                         ):SizedBox()

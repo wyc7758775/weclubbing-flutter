@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -28,7 +29,8 @@ class OrderItem extends StatelessWidget {
   final _orderController = OrderController();
 
   ///
-  OrderItem({Key? key, required this.order, required this.listController}) : super(key: key);
+  OrderItem({Key? key, required this.order, required this.listController})
+      : super(key: key);
 
   ///
   final OrderInfoEntity order;
@@ -319,11 +321,25 @@ class OrderItem extends StatelessWidget {
       'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
       'delete': DSButton(
           onPress: () async {
-            final loadingFn = DSToast.show(type: DSToastType.loading);
-             await _orderController.delet(order);
-            listController.refresh();
+            DSDialog.show(
+                titleText: '删除该订单',
+                messageText: '删除该订单后不会留存有记录',
+                onConfirm: () async {
+                  final loadingFn = DSToast.show(type: DSToastType.loading);
+                  try {
+                    await _orderController.delete(order);
+                  } catch (error, stackTrace) {
+                    Logger().debug(
+                      'deleteOrder',
+                      error: error,
+                      stackTrace: stackTrace,
+                    );
+                  } finally {
+                    listController.refresh();
+                    await loadingFn();
+                  }
+                });
             // await Future<void>.delayed(const Duration(seconds: 1));
-            await loadingFn();
           },
           size: DSButtonSize.medium,
           text: '删除'),
