@@ -6,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'order_item_controller.dart';
@@ -29,6 +31,12 @@ class OrderController extends GetxController with OrderService {
 
   /// 搜索列表控制器
   final searchListController = DSListController<OrderInfoEntity>();
+
+  /// 列表的数据
+  final goodsListController = DSListController<OrderInfoEntity>();
+
+  ///
+  final allGoodsListController = DSListController<OrderInfoEntity>();
 
   /// 当前tabIndex
   final _tabIndex = 0.obs;
@@ -290,9 +298,10 @@ class OrderController extends GetxController with OrderService {
   }
 
   /// 获取消费券码
-  String getCouponCodes() {
+  String getCouponCodes([OrderInfoEntity? data]) {
+    OrderInfoEntity tempOrderInfoEnity = data ?? _orderInfoEntity.value;
     List<String> tempData = [];
-    for (var i in _orderInfoEntity.value.items) {
+    for (var i in tempOrderInfoEnity.items) {
       tempData.add(i.code);
     }
     return tempData.join(',');
@@ -407,8 +416,61 @@ class OrderController extends GetxController with OrderService {
     );
   }
 
-  ///获取物流信息
-  // Future<void> getDate() async {
-  //   await getLogisticsInformation(code);
-  // }
+  /// 确认收货
+  Future<void> receipt(OrderInfoEntity data) async {
+    DSDialog.show(
+        titleText: '确认收货',
+        messageText: '确认收货后将会自动完成订单。',
+        onConfirm: () async {
+          try {
+            await finishOrder(data.items[0].code);
+            print('成功的确认收货！');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'getOrderList',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
+        });
+  }
+
+  /// 删除
+  Future<void> delet(OrderInfoEntity data)  async{
+    DSDialog.show(
+        titleText: '删除该订单',
+        messageText: '删除该订单后不会留存有记录',
+        onConfirm: () async {
+          print('删除订单：');
+          try {
+            await finishOrder(data.items[0].code);
+            print('成功的确认收货！');
+            goodsListController.load();
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'getOrderList',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          }
+        });
+  }
+
+  /// 取消订单
+  void cancle(OrderInfoEntity data) {
+    DSDialog.show(
+      titleText: '取消该订单',
+      messageText: '取消该订单后不会留存有记录',
+    );
+  }
+
+  /// 消费二维码
+  void qrShow(String data) {
+    DSDialog.show(
+        titleText: '消费二维码',
+        cancelText: null,
+        contentWidget: QrImage(
+          data: data,
+        ));
+  }
 }

@@ -14,6 +14,8 @@ class GoodsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Container();
+    /*
     return CustomScrollView(
       slivers: [
         SliverPersistentHeader(
@@ -28,6 +30,8 @@ class GoodsSkeleton extends StatelessWidget {
         ),
       ],
     );
+
+     */
   }
 
   ///
