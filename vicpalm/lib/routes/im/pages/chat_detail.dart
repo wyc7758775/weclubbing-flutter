@@ -35,9 +35,28 @@ double _pointerValue = 0;
 
 /// 聊天详情界面
 @GetXRouteGetPage(name: IMPageKeys.imChatDetail, binding: IMChatDetailBinding)
-class IMChatDetailPage extends GetView<IMChatDetailController> {
+class IMChatDetailPage extends StatefulWidget {
   /// 构造
   const IMChatDetailPage({Key? key}) : super(key: key);
+
+  @override
+  _IMChatDetailPageState createState() => _IMChatDetailPageState();
+}
+
+class _IMChatDetailPageState extends State<IMChatDetailPage> {
+  final controller = Get.find<IMChatDetailController>();
+
+  bool _inInit = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ever<bool>(controller.isInit, (value) {
+      setState(() {
+        _inInit = value;
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -93,25 +112,24 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
                       child: Column(
                         children: [
                           Expanded(
-                            child: Obx(
-                              () => controller.conversation.id != null
-                                  ? DSList<EMMessage>.list(
-                                      listController: controller.listController,
-                                      scrollController:
-                                          controller.scrollController,
-                                      reverse: true,
-                                      refreshable: false,
-                                      cacheable: false,
-                                      enableCheckConnect: false,
-                                      emptyWidget: const SizedBox.shrink(),
-                                      frameRenderingPlaceholderBuilder:
-                                          _placeholderBuilder,
-                                      itemBuilder: _itemBuilder,
-                                      requestNetworkData:
-                                          controller.requestMessages,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
+                            child: _inInit
+                                ? DSList<EMMessage>.list(
+                                    listController: controller.listController,
+                                    scrollController:
+                                        controller.scrollController,
+                                    reverse: true,
+                                    refreshable: false,
+                                    frameRendering: true,
+                                    cacheable: false,
+                                    enableCheckConnect: false,
+                                    emptyWidget: const SizedBox.shrink(),
+                                    frameRenderingPlaceholderBuilder:
+                                        _placeholderBuilder,
+                                    itemBuilder: _itemBuilder,
+                                    requestNetworkData:
+                                        controller.requestMessages,
+                                  )
+                                : const SizedBox.shrink(),
                           ),
                           // const IMChatSendWidget(),
                         ],
@@ -152,6 +170,14 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
     if (item == null) {
       return const SizedBox.shrink();
     }
-    return IMMessageItem(message: item, index: index);
+    return IMMessageItem(
+      message: item,
+      index: index,
+      onRefresh: _setState,
+    );
+  }
+
+  void _setState() {
+    setState(() {});
   }
 }

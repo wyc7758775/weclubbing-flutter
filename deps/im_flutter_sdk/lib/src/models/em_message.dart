@@ -194,6 +194,7 @@ class EMMessage {
   })  : msgId = msgId ??
             DateTime.now().millisecondsSinceEpoch.toString() +
                 Random().nextInt(99999).toString(),
+        progress = 0,
         localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
         serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
@@ -212,6 +213,9 @@ class EMMessage {
 
   /// 消息接收方
   String? to;
+
+  /// 发送进度 0-100
+  int progress;
 
   /// 消息本地时间，毫秒
   int localTime;
@@ -274,6 +278,7 @@ class EMMessage {
   })  : msgId = msgId ??
             DateTime.now().millisecondsSinceEpoch.toString() +
                 Random().nextInt(99999).toString(),
+        progress = 100,
         localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
         serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
@@ -296,6 +301,7 @@ class EMMessage {
                 Random().nextInt(99999).toString(),
         from = EMClient().currentUsername,
         conversationId = to,
+        progress = 0,
         localTime = localTime ?? DateTime.now().millisecondsSinceEpoch,
         serverTime = serverTime ?? DateTime.now().millisecondsSinceEpoch;
 
@@ -308,10 +314,10 @@ class EMMessage {
   Future<void> _onMessageError(Map<String, dynamic>? map) async {
     if (map != null) {
       EMLog.v('发送失败 -- $map');
-      final msg = EMMessage.fromJson(map['message'] as Map<String, dynamic>?);
-      msgId = msg.msgId;
-      status = msg.status;
-      body = msg.body;
+      final _msg = EMMessage.fromJson(map['message'] as Map<String, dynamic>?);
+      msgId = _msg.msgId;
+      status = _msg.status;
+      body = _msg.body;
       _listener
           ?.onError(EMError.fromJson(map['error'] as Map<String, dynamic>?));
     }
@@ -321,7 +327,7 @@ class EMMessage {
   Future<void> _onMessageProgressChanged(Map<String, dynamic>? map) async {
     if (map != null) {
       EMLog.v('发送 -- msg_id: $msgId ${map['progress']}');
-      final progress = (map['progress'] ?? 0) as int;
+      progress = (map['progress'] ?? 0) as int;
       _listener?.onProgress(progress);
     }
   }
@@ -330,10 +336,11 @@ class EMMessage {
   Future<void> _onMessageSuccess(Map<String, dynamic>? map) async {
     if (map != null) {
       EMLog.v('发送成功 -- ${toString()}');
-      final msg = EMMessage.fromJson(map['message'] as Map<String, dynamic>?);
-      msgId = msg.msgId;
-      status = msg.status;
-      body = msg.body;
+      progress = 100;
+      final _msg = EMMessage.fromJson(map['message'] as Map<String, dynamic>?);
+      msgId = _msg.msgId;
+      status = _msg.status;
+      body = _msg.body;
       _listener?.onSuccess();
     }
   }
@@ -342,31 +349,35 @@ class EMMessage {
   Future<void> _onMessageReadAck(Map<String, dynamic>? map) async {
     if (map != null) {
       EMLog.v('消息已读 -- msg_id: $msgId');
-      final msg = EMMessage.fromJson(map);
-      hasReadAck = msg.hasReadAck;
+      final _msg = EMMessage.fromJson(map);
+      hasReadAck = _msg.hasReadAck;
       _listener?.onReadAck();
     }
   }
 
   /// 发送消息已送达回调
   Future<void> _onMessageDeliveryAck(Map<String, dynamic>? map) async {
-    final msg = EMMessage.fromJson(map);
-    hasDeliverAck = msg.hasDeliverAck;
+    final _msg = EMMessage.fromJson(map);
+    hasDeliverAck = _msg.hasDeliverAck;
     _listener?.onDeliveryAck();
   }
 
   /// 发送消息状态回调
   Future<void> _onMessageStatusChanged(Map<String, dynamic>? map) async {
-    final msg = EMMessage.fromJson(map);
-    status = msg.status;
+    final _msg = EMMessage.fromJson(map);
+    status = _msg.status;
+    progress = status == EMMessageStatus.SUCCESS ? 100 : progress;
     _listener?.onStatusChanged();
   }
 
   /// 构造发送的文字消息
-  EMMessage.createTxtSendMessage(
-      {required String username, String content = ""})
-      : this.createSendMessage(
+  EMMessage.createTxtSendMessage({
+    required String username,
+    String content = "",
+    EMMessageChatType chatType = EMMessageChatType.Chat,
+  }) : this.createSendMessage(
           to: username,
+          chatType: chatType,
           body: EMTextMessageBody(content: content),
         );
 
@@ -374,13 +385,16 @@ class EMMessage {
   EMMessage.createFileSendMessage({
     required String username,
     required String filePath,
+    EMMessageChatType chatType = EMMessageChatType.Chat,
     String displayName = '',
   }) : this.createSendMessage(
-            to: username,
-            body: EMFileMessageBody(
-              localPath: filePath,
-              displayName: displayName,
-            ));
+          to: username,
+          chatType: chatType,
+          body: EMFileMessageBody(
+            localPath: filePath,
+            displayName: displayName,
+          ),
+        );
 
   /// 构造发送的图片消息
   EMMessage.createImageSendMessage({
@@ -391,16 +405,19 @@ class EMMessage {
     bool sendOriginalImage = false,
     double width = 0,
     double height = 0,
+    EMMessageChatType chatType = EMMessageChatType.Chat,
   }) : this.createSendMessage(
-            to: username,
-            body: EMImageMessageBody(
-              localPath: filePath,
-              displayName: displayName,
-              thumbnailLocalPath: thumbnailLocalPath,
-              sendOriginalImage: sendOriginalImage,
-              width: width,
-              height: height,
-            ));
+          to: username,
+          chatType: chatType,
+          body: EMImageMessageBody(
+            localPath: filePath,
+            displayName: displayName,
+            thumbnailLocalPath: thumbnailLocalPath,
+            sendOriginalImage: sendOriginalImage,
+            width: width,
+            height: height,
+          ),
+        );
 
   /// 构造发送的视频消息
   EMMessage.createVideoSendMessage({
@@ -411,16 +428,19 @@ class EMMessage {
     String thumbnailLocalPath = '',
     double width = 0,
     double height = 0,
+    EMMessageChatType chatType = EMMessageChatType.Chat,
   }) : this.createSendMessage(
-            to: username,
-            body: EMVideoMessageBody(
-              localPath: filePath,
-              displayName: displayName,
-              duration: duration,
-              thumbnailLocalPath: thumbnailLocalPath,
-              width: width,
-              height: height,
-            ));
+          to: username,
+          chatType: chatType,
+          body: EMVideoMessageBody(
+            localPath: filePath,
+            displayName: displayName,
+            duration: duration,
+            thumbnailLocalPath: thumbnailLocalPath,
+            width: width,
+            height: height,
+          ),
+        );
 
   /// 构造发送的音频消息
   EMMessage.createVoiceSendMessage({
@@ -428,12 +448,16 @@ class EMMessage {
     required String filePath,
     int duration = 0,
     String displayName = '',
+    EMMessageChatType chatType = EMMessageChatType.Chat,
   }) : this.createSendMessage(
-            to: username,
-            body: EMVoiceMessageBody(
-                localPath: filePath,
-                duration: duration,
-                displayName: displayName));
+          to: username,
+          chatType: chatType,
+          body: EMVoiceMessageBody(
+            localPath: filePath,
+            duration: duration,
+            displayName: displayName,
+          ),
+        );
 
   /// 构造发送的位置消息
   EMMessage.createLocationSendMessage({
@@ -441,25 +465,39 @@ class EMMessage {
     required double latitude,
     required double longitude,
     String address = '',
+    EMMessageChatType chatType = EMMessageChatType.Chat,
   }) : this.createSendMessage(
-            to: username,
-            body: EMLocationMessageBody(
-                latitude: latitude, longitude: longitude, address: address));
+          to: username,
+          chatType: chatType,
+          body: EMLocationMessageBody(
+            latitude: latitude,
+            longitude: longitude,
+            address: address,
+          ),
+        );
 
   /// 构造发送的cmd消息
-  EMMessage.createCmdSendMessage(
-      {required String username, required String action})
-      : this.createSendMessage(
-            to: username, body: EMCmdMessageBody(action: action));
+  EMMessage.createCmdSendMessage({
+    required String username,
+    required String action,
+    EMMessageChatType chatType = EMMessageChatType.Chat,
+  }) : this.createSendMessage(
+          chatType: chatType,
+          to: username,
+          body: EMCmdMessageBody(action: action),
+        );
 
   /// 构造发送的自定义消息
-  EMMessage.createCustomSendMessage(
-      {required String username,
-      required String event,
-      Map<String, String>? params})
-      : this.createSendMessage(
-            to: username,
-            body: EMCustomMessageBody(event: event, params: params));
+  EMMessage.createCustomSendMessage({
+    required String username,
+    required String event,
+    Map<String, String>? params,
+    EMMessageChatType chatType = EMMessageChatType.Chat,
+  }) : this.createSendMessage(
+          chatType: chatType,
+          to: username,
+          body: EMCustomMessageBody(event: event, params: params),
+        );
 
   /// 消息状态监听器
   static EMMessageStatusListener? _listener;
@@ -500,7 +538,8 @@ class EMMessage {
   /// 序列化为 [EMMessage]
   factory EMMessage.fromJson(Map<String, dynamic>? map) {
     final _from = map?['from'] as String?;
-    return EMMessage(
+    final _status = _chatStatusFromInt((map?['status'] ?? 0) as int);
+    final _msg = EMMessage(
       to: map?['to'] as String?,
       from: _from,
       body: _bodyFromMap(map?['body'] as Map<String, dynamic>?),
@@ -519,8 +558,9 @@ class EMMessage {
           (map?['localTime'] ?? DateTime.now().millisecondsSinceEpoch) as int,
       serverTime:
           (map?['serverTime'] ?? DateTime.now().millisecondsSinceEpoch) as int,
-      status: _chatStatusFromInt((map?['status'] ?? 0) as int),
-    );
+      status: _status,
+    )..progress = _status == EMMessageStatus.SUCCESS ? 100 : 0;
+    return _msg;
   }
 
   /// 消息类型 [EMMessageChatType] 转 [int]

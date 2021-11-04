@@ -87,6 +87,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         cacheable: false,
         // refreshable: false,
         loadable: false,
+        frameRendering: true,
         enableCheckConnect: false,
         header: const IMHomeHeadWidget(),
         emptyWidget: const IMHomeHeadWidget(),

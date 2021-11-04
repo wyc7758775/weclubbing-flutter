@@ -80,6 +80,21 @@ class IMChatDetailController extends GetxController
   EMConversation get conversation => _conversation.value;
   final _conversation = EMConversation().obs;
 
+  /// 是否初始化
+  final isInit = false.obs;
+
+  /// 当前会话类型
+  EMMessageChatType get chatType {
+    switch (conversation.type) {
+      case EMConversationType.Chat:
+        return EMMessageChatType.Chat;
+      case EMConversationType.GroupChat:
+        return EMMessageChatType.GroupChat;
+      case EMConversationType.ChatRoom:
+        return EMMessageChatType.ChatRoom;
+    }
+  }
+
   /// 初始化
   Future<void> _init() async {
     args = Get.arguments as IMChatDetailPageProps;
@@ -103,21 +118,8 @@ class IMChatDetailController extends GetxController
     _conversation(_conv);
     EMClient().chatManager.addListener(this);
     EMClient().chatRoomManager.addChatRoomChangeListener(this);
-    if (_conv.unreadCount > 0) {
-      Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
-        try {
-          _conv!
-              .markAllMessagesAsRead()
-              .then((value) => _imController.refreshConversations());
-        } catch (error, stackTrace) {
-          Logger().debug(
-            'markAllMessagesAsRead',
-            error: error,
-            stackTrace: stackTrace,
-          );
-        }
-      });
-    }
+    markAllMessagesAsRead();
+    isInit(true);
   }
 
   Future<void> _initSound() async {
@@ -197,7 +199,18 @@ class IMChatDetailController extends GetxController
 
   /// 收到消息[messages]
   @override
-  void onMessagesReceived(List<EMMessage> messages) {}
+  void onMessagesReceived(List<EMMessage> messages) {
+    final _list = <EMMessage>[];
+    for (final e in messages) {
+      if (conversation.id != null && e.to != null && e.to == conversation.id) {
+        _list.add(e);
+      }
+    }
+    if (_list.isNotEmpty) {
+      listController.insertAllHead(messages);
+      markAllMessagesAsRead();
+    }
+  }
 
   /// 收到cmd消息[messages]
   @override
@@ -264,18 +277,6 @@ class IMChatDetailController extends GetxController
   @override
   void onAnnouncementChanged(String roomId, String announcement) {}
 
-  /// 会话类型转消息类型
-  EMMessageChatType get _messageType {
-    switch (conversation.type) {
-      case EMConversationType.Chat:
-        return EMMessageChatType.Chat;
-      case EMConversationType.GroupChat:
-        return EMMessageChatType.GroupChat;
-      case EMConversationType.ChatRoom:
-        return EMMessageChatType.ChatRoom;
-    }
-  }
-
   /// 滚动到首条消息
   void scrollToFirst() {
     if (scrollController.hasClients) {
@@ -283,22 +284,34 @@ class IMChatDetailController extends GetxController
     }
   }
 
+  /// 标记所有消息已读
+  void markAllMessagesAsRead() {
+    Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
+      try {
+        conversation
+            .markAllMessagesAsRead()
+            .then((value) => _imController.refreshConversations());
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'markAllMessagesAsRead',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    });
+  }
+
   /// 发送文本消息
   Future<void> sendTextMessage(String text) async {
     final _text = text.trim();
     if (_text.isNotEmpty && _imController.isSignIn) {
-      final _textMessage = EMMessage.createTxtSendMessage(
-        username: conversation.id!,
-        content: _text,
-      );
-      _textMessage.chatType = _messageType;
       try {
-        listController.insert(0, _textMessage);
-        scrollToFirst();
-        EMClient()
-            .chatManager
-            .sendMessage(_textMessage)
-            .then((value) => _imController.refreshConversations());
+        final _textMessage = EMMessage.createTxtSendMessage(
+          username: conversation.id!,
+          content: _text,
+          chatType: chatType,
+        );
+        sendMessages([_textMessage]);
       } catch (error, stackTrace) {
         Logger().debug(
           'sendTextMessage',
@@ -312,20 +325,16 @@ class IMChatDetailController extends GetxController
   /// 发送语言消息
   Future<void> sendVoiceMessage(String path, double time) async {
     if (_imController.isSignIn) {
-      final _voiceMessage = EMMessage.createVoiceSendMessage(
-        username: conversation.id!,
-        filePath: path,
-        duration: time.toInt(),
-        displayName: '',
-      );
-      _voiceMessage.chatType = _messageType;
       try {
+        final _voiceMessage = EMMessage.createVoiceSendMessage(
+          username: conversation.id!,
+          filePath: path,
+          duration: time.toInt(),
+          displayName: '',
+          chatType: chatType,
+        );
+        sendMessages([_voiceMessage]);
         listController.insert(0, _voiceMessage);
-        scrollToFirst();
-        EMClient()
-            .chatManager
-            .sendMessage(_voiceMessage)
-            .then((value) => _imController.refreshConversations());
       } catch (error, stackTrace) {
         Logger().debug(
           'sendVoiceMessage',
@@ -462,11 +471,10 @@ class IMChatDetailController extends GetxController
     }
   }
 
-  /// 发送资源，照片、视频
-  Future<bool> sendAsset(AssetEntity asset) async {
-    /// TODO 请求系统权限
+  /// 创建资源，照片、视频
+  Future<EMMessage?> createAssetMessage(AssetEntity asset) async {
+    EMMessage? _m;
     try {
-      bool _isSend = false;
       final _originFile = await asset.originFile;
       if (_originFile != null) {
         final _filePath = _originFile.path;
@@ -478,7 +486,6 @@ class IMChatDetailController extends GetxController
           final _thumbFile = await File(_path).writeAsBytes(_thumbData);
           _thumbPath = _thumbFile.path;
         }
-        EMMessage? _m;
         switch (asset.type) {
           case AssetType.image:
             _m = EMMessage.createImageSendMessage(
@@ -492,6 +499,7 @@ class IMChatDetailController extends GetxController
               sendOriginalImage: true,
               width: asset.width.toDouble(),
               height: asset.height.toDouble(),
+              chatType: chatType,
             );
             break;
           case AssetType.video:
@@ -511,6 +519,7 @@ class IMChatDetailController extends GetxController
                 duration: asset.duration,
                 width: asset.width.toDouble(),
                 height: asset.height.toDouble(),
+                chatType: chatType,
               );
             }
             break;
@@ -519,16 +528,7 @@ class IMChatDetailController extends GetxController
           case AssetType.other:
             break;
         }
-        if (_m != null) {
-          _isSend = true;
-          listController.insert(0, _m);
-          EMClient()
-              .chatManager
-              .sendMessage(_m)
-              .then((value) => _imController.refreshConversations());
-        }
       }
-      return _isSend;
     } catch (error, stackTrace) {
       Logger().debug(
         'sendAsset',
@@ -536,7 +536,7 @@ class IMChatDetailController extends GetxController
         stackTrace: stackTrace,
       );
     }
-    return false;
+    return _m;
   }
 
   /// 选取多照片、单视频并发送
@@ -549,16 +549,22 @@ class IMChatDetailController extends GetxController
         specialPickerType: SpecialPickerType.wechatMoment,
       );
       final _hasAssets = _assets != null && _assets.isNotEmpty;
+      final _assetMessages = <EMMessage>[];
       bool _isSend = false;
       if (_hasAssets) {
-        _cancelToast = DSToast.show(type: DSToastType.loading);
-        for (final _asset in _assets!) {
-          _isSend = await sendAsset(_asset);
+        if (_assets!.indexWhere((e) => e.type == AssetType.video) >= 0) {
+          _cancelToast = DSToast.show(type: DSToastType.loading);
+        }
+        for (final _asset in _assets) {
+          final _m = await createAssetMessage(_asset);
+          if (_m != null) {
+            _assetMessages.add(_m);
+            _isSend = true;
+          }
         }
       }
       if (_isSend) {
-        scrollToFirst();
-        _imController.refreshConversations();
+        sendMessages(_assetMessages);
       }
       await _cancelToast?.call();
       return _hasAssets && _isSend;
@@ -583,14 +589,20 @@ class IMChatDetailController extends GetxController
         enableRecording: true,
       );
       final _hasAsset = _asset != null;
+      final _assetMessages = <EMMessage>[];
       bool _isSend = false;
       if (_hasAsset) {
-        _cancelToast = DSToast.show(type: DSToastType.loading);
-        _isSend = await sendAsset(_asset!);
+        if (_asset!.type == AssetType.video) {
+          _cancelToast = DSToast.show(type: DSToastType.loading);
+        }
+        final _m = await createAssetMessage(_asset);
+        if (_m != null) {
+          _assetMessages.add(_m);
+          _isSend = true;
+        }
       }
       if (_isSend) {
-        scrollToFirst();
-        _imController.refreshConversations();
+        sendMessages(_assetMessages);
       }
       await _cancelToast?.call();
       return _hasAsset && _isSend;
@@ -603,5 +615,18 @@ class IMChatDetailController extends GetxController
     }
     await _cancelToast?.call();
     return false;
+  }
+
+  /// 发送消息
+  Future<void> sendMessages(List<EMMessage> messages) async {
+    if (messages.isNotEmpty) {
+      listController.insertAllHead(messages);
+      scrollToFirst();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      for (final e in messages) {
+        await EMClient().chatManager.sendMessage(e);
+      }
+      _imController.refreshConversations();
+    }
   }
 }
