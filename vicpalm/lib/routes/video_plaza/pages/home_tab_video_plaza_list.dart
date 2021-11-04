@@ -62,6 +62,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
         listController: _listController,
         primary: true,
         refreshable: false,
+        frameRendering: true,
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => GetVideoPlazaListItem().fromJson(item),
         requestNetworkData: _controller.getVideoPlazaListByPageIndex,

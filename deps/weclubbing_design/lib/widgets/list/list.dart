@@ -759,6 +759,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   void _setState() {
     setState(() {});
+    // final _scrollController =
+    //     scrollController ?? PrimaryScrollController.of(context)!;
+    // // ignore: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
+    // _scrollController.notifyListeners();
   }
 
   /// 请求网络数据

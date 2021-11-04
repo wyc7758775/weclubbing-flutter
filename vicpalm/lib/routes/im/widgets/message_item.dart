@@ -18,6 +18,7 @@ class IMMessageItem extends StatefulWidget {
     Key? key,
     required this.message,
     required this.index,
+    this.onRefresh,
   }) : super(key: key);
 
   /// 消息
@@ -26,40 +27,72 @@ class IMMessageItem extends StatefulWidget {
   /// 下标
   final int index;
 
+  /// 下标
+  final VoidCallback? onRefresh;
+
   @override
-  State<StatefulWidget> createState() => _IMMessageItemState();
+  _IMMessageItemState createState() => _IMMessageItemState();
 }
 
 class _IMMessageItemState extends State<IMMessageItem>
     implements EMMessageStatusListener {
   final _chatDetailController = Get.find<IMChatDetailController>();
 
-  EMMessage get _message => widget.message;
+  bool get _isFromMe => widget.message.isFromMe;
 
-  EMMessageBody? get _body => _message.body;
-
-  bool get _isFromMe => _message.isFromMe;
+  String getStatusText() {
+    final _prefix = _isFromMe ? '发送' : '接收';
+    final _showProgress = widget.message.body!.type == EMMessageBodyType.FILE ||
+        widget.message.body!.type == EMMessageBodyType.IMAGE ||
+        widget.message.body!.type == EMMessageBodyType.VOICE;
+    switch (widget.message.status) {
+      case EMMessageStatus.CREATE:
+      case EMMessageStatus.PROGRESS:
+        final _text = '$_prefix中';
+        if (_showProgress) {
+          return '$_text ${widget.message.progress}%';
+        }
+        return _text;
+      case EMMessageStatus.SUCCESS:
+        return '$_prefix成功';
+      case EMMessageStatus.FAIL:
+        return '$_prefix失败';
+    }
+  }
 
   @override
   void initState() {
-    _message.addMessageStatusListener(this);
-
     super.initState();
+    widget.message.addMessageStatusListener(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    widget.message.dispose();
+    widget.message.addMessageStatusListener(this);
+  }
+
+  @override
+  void didUpdateWidget(oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    widget.message.dispose();
+    widget.message.addMessageStatusListener(this);
   }
 
   @override
   void dispose() {
-    _message.dispose();
     super.dispose();
+    widget.message.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_message.body == null) {
+    if (widget.message.body == null) {
       return const SizedBox.shrink();
     }
     Widget? _widget;
-    switch (_message.body!.type) {
+    switch (widget.message.body!.type) {
       case EMMessageBodyType.TXT:
         _widget = getTextWidget();
         break;
@@ -111,11 +144,19 @@ class _IMMessageItemState extends State<IMMessageItem>
                     ? CrossAxisAlignment.end
                     : CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding:
-                        const EdgeInsets.only(left: 8, right: 8, bottom: 4),
-                    child: DSText(data: _message.from),
-                  ),
+                  if (widget.message.from != null &&
+                      widget.message.from!.isNotEmpty)
+                    Padding(
+                      padding:
+                          const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+                      child: Text(
+                        widget.message.from!,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
                   DSBubbleTheme.merge(
                     data: DSBubbleThemeData(
                       borderWidth: 0,
@@ -138,6 +179,16 @@ class _IMMessageItemState extends State<IMMessageItem>
                       ),
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 8, right: 8, top: 4),
+                    child: Text(
+                      getStatusText(),
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontSize: 10,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -150,7 +201,7 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 文字
   Widget? getTextWidget() {
-    final _messageBody = _body! as EMTextMessageBody;
+    final _messageBody = widget.message.body! as EMTextMessageBody;
     if (_messageBody.content == null || _messageBody.content!.isEmpty) {
       return null;
     }
@@ -168,7 +219,7 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 图片
   Widget? getImageWidget() {
-    final _messageBody = _body! as EMImageMessageBody;
+    final _messageBody = widget.message.body! as EMImageMessageBody;
     Widget? _image;
     if (_messageBody.thumbnailLocalPath != null) {
       _image = DSImage.file(
@@ -200,7 +251,7 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 视频
   Widget? getVideoWidget() {
-    final _messageBody = _body! as EMVideoMessageBody;
+    final _messageBody = widget.message.body! as EMVideoMessageBody;
     Widget? _image;
     if (_messageBody.thumbnailLocalPath != null) {
       _image = DSImage.file(
@@ -247,7 +298,7 @@ class _IMMessageItemState extends State<IMMessageItem>
 
   /// 语音
   Widget? getVoiceWidget() {
-    final _messageBody = _body! as EMVoiceMessageBody;
+    final _messageBody = widget.message.body! as EMVoiceMessageBody;
     final _d = _messageBody.duration ?? 2;
     final _w = max<double>(
       36,
@@ -258,9 +309,7 @@ class _IMMessageItemState extends State<IMMessageItem>
         _chatDetailController.startPlayVoice(
           localPath: _messageBody.localPath,
           remotePath: _messageBody.remotePath,
-          whenFinished: () {
-            setState(() {});
-          },
+          whenFinished: () {},
         );
       },
       child: SizedBox(
@@ -307,36 +356,47 @@ class _IMMessageItemState extends State<IMMessageItem>
   /// 消息进度
   @override
   void onProgress(int progress) {
-    debugPrint('progress: $progress, message: $_message');
+    debugPrint('progress: $progress, message: ${widget.message}');
+    _refresh();
   }
 
   /// 消息发送失败
   @override
   void onError(EMError error) {
-    debugPrint('error: $error, message: $_message');
+    debugPrint('error: $error, message: ${widget.message}');
+    _refresh();
   }
 
   /// 消息发送成功
   @override
   void onSuccess() {
-    debugPrint('onSuccess message: $_message');
+    debugPrint('onSuccess message: ${widget.message}');
+    _refresh();
   }
 
   /// 消息已读
   @override
   void onReadAck() {
-    debugPrint('onReadAck message: $_message');
+    debugPrint('onReadAck message: ${widget.message}');
+    _refresh();
   }
 
   /// 消息已送达
   @override
   void onDeliveryAck() {
-    debugPrint('onDeliveryAck message: $_message');
+    debugPrint('onDeliveryAck message: ${widget.message}');
+    _refresh();
   }
 
   /// 消息状态发生改变
   @override
   void onStatusChanged() {
-    debugPrint('onStatusChanged message: $_message');
+    debugPrint('onStatusChanged message: ${widget.message}');
+    _refresh();
+  }
+
+  /// 局部刷新
+  void _refresh() {
+    widget.onRefresh?.call();
   }
 }

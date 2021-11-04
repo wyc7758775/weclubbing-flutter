@@ -60,7 +60,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
     super.initState();
     // 延迟加载
     WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
-      Future<void>.delayed(const Duration(milliseconds: 250)).then((value) {
+      Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
         setState(() {
           _isInit = true;
         });
