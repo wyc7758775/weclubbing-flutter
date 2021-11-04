@@ -172,7 +172,7 @@ mixin PayService {
   /// * [model] 类型: [ShoppingRequest], 选填, 请求模型
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> shoppingPay({
+  Future<PayResponseData?> shoppingPay({
     // required List<dynamic> carts,
     // required String frpCode,
     // String? vipCouponCodesPram,
@@ -193,7 +193,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
           path: getPayLink(mark: PayApi.shoppingPayUrl),
           showLoading: showLoading,
           showErrorToast: showErrorToast,
@@ -214,7 +214,7 @@ mixin PayService {
           );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('shoppingPay', error: e);

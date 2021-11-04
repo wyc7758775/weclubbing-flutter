@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
@@ -339,6 +340,24 @@ class PayController extends GetxController with PayService {
         }
       });
     } else if (type == BuyType.shopping) {
+      ///购物车
+      final temp = model as ShoppingRequest;
+      temp.frpCode = selectPay;
+
+      /// 判断支付通道是否存在
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+
+      if ((temp.frpCode ?? "").isEmpty) {
+        DSToast.show(text: "frpCode为空, 暂无可用支付通道");
+        return;
+      }
+      shoppingPay(
+        model: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (type == BuyType.checkIn) {
     } else if (type == BuyType.checkInClerk365) {
     } else if (type == BuyType.renew) {
