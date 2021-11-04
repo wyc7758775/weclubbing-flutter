@@ -81,4 +81,24 @@ class Commons {
 
     return result;
   }
+
+  /// 剔除非图片链接
+  static List<String> checkGoodsImages(List<dynamic> list) {
+    List<String> result = [];
+    for (var temp in list) {
+      if (temp.toString().endsWith(".jpg") ||
+          temp.toString().endsWith(".bmp") ||
+          temp.toString().endsWith(".jpeg") ||
+          temp.toString().endsWith(".png") ||
+          temp.toString().endsWith(".JPG") ||
+          temp.toString().endsWith(".BMP") ||
+          temp.toString().endsWith(".JPEG") ||
+          temp.toString().endsWith(".PNG") ||
+          temp.toString().endsWith(".gif") ||
+          temp.toString().endsWith(".GIF")) {
+        result.add(temp.toString());
+      }
+    }
+    return result;
+  }
 }
