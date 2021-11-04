@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
@@ -71,6 +72,48 @@ mixin CouponListService {
     return ApiClientResult<List<CouponList>>();
   }
 
+
+  /// 会员卡列表
+  Future<ApiClientResult<List<CouponList>>>getcheckPreChangeReturnCouponListSKUService({
+    String userCode="",
+    String storeCode="",
+    String eventCode="",
+    String onshelfCode="",
+    String properties="",
+    String productCode="",
+    String number="",
+    String provinceCode="",
+
+
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<dynamic>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
+        "userCode":userCode,
+        "storeCode":storeCode,
+        "eventCode":eventCode,
+        "onshelfCode":onshelfCode,
+        "properties":properties,
+        "productCode":productCode,
+        "number":number,
+        "provinceCode":provinceCode,
+      });
+
+
+
+
+
+      return ApiClientResult<List<CouponList>>();
+
+    } catch (error, stackTrace) {
+      Logger().debug(
+        '',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return ApiClientResult<List<CouponList>>();
+  }
 
 
 

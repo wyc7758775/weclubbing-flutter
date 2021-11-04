@@ -164,6 +164,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             front(url);
+                            submitIdFront(0);
                           }
                         },
                         addBuilder:
@@ -201,6 +202,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             back(url);
+                            submitIdFront(1);
                           }
                         },
                         addBuilder:
@@ -308,7 +310,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             child: getKeyInput(
               "证件号码",
               "请输入证件号码",
-              name,
+              idNo,
               type: TextInputType.number,
             ),
           ),

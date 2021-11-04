@@ -119,7 +119,7 @@ class MyCollectionResponseListInfo
   String? productTypeCode;
 
   ///状态
-  int? status;
+  int? status; // 2是正常，其他过期
 
   ///类型代码
   String? typeCode;

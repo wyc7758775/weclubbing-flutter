@@ -36,7 +36,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
 
   ///价格文字样式  不知道什么颜色 先用红色顶着先
   TextStyle _priceTextStyle() =>
-      const TextStyle(fontSize: 12, color: Color(0xDFF44336));
+      const TextStyle(fontSize: 18, color: Color(0xFFFF6300));
 
   @override
   void initState() {

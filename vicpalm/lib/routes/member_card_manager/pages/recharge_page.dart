@@ -831,16 +831,16 @@ class RechargePage extends GetView<dynamic>
                       SizedBox(
                         width: 8,
                       ),
-                      Obx((){return
-                        DSText(
-                            data: (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString(),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style:
-                            TextStyle(color: Color(0xff37424D), fontSize: 14),
-                            textAlign: TextAlign.center);
-
-                      }),
+                      // Obx((){return
+                      //   DSText(
+                      //       data: (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString(),
+                      //       overflow: TextOverflow.ellipsis,
+                      //       maxLines: 1,
+                      //       style:
+                      //       TextStyle(color: Color(0xff37424D), fontSize: 14),
+                      //       textAlign: TextAlign.center);
+                      //
+                      // }),
                     ],
                   ),
                   Obx(() {
