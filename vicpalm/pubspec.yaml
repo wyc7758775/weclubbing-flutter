@@ -127,12 +127,15 @@ flutter:
     - assets/images/wallet/bankCard/icon/
     - assets/images/estate/
     - assets/images/my_profit/
+    - assets/images/payment/
     - assets/images/merchant/
     - assets/images/user/
+    - assets/images/user/promote/
     - assets/
     - assets/json/
     - assets/images/im/
     - assets/images/setting/
+    - assets/images/membercard/
   fonts:
     - family: Iconfont
       fonts:

@@ -108,4 +108,11 @@ class PromoteApi {
   /// 获取用户推广企业列表
   static String getUserMerchantListUrl =
       "/remote/biz/promoter/relation/user/merchant/list";
+
+  /// 代理人详情-旗下推广员
+  static String getUserLowerTeamListUrl =
+      "/remote/biz/promoter/relation/user/lower/team/list";
+
+  /// 保存请求参数,参数随便添加
+  static String getParamsSaveUrl = "/remote/biz/params/save";
 }

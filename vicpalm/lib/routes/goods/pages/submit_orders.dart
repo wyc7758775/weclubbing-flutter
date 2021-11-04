@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/coupon_l
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -27,9 +28,14 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/submit_order_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 ///  提交订单页
-@GetXRouteGetPage(name: GoodsPageKeys.submitOrder, binding: SubmitOrderBindings)
+@GetXRouteGetPage(
+  name: GoodsPageKeys.submitOrder,
+  binding: SubmitOrderBindings,
+  middlewares: [MustSignIn],
+)
 class SubmitOrder extends StatefulWidget {
   ///
   const SubmitOrder({Key? key}) : super(key: key);
@@ -602,13 +608,23 @@ class _SubmitOrderState extends State<SubmitOrder> {
       height: 48,
       child: DSTouchable(
         onPress: () {
-          print(vipDiscount);
+          // print(vipDiscount.value.couponCodes?[0]);
+          // print(chooseSpec);
+          // print(goodsInfo.value.productCode);
           Get.toNamed<dynamic>(MemberCardManagerKeys.ticketListPage,
               parameters: {
                 "select": "true",
                 "id": "0",
                 "storeCode": goodsInfo.value.merchant?.code ?? "",
-                "price": "100",
+                "price": "123",
+                "sku": "true",
+                "eventCode": goodsInfo.value.code ?? '',
+                "onshelfCode": chooseSpec["onshelfCode"] as String,
+                "properties": chooseSpec["properties"] as String,
+                "productCode ": goodsInfo.value.productCode ?? "",
+                "number": buyNum.value.toString(),
+                "provinceCode":
+                    _addressController.customerAddress.provinceCode ?? ""
               }, arguments: (dynamic v) {
             print(v);
           });
