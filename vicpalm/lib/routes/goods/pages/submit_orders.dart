@@ -12,7 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_re
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/coupon_list_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
@@ -82,6 +83,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 标签
   final addressTypeStr = "".obs;
 
+  /// 选中会员预测值
+  final chooseVip = true.obs;
+
   /// 优惠券
   final discounts = <GoodsCouponsEntity>[].obs;
 
@@ -123,6 +127,11 @@ class _SubmitOrderState extends State<SubmitOrder> {
       }
     }
 
+    final String provinceCode =
+        _addressController.customerChooseAddress.provinceCode ?? "";
+    _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+        logistic, buyNum.value, postageModel);
+
     /// 添加对商品池的数据监听，
     _goodsController.addGoodsInfoMapListener(() {
       if (_goodsController.goodsInfoMap[_goodsCode] != null) {
@@ -160,7 +169,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
                     if (addressTypeStr.value == "物流商品") getAddress(),
                     getRemark(),
                     getPay(),
-                    getRecharge(),
+                    if (goodsInfo.value.isVipStore == "1" &&
+                        goodsInfo.value.currentUserIsEventStoreVip == "1")
+                      getRecharge(),
                   ],
                 );
               }),
@@ -462,12 +473,17 @@ class _SubmitOrderState extends State<SubmitOrder> {
                 DSColors.black9, 14, 14),
             getKeyValue("商品总价", "￥$total" "0", DSColors.black3, DSColors.black9,
                 14, 14),
-            getKeyValue("商品折扣", "-￥$zeKou" "0", DSColors.black3,
-                DSColors.black9, 14, 14),
+            getKeyValue("商品折扣", "￥$zeKou" "0", DSColors.black3, DSColors.black9,
+                14, 14),
             if (addressTypeStr.value == "物流商品")
               Obx(() {
-                return getKeyValue("物流计费", "￥${postage.value}", DSColors.black3,
-                    DSColors.black9, 14, 14);
+                return getKeyValue(
+                    "物流计费",
+                    "￥${double.parse(postage.value) / 100}0",
+                    DSColors.black3,
+                    DSColors.black9,
+                    14,
+                    14);
               }),
             SizedBox(
               height: 45,
@@ -484,10 +500,41 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   Obx(() {
                     if (vipDiscount.value.couponPriceYuan != "" &&
                         vipDiscount.value.couponPriceYuan != null) {
-                      return Container(
-                          width: 100,
-                          height: 20,
-                          color: DSColors.main_color_blue);
+                      return DSTouchable(
+                        onPress: () {
+                          print(vipDiscount);
+                          print(discounts);
+                          print("aa");
+                          Get.toNamed<dynamic>(
+                              MemberCardManagerKeys.ticketListPage,
+                              parameters: {
+                                "select": "true",
+                                "id": "0",
+                                "storeCode":
+                                    goodsInfo.value.merchant?.code ?? "",
+                                "price": "123",
+                                "sku": "true",
+                                "eventCode": goodsInfo.value.code ?? '',
+                                "onshelfCode":
+                                    chooseSpec["onshelfCode"] as String,
+                                "properties":
+                                    chooseSpec["properties"] as String,
+                                "productCode":
+                                    goodsInfo.value.productCode ?? "",
+                                "number": buyNum.value.toString(),
+                                "provinceCode": _addressController
+                                        .customerAddress.provinceCode ??
+                                    ""
+                              }, arguments: (dynamic v) {
+                            print(v);
+                          });
+                        },
+                        child: DSImage.asset(
+                          'assets/images/allow_coupon@3x.png',
+                          height: 24,
+                          width: 86,
+                        ),
+                      );
                     } else {
                       return Text('暂无符合条件的优惠券',
                           style: TextStyle(fontSize: 14, color: DSColors.red));
@@ -502,7 +549,12 @@ class _SubmitOrderState extends State<SubmitOrder> {
               ),
             ),
             getKeyValue(
-                "订单总价", "￥$total", DSColors.black3, DSColors.red, 16, 16,
+                "订单总价",
+                "￥${(((chooseSpec["price"] as int) / 100) * buyNum.value) - zeKou + (double.parse(postage.value) / 100)}",
+                DSColors.black3,
+                DSColors.red,
+                16,
+                16,
                 isWeight: true),
           ],
         ),
@@ -513,29 +565,34 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 会员充值
   Widget getRecharge() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+      margin: const EdgeInsets.fromLTRB(0, 12, 0, 19),
       decoration: BoxDecoration(
         border: Border(
             top: BorderSide(color: DSColors.color_F8, width: 10),
             bottom: BorderSide(color: DSColors.color_F8, width: 10)),
+        color: DSColors.white,
       ),
-      height: 76,
+      height: 56,
       child: Row(
         children: [
-          Icon(
-            Icons.check_circle,
-            color: DSColors.primaryColor,
-            size: 20,
-          ),
-          const SizedBox(
-            width: 8,
-          ),
-          Expanded(
-            child: DSText(
-              data: "使用会员卡预充值抵扣",
-              style: TextStyle(color: DSColors.black3, fontSize: 14),
+          SizedBox(
+            width: 200,
+            child: Obx(
+              () => DSCheckbox(
+                value: chooseVip.value,
+                padding: EdgeInsets.zero,
+                title: DSText(
+                  data: "使用会员卡预充值抵扣",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                ),
+                onChanged: (v) {
+                  chooseVip(v);
+                },
+              ),
             ),
           ),
+          Expanded(child: Container()),
           DSTouchable(
             onPress: () {
               // Get.put(PayController()).paySubmit(
@@ -607,28 +664,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
       margin: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       height: 48,
       child: DSTouchable(
-        onPress: () {
-          // print(vipDiscount.value.couponCodes?[0]);
-          // print(chooseSpec);
-          // print(goodsInfo.value.productCode);
-          Get.toNamed<dynamic>(MemberCardManagerKeys.ticketListPage,
-              parameters: {
-                "select": "true",
-                "id": "0",
-                "storeCode": goodsInfo.value.merchant?.code ?? "",
-                "price": "123",
-                "sku": "true",
-                "eventCode": goodsInfo.value.code ?? '',
-                "onshelfCode": chooseSpec["onshelfCode"] as String,
-                "properties": chooseSpec["properties"] as String,
-                "productCode ": goodsInfo.value.productCode ?? "",
-                "number": buyNum.value.toString(),
-                "provinceCode":
-                    _addressController.customerAddress.provinceCode ?? ""
-              }, arguments: (dynamic v) {
-            print(v);
-          });
-        },
+        onPress: () {},
         child: Container(
           height: 45,
           decoration: BoxDecoration(

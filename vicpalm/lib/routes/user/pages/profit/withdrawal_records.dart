@@ -332,7 +332,8 @@ class WithdrawalItem extends StatelessWidget {
       height: 70,
       margin: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.borderColor))),
+          border: Border(
+              bottom: BorderSide(width: 0.5, color: DSColors.borderColor))),
       child: Row(
         children: [
           ClipRRect(

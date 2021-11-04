@@ -20,16 +20,18 @@ class GoodsIntroduce extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            "商品详情",
-            style: TextStyle(
-                fontSize: 15,
-                color: DSColors.black3,
-                fontWeight: FontWeight.bold),
+          Row(
+            children: [
+              Text(
+                "商品详情",
+                style: TextStyle(
+                    fontSize: 15,
+                    color: DSColors.black3,
+                    fontWeight: FontWeight.bold),
+              ),
+            ],
           ),
-          const SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 8),
           if ((goods.description ?? "").isNotEmpty)
             Text(
               goods.description ?? "",

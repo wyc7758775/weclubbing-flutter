@@ -1,21 +1,29 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/tag/tag.dart';
-import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:get/get.dart';
 
 /// 商品信息
 class GoodsMessage extends StatelessWidget {
   ///
-  const GoodsMessage({Key? key, required this.goods}) : super(key: key);
+  GoodsMessage({Key? key, required this.goods}) : super(key: key);
 
   ///
   final GetGoodsInfoResponseData goods;
 
+  /// 控制器
+  final controller = Get.find<GoodsInfoController>();
+
+  /// 是否已分享
+  final isShare = false.obs;
+
   @override
   Widget build(BuildContext context) {
+    checkShared();
+
     /// 商品名称
     final _title = goods.title ?? "";
 
@@ -93,6 +101,10 @@ class GoodsMessage extends StatelessWidget {
             ? "分享成交赚佣：￥${goods.bonusYuan}"
             : "";
 
+    final _share = (goods.discountPrice ?? 0) > 0
+        ? "购买前先分享，购买享受￥${(goods.discountPrice ?? 0) / 100}优惠"
+        : "";
+
     /// 标签
     String _addressTypeStr = "";
     if (goods.product?.typeCode != null) {
@@ -126,19 +138,6 @@ class GoodsMessage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (_bonus.isNotEmpty)
-            DSTagTheme(
-              data: DSTagThemeData(
-                color: DSColors.color_FF6300.withOpacity(0.1),
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                titleStyle:
-                    TextStyle(fontSize: 8, color: DSColors.color_FF6300),
-              ),
-              child: DSTag(
-                title: _bonus,
-                isFold: false,
-              ),
-            ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
@@ -175,6 +174,18 @@ class GoodsMessage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
+          if (_bonus.isNotEmpty)
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(8),
+                    topRight: Radius.circular(2),
+                    bottomRight: Radius.circular(8),
+                    bottomLeft: Radius.circular(2)),
+                color: DSColors.color_FF6300.withOpacity(0.1),
+              ),
+            ),
+          if (_bonus.isNotEmpty) const SizedBox(height: 12),
           Row(
             children: [
               Expanded(
@@ -285,6 +296,41 @@ class GoodsMessage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
+          if (_share.isNotEmpty)
+            DSTouchable(
+              onPress: shareAction,
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: DSColors.color_FF3B30.withOpacity(0.05),
+                ),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      "assets/images/icon_share_discount.png",
+                      width: 42,
+                      height: 16,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      _share,
+                      style:
+                          TextStyle(color: DSColors.color_FF3B30, fontSize: 11),
+                    ),
+                    Expanded(child: Container()),
+                    Obx(() {
+                      return Text(
+                        isShare.value ? "已分享" : "分享",
+                        style: TextStyle(
+                            color: DSColors.color_FF3B30, fontSize: 11),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            ),
+          if (_share.isNotEmpty) const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -365,5 +411,26 @@ class GoodsMessage extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// 分享后调用已分享
+  void shareAction() {
+    controller.submitShared(eventCode: goods.code ?? "").then((value) {
+      if (value) {
+        checkShared();
+      }
+    });
+  }
+
+  /// 检查是否已分享
+  void checkShared() {
+    controller
+        .getGoodsCouponsLists(
+            goods.onshelfCode ?? "", goods.product?.skus?[0].properties ?? "")
+        .then((value) {
+      if (value.isNotEmpty) {
+        isShare(true);
+      }
+    });
   }
 }

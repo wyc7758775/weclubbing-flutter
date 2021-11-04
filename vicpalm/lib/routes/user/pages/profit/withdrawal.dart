@@ -219,6 +219,7 @@ class _WithdrawalState extends State<Withdrawal> {
                               decoration: BoxDecoration(
                                   border: Border(
                                       bottom: BorderSide(
+                                          width: 0.5,
                                           color: DSColors.borderColor))),
                               child: Obx(() {
                                 String codeNo = "";
@@ -491,8 +492,8 @@ class _WithdrawalState extends State<Withdrawal> {
                           margin: const EdgeInsets.symmetric(horizontal: 12),
                           decoration: BoxDecoration(
                             border: Border(
-                                bottom:
-                                    BorderSide(color: DSColors.borderColor)),
+                                bottom: BorderSide(
+                                    width: 0.5, color: DSColors.borderColor)),
                           ),
                           height: 50,
                           child: Row(

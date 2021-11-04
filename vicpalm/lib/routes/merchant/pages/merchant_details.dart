@@ -421,7 +421,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     });
     return Container(
       key: helper.newsKey,
-      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12, bottom: 12),
       child: Text(
         "动态",
         style: TextStyle(
@@ -530,9 +530,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               }),
             ),
             SliverToBoxAdapter(
-              child: getCompanyChart(),
-            ),
-            SliverToBoxAdapter(
               child: MerchantElite(
                   merchantInfo: merchantInfo.value,
                   countParent: countParent.value),
@@ -545,6 +542,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                 child: MerchantPartnerNews(
               merchantInfo: merchantInfo.value,
             )),
+            SliverToBoxAdapter(
+              child: getCompanyChart(),
+            ),
             const SliverToBoxAdapter(child: SizedBox(height: 12)),
             SliverPersistentHeader(
               pinned: true,

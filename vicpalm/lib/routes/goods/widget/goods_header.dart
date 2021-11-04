@@ -1,12 +1,17 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
@@ -14,101 +19,215 @@ import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
 
 ///
-class GoodsHeader extends SliverPersistentHeaderDelegate {
+class GoodsHeader extends StatefulWidget {
+  ///
+  const GoodsHeader(
+      {Key? key, required this.goodsInfo, required this.maxHeight})
+      : super(key: key);
+
+  ///
+  final GetGoodsInfoResponseData goodsInfo;
+
+  ///
+  final double maxHeight;
+
+  @override
+  _GoodsHeaderState createState() => _GoodsHeaderState();
+}
+
+class _GoodsHeaderState extends State<GoodsHeader> {
+  /// 当前显示哪个？0，图片，1，视频，2，VR
+  final showIndex = 0.obs;
+
+  final shrinkOffset = 0.0.obs;
+
+  final opCity = 0.0.obs;
+
   /// 控制器
   final _goodsController = Get.find<GoodsInfoController>();
 
-  /// 最小高度
-  final double minHeight;
+  late VideoPlayerController _controller;
 
-  /// 最大高度
-  final double maxHeight;
-
-  /// 商品编号
-  final String goodsCode;
-
-  ///
-  GoodsHeader(
-      {required this.minHeight,
-      required this.maxHeight,
-      required this.goodsCode});
+  /// 视频连接
+  String? videoUlr;
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    final double opacity = shrinkOffset / (maxHeight - 50) >= 1
-        ? 1
-        : shrinkOffset / (maxHeight - 50);
+  void initState() {
+    super.initState();
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value:
-          opacity == 1 ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
-      child: Container(
-        height: maxHeight,
-        color: Colors.white,
-        alignment: Alignment.center,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (shrinkOffset <= maxHeight - 100)
-              getSwiper(context, shrinkOffset),
-            getNav(context, opacity),
-            getTabBar(context, opacity),
-          ],
-        ),
-      ),
-    );
-  } // 头部展示
+    videoUlr = Commons.getGoodsVideo(widget.goodsInfo.fileJson);
+
+    if ((videoUlr ?? "").isNotEmpty) {
+      _controller = VideoPlayerController.network(//定义连接器内容，这里初学者可能有点难懂下面详细讲
+          videoUlr!)
+        ..initialize().then((a) {
+          setState(() {});
+        });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPersistentHeader(
+        delegate: MerchantHeaderDelegate(
+            maxWidget: getSwiper(),
+            minWidget: getNav(),
+            maxHeight: widget.maxHeight,
+            minHeight: MediaQuery.of(context).padding.top + 50,
+            changeBack: (value, offset) {
+              opCity(value);
+            }));
+  }
 
   /// 商品轮播
-  Widget getSwiper(BuildContext context, double shrinkOffset) {
-    final String _imageKey =
-        Get.parameters["image"] == null ? "" : Get.parameters["image"]!;
-
+  Widget getSwiper() {
     return Obx(() {
-      final _goods = _goodsController.goodsInfoMap[goodsCode]?.goodsInfo;
-
-      if (_goods == null) {
-        return SizedBox(
-          width: MediaQuery.of(context).size.width,
-          height: maxHeight,
-          child: Hero(
-            tag: _imageKey,
-            child: Image.network(
-              _imageKey,
-              height: MediaQuery.of(context).size.width,
-              fit: BoxFit.cover,
-            ),
-          ),
-        );
-      }
+      final _goods = widget.goodsInfo;
 
       final List images = Commons.getGoodsImg(_goods.fileJson ?? "");
 
       return Opacity(
-        opacity: 1 - shrinkOffset / maxHeight,
-        child: Hero(
-          tag: _imageKey,
-          child: DSSwipe(
-            styles: DSSwipeStyles(
-              containerStyles: DSSwipeContainerStyles(
-                height: 650,
-              ),
-              indicatorStyles: DSSwipeIndicatorStyles(
-                width: 4,
-                height: 4,
-              ),
-            ),
-            children: images.asMap().keys.map((index) {
-              final String url = images[index].toString();
-              return Image.network(
-                url,
-                height: MediaQuery.of(context).size.width,
-                fit: BoxFit.cover,
-                scale: 1 - index / 10,
-              );
-            }).toList(),
-          ),
+        opacity: 1 - opCity.value,
+        child: Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            if (showIndex.value == 0)
+              DSSwipe(
+                styles: DSSwipeStyles(
+                  containerStyles: DSSwipeContainerStyles(
+                    height: 650,
+                  ),
+                  indicatorStyles: DSSwipeIndicatorStyles(
+                    width: 4,
+                    height: 4,
+                  ),
+                ),
+                children: images.asMap().keys.map((index) {
+                  final String url = images[index].toString();
+                  return Image.network(
+                    url,
+                    height: MediaQuery.of(context).size.width,
+                    fit: BoxFit.cover,
+                    scale: 1 - index / 10,
+                  );
+                }).toList(),
+              )
+            else if (showIndex.value == 1)
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  VideoPlayer(_controller),
+                  DSTouchable(
+                      onPress: () {
+                        _controller.play();
+                      },
+                      child: Icon(
+                        Icons.play_circle_outline,
+                        size: 30,
+                        color: DSColors.white,
+                      ))
+                ],
+              )
+            else if (showIndex.value == 2)
+              Container(),
+            Positioned(
+                bottom: 12,
+                child: SizedBox(
+                  width: 160,
+                  child: Obx(() {
+                    return Row(
+                      children: [
+                        DSTouchable(
+                          onPress: () {
+                            showIndex(2);
+                          },
+                          child: Container(
+                            width: 40,
+                            height: 20,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: showIndex.value == 2
+                                    ? DSColors.primaryColor
+                                    : DSColors.white.withOpacity(0.2)),
+                            child: Center(
+                              child: Text(
+                                "VR看房",
+                                style: TextStyle(
+                                    color: showIndex.value == 2
+                                        ? DSColors.white
+                                        : DSColors.black3,
+                                    fontSize: 10),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 20),
+                        if ((videoUlr ?? "").isNotEmpty)
+                          DSTouchable(
+                            onPress: () {
+                              showIndex(1);
+                            },
+                            child: Container(
+                              width: 40,
+                              height: 20,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  color: showIndex.value == 1
+                                      ? DSColors.primaryColor
+                                      : DSColors.white.withOpacity(0.2)),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.play_arrow,
+                                    color: showIndex.value == 1
+                                        ? DSColors.white
+                                        : DSColors.black3,
+                                    size: 9,
+                                  ),
+                                  Text(
+                                    "视频",
+                                    style: TextStyle(
+                                        color: showIndex.value == 1
+                                            ? DSColors.white
+                                            : DSColors.black3,
+                                        fontSize: 10),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        if ((videoUlr ?? "").isNotEmpty)
+                          const SizedBox(width: 20),
+                        DSTouchable(
+                          onPress: () {
+                            showIndex(0);
+                          },
+                          child: Container(
+                            width: 40,
+                            height: 20,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: showIndex.value == 0
+                                    ? DSColors.primaryColor
+                                    : DSColors.white.withOpacity(0.2)),
+                            child: Center(
+                              child: Text(
+                                "图片",
+                                style: TextStyle(
+                                    color: showIndex.value == 0
+                                        ? DSColors.white
+                                        : DSColors.black3,
+                                    fontSize: 10),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+                ))
+          ],
         ),
       );
       // return Container();
@@ -116,14 +235,15 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
   }
 
   /// 导航
-  Widget getNav(BuildContext context, double opacity) {
-    return Positioned(
-      top: MediaQuery.of(context).padding.top,
-      left: 0,
-      right: 0,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
+  Widget getNav() {
+    return Container(
+      padding:
+          EdgeInsets.only(top: MediaQueryData.fromWindow(window).padding.top),
+      height: MediaQueryData.fromWindow(window).padding.top + 50,
+      child: Obx(() {
+        double opacity = opCity.value;
+
+        return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             DSTouchable(
@@ -191,8 +311,8 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
               ],
             )
           ],
-        ),
-      ),
+        );
+      }),
     );
   }
 
@@ -259,13 +379,4 @@ class GoodsHeader extends SliverPersistentHeaderDelegate {
       );
     });
   }
-
-  @override
-  double get maxExtent => maxHeight;
-
-  @override
-  double get minExtent => minHeight;
-
-  @override
-  bool shouldRebuild(SliverPersistentHeaderDelegate oldDelegate) => true;
 }

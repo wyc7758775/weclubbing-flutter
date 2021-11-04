@@ -462,7 +462,9 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               padding: const EdgeInsets.only(top: 12),
               margin: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor)),
                 color: DSColors.white,
               ),
               child: Row(
