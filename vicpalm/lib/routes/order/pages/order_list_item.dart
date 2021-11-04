@@ -210,7 +210,6 @@ class OrderItem extends StatelessWidget {
 
   /// 价格 件数 总结
   Widget _buildFinalPrice() {
-    final OrderInfoItems items = order.items[0];
     final String total = Util.getPriceInFen2yuan(order.totalPrice.toString());
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
@@ -312,7 +311,9 @@ class OrderItem extends StatelessWidget {
   Widget buildOptions() {
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<String, Widget> userButtons = {
-      'emptyView': const DSText(data: ''),
+      'emptyView': const SizedBox(
+        width: 80,
+      ),
       'imUser': const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
       'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
@@ -418,12 +419,20 @@ class OrderItem extends StatelessWidget {
         damagePrice: orderItems.damagePrice,
         onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
+    // 虚拟商品文字的表述 为了不让其位置过于居右，所以在只有一个按钮的时候，在给加一个空按钮
+    // 目的是为了按钮位置的平衡
+    final extraButtons = ['damage', 'payment'];
+    if (target.length < 2 && !extraButtons.contains(target[0])) {
+      target.add('emptyView');
+    }
+
     List<Widget> tempList = []; // 占位符
     userButtons.forEach((key, value) {
       if (target.contains(key)) {
         tempList.add(value);
       }
     });
+
     return SizedBox(
       height: 50,
       child: Row(

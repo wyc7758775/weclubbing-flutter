@@ -378,7 +378,7 @@ class OrderController extends GetxController with OrderService, MainService {
     );
   }
 
-  /// 确认收货
+  /// 确认收货 🐶
   Future<void> receipt(OrderInfoEntity data) async {
     try {
       await finishOrder(data.items[0].code);
@@ -391,7 +391,7 @@ class OrderController extends GetxController with OrderService, MainService {
     }
   }
 
-  /// 删除
+  /// 删除 🐶
   Future<void> delete(OrderInfoEntity data) async {
     try {
       await deleteOrder(data.items[0].code);
