@@ -187,6 +187,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart'
 import 'package:com_weclubbing_vicpalm/generated/json/service_list_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
@@ -1063,6 +1065,8 @@ class JsonConvert<T> {
         return logisticsEntityFromJson(data as LogisticsEntity, json) as T;
       case LogisticsList:
         return logisticsListFromJson(data as LogisticsList, json) as T;
+      case OrderDeleteEntity:
+        return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
       case OrderInfoEntity:
         return orderInfoEntityFromJson(data as OrderInfoEntity, json) as T;
       case OrderInfoStore:
@@ -2375,6 +2379,8 @@ class JsonConvert<T> {
         return logisticsEntityToJson(data as LogisticsEntity);
       case LogisticsList:
         return logisticsListToJson(data as LogisticsList);
+      case OrderDeleteEntity:
+        return orderDeleteEntityToJson(data as OrderDeleteEntity);
       case OrderInfoEntity:
         return orderInfoEntityToJson(data as OrderInfoEntity);
       case OrderInfoStore:
@@ -3741,6 +3747,9 @@ class JsonConvert<T> {
     }
     if (type == (LogisticsList).toString()) {
       return LogisticsList().fromJson(json);
+    }
+    if (type == (OrderDeleteEntity).toString()) {
+      return OrderDeleteEntity().fromJson(json);
     }
     if (type == (OrderInfoEntity).toString()) {
       return OrderInfoEntity().fromJson(json);
@@ -5900,6 +5909,11 @@ class JsonConvert<T> {
     if (<LogisticsList>[] is M) {
       return data
           .map<LogisticsList>((e) => LogisticsList().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderDeleteEntity>[] is M) {
+      return data
+          .map<OrderDeleteEntity>((e) => OrderDeleteEntity().fromJson(e))
           .toList() as M;
     }
     if (<OrderInfoEntity>[] is M) {

@@ -12,13 +12,13 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 
 /// 数据层服务
 mixin OrderService {
-  ///网络请求
+  /// 网络请求
   final _orderRepository = OrderRepository();
 
-  ///用户控制器
+  /// 用户控制器
   final _userController = UserController();
 
-  ///获取订单详情
+  /// 获取订单详情
   Future<OrderInfoEntity> getOrderInfoByCode(String code) async {
     late OrderInfoEntity orderInfoEntity;
     try {
@@ -30,7 +30,7 @@ mixin OrderService {
     return orderInfoEntity;
   }
 
-  ///获取所有订单列表
+  /// 获取所有订单列表
   Future<List<OrderInfoEntity>> getAllOrderList(
     String page,
     String keyword, [
@@ -123,4 +123,5 @@ mixin OrderService {
           _userController.userInfo.code!, '0', jsonStringA, '01020');
     }
   }
+
 }
