@@ -117,6 +117,7 @@ class _IMChatDetailPageState extends State<IMChatDetailPage> {
                                     listController: controller.listController,
                                     scrollController:
                                         controller.scrollController,
+                                    cacheExtent: 2000,
                                     reverse: true,
                                     refreshable: false,
                                     frameRendering: true,

@@ -44,7 +44,7 @@ class _IMMessageItemState extends State<IMMessageItem>
     final _prefix = _isFromMe ? '发送' : '接收';
     final _showProgress = widget.message.body!.type == EMMessageBodyType.FILE ||
         widget.message.body!.type == EMMessageBodyType.IMAGE ||
-        widget.message.body!.type == EMMessageBodyType.VOICE;
+        widget.message.body!.type == EMMessageBodyType.VIDEO;
     switch (widget.message.status) {
       case EMMessageStatus.CREATE:
       case EMMessageStatus.PROGRESS:

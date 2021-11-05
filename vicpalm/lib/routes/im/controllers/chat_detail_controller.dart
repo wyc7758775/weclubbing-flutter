@@ -202,7 +202,10 @@ class IMChatDetailController extends GetxController
   void onMessagesReceived(List<EMMessage> messages) {
     final _list = <EMMessage>[];
     for (final e in messages) {
-      if (conversation.id != null && e.to != null && e.to == conversation.id) {
+      if (conversation.id != null &&
+          e.to != null &&
+          e.to == conversation.id &&
+          !e.isFromMe) {
         _list.add(e);
       }
     }
@@ -334,7 +337,6 @@ class IMChatDetailController extends GetxController
           chatType: chatType,
         );
         sendMessages([_voiceMessage]);
-        listController.insert(0, _voiceMessage);
       } catch (error, stackTrace) {
         Logger().debug(
           'sendVoiceMessage',
