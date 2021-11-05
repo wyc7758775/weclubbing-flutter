@@ -152,7 +152,7 @@ class _IMChatDetailPageState extends State<IMChatDetailPage> {
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(IMPageKeys.imChatSet,
-            arguments: IMChatSettingPageProps(id: _props.id));
+            arguments: IMChatSettingPageProps(groupId: _props.id));
       },
       child: Icon(
         Icons.more_horiz_sharp,

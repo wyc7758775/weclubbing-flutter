@@ -17,11 +17,11 @@ export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.d
 class IMChatSettingPageProps {
   /// 构造
   IMChatSettingPageProps({
-    required this.id,
+    required this.groupId,
   });
 
   /// 会话id
-  final String id;
+  final String groupId;
 }
 
 @GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatSettingBinding)
@@ -144,12 +144,11 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
           text: list[i].nickName,
           onPress: () {
             // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
-            Get.toNamed<dynamic>(IMPageKeys.iMChatSelectedMerchants);
             Get.toNamed<void>(
               IMPageKeys.iMChatSelectedMerchants,
-              // arguments: IMChatSelectedMerchantsProps(
-              //   id: _props.id,
-              // ),
+              arguments: IMChatSelectedMerchantsProps(
+                groupId: _props.groupId,
+              ),
             );
           },
         ),
