@@ -1,4 +1,3 @@
-
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -23,7 +22,8 @@ class OrderListPay extends StatefulWidget {
   _OrderListPayState createState() => _OrderListPayState();
 }
 
-class _OrderListPayState extends State<OrderListPay>  with AutomaticKeepAliveClientMixin, OrderService {
+class _OrderListPayState extends State<OrderListPay>
+    with AutomaticKeepAliveClientMixin, OrderService {
   ///
   final payGoodSListController = DSListController<OrderInfoEntity>();
 
@@ -35,7 +35,8 @@ class _OrderListPayState extends State<OrderListPay>  with AutomaticKeepAliveCli
       String? status;
       String? statusCode;
 
-      final result = await getAllOrderList("$index", '', statuses, status, statusCode);
+      final result =
+          await getAllOrderList("$index", '', statuses, status, statusCode);
 
       return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
     } catch (error, stackTrace) {
@@ -55,22 +56,25 @@ class _OrderListPayState extends State<OrderListPay>  with AutomaticKeepAliveCli
     super.build(context);
     return SizeCacheWidget(
         child: DSList<OrderInfoEntity>.list(
-          listController: payGoodSListController,
-          padding: EdgeInsets.symmetric(
-            horizontal: DSCommonStyles.spacingSm,
-            vertical: DSCommonStyles.spacingSm,
-          ),
-          requestNetworkData: (int index) async => getOrderList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-              index: index,
-              child: DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-                      parameters: {'code': item.code});
-                },
-                child: OrderItem(order: item, listController: payGoodSListController),
-              )),
-        ));
+      listController: payGoodSListController,
+      padding: EdgeInsets.symmetric(
+        horizontal: DSCommonStyles.spacingSm,
+        vertical: DSCommonStyles.spacingSm,
+      ),
+      requestNetworkData: (int index) async => getOrderList(index),
+      itemBuilder: (item, index) => FrameSeparateWidget(
+          index: index,
+          child: DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+                'code': item.code,
+                'callback': payGoodSListController
+              });
+            },
+            child:
+                OrderItem(order: item, listController: payGoodSListController),
+          )),
+    ));
   }
 
   @override

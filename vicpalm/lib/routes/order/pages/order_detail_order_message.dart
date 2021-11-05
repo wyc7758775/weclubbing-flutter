@@ -35,7 +35,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            height: 55,
+            height: 45,
             decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),

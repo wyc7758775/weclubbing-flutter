@@ -23,7 +23,6 @@ class OrderListAll extends StatefulWidget {
 
 class _OrderListAllState extends State<OrderListAll>
     with AutomaticKeepAliveClientMixin, OrderService {
-
   ///
   final allGoodsListController = DSListController<OrderInfoEntity>();
 
@@ -66,10 +65,13 @@ class _OrderListAllState extends State<OrderListAll>
           index: index,
           child: DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-                  parameters: {'code': item.code});
+              Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+                'code': item.code,
+                'callback': allGoodsListController
+              });
             },
-            child: OrderItem(order: item, listController: allGoodsListController),
+            child:
+                OrderItem(order: item, listController: allGoodsListController),
           )),
     ));
   }

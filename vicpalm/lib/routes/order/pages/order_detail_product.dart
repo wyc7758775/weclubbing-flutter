@@ -200,14 +200,26 @@ class OrderDetailProduct extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(bottom: BorderSide(color: DSColors.color_F8)),
           ),
-          height: 105,
+          // height: 105,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _buildRow('商品总价', totalPrice),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
               _buildRow('商品运费', carriage, carriage == '免邮'),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
               _buildRow('分享优惠', discountsCoupons),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
               _buildRow('使用券', vipCoupons),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
               _buildRow('预充值抵扣', balance),
             ],
           ),
