@@ -252,6 +252,7 @@ class DSRefresher extends StatefulWidget {
   }
 }
 
+///
 class DSRefresherState extends State<DSRefresher> {
   // Physics
   late ScrollPhysics _physics;
@@ -374,16 +375,17 @@ class DSRefresherState extends State<DSRefresher> {
   void _createPhysics() {
     _bouncingNotifier.value = DSRefresherBouncingSettings(
       top: widget.onRefresh == null
-          ? widget.header == null
+          ? (widget.header == null
               ? widget.topBouncing
-              : widget.header!.overScroll ||
-                  !widget.header!.enableInfiniteRefresh
-          : _header.overScroll || !_header.enableInfiniteRefresh,
+              : (widget.header!.overScroll ||
+                  !widget.header!.enableInfiniteRefresh))
+          : (_header.overScroll || !_header.enableInfiniteRefresh),
       bottom: widget.onLoad == null
-          ? widget.footer == null
+          ? (widget.footer == null
               ? widget.bottomBouncing
-              : widget.footer!.overScroll || !widget.footer!.enableInfiniteLoad
-          : _footer.overScroll || !_footer.enableInfiniteLoad,
+              : (widget.footer!.overScroll ||
+                  !widget.footer!.enableInfiniteLoad))
+          : (_footer.overScroll || !_footer.enableInfiniteLoad),
     );
     _physics = widget.physics ??
         DSRefresherPhysics(
@@ -393,7 +395,7 @@ class DSRefresherState extends State<DSRefresher> {
         );
   }
 
-  // 触发刷新
+  /// 触发刷新
   void callRefresh({Duration duration = const Duration(milliseconds: 400)}) {
     assert(duration.inMilliseconds > 100,
         "duration must be greater than 100 milliseconds");
@@ -414,7 +416,7 @@ class DSRefresherState extends State<DSRefresher> {
     });
   }
 
-  // 触发加载
+  /// 触发加载
   void callLoad({Duration duration = const Duration(milliseconds: 400)}) {
     assert(duration.inMilliseconds > 100,
         "duration must be greater than 100 milliseconds");
@@ -481,7 +483,9 @@ class DSRefresherState extends State<DSRefresher> {
       if (header != null && slivers != null) {
         slivers.insert(widget.headerIndex, header);
       }
-      if (footer != null && slivers != null) slivers.add(footer);
+      if (footer != null && slivers != null) {
+        slivers.add(footer);
+      }
     }
     // 构建列表组件
     Widget listBody;

@@ -57,6 +57,7 @@ class _HomeTabRecommendProductListState
         listController: _listController,
         primary: true,
         refreshable: false,
+        frameRendering: true,
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,

@@ -6,9 +6,12 @@ import 'package:com_weclubbing_vicpalm/routes/im/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/services_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchants_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 
 /// 数据层服务
 mixin IMService {
@@ -28,6 +31,30 @@ mixin IMService {
           GetSelfImInfoData())
       .obs;
 
+  /// 清除im账号
+  void clearIMAuth() {
+    // 更新
+    _imAuth(GetImAuthData());
+    // 缓存本地
+    ApiClientResult<GetImAuthData>(data: GetImAuthData())
+        .toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+  }
+
+  /// 清除im详情
+  void clearSelfIMInfo() {
+    // 更新
+    _selfIMInfo(GetSelfImInfoData());
+    // 缓存本地
+    ApiClientResult<GetSelfImInfoData>(data: GetSelfImInfoData())
+        .toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+  }
+
+  /// 清除im信息
+  void clearIMAuthAndInfo() {
+    clearIMAuth();
+    clearSelfIMInfo();
+  }
+
   /// 获取登陆 im sdk 的账号密码
   Future<bool> getIMAuthService() async {
     if (_userId != null) {
@@ -39,6 +66,7 @@ mixin IMService {
           _imAuth(_result.data);
           // 缓存本地
           _result.toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+          return true;
         }
       } catch (error, stackTrace) {
         Logger().debug(
@@ -48,6 +76,7 @@ mixin IMService {
         );
       }
     }
+    clearIMAuth();
     return false;
   }
 
@@ -62,6 +91,7 @@ mixin IMService {
           _selfIMInfo(_result.data);
           // 缓存本地
           _result.toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+          return true;
         }
       } catch (error, stackTrace) {
         Logger().debug(
@@ -71,6 +101,7 @@ mixin IMService {
         );
       }
     }
+    clearSelfIMInfo();
     return false;
   }
 
@@ -86,6 +117,96 @@ mixin IMService {
       e.printError();
     }
     return groupList;
+  }
+
+  /// 获取群成员信息列表
+  Future<EMCursorResult<EMUserInfo>> requestGroupMembers(
+    String groupId, {
+    int pageSize = 200,
+    String cursor = '',
+  }) async {
+    EMCursorResult<String>? _result;
+    try {
+      _result = await EMGroupManager().fetchGroupMembers(
+        groupId,
+        pageSize: pageSize,
+        cursor: cursor,
+      );
+      if (_result.list != null && _result.list!.isNotEmpty) {
+        final _result2 =
+            await EMUserInfoManager().fetchUserInfoByUserId(_result.list!);
+        return EMCursorResult<EMUserInfo>(
+          list: _result2,
+          cursor: _result.cursor,
+        );
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'requestGroupMembers',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return EMCursorResult<EMUserInfo>(
+      list: const [],
+      cursor: _result?.cursor ?? '',
+    );
+  }
+
+  /// 企业名片关联列表（添加群成员时用）
+  /// groupId 群ID index当前页 limit条数 merchantCode商家code userId群主的userID
+  /// condition 查询条件('all':全部; 'never':从未进入任意企业群; 'current':未进当前群)
+  Future<GetImMemberClerkInfoEntityData?> getMultipleGroupsClerkData(
+    int index,
+    int limit,
+    String groupId,
+    String merchantCode,
+    String userId,
+    String condition,
+  ) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<GetImMemberClerkInfoEntityData>(
+              path: IMServicesKeys.imGroupsClerkList,
+              query: <String, dynamic>{
+            'index': index,
+            "limit": limit,
+            "groupId": groupId,
+            "merchantCode": merchantCode,
+            "userId": userId,
+            "condition": condition,
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return null;
+  }
+
+  /// 群分店企业列表
+  Future<List<GetImSelectedMerchantsEntity>> getImSelectedMerchantsList(
+      String merchantCode,
+      {int hidden = 1,
+      bool checkMerchantType = false}) async {
+    // final List<GetImSelectedMerchantsEntity> merchantsList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetImSelectedMerchantsEntity>>(
+              path: IMServicesKeys.imbranchNotAll,
+              query: <String, dynamic>{
+            'merchantCode': merchantCode,
+            "hidden": hidden,
+            "checkMerchantType": checkMerchantType,
+          });
+      if (_result.isDataValid) {
+        return _result.data ?? [];
+      }
+    } catch (e) {
+      e.printError();
+    }
+    return <GetImSelectedMerchantsEntity>[];
   }
 }
 
