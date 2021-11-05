@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 页面组件
 class PageWidget extends StatelessWidget {
@@ -174,7 +175,13 @@ class PageWidget extends StatelessWidget {
                 .merge(titleStyle),
           ),
       leadingWidth: leadingWidth,
-      leading: leading ?? const Icon(Icons.arrow_back_ios),
+      leading: leading ??
+          DSTouchable(
+              onPress: willPop,
+              child: Icon(
+                Icons.arrow_back_ios,
+                color: DSColors.black3,
+              )),
       iconTheme: IconThemeData(color: leadingColor),
       actions: temp,
     );

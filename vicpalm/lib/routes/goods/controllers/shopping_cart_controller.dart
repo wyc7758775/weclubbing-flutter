@@ -88,7 +88,6 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///刷新购物车列表
   Future<void> shoppingCartDataList() async {
     _dataList.clear();
-    cartList.clear();
 
     ///初始化购物车
     if (_userController.userInfo.id != '') {
