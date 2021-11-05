@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
@@ -385,6 +386,39 @@ class PayController extends GetxController with PayService {
     } else if (internalType == BuyType.gift) {
     } else if (internalType == BuyType.agentLevel) {
     } else if (internalType == BuyType.memberRecharge) {
+
+      final temp = internalModel as MemberRechargeRequest;
+      temp.frpCode = selectPay;
+
+      /// 判断支付通道是否存在
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+      /// 判断支付通道是否存在
+      assert(temp.merchantCode != null && temp.merchantCode!.isNotEmpty);
+      /// 判断支付通道是否存在
+      assert(temp.channel != null && temp.channel!.isNotEmpty);
+      /// 判断支付通道是否存在
+      assert(temp.amount != null);
+      /// 判断支付通道是否存在
+      // assert(temp.couponCode != null && temp.couponCode!.isNotEmpty);
+      /// 判断支付通道是否存在
+      // assert(temp.bankCard != null && temp.bankCard!.isNotEmpty);
+
+
+      if ((temp.frpCode ?? "").isEmpty) {
+        DSToast.show(text: "frpCode为空, 暂无可用支付通道");
+        return;
+      }
+
+      memberRechargePay(
+        model: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
+
+
+
     } else if (internalType == BuyType.redEnvelope) {}
 
     // if (selectType == "third") {
