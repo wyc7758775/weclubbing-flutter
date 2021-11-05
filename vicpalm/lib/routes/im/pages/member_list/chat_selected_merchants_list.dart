@@ -40,7 +40,6 @@ class IMChatSelectedMerchantsPage extends GetView<IMChatSettingController> {
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '选择一个企业',
-        showLeading: false,
       ),
       body: _getContent(context),
     );

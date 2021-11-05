@@ -26,8 +26,10 @@ class IMChatMemberController extends GetxController with IMService {
   /// 添加群成员的列表
   // final groupsClerks = <GetImMemberClerkInfoEntityDataList>[].obs;
 
-  List<Languages> originList = <Languages>[].obs;
-  List<Languages> dataList = <Languages>[].obs;
+  final originList = <Languages>[].obs;
+  final dataList = <Languages>[].obs;
+
+  final selectCount = 0.obs;
 
   /// 初始化
   Future<void> init() async {
@@ -80,7 +82,7 @@ class IMChatMemberController extends GetxController with IMService {
 
   void loadGroupsClerkData(
       List<GetImMemberClerkInfoEntityDataList> groupsClerks) async {
-    originList = groupsClerks.map((v) {
+    originList.assignAll(groupsClerks.map((v) {
       Languages model = Languages.fromJson(v.toJson());
       final String tag = PinyinHelper.getFirstWordPinyin(model.name)
           .substring(0, 1)
@@ -96,7 +98,7 @@ class IMChatMemberController extends GetxController with IMService {
         model.tagIndex = "#";
       }
       return model;
-    }).toList();
+    }).toList());
 
     _handleList(originList);
   }

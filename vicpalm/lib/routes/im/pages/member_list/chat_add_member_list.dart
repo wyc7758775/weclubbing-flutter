@@ -242,8 +242,8 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
               const SizedBox(
                 width: 12,
               ),
-              DSText(
-                data: '全选',
+              Text(
+                '全选',
                 style: TextStyle(color: DSColors.black, fontSize: 14),
                 textAlign: TextAlign.left,
               ),
@@ -280,17 +280,24 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
     );
   }
 
-  void _sureAdd() {}
+  void _sureAdd() {
+    final _isSelectAll = _memberController.selectCount.value !=
+        _memberController.dataList.length;
+    for (var e in _memberController.dataList) {
+      e.selected = _isSelectAll;
+    }
+    _memberController
+        .selectCount(_isSelectAll ? _memberController.dataList.length : 0);
+    _memberController.dataList.refresh();
+  }
 
   void _handlePress(Languages item, int index) {
     if (item.id != null) {
-      // Get.toNamed<void>(
-      //   IMPageKeys.imChatDetail,
-      //   arguments: IMChatDetailPageProps(
-      //     id: item.groupId!,
-      //     type: EMConversationType.GroupChat,
-      //   ),
-      // );
+      item.selected = !item.selected;
+      _memberController.dataList[index] = item;
+      _memberController.dataList.refresh();
+      _memberController.selectCount(
+          _memberController.selectCount.value + (item.selected ? 1 : -1));
     }
   }
 }

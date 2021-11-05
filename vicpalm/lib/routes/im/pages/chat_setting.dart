@@ -156,7 +156,9 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
     }
     return DSGrid(
       columnNum: 5,
-      children: _slivers,
+      children: [
+        ..._slivers,
+      ],
     );
   }
 
