@@ -115,7 +115,7 @@ class VideoPlazaListItem extends StatelessWidget {
                         margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
                         height: 20,
                         child: Text(
-                          "${item.merchantName}",
+                          item.merchantName ?? "",
                           style: const TextStyle(
                               color: Colors.white,
                               overflow: TextOverflow.ellipsis),
@@ -123,16 +123,22 @@ class VideoPlazaListItem extends StatelessWidget {
                       )),
                       TextButton(
                         onPressed: () {
-                          if (item.collect == 0) {
-                            if (item.merchantCode != null) {
+                          switch (item.collect) {
+                            case 0:
                               _VideoPlazaController.addCollection(
                                   item.merchantCode!, CollectionType.company);
                               DSToast.show(text: '收藏成功');
-                            }
-                            isLike(1);
-                            item.collect = 1;
+                              isLike(1);
+                              item.collect = 1;
+
+                              break;
+                            case 1:
+                              DSToast.show(text: '您已取消收藏');
+                              _VideoPlazaController.cancelCollection(
+                                  item.merchantCode!, CollectionType.company);
+                              isLike(0);
+                              item.collect = 0;
                           }
-                          DSToast.show(text: '您已收藏');
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 5),
@@ -277,7 +283,7 @@ class VideoPlazaListItem extends StatelessWidget {
                                               height: 22,
                                               width: 140,
                                               child: Text(
-                                                "${item.title}",
+                                                item.title ?? "",
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: const TextStyle(
@@ -293,7 +299,7 @@ class VideoPlazaListItem extends StatelessWidget {
                                         child: Row(
                                           children: [
                                             Text(
-                                              "￥${item.playVolume}",
+                                              "￥${item.playVolume ?? ""}",
                                               style: const TextStyle(
                                                 color: Colors.red,
                                               ),
@@ -343,7 +349,7 @@ class VideoPlazaListItem extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                "${item.description}",
+                                item.description ?? "",
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 16,
@@ -355,39 +361,12 @@ class VideoPlazaListItem extends StatelessWidget {
                           ],
                         ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
             ),
           ),
-
-          // Positioned(
-          //   bottom: 20,
-          //   left: 15,
-          //   child: SafeArea(
-          //     left: true,
-          //     top: true,
-          //     right: true,
-          //     bottom: true,
-          //     child: Text(
-          //       "${item.title}",
-          //       style: const TextStyle(color: Colors.white, fontSize: 16),
-          //     ),
-          //   ),
-          // ),
-
-          // Positioned(
-          //   bottom: 20,
-          //   left: 10,
-          //   child: SafeArea(
-          //     bottom: true,
-          //     child: Text(
-          //       "${item.title}",
-          //       style: const TextStyle(color: Colors.white, fontSize: 16),
-          //     ),
-          //   ),
-          // ),
         ],
       ),
     );
@@ -395,7 +374,7 @@ class VideoPlazaListItem extends StatelessWidget {
 }
 
 ///关注
-Widget Attention(int a) {
+Widget? Attention(int a) {
   if (a == 0) {
     return const Text(
       "关注",
@@ -405,7 +384,8 @@ Widget Attention(int a) {
         // fontWeight: FontWeight.w400,
       ),
     );
-  } else {
+  }
+  if (a == 1) {
     return const Text(
       "已关注",
       style: TextStyle(
@@ -414,7 +394,8 @@ Widget Attention(int a) {
         // fontWeight: FontWeight.w400,
       ),
     );
-  }
+  } else
+    return null;
 }
 
 /// 商品类型
