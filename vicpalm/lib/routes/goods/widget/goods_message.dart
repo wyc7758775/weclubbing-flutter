@@ -1,4 +1,6 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -21,9 +23,14 @@ class GoodsMessage extends StatelessWidget {
   /// 是否已分享
   final isShare = false.obs;
 
+  /// 定位数据
+  final locationInfo = <String, Object>{}.obs;
+
   @override
   Widget build(BuildContext context) {
     checkShared();
+
+    getLocation();
 
     /// 商品名称
     final _title = goods.title ?? "";
@@ -108,12 +115,20 @@ class GoodsMessage extends StatelessWidget {
         ? "购买前先分享，购买享受￥${(goods.discountPrice ?? 0) / 100}优惠"
         : "";
 
+    /// 核销时间
+    String finishTime = "";
+
     /// 标签
     String _addressTypeStr = "";
     if (goods.product?.typeCode != null) {
       switch (goods.product?.typeCode) {
         case "service":
           _addressTypeStr = "到店商品";
+          if (goods.product?.autoFinishTime != null) {
+            var temp = DateTime.now()
+                .add(Duration(days: goods.product!.autoFinishTime!));
+            finishTime = "需在${temp.format(format: "MM-dd HH:mm")}钱核销使用";
+          }
           break;
         case "logistics":
           _addressTypeStr = "物流商品";
@@ -374,21 +389,22 @@ class GoodsMessage extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Text(
-                    "需在12月30日23:59前核销使用",
-                    style: TextStyle(color: DSColors.black6, fontSize: 13),
-                  ),
-                  Expanded(child: Container()),
-                  Icon(Icons.help_outline, size: 14, color: DSColors.black6),
-                  const SizedBox(width: 2),
-                  Text(
-                    "核销期限说明",
-                    style: TextStyle(color: DSColors.black6, fontSize: 13),
-                  ),
-                ],
-              ),
+              if (finishTime.isNotEmpty)
+                Row(
+                  children: [
+                    Text(
+                      finishTime,
+                      style: TextStyle(color: DSColors.black6, fontSize: 13),
+                    ),
+                    Expanded(child: Container()),
+                    Icon(Icons.help_outline, size: 14, color: DSColors.black6),
+                    const SizedBox(width: 2),
+                    Text(
+                      "核销期限说明",
+                      style: TextStyle(color: DSColors.black6, fontSize: 13),
+                    ),
+                  ],
+                ),
             ],
           ),
         ),
@@ -417,8 +433,22 @@ class GoodsMessage extends StatelessWidget {
                       "导航",
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
                     ),
-                    Text("距离你2.5km",
-                        style: TextStyle(color: DSColors.black6, fontSize: 14))
+                    Obx(() {
+                      String distance = "";
+
+                      if (((locationInfo["lat"] ?? 0.0) as double) > 0 &&
+                          (goods.merchant?.lat ?? 0) > 0 &&
+                          (goods.merchant?.lng ?? 0) > 0) {
+                        distance =
+                            "距离你${Commons.getDistance(lat1: locationInfo["lat"] as double, lng1: locationInfo["lng"] as double, lat2: goods.merchant!.lat!, lng2: goods.merchant!.lng!)}";
+                      }
+
+                      return distance.isNotEmpty
+                          ? Text("",
+                              style: TextStyle(
+                                  color: DSColors.black6, fontSize: 14))
+                          : Container();
+                    })
                   ],
                 ),
               ),
@@ -480,5 +510,22 @@ class GoodsMessage extends StatelessWidget {
         isShare(true);
       }
     });
+  }
+
+  /// 获取定位
+  void getLocation() {
+    if (LocationManager.locationInfo["city"] != null) {
+      locationInfo(LocationManager.locationInfo);
+    }
+
+    LocationManager().getLocation(
+        isOnce: true,
+        success: (value) {
+          if (value["lat"] != null &&
+              value["lng"] != null &&
+              value["city"] != null) {
+            locationInfo(value);
+          }
+        });
   }
 }

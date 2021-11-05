@@ -468,9 +468,11 @@ class _CollectionItemState extends State<CollectionItem> {
                                             width: 4,
                                           ),
                                           Text(
-                                            getDistance(
-                                                widget.itemInfo.info?.lat,
-                                                widget.itemInfo.info?.lng),
+                                            Commons.getLocationDistance(
+                                                lat: widget.itemInfo.info?.lat,
+                                                lng:
+                                                    widget.itemInfo.info?.lng ??
+                                                        0),
                                             style: TextStyle(
                                                 fontSize: 14,
                                                 color: DSColors.black6),
@@ -856,32 +858,5 @@ class _CollectionItemState extends State<CollectionItem> {
         ],
       ),
     );
-  }
-
-  String getDistance(double? lat1, double? lng1) {
-    /// 单位：米
-    /// def ：地球半径
-
-    if (LocationManager.locationInfo["city"] == null ||
-        (lat1 ?? 0) <= 0 ||
-        (lng1 ?? 0) <= 0) {
-      return "未获取到定位";
-    }
-
-    double lat2 = LocationManager.locationInfo["lat"] as double;
-    double lng2 = LocationManager.locationInfo["lng"] as double;
-    double def = 6378137.0;
-    double radLat1 = _rad(lat1!);
-    double radLat2 = _rad(lat2);
-    double a = radLat1 - radLat2;
-    double b = _rad(lng1!) - _rad(lng2);
-    double s = 2 *
-        asin(sqrt(pow(sin(a / 2), 2) +
-            cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
-    return (s * def).roundToDouble().toString() + "m";
-  }
-
-  double _rad(double d) {
-    return d * pi / 180.0;
   }
 }
