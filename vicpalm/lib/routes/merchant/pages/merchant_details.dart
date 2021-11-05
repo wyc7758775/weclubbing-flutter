@@ -240,27 +240,29 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     }
 
     /// 项目列表
-    final projectList =
-        await estateController.getEstates(storeCode: merchantCode);
-    if ((projectList.xList ?? []).isNotEmpty) {
-      helper.estateList(projectList.xList!);
-      helper.changeProjectIndex(0);
-    }
+    estateController.getEstates(storeCode: merchantCode).then((projectList) {
+      if ((projectList.xList ?? []).isNotEmpty) {
+        helper.estateList(projectList.xList!);
+        helper.changeProjectIndex(0);
+      }
+    });
 
     /// 是否显示签到
-    final sign =
-        await controller.getMerchantServiceIsVip(merchantCode: merchantCode);
-
-    showSign(sign);
+    controller
+        .getMerchantServiceIsVip(merchantCode: merchantCode)
+        .then((bool value) {
+      showSign(value);
+    });
 
     /// 是否已签到
-    final signs =
-        await controller.checkSignInStatus(merchantCode: merchantCode);
-    isSign(signs);
+    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
+      isSign(value);
+    });
 
     /// 旗下精英数
-    final elites = await controller.getMerchantElitesCount();
-    countParent(elites);
+    controller.getMerchantElitesCount().then((value) {
+      countParent(value);
+    });
 
     getNewsDataList();
   }

@@ -36,6 +36,8 @@ class _BrowseRecordsState extends State<BrowseRecords>
   ///
   final _controller = Get.find<BrowseRecordsController>();
 
+  final listController = DSListController<BrowseRecordsResponseList>();
+
   @override
   void initState() {
     super.initState();
@@ -87,11 +89,13 @@ class _BrowseRecordsState extends State<BrowseRecords>
                   titleText: "提示",
                   messageText: "确定清空所有足迹吗",
                   onConfirm: () {
-                    _controller.clearUserBrowseRecord();
+                    _controller.clearUserBrowseRecord().then((value) {
+                      listController.callRefresh();
+                    });
                   });
             },
-            child: DSText(
-              data: "一键清空",
+            child: Text(
+              "一键清空",
               style: TextStyle(fontSize: 16, color: DSColors.primaryColor),
             ))
       ],
@@ -236,6 +240,7 @@ class _BrowseRecordsState extends State<BrowseRecords>
 
   Widget getListView(int index) {
     return DSList<BrowseRecordsResponseList>.waterfallFlow(
+        listController: listController,
         requestNetworkData: (int page) async {
           final result = await _controller.getBrowseRecord(
               _controller.tabList[index].code, page.toString());

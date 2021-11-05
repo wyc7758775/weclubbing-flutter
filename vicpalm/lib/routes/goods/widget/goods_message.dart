@@ -83,13 +83,13 @@ class GoodsMessage extends StatelessWidget {
     final String _price = (minPrice / 100).toDouble().toString();
 
     /// 原价
-    // final String _originalPrice = (goods.product?.skus ?? []).length == 1
-    //     ? ""
-    //     : (minPrice == maxPrice)
-    //         ? ""
-    //         : maxPrice.toString();
+    final String _originalPrice = (goods.product?.skus ?? []).length == 1
+        ? ""
+        : (minPrice == maxPrice)
+            ? ""
+            : maxPrice.toString();
 
-    final String _originalPrice = "6000.0";
+    // final String _originalPrice = "6000.0";
 
     damagePrice = minDamagePrice;
 

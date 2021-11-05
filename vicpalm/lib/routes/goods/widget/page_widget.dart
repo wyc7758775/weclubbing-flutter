@@ -26,6 +26,7 @@ class PageWidget extends StatelessWidget {
     this.appBarColor,
     this.drawer,
     this.resizeToAvoidBottomInset,
+    this.isTouchHideInput,
     this.onWillPop,
     this.bottomNavigationBar,
     this.floatingActionButton,
@@ -99,6 +100,9 @@ class PageWidget extends StatelessWidget {
   /// 浮动按钮
   Widget? floatingActionButton;
 
+  /// 是否触碰隐藏软键盘
+  bool? isTouchHideInput;
+
   /// 浮动按钮位置
   FloatingActionButtonLocation? floatingActionButtonLocation;
 
@@ -125,12 +129,11 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onVerticalDragEnd: (details) {
-            FocusScope.of(context).requestFocus(FocusNode());
-          },
-          onPanDown: (details) {
-            FocusScope.of(context).requestFocus(FocusNode());
-          },
+          onPanDown: (isTouchHideInput ?? true)
+              ? (details) {
+                  FocusScope.of(context).requestFocus(FocusNode());
+                }
+              : null,
           child: body,
         ),
         bottomNavigationBar: bottomNavigationBar,
