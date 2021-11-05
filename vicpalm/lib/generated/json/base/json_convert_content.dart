@@ -1708,8 +1708,6 @@ class JsonConvert<T> {
             data as GetTagCodeResponseData, json) as T;
       case GetSelfImInfoData:
         return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
-      case OrderDeleteEntity:
-        return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
       case ParamsEntity:
         return paramsEntityFromJson(data as ParamsEntity, json) as T;
       case SettlementEntity:

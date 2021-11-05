@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
@@ -15,10 +16,13 @@ import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 ///购物车
 @GetXRouteGetPage(
-    name: GoodsPageKeys.shoppingCartPage, binding: TemplateBinding)
+    name: GoodsPageKeys.shoppingCartPage,
+    binding: TemplateBinding,
+    middlewares: [MustSignIn])
 class ShoppingCart extends StatefulWidget {
   ///  构造
   const ShoppingCart({Key? key}) : super(key: key);

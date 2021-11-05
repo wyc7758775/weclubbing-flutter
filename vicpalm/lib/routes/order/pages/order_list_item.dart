@@ -1,19 +1,17 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -213,8 +211,7 @@ class OrderItem extends StatelessWidget {
   /// 价格 件数 总结
   Widget _buildFinalPrice() {
     final OrderInfoItems items = order.items[0];
-    final String subtotal = (items.totalPrice / 100).toDouble().toString();
-    final String total = (order.totalPrice / 100).toDouble().toString();
+    final String total = Util.getPriceInFen2yuan(order.totalPrice.toString());
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
         ? "包邮"
@@ -345,7 +342,29 @@ class OrderItem extends StatelessWidget {
           text: '删除'),
       'pay': const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
-      'cancel': const DSButton(size: DSButtonSize.medium, text: '取消订单'),
+      'cancel': DSButton(
+          onPress: () {
+            DSDialog.show(
+                titleText: '取消该订单',
+                messageText: '取消该订单后不会留存有记录',
+                onConfirm: () async {
+                  final loadingFn = DSToast.show(type: DSToastType.loading);
+                  try {
+                    await _orderController.cancel(order);
+                  } catch (error, stackTrace) {
+                    Logger().debug(
+                      'deleteOrder',
+                      error: error,
+                      stackTrace: stackTrace,
+                    );
+                  } finally {
+                    listController.refresh();
+                    await loadingFn();
+                  }
+                });
+          },
+          size: DSButtonSize.medium,
+          text: '取消订单'),
       'showQr': DSButton(
           onPress: () {
             _orderController.qrShow(couponCode);
@@ -355,9 +374,24 @@ class OrderItem extends StatelessWidget {
           text: '出示券码'),
       'affirmReceipt': DSButton(
           onPress: () async {
-            final loadingFn = DSToast.show(type: DSToastType.loading);
-            await _orderController.receipt(order);
-            await loadingFn();
+            DSDialog.show(
+                titleText: '确认收货',
+                messageText: '确认收货后将会自动完成订单',
+                onConfirm: () async {
+                  final loadingFn = DSToast.show(type: DSToastType.loading);
+                  try {
+                    await _orderController.receipt(order);
+                  } catch (error, stackTrace) {
+                    Logger().debug(
+                      'deleteOrder',
+                      error: error,
+                      stackTrace: stackTrace,
+                    );
+                  } finally {
+                    listController.refresh();
+                    await loadingFn();
+                  }
+                });
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
@@ -398,7 +432,7 @@ class OrderItem extends StatelessWidget {
           Expanded(
               child: Row(
             // crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: tempList,
           )),
         ],

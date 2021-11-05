@@ -123,5 +123,4 @@ mixin OrderService {
           _userController.userInfo.code!, '0', jsonStringA, '01020');
     }
   }
-
 }
