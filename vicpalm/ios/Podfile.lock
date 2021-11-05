@@ -38,6 +38,10 @@ PODS:
     - MJExtension
   - flutter_plugin_record (0.0.1):
     - Flutter
+  - flutter_sound_core (8.4.2)
+  - flutter_sound_lite (8.4.2):
+    - Flutter
+    - flutter_sound_core (= 8.4.2)
   - fluwx (0.0.1):
     - Flutter
     - WechatOpenSDK_Fuck (~> 1.9.2)
@@ -96,6 +100,8 @@ PODS:
     - FMDB (>= 2.7.5)
   - url_launcher (0.0.1):
     - Flutter
+  - video_compress (0.3.0):
+    - Flutter
   - video_player (0.0.1):
     - Flutter
   - video_thumbnail (0.0.1):
@@ -122,6 +128,7 @@ DEPENDENCIES:
   - Flutter (from `Flutter`)
   - flutter_aliplayer (from `.symlinks/plugins/flutter_aliplayer/ios`)
   - flutter_plugin_record (from `.symlinks/plugins/flutter_plugin_record/ios`)
+  - flutter_sound_lite (from `.symlinks/plugins/flutter_sound_lite/ios`)
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
@@ -137,6 +144,7 @@ DEPENDENCIES:
   - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
+  - video_compress (from `.symlinks/plugins/video_compress/ios`)
   - video_player (from `.symlinks/plugins/video_player/ios`)
   - video_thumbnail (from `.symlinks/plugins/video_thumbnail/ios`)
   - wakelock (from `.symlinks/plugins/wakelock/ios`)
@@ -150,6 +158,7 @@ SPEC REPOS:
     - AMapFoundation
     - AMapLocation
     - AMapSearch
+    - flutter_sound_core
     - FMDB
     - HyphenateChat
     - libwebp
@@ -183,6 +192,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/flutter_aliplayer/ios"
   flutter_plugin_record:
     :path: ".symlinks/plugins/flutter_plugin_record/ios"
+  flutter_sound_lite:
+    :path: ".symlinks/plugins/flutter_sound_lite/ios"
   fluwx:
     :path: ".symlinks/plugins/fluwx/ios"
   gallery_saver:
@@ -213,6 +224,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/sqflite/ios"
   url_launcher:
     :path: ".symlinks/plugins/url_launcher/ios"
+  video_compress:
+    :path: ".symlinks/plugins/video_compress/ios"
   video_player:
     :path: ".symlinks/plugins/video_player/ios"
   video_thumbnail:
@@ -240,6 +253,8 @@ SPEC CHECKSUMS:
   Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
   flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
   flutter_plugin_record: 562ded56f3a109d769e72c3ef52ef20d835493d4
+  flutter_sound_core: 55a1665e7ef8cdb95ab9dd06581c746dd9c96e48
+  flutter_sound_lite: dc418fa70c21fd9783ae93925b10041bca2df469
   fluwx: c192ef1ea3617badb813fa1a761ffc5c9c12208a
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
@@ -263,12 +278,13 @@ SPEC CHECKSUMS:
   shared_preferences: 5033afbb22d372e15aff8ff766df9021b845f273
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   url_launcher: b6e016d912f04be9f5bf6e8e82dc599b7ba59649
+  video_compress: fce97e4fb1dfd88175aa07d2ffc8a2f297f87fbe
   video_player: ecd305f42e9044793efd34846e1ce64c31ea6fcb
   video_thumbnail: c4e2a3c539e247d4de13cd545344fd2d26ffafd1
   wakelock: d0fc7c864128eac40eba1617cb5264d9c940b46f
   webview_flutter_wkwebview: 44aa025fbcf6730d808f1e0d86a5af5ac25fa8de
   WechatOpenSDK_Fuck: aa8f4b0af902837e887a1d40c62f06c060c1dc98
 
-PODFILE CHECKSUM: f4870d6ffd536f0f27e7144beb8484e34f67c795
+PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.10.1

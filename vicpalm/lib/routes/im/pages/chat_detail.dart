@@ -11,6 +11,8 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'chat_setting.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 
@@ -19,17 +21,43 @@ class IMChatDetailPageProps {
   /// 构造
   IMChatDetailPageProps({
     required this.id,
+    required this.type,
   });
 
   /// 会话id
   final String id;
+
+  /// 会话类型
+  final EMConversationType type;
 }
 
 double _pointerValue = 0;
 
 /// 聊天详情界面
 @GetXRouteGetPage(name: IMPageKeys.imChatDetail, binding: IMChatDetailBinding)
-class IMChatDetailPage extends GetView<IMChatDetailController> {
+class IMChatDetailPage extends StatefulWidget {
+  /// 构造
+  const IMChatDetailPage({Key? key}) : super(key: key);
+
+  @override
+  _IMChatDetailPageState createState() => _IMChatDetailPageState();
+}
+
+class _IMChatDetailPageState extends State<IMChatDetailPage> {
+  final controller = Get.find<IMChatDetailController>();
+
+  bool _inInit = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ever<bool>(controller.isInit, (value) {
+      setState(() {
+        _inInit = value;
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -84,24 +112,25 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
                       child: Column(
                         children: [
                           Expanded(
-                            child: Obx(
-                              () => controller.conversation.id != null
-                                  ? DSList<EMMessage>.list(
-                                      listController: controller.listController,
-                                      scrollController:
-                                          controller.scrollController,
-                                      reverse: true,
-                                      refreshable: false,
-                                      cacheable: false,
-                                      enableCheckConnect: false,
-                                      frameRenderingPlaceholderBuilder:
-                                          _placeholderBuilder,
-                                      itemBuilder: _itemBuilder,
-                                      requestNetworkData:
-                                          controller.requestMessages,
-                                    )
-                                  : const SizedBox.shrink(),
-                            ),
+                            child: _inInit
+                                ? DSList<EMMessage>.list(
+                                    listController: controller.listController,
+                                    scrollController:
+                                        controller.scrollController,
+                                    cacheExtent: 2000,
+                                    reverse: true,
+                                    refreshable: false,
+                                    frameRendering: true,
+                                    cacheable: false,
+                                    enableCheckConnect: false,
+                                    emptyWidget: const SizedBox.shrink(),
+                                    frameRenderingPlaceholderBuilder:
+                                        _placeholderBuilder,
+                                    itemBuilder: _itemBuilder,
+                                    requestNetworkData:
+                                        controller.requestMessages,
+                                  )
+                                : const SizedBox.shrink(),
                           ),
                           // const IMChatSendWidget(),
                         ],
@@ -120,11 +149,11 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
   }
 
   Widget _actionsSetting() {
+    final _props = Get.arguments as IMChatDetailPageProps;
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(
-          IMPageKeys.imChatSet,
-        );
+        Get.toNamed<dynamic>(IMPageKeys.imChatSet,
+            arguments: IMChatSettingPageProps(id: _props.id));
       },
       child: Icon(
         Icons.more_horiz_sharp,
@@ -139,6 +168,17 @@ class IMChatDetailPage extends GetView<IMChatDetailController> {
   }
 
   Widget _itemBuilder(EMMessage? item, int index) {
-    return IMMessageItem(message: item, index: index);
+    if (item == null) {
+      return const SizedBox.shrink();
+    }
+    return IMMessageItem(
+      message: item,
+      index: index,
+      onRefresh: _setState,
+    );
+  }
+
+  void _setState() {
+    setState(() {});
   }
 }

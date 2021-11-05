@@ -474,6 +474,7 @@ class MerchantHeader extends StatelessWidget {
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
+                              /*
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 2, horizontal: 3),
@@ -486,8 +487,11 @@ class MerchantHeader extends StatelessWidget {
                                   style: TextStyle(fontSize: 8),
                                 ),
                               )
+
+                               */
                             ],
                           ),
+                          const SizedBox(height: 2),
                           Row(
                             children: [
                               Text(
@@ -535,15 +539,11 @@ class MerchantHeader extends StatelessWidget {
                   },
                   child: Row(
                     children: [
-                      Icon(
-                        helper.isFavorites.value
-                            ? Icons.favorite
-                            : Icons.favorite_outline,
-                        color: helper.isFavorites.value
-                            ? DSColors.red
-                            : DSColors.black6,
-                        size: 20,
-                      ),
+                      ImageIcon(const AssetImage("assets/images/icon_like.png"),
+                          size: 20,
+                          color: helper.isFavorites.value
+                              ? DSColors.red
+                              : DSColors.black9),
                       const SizedBox(width: 4),
                       DSText(
                         data: "收藏企业",

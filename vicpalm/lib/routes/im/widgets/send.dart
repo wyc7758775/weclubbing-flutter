@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/widgets/voice.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/widgets/voice_recorder.dart';
 import 'package:com_weclubbing_vicpalm/widgets/special_text/emoji_text.dart';
 import 'package:com_weclubbing_vicpalm/widgets/special_text/special_text_span_builder.dart';
 import 'package:extended_text_field/extended_text_field.dart';
@@ -13,7 +13,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 const _cacheKeyboardHeightKey = 'IM_CACHE_KEYBOARD_HEIGHT_KEY';
-const _defaultDuration = Duration(milliseconds: 250);
+const _defaultDuration = Duration(milliseconds: 150);
 
 /// 聊天详情发送组件
 class IMChatSendWidget extends StatefulWidget {
@@ -31,6 +31,9 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
 
   final _textFieldKey = UniqueKey();
   final _voicedKey = UniqueKey();
+
+  // 延迟加载
+  bool _isInit = false;
 
   // 从缓存获取键盘高度
   double _cacheKeyboardHeight = 0.0.fromCache(_cacheKeyboardHeightKey);
@@ -55,6 +58,14 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
     _chatDetailController.sendState = this;
     _chatDetailController.focusNode.addListener(_handleFocus);
     super.initState();
+    // 延迟加载
+    WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
+      Future<void>.delayed(const Duration(milliseconds: 500)).then((value) {
+        setState(() {
+          _isInit = true;
+        });
+      });
+    });
   }
 
   @override
@@ -176,7 +187,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
               ),
             ),
           ),
-          _getPanel(),
+          if (_isInit) _getPanel(),
         ],
       ),
     );
@@ -222,7 +233,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
         borderRadius: BorderRadius.all(Radius.circular(8)),
       ),
       clipBehavior: Clip.hardEdge,
-      child: IMVoiceWidget(
+      child: IMVoiceRecorder(
         onStartRecord: _handleStartRecord,
         onStopRecord: _handleStopRecord,
         onCancelRecord: _handleCancelRecord,
@@ -335,10 +346,13 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
         minWidth: double.infinity,
         maxHeight: _animationCurrentHeight,
       ),
-      child: const DSGrid(
+      child: DSGrid(
         children: [
-          DSGridItem(text: '照片'),
-          DSGridItem(text: '视频'),
+          DSGridItem(text: '相册', onPress: _pickAndSendAssets),
+          DSGridItem(
+            text: '拍摄',
+            onPress: _pickFromCameraAndSendAsset,
+          ),
         ],
       ),
     );
@@ -574,4 +588,22 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
   }
 
   void _handleCancelRecord() {}
+
+  void _pickAndSendAssets() {
+    DebounceHelper.debounce('im_pick_and_send_assets', () async {
+      final _success = await _chatDetailController.pickAndSendAssets();
+      if (_success) {
+        hidePanel();
+      }
+    });
+  }
+
+  void _pickFromCameraAndSendAsset() {
+    DebounceHelper.debounce('im_pick_from_camera_and_send_asset', () async {
+      final _success = await _chatDetailController.pickFromCameraAndSendAsset();
+      if (_success) {
+        hidePanel();
+      }
+    });
+  }
 }

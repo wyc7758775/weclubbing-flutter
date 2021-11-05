@@ -95,6 +95,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
 
   /// 初始化滚动监听
   void initScrollController() {
+    /*
     scrollController.addListener(() {
       if (detailY == 0) {
         RenderBox renderBox =
@@ -132,7 +133,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
       } else if (_isEnd.value) {
         _currentIndex(2);
       }
-    });
+    });*/
   }
 
   final _attrIndex = 0.obs;

@@ -93,8 +93,6 @@ class UserCollectionController extends GetxController with UserService {
   ///
   Future<MyCollectionResponseEntity> getUserCollectionData(
       int type, int page) async {
-    final List<MyCollectionResponseList> data = [];
-
     String temp = "";
     switch (type) {
       case 1:
@@ -146,28 +144,29 @@ class UserCollectionController extends GetxController with UserService {
   // }
 
   ///批量删除
-  // Future<void> delList() async {
-  //   for (final list in dataList) {
-  //     if (list.isChoose) {
-  //       switch (list.type) {
-  //         case 0:
-  //           await cancelCollection(list.contentCode!, CollectionType.company);
-  //           break;
-  //         case 1:
-  //           await cancelCollection(list.contentCode!, CollectionType.event);
-  //           break;
-  //         case 2:
-  //           await cancelCollection(list.info!.id!, CollectionType.article);
-  //           break;
-  //         case 3:
-  //           await cancelCollection(list.info!.id!, CollectionType.news);
-  //           break;
-  //       }
-  //     }
-  //   }
-  //   DSToast.show(text: '删除成功');
-  //   getCollectionList();
-  // }
+  Future<void> delList() async {
+    for (final list in dataList) {
+      if (list.isChoose) {
+        switch (list.type) {
+          case 0:
+            await cancelCollection(list.contentCode!, CollectionType.company);
+            break;
+          case 1:
+            await cancelCollection(list.contentCode!, CollectionType.event);
+            break;
+          case 2:
+            await cancelCollection(list.info!.id!, CollectionType.article);
+            break;
+          case 3:
+            await cancelCollection(list.info!.id!, CollectionType.news);
+            break;
+        }
+      }
+    }
+    DSToast.show(text: '删除成功');
+    _isManager(false);
+    listController.callRefresh();
+  }
 
   ///tab改变
   // Future<void> tabChange(int index) async {
@@ -180,31 +179,27 @@ class UserCollectionController extends GetxController with UserService {
   // }
 
   ///删除收藏
-  Future<void> deleteCollection(int index) async {
+  Future<void> deleteCollection(MyCollectionResponseList item) async {
     bool flag = false;
-    switch (_dataList[index].type) {
+    switch (item.type) {
       case 0:
-        flag = await cancelCollection(
-            _dataList[index].contentCode!, CollectionType.company);
+        flag =
+            await cancelCollection(item.contentCode!, CollectionType.company);
         break;
       case 1:
-        flag = await cancelCollection(
-            _dataList[index].contentCode!, CollectionType.event);
+        flag = await cancelCollection(item.contentCode!, CollectionType.event);
         break;
       case 2:
-        flag = await cancelCollection(
-            _dataList[index].info!.id!, CollectionType.article);
+        flag = await cancelCollection(item.info!.id!, CollectionType.article);
         break;
       case 3:
-        flag = await cancelCollection(
-            _dataList[index].info!.id!, CollectionType.news);
+        flag = await cancelCollection(item.info!.id!, CollectionType.news);
         break;
     }
     if (flag) {
-      DSToast.show(text: '删除成功');
-      //删除成功读一次列表
+      _isManager(false);
       listController.callRefresh();
-      // getCollectionList();
+      DSToast.show(text: '删除成功');
     }
   }
 }

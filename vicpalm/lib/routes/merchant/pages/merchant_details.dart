@@ -240,27 +240,29 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     }
 
     /// 项目列表
-    final projectList =
-        await estateController.getEstates(storeCode: merchantCode);
-    if ((projectList.xList ?? []).isNotEmpty) {
-      helper.estateList(projectList.xList!);
-      helper.changeProjectIndex(0);
-    }
+    estateController.getEstates(storeCode: merchantCode).then((projectList) {
+      if ((projectList.xList ?? []).isNotEmpty) {
+        helper.estateList(projectList.xList!);
+        helper.changeProjectIndex(0);
+      }
+    });
 
     /// 是否显示签到
-    final sign =
-        await controller.getMerchantServiceIsVip(merchantCode: merchantCode);
-
-    showSign(sign);
+    controller
+        .getMerchantServiceIsVip(merchantCode: merchantCode)
+        .then((bool value) {
+      showSign(value);
+    });
 
     /// 是否已签到
-    final signs =
-        await controller.checkSignInStatus(merchantCode: merchantCode);
-    isSign(signs);
+    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
+      isSign(value);
+    });
 
     /// 旗下精英数
-    final elites = await controller.getMerchantElitesCount();
-    countParent(elites);
+    controller.getMerchantElitesCount().then((value) {
+      countParent(value);
+    });
 
     getNewsDataList();
   }
@@ -572,16 +574,17 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                       showGoodsList(false);
                     },
                     child: Container(
-                      height: 40,
+                      height: 32,
                       decoration: BoxDecoration(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(20)),
-                          color: DSColors.white),
+                        border: Border.all(color: DSColors.primaryColor),
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(20)),
+                      ),
                       child: Center(
-                        child: DSText(
-                          data: "点击查看企业动态",
+                        child: Text(
+                          "点击查看企业动态",
                           style: TextStyle(
-                              color: DSColors.primaryColor, fontSize: 18),
+                              color: DSColors.primaryColor, fontSize: 15),
                         ),
                       ),
                     ),
@@ -767,60 +770,66 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       }
 
       return Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(10), topRight: Radius.circular(10)),
           color: DSColors.white,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: titleList.asMap().keys.map((index) {
-            bool isCheck = false;
-            if (titleList[index]["tag"].toString() == "product" &&
-                showGoodsList.value) {
-              isCheck = true;
-            }
-            if (titleList[index]["tag"].toString() == "news" &&
-                showNewsList.value) {
-              isCheck = true;
-            }
-            return DSTouchable(
-              onPress: () {
-                if (titleList[index]["tag"].toString() == "product") {
-                  showGoodsList(true);
-                  showNewsList(false);
-                } else {
-                  showGoodsList(false);
-                  showNewsList(true);
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: titleList.asMap().keys.map((index) {
+                bool isCheck = false;
+                if (titleList[index]["tag"].toString() == "product" &&
+                    showGoodsList.value) {
+                  isCheck = true;
                 }
-              },
-              child: Column(
-                children: [
-                  DSText(
-                    data: titleList[index]["title"].toString(),
-                    style: TextStyle(
-                        fontSize: 18,
-                        color:
-                            isCheck ? DSColors.primaryColor : DSColors.black6,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  if (isCheck)
-                    Container(
-                      height: 4,
-                      width: 15,
-                      margin: const EdgeInsets.only(top: 2),
-                      decoration: BoxDecoration(
-                        color: DSColors.primaryColor,
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(2)),
+                if (titleList[index]["tag"].toString() == "news" &&
+                    showNewsList.value) {
+                  isCheck = true;
+                }
+                return DSTouchable(
+                  onPress: () {
+                    if (titleList[index]["tag"].toString() == "product") {
+                      showGoodsList(true);
+                      showNewsList(false);
+                    } else {
+                      showGoodsList(false);
+                      showNewsList(true);
+                    }
+                  },
+                  child: Column(
+                    children: [
+                      Text(
+                        titleList[index]["title"].toString(),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color:
+                              isCheck ? DSColors.primaryColor : DSColors.black6,
+                        ),
                       ),
-                    )
-                ],
-              ),
-            );
-          }).toList(),
+                      if (isCheck)
+                        Container(
+                          height: 3,
+                          width: 28,
+                          margin: const EdgeInsets.only(top: 2),
+                          decoration: BoxDecoration(
+                            color: DSColors.primaryColor,
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(2)),
+                          ),
+                        )
+                    ],
+                  ),
+                );
+              }).toList(),
+            )
+          ],
         ),
       );
     });

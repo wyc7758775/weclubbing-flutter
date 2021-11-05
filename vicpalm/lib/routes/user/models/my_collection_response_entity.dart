@@ -53,6 +53,9 @@ class MyCollectionResponseList with JsonConvert<MyCollectionResponseList> {
   ///是否选中
   bool isChoose = false;
 
+  /// 是否展示遮罩
+  bool showMask = false;
+
   // dynamic? id;
   ///code
   String? code;

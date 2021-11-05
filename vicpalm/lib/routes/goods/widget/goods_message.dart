@@ -1,6 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -20,9 +23,14 @@ class GoodsMessage extends StatelessWidget {
   /// 是否已分享
   final isShare = false.obs;
 
+  /// 定位数据
+  final locationInfo = <String, Object>{}.obs;
+
   @override
   Widget build(BuildContext context) {
     checkShared();
+
+    getLocation();
 
     /// 商品名称
     final _title = goods.title ?? "";
@@ -88,6 +96,8 @@ class GoodsMessage extends StatelessWidget {
             ? ""
             : maxPrice.toString();
 
+    // final String _originalPrice = "6000.0";
+
     damagePrice = minDamagePrice;
 
     if (goods.product?.typeCode == "deposit" &&
@@ -105,12 +115,20 @@ class GoodsMessage extends StatelessWidget {
         ? "购买前先分享，购买享受￥${(goods.discountPrice ?? 0) / 100}优惠"
         : "";
 
+    /// 核销时间
+    String finishTime = "";
+
     /// 标签
     String _addressTypeStr = "";
     if (goods.product?.typeCode != null) {
       switch (goods.product?.typeCode) {
         case "service":
           _addressTypeStr = "到店商品";
+          if (goods.product?.autoFinishTime != null) {
+            var temp = DateTime.now()
+                .add(Duration(days: goods.product!.autoFinishTime!));
+            finishTime = "需在${temp.format(format: "MM-dd HH:mm")}钱核销使用";
+          }
           break;
         case "logistics":
           _addressTypeStr = "物流商品";
@@ -132,95 +150,128 @@ class GoodsMessage extends StatelessWidget {
       }
     }
 
-    return Container(
-      padding: const EdgeInsets.all(12),
-      color: DSColors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          color: DSColors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                "￥",
-                style: TextStyle(
-                  color: DSColors.color_FF3B30,
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                _price,
-                style: TextStyle(
-                  color: DSColors.color_FF3B30,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(width: 8),
-              if (_originalPrice.isNotEmpty)
-                Text(
-                  "￥$_originalPrice",
-                  style: TextStyle(
-                      color: DSColors.black6,
-                      fontSize: 11,
-                      decoration: TextDecoration.lineThrough),
-                ),
-              Expanded(child: Container()),
-              Text(
-                _endTime,
-                style: TextStyle(fontSize: 12, color: DSColors.black6),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (_bonus.isNotEmpty)
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(8),
-                    topRight: Radius.circular(2),
-                    bottomRight: Radius.circular(8),
-                    bottomLeft: Radius.circular(2)),
-                color: DSColors.color_FF6300.withOpacity(0.1),
-              ),
-            ),
-          if (_bonus.isNotEmpty) const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                  child: Text(
-                _title,
-                style: TextStyle(
-                    fontSize: 15,
-                    color: DSColors.black3,
-                    fontWeight: FontWeight.bold),
-              ))
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                  child: Text(
-                "该商品不参与优惠券活动，不可用预充值支付",
-                style: TextStyle(
-                  color: DSColors.color_FF3B30,
-                  fontSize: 12,
-                ),
-              ))
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                  child: Row(
+              Row(
                 children: [
                   Row(
-                    children: (goods.tags ?? []).map((String tag) {
-                      return Container(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            "￥",
+                            style: TextStyle(
+                              color: DSColors.color_FF3B30,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 2),
+                          Text(
+                            _price,
+                            style: TextStyle(
+                              color: DSColors.color_FF3B30,
+                              fontSize: 24,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(width: 8),
+                      if (_originalPrice.isNotEmpty)
+                        Container(
+                          padding: const EdgeInsets.only(bottom: 2),
+                          child: Text(
+                            "￥$_originalPrice",
+                            style: TextStyle(
+                                color: DSColors.black6,
+                                fontSize: 13,
+                                decoration: TextDecoration.lineThrough),
+                          ),
+                        ),
+                    ],
+                  ),
+                  Expanded(child: Container()),
+                  Text(
+                    _endTime,
+                    style: TextStyle(fontSize: 14, color: DSColors.black6),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (_bonus.isNotEmpty)
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(8),
+                        topRight: Radius.circular(2),
+                        bottomRight: Radius.circular(8),
+                        bottomLeft: Radius.circular(2)),
+                    color: DSColors.color_FF6300.withOpacity(0.1),
+                  ),
+                ),
+              if (_bonus.isNotEmpty) const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                      child: Text(
+                    _title,
+                    style: TextStyle(
+                        fontSize: 15,
+                        color: DSColors.black3,
+                        fontWeight: FontWeight.bold),
+                  ))
+                ],
+              ),
+              const SizedBox(height: 2),
+              Row(
+                children: [
+                  Expanded(
+                      child: Text(
+                    "该商品不参与优惠券活动，不可用预充值支付",
+                    style: TextStyle(
+                      color: DSColors.color_FF3B30,
+                      fontSize: 12,
+                    ),
+                  ))
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                      child: Row(
+                    children: [
+                      Row(
+                        children: (goods.tags ?? []).map((String tag) {
+                          return Container(
+                            margin: const EdgeInsets.only(right: 20),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.check_circle_outline,
+                                  size: 14,
+                                  color: DSColors.black9,
+                                ),
+                                const SizedBox(width: 4),
+                                DSText(
+                                  data: tag,
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.black9),
+                                ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                      Container(
                         margin: const EdgeInsets.only(right: 20),
                         child: Row(
                           children: [
@@ -231,185 +282,212 @@ class GoodsMessage extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             DSText(
-                              data: tag,
+                              data: _addressTypeStr,
                               style: TextStyle(
                                   fontSize: 12, color: DSColors.black9),
                             ),
                           ],
                         ),
-                      );
-                    }).toList(),
+                      ),
+                      if (_shareTag.isNotEmpty)
+                        Container(
+                          margin: const EdgeInsets.only(right: 20),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.check_circle_outline,
+                                size: 14,
+                                color: DSColors.black9,
+                              ),
+                              const SizedBox(width: 4),
+                              DSText(
+                                data: _addressTypeStr,
+                                style: TextStyle(
+                                    fontSize: 12, color: DSColors.black9),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  )),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.help_outline,
+                        size: 14,
+                        color: DSColors.black9,
+                      ),
+                      const SizedBox(width: 4),
+                      DSText(
+                        data: "玩法说明",
+                        style: TextStyle(fontSize: 12, color: DSColors.black6),
+                      ),
+                    ],
                   ),
-                  Container(
-                    margin: const EdgeInsets.only(right: 20),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (_share.isNotEmpty)
+                DSTouchable(
+                  onPress: shareAction,
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: DSColors.color_FF3B30.withOpacity(0.05),
+                    ),
                     child: Row(
                       children: [
-                        Icon(
-                          Icons.check_circle_outline,
-                          size: 14,
-                          color: DSColors.black9,
+                        Image.asset(
+                          "assets/images/icon_share_discount.png",
+                          width: 42,
+                          height: 16,
                         ),
-                        const SizedBox(width: 4),
-                        DSText(
-                          data: _addressTypeStr,
-                          style:
-                              TextStyle(fontSize: 12, color: DSColors.black9),
+                        const SizedBox(width: 8),
+                        Text(
+                          _share,
+                          style: TextStyle(
+                              color: DSColors.color_FF3B30, fontSize: 11),
                         ),
+                        Expanded(child: Container()),
+                        Obx(() {
+                          return Text(
+                            isShare.value ? "已分享" : "分享",
+                            style: TextStyle(
+                                color: DSColors.color_FF3B30, fontSize: 11),
+                          );
+                        }),
                       ],
                     ),
                   ),
-                  if (_shareTag.isNotEmpty)
-                    Container(
-                      margin: const EdgeInsets.only(right: 20),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.check_circle_outline,
-                            size: 14,
-                            color: DSColors.black9,
-                          ),
-                          const SizedBox(width: 4),
-                          DSText(
-                            data: _addressTypeStr,
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black9),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              )),
+                ),
+              if (_share.isNotEmpty) const SizedBox(height: 12),
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(
-                    Icons.help_outline,
-                    size: 14,
-                    color: DSColors.black9,
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        color: DSColors.black6.withOpacity(0.1)),
+                    child: Text(
+                      _returnAble,
+                      style: TextStyle(color: DSColors.black6, fontSize: 12),
+                    ),
                   ),
-                  const SizedBox(width: 4),
-                  DSText(
-                    data: "玩法说明",
-                    style: TextStyle(fontSize: 12, color: DSColors.black6),
-                  ),
+                  if (_totalNum.isNotEmpty)
+                    Text(
+                      _totalNum,
+                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                    ),
+                  if (_penalty.isNotEmpty)
+                    Text(
+                      _penalty,
+                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                    ),
                 ],
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (_share.isNotEmpty)
-            DSTouchable(
-              onPress: shareAction,
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: DSColors.color_FF3B30.withOpacity(0.05),
-                ),
-                child: Row(
+              const SizedBox(height: 8),
+              if (finishTime.isNotEmpty)
+                Row(
                   children: [
-                    Image.asset(
-                      "assets/images/icon_share_discount.png",
-                      width: 42,
-                      height: 16,
-                    ),
-                    const SizedBox(width: 8),
                     Text(
-                      _share,
-                      style:
-                          TextStyle(color: DSColors.color_FF3B30, fontSize: 11),
+                      finishTime,
+                      style: TextStyle(color: DSColors.black6, fontSize: 13),
                     ),
                     Expanded(child: Container()),
+                    Icon(Icons.help_outline, size: 14, color: DSColors.black6),
+                    const SizedBox(width: 2),
+                    Text(
+                      "核销期限说明",
+                      style: TextStyle(color: DSColors.black6, fontSize: 13),
+                    ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+        Container(
+          height: 12,
+        ),
+        Container(
+          color: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          child: Column(
+            children: [
+              DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation,
+                      parameters: {
+                        "name": goods.merchant?.name ?? "",
+                        "lat": (goods.merchant?.lat ?? 0).toString(),
+                        "lng": (goods.merchant?.lng ?? 0).toString(),
+                        "address": goods.merchant?.addr ?? ""
+                      });
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "导航",
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    ),
                     Obx(() {
-                      return Text(
-                        isShare.value ? "已分享" : "分享",
-                        style: TextStyle(
-                            color: DSColors.color_FF3B30, fontSize: 11),
-                      );
-                    }),
+                      String distance = "";
+
+                      if (((locationInfo["lat"] ?? 0.0) as double) > 0 &&
+                          (goods.merchant?.lat ?? 0) > 0 &&
+                          (goods.merchant?.lng ?? 0) > 0) {
+                        distance =
+                            "距离你${Commons.getDistance(lat1: locationInfo["lat"] as double, lng1: locationInfo["lng"] as double, lat2: goods.merchant!.lat!, lng2: goods.merchant!.lng!)}";
+                      }
+
+                      return distance.isNotEmpty
+                          ? Text("",
+                              style: TextStyle(
+                                  color: DSColors.black6, fontSize: 14))
+                          : Container();
+                    })
                   ],
                 ),
               ),
-            ),
-          if (_share.isNotEmpty) const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    color: DSColors.black6.withOpacity(0.1)),
-                child: Text(
-                  _returnAble,
-                  style: TextStyle(color: DSColors.black6, fontSize: 12),
+              const SizedBox(height: 12),
+              DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation,
+                      parameters: {
+                        "name": goods.merchant?.name ?? "",
+                        "lat": (goods.merchant?.lat ?? 0).toString(),
+                        "lng": (goods.merchant?.lng ?? 0).toString(),
+                        "address": goods.merchant?.addr ?? ""
+                      });
+                },
+                child: Row(
+                  children: [
+                    Image.asset(
+                      "assets/images/icon_address.png",
+                      width: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                        child: Text(
+                      goods.merchant?.addr ?? "",
+                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                    )),
+                    const SizedBox(width: 12),
+                    Icon(
+                      Icons.keyboard_arrow_right,
+                      size: 20,
+                      color: DSColors.black9,
+                    )
+                  ],
                 ),
-              ),
-              if (_totalNum.isNotEmpty)
-                Text(
-                  _totalNum,
-                  style: TextStyle(color: DSColors.black3, fontSize: 12),
-                ),
-              if (_penalty.isNotEmpty)
-                Text(
-                  _penalty,
-                  style: TextStyle(color: DSColors.black3, fontSize: 12),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Text(
-                "需在12月30日23:59前核销使用",
-                style: TextStyle(color: DSColors.black6, fontSize: 11),
-              ),
-              Expanded(child: Container()),
-              Icon(Icons.help_outline, size: 12, color: DSColors.black6),
-              const SizedBox(width: 4),
-              Text(
-                "核销期限说明",
-                style: TextStyle(color: DSColors.black6, fontSize: 11),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          DSTouchable(
-            onPress: () {},
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "导航",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                Text("距离你2.5km",
-                    style: TextStyle(color: DSColors.black6, fontSize: 14))
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Image.asset(
-                "assets/images/icon_address.png",
-                width: 20,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: Text(
-                "广西壮族自治区南宁市良庆区金龙路18号云星钱隆首府7-116",
-                style: TextStyle(color: DSColors.black3, fontSize: 14),
-              )),
-              const SizedBox(width: 12),
-              Icon(
-                Icons.keyboard_arrow_right,
-                size: 20,
-                color: DSColors.black6,
-              )
-            ],
-          ),
-        ],
-      ),
+        )
+      ],
     );
   }
 
@@ -432,5 +510,22 @@ class GoodsMessage extends StatelessWidget {
         isShare(true);
       }
     });
+  }
+
+  /// 获取定位
+  void getLocation() {
+    if (LocationManager.locationInfo["city"] != null) {
+      locationInfo(LocationManager.locationInfo);
+    }
+
+    LocationManager().getLocation(
+        isOnce: true,
+        success: (value) {
+          if (value["lat"] != null &&
+              value["lng"] != null &&
+              value["city"] != null) {
+            locationInfo(value);
+          }
+        });
   }
 }

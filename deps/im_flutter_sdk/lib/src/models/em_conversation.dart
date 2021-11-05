@@ -1,7 +1,6 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:flutter/services.dart';
-
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:im_flutter_sdk/src/models/em_error.dart';
 import 'package:im_flutter_sdk/src/models/em_message.dart';
@@ -362,5 +361,23 @@ extension EMConversationExtension on EMConversation {
       });
     }
     return msgList;
+  }
+
+  ///
+  Future<EMUserInfo?> getUserInfo() async {
+    if (type == EMConversationType.Chat && id != null) {
+      final _result =
+          await EMClient().userInfoManager.fetchUserInfoByUserId(<String>[id!]);
+      if (_result != null && _result.isNotEmpty) {
+        return _result.first;
+      }
+    }
+  }
+
+  ///
+  Future<EMGroup?> getGroupInfo() async {
+    if (type != EMConversationType.Chat && id != null) {
+      return EMClient().groupManager.getGroup(id!);
+    }
   }
 }
