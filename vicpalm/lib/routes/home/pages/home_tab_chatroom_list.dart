@@ -52,6 +52,7 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
         listController: _listController,
         primary: true,
         refreshable: false,
+        frameRendering: true,
         gridCrossAxisCount: 2,
         gridCrossAxisSpacing: 6,
         gridMainAxisSpacing: 10,

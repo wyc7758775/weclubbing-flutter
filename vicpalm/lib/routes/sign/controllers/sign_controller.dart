@@ -2,15 +2,14 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/utils/mixin.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tooltip/models/tooltip_controller.dart';
-
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:fluwx/fluwx.dart' as fluwx;
 import 'package:random_string/random_string.dart';
@@ -327,6 +326,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     Get.find<UserController>().deleteCachedUserInfo();
     await Future<void>.delayed(const Duration(seconds: 1));
     await _toastCancel();
+    await _signOutCallback();
   }
 
   /// 登录成功调用，用于获取数据，返回是否成功
@@ -347,6 +347,15 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     _signInPhone('');
     _signInPassword('');
     _signInPasswordVisible(false);
+
+    // 初始化im
+    Get.find<IMController>().init();
+  }
+
+  /// 退出登录调用，用于清理临时数据
+  Future<void> _signOutCallback() async {
+    // 退出im
+    Get.find<IMController>().signOutEaseMod();
   }
 
   /// 返回到登录页的上一页

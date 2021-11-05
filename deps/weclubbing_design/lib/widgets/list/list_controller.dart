@@ -18,27 +18,118 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
           dataToJson: dataToJson,
         );
 
+  /// 数据加载控制器
+  final loaderController = DSLoaderController();
+
   /// 状态
   _DSListState<ItemType>? listState;
 
   /// 静默刷新
   Future<void> silentRefresh() async {
+    if (!loaderController.isDone) {
+      loaderController.loading();
+      return;
+    }
     return listState?.requestNetwork(1);
   }
 
   /// 静默加载
   Future<void> silentLoad() async {
+    if (!loaderController.isDone) {
+      loaderController.loading();
+      return;
+    }
     return listState?.requestNetwork(pageCount);
   }
 
   /// 刷新
   Future<void> refresh() async {
+    if (!loaderController.isDone) {
+      loaderController.loading();
+      return;
+    }
     return callRefresh();
   }
 
   /// 加载
   Future<void> load() async {
+    if (!loaderController.isDone) {
+      loaderController.loading();
+      return;
+    }
     return callLoad();
+  }
+
+  /// 添加数据
+  @override
+  void add(ItemType item) {
+    super.add(item);
+    if (!loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 添加数据
+  @override
+  void addAll(List<ItemType>? list) {
+    super.addAll(list);
+    if (list != null && list.isNotEmpty && !loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 插入数据
+  @override
+  void insert(int index, ItemType item) {
+    super.insert(index, item);
+    if (!loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 插入数据
+  @override
+  void insertAll(int index, List<ItemType>? list) {
+    super.insertAll(index, list);
+    if (list != null && list.isNotEmpty && !loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 插入头部
+  @override
+  void insertAllHead(List<ItemType>? list) {
+    super.insertAllHead(list);
+    if (list != null && list.isNotEmpty && !loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 插入尾部
+  @override
+  void insertAllTail(List<ItemType>? list) {
+    super.insertAllTail(list);
+    if (list != null && list.isNotEmpty && !loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 删除数据
+  @override
+  void removeAt(int index, ItemType item) {
+    super.removeAt(index, item);
+    if (!loaderController.isDone) {
+      loaderController.done();
+    }
+  }
+
+  /// 更新数据
+  @override
+  void upadteAt(int index, ItemType item) {
+    super.upadteAt(index, item);
+    if (!loaderController.isDone) {
+      loaderController.done();
+    }
   }
 
   /// 绑定状态

@@ -174,7 +174,7 @@ class PageWidget extends StatelessWidget {
                 .merge(titleStyle),
           ),
       leadingWidth: leadingWidth,
-      leading: leading,
+      leading: leading ?? const Icon(Icons.arrow_back_ios),
       iconTheme: IconThemeData(color: leadingColor),
       actions: temp,
     );
