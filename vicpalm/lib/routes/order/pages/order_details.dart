@@ -43,9 +43,6 @@ class OrderDetails extends GetView<dynamic> {
   final _userController = UserController();
 
   @override
-  void initState() {}
-
-  @override
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "订单详情",
@@ -109,7 +106,6 @@ class OrderDetails extends GetView<dynamic> {
   }
 
   Future<void> _refresh() async {
-    print('使出来');
     await _orderController.getOrderInfo(Get.arguments['code'].toString());
   }
 

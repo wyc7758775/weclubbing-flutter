@@ -1,4 +1,3 @@
-import 'package:camera/camera.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -7,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -215,37 +213,23 @@ class OrderController extends GetxController with OrderService, MainService {
   /// 获取预充值抵扣
   String getBalance() {
     int tempBalance = 0;
-    _orderInfoEntity.value.items.forEach((element) {
+    for (var element in _orderInfoEntity.value.items) {
       if (element.balanceAmount.isNaN) {
         tempBalance += element.balanceAmount;
       }
-    });
+    }
 
     return Util.getPriceInFen2yuan(tempBalance.toString());
   }
 
   ///  是否展示售后物流
   bool isShowAfterSaleExpress() {
-    // let bShowAfterSaleExpress = false;
-    // if (this.state.data && this.state.data.items[0].productTypeCode == "logistics" && this.state.data.addressType == "user" && this.state.data.status == 5) {
-    //     if (this.state.data.items[0].afterSale && this.state.data.items[0].afterSale.replys) {
-    //         for (var i = 0; i < this.state.data.items[0].afterSale.replys.length; i++) {
-    //             var item = this.state.data.items[0].afterSale.replys[i];
-    //             if (item.typeCode == "store_agree") {
-    //                 bShowAfterSaleExpress = true;
-    //                 break;
-    //             }
-    //         }
-    //     }
-    // }
     bool isShow = false;
     var order = _orderInfoEntity.value;
     if (order.items[0].productTypeCode == 'logistics' &&
         order.addressType == 'user' &&
         order.status == 5) {
-      // if (order.items[0].afterSale.replys) {
       isShow = true;
-      // }
     }
     return isShow;
   }

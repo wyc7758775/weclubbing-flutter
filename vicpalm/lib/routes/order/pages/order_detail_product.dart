@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -204,23 +205,23 @@ class OrderDetailProduct extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildRow('商品总价', totalPrice),
+              PriceRow(name: '商品总价', value: totalPrice),
               SizedBox(
                 height: DSCommonStyles.spacingXs,
               ),
-              _buildRow('商品运费', carriage, carriage == '免邮'),
+              PriceRow(name: '商品运费', value: carriage, isShowUnit: true),
               SizedBox(
                 height: DSCommonStyles.spacingXs,
               ),
-              _buildRow('分享优惠', discountsCoupons),
+              PriceRow(name: '分享优惠', value: discountsCoupons),
               SizedBox(
                 height: DSCommonStyles.spacingXs,
               ),
-              _buildRow('使用券', vipCoupons),
+              PriceRow(name: '使用券', value: vipCoupons),
               SizedBox(
                 height: DSCommonStyles.spacingXs,
               ),
-              _buildRow('预充值抵扣', balance),
+              PriceRow(name: '预充值抵扣', value: balance),
             ],
           ),
         ),
@@ -258,24 +259,6 @@ class OrderDetailProduct extends StatelessWidget {
             ],
           ),
         )
-      ],
-    );
-  }
-
-  /// 公共组件
-  Widget _buildRow(String name, String value, [bool isShowUnit = false]) {
-    final String data = isShowUnit ? value : '-￥$value';
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        DSText(
-          data: name,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
-        ),
-        DSText(
-          data: data,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
-        ),
       ],
     );
   }

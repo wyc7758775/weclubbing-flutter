@@ -25,6 +25,8 @@ class OrderDetailOrderMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String defaultPayMode = '未支付';
+    String? finalPayMode = orderDetailEntity.payMode;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
@@ -126,7 +128,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: DSColors.black9),
                 ),
                 DSText(
-                  data: orderDetailEntity.payMode,
+                  data: finalPayMode,
                   style: TextStyle(fontSize: 12, color: DSColors.black9),
                 )
               ],
