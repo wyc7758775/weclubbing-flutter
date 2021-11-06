@@ -6,7 +6,7 @@ class OrderApi {
 
   ///  获取多物流地址
   static const String logisticsTemples =
-      '/remote/logisticstemple/getProLogisticsInfos';
+      '/order/logisticstemple/getProLogisticsInfos';
 
   ///  购物车提交订单
   static const String submitCartPay = '/order/cart/submitCartsPay';

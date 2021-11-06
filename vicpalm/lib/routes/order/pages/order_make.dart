@@ -38,6 +38,9 @@ class _OrderTakeState extends State<OrderTake> {
     if (Get.arguments != null) {
       _orderTackController.chooseList =
           Get.arguments as List<ShoppingCartEntity>;
+
+      ///初始化一下优惠券和物流数据
+      _orderTackController.initData();
     } else {
       DSToast.show(text: "错误的操作");
     }

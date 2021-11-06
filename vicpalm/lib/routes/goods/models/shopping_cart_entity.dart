@@ -83,6 +83,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///库存
   late int? stock;
 
+  ///重量
+  late int? weight;
+
   ///地址类型
   late String? addressType;
 
