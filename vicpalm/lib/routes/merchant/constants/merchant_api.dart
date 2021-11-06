@@ -15,8 +15,7 @@ class MerchantApi {
       '/remote/biz/user/merchant/news/published/type/list';
 
   /// 商家已发布动态列表
-  static const String newsList =
-  "/remote/biz/user/merchant/news/page";
+  static const String newsList = "/remote/biz/user/merchant/news/page";
 
   /// 商家已发布商品类型
   static const String eventTypeList = '/order/eventType/getEventTypes';
@@ -55,4 +54,8 @@ class MerchantApi {
 
   /// 用户在商家首页签到
   static const String signIn = '/cloud/vip/system/vip/system/signIn';
+
+  /// 企业合伙人动态列表
+  static const String merchantPartnerNews =
+      "/remote/biz/user/merchant/news/page/clerk";
 }
