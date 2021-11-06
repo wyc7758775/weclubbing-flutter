@@ -80,9 +80,24 @@ class _BankCardEditState extends State<BankCardEdit> {
         backgroundColor: DSColors.color_F8,
         body: Column(
           children: [
-            getTab(),
-            getPersonal(),
-            const SizedBox(height: 29),
+            if (cardId == null) getTab(),
+            if (controller.userInfo.merchantCode == null)
+
+              /// 不是企业
+              getPersonal()
+            else if (controller.bankCard.id != null)
+              controller.bankCard.isCompanyAccount == 1
+                  ? getMerchant()
+                  : getPersonal()
+            else
+              Obx(() {
+                if (tabIndex.value == 0) {
+                  return getPersonal();
+                } else {
+                  return getMerchant();
+                }
+              }),
+            const SizedBox(height: 24),
             DSTouchable(
                 onPress: action,
                 child: Container(
@@ -103,86 +118,118 @@ class _BankCardEditState extends State<BankCardEdit> {
         ));
   }
 
+  /// 个人
   Widget getPersonal() {
-    return Obx(() {
-      return Column(
-        children: [
-          getRow(
-            title: "银行卡号",
-            hint: "请输入银行卡卡号",
-            textEditingController: cardNo,
-            action: DSTouchable(
-              onPress: cardNoScan,
-              child: Icon(
-                Icons.settings_overscan_sharp,
-                size: 25,
-                color: DSColors.black6,
-              ),
-            ),
-          ),
-          if (tabIndex.value == 0)
-            getRow(
-              title: "身份证号",
-              hint: "请输入身份证号",
-              textEditingController: id,
-              action: DSTouchable(
-                onPress: idScan,
-                child: Icon(
-                  Icons.settings_overscan_sharp,
-                  size: 25,
-                  color: DSColors.black6,
+    return Column(
+      children: [
+        Container(
+          color: DSColors.white,
+          child: Column(
+            children: [
+              getRow(
+                title: "银行卡号",
+                hint: "请输入银行卡卡号",
+                textEditingController: cardNo,
+                action: DSTouchable(
+                  onPress: cardNoScan,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
+                  ),
                 ),
               ),
-            )
-          else
-            getRow(
-              title: "公司名称",
-              hint: "请输入公司名称",
-              textEditingController: merchantName,
-            ),
-          if (tabIndex.value == 0)
-            getRow(
-              title: "持卡人",
-              hint: "请输入持卡人姓名",
-              textEditingController: name,
-            )
-          else
-            getRow(
-              title: "联行号",
-              hint: "请输入联行号",
-              textEditingController: businessCode,
-            ),
-          getRow(
-            color: DSColors.red,
-            title: "手机号码",
-            hint: "请输入银行卡预留的手机号",
-            textEditingController: phone,
-          ),
-          if (tabIndex.value == 0)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              margin: const EdgeInsets.only(top: 21),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "设置默认银行卡",
-                    style: TextStyle(fontSize: 15, color: DSColors.black3),
+              getRow(
+                title: "身份证号",
+                hint: "请输入身份证号",
+                textEditingController: id,
+                action: DSTouchable(
+                  onPress: idScan,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
                   ),
-                  Obx(() {
-                    return CupertinoSwitch(
-                        activeColor: DSColors.primaryColor,
-                        value: isDefault.value,
-                        onChanged: (value) {
-                          isDefault(value);
-                        });
-                  })
-                ],
+                ),
               ),
-            ),
-        ],
-      );
-    });
+              getRow(
+                title: "持卡人",
+                hint: "请输入持卡人姓名",
+                textEditingController: name,
+              ),
+              getRow(
+                color: DSColors.red,
+                title: "手机号码",
+                hint: "请输入银行卡预留的手机号",
+                textEditingController: phone,
+              ),
+            ],
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          margin: const EdgeInsets.only(top: 21),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "设置默认银行卡",
+                style: TextStyle(fontSize: 15, color: DSColors.black3),
+              ),
+              Obx(() {
+                return CupertinoSwitch(
+                    activeColor: DSColors.primaryColor,
+                    value: isDefault.value,
+                    onChanged: (value) {
+                      isDefault(value);
+                    });
+              })
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// 对公
+  Widget getMerchant() {
+    return Column(
+      children: [
+        Container(
+          color: DSColors.white,
+          child: Column(
+            children: [
+              getRow(
+                title: "银行卡号",
+                hint: "请输入银行卡卡号",
+                textEditingController: cardNo,
+                action: DSTouchable(
+                  onPress: cardNoScan,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
+                  ),
+                ),
+              ),
+              getRow(
+                title: "公司名称",
+                hint: "请输入公司名称",
+                textEditingController: merchantName,
+              ),
+              getRow(
+                title: "联行号",
+                hint: "请输入联行号",
+                textEditingController: businessCode,
+              ),
+              getRow(
+                color: DSColors.red,
+                title: "手机号码",
+                hint: "请输入银行卡预留的手机号",
+                textEditingController: phone,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 
   Widget getTab() {
@@ -248,8 +295,8 @@ class _BankCardEditState extends State<BankCardEdit> {
       Color? color}) {
     return Container(
       height: 48,
-      padding: const EdgeInsets.only(left: 12),
-      margin: const EdgeInsets.only(right: 12),
+      padding: const EdgeInsets.only(right: 12),
+      margin: const EdgeInsets.only(left: 12),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: DSColors.borderColor)),
         color: DSColors.white,
@@ -314,12 +361,43 @@ class _BankCardEditState extends State<BankCardEdit> {
 
   /// 操作
   void action() {
-    if (cardNo.text.isEmpty ||
-        id.text.isEmpty ||
-        name.text.isEmpty ||
-        phone.text.isEmpty) {
-      DSToast.show(text: "请输入正确的信息");
-      return;
+    bool isCompany = false;
+    if (controller.bankCard.id != null &&
+        controller.bankCard.isCompanyAccount == 1) {
+      isCompany = true;
+    }
+    if (tabIndex.value == 1) {
+      isCompany = true;
+    }
+
+    if (isCompany) {
+      if (cardNo.text.isEmpty) {
+        DSToast.show(text: "请输入银行卡号");
+        return;
+      } else if (merchantName.text.isEmpty) {
+        DSToast.show(text: "请输入公司名称");
+        return;
+      } else if (businessCode.text.isEmpty) {
+        DSToast.show(text: "请输入联行号");
+        return;
+      } else if (phone.text.isEmpty || phone.text.length != 11) {
+        DSToast.show(text: "请输入正确的预留的手机号");
+        return;
+      }
+    } else {
+      if (cardNo.text.isEmpty) {
+        DSToast.show(text: "请输入银行卡号");
+        return;
+      } else if (id.text.isEmpty) {
+        DSToast.show(text: "请输入身份证号");
+        return;
+      } else if (name.text.isEmpty) {
+        DSToast.show(text: "请输入持卡人姓名");
+        return;
+      } else if (phone.text.isEmpty || phone.text.length != 11) {
+        DSToast.show(text: "请输入正确的预留的手机号");
+        return;
+      }
     }
 
     checkPassword();

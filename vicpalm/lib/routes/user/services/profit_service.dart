@@ -138,6 +138,41 @@ mixin ProfitService {
     return tag;
   }
 
+  /// 添加对公银行卡
+  Future<bool> addMerchantBankCardService({
+    required String merchantName,
+    required String bankCard,
+    required String phone,
+    required String bankCode,
+    String? id,
+  }) async {
+    final data = {
+      "merchantCode": userInfo.merchantCode!,
+      "name": merchantName,
+      "bankCard": bankCard,
+      "phone": phone,
+      "bankCode": bankCode,
+    };
+    if (id != null) {
+      data["id"] = id;
+    }
+
+    bool tag = false;
+
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: ApiProfit.companyBankCardAdd,
+        query: data,
+      );
+      if (result.data != null) {
+        tag = result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return tag;
+  }
+
   /// 解除绑定
   Future<bool> delBandCard(String id) async {
     var tag = false;
@@ -269,7 +304,7 @@ mixin ProfitService {
 
   /// 获取用户提现总计
   Future<String> getUserBillOutSum() async {
-    String str = '';
+    String str = '0';
 
     try {
       final result =

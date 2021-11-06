@@ -216,8 +216,10 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取企业商品
   Future<CompanyGoods> getMerchantGoodsList(
-      {required String merchantCode, required int page}) async {
-    return await getCompanyGoods(merchantCode, page);
+      {required String merchantCode,
+      required int page,
+      String? typeCode}) async {
+    return await getCompanyGoods(merchantCode, page, typeCode: typeCode);
   }
 
   /// 获取动态详情
