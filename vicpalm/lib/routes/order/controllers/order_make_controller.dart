@@ -97,11 +97,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
         } else if (item.productTypeCode == "fresh") {
           entity.freshItems.add(item);
         }
-        final price = item.price as int;
-        final num = item.num as int;
-        final coupons = item.coupons as List<GoodsCouponsEntity>;
-
-        totalDiscount = totalDiscount + calculateDiscount(coupons, num);
+        final int price = item.price as int;
         totalOrigin = totalOrigin + price;
         totalPrice = totalPrice + price;
       }
