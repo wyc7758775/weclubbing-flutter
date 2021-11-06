@@ -507,7 +507,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                     const SizedBox(width: 5),
                     DSText(
                       data: _shoppingCartController
-                          .cartList[index].items![i].autoFinishTime
+                          .cartList[index].items[i].autoFinishTime
                           .toString(),
                     )
                   ],
