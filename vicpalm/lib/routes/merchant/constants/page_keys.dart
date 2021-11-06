@@ -11,4 +11,7 @@ class CompanyPageKeys {
 
   /// 动态详情
   static const String merchantNewsDetails = "/merchantNewsDetails";
+
+  /// 企业商品分类列表
+  static const String merchantGoodsClass = "/merchantGoodsClass";
 }

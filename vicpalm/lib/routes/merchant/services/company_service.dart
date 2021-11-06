@@ -83,7 +83,14 @@ mixin CompanyService {
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+
+            int count = 0;
+            for (var temp in _resultData.companyGoodsType!.typeList) {
+              count += temp.count ?? 0;
+            }
+
             all.name = "全部商品";
+            all.count = count;
             _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
