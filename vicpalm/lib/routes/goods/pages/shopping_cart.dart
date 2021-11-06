@@ -50,14 +50,6 @@ class _ShoppingCartState extends State<ShoppingCart> {
       TextStyle(fontSize: 18, color: DSColors.color_FF6300);
 
   @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration.zero, () {
-      _shoppingCartController.shoppingCartDataList();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     return PageWidget(
       backgroundColor: DSColors.black26,
@@ -110,7 +102,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
               ),
             ),
           ),
-          const DSText(data: '全选'),
+          Text(
+            '全选',
+            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
+          ),
           const Expanded(
             child: SizedBox(),
           ),
@@ -303,10 +298,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
     if (_shoppingCartController.status == '编辑') {
       return Row(
         children: [
-          const DSText(data: '合计： '),
+          Text(
+            '合计：',
+            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
+          ),
           Obx(
             () => DSText(
-              data: '¥  ${_shoppingCartController.price}',
+              data:
+                  '¥ ${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
               style: TextStyle(
                 color: DSColors.blue,
               ),
@@ -343,7 +342,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   _shoppingCartController.removeCommodity();
                 },
                 child: Text(
-                  '移除购物车',
+                  '移出购物车',
                   style: TextStyle(fontSize: 14, color: DSColors.color_858C96),
                 )),
           ),
@@ -369,8 +368,9 @@ class _ShoppingCartState extends State<ShoppingCart> {
     }
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            arguments: _shoppingCartController.cartList[index].items[i].code);
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
+          "code": _shoppingCartController.cartList[index].items[i].code ?? ""
+        });
       },
       child: SizedBox(
           width: MediaQuery.of(context).size.width - 100,
@@ -505,7 +505,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
                 Row(
                   children: [
                     Container(
-                        color: DSColors.black9,
+                        padding: const EdgeInsets.only(left: 5, right: 5),
+                        decoration: BoxDecoration(
+                            color: DSColors.black9,
+                            borderRadius: BorderRadius.circular(4.0)),
                         child: Text('END',
                             style: TextStyle(color: DSColors.black))),
                     const SizedBox(width: 5),
