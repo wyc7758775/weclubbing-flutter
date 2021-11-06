@@ -3,12 +3,15 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
@@ -24,12 +27,22 @@ class OrderMakeController extends GetxController with OrderMakeService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    ///监听地址，如果地址变化则刷新物流和vip优惠券
+    ever<CustomerAddress>(_addressController.customerAddressObs, (value) {
+      final provinceCode = value.provinceCode ?? "";
+      getLogisticTemples(provinceCode);
+      getVipCoupon(provinceCode);
+    });
+  }
 
   final _payController = Get.put(PayController());
 
   ///
   final _addressController = Get.find<AddressController>();
+
+  ///
+  final _appController = Get.find<AppController>();
 
   /// 是否使用会员卡充值抵扣
   final _useDiscount = false.obs;
@@ -46,16 +59,20 @@ class OrderMakeController extends GetxController with OrderMakeService {
   final _chooseList = <ShoppingCartEntity>[].obs;
 
   ///物流模板信息
-  final logisticsTemple = <CartLogisticsTempleEntity>[].obs;
+  final _logisticsTemple = <String, CartLogisticsTempleEntity>{}.obs;
 
   ///取值
   List<ShoppingCartEntity> get chooseList => _chooseList;
 
   ///vip 优惠券
-  final vipCouponList = <ShoppingCartSubmitResponseEntity>[].obs;
+  final _vipCouponList = <ShoppingCartSubmitResponseEntity>[].obs;
 
   ///把vip 优惠券传以企业code为key的map
-  final vipCouponMap = <String, ShoppingCartSubmitResponseEntity>{}.obs;
+  final _vipCouponMap = <String, ShoppingCartSubmitResponseEntity>{}.obs;
+
+  ///取值
+  Map<String, ShoppingCartSubmitResponseEntity> get vipCouponMap =>
+      _vipCouponMap;
 
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
@@ -78,6 +95,15 @@ class OrderMakeController extends GetxController with OrderMakeService {
     _chooseList(shoppingCartResponse);
   }
 
+  ///第一次初始化
+  void initData() {
+    final provinceCode = _addressController.customerAddress.provinceCode ?? "";
+    getVipCoupon(provinceCode);
+    if (provinceCode != "") {
+      getLogisticTemples(provinceCode);
+    }
+  }
+
   ///购物车参数提交
   void submitCart() {
     ///购物车参数
@@ -91,11 +117,24 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
     final address = _addressController.customerChooseAddress;
 
-    /// 物流商品
+    int noLogistics = 0;
 
+    ///遍历商品
     for (final ShoppingCartEntity entity in _chooseList) {
       for (final ShoppingCartItems item in entity.items) {
         Map<String, dynamic> param = <String, dynamic>{};
+
+        final productCode = item.productCode ?? "";
+        final delivery = _logisticsTemple[productCode]?.delivery ?? false;
+
+        ///如果是物流，且不配送，就continue
+        if (item.productTypeCode == "logistics") {
+          if (_logisticsTemple[productCode] != null && !delivery) {
+            //添加提醒
+            noLogistics++;
+            continue;
+          }
+        }
 
         /// 商家code
         param["id"] = item.id;
@@ -117,7 +156,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
           final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
           vipCouponCodes["storeCode"] = scode;
           vipCouponCodes["vipCouponCodes"] =
-              vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
+              _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
 
           vipCouponCodesPram.add(vipCouponCodes);
         }
@@ -194,28 +233,70 @@ class OrderMakeController extends GetxController with OrderMakeService {
       }
     }
 
-    ///提交支付
-    _payController.paySubmit(
-        model: ShoppingRequest(
-            carts: const JsonEncoder().convert(carts),
-            deductBalance: deductBalance,
-            vipCouponCodesPram: const JsonEncoder().convert(vipCouponCodesPram)
-            // orderCode: "",
-            ),
-        type: BuyType.shopping,
-        callBack: (value) {});
+    final cartsStr = const JsonEncoder().convert(carts);
+    final vipCouponCodesPramStr =
+        const JsonEncoder().convert(vipCouponCodesPram);
+
+    ///存在不配送的商品
+    if (noLogistics > 0) {
+      DSDialog.show(
+          titleText: "支付提醒",
+          messageText:
+              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,您可以另选择收货地址后继续结算",
+          confirmText: "继续支付",
+          onConfirm: () {
+            cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+          });
+    } else {
+      cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+    }
+  }
+
+  ///提交支付
+  void cartPay(String carts, String vipCouponCodesPram, int deductBalance) {
+    if (deductBalance == 1) {
+      PaymentPassword.show(
+          message: "请输入支付密码",
+          result: (value, pin) {
+            final String password = pin;
+            if (value && password != "") {
+              final rsaPK = _appController.computedRSAPublicKey;
+              _payController.paySubmit(
+                  model: ShoppingRequest(
+                    carts: const JsonEncoder().convert(carts),
+                    deductBalance: deductBalance,
+                    vipCouponCodesPram:
+                        const JsonEncoder().convert(vipCouponCodesPram),
+                    password: rsaPK!.encrypt(password),
+                  ),
+                  type: BuyType.shopping,
+                  callBack: (value) {});
+            } else {
+              DSToast.show(text: '密码错误');
+            }
+          });
+    } else {
+      _payController.paySubmit(
+          model: ShoppingRequest(
+              carts: const JsonEncoder().convert(carts),
+              deductBalance: deductBalance,
+              vipCouponCodesPram:
+                  const JsonEncoder().convert(vipCouponCodesPram)),
+          type: BuyType.shopping,
+          callBack: (value) {});
+    }
   }
 
   /// 获取优惠券列表
   Future<void> getVipCoupon(String provinceCode) async {
-    final temp = getCoupon('0', _chooseList, provinceCode);
+    final temp = getCoupon('0', _chooseList, provinceCode, _vipCouponMap);
     //转成Map
     dealVioCoupon(await temp);
   }
 
   ///优惠券转化
   void dealVioCoupon(List<ShoppingCartSubmitResponseEntity> temp) {
-    vipCouponList(temp);
+    _vipCouponList(temp);
     final map = <String, ShoppingCartSubmitResponseEntity>{};
     for (final coupon in temp) {
       final storeCode = coupon.storeCode ?? "";
@@ -223,13 +304,27 @@ class OrderMakeController extends GetxController with OrderMakeService {
         map[storeCode] = coupon;
       }
     }
-    vipCouponMap(map);
+    _vipCouponMap(map);
+  }
+
+  ///点击跳转选择后返回优惠券选着
+  void dealVipCouponSelected(ShoppingCartSubmitResponseEntity choose) {
+    final storeCode = choose.storeCode ?? "";
+    final map = _vipCouponMap;
+    if (storeCode != "") {
+      map[storeCode] = choose;
+      _vipCouponMap(map);
+      //刷新优惠券列表
+      final provinceCode =
+          _addressController.customerChooseAddress.provinceCode ?? "";
+      getVipCoupon(provinceCode);
+    }
   }
 
   ///获取物流模板
-  Future<List<CartLogisticsTempleEntity>> getLogisticTemples(
-      String provinceCode) {
+  Future<void> getLogisticTemples(String provinceCode) async {
     List<String> productCodes = [];
+    final Map<String, ShoppingCartItems> logisticsItems = {};
 
     ///筛选出物流
     for (final ShoppingCartEntity entity in _chooseList) {
@@ -238,15 +333,101 @@ class OrderMakeController extends GetxController with OrderMakeService {
           final String code = item.productCode ?? "";
           if (code != "") {
             productCodes.add(code);
+            logisticsItems[code] = item;
           }
         }
       }
     }
     final temple = getLogisticsTemple(productCodes, provinceCode);
-
-    return temple;
+    _logisticsTemple(filetCartLogisticList(await temple, logisticsItems));
   }
 
-  /// 过滤购物车列表,把无法配送的去掉
-  void filetCartList() {}
+  /// 把物流价格遍历赋值,以productCode存储成map
+  Map<String, CartLogisticsTempleEntity> filetCartLogisticList(
+      List<CartLogisticsTempleEntity> temples,
+      Map<String, ShoppingCartItems> items) {
+    Map<String, CartLogisticsTempleEntity> templesDeal = {};
+
+    ///把物流价格和是否配送都赋值进去
+    for (final temple in temples) {
+      final code = temple.productCode ?? "";
+      if (code != "") {
+        final item = items[temple.productCode];
+        if (item != null) {
+          templesDeal[code] = calculateCartLogistic(temple, item);
+        }
+      }
+    }
+    return templesDeal;
+  }
+
+  ///计算物流费用
+  CartLogisticsTempleEntity calculateCartLogistic(
+      CartLogisticsTempleEntity temple, ShoppingCartItems item) {
+    final templeCalculate = temple;
+
+    ///是否支持配送
+    bool? delivery;
+
+    ///配送总价
+    double? deliveryPrice;
+
+    if (templeCalculate.areaType == 1) {
+      //包邮
+      delivery = true;
+      deliveryPrice = 0;
+    } else if (templeCalculate.areaType == 2) {
+      //付费
+      delivery = true;
+      deliveryPrice = templeCalculate.basicPrice as double;
+      final logisticsTemple = templeCalculate.logisticsTemple;
+      final chargeType = logisticsTemple?.chargeType;
+
+      final weight = item.weight ?? 1;
+      final num = item.num as int;
+      final basicPrice = templeCalculate.basicPrice as int;
+      final freePostageNum = templeCalculate.freePostageNum ?? 0;
+      final proBasicNum = templeCalculate.proBasicNum ?? 0;
+      final increaseNum = templeCalculate.increaseNum ?? 0;
+      final increasePrice = templeCalculate.increasePrice as int;
+
+      if (chargeType == 1) {
+        //按重量
+        final total = num * weight;
+        //判断是否满件包邮
+        if (freePostageNum > 0 && total >= freePostageNum) {
+          delivery = true;
+          deliveryPrice = 0;
+        } else if (weight * num > proBasicNum && increaseNum > 0) {
+          final increase =
+              ((weight * num - proBasicNum) / increaseNum) * increasePrice;
+          deliveryPrice = basicPrice + increase;
+          delivery = true;
+        } else {
+          delivery = false;
+        }
+      } else if (chargeType == 2) {
+        //按件
+        final num = item.num as int;
+        final freePostageNum = templeCalculate.freePostageNum ?? 0;
+        if (freePostageNum > 0 && num >= freePostageNum) {
+          delivery = true;
+          deliveryPrice = 0;
+        } else if (increaseNum > 0) {
+          final increase = (num - proBasicNum) / increaseNum * increasePrice;
+          deliveryPrice = basicPrice + increase;
+          delivery = true;
+        }
+      } else {
+        delivery = false;
+        deliveryPrice = 0;
+      }
+    }
+
+    ///赋值进去
+    templeCalculate.delivery = delivery;
+    templeCalculate.deliveryPrice = deliveryPrice;
+
+    return templeCalculate;
+  }
 }

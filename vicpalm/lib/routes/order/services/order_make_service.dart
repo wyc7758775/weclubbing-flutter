@@ -24,8 +24,11 @@ mixin OrderMakeService {
   // provinceCode省份code
 
   //可能要去掉处理无法配送的商品
-  Future<List<ShoppingCartSubmitResponseEntity>> getCoupon(String operate,
-      List<ShoppingCartEntity> shoppingCartList, String provinceCode) async {
+  Future<List<ShoppingCartSubmitResponseEntity>> getCoupon(
+      String operate,
+      List<ShoppingCartEntity> shoppingCartList,
+      String provinceCode,
+      Map<String, ShoppingCartSubmitResponseEntity> couponCodes) async {
     List<ShoppingCartSubmitResponseEntity> res = [];
     //拼接参数  param 入参示例：
     // [{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]},
@@ -42,13 +45,16 @@ mixin OrderMakeService {
       }
       map['carts'] = <dynamic>[];
       map['carts'].add(carts);
-      map['couponCodes'] = <dynamic>[];
+
+      ///把对应的选择也传上去
+      map['couponCodes'] =
+          couponCodes[element.storeCode]?.currentUseVipCouponCodes ?? [];
       a.add(map);
     }
     final jsonStringA = json.encode(a);
     if (_userController.userInfo.code != null) {
       final _result = await _orderRepository.getCartCoupon(
-          _userController.userInfo.code!, '0', jsonStringA, provinceCode);
+          _userController.userInfo.code!, operate, jsonStringA, provinceCode);
       if (_result.result) {
         return _result.data!;
       }

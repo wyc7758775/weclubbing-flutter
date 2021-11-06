@@ -28,9 +28,7 @@ shoppingRequestFromJson(ShoppingRequest data, Map<String, dynamic> json) {
         : json['deductBalance'].toInt();
   }
   if (json['password'] != null) {
-    data.password = json['password'] is String
-        ? int.tryParse(json['password'])
-        : json['password'].toInt();
+    data.password = json['password'].toString();
   }
   if (json['cleartext'] != null) {
     data.cleartext = json['cleartext'] is String

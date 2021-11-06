@@ -82,6 +82,14 @@ cartLogisticsTempleEntityFromJson(
         ? int.tryParse(json['isHaveLogisticArea'])
         : json['isHaveLogisticArea'].toInt();
   }
+  if (json['delivery'] != null) {
+    data.delivery = json['delivery'];
+  }
+  if (json['deliveryPrice'] != null) {
+    data.deliveryPrice = json['deliveryPrice'] is String
+        ? double.tryParse(json['deliveryPrice'])
+        : json['deliveryPrice'].toDouble();
+  }
   return data;
 }
 
@@ -109,6 +117,8 @@ Map<String, dynamic> cartLogisticsTempleEntityToJson(
   data['productCode'] = entity.productCode;
   data['logisticsTemple'] = entity.logisticsTemple?.toJson();
   data['isHaveLogisticArea'] = entity.isHaveLogisticArea;
+  data['delivery'] = entity.delivery;
+  data['deliveryPrice'] = entity.deliveryPrice;
   return data;
 }
 
