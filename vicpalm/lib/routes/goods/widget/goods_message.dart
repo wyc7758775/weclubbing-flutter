@@ -354,7 +354,10 @@ class GoodsMessage extends StatelessWidget {
                           return Text(
                             isShare.value ? "已分享" : "分享",
                             style: TextStyle(
-                                color: DSColors.color_FF3B30, fontSize: 11),
+                                color: isShare.value
+                                    ? DSColors.black6
+                                    : DSColors.color_FF3B30,
+                                fontSize: 11),
                           );
                         }),
                       ],
@@ -388,7 +391,7 @@ class GoodsMessage extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 8),
+              if (finishTime.isNotEmpty) const SizedBox(height: 8),
               if (finishTime.isNotEmpty)
                 Row(
                   children: [
@@ -493,7 +496,10 @@ class GoodsMessage extends StatelessWidget {
 
   /// 分享后调用已分享
   void shareAction() {
-    controller.submitShared(eventCode: goods.code ?? "").then((value) {
+    controller
+        .submitShared(
+            eventCode: goods.code ?? "", typeCode: goods.typeCode ?? "")
+        .then((value) {
       if (value) {
         checkShared();
       }

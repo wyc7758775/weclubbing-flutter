@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_card_shop.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_introduce.dart';
@@ -53,7 +54,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
   /// 商品ID
   late String _goodsCode;
 
+  /// 商品实体
   final goodsInfo = GetGoodsInfoResponseData().obs;
+
+  /// 商品相关信息
+  final goodsData = GoodsInfo().obs;
 
   /// sku数据
   final specData = <GetGoodsSpecListResponseData>[].obs;
@@ -94,6 +99,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     // _goodsCode = "1635727131463109155";
     // _goodsCode = "1635927104127109997";
     //_goodsCode = "1635727131426104653";
+    /// 名片商品
+    // _goodsCode = "663726941513107757";
 
     /*
 
@@ -159,9 +166,10 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     }
     if (temp != null) {
       goodsInfo(temp.goodsInfo);
-      // specMap(temp.goodsSpecMap);
-      // specData(temp.goodsSpecList);
-      // setChooseSpec();
+      goodsData(temp);
+      specMap(temp.goodsSpecMap);
+      specData(temp.goodsSpecList);
+      setChooseSpec();
       // getCoupons();
     }
   }
@@ -190,6 +198,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     ),
                     SliverToBoxAdapter(
                       child: getGoodsMessage(),
+                    ),
+                    SliverToBoxAdapter(
+                      child: GoodsCardShop(
+                        goodsInfo: goodsData.value,
+                      ),
                     ),
                     SliverToBoxAdapter(
                       child: Container(
