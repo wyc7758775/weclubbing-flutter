@@ -13,6 +13,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -503,12 +504,17 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   '订金')
                 Row(
                   children: [
-                    const DSText(data: 'END'),
+                    Container(
+                        color: DSColors.black9,
+                        child: Text('END',
+                            style: TextStyle(color: DSColors.black))),
                     const SizedBox(width: 5),
                     DSText(
-                      data: _shoppingCartController
-                          .cartList[index].items[i].autoFinishTime
-                          .toString(),
+                      data: DateTime.fromMillisecondsSinceEpoch(
+                              _shoppingCartController
+                                      .cartList[index].items[i].eventEndTime ??
+                                  0)
+                          .format(format: "yyyy年MM月dd日HH:mm"),
                     )
                   ],
                 ),

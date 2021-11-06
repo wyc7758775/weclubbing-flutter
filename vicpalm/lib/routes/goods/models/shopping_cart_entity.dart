@@ -95,6 +95,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///自动完成时间
   late int? autoFinishTime;
 
+  ///活动截止时间
+  int? eventEndTime;
+
   ///优惠券列表
   late List<dynamic>? coupons;
 
