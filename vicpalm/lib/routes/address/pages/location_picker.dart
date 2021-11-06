@@ -116,6 +116,7 @@ class _LocationPickerState extends State<LocationPicker> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+        isTouchHideInput: false,
         titleLabel: "地址选择",
         backgroundColor: DSColors.white,
         body: Column(
