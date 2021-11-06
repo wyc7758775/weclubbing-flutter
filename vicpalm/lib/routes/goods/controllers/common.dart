@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'dart:math';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 常用工具类
 class Commons {
@@ -143,5 +144,29 @@ class Commons {
 
   static double _rad(double d) {
     return d * pi / 180.0;
+  }
+
+  /// 获取业务时间
+  static String getBusinessTime(int? dataTime) {
+    final _timeNow = DateTime.now();
+    final _timeService =
+        DateTime.fromMillisecondsSinceEpoch(dataTime ?? 0).toLocal();
+    final difference = _timeNow.difference(_timeService);
+
+    String _time = "";
+    if (difference.inDays == 0) {
+      _time = _timeService.format(format: "HH:mm");
+    } else if (difference.inDays == 1) {
+      _time = "昨天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays == 2) {
+      _time = "前天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays > 2) {
+      if (_timeNow.year != _timeService.year) {
+        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
+      } else {
+        _time = _timeService.format(format: "MM月DD日HH:mm");
+      }
+    }
+    return _time;
   }
 }

@@ -11,7 +11,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -810,16 +812,38 @@ mixin CompanyService {
   }
 
   /// 获取合伙人动态
-  /// msh 2021/11/05 17:23
+  /// msh 2021/11/06 15:23
   ///
   /// 参数：
   ///
-  /// * [lat，lng] 类型: [double], 必填 经纬度
-  /// * [key] 类型: [String], 必填 搜索关键字
-  /// * [radius] 类型: [int], 必填 搜索范围单位米
+  /// * [merchantCode] 类型: [String], 必填 企业code
+  /// * [limit] 类型: [String], 每页显示
+  /// * [index] 类型: [int], 页码
   /// 结果：
   ///
-  /// * [EstateList] - 如果为null则返回空的实体
-  ///
+  /// * [CompanyPartnerNewsEntity] - 如果为null则返回空的实体
 
+  Future<CompanyPartnerNewsEntity> getMerchantPartnerNewsService({
+    required String merchantCode,
+    required int page,
+    int? limit,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyPartnerNewsEntity>(
+          path: MerchantApi.merchantPartnerNews,
+          query: <String, String>{
+            "merchantCode": merchantCode,
+            "index": page.toString(),
+            "limit": (limit ?? 20).toString(),
+            "setMerchant": "true",
+          });
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('signInCheckStatus', error: e);
+    }
+
+    return CompanyPartnerNewsEntity();
+  }
 }

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.da
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 
@@ -225,5 +226,15 @@ class CompanyController extends GetxController with CompanyService {
   /// 获取动态详情
   Future<CompanyNewsList?> getNewsInfoById({required String id}) async {
     return await getNewsInfo(id: id);
+  }
+
+  /// 获取企业合伙人动态
+  Future<CompanyPartnerNewsEntity> getMerchantPartnerNews({
+    required String merchantCode,
+    required int page,
+    int? limit,
+  }) async {
+    return await getMerchantPartnerNewsService(
+        merchantCode: merchantCode, page: page);
   }
 }
