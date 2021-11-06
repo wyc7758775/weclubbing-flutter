@@ -69,6 +69,9 @@ myCollectionResponseListFromJson(MyCollectionResponseList data, Map<String, dyna
 	if (json['isChoose'] != null) {
 		data.isChoose = json['isChoose'];
 	}
+	if (json['showMask'] != null) {
+		data.showMask = json['showMask'];
+	}
 	if (json['code'] != null) {
 		data.code = json['code'].toString();
 	}
@@ -109,6 +112,7 @@ myCollectionResponseListFromJson(MyCollectionResponseList data, Map<String, dyna
 Map<String, dynamic> myCollectionResponseListToJson(MyCollectionResponseList entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['isChoose'] = entity.isChoose;
+	data['showMask'] = entity.showMask;
 	data['code'] = entity.code;
 	data['type'] = entity.type;
 	data['storeCode'] = entity.storeCode;

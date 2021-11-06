@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 ///
-class IMVoiceOverlay extends StatelessWidget {
+class IMVoiceRecorderOverlay extends StatelessWidget {
   ///
-  const IMVoiceOverlay({
+  const IMVoiceRecorderOverlay({
     Key? key,
     this.icon,
     this.decoration = const BoxDecoration(

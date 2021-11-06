@@ -193,7 +193,7 @@ class CompanyNewsItem extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              tag,
+                              // tag,
                             ],
                           ),
                         ),
@@ -336,6 +336,8 @@ class CompanyNewsItem extends StatelessWidget {
                 ),
               ],
             ),
+          if (fileUrls.isNotEmpty && introduce.isNotEmpty)
+            const SizedBox(height: 8),
           if (fileUrls.length == 1)
             Stack(
               alignment: Alignment.center,
@@ -380,11 +382,14 @@ class CompanyNewsItem extends StatelessWidget {
                   spacing: 4,
                   runSpacing: 4,
                   children: fileUrls.map((item) {
-                    return Image.network(
-                      item.toString(),
-                      width: cell,
-                      height: cell,
-                      fit: BoxFit.cover,
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: Image.network(
+                        item.toString(),
+                        width: cell,
+                        height: cell,
+                        fit: BoxFit.cover,
+                      ),
                     );
                   }).toList(),
                 );
@@ -408,58 +413,66 @@ class CompanyNewsItem extends StatelessWidget {
         // ignore: avoid_print
         print(e);
       }
-      return Container(
-        margin: const EdgeInsets.only(top: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12), color: DSColors.color_F8),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                images,
-                width: 64,
-                height: 64,
+      return DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+              parameters: {"code": item.code ?? ""});
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: DSColors.color_F8),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  images,
+                  width: 64,
+                  height: 64,
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(fontSize: 14, color: DSColors.black3),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  TagTypeGoods(
-                      goodsPay: item.typeCode,
-                      addressType: item.addressType,
-                      typeCode: item.product?.typeCode),
-                  const SizedBox(height: 4),
-                  Row(
-                    children: [
-                      Text(
-                        "￥",
-                        style: TextStyle(
-                            fontSize: 10, color: DSColors.color_FFB74D),
-                      ),
-                      Text(
-                        minPrice,
-                        style: TextStyle(
-                            fontSize: 14, color: DSColors.color_FFB74D),
-                      )
-                    ],
-                  ),
-                ],
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          title,
+                          style:
+                              TextStyle(fontSize: 14, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    TagTypeGoods(
+                        goodsPay: item.typeCode,
+                        addressType: item.addressType,
+                        typeCode: item.product?.typeCode),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          "￥",
+                          style: TextStyle(
+                              fontSize: 10, color: DSColors.color_FFB74D),
+                        ),
+                        Text(
+                          minPrice,
+                          style: TextStyle(
+                              fontSize: 14, color: DSColors.color_FFB74D),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     } else {

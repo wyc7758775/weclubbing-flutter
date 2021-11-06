@@ -47,13 +47,11 @@ mixin GoodsInfoService {
   }
 
   /// 空
-  Future<ApiClientResult<List<GetGoodsSpecListResponseData>>>
-      _getGoodsSpecList() async =>
-          const ApiClientResult<List<GetGoodsSpecListResponseData>>();
+  Future<List<GetGoodsSpecListResponseData>> _getGoodsSpecList() async =>
+      <GetGoodsSpecListResponseData>[];
 
   /// 空
-  Future<ApiClientResult<int>> _getUserStatusOfMerchant() async =>
-      const ApiClientResult<int>();
+  Future<int> _getUserStatusOfMerchant() async => 0;
 
   /// 获取商品信息
   Future<ApiClientResult<GoodsInfo>> getGoodsInfoFromRemote(
@@ -65,8 +63,11 @@ mixin GoodsInfoService {
 
     try {
       // 获取商品信息
-      final _goodsInfoResult =
-          await _goodsInfoRepository.getGoodsInfo(eventCode);
+      final _goodsInfoResult = await ApiClient()
+          .getResult<GetGoodsInfoResponseData>(
+              path: GoodsApi.goodsInfo,
+              query: <String, String>{"eventCode": eventCode});
+      // await _goodsInfoRepository.getGoodsInfo(eventCode);
       success = _goodsInfoResult.success;
 
       if (_goodsInfoResult.isDataValid && _goodsInfoResult.data!.id != null) {
@@ -77,26 +78,50 @@ mixin GoodsInfoService {
 
         _resultData.goodsInfo = _goodsInfo;
 
+        /*
         final _syncResult = await Future.wait([
           if (_productCode != null)
-            _goodsInfoRepository.getGoodsSpecList(_productCode)
+            // _goodsInfoRepository.getGoodsSpecList(_productCode)
+            ApiClient().getResult<List<GetGoodsSpecListResponseData>>(
+                path: GoodsApi.goodsSkuList,
+                query: <String, String>{"productCode": _productCode})
           else
             _getGoodsSpecList(),
           if (_merchantCode != null && _userId != null)
-            _goodsInfoRepository.getUserStatusOfMerchant(_merchantCode, _userId)
+            // _goodsInfoRepository.getUserStatusOfMerchant(_merchantCode, _userId)
+            ApiClient().getResult<int>(
+                path: GoodsApi.userStatusOfMerchant,
+                query: <String, String>{
+                  "merchantCode": _merchantCode,
+                  "userId": _userId
+                })
           else
             _getUserStatusOfMerchant(),
         ]);
 
-        final _goodsSpecListResult = _syncResult[0];
+         */
+
+        final _goodsSpecListResult = await ApiClient()
+            .getResult<List<GetGoodsSpecListResponseData>>(
+                path: GoodsApi.goodsSkuList,
+                query: <String, String>{"productCode": _productCode!});
+
+        // final _goodsSpecListResult = _syncResult[0];
         if (_goodsSpecListResult.isDataValid) {
-          _resultData.goodsSpecList =
-              _goodsSpecListResult.data as List<GetGoodsSpecListResponseData>?;
+          _resultData.goodsSpecList = _goodsSpecListResult.data;
+          // _goodsSpecListResult.data as List<GetGoodsSpecListResponseData>?;
         }
 
-        final _userStatusOfMerchant = _syncResult[1];
+        // final _userStatusOfMerchant = _syncResult[1];
+        final _userStatusOfMerchant = await ApiClient().getResult<int>(
+            path: GoodsApi.userStatusOfMerchant,
+            query: <String, String>{
+              "merchantCode": _merchantCode ?? "",
+              "userId": _userId ?? ""
+            });
         if (_userStatusOfMerchant.isDataValid) {
-          _resultData.userStatusOfMerchant = _userStatusOfMerchant.data as int?;
+          _resultData.userStatusOfMerchant =
+              _userStatusOfMerchant.data; // as int?;
         }
 
         success = _goodsSpecListResult.isDataValid &&
@@ -373,11 +398,16 @@ mixin GoodsInfoService {
   }
 
   /// 分享后提交已分享
-  Future<bool> submitSharedService({required String eventCode}) async {
+  Future<bool> submitSharedService(
+      {required String eventCode, required String typeCode}) async {
     var result = false;
     try {
       final temp = await ApiClient().postResult<String>(
-          path: GoodsApi.submitShared,
+          path: typeCode == "internal"
+              ? GoodsApi.submitSharedInternalRewardEvent
+              : typeCode == "original"
+                  ? GoodsApi.submitSharedOriginalEvent
+                  : GoodsApi.submitSharedRewardEvent,
           query: <String, String>{"eventCode": eventCode});
       if (temp.result && temp.data != null) {
         result = true;

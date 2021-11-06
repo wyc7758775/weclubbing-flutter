@@ -55,6 +55,7 @@ class _HomeTabProductListState extends State<HomeTabProductList>
         listController: _listController,
         primary: true,
         refreshable: false,
+        frameRendering: true,
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,

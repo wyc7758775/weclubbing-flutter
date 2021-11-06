@@ -376,7 +376,7 @@ mixin CompanyService {
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
     var parame = <String, dynamic>{
-      'merchantCode': merchantCode,
+      'storeCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
@@ -801,4 +801,18 @@ mixin CompanyService {
     }
     return [];
   }
+
+  /// 获取合伙人动态
+  /// msh 2021/11/05 17:23
+  ///
+  /// 参数：
+  ///
+  /// * [lat，lng] 类型: [double], 必填 经纬度
+  /// * [key] 类型: [String], 必填 搜索关键字
+  /// * [radius] 类型: [int], 必填 搜索范围单位米
+  /// 结果：
+  ///
+  /// * [EstateList] - 如果为null则返回空的实体
+  ///
+
 }

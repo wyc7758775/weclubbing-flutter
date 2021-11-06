@@ -76,7 +76,7 @@ class DSLoader extends StatefulWidget {
         physics = null,
         onRefresh = null,
         onLoad = null,
-        taskIndependence = true,
+        taskIndependence = false,
         refresherHeader = null,
         headerIndex = 0,
         refresherFooter = null,
@@ -118,7 +118,7 @@ class DSLoader extends StatefulWidget {
     this.physics,
     this.onRefresh,
     this.onLoad,
-    this.taskIndependence = true,
+    this.taskIndependence = false,
     this.refresherHeader,
     this.headerIndex = 0,
     this.refresherFooter,
@@ -232,12 +232,17 @@ class _DSLoaderState extends State<DSLoader> {
 
   late DSLoaderEvent _lastEvent;
 
+  void _setLastEvent(DSLoaderEvent value) {
+    _lastEvent = value;
+    _controller?.lastEvent = _lastEvent;
+  }
+
   @override
   void initState() {
     super.initState();
-    _lastEvent = widget.enableCheckConnect
+    _setLastEvent(widget.enableCheckConnect
         ? (widget.initialEvent ?? const DSLoaderEvent.initState())
-        : const DSLoaderEvent.done();
+        : const DSLoaderEvent.done());
     WidgetsBinding.instance!.addPostFrameCallback((_) {
       _initState();
     });
@@ -265,7 +270,7 @@ class _DSLoaderState extends State<DSLoader> {
       stream: _controller?.streamEvent,
       initialData: _lastEvent,
       builder: (context, snapshot) {
-        _lastEvent = snapshot.data!;
+        _setLastEvent(snapshot.data!);
         // if (widget.eventBuilder != null) {
         //   return widget.eventBuilder!(
         //     context,
@@ -382,6 +387,7 @@ class _DSLoaderState extends State<DSLoader> {
     } else {
       await _request();
     }
+    _isInitState = true;
   }
 
   Future<void> _request() async {
@@ -409,16 +415,18 @@ class _DSLoaderState extends State<DSLoader> {
   }
 
   Future<void> _refresh() async {
+    if (_isRefreshing) {
+      return;
+    }
     _isRefreshing = true;
     await _reset();
     _isRefreshing = false;
   }
 
   Future<void> _reset() async {
-    _lastEvent = const DSLoaderEvent.initState();
+    _setLastEvent(const DSLoaderEvent.initState());
     _isInitState = false;
     await _initState();
-    _isInitState = true;
   }
 
   void _dispose() {

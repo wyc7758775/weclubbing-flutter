@@ -25,7 +25,29 @@ mixin MainService {
         error: e,
       );
     }
+  }
 
-    return null;
+  /**
+   * 取消订单
+   * @orderCodes * 多个订单以逗号相隔
+   * */
+  ///
+  Future<OrderDeleteEntity?> cancelOrder(String orderCodes) async {
+    try {
+      final result = await ApiClient().postResult<OrderDeleteEntity>(
+          path: OrderApiKeys.cancel,
+          query: <String, String>{
+            "orderCodes": orderCodes,
+          });
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'deleteOrder',
+        error: e,
+      );
+    }
   }
 }

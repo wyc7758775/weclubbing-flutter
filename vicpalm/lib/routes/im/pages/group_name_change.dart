@@ -9,11 +9,11 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 
-@GetXRouteGetPage(
-    name: IMPageKeys.imChatGroupNameChange, binding: IMChatDetailBinding)
 typedef PublicCallback = void Function(dynamic value);
 
 /// 主页聊天标签页
+@GetXRouteGetPage(
+    name: IMPageKeys.imChatGroupNameChange, binding: IMChatDetailBinding)
 class IMGroupNameChangePage extends GetView<dynamic> {
   ///
   IMGroupNameChangePage({Key? key}) : super(key: key);

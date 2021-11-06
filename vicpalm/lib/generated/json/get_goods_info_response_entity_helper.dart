@@ -262,6 +262,11 @@ getGoodsInfoResponseDataFromJson(
         ? int.tryParse(json['discounPriceYuan'])
         : json['discounPriceYuan'].toInt();
   }
+  if (json['inRewardEventProduct'] != null) {
+    data.inRewardEventProduct = (json['inRewardEventProduct'] as List)
+        .map((v) => GetGoodsInfoInRewardEventProduct().fromJson(v))
+        .toList();
+  }
   return data;
 }
 
@@ -337,6 +342,75 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(
   data['endTime'] = entity.endTime;
   data['priceYuan'] = entity.priceYuan;
   data['discounPriceYuan'] = entity.discounPriceYuan;
+  data['inRewardEventProduct'] =
+      entity.inRewardEventProduct?.map((v) => v.toJson())?.toList();
+  return data;
+}
+
+getGoodsInfoInRewardEventProductFromJson(
+    GetGoodsInfoInRewardEventProduct data, Map<String, dynamic> json) {
+  if (json['skuProperties'] != null) {
+    data.skuProperties = json['skuProperties'].toString();
+  }
+  if (json['referencePrice'] != null) {
+    data.referencePrice = json['referencePrice'] is String
+        ? int.tryParse(json['referencePrice'])
+        : json['referencePrice'].toInt();
+  }
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['bonus'] != null) {
+    data.bonus = json['bonus'] is String
+        ? int.tryParse(json['bonus'])
+        : json['bonus'].toInt();
+  }
+  if (json['managerBonus'] != null) {
+    data.managerBonus = json['managerBonus'] is String
+        ? int.tryParse(json['managerBonus'])
+        : json['managerBonus'].toInt();
+  }
+  if (json['onshelfCode'] != null) {
+    data.onshelfCode = json['onshelfCode'].toString();
+  }
+  if (json['sharePartnerBonus'] != null) {
+    data.sharePartnerBonus = json['sharePartnerBonus'] is String
+        ? int.tryParse(json['sharePartnerBonus'])
+        : json['sharePartnerBonus'].toInt();
+  }
+  if (json['causePartnerBonus'] != null) {
+    data.causePartnerBonus = json['causePartnerBonus'] is String
+        ? int.tryParse(json['causePartnerBonus'])
+        : json['causePartnerBonus'].toInt();
+  }
+  if (json['discountPrice'] != null) {
+    data.discountPrice = json['discountPrice'] is String
+        ? int.tryParse(json['discountPrice'])
+        : json['discountPrice'].toInt();
+  }
+  if (json['inRewardEventCode'] != null) {
+    data.inRewardEventCode = json['inRewardEventCode'].toString();
+  }
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> getGoodsInfoInRewardEventProductToJson(
+    GetGoodsInfoInRewardEventProduct entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['skuProperties'] = entity.skuProperties;
+  data['referencePrice'] = entity.referencePrice;
+  data['code'] = entity.code;
+  data['bonus'] = entity.bonus;
+  data['managerBonus'] = entity.managerBonus;
+  data['onshelfCode'] = entity.onshelfCode;
+  data['sharePartnerBonus'] = entity.sharePartnerBonus;
+  data['causePartnerBonus'] = entity.causePartnerBonus;
+  data['discountPrice'] = entity.discountPrice;
+  data['inRewardEventCode'] = entity.inRewardEventCode;
+  data['id'] = entity.id;
   return data;
 }
 

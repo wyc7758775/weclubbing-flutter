@@ -1,4 +1,4 @@
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 
 getImGroupsListEntityDataFromJson(GetImGroupsListEntityData data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
@@ -96,6 +96,9 @@ getImGroupsListEntityDataFromJson(GetImGroupsListEntityData data, Map<String, dy
 	if (json['mName'] != null) {
 		data.mName = json['mName'].toString();
 	}
+	if (json['selected'] != null) {
+		data.selected = json['selected'];
+	}
 	return data;
 }
 
@@ -128,5 +131,6 @@ Map<String, dynamic> getImGroupsListEntityDataToJson(GetImGroupsListEntityData e
 	data['merchantCode'] = entity.merchantCode;
 	data['mCode'] = entity.mCode;
 	data['mName'] = entity.mName;
+	data['selected'] = entity.selected;
 	return data;
 }

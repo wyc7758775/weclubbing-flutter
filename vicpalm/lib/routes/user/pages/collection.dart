@@ -115,7 +115,7 @@ class _CollectionState extends State<Collection>
                   children: [
                     DSTouchable(
                       onPress: () {
-                        // _collectionController.delList();
+                        _collectionController.delList();
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -168,31 +168,31 @@ class _CollectionState extends State<Collection>
 
     for (int i = 0; i < titles.length; i++) {
       final item = titles[i];
-      list.add(DSTouchable(
-          onPress: () {
-            _collectionController.typeIndex = i;
-            tabController!.index = i;
-          },
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Text(
-                item,
-                style: TextStyle(
-                    fontSize: 15,
-                    color: i == _collectionController.typeIndex
-                        ? DSColors.primaryColor
-                        : DSColors.black3),
-              ),
-              const SizedBox(height: 4),
-              if (i == _collectionController.typeIndex)
-                Container(
-                  width: 20,
-                  height: 3,
-                  color: DSColors.primaryColor,
-                )
-            ],
-          )));
+      list.add(DSTouchable(onPress: () {
+        _collectionController.typeIndex = i;
+        tabController!.index = i;
+      }, child: Obx(() {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Text(
+              item,
+              style: TextStyle(
+                  fontSize: 15,
+                  color: i == _collectionController.typeIndex
+                      ? DSColors.primaryColor
+                      : DSColors.black3),
+            ),
+            const SizedBox(height: 4),
+            if (i == _collectionController.typeIndex)
+              Container(
+                width: 20,
+                height: 3,
+                color: DSColors.primaryColor,
+              )
+          ],
+        );
+      })));
     }
 
     return Container(
@@ -218,28 +218,36 @@ class _CollectionState extends State<Collection>
 
   Widget getListView(int index) {
     return DSList<MyCollectionResponseList>.list(
+        listController: _collectionController.listController,
         requestNetworkData: (page) async {
-      final result =
-          await _collectionController.getUserCollectionData(index, page);
+          final result =
+              await _collectionController.getUserCollectionData(index, page);
 
-      return DSListRequestNetworkResult<MyCollectionResponseList>(
-        noMore: result.xList == null || result.xList!.isEmpty,
-        data: result.xList,
-      );
-    }, itemBuilder: (MyCollectionResponseList? item, int index) {
-      return CollectionItem(
-          delBack: () {
-            _collectionController.deleteCollection(index);
-          },
-          onChange: (bool check) {
-            if (check) {
-              item!.isChoose = true;
-            } else {
-              item!.isChoose = false;
-            }
-          },
-          itemInfo: item!);
-    });
+          if (page == 1) {
+            _collectionController.dataList.clear();
+          }
+
+          _collectionController.dataList.addAll(result.xList ?? []);
+
+          return DSListRequestNetworkResult<MyCollectionResponseList>(
+            noMore: result.xList == null || result.xList!.isEmpty,
+            data: result.xList,
+          );
+        },
+        itemBuilder: (MyCollectionResponseList? item, int index) {
+          return CollectionItem(
+              delBack: () {
+                _collectionController.deleteCollection(item!);
+              },
+              onChange: (bool check) {
+                if (check) {
+                  item!.isChoose = true;
+                } else {
+                  item!.isChoose = false;
+                }
+              },
+              itemInfo: item!);
+        });
   }
 }
 
@@ -267,9 +275,6 @@ class CollectionItem extends StatefulWidget {
 }
 
 class _CollectionItemState extends State<CollectionItem> {
-  ///
-  bool showMask = false;
-
   final _collectionController = Get.find<UserCollectionController>();
 
   /// 是否选中
@@ -463,9 +468,11 @@ class _CollectionItemState extends State<CollectionItem> {
                                             width: 4,
                                           ),
                                           Text(
-                                            getDistance(
-                                                widget.itemInfo.info?.lat,
-                                                widget.itemInfo.info?.lng),
+                                            Commons.getLocationDistance(
+                                                lat: widget.itemInfo.info?.lat,
+                                                lng:
+                                                    widget.itemInfo.info?.lng ??
+                                                        0),
                                             style: TextStyle(
                                                 fontSize: 14,
                                                 color: DSColors.black6),
@@ -648,7 +655,7 @@ class _CollectionItemState extends State<CollectionItem> {
                       Expanded(child: Container()),
                       DSTouchable(
                         onPress: () {
-                          showMask = !showMask;
+                          widget.itemInfo.showMask = !widget.itemInfo.showMask;
                           setState(() {});
                         },
                         child: Icon(
@@ -663,10 +670,10 @@ class _CollectionItemState extends State<CollectionItem> {
               ],
             ),
           ),
-          if (showMask)
+          if (widget.itemInfo.showMask)
             DSTouchable(
               onPress: () {
-                showMask = !showMask;
+                widget.itemInfo.showMask = !widget.itemInfo.showMask;
                 setState(() {});
               },
               child: Container(
@@ -756,7 +763,7 @@ class _CollectionItemState extends State<CollectionItem> {
                                     ),
                                     DSTouchable(
                                       onPress: () {
-                                        showMask = false;
+                                        widget.itemInfo.showMask = false;
                                         _collectionController.isManager = true;
                                         setState(() {});
                                       },
@@ -851,32 +858,5 @@ class _CollectionItemState extends State<CollectionItem> {
         ],
       ),
     );
-  }
-
-  String getDistance(double? lat1, double? lng1) {
-    /// 单位：米
-    /// def ：地球半径
-
-    if (LocationManager.locationInfo["city"] == null ||
-        (lat1 ?? 0) <= 0 ||
-        (lng1 ?? 0) <= 0) {
-      return "未获取到定位";
-    }
-
-    double lat2 = LocationManager.locationInfo["lat"] as double;
-    double lng2 = LocationManager.locationInfo["lng"] as double;
-    double def = 6378137.0;
-    double radLat1 = _rad(lat1!);
-    double radLat2 = _rad(lat2);
-    double a = radLat1 - radLat2;
-    double b = _rad(lng1!) - _rad(lng2);
-    double s = 2 *
-        asin(sqrt(pow(sin(a / 2), 2) +
-            cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
-    return (s * def).roundToDouble().toString() + "m";
-  }
-
-  double _rad(double d) {
-    return d * pi / 180.0;
   }
 }

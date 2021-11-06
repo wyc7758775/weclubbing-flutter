@@ -12,8 +12,8 @@ mixin ShoppingCartService {
   ///获取购物车列表
   Future<List<ShoppingCartEntity>> getShoppingCartList() async {
     try {
-      final _result = await ApiClient().getResult<List<ShoppingCartEntity>>(
-          path: GoodsApi.cartList, showLoading: true);
+      final _result = await ApiClient()
+          .getResult<List<ShoppingCartEntity>>(path: GoodsApi.cartList);
       return _result.data ?? [];
     } on Exception catch (e) {
       Logger().debug('getShoppingCartList', error: e);
@@ -26,7 +26,8 @@ mixin ShoppingCartService {
     try {
       final _result = await ApiClient().postResult<ResultInfo>(
           path: GoodsApi.delCart,
-          query: <String, String>{"ids": json.encode(list)});
+          query: <String, String>{"ids": json.encode(list)},
+          showLoading: true);
       return _result;
     } on Exception catch (e) {
       Logger().debug('delShoppingCartList', error: e);
@@ -69,8 +70,8 @@ mixin ShoppingCartService {
       'endDeliveryTime': endDeliveryTime
     };
     queryParameters.removeWhere((key, dynamic value) => value == null);
-    final _result = await ApiClient()
-        .postResult<ResultInfo>(path: GoodsApi.addCart, query: queryParameters);
+    final _result = await ApiClient().postResult<ResultInfo>(
+        path: GoodsApi.addCart, query: queryParameters, showLoading: true);
     return _result.result;
   }
 
