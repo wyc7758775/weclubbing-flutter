@@ -4,8 +4,10 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
@@ -74,9 +76,15 @@ class OrderMakeController extends GetxController with OrderMakeService {
   Map<String, ShoppingCartSubmitResponseEntity> get vipCouponMap =>
       _vipCouponMap;
 
+  ///把全部价格加上去
+  final totalPriceMap = <String, CartSubmitPriceEntity>{}.obs;
+
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
     for (final ShoppingCartEntity entity in shoppingCartResponse) {
+      double totalDiscount = 0;
+      double totalPrice = 0;
+      double totalOrigin = 0;
       for (final ShoppingCartItems item in entity.items) {
         if (item.productTypeCode == "logistics") {
           entity.logisticsItems.add(item);
@@ -89,6 +97,19 @@ class OrderMakeController extends GetxController with OrderMakeService {
         } else if (item.productTypeCode == "fresh") {
           entity.freshItems.add(item);
         }
+        final int price = item.price as int;
+        totalOrigin = totalOrigin + price;
+        totalPrice = totalPrice + price;
+      }
+      final storeCode = entity.storeCode ?? "";
+      if (storeCode != "") {
+        final submitPrice = CartSubmitPriceEntity();
+        submitPrice.totalDamage = 0;
+        submitPrice.totalDiscount = totalDiscount;
+        submitPrice.totalLogistics = 0;
+        submitPrice.totalOrigin = totalOrigin;
+        submitPrice.totalPrice = totalPrice;
+        totalPriceMap[storeCode] = submitPrice;
       }
     }
 
@@ -429,5 +450,24 @@ class OrderMakeController extends GetxController with OrderMakeService {
     templeCalculate.deliveryPrice = deliveryPrice;
 
     return templeCalculate;
+  }
+
+  ///计算折扣
+  double calculateDiscount(List<GoodsCouponsEntity> discounts, int buyNum) {
+    double zeKou = 0;
+    if (discounts.isNotEmpty) {
+      for (var list in discounts) {
+        var num = 1;
+        if (list.operation == "add") {
+          num = 1;
+        } else if (list.operation == "add_and_multiply") {
+          num = buyNum;
+        }
+        // value非空  空的肯定是接口问题
+        zeKou = zeKou + list.value! * num;
+      }
+      zeKou = zeKou / 100;
+    }
+    return zeKou;
   }
 }
