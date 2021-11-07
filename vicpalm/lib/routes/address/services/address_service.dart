@@ -151,7 +151,9 @@ mixin AddressService {
   Future<ApiClientResult> addCustomerAddress(
       {required CustomerAddress customerAddress}) async {
     final result = await ApiClient().postResult<dynamic>(
-        path: AddressApi.saveAddress, query: customerAddress.toJson());
+        path: AddressApi.saveAddress,
+        query: customerAddress.toJson(),
+        showLoading: true);
     return result;
   }
 

@@ -57,8 +57,10 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
   Widget build(BuildContext context) {
     final set = <Marker>{};
     set.add(Marker(position: LatLng(lat ?? 0, lng ?? 0)));
+
     return PageWidget(
       titleLabel: name,
+      isTouchHideInput: false,
       action: [
         DSTouchable(
             onPress: toNavigation,

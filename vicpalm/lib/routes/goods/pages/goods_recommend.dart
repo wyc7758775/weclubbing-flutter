@@ -112,6 +112,10 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                 child: DSSearch(
                   showIcon: true,
                   placeholder: "搜索商品...",
+                  onChange: (String value) {
+                    controller.keyWord(value);
+                    refresh();
+                  },
                 ),
               ),
             ),

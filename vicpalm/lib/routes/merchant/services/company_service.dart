@@ -11,7 +11,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -83,7 +85,14 @@ mixin CompanyService {
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+
+            int count = 0;
+            for (var temp in _resultData.companyGoodsType!.typeList) {
+              count += temp.count ?? 0;
+            }
+
             all.name = "全部商品";
+            all.count = count;
             _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
@@ -376,7 +385,7 @@ mixin CompanyService {
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
     var parame = <String, dynamic>{
-      'merchantCode': merchantCode,
+      'storeCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
@@ -800,5 +809,41 @@ mixin CompanyService {
       Logger().debug("getEstateList", error: e);
     }
     return [];
+  }
+
+  /// 获取合伙人动态
+  /// msh 2021/11/06 15:23
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 企业code
+  /// * [limit] 类型: [String], 每页显示
+  /// * [index] 类型: [int], 页码
+  /// 结果：
+  ///
+  /// * [CompanyPartnerNewsEntity] - 如果为null则返回空的实体
+
+  Future<CompanyPartnerNewsEntity> getMerchantPartnerNewsService({
+    required String merchantCode,
+    required int page,
+    int? limit,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyPartnerNewsEntity>(
+          path: MerchantApi.merchantPartnerNews,
+          query: <String, String>{
+            "merchantCode": merchantCode,
+            "index": page.toString(),
+            "limit": (limit ?? 20).toString(),
+            "setMerchant": "true",
+          });
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('signInCheckStatus', error: e);
+    }
+
+    return CompanyPartnerNewsEntity();
   }
 }

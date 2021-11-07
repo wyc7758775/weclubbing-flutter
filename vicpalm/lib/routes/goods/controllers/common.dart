@@ -1,8 +1,11 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'dart:math';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 常用工具类
 class Commons {
@@ -100,5 +103,70 @@ class Commons {
       }
     }
     return result;
+  }
+
+  /// 获取经纬度距离
+  static String getDistance({
+    required double lat1,
+    required double lng1,
+    required double lat2,
+    required double lng2,
+  }) {
+    /// 单位：米
+    /// def ：地球半径
+
+    double def = 6378137.0;
+    double radLat1 = _rad(lat1);
+    double radLat2 = _rad(lat2);
+    double a = radLat1 - radLat2;
+    double b = _rad(lng1) - _rad(lng2);
+    double s = 2 *
+        asin(sqrt(pow(sin(a / 2), 2) +
+            cos(radLat1) * cos(radLat2) * pow(sin(b / 2), 2)));
+    return (s * def).roundToDouble().toString() + "m";
+  }
+
+  /// 获取定位距离
+  static String getLocationDistance({double? lat, double? lng}) {
+    /// 单位：米
+    /// def ：地球半径
+
+    if (LocationManager.locationInfo["city"] == null ||
+        (lat ?? 0) <= 0 ||
+        (lng ?? 0) <= 0) {
+      return "";
+    }
+    double lat2 = LocationManager.locationInfo["lat"] as double;
+    double lng2 = LocationManager.locationInfo["lng"] as double;
+
+    return getDistance(lat1: lat!, lng1: lng!, lat2: lat2, lng2: lng2);
+  }
+
+  static double _rad(double d) {
+    return d * pi / 180.0;
+  }
+
+  /// 获取业务时间
+  static String getBusinessTime(int? dataTime) {
+    final _timeNow = DateTime.now();
+    final _timeService =
+        DateTime.fromMillisecondsSinceEpoch(dataTime ?? 0).toLocal();
+    final difference = _timeNow.difference(_timeService);
+
+    String _time = "";
+    if (difference.inDays == 0) {
+      _time = _timeService.format(format: "HH:mm");
+    } else if (difference.inDays == 1) {
+      _time = "昨天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays == 2) {
+      _time = "前天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays > 2) {
+      if (_timeNow.year != _timeService.year) {
+        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
+      } else {
+        _time = _timeService.format(format: "MM月DD日HH:mm");
+      }
+    }
+    return _time;
   }
 }

@@ -118,11 +118,11 @@ class EMGroup {
       owner: map.stringValue('owner'),
       announcement: map.stringValue('announcement'),
       memberCount: map.intValue('memberCount') ?? 0,
-      memberList: map['memberList'] as List<String>?,
-      adminList: map['adminList'] as List<String>?,
-      blackList: map['blackList'] as List<String>?,
-      muteList: map['muteList'] as List<String>?,
-      sharedFileList: map['sharedFileList'] as List<String>?,
+      memberList: (map['memberList'] as List<dynamic>?)?.cast<String>(),
+      adminList: (map['adminList'] as List<dynamic>?)?.cast<String>(),
+      blackList: (map['blackList'] as List<dynamic>?)?.cast<String>(),
+      muteList: (map['muteList'] as List<dynamic>?)?.cast<String>(),
+      sharedFileList: (map['sharedFileList'] as List<dynamic>?)?.cast<String>(),
       noticeEnable: map.boolValue('noticeEnable'),
       messageBlocked: map.boolValue('messageBlocked'),
       isAllMemberMuted: map.boolValue('isAllMemberMuted'),
@@ -478,7 +478,7 @@ class EMGroupSharedFile {
     data['fileName'] = fileName;
     data['fileOwner'] = fileOwner;
     data['createTime'] = createTime;
-    data['fileSize'] = fileSize;
+    data['fileSize'] = fileSize ?? 0;
     return data;
   }
 

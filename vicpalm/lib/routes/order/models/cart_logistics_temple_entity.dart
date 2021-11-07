@@ -64,6 +64,12 @@ class CartLogisticsTempleEntity with JsonConvert<CartLogisticsTempleEntity> {
 
   ///
   int? isHaveLogisticArea;
+
+  ///是否支持配送
+  bool? delivery;
+
+  ///配送总价
+  double? deliveryPrice;
 }
 
 ///

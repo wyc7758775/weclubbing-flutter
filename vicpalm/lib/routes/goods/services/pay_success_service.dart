@@ -19,9 +19,7 @@ mixin PaySuccessService {
   Future<CompanyInfoMerchant> guessMerchant() async {
     try {
       final _result = await ApiClient().getResult<List<CompanyInfoMerchant>>(
-          path: GoodsApi.guessMerchants,
-          query: <String, int>{'size': 1},
-          showLoading: true);
+          path: GoodsApi.guessMerchants, query: <String, int>{'size': 1});
       if (_result.data != null) {
         return _result.data![0];
       }
@@ -45,9 +43,7 @@ mixin PaySuccessService {
     try {
       final _result = await ApiClient()
           .getResult<List<GetChatroomListResponseData>>(
-              path: GoodsApi.guessChatrooms,
-              query: <String, int>{'size': 6},
-              showLoading: true);
+              path: GoodsApi.guessChatrooms, query: <String, int>{'size': 6});
       if (_result.data != null) {
         return _result.data ?? [];
       }

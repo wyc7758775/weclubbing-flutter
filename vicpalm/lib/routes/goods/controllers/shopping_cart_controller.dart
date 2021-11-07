@@ -87,14 +87,14 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///刷新购物车列表
   Future<void> shoppingCartDataList() async {
-    _dataList.clear();
-
     ///初始化购物车
     if (_userController.userInfo.id != '') {
       cartList = await getShoppingCartList();
     } else {
       DSToast.show(text: '请先登录');
     }
+
+    _dataList.clear();
 
     ///初始化列表
     for (int i = 0; i < cartList.length; i++) {
@@ -111,7 +111,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       };
       _dataList.add(temp);
     }
-    _dataList.assignAll(_dataList.toList());
+    // _dataList.assignAll(_dataList.toList());
   }
 
   ///移除购物车  商品

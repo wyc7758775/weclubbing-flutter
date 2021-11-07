@@ -120,6 +120,11 @@ shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
         ? int.tryParse(json['stock'])
         : json['stock'].toInt();
   }
+  if (json['weight'] != null) {
+    data.weight = json['weight'] is String
+        ? int.tryParse(json['weight'])
+        : json['weight'].toInt();
+  }
   if (json['addressType'] != null) {
     data.addressType = json['addressType'].toString();
   }
@@ -135,6 +140,11 @@ shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
     data.autoFinishTime = json['autoFinishTime'] is String
         ? int.tryParse(json['autoFinishTime'])
         : json['autoFinishTime'].toInt();
+  }
+  if (json['eventEndTime'] != null) {
+    data.eventEndTime = json['eventEndTime'] is String
+        ? int.tryParse(json['eventEndTime'])
+        : json['eventEndTime'].toInt();
   }
   if (json['coupons'] != null) {
     data.coupons =
@@ -172,10 +182,12 @@ Map<String, dynamic> shoppingCartItemsToJson(ShoppingCartItems entity) {
   data['skuName'] = entity.skuName;
   data['status'] = entity.status;
   data['stock'] = entity.stock;
+  data['weight'] = entity.weight;
   data['addressType'] = entity.addressType;
   data['productCode'] = entity.productCode;
   data['numPerUser'] = entity.numPerUser;
   data['autoFinishTime'] = entity.autoFinishTime;
+  data['eventEndTime'] = entity.eventEndTime;
   data['coupons'] = entity.coupons;
   data['productTypeCodeName'] = entity.productTypeCodeName;
   data['typeName'] = entity.typeName;
