@@ -209,6 +209,8 @@ import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team
 import 'package:com_weclubbing_vicpalm/generated/json/business_team_partner_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/cart_submit_price_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_collection_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_collection_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
@@ -1204,6 +1206,9 @@ class JsonConvert<T> {
       case GetStyleAllResponseData:
         return getStyleAllResponseDataFromJson(
             data as GetStyleAllResponseData, json) as T;
+      case CartSubmitPriceEntity:
+        return cartSubmitPriceEntityFromJson(
+            data as CartSubmitPriceEntity, json) as T;
       case GetCollectionListResponseData:
         return getCollectionListResponseDataFromJson(
             data as GetCollectionListResponseData, json) as T;
@@ -2536,6 +2541,8 @@ class JsonConvert<T> {
             data as GetStyleAllResponseEntity);
       case GetStyleAllResponseData:
         return getStyleAllResponseDataToJson(data as GetStyleAllResponseData);
+      case CartSubmitPriceEntity:
+        return cartSubmitPriceEntityToJson(data as CartSubmitPriceEntity);
       case GetCollectionListResponseData:
         return getCollectionListResponseDataToJson(
             data as GetCollectionListResponseData);
@@ -3701,6 +3708,8 @@ class JsonConvert<T> {
       return GetStyleAllResponseEntity().fromJson(json);
     } else if (type == (GetStyleAllResponseData).toString()) {
       return GetStyleAllResponseData().fromJson(json);
+    } else if (type == (CartSubmitPriceEntity).toString()) {
+      return CartSubmitPriceEntity().fromJson(json);
     } else if (type == (GetCollectionListResponseData).toString()) {
       return GetCollectionListResponseData().fromJson(json);
     } else if (type == (GetCollectionListResponseDataMerchant).toString()) {
@@ -5538,6 +5547,11 @@ class JsonConvert<T> {
       return data
           .map<GetStyleAllResponseData>(
               (e) => GetStyleAllResponseData().fromJson(e))
+          .toList() as M;
+    } else if (<CartSubmitPriceEntity>[] is M) {
+      return data
+          .map<CartSubmitPriceEntity>(
+              (e) => CartSubmitPriceEntity().fromJson(e))
           .toList() as M;
     } else if (<GetCollectionListResponseData>[] is M) {
       return data

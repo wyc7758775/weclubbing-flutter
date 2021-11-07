@@ -1,47 +1,46 @@
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_entity.dart';
 
-cartSubmitPriceEntityEntityFromJson(
-    CartSubmitPriceEntityEntity data, Map<String, dynamic> json) {
+cartSubmitPriceEntityFromJson(
+    CartSubmitPriceEntity data, Map<String, dynamic> json) {
   if (json['totalPrice'] != null) {
     data.totalPrice = json['totalPrice'] is String
-        ? int.tryParse(json['totalPrice'])
-        : json['totalPrice'].toInt();
+        ? double.tryParse(json['totalPrice'])
+        : json['totalPrice'].toDouble();
   }
   if (json['totalOrigin'] != null) {
     data.totalOrigin = json['totalOrigin'] is String
-        ? int.tryParse(json['totalOrigin'])
-        : json['totalOrigin'].toInt();
+        ? double.tryParse(json['totalOrigin'])
+        : json['totalOrigin'].toDouble();
   }
   if (json['totalDiscount'] != null) {
     data.totalDiscount = json['totalDiscount'] is String
-        ? int.tryParse(json['totalDiscount'])
-        : json['totalDiscount'].toInt();
+        ? double.tryParse(json['totalDiscount'])
+        : json['totalDiscount'].toDouble();
   }
   if (json['totalLogistics'] != null) {
     data.totalLogistics = json['totalLogistics'] is String
-        ? int.tryParse(json['totalLogistics'])
-        : json['totalLogistics'].toInt();
+        ? double.tryParse(json['totalLogistics'])
+        : json['totalLogistics'].toDouble();
   }
   if (json['totalDamage'] != null) {
     data.totalDamage = json['totalDamage'] is String
-        ? int.tryParse(json['totalDamage'])
-        : json['totalDamage'].toInt();
+        ? double.tryParse(json['totalDamage'])
+        : json['totalDamage'].toDouble();
   }
   if (json['vipDicount'] != null) {
     data.vipDicount = json['vipDicount'] is String
-        ? int.tryParse(json['vipDicount'])
-        : json['vipDicount'].toInt();
+        ? double.tryParse(json['vipDicount'])
+        : json['vipDicount'].toDouble();
   }
   if (json['vipBalance'] != null) {
     data.vipBalance = json['vipBalance'] is String
-        ? int.tryParse(json['vipBalance'])
-        : json['vipBalance'].toInt();
+        ? double.tryParse(json['vipBalance'])
+        : json['vipBalance'].toDouble();
   }
   return data;
 }
 
-Map<String, dynamic> cartSubmitPriceEntityEntityToJson(
-    CartSubmitPriceEntityEntity entity) {
+Map<String, dynamic> cartSubmitPriceEntityToJson(CartSubmitPriceEntity entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['totalPrice'] = entity.totalPrice;
   data['totalOrigin'] = entity.totalOrigin;
