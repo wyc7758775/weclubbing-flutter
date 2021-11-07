@@ -39,94 +39,95 @@ class OrderProductItem extends StatelessWidget {
     final String goodsSku = items.skuName;
     final String num = items.num.toString();
     final String price = Util.getPriceInFen2yuan(items.price.toString());
-    return IntrinsicHeight(
-      child: Column(
-        children: [
-          Row(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Image.network(
-                  goodsImage,
-                  width: 100,
-                  height: 100,
-                  fit: BoxFit.cover,
-                ),
+    return Container(
+      padding:
+          EdgeInsets.only(bottom: index > 0 && index < maxLength - 1 ? 12 : 0),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
+              child: Image.network(
+                goodsImage,
+                width: 100,
+                height: 100,
+                fit: BoxFit.cover,
               ),
-              Expanded(
-                  child: Container(
-                margin: const EdgeInsets.only(left: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                                child: DSText(
-                              data: goodsName,
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black3),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            )),
-                            SizedBox(
-                              width: DSCommonStyles.spacingSm,
-                            ),
-                            DSText(
-                              data: "￥$price",
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black3),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
+            ),
+            Expanded(
+                child: Container(
+              margin: const EdgeInsets.only(left: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
                               child: DSText(
-                                data: goodsSku,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    fontSize: 14, color: DSColors.black9),
-                              ),
-                            ),
-                            SizedBox(
-                              width: DSCommonStyles.spacingSm,
-                            ),
-                            DSText(
-                              data: "X$num",
+                            data: goodsName,
+                            style:
+                                TextStyle(fontSize: 14, color: DSColors.black3),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          )),
+                          SizedBox(
+                            width: DSCommonStyles.spacingSm,
+                          ),
+                          DSText(
+                            data: "￥$price",
+                            style:
+                                TextStyle(fontSize: 14, color: DSColors.black3),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: DSText(
+                              data: goodsSku,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                   fontSize: 14, color: DSColors.black9),
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    TagTypeGoods(
-                      typeCode: orderInstance.items[0].typeCode,
-                      addressType: orderInstance.addressType,
-                      goodsPay: orderInstance.items[0].eventTypeCode,
-                    ),
-                  ],
-                ),
-              )),
-              // index > 0 && index < maxLength + 1
-              //     ? SizedBox(height: DSCommonStyles.spacingXs)
-              //     : const SizedBox()
-            ],
-          ),
-          SizedBox(
-            height: index > 0 && index < maxLength - 1 ? 12 : 0,
-          ),
-        ],
+                          ),
+                          SizedBox(
+                            width: DSCommonStyles.spacingSm,
+                          ),
+                          DSText(
+                            data: "X$num",
+                            style:
+                                TextStyle(fontSize: 14, color: DSColors.black9),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  TagTypeGoods(
+                    typeCode: orderInstance.items[0].typeCode,
+                    addressType: orderInstance.addressType,
+                    goodsPay: orderInstance.items[0].eventTypeCode,
+                  ),
+                ],
+              ),
+            )),
+            // index > 0 && index < maxLength + 1
+            //     ? SizedBox(height: DSCommonStyles.spacingXs)
+            //     : const SizedBox()
+          ],
+        ),
       ),
     );
   }
+
+  // SizedBox(
+  // height: index > 0 && index < maxLength - 1 ? 12 : 0,
+  // ),
 }

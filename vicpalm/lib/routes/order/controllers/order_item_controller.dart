@@ -88,7 +88,7 @@ class OrderItemController extends GetxController {
       {int status = 0,
       String addressType = 'user',
       int? afterSaleStatus,
-      double? endPayTime,
+      int? endPayTime,
       int? dueTime,
       int? endTime,
       String orderType = 'customer',
@@ -141,7 +141,7 @@ class OrderItemController extends GetxController {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
       },
       'status1': () {
-        return {0: '待支付', 1: '超出付款时间/已取消待付款订单'};
+        return {0: '待支付', 1: 'status1'};
       },
       'status2': () {
         return orderStatus2(

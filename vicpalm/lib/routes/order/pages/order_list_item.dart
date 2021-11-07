@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -14,7 +12,6 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/radio/radio.dart';
@@ -84,7 +81,7 @@ class OrderItem extends StatelessWidget {
         .getOrderStatusText(
             status: order.status,
             addressType: order.addressType,
-            endPayTime: order.endPayTime.toDouble(),
+            endPayTime: order.endPayTime,
             isSigned: order.isSigned,
             dueTime: order.dueTime,
             onshelfStoreCode: order.onshelfStoreCode,
@@ -137,7 +134,7 @@ class OrderItem extends StatelessWidget {
     if (isShowRadio == null || !isShowRadio!) {
       return const SizedBox();
     }
-    return Container(
+    return SizedBox(
       width: 50,
       height: 50,
       child: DSRadio(
@@ -389,7 +386,8 @@ class OrderItem extends StatelessWidget {
       height: 50,
       child: Row(
         children: [
-          Expanded(child: Container()),
+          // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
+          _buildDeadline(),
           Expanded(
               child: Row(
             // crossAxisAlignment: CrossAxisAlignment.end,
@@ -399,5 +397,34 @@ class OrderItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildDeadline() {
+    if (order.status != 1) {
+      return const Expanded(
+        child: SizedBox(),
+      );
+    }
+    return Expanded(
+        child: Row(
+      children: [
+        Text(
+          '截止时间: ',
+          style: TextStyle(
+              color: DSColors.black6, fontSize: DSCommonStyles.fontSizePrimary),
+        ),
+        DSCountdown(
+          duration: Duration(milliseconds: order.endPayTime),
+          onChange: (value) {},
+          builder: (value) {
+            return Text(
+              Util.getEndTimeText(order.endPayTime,
+                  hasUnitType: DateUnitType.hours),
+              style: TextStyle(color: DSColors.black6, fontSize: 14),
+            );
+          },
+        )
+      ],
+    ));
   }
 }

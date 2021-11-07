@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -262,6 +263,35 @@ class OrderDetails extends GetView<dynamic> {
     );
   }
 
+  Widget _buildReplenishText(String? replenishText, int endPayTime) {
+    if (replenishText == 'status1') {
+      return Row(
+        children: [
+          Text('你还未支付，此订单将在 ',
+              style: TextStyle(color: DSColors.black26, fontSize: 14)),
+          DSCountdown(
+            duration: Duration(milliseconds: endPayTime),
+            onChange: (value) {},
+            builder: (value) {
+              return Text(
+                Util.getEndTimeText(endPayTime,
+                    hasUnitType: DateUnitType.hours),
+                style: TextStyle(color: DSColors.white, fontSize: 14),
+              );
+            },
+          ),
+          Text(' 后自动取消',
+              style: TextStyle(color: DSColors.black26, fontSize: 14)),
+        ],
+      );
+    } else {
+      return DSText(
+        data: replenishText ?? '',
+        style: TextStyle(fontSize: 12, color: DSColors.white),
+      );
+    }
+  }
+
   /// 订单状态
   Widget getOrderState() {
     var order = _orderController.orderInfoEntity;
@@ -270,7 +300,7 @@ class OrderDetails extends GetView<dynamic> {
         _orderItemController.getOrderStatusText(
             status: order.status,
             addressType: order.addressType,
-            endPayTime: order.endPayTime.toDouble(),
+            endPayTime: order.endPayTime,
             isSigned: order.isSigned,
             dueTime: order.dueTime,
             onshelfStoreCode: order.onshelfStoreCode,
@@ -278,6 +308,9 @@ class OrderDetails extends GetView<dynamic> {
             storeCode: order.storeCode,
             trackingNumberExist: order.trackingNumberExist,
             typeCode: orderItems.typeCode);
+
+    final String tagText = orderStatusText['tagText'].toString();
+    final String replenishText = orderStatusText['replenishText'].toString();
 
     return Container(
       height: 100,
@@ -296,7 +329,7 @@ class OrderDetails extends GetView<dynamic> {
           Row(
             children: [
               DSText(
-                data: orderStatusText['tagText'].toString(),
+                data: tagText,
                 style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -304,16 +337,11 @@ class OrderDetails extends GetView<dynamic> {
               )
             ],
           ),
-          const SizedBox(
-            height: 12,
+          SizedBox(
+            height: DSCommonStyles.spacingXs,
           ),
           Row(
-            children: [
-              DSText(
-                data: orderStatusText['replenishText'].toString(),
-                style: TextStyle(fontSize: 12, color: DSColors.white),
-              ),
-            ],
+            children: [_buildReplenishText(replenishText, order.endPayTime)],
           ),
         ],
       ),
@@ -378,6 +406,7 @@ class OrderDetails extends GetView<dynamic> {
                     );
                   } finally {
                     Get.arguments['callback'].refresh();
+                    Get.back(result: '做完这些就返回上一页');
                     await loadingFn();
                   }
                 });
@@ -408,6 +437,7 @@ class OrderDetails extends GetView<dynamic> {
                     );
                   } finally {
                     _refresh();
+                    Get.arguments['callback'].refresh();
                     await loadingFn();
                   }
                 });

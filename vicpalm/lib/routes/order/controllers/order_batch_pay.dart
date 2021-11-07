@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
@@ -92,12 +93,12 @@ class OrderBatchPayController extends GetxController {
   }
 
   /// 去支付
-  void pay(String orderCode) {
+  void pay() {
     _payController.paySubmit(
         type: BuyType.orderBatch,
         model: OrderBatchRequest(orderCodes: getOrderCodes()),
         callBack: (value) {
-          print('支付之后回调');
+          Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
         });
   }
 }

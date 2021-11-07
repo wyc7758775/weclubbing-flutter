@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';

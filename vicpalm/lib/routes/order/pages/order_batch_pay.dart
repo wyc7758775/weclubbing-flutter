@@ -150,7 +150,7 @@ class OrderBatchPay extends GetView<dynamic> {
             type: DSButtonType.primary,
             mainAxisSize: MainAxisSize.max,
             onPress: () {
-              _orderPayController.pay('111');
+              _orderPayController.pay();
             }),
       ),
     );
