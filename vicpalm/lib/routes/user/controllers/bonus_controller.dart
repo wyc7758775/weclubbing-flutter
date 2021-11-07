@@ -190,19 +190,13 @@ class BonusController extends GetxController with PromoteService {
 
   /// 收入统计
   Future<void> getIncomeCounts() async {
-    try {
-      final result = await getIncomeCount(
-        startTime: startTime.value,
-        endTime: endTime.value,
-      );
-
-      _incomeCount(result);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getIncomeCounts',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+    getIncomeCount(
+      startTime: startTime.value,
+      endTime: endTime.value,
+    ).then((value) {
+      if (value != null) {
+        _incomeCount(value);
+      }
+    });
   }
 }
