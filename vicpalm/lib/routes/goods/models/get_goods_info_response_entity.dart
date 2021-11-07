@@ -237,10 +237,26 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   int? discounPriceYuan;
 
   ///
-  // List<Map>? inRewardEventProduct;
+  List<GetGoodsInfoInRewardEventProduct>? inRewardEventProduct;
 
   ///
   // List<Map>? originalEventProducts;
+}
+
+///
+class GetGoodsInfoInRewardEventProduct
+    with JsonConvert<GetGoodsInfoInRewardEventProduct> {
+  String? skuProperties;
+  int? referencePrice;
+  String? code;
+  int? bonus;
+  int? managerBonus;
+  String? onshelfCode;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  int? discountPrice;
+  String? inRewardEventCode;
+  String? id;
 }
 
 ///

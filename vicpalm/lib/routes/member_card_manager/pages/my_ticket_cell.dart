@@ -148,9 +148,9 @@ class MyTicketCell extends StatelessWidget {
                                       DSText(
                                           data: couponListModel != null &&
                                                   couponListModel
-                                                          .rebatePriceYuan !=
+                                                          .cashAmountYuan !=
                                                       null
-                                              ? couponListModel.rebatePriceYuan
+                                              ? couponListModel.cashAmountYuan
                                                   .toString()
                                               : "",
                                           overflow: TextOverflow.clip,

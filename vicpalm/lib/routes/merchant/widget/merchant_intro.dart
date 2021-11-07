@@ -100,8 +100,8 @@ class MerchantIntro extends StatelessWidget {
                       width: 16,
                     ),
                     Expanded(
-                      child: DSText(
-                        data: intro,
+                      child: Text(
+                        intro,
                         style: TextStyle(fontSize: 15, color: DSColors.black3),
                         overflow: showDetails.value
                             ? TextOverflow.visible

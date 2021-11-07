@@ -1,23 +1,38 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
+
+import 'member_list/chat_selected_merchants_list.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
-export 'package:com_weclubbing_vicpalm/routes/im/bindings/bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
-@GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatDetailBinding)
+/// 跳转设置详情界面路由参数
+class IMChatSettingPageProps {
+  /// 构造
+  IMChatSettingPageProps({
+    required this.id,
+  });
+
+  /// 会话id
+  final String id;
+}
+
+@GetXRouteGetPage(name: IMPageKeys.imChatSet, binding: IMChatSettingBinding)
 
 /// 主页聊天标签页
-class IMChatSetPage extends GetView<IMChatDetailController> {
+class IMChatSetPage extends GetView<IMChatSettingController> {
   ///
   IMChatSetPage({Key? key}) : super(key: key);
 
   /// 表单控制器
-  final _detailController = Get.put(IMChatDetailController());
+  final _settingController = Get.put(IMChatSettingController());
 
   @override
   Widget build(BuildContext context) {
@@ -46,17 +61,17 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
                         onPress: () {
                           Get.toNamed<dynamic>(IMPageKeys.imChatGroupNameChange,
                               parameters: {
-                                "name": _detailController.groupName.value
+                                "name": _settingController.groupName.value
                               }, arguments: (dynamic value) {
                             print('=====返回值');
                             // Navigator.pop(context, "我是返回值");
-                            _detailController.changeGroupName =
+                            _settingController.changeGroupName =
                                 value['name'].toString();
                           });
                         },
                         title: "群聊名称",
                         rightIconWidget: _getRightIconWidget(
-                            _detailController.groupName.value),
+                            _settingController.groupName.value),
                       ),
                       const SizedBox(height: 10),
                       DSCell(
@@ -72,18 +87,18 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
                       DSCell(
                         title: "禁止群成员聊天",
                         rightIconWidget: DSSwitch(
-                          value: _detailController.switchBanValue,
+                          value: _settingController.switchBanValue,
                           onChange: ({required bool value}) {
-                            _detailController.switchBanValue = value;
+                            _settingController.switchBanValue = value;
                           },
                         ),
                       ),
                       DSCell(
                         title: "屏蔽群信息",
                         rightIconWidget: DSSwitch(
-                          value: _detailController.switchShieldingValue,
+                          value: _settingController.switchShieldingValue,
                           onChange: ({required bool value}) {
-                            _detailController.switchShieldingValue = value;
+                            _settingController.switchShieldingValue = value;
                           },
                         ),
                       ),
@@ -115,28 +130,8 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
   }
 
   /// 群成员，最多显示20个
-  Widget _buildDSGrid() {
-    final List<Map<String, String>> list = [
-      {'title': '小铭', 'image': '小铭'},
-      {'title': '小红', 'image': '小铭'},
-      {'title': '小撒', 'image': '小铭'},
-      {'title': '小白', 'image': '小铭'},
-      {'title': '小黑', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小紫', 'image': '小铭'},
-      {'title': '小蓝', 'image': '小铭'},
-    ];
+  Widget _buildDSGrid(List<EMUserInfo> list) {
+    final _props = Get.arguments as IMChatSettingPageProps;
     final _slivers = <Widget>[];
     for (var i = 0; i < list.length; i++) {
       _slivers.add(
@@ -146,8 +141,17 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
             width: 50,
             height: 50,
           ),
-          text: list[i]['title'],
-          onPress: () {},
+          text: list[i].nickName,
+          onPress: () {
+            // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
+            Get.toNamed<dynamic>(IMPageKeys.iMChatSelectedMerchants);
+            Get.toNamed<void>(
+              IMPageKeys.iMChatSelectedMerchants,
+              // arguments: IMChatSelectedMerchantsProps(
+              //   id: _props.id,
+              // ),
+            );
+          },
         ),
       );
     }
@@ -168,7 +172,7 @@ class IMChatSetPage extends GetView<IMChatDetailController> {
         // clipBehavior: Clip.hardEdge,
         child: DSGridTheme.merge(
           data: const DSGridThemeData(itemHeight: 100),
-          child: _buildDSGrid(),
+          child: Obx(() => _buildDSGrid(_settingController.members_20)),
         ),
       ),
     );

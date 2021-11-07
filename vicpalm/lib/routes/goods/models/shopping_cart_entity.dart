@@ -83,6 +83,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///库存
   late int? stock;
 
+  ///重量
+  late int? weight;
+
   ///地址类型
   late String? addressType;
 
@@ -95,6 +98,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///自动完成时间
   late int? autoFinishTime;
 
+  ///活动截止时间
+  int? eventEndTime;
+
   ///优惠券列表
   late List<dynamic>? coupons;
 
@@ -106,4 +112,46 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
 
   /// 是否选中
   bool isChoose = false;
+
+  ///活动数据
+  ShoppingEventItems? event;
+}
+
+///event
+class ShoppingEventItems with JsonConvert<ShoppingEventItems> {
+  ///经度
+  late String? lng;
+
+  ///纬度
+  late String? lat;
+
+  ///地址
+  late String? address;
+
+  ///省名称
+  late String? provinceName;
+
+  ///省code
+  late String? provinceCode;
+
+  ///城市名
+  late String? cityName;
+
+  /// 城市code
+  late String? cityCode;
+
+  /// 地区名
+  late String? areaName;
+
+  ///地区code
+  late String? areaCode;
+
+  ///电话号码
+  late String? phone;
+
+  ///到店人
+  late String? linkman;
+
+  ///企业code
+  late String? storeCode;
 }

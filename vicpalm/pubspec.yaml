@@ -38,6 +38,7 @@ dependencies:
   flutter_easyrefresh: ^2.2.1
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
+  flutter_sound_lite: ^8.4.2
   fluwx: ^3.6.1+2
   gallery_saver:
     path: ../deps/gallery_saver
@@ -72,6 +73,7 @@ dependencies:
   url_launcher: ^6.0.3
   uuid: ^3.0.4
   value_layout_builder: ^0.3.1
+  video_compress: ^3.1.0
   video_player: ^2.1.1
   video_thumbnail: ^0.4.3
   wakelock: ^0.5.2

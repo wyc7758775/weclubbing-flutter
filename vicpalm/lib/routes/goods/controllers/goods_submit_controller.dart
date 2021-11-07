@@ -412,7 +412,7 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
                     model: ProductRequest(
                       orderCode: orderCode,
                       deductBalance: 1,
-                      password: rsaPK!.encrypt(password) as int,
+                      password: rsaPK!.encrypt(password),
                       // orderCode: "",
                     ),
                     type: BuyType.product,

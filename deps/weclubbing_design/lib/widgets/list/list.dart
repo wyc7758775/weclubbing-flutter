@@ -83,7 +83,7 @@ typedef DSListItemDataToJson<ItemType> = Map<String, dynamic> Function(
 /// [DSListRequestNetworkResult] - [ItemType] 泛型
 ///
 typedef DSListRequestNetworkData<ItemType>
-= Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
+    = Future<DSListRequestNetworkResult<ItemType>> Function(int pageIndex);
 
 /// 列表请求返回函数类型
 ///
@@ -357,7 +357,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
     this.restorationId,
     this.clipBehavior = Clip.hardEdge,
-    this.taskIndependence = true,
+    this.taskIndependence = false,
     this.refresherHeader,
     this.headerIndex = 0,
     this.refresherFooter,
@@ -399,9 +399,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -448,7 +447,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
     this.restorationId,
     this.clipBehavior = Clip.hardEdge,
-    this.taskIndependence = true,
+    this.taskIndependence = false,
     this.refresherHeader,
     this.headerIndex = 0,
     this.refresherFooter,
@@ -493,9 +492,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -539,7 +537,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
     this.restorationId,
     this.clipBehavior = Clip.hardEdge,
-    this.taskIndependence = true,
+    this.taskIndependence = false,
     this.refresherHeader,
     this.headerIndex = 0,
     this.refresherFooter,
@@ -584,9 +582,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -629,7 +626,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.keyboardDismissBehavior = ScrollViewKeyboardDismissBehavior.manual,
     this.restorationId,
     this.clipBehavior = Clip.hardEdge,
-    this.taskIndependence = true,
+    this.taskIndependence = false,
     this.refresherHeader,
     this.headerIndex = 0,
     this.refresherFooter,
@@ -671,9 +668,8 @@ class DSList<ItemType> extends StatefulWidget {
     this.errorWidget,
     this.emptyWidget,
     required this.customBuilder,
-  })
-      : assert(!frameRendering ||
-      (frameRendering && frameRenderingPlaceholderBuilder != null)),
+  })  : assert(!frameRendering ||
+            (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
@@ -704,10 +700,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   final _defaultScrollController = ScrollController();
 
   /// 滚动控制器
-  ScrollController? get scrollController =>
-      widget.primary
-          ? null
-          : (widget.scrollController ?? _defaultScrollController);
+  ScrollController? get scrollController => widget.primary
+      ? null
+      : (widget.scrollController ?? _defaultScrollController);
 
   /// 是否还有更多
   bool _firstRefreshed = false;
@@ -764,6 +759,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   void _setState() {
     setState(() {});
+    // final _scrollController =
+    //     scrollController ?? PrimaryScrollController.of(context)!;
+    // // ignore: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
+    // _scrollController.notifyListeners();
   }
 
   /// 请求网络数据
@@ -785,30 +784,35 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       _listController.enableNetworkLoading();
       return;
     }
-    // 请求返回是否还有更多
-    final result = await widget.requestNetworkData(page);
-    // 是否还有更多
-    _noMore = result.noMore;
-    // 下拉刷新清除数据
-    if (page == 1) {
-      _listController.clear();
-    }
-    if (result.data != null && result.data!.isNotEmpty) {
-      _listController.addAll(result.data);
-    }
-    // 完成刷新
-    if (page == 1 && _firstRefreshed) {
-      _listController.finishRefresh(
-        success: result.success,
-        noMore: false, // result.noMore,
-      );
-    }
-    // 完成加载
-    if ((page != 1 || _noMore) && _firstRefreshed) {
-      _listController.finishLoad(
-        success: result.success,
-        noMore: result.noMore,
-      );
+    try {
+      // 请求返回是否还有更多
+      final result = await widget.requestNetworkData(page);
+      // 是否还有更多
+      _noMore = result.noMore;
+      // 下拉刷新清除数据
+      if (page == 1) {
+        _listController.clear();
+      }
+      if (result.data != null && result.data!.isNotEmpty) {
+        _listController.addAll(result.data);
+      }
+      // 完成刷新
+      if (page == 1 && _firstRefreshed) {
+        _listController.finishRefresh(
+          success: result.success,
+          noMore: false, // result.noMore,
+        );
+      }
+      // 完成加载
+      if ((page != 1 || _noMore) && _firstRefreshed) {
+        _listController.finishLoad(
+          success: result.success,
+          noMore: result.noMore,
+        );
+      }
+    } catch (error, stackTrace) {
+      debugPrint('DSList requestNetwork error: $error');
+      debugPrint('DSList requestNetwork error stack trace: $stackTrace');
     }
 
     // 开启网络请求
@@ -822,6 +826,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   @override
   Widget build(BuildContext context) {
     final _buildWidget = DSLoader.withRefresher(
+      controller: _listController.loaderController,
       request: _request,
       enableCheckConnect: widget.enableCheckConnect,
       autoRequestWhenReconnect: widget.autoRequestWhenReconnect,
@@ -839,10 +844,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       firstRefresh: widget.firstRefresh,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
-      onRefresh: widget.refreshable ? _refresh : null,
-      onLoad: widget.loadable ? _load : null,
+      onRefresh: widget.refreshable ? _refresh : null, // () async {},
+      onLoad: widget.loadable ? _load : null, // () async {},
       builder: (_) =>
-      _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
+          _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
     );
     if (widget.frameRendering &&
         (widget.listType != DSListType.listView ||
@@ -916,7 +921,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         break;
       case DSListType.waterfallFlowView:
         final gridDelegate =
-        DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
           crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
@@ -998,7 +1003,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
             return FrameSeparateWidget(
               index: index,
               placeHolder:
-              widget.frameRenderingPlaceholderBuilder!(item, index),
+                  widget.frameRenderingPlaceholderBuilder!(item, index),
               child: _itemWidget,
             );
           }

@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shoppi
 
 shoppingRequestFromJson(ShoppingRequest data, Map<String, dynamic> json) {
 	if (json['carts'] != null) {
-		data.carts = (json['carts'] as List).map((v) => v).toList().cast<dynamic>();
+		data.carts = json['carts'].toString();
 	}
 	if (json['frpCode'] != null) {
 		data.frpCode = json['frpCode'].toString();
@@ -28,9 +28,7 @@ shoppingRequestFromJson(ShoppingRequest data, Map<String, dynamic> json) {
 				: json['deductBalance'].toInt();
 	}
 	if (json['password'] != null) {
-		data.password = json['password'] is String
-				? int.tryParse(json['password'])
-				: json['password'].toInt();
+		data.password = json['password'].toString();
 	}
 	if (json['cleartext'] != null) {
 		data.cleartext = json['cleartext'] is String

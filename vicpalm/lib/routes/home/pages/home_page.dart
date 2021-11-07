@@ -1,21 +1,17 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/widgets/floating_port/floating_port.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
-import 'package:flutter/material.dart';
-
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/bindings/home_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/widgets/floating_port/floating_port.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/home/bindings/home_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';

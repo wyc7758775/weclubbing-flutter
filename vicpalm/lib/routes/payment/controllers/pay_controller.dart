@@ -4,7 +4,9 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
@@ -33,6 +35,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// * [BuyType.agentLevel] 推广升级支付
 /// * [BuyType.memberRecharge] 会员充值支付
 /// * [BuyType.redEnvelope] 红包支付
+/// * [BuyType.orderBatch] 订单合并支付
 enum BuyType {
   /// 商品支付
   product,
@@ -75,6 +78,9 @@ enum BuyType {
 
   /// 红包支付
   redEnvelope,
+
+  /// 订单合并支付
+  orderBatch
 }
 
 /// 控制器
@@ -331,7 +337,7 @@ class PayController extends GetxController with PayService {
     required BuyType type,
     required dynamic model,
     Function(bool result)? callBack,
-  }) {
+  }) async {
     /// 设置内部类型
     internalType = type;
 
@@ -365,7 +371,6 @@ class PayController extends GetxController with PayService {
         DSToast.show(text: "frpCode为空, 暂无可用支付通道");
         return;
       }
-
       productPay(
         model: temp,
       ).then((value) {
@@ -374,6 +379,24 @@ class PayController extends GetxController with PayService {
         }
       });
     } else if (internalType == BuyType.shopping) {
+      ///购物车
+      final temp = model as ShoppingRequest;
+      temp.frpCode = selectPay;
+
+      /// 判断支付通道是否存在
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+
+      if ((temp.frpCode ?? "").isEmpty) {
+        DSToast.show(text: "frpCode为空, 暂无可用支付通道");
+        return;
+      }
+      shoppingPay(
+        model: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.checkIn) {
     } else if (internalType == BuyType.checkInClerk365) {
     } else if (internalType == BuyType.renew) {
@@ -385,7 +408,22 @@ class PayController extends GetxController with PayService {
     } else if (internalType == BuyType.gift) {
     } else if (internalType == BuyType.agentLevel) {
     } else if (internalType == BuyType.memberRecharge) {
-    } else if (internalType == BuyType.redEnvelope) {}
+    } else if (internalType == BuyType.redEnvelope) {
+    } else if (internalType == BuyType.orderBatch) {
+      final temp = internalModel as OrderBatchRequest;
+      assert(temp.orderCodes != '');
+      temp.frpCode = selectPay;
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+      final loadingFn = DSToast.show(type: DSToastType.loading);
+      await getBatchPayInfo(
+        params: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
+      await loadingFn();
+    }
 
     // if (selectType == "third") {
     //   /// ******************

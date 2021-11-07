@@ -30,6 +30,9 @@ class GoodsRecommendController extends GetxController
     _tabList(val);
   }
 
+  /// 关键字
+  final keyWord = "".obs;
+
   /// 标签索引
   final _tabIndex = 0.obs;
 
@@ -90,7 +93,7 @@ class GoodsRecommendController extends GetxController
 
     final data = await getRecommendedEvent(
       sortIndex: sortIndex,
-      keyword: '',
+      keyword: keyWord.value,
       tabListCode: tabList[tabIndex].code,
       pageIndex: pageIndex.toString(),
       pageLimit: '10',

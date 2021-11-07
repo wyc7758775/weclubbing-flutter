@@ -31,8 +31,11 @@ class OrderDetailExpress extends StatelessWidget {
     if (!isShowExpress()) {
       return const SizedBox();
     }
-    final String? detail =
-        _orderController.orerLogisticsEntity.xList[0].description;
+
+    String detail = '暂无物流信息';
+    if (_orderController.orerLogisticsEntity.xList.isNotEmpty) {
+      detail = _orderController.orerLogisticsEntity.xList[0].description ?? '';
+    }
     return Container(
         height: 55,
         margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
@@ -56,7 +59,7 @@ class OrderDetailExpress extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: DSText(
-                    data: detail ?? '暂无物流信息',
+                    data: detail,
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

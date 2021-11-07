@@ -45,7 +45,7 @@ abstract class DSRefresherFooter {
     this.completeDuration,
     this.enableInfiniteLoad = true,
     this.enableHapticFeedback = false,
-    this.overScroll = false,
+    this.overScroll = true,
     this.safeArea = false,
     this.padding,
   });
@@ -326,7 +326,7 @@ class DSRefresherClassicalFooter extends DSRefresherFooter {
     Duration? completeDuration = const Duration(milliseconds: 500),
     bool enableInfiniteLoad = true,
     bool enableHapticFeedback = false,
-    bool overScroll = false,
+    bool overScroll = true,
     bool safeArea = true,
     EdgeInsets? padding,
     this.key,

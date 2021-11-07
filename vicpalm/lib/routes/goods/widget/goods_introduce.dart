@@ -35,7 +35,8 @@ class GoodsIntroduce extends StatelessWidget {
           if ((goods.description ?? "").isNotEmpty)
             Text(
               goods.description ?? "",
-              style: TextStyle(fontSize: 13, color: DSColors.black3),
+              style:
+                  TextStyle(fontSize: 15, color: DSColors.black3, height: 1.5),
             ),
         ],
       ),

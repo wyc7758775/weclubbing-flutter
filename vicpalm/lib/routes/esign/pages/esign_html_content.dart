@@ -37,6 +37,8 @@ class EsignHtmlContent extends StatelessWidget {
           Expanded(
             child: WebView(
               initialUrl: signUrl,
+              //JS执行模式 是否允许JS执行
+              javascriptMode: JavascriptMode.unrestricted,
             ),
           ),
         ]),

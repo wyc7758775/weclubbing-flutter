@@ -40,7 +40,7 @@ class ProductRequest with JsonConvert<ProductRequest> {
   int? deductBalance;
 
   /// 支付密码（使用余额必传）
-  int? password;
+  String? password;
 
   /// 支付密码（明文）
   int? cleartext;

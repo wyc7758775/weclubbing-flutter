@@ -48,10 +48,14 @@ class AddressController extends GetxController with AddressService {
     _customerAddressList(list);
   }
 
+  /// 客户默认地址
+  late Rx<CustomerAddress> customerAddressObs;
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
+    customerAddressObs = _customerChooseAddress;
     init();
   }
 

@@ -43,10 +43,6 @@ class _MyProfitState extends State<MyProfit> {
   @override
   void initState() {
     super.initState();
-
-    Future.delayed(Duration.zero, () {
-      refresh();
-    });
   }
 
   @override
@@ -54,7 +50,10 @@ class _MyProfitState extends State<MyProfit> {
     return PageWidget(
       titleLabel: "我的收益",
       body: DSLoader(
-        request: controller.getMyProfitData,
+        request: () async {
+          await refresh();
+          return const DSLoaderEvent.done();
+        },
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: Column(

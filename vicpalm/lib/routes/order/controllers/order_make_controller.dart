@@ -1,9 +1,23 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
-class OrderMakeController extends GetxController with OrderService {
+class OrderMakeController extends GetxController with OrderMakeService {
   /// 初始化
   OrderMakeController();
 
@@ -15,7 +29,22 @@ class OrderMakeController extends GetxController with OrderService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    ///监听地址，如果地址变化则刷新物流和vip优惠券
+    ever<CustomerAddress>(_addressController.customerAddressObs, (value) {
+      final provinceCode = value.provinceCode ?? "";
+      getLogisticTemples(provinceCode);
+      getVipCoupon(provinceCode);
+    });
+  }
+
+  final _payController = Get.put(PayController());
+
+  ///
+  final _addressController = Get.find<AddressController>();
+
+  ///
+  final _appController = Get.find<AppController>();
 
   /// 是否使用会员卡充值抵扣
   final _useDiscount = false.obs;
@@ -31,12 +60,31 @@ class OrderMakeController extends GetxController with OrderService {
   ///购物车信息
   final _chooseList = <ShoppingCartEntity>[].obs;
 
+  ///物流模板信息
+  final _logisticsTemple = <String, CartLogisticsTempleEntity>{}.obs;
+
   ///取值
   List<ShoppingCartEntity> get chooseList => _chooseList;
+
+  ///vip 优惠券
+  final _vipCouponList = <ShoppingCartSubmitResponseEntity>[].obs;
+
+  ///把vip 优惠券传以企业code为key的map
+  final _vipCouponMap = <String, ShoppingCartSubmitResponseEntity>{}.obs;
+
+  ///取值
+  Map<String, ShoppingCartSubmitResponseEntity> get vipCouponMap =>
+      _vipCouponMap;
+
+  ///把全部价格加上去
+  final totalPriceMap = <String, CartSubmitPriceEntity>{}.obs;
 
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
     for (final ShoppingCartEntity entity in shoppingCartResponse) {
+      double totalDiscount = 0;
+      double totalPrice = 0;
+      double totalOrigin = 0;
       for (final ShoppingCartItems item in entity.items) {
         if (item.productTypeCode == "logistics") {
           entity.logisticsItems.add(item);
@@ -49,18 +97,377 @@ class OrderMakeController extends GetxController with OrderService {
         } else if (item.productTypeCode == "fresh") {
           entity.freshItems.add(item);
         }
+        final int price = item.price as int;
+        totalOrigin = totalOrigin + price;
+        totalPrice = totalPrice + price;
+      }
+      final storeCode = entity.storeCode ?? "";
+      if (storeCode != "") {
+        final submitPrice = CartSubmitPriceEntity();
+        submitPrice.totalDamage = 0;
+        submitPrice.totalDiscount = totalDiscount;
+        submitPrice.totalLogistics = 0;
+        submitPrice.totalOrigin = totalOrigin;
+        submitPrice.totalPrice = totalPrice;
+        totalPriceMap[storeCode] = submitPrice;
       }
     }
 
     _chooseList(shoppingCartResponse);
   }
 
-  void test() {
-    print('initinti');
-    print(chooseList.length);
-    for (final a in chooseList) {
-      print(a.count);
+  ///第一次初始化
+  void initData() {
+    final provinceCode = _addressController.customerAddress.provinceCode ?? "";
+    getVipCoupon(provinceCode);
+    if (provinceCode != "") {
+      getLogisticTemples(provinceCode);
     }
-    getCoupon('0', chooseList, '');
+  }
+
+  ///购物车参数提交
+  void submitCart() {
+    ///购物车参数
+    final List<dynamic> carts = <dynamic>[];
+
+    /// 会员优惠券vipCouponCodesPram
+    final List<dynamic> vipCouponCodesPram = <dynamic>[];
+
+    ///是否使用充值券
+    final deductBalance = useDiscount ? 1 : 0;
+
+    final address = _addressController.customerChooseAddress;
+
+    int noLogistics = 0;
+
+    ///遍历商品
+    for (final ShoppingCartEntity entity in _chooseList) {
+      for (final ShoppingCartItems item in entity.items) {
+        Map<String, dynamic> param = <String, dynamic>{};
+
+        final productCode = item.productCode ?? "";
+        final delivery = _logisticsTemple[productCode]?.delivery ?? false;
+
+        ///如果是物流，且不配送，就continue
+        if (item.productTypeCode == "logistics") {
+          if (_logisticsTemple[productCode] != null && !delivery) {
+            //添加提醒
+            noLogistics++;
+            continue;
+          }
+        }
+
+        /// 商家code
+        param["id"] = item.id;
+        param["num"] = item.num;
+        param["storeCode"] = entity.storeCode;
+
+        ///普通优惠券
+        List<dynamic> coupons = item.coupons ?? <dynamic>[];
+        List<dynamic> couponsArray = <dynamic>[];
+        for (final coupon in coupons) {
+          couponsArray.add(coupon.id);
+        }
+        param["couponIds"] = couponsArray;
+
+        ///vip优惠券
+        ///如果使用优惠券
+        final scode = entity.storeCode ?? "";
+        if (scode != "") {
+          final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
+          vipCouponCodes["storeCode"] = scode;
+          vipCouponCodes["vipCouponCodes"] =
+              _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
+
+          vipCouponCodesPram.add(vipCouponCodes);
+        }
+        if (useDiscount) {}
+
+        ///筛选出物流
+        if (item.productTypeCode == "logistics") {
+          /// 这里还要排查物流模板是否支持物流
+          if (address.phone.toString().isEmpty ||
+              address.linkman.toString().isEmpty ||
+              address.provinceCode.toString().isEmpty ||
+              address.cityCode.toString().isEmpty ||
+              address.address.toString().isEmpty) {
+            DSToast.show(text: '请选物流地址');
+            return;
+          }
+          param["address"] = address.address;
+          param["phone"] = address.phone;
+          param["linkman"] = address.linkman;
+          param["provinceName"] = address.provinceName;
+          param["provinceCode"] = address.provinceCode;
+          param["cityName"] = address.cityName;
+          param["cityCode"] = address.cityCode;
+          param["areaName"] = address.areaName;
+          param["areaCode"] = address.areaCode;
+        } else if (item.productTypeCode == "service") {
+          //到店商品
+          param["address"] = item.event?.address;
+          param["phone"] = item.event?.phone;
+          param["linkman"] = item.event?.linkman;
+          param["provinceName"] = item.event?.provinceName;
+          param["provinceCode"] = item.event?.provinceCode;
+          param["cityName"] = item.event?.cityName;
+          param["cityCode"] = item.event?.cityCode;
+          param["areaName"] = item.event?.areaName;
+          param["areaCode"] = item.event?.areaCode;
+          param["areaCode"] = item.event?.areaCode;
+        } else if (item.productTypeCode == "virtual") {
+          //虚拟商品
+          if (address.phone.toString().isEmpty ||
+              address.linkman.toString().isEmpty ||
+              address.address.toString().isEmpty) {
+            DSToast.show(text: '请选物流地址');
+            return;
+          }
+          param["address"] = address.address;
+          param["phone"] = address.phone;
+          param["linkman"] = address.linkman;
+        } else if (item.productTypeCode == "deposit") {
+          //定金商品
+          if (address.phone.toString().isEmpty ||
+              address.linkman.toString().isEmpty ||
+              address.address.toString().isEmpty) {
+            DSToast.show(text: '请选物流地址');
+            return;
+          }
+          param["address"] = address.address;
+          param["phone"] = address.phone;
+          param["linkman"] = address.linkman;
+        } else if (item.productTypeCode == "fresh") {
+          //生鲜商品，先按到店模式去赋值地址
+          param["address"] = item.event?.address;
+          param["phone"] = item.event?.phone;
+          param["linkman"] = item.event?.linkman;
+          param["provinceName"] = item.event?.provinceName;
+          param["provinceCode"] = item.event?.provinceCode;
+          param["cityName"] = item.event?.cityName;
+          param["cityCode"] = item.event?.cityCode;
+          param["areaName"] = item.event?.areaName;
+          param["areaCode"] = item.event?.areaCode;
+          param["areaCode"] = item.event?.areaCode;
+        }
+        carts.add(param);
+      }
+    }
+
+    final cartsStr = const JsonEncoder().convert(carts);
+    final vipCouponCodesPramStr =
+        const JsonEncoder().convert(vipCouponCodesPram);
+
+    ///存在不配送的商品
+    if (noLogistics > 0) {
+      DSDialog.show(
+          titleText: "支付提醒",
+          messageText:
+              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,您可以另选择收货地址后继续结算",
+          confirmText: "继续支付",
+          onConfirm: () {
+            cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+          });
+    } else {
+      cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+    }
+  }
+
+  ///提交支付
+  void cartPay(String carts, String vipCouponCodesPram, int deductBalance) {
+    if (deductBalance == 1) {
+      PaymentPassword.show(
+          message: "请输入支付密码",
+          result: (value, pin) {
+            final String password = pin;
+            if (value && password != "") {
+              final rsaPK = _appController.computedRSAPublicKey;
+              _payController.paySubmit(
+                  model: ShoppingRequest(
+                    carts: const JsonEncoder().convert(carts),
+                    deductBalance: deductBalance,
+                    vipCouponCodesPram:
+                        const JsonEncoder().convert(vipCouponCodesPram),
+                    password: rsaPK!.encrypt(password),
+                  ),
+                  type: BuyType.shopping,
+                  callBack: (value) {});
+            } else {
+              DSToast.show(text: '密码错误');
+            }
+          });
+    } else {
+      _payController.paySubmit(
+          model: ShoppingRequest(
+              carts: const JsonEncoder().convert(carts),
+              deductBalance: deductBalance,
+              vipCouponCodesPram:
+                  const JsonEncoder().convert(vipCouponCodesPram)),
+          type: BuyType.shopping,
+          callBack: (value) {});
+    }
+  }
+
+  /// 获取优惠券列表
+  Future<void> getVipCoupon(String provinceCode) async {
+    final temp = getCoupon('0', _chooseList, provinceCode, _vipCouponMap);
+    //转成Map
+    dealVioCoupon(await temp);
+  }
+
+  ///优惠券转化
+  void dealVioCoupon(List<ShoppingCartSubmitResponseEntity> temp) {
+    _vipCouponList(temp);
+    final map = <String, ShoppingCartSubmitResponseEntity>{};
+    for (final coupon in temp) {
+      final storeCode = coupon.storeCode ?? "";
+      if (storeCode != "") {
+        map[storeCode] = coupon;
+      }
+    }
+    _vipCouponMap(map);
+  }
+
+  ///点击跳转选择后返回优惠券选着
+  void dealVipCouponSelected(ShoppingCartSubmitResponseEntity choose) {
+    final storeCode = choose.storeCode ?? "";
+    final map = _vipCouponMap;
+    if (storeCode != "") {
+      map[storeCode] = choose;
+      _vipCouponMap(map);
+      //刷新优惠券列表
+      final provinceCode =
+          _addressController.customerChooseAddress.provinceCode ?? "";
+      getVipCoupon(provinceCode);
+    }
+  }
+
+  ///获取物流模板
+  Future<void> getLogisticTemples(String provinceCode) async {
+    List<String> productCodes = [];
+    final Map<String, ShoppingCartItems> logisticsItems = {};
+
+    ///筛选出物流
+    for (final ShoppingCartEntity entity in _chooseList) {
+      for (final ShoppingCartItems item in entity.items) {
+        if (item.productTypeCode == "logistics") {
+          final String code = item.productCode ?? "";
+          if (code != "") {
+            productCodes.add(code);
+            logisticsItems[code] = item;
+          }
+        }
+      }
+    }
+    final temple = getLogisticsTemple(productCodes, provinceCode);
+    _logisticsTemple(filetCartLogisticList(await temple, logisticsItems));
+  }
+
+  /// 把物流价格遍历赋值,以productCode存储成map
+  Map<String, CartLogisticsTempleEntity> filetCartLogisticList(
+      List<CartLogisticsTempleEntity> temples,
+      Map<String, ShoppingCartItems> items) {
+    Map<String, CartLogisticsTempleEntity> templesDeal = {};
+
+    ///把物流价格和是否配送都赋值进去
+    for (final temple in temples) {
+      final code = temple.productCode ?? "";
+      if (code != "") {
+        final item = items[temple.productCode];
+        if (item != null) {
+          templesDeal[code] = calculateCartLogistic(temple, item);
+        }
+      }
+    }
+    return templesDeal;
+  }
+
+  ///计算物流费用
+  CartLogisticsTempleEntity calculateCartLogistic(
+      CartLogisticsTempleEntity temple, ShoppingCartItems item) {
+    final templeCalculate = temple;
+
+    ///是否支持配送
+    bool? delivery;
+
+    ///配送总价
+    double? deliveryPrice;
+
+    if (templeCalculate.areaType == 1) {
+      //包邮
+      delivery = true;
+      deliveryPrice = 0;
+    } else if (templeCalculate.areaType == 2) {
+      //付费
+      delivery = true;
+      deliveryPrice = templeCalculate.basicPrice as double;
+      final logisticsTemple = templeCalculate.logisticsTemple;
+      final chargeType = logisticsTemple?.chargeType;
+
+      final weight = item.weight ?? 1;
+      final num = item.num as int;
+      final basicPrice = templeCalculate.basicPrice as int;
+      final freePostageNum = templeCalculate.freePostageNum ?? 0;
+      final proBasicNum = templeCalculate.proBasicNum ?? 0;
+      final increaseNum = templeCalculate.increaseNum ?? 0;
+      final increasePrice = templeCalculate.increasePrice as int;
+
+      if (chargeType == 1) {
+        //按重量
+        final total = num * weight;
+        //判断是否满件包邮
+        if (freePostageNum > 0 && total >= freePostageNum) {
+          delivery = true;
+          deliveryPrice = 0;
+        } else if (weight * num > proBasicNum && increaseNum > 0) {
+          final increase =
+              ((weight * num - proBasicNum) / increaseNum) * increasePrice;
+          deliveryPrice = basicPrice + increase;
+          delivery = true;
+        } else {
+          delivery = false;
+        }
+      } else if (chargeType == 2) {
+        //按件
+        final num = item.num as int;
+        final freePostageNum = templeCalculate.freePostageNum ?? 0;
+        if (freePostageNum > 0 && num >= freePostageNum) {
+          delivery = true;
+          deliveryPrice = 0;
+        } else if (increaseNum > 0) {
+          final increase = (num - proBasicNum) / increaseNum * increasePrice;
+          deliveryPrice = basicPrice + increase;
+          delivery = true;
+        }
+      } else {
+        delivery = false;
+        deliveryPrice = 0;
+      }
+    }
+
+    ///赋值进去
+    templeCalculate.delivery = delivery;
+    templeCalculate.deliveryPrice = deliveryPrice;
+
+    return templeCalculate;
+  }
+
+  ///计算折扣
+  double calculateDiscount(List<GoodsCouponsEntity> discounts, int buyNum) {
+    double zeKou = 0;
+    if (discounts.isNotEmpty) {
+      for (var list in discounts) {
+        var num = 1;
+        if (list.operation == "add") {
+          num = 1;
+        } else if (list.operation == "add_and_multiply") {
+          num = buyNum;
+        }
+        // value非空  空的肯定是接口问题
+        zeKou = zeKou + list.value! * num;
+      }
+      zeKou = zeKou / 100;
+    }
+    return zeKou;
   }
 }

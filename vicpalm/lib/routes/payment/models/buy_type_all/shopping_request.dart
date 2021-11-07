@@ -18,7 +18,7 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 /// * [isOfflinePay] 类型: String, 选填, 是否是线下付款，1：是，0：否，默认0
 class ShoppingRequest with JsonConvert<ShoppingRequest> {
   /// 购物车,例:[{id:购物车id,num:购买数量,address:送货地址,phone:联系电话,linkman:联系人,customerOrderMemo:订单备注,couponIds:优惠券id[1,2,...],storeCode:商家code}...]
-  List<dynamic>? carts;
+  String? carts;
 
   /// 支付类型编号
   String? frpCode;
@@ -42,7 +42,7 @@ class ShoppingRequest with JsonConvert<ShoppingRequest> {
   int? deductBalance;
 
   /// 支付密码（使用余额必传）
-  int? password;
+  String? password;
 
   /// 支付密码（明文）
   int? cleartext;

@@ -1,7 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/services/im_service.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 
 /// 控制器
@@ -16,23 +17,52 @@ class IMChatGrouosListController extends GetxController with IMService {
 
   final list = <GetImGroupsListEntityData>[].obs;
 
-  /// 获取验证码
-  Future<List<GetImGroupsListEntityData>> phoneAcAction() async {
+  final members_20 = <EMUserInfo>[].obs;
+
+  final members = <EMUserInfo>[].obs;
+
+  /// 初始化
+  // Future<void> init() async {
+  //   getGroupMembers_20();
+  // }
+
+  /// 初始化
+  @override
+  Future<void> onInit() async {
+    super.onInit();
+    // init();
+  }
+
+  /// 获取
+  Future<List<EMUserInfo>> getGroupMembers_20(String groupId) async {
     try {
-      // final result = await getCustomerAddressList();
-      //
-      // list(result);
-      //
-      // return result;
+      final result = await requestGroupMembers(groupId, pageSize: 20);
+      members_20(result.list ?? []);
+      return result.list ?? [];
     } catch (error, stackTrace) {
       Logger().debug(
-        '验证',
+        'getGroupMembers_20',
         error: error,
         stackTrace: stackTrace,
       );
     }
+    return <EMUserInfo>[];
+  }
 
-    return <GetImGroupsListEntityData>[];
+  /// 获取
+  Future<List<EMUserInfo>> getAllGroupMembers(String groupId) async {
+    try {
+      final result = await requestGroupMembers(groupId, pageSize: 3000);
+      members(result.list ?? []);
+      return result.list ?? [];
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAllGroupMembers',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return <EMUserInfo>[];
   }
 
   ///
