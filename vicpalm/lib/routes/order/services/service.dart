@@ -133,9 +133,12 @@ mixin OrderService {
     try {
       final result = await ApiClient().getResult<OrderInfoProfitEntity>(
           path: OrderApi.orderDetailsForProfit,
-          query: <String, String>{"code": relationCode});
+          query: <String, String>{"code": relationCode},
+          showLoading: true);
 
-      if (result.data != null) {}
+      if (result.data != null) {
+        return result.data!;
+      }
     } catch (e) {
       Logger().debug(e);
     }
