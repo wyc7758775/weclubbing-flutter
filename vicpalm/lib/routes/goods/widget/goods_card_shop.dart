@@ -25,9 +25,15 @@ class GoodsCardShop extends StatelessWidget {
     } else {
       List<Map<String, String>> list = [];
 
-      final bonus = goodsInfo.goodsInfo?.inRewardEventProduct?[0]?.bonus ?? 0;
-      final managerBonus =
-          goodsInfo.goodsInfo?.inRewardEventProduct?[0]?.managerBonus ?? 0;
+      int bonus = 0;
+      if ((goodsInfo.goodsInfo?.inRewardEventProduct ?? []).isNotEmpty) {
+        bonus = goodsInfo.goodsInfo?.inRewardEventProduct![0].bonus ?? 0;
+      }
+      int managerBonus = 0;
+      if ((goodsInfo.goodsInfo?.inRewardEventProduct ?? []).isNotEmpty) {
+        managerBonus =
+            goodsInfo.goodsInfo?.inRewardEventProduct![0].managerBonus ?? 0;
+      }
 
       String value1 = Util.getPriceInFen2yuan(bonus.toString());
       String value2 = Util.getPriceInFen2yuan(managerBonus.toString());

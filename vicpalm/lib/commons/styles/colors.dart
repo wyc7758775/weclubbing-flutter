@@ -203,4 +203,8 @@ class DSColors {
   /// 说明:
   static Color get color_DADEE2 =>
       !isDark() ? const Color(0xFFDADEE2) : const Color(0xFFDADEE2);
+
+  ///
+  static Color get grey =>
+      !isDark() ? const Color(0xAAB0B7FF) : const Color(0xFFAAB0B7);
 }

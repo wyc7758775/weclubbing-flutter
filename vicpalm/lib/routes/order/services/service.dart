@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:core';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -122,5 +125,21 @@ mixin OrderService {
       final _result = await _orderRepository.getCartCoupon(
           _userController.userInfo.code!, '0', jsonStringA, '01020');
     }
+  }
+
+  /// 收益的交易详情获取订单数据
+  Future<OrderInfoProfitEntity> getOrderDetailsByProfitService(
+      {required String relationCode}) async {
+    try {
+      final result = await ApiClient().getResult<OrderInfoProfitEntity>(
+          path: OrderApi.orderDetailsForProfit,
+          query: <String, String>{"code": relationCode});
+
+      if (result.data != null) {}
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return OrderInfoProfitEntity();
   }
 }

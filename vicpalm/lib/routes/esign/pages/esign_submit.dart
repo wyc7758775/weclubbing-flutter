@@ -1,12 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/bindings/submit_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/submit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/'
-    'goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,7 +16,8 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
-import 'package:weclubbing_design/widgets/radio/radio.dart';
+
+import 'esign_protocol_details.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/esign/bindings/submit_bindings.dart';
@@ -57,8 +57,13 @@ class EsignSubmit extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-      titleLabel: "身份认证",
+    return Scaffold(
+      appBar: const DSNavBar(title: Text("身份认证",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+          ))),
       body: DSLoader(
         request: () async {
           if (protocolData.fileId != null) {
@@ -81,7 +86,7 @@ class EsignSubmit extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
             child: Text(
-              "您正在提交和${protocolData.fileName}相关协议的资料",
+              "您正在提交和《${protocolData.fileName}》相关协议的资料",
               style: TextStyle(
                   color: DSColors.black3,
                   fontSize: 16),
@@ -117,6 +122,10 @@ class EsignSubmit extends StatelessWidget {
                 type: DSButtonType.primary,
                 size: DSButtonSize.large,
                 onPress: () async {
+                  // Get.offNamedUntil<dynamic>(EsignPageKeys.underreview,
+                  //     (route) {
+                  //   return Get.currentRoute == EsignPageKeys.protocolDetail;
+                  // });
                   controller.submitData(signIde, protocolData);
                 },
               )
@@ -254,7 +263,7 @@ class EsignSubmit extends StatelessWidget {
               LengthLimitingTextInputFormatter(18),
               // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
               FilteringTextInputFormatter(
-                RegExp("^[0-9X]+"),
+                RegExp("[0-9Xx]"),
                 allow: true,
               ), //只允许输入数字，字母
             ],
@@ -343,7 +352,6 @@ class EsignSubmit extends StatelessWidget {
 
   ///企业类型信息填写
   Widget getStoreInfoContent(BuildContext context) {
-
     return Container(
       width: MediaQuery.of(context).size.width,
       color: DSColors.white,
@@ -356,103 +364,135 @@ class EsignSubmit extends StatelessWidget {
             controller: controller.storeNameController,
           ),
           getDivider(context),
-          Obx(() =>
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal:12),
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 44,
-                    child: Row(
+          Obx(
+            () => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 44,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                              width: 88,
+                              child: RichText(
+                                text: TextSpan(children: [
+                                  TextSpan(
+                                      text: '*',
+                                      style: TextStyle(
+                                          color: DSColors.red1, fontSize: 15)),
+                                  TextSpan(
+                                      text: "证件类型",
+                                      style: TextStyle(
+                                          color: DSColors.black3,
+                                          fontSize: 15)),
+                                ]),
+                              )),
+                          DSTouchable(
+                            onPress: () {
+                              controller.idType =
+                                  EsignConstantsKeys.credOrgUscc;
+                            },
+                            child: Row(
+                              children: [
+                                Icon(
+                                  controller.idType ==
+                                          EsignConstantsKeys.credOrgUscc
+                                      ? Icons.radio_button_checked
+                                      : Icons.radio_button_unchecked_outlined,
+                                  color: controller.idType ==
+                                          EsignConstantsKeys.credOrgUscc
+                                      ? DSColors.main_color_blue
+                                      : DSColors.grey,
+                                  size: 16,
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Text(
+                                  '统一社会信用代码',
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 14),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 16,
+                          ),
+                          DSTouchable(
+                            onPress: () {
+                              controller.idType =
+                                  EsignConstantsKeys.credOrgRegcode;
+                            },
+                            child: Row(
+                              children: [
+                                Icon(
+                                  controller.idType ==
+                                          EsignConstantsKeys.credOrgRegcode
+                                      ? Icons.radio_button_checked
+                                      : Icons.radio_button_unchecked_outlined,
+                                  color: controller.idType ==
+                                          EsignConstantsKeys.credOrgRegcode
+                                      ? DSColors.main_color_blue
+                                      : DSColors.grey,
+                                  size: 16,
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Text(
+                                  '工商注册号',
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 14),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Row(
                       children: [
-                        SizedBox(
+                        const SizedBox(
                           width: 88,
-                          child: RichText(
-                            text: TextSpan(children: [
-                              TextSpan(
-                                  text: '*',
-                                  style: TextStyle(
-                                      color: DSColors.red1, fontSize: 15)),
-                              TextSpan(
-                                  text: "证件类型",
-                                  style: TextStyle(
-                                      color: DSColors.black3, fontSize: 15)),
-                            ]),
-                          )
                         ),
                         Expanded(
-                          child: Row (
-                            children: [
-                              Expanded(
-                                child: DSRadio(
-                                  // padding: EdgeInsetsGeometry
-                                  title: Text('统一社会信用代码',
-                                    style: TextStyle(color: DSColors.black3, fontSize: 14),
-                                  ),
-                                  value: controller.idType == EsignConstantsKeys.credOrgUscc,
-                                  onChanged: (checked) {
-                                    controller.idType = EsignConstantsKeys.credOrgUscc;
-                                  },
-                                ),
+                          child: TextField(
+                            controller: controller.storeIdNumberController,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: DSColors.black3,
+                            ),
+                            //文字大小、颜色
+                            maxLines: 1,
+                            //最多多少行
+                            minLines: 1,
+                            //最少多少行
+                            decoration: InputDecoration(
+                              hintText:
+                                  "请输入",
+                              hintStyle: const TextStyle(
+                                fontSize: 15,
                               ),
-                              Expanded(
-                                child: DSRadio(
-                                  title: Text('工商注册号',
-                                    style: TextStyle(color: DSColors.black3, fontSize: 14),
-                                  ),
-                                  value: controller.idType == EsignConstantsKeys.credOrgRegcode,
-                                  onChanged: (checked) {
-                                    controller.idType = EsignConstantsKeys.credOrgRegcode;
-                                  },
-                                ),
-                              ),
-                            ],
+                              border: InputBorder.none,
+                              fillColor: DSColors.white,
+                              //背景颜色，必须结合filled: true,才有效
+                              filled: true,
+                              //重点，必须设置为true，fillColor才有效
+                              isCollapsed: true,
+                              //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                              contentPadding: const EdgeInsets.symmetric(
+                                vertical: 10,
+                              ), //内容内边距，影响高度
+                            ),
+                            onChanged: (value) {},
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  Row(
-                    children: [
-                      const SizedBox(
-                        width: 88,
-                      ),
-                      Expanded(
-                        child: TextField(
-                          controller: controller.storeIdNumberController,
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: DSColors.black3,
-                          ),
-                          //文字大小、颜色
-                          maxLines: 1,
-                          //最多多少行
-                          minLines: 1,
-                          //最少多少行
-                          decoration: InputDecoration(
-                            hintText: "请输入",
-                            hintStyle: const TextStyle(
-                              fontSize: 15,
-                            ),
-                            border: InputBorder.none,
-                            fillColor: DSColors.white,
-                            //背景颜色，必须结合filled: true,才有效
-                            filled: true,
-                            //重点，必须设置为true，fillColor才有效
-                            isCollapsed: true,
-                            //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
-                            contentPadding: const EdgeInsets.symmetric(
-                              vertical: 10,
-                            ), //内容内边距，影响高度
-                          ),
-                          onChanged: (value) {},
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              )
-            ),
+                  ],
+                )),
           ),
           getDivider(context),
           getTextInput(
@@ -465,7 +505,7 @@ class EsignSubmit extends StatelessWidget {
           SizedBox(
             height: 48,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal:12),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
                   SizedBox(
@@ -474,22 +514,26 @@ class EsignSubmit extends StatelessWidget {
                         "邀请码",
                         style: TextStyle(color: DSColors.black3, fontSize: 15),
                       )),
-                  if (protocolData.inviteCode != null && protocolData.inviteCode!.isNotEmpty)
+                  if (protocolData.inviteCode != null &&
+                      protocolData.inviteCode!.isNotEmpty)
                     Expanded(
                         child: Text(
-                          protocolData.inviteCode!,
-                          style: TextStyle(color: DSColors.black3, fontSize: 15),
-                        ))
+                      protocolData.inviteCode!,
+                      style: TextStyle(color: DSColors.black3, fontSize: 15),
+                    ))
                   else
                     Expanded(
                       child: TextField(
-                        controller:controller.inviteCodeController,
+                        controller: controller.inviteCodeController,
                         style: TextStyle(
                           fontSize: 15,
                           color: DSColors.black3,
-                        ), //文字大小、颜色
-                        maxLines: 1, //最多多少行
-                        minLines: 1, //最少多少行
+                        ),
+                        //文字大小、颜色
+                        maxLines: 1,
+                        //最多多少行
+                        minLines: 1,
+                        //最少多少行
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
                           hintText: "请输入邀请码",
@@ -517,19 +561,19 @@ class EsignSubmit extends StatelessWidget {
           ),
           getDivider(context),
           getTextInput(
-              context: context,
-              text: "法人证件号",
-              hintText: "请输入法人证件号",
-              controller: controller.idCardNumController,
-              keyboardType: TextInputType.visiblePassword,
-              inputFormatters: <TextInputFormatter>[
-                LengthLimitingTextInputFormatter(18),
-                // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
-                FilteringTextInputFormatter(
-                  RegExp("^[0-9X]+"),
-                  allow: true,
-                ), //只允许输入数字，字母
-              ],
+            context: context,
+            text: "法人证件号",
+            hintText: "请输入法人证件号",
+            controller: controller.idCardNumController,
+            keyboardType: TextInputType.visiblePassword,
+            inputFormatters: <TextInputFormatter>[
+              LengthLimitingTextInputFormatter(18),
+              // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+              FilteringTextInputFormatter(
+                RegExp("[0-9Xx]"),
+                allow: true,
+              ), //只允许输入数字，字母
+            ],
           ),
           getDivider(context),
           getTextInput(
