@@ -78,6 +78,7 @@ mixin GoodsInfoService {
 
         _resultData.goodsInfo = _goodsInfo;
 
+        /*
         final _syncResult = await Future.wait([
           if (_productCode != null)
             // _goodsInfoRepository.getGoodsSpecList(_productCode)
@@ -97,6 +98,8 @@ mixin GoodsInfoService {
           else
             _getUserStatusOfMerchant(),
         ]);
+
+         */
 
         final _goodsSpecListResult = await ApiClient()
             .getResult<List<GetGoodsSpecListResponseData>>(
@@ -395,11 +398,16 @@ mixin GoodsInfoService {
   }
 
   /// 分享后提交已分享
-  Future<bool> submitSharedService({required String eventCode}) async {
+  Future<bool> submitSharedService(
+      {required String eventCode, required String typeCode}) async {
     var result = false;
     try {
       final temp = await ApiClient().postResult<String>(
-          path: GoodsApi.submitShared,
+          path: typeCode == "internal"
+              ? GoodsApi.submitSharedInternalRewardEvent
+              : typeCode == "original"
+                  ? GoodsApi.submitSharedOriginalEvent
+                  : GoodsApi.submitSharedRewardEvent,
           query: <String, String>{"eventCode": eventCode});
       if (temp.result && temp.data != null) {
         result = true;

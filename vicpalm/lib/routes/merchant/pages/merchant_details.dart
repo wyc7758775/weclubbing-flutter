@@ -208,8 +208,13 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 获取商品列表
   void getGoodsListData() {
+    final classCode =
+        merchantInfo.value.companyGoodsType?.typeList[classIndex.value].code;
     controller
-        .getMerchantGoodsList(merchantCode: merchantCode, page: goodsPageIndex)
+        .getMerchantGoodsList(
+            merchantCode: merchantCode,
+            page: goodsPageIndex,
+            typeCode: classCode)
         .then((value) {
       if (goodsPageIndex == 1) {
         goodsList.clear();
@@ -230,6 +235,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
       /// 商品列表
       getGoodsListData();
+    } else {
+      /// 项目列表
+      estateController.getEstates(storeCode: merchantCode).then((projectList) {
+        if ((projectList.xList ?? []).isNotEmpty) {
+          helper.estateList(projectList.xList!);
+          helper.changeProjectIndex(0);
+        }
+      });
 
       /// 楼市文档
       estateController
@@ -238,14 +251,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
         documentList.addAll(value);
       });
     }
-
-    /// 项目列表
-    estateController.getEstates(storeCode: merchantCode).then((projectList) {
-      if ((projectList.xList ?? []).isNotEmpty) {
-        helper.estateList(projectList.xList!);
-        helper.changeProjectIndex(0);
-      }
-    });
 
     /// 是否显示签到
     controller
@@ -711,7 +716,19 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             ),
             if (showGoodsList.value)
               DSTouchable(
-                onPress: () {},
+                onPress: () {
+                  Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
+                          arguments:
+                              merchantInfo.value.companyGoodsType?.typeList ??
+                                  [])!
+                      .then((dynamic value) {
+                    if (value != null) {
+                      classIndex.value = value as int;
+                      goodsPageIndex = 1;
+                      getGoodsListData();
+                    }
+                  });
+                },
                 child: Icon(
                   Icons.view_quilt_outlined,
                   color: DSColors.black,

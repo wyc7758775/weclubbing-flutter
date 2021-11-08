@@ -91,6 +91,7 @@ class _DSListViewState extends State<DSListView> {
     late Widget child;
     if (widget.controller.notify.state == DSListViewState.loading.index) {
       child = getLoadingView();
+      return child;
     } else if (widget.controller.notify.state == DSListViewState.noData.index) {
       child = getNoDataView();
     } else if (widget.controller.notify.state == DSListViewState.error.index) {
@@ -98,6 +99,7 @@ class _DSListViewState extends State<DSListView> {
     } else {
       child = getContent();
     }
+
     return EasyRefresh(
       onRefresh: widget.onRefresh,
       onLoad: widget.onLoad,
@@ -324,7 +326,7 @@ class EasyRefreshControllerEx extends EasyRefreshController {
   }
 
   /// 加载完成
-  void loadFinish() {
+  Future<void> loadFinish() async {
     notify.loadFinish();
   }
 

@@ -87,6 +87,13 @@ class GoodsApi {
   /// 猜你喜欢企业
   static const String guessMerchants = "/remote/guess/merchants";
 
-  /// 提交已分享
-  static const String submitShared = "/order/internalrewardevent/attend";
+  /// 提交已分享 internalrewardevent
+  static const String submitSharedInternalRewardEvent =
+      "/order/internalrewardevent/attend";
+
+  /// 提交已分享 original
+  static const String submitSharedOriginalEvent = "/order/originalevent/attend";
+
+  /// 提交已分享 rewardevent
+  static const String submitSharedRewardEvent = "/order/rewardevent/attend";
 }

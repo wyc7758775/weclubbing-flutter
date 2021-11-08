@@ -13,6 +13,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -47,14 +48,6 @@ class _ShoppingCartState extends State<ShoppingCart> {
   /// 价格文字样式
   TextStyle _priceTextStyle() =>
       TextStyle(fontSize: 18, color: DSColors.color_FF6300);
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(Duration.zero, () {
-      _shoppingCartController.shoppingCartDataList();
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +102,10 @@ class _ShoppingCartState extends State<ShoppingCart> {
               ),
             ),
           ),
-          const DSText(data: '全选'),
+          Text(
+            '全选',
+            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
+          ),
           const Expanded(
             child: SizedBox(),
           ),
@@ -302,10 +298,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
     if (_shoppingCartController.status == '编辑') {
       return Row(
         children: [
-          const DSText(data: '合计： '),
+          Text(
+            '合计：',
+            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
+          ),
           Obx(
             () => DSText(
-              data: '¥  ${_shoppingCartController.price}',
+              data:
+                  '¥ ${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
               style: TextStyle(
                 color: DSColors.blue,
               ),
@@ -342,7 +342,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   _shoppingCartController.removeCommodity();
                 },
                 child: Text(
-                  '移除购物车',
+                  '移出购物车',
                   style: TextStyle(fontSize: 14, color: DSColors.color_858C96),
                 )),
           ),
@@ -368,8 +368,9 @@ class _ShoppingCartState extends State<ShoppingCart> {
     }
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-            arguments: _shoppingCartController.cartList[index].items[i].code);
+        Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
+          "code": _shoppingCartController.cartList[index].items[i].code ?? ""
+        });
       },
       child: SizedBox(
           width: MediaQuery.of(context).size.width - 100,
@@ -503,12 +504,20 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   '订金')
                 Row(
                   children: [
-                    const DSText(data: 'END'),
+                    Container(
+                        padding: const EdgeInsets.only(left: 5, right: 5),
+                        decoration: BoxDecoration(
+                            color: DSColors.black9,
+                            borderRadius: BorderRadius.circular(4.0)),
+                        child: Text('END',
+                            style: TextStyle(color: DSColors.black))),
                     const SizedBox(width: 5),
                     DSText(
-                      data: _shoppingCartController
-                          .cartList[index].items![i].autoFinishTime
-                          .toString(),
+                      data: DateTime.fromMillisecondsSinceEpoch(
+                              _shoppingCartController
+                                      .cartList[index].items[i].eventEndTime ??
+                                  0)
+                          .format(format: "yyyy年MM月dd日HH:mm"),
                     )
                   ],
                 ),

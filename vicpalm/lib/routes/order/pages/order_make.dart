@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_make_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -18,7 +19,7 @@ export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
 
-/// 下单
+/// 下单 订单支付
 class OrderTake extends StatefulWidget {
   /// 构造
   const OrderTake({Key? key}) : super(key: key);
@@ -38,10 +39,19 @@ class _OrderTakeState extends State<OrderTake> {
     if (Get.arguments != null) {
       _orderTackController.chooseList =
           Get.arguments as List<ShoppingCartEntity>;
+
+      ///初始化一下优惠券和物流数据
+      _orderTackController.initData();
     } else {
       DSToast.show(text: "错误的操作");
     }
   }
+
+  ///  灰色价格字体样式
+  TextStyle get hit => TextStyle(fontSize: 12, color: DSColors.black9);
+
+  ///  小标题字体样式
+  TextStyle get title1 => TextStyle(fontSize: 12, color: DSColors.color_27292B);
 
   @override
   Widget build(BuildContext context) {
@@ -101,13 +111,10 @@ class _OrderTakeState extends State<OrderTake> {
         ),
         child: Row(
           children: [
-            Icon(
-              Icons.location_on_outlined,
-              color: DSColors.primaryColor,
-              size: 20,
-            ),
+            DSImage.asset("assets/images/icon_location@3x.png",
+                width: 20, height: 20),
             const SizedBox(
-              width: 20,
+              width: 12,
             ),
             Expanded(
               child: Column(
@@ -117,7 +124,7 @@ class _OrderTakeState extends State<OrderTake> {
                     data: linkman,
                     style: TextStyle(
                         fontSize: 14,
-                        color: DSColors.black,
+                        color: DSColors.black3,
                         fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(
@@ -128,6 +135,7 @@ class _OrderTakeState extends State<OrderTake> {
                       Expanded(
                         child: DSText(
                           data: address,
+                          maxLines: 2,
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 12),
                         ),
@@ -150,44 +158,13 @@ class _OrderTakeState extends State<OrderTake> {
 
   /// 支付方式
   Widget getPayType() {
-    return DSTouchable(
-      onPress: () {},
-      child: Container(
-        padding:
-            const EdgeInsets.only(top: 15, bottom: 15, left: 15, right: 12),
-        decoration: BoxDecoration(
-          color: DSColors.white,
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-                child: DSText(
-              data: "支付方式",
-              style: TextStyle(color: DSColors.black, fontSize: 14),
-            )),
-            Icon(
-              DSIcons.wechat,
-              color: DSColors.green,
-            ),
-            const SizedBox(
-              width: 8,
-            ),
-            DSText(
-              data: "微信支付",
-              style: TextStyle(color: DSColors.black3, fontSize: 12),
-            ),
-            const SizedBox(
-              width: 3,
-            ),
-            Icon(
-              Icons.keyboard_arrow_right,
-              color: DSColors.black6,
-              size: 20,
-            ),
-          ],
-        ),
-      ),
+    return Container(
+      height: 48,
+      padding: const EdgeInsets.only(left: 12, right: 12),
+      decoration: BoxDecoration(
+          color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
+      alignment: Alignment.center,
+      child: const ThirdPartyPayPopups(),
     );
   }
 

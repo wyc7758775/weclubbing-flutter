@@ -21,6 +21,9 @@ class ApiProfit {
   /// 绑定银行卡
   static const String bankCardAdd = "/remote/bankcard/save";
 
+  /// 绑定对公银行卡
+  static const String companyBankCardAdd = "remote/";
+
   /// 获取未审核金额列表 收支记录列表
   static const String userSettlements =
       "/remote/fastSettlement/userSettlements";
