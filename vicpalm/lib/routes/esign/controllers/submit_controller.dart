@@ -1,13 +1,17 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_person_sign_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_store_sign_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 
 import 'controller.dart';
 
@@ -59,6 +63,12 @@ class SubmitController extends GetxController with EsignService {
 
   ///
   String get license => _license.value;
+
+  /// 个人签署数据
+  late EsignPersonSignInfoEntity? _personSignInfoData;
+
+  /// 企业签署数据
+  late EsignStoreSignInfoEntity? _storeSignInfoData;
 
   /// 身份证号码
   TextEditingController idCardNumController = TextEditingController();
@@ -113,6 +123,7 @@ class SubmitController extends GetxController with EsignService {
   }) async {
     if (signIde == EsignConstantsKeys.person) {
       final _result = await getPersonSignInfo(fileId);
+      _personSignInfoData = _result;
       if (_result != null) {
         if (_result.name != null) idCardNameController.text = _result.name!;
         if (_result.idNumber != null) {
@@ -137,6 +148,7 @@ class SubmitController extends GetxController with EsignService {
       }
     } else {
       final _result = await getStoreSignInfo(fileId);
+      _storeSignInfoData = _result;
       if (_result != null) {
         if (_result.name != null) storeNameController.text = _result.name!;
         if (_result.idType != null) {
@@ -289,7 +301,7 @@ class SubmitController extends GetxController with EsignService {
     final _userController = Get.find<UserController>();
 
     /// 控制器
-    final _agreement_list_controller = Get.find<EsignController>();
+    final agreementListController = Get.find<EsignController>();
 
     if (!_signController.isSignIn) {
       DSToast.show(text: "用户id为空!");
@@ -323,7 +335,7 @@ class SubmitController extends GetxController with EsignService {
       params["ideAddr"] = idCardAddrController.text;
       personProtocolSave(params: params).then((value) {
         if (value) {
-          _agreement_list_controller.listController.refresh();
+          agreementListController.listController.refresh();
           Get.toNamed<dynamic>(EsignPageKeys.underreview);
         }
       });
@@ -338,7 +350,7 @@ class SubmitController extends GetxController with EsignService {
       params["license"] = license;
       storeProtocolSave(params: params).then((value) {
         if (value) {
-          _agreement_list_controller.listController.refresh();
+          agreementListController.listController.refresh();
           Get.toNamed<dynamic>(EsignPageKeys.underreview);
         }
       });
