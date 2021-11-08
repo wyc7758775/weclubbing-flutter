@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_detail_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
 import 'package:flutter/material.dart';
@@ -56,6 +57,7 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
                   child: Column(
                     children: [
                       _buildGrid(),
+                      _checkMoreMember(),
                       // const SizedBox(height: 10),
                       DSCell(
                         onPress: () {
@@ -141,15 +143,9 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
             width: 50,
             height: 50,
           ),
-          text: list[i].nickName,
+          text: list[i].userId.toString(),
           onPress: () {
             // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
-            Get.toNamed<void>(
-              IMPageKeys.iMChatSelectedMerchants,
-              arguments: IMChatSelectedMerchantsProps(
-                groupId: _props.groupId,
-              ),
-            );
           },
         ),
       );
@@ -158,6 +154,37 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
       columnNum: 5,
       children: [
         ..._slivers,
+        DSGridItem(
+          iconWidget: DSImage.asset(
+            'assets/images/im/im_icon_addmember.png',
+            width: 50,
+            height: 50,
+          ),
+          onPress: () {
+            Get.toNamed<void>(
+              IMPageKeys.iMChatSelectedMerchants,
+              arguments: IMChatSelectedMerchantsProps(
+                groupId: _props.groupId,
+              ),
+            );
+          },
+        ),
+        DSGridItem(
+          iconWidget: DSImage.asset(
+            'assets/images/im/icon_reduce_member.png',
+            width: 50,
+            height: 50,
+          ),
+          onPress: () {
+            // Get.toNamed<dynamic>(IMPageKeys.imDeleteMember); iMChatSelectedMerchants imAddMember
+            Get.toNamed<void>(
+              IMPageKeys.imDeleteMember,
+              arguments: IMChatSelectedMerchantsProps(
+                groupId: _props.groupId,
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -167,13 +194,48 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
     return Container(
       // height: _gridHeight,
       // padding: const EdgeInsets.symmetric(horizontal: 0),
-      margin: const EdgeInsets.only(bottom: 10),
+      // margin: const EdgeInsets.only(bottom: 10),
       child: Container(
         // decoration: BoxDecoration(borderRadius: BorderRadius.circular(0)),
         // clipBehavior: Clip.hardEdge,
         child: DSGridTheme.merge(
           data: const DSGridThemeData(itemHeight: 100),
           child: Obx(() => _buildDSGrid(_settingController.members_20)),
+        ),
+      ),
+    );
+  }
+
+  /// 查看更多群成员
+  Widget _checkMoreMember() {
+    final _props = Get.arguments as IMChatSettingPageProps;
+    return Container(
+      height: 30,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            DSTouchable(
+              onPress: () {
+                Get.toNamed<void>(
+                  IMPageKeys.iMChatMoreMember,
+                  // arguments: IMChatSelectedMerchantsProps(
+                  //   groupId: _props.groupId,
+                  // ),
+                );
+              },
+              child: const DSText(
+                data: '查看更多群成员',
+                type: DSTextType.title4,
+              ),
+            ),
+            DSImage.asset(
+              'assets/images/im/im_selector_default.png',
+              width: 20,
+              height: 20,
+            ),
+          ],
         ),
       ),
     );

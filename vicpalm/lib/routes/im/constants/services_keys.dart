@@ -9,4 +9,7 @@ class IMServicesKeys {
   // 添加群成员时选择一个企业
   static const imbranchNotAll =
       '/remote/biz/user/merchant/branch/list/all/but/branch/not/all';
+
+  // 批量获取群成员信息列表
+  static const imUserList = '/im/user/list';
 }

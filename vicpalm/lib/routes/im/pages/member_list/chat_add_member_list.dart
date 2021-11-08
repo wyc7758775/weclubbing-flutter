@@ -234,24 +234,12 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
               const SizedBox(
                 width: 12,
               ),
-              DSImage.asset(
-                'assets/images/im/im_selector_default.png',
-                width: 20,
-                height: 20,
-              ),
-              const SizedBox(
-                width: 12,
-              ),
-              Text(
-                '全选',
-                style: TextStyle(color: DSColors.black, fontSize: 14),
-                textAlign: TextAlign.left,
-              ),
+              _selectAllContent(),
               const SizedBox(
                 width: 12,
               ),
               DSText(
-                data: '共计N人',
+                data: '共计' + _memberController.selectCount.toString() + '人',
                 style: TextStyle(color: DSColors.black, fontSize: 14),
                 textAlign: TextAlign.left,
               ),
@@ -280,7 +268,41 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
     );
   }
 
-  void _sureAdd() {
+  Widget _selectAllContent() {
+    var imageSelectAll = 'assets/images/im/im_selector_default.png';
+    if (_isSelectAll()) {
+      imageSelectAll = 'assets/images/im/im_selector.png';
+    }
+    return DSTouchable(
+      onPress: _selectAllButtom,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              DSImage.asset(
+                imageSelectAll,
+                width: 20,
+                height: 20,
+              ),
+              const SizedBox(width: 12),
+              const Text(
+                '全选',
+                softWrap: false,
+                style: TextStyle(
+                  fontSize: 14.0,
+                  color: Color(0xff000000),
+                ),
+                overflow: TextOverflow.ellipsis,
+              )
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _selectAllButtom() {
     final _isSelectAll = _memberController.selectCount.value !=
         _memberController.dataList.length;
     for (var e in _memberController.dataList) {
@@ -290,6 +312,17 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
         .selectCount(_isSelectAll ? _memberController.dataList.length : 0);
     _memberController.dataList.refresh();
   }
+
+  bool _isSelectAll() {
+    if (_memberController.selectCount.value ==
+        _memberController.dataList.length) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  void _sureAdd() {}
 
   void _handlePress(Languages item, int index) {
     if (item.id != null) {

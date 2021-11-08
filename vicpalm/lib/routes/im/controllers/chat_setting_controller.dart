@@ -62,6 +62,7 @@ class IMChatSettingController extends GetxController with IMService {
     /// 20个群成员
     final _props = Get.arguments as IMChatSettingPageProps;
     getGroupMembers_20(_props.groupId);
+    getAllGroupMembers(_props.groupId);
 
     /// 选择一个企业
     if (_userController.userInfo.merchantCode != null) {
@@ -69,8 +70,8 @@ class IMChatSettingController extends GetxController with IMService {
     }
 
     ///
-    print("_group.name222222222222222222");
-    final _group = getGroupInfo(_props.groupId);
+    final _group = await getGroupInfo(_props.groupId);
+    print(_group);
   }
 
   /// 初始化
@@ -135,10 +136,8 @@ class IMChatSettingController extends GetxController with IMService {
     return <GetImSelectedMerchantsEntity>[];
   }
 
-  Future<EMGroup?> getGroupInfo(String? grouId) async {
-    if (grouId != null) {
-      final _groupInfo = await EMClient().groupManager.getGroup(grouId);
-      return _groupInfo;
-    }
+  ///
+  Future<EMGroup?> getGroupInfo(String grouId) async {
+    return EMClient().groupManager.getGroup(grouId);
   }
 }

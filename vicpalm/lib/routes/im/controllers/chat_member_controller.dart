@@ -91,7 +91,6 @@ class IMChatMemberController extends GetxController with IMService {
       model.headimg = v.headimg;
       model.merchantCode = v.merchantCode;
       model.userId = v.userId;
-      print(tag);
       if (RegExp("[A-Z]").hasMatch(tag)) {
         model.tagIndex = tag;
       } else {
