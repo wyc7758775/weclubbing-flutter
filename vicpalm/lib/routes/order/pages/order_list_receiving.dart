@@ -21,7 +21,8 @@ class OrderListReceiving extends StatefulWidget {
   _OrderListReceivingState createState() => _OrderListReceivingState();
 }
 
-class _OrderListReceivingState extends State<OrderListReceiving> with AutomaticKeepAliveClientMixin, OrderService {
+class _OrderListReceivingState extends State<OrderListReceiving>
+    with AutomaticKeepAliveClientMixin, OrderService {
   ///
   final receivingGoodsListController = DSListController<OrderInfoEntity>();
 
@@ -34,7 +35,7 @@ class _OrderListReceivingState extends State<OrderListReceiving> with AutomaticK
       String statusCode = 'receiving';
 
       final result =
-      await getAllOrderList("$index", '', statuses, status, statusCode);
+          await getAllOrderList("$index", '', statuses, status, statusCode);
 
       return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
     } catch (error, stackTrace) {
@@ -54,22 +55,25 @@ class _OrderListReceivingState extends State<OrderListReceiving> with AutomaticK
     super.build(context);
     return SizeCacheWidget(
         child: DSList<OrderInfoEntity>.list(
-          listController: receivingGoodsListController,
-          padding: EdgeInsets.symmetric(
-            horizontal: DSCommonStyles.spacingSm,
-            vertical: DSCommonStyles.spacingSm,
-          ),
-          requestNetworkData: (int index) async => getOrderList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-              index: index,
-              child: DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-                      parameters: {'code': item.code});
-                },
-                child: OrderItem(order: item, listController: receivingGoodsListController),
-              )),
-        ));
+      listController: receivingGoodsListController,
+      padding: EdgeInsets.symmetric(
+        horizontal: DSCommonStyles.spacingSm,
+        vertical: DSCommonStyles.spacingSm,
+      ),
+      requestNetworkData: (int index) async => getOrderList(index),
+      itemBuilder: (item, index) => FrameSeparateWidget(
+          index: index,
+          child: DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+                'code': item.code,
+                'callback': receivingGoodsListController
+              });
+            },
+            child: OrderItem(
+                order: item, listController: receivingGoodsListController),
+          )),
+    ));
   }
 
   @override

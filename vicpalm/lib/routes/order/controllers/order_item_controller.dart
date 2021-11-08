@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -60,6 +61,25 @@ class OrderItemController extends GetxController {
         trackingNumberExist;
   }
 
+  /// 0.7 是否在备货中
+  bool isAgentStockUp(OrderInfoEntity order) {
+    bool isStockUp = false;
+
+    if (order.items.isNotEmpty) {
+      if (order.items[0].typeCode == 'logistics' &&
+          order.addressType == 'merchant') {
+        if (hasAgentStore(
+                onshelfStoreCode: order.onshelfStoreCode ?? '',
+                storeCode: order.storeCode) &&
+            order.isSigned == 0) {
+          isStockUp = true;
+        }
+      }
+    }
+
+    return isStockUp;
+  }
+
   /**
    * 一、获取订单状态描述
    */
@@ -68,7 +88,7 @@ class OrderItemController extends GetxController {
       {int status = 0,
       String addressType = 'user',
       int? afterSaleStatus,
-      double? endPayTime,
+      int? endPayTime,
       int? dueTime,
       int? endTime,
       String orderType = 'customer',
@@ -121,7 +141,7 @@ class OrderItemController extends GetxController {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
       },
       'status1': () {
-        return {0: '待支付', 1: '超出付款时间/已取消待付款订单'};
+        return {0: '待支付', 1: 'status1'};
       },
       'status2': () {
         return orderStatus2(

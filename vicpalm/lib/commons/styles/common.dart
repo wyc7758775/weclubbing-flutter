@@ -6,6 +6,9 @@ class DSCommonStyles {
   /// font size tabs text tab标题默认大小
   static double fontSizeTabs = 16;
 
+  /// 支付金额 大写
+  static double fontSizePrice = 24;
+
   /// sapce betwwen
   static double spacingXs = 8;
 
