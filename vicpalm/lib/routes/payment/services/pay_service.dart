@@ -22,6 +22,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrade_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/merchant_memberBalance_recharge_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_package_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/settlement_info_response_entity.dart';
@@ -838,7 +839,7 @@ mixin PayService {
   ///
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> memberRechargePay({
+  Future<PayResponseData?> memberRechargePay({
     required MemberRechargeRequest model,
     bool showLoading = true,
     bool showErrorToast = true,
@@ -848,7 +849,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.memberRechargePayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -856,11 +857,12 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('memberRechargePay', error: e);
     }
+    return null;
   }
 
   /// 红包支付

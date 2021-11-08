@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -291,6 +292,19 @@ class RechargePage extends GetView<dynamic>
                         SliverPadding(
                           padding: EdgeInsets.all(20),
                         ),
+                        SliverToBoxAdapter(child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Container(
+                            padding: EdgeInsets.only(left: 16,right: 16),
+                              color: Colors.transparent,
+                              child: Container(
+                                  padding: EdgeInsets.only(left: 12,right: 12),
+                                  color: Colors.white,
+                                  child: ThirdPartyPayPopups())),
+                        ),),
+                        SliverPadding(
+                          padding: EdgeInsets.all(20),
+                        ),
                         SliverToBoxAdapter(
                           child: Container(
                             height: 120,
@@ -322,76 +336,92 @@ class RechargePage extends GetView<dynamic>
                                 // ),
                                 GestureDetector(
                                   onTap: () {
-                                    if (payType.value == "微信支付") {
-                                      _rechargePageController.action();
-                                    } else {
+                                    // if (payType.value == "微信支付") {
+                                    //   // _rechargePageController.action();
+                                    //
+                                    //
+                                    //
+                                    //
+                                    //   Get.put(PayController()).paySubmit(
+                                    //       model: MemberRechargeRequest(
+                                    //         channel: "channel_wechat",
+                                    //         merchantCode: userInfo
+                                    //             .merchantCode
+                                    //             .toString(),
+                                    //         amount: 50,//selectedPrice.value,
+                                    //         couponCode: (selectedModel.value
+                                    //         as CouponList)
+                                    //             .code
+                                    //             .toString(),
+                                    //         frpCode: "",
+                                    //         bankCard: bankCardNomber.value,
+                                    //         // Get.put(PayController()).testInputController.value.text,
+                                    //         // orderCode: "",
+                                    //       ),
+                                    //       type: BuyType.memberRecharge,
+                                    //       callBack: (value) {
+                                    //         print('print 14:55: ${value}');
+                                    //       });
+                                    //
+                                    //
+                                    // } else {
 
-                                      // Get.put(PayController()).paySubmit(
-                                      //     model: ProductRequest(
-                                      //       orderCode:"",
-                                      //       // Get.put(PayController()).testInputController.value.text,
-                                      //       // orderCode: "",
-                                      //     ),
-                                      //     type: BuyType.memberRecharge,
-                                      //     callBack: (value) {
-                                      //       print('print 14:55: ${value}');
-                                      //     });
                                       if (selectedModel == null ||
                                           selectedModel.value == null ||
                                           selectedModel.value.code == null ||
                                           selectedModel.value.code == "") {
-                                        _rechargePageController
-                                            .rechargeOptAction(
-                                            frpCode:"",
-                                            bankCard:bankCardNomber.value,
-                                                channel: "channel_joinpay",
-                                                merchantCode: userInfo
-                                                    .merchantCode
-                                                    .toString(),
-                                                amount: selectedPrice.value,
 
-                                            block: (dynamic value) {
-                                          // Get.put(PayController()).paySubmit(
-                                          //     model: MemberRechargeRequest(
-                                          //       merchantCode:"",
-                                          //       channel: "",
-                                          //       amount:""
-                                          //       // Get.put(PayController()).testInputController.value.text,
-                                          //       // orderCode: "",
-                                          //     ),
-                                          //     type: BuyType.memberRecharge,
-                                          //     callBack: (value) {
-                                          //       print('print 14:55: ${value}');
-                                          //     });
-                                        });
+
+                                        Get.put(PayController()).paySubmit(
+                                            model: MemberRechargeRequest(
+                                              channel: "channel_joinpay",
+                                              merchantCode: userInfo
+                                                  .merchantCode
+                                                  .toString(),
+                                              amount: 50,//selectedPrice.value,
+                                              couponCode: (selectedModel.value
+                                              as CouponList)
+                                                  .code
+                                                  .toString(),
+                                              frpCode: "",
+                                              bankCard: bankCardNomber.value,
+                                              // Get.put(PayController()).testInputController.value.text,
+                                              // orderCode: "",
+                                            ),
+                                            type: BuyType.memberRecharge,
+                                            callBack: (value) {
+                                              print('print 14:55: ${value}');
+                                            });
+
+
+                                        // });
                                       } else {
-                                        _rechargePageController
-                                            .rechargeOptAction(
-                                                channel: "channel_joinpay",
-                                                merchantCode: userInfo
-                                                    .merchantCode
-                                                    .toString(),
-                                                amount: selectedPrice.value,
-                                                couponCode: (selectedModel.value
-                                                        as CouponList)
-                                                    .code
-                                                    .toString(),
-                                            frpCode:"",
-                                            bankCard:bankCardNomber.value,
-                                            block: (dynamic value) {
-                                          // Get.put(PayController()).paySubmit(
-                                          //     model: MemberRechargeRequest(
-                                          //       orderCode:"",
-                                          //       // Get.put(PayController()).testInputController.value.text,
-                                          //       // orderCode: "",
-                                          //     ),
-                                          //     type: BuyType.memberRecharge,
-                                          //     callBack: (value) {
-                                          //       print('print 14:55: ${value}');
-                                          //     });
-                                        });
+
+                                              Get.put(PayController()).paySubmit(
+                                                  model: MemberRechargeRequest(
+                                                    channel: "channel_joinpay",
+                                                    merchantCode: userInfo
+                                                        .merchantCode
+                                                        .toString(),
+                                                    amount: 50,//selectedPrice.value,
+                                                    couponCode: (selectedModel.value
+                                                    as CouponList)
+                                                        .code
+                                                        .toString(),
+                                                    frpCode: "",
+                                                    bankCard: bankCardNomber.value,
+                                                // Get.put(PayController()).testInputController.value.text,
+                                                // orderCode: "",
+                                              ),
+                                              type: BuyType.memberRecharge,
+                                              callBack: (value) {
+                                                print('print 14:55: ${value}');
+                                              });
+
+                                        //
+                                        // });
                                       }
-                                    }
+                                    // }
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

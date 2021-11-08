@@ -277,6 +277,10 @@ class _CertificationPageState extends State<CertificationPage> {
                     : [_certificationController.license],
                 callBack: (value) {
                   _certificationController.licenseUploadList = value;
+
+                  if ((value[0].url ?? "").isNotEmpty) {
+                    _certificationController.license = value[0].url!;
+                  }
                   // _editCardController.videoUrl = value[0];
                 },
                 delBack: ({required int index, required String path}) {
@@ -373,6 +377,8 @@ class _CertificationPageState extends State<CertificationPage> {
                                 _certificationController.idCardFrontUploadList =
                                     value;
                                 if (value[0].url != null) {
+                                  _certificationController.idCardFront =
+                                      value[0].url!;
                                   _certificationController.handleScanIdCard(
                                     url: value[0].url!,
                                     configure: 1,
@@ -432,6 +438,8 @@ class _CertificationPageState extends State<CertificationPage> {
                                     value;
 
                                 if (value[0].url != null) {
+                                  _certificationController.idCardBack =
+                                      value[0].url!;
                                   _certificationController.handleScanIdCard(
                                     url: value[0].url!,
                                     configure: 0,
@@ -551,8 +559,9 @@ class _CertificationPageState extends State<CertificationPage> {
                           allow: true,
                         ), //只允许输入数字，字母
                       ],
+                      textCapitalization: TextCapitalization.words,
 
-                      // keyboardType: TextInputType.number,
+                      // keyboardType: TextInputType.text,
                       decoration: InputDecoration(
                         hintTextDirection: TextDirection.rtl,
                         hintText: "请输入证件号码",
@@ -925,6 +934,9 @@ class _CertificationPageState extends State<CertificationPage> {
                         : [_certificationController.authorization],
                     callBack: (value) {
                       _certificationController.authorizationUploadList = value;
+                      if ((value[0].url ?? "").isNotEmpty) {
+                        _certificationController.authorization = value[0].url!;
+                      }
                       // _editCardController.videoUrl = value[0];
                     },
                     delBack: ({
