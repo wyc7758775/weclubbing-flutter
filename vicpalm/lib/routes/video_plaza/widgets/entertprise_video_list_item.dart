@@ -10,6 +10,7 @@ class EnterpriseVideoListItem extends StatelessWidget {
     Key? key,
     required this.item,
     required this.index,
+    this.onLike,
   }) : super(key: key);
 
   /// 数据
@@ -18,6 +19,8 @@ class EnterpriseVideoListItem extends StatelessWidget {
   /// 下标
   final int index;
 
+  /// 关注回调
+  final Function(GetVideoPlazaListItem item, int index, bool isLike)? onLike;
   @override
   Widget build(BuildContext context) {
     return Container(
