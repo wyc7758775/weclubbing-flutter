@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/services/main_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -439,5 +440,11 @@ class OrderController extends GetxController with OrderService, MainService {
         contentWidget: QrImage(
           data: data,
         ));
+  }
+
+  /// 收益的交易详情获取订单数据
+  Future<OrderInfoProfitEntity> getOrderDetailsByProfit(
+      {required String relationCode}) async {
+    return await getOrderDetailsByProfitService(relationCode: relationCode);
   }
 }

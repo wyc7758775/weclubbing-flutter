@@ -438,7 +438,8 @@ mixin UserService {
     try {
       final _result = await ApiClient().postResult<dynamic>(
           path: "/remote/personal/cert/saves",
-          query: <String, dynamic>{'items': 'idCard', 'idCard': idCard});
+          query: <String, dynamic>{'items': 'idCard', 'idCard': idCard},
+          showLoading: true);
       return _result;
     } catch (e) {
       Logger().debug("上传认证信息 saveCert", error: e);

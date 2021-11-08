@@ -2,10 +2,12 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/profit/settlement_widthdrawal_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -451,12 +453,12 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           );
         },
         itemBuilder: (UnExamineInfoList? item, int index) {
-          final item = dataList[index];
-          final temp = Commons.getGoodsImg(item.picture);
+          // final item = dataList[index];
+          final temp = Commons.getGoodsImg(item!.picture);
           final image = temp.isNotEmpty ? temp[0].toString() : "";
           return DSTouchable(
             onPress: () {
-              toDetails();
+              toDetails(item);
             },
             child: Container(
               padding: const EdgeInsets.only(top: 12),
@@ -470,27 +472,30 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: DSColors.color_F8,
-                    ),
-                    child: Center(
-                      child: image.isEmpty
-                          ? Image.asset(
-                              "assets/images/wallet/wallet_gift.png",
-                              width: 30,
-                              height: 30,
-                              fit: BoxFit.cover,
-                            )
-                          : DSImage.network(
-                              image,
-                              width: 38,
-                              height: 38,
-                              fit: BoxFit.cover,
-                            ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: DSColors.color_F8,
+                      ),
+                      child: Center(
+                        child: image.isEmpty
+                            ? Image.asset(
+                                "assets/images/wallet/wallet_gift.png",
+                                width: 30,
+                                height: 30,
+                                fit: BoxFit.cover,
+                              )
+                            : DSImage.network(
+                                image,
+                                width: 38,
+                                height: 38,
+                                fit: BoxFit.cover,
+                              ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -679,7 +684,37 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
    */
 
   /// 详情
-  void toDetails() {
-    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
+  void toDetails(UnExamineInfoList item) {
+    /*
+    final data = {
+      "appTitle": "全部交易详情",
+      "image": image.isEmpty
+          ? "assets/images/wallet/wallet_yinhangka.png"
+          : image.isEmpty,
+      "title": "",
+      "money": item.amountYuan,
+      "subTitle": SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? ""),
+      "data": [
+        {"key": "商品名称", "value": item.title},
+        {"key": "当前状态", "value": "交易成功"},
+        {"key": "交易类型", "value": "提现"},
+        {
+          "key": "提现日期",
+          "value": DateTime.fromMicrosecondsSinceEpoch(item.createdTime ?? 0)
+              .format(format: "yyyy-MM-dd HH:mm:ss")
+        },
+        {"key": "交易单号", "value": item.code},
+        {"key": "备注", "value": item.statusName},
+      ]
+    };
+
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
+
+     */
+
+    Get.find<OrderController>()
+        .getOrderDetailsByProfit(relationCode: item.relationCode ?? "");
   }
 }

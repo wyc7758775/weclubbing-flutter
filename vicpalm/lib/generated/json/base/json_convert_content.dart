@@ -213,6 +213,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_ent
 import 'package:com_weclubbing_vicpalm/generated/json/cart_submit_price_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_collection_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_collection_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_info_profit_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/estate_folds_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
@@ -1217,6 +1219,18 @@ class JsonConvert<T> {
       case GetCollectionListResponseDataMerchant:
         return getCollectionListResponseDataMerchantFromJson(
             data as GetCollectionListResponseDataMerchant, json) as T;
+      case OrderInfoProfitEntity:
+        return orderInfoProfitEntityFromJson(
+            data as OrderInfoProfitEntity, json) as T;
+      case OrderInfoProfitStore:
+        return orderInfoProfitStoreFromJson(data as OrderInfoProfitStore, json)
+            as T;
+      case OrderInfoProfitOnshelfStore:
+        return orderInfoProfitOnshelfStoreFromJson(
+            data as OrderInfoProfitOnshelfStore, json) as T;
+      case OrderInfoProfitUser:
+        return orderInfoProfitUserFromJson(data as OrderInfoProfitUser, json)
+            as T;
       case EstateFolds:
         return estateFoldsFromJson(data as EstateFolds, json) as T;
       case EventTypesEntity:
@@ -2553,6 +2567,15 @@ class JsonConvert<T> {
       case GetCollectionListResponseDataMerchant:
         return getCollectionListResponseDataMerchantToJson(
             data as GetCollectionListResponseDataMerchant);
+      case OrderInfoProfitEntity:
+        return orderInfoProfitEntityToJson(data as OrderInfoProfitEntity);
+      case OrderInfoProfitStore:
+        return orderInfoProfitStoreToJson(data as OrderInfoProfitStore);
+      case OrderInfoProfitOnshelfStore:
+        return orderInfoProfitOnshelfStoreToJson(
+            data as OrderInfoProfitOnshelfStore);
+      case OrderInfoProfitUser:
+        return orderInfoProfitUserToJson(data as OrderInfoProfitUser);
       case EstateFolds:
         return estateFoldsToJson(data as EstateFolds);
       case EventTypesEntity:
@@ -3720,6 +3743,14 @@ class JsonConvert<T> {
       return GetCollectionListResponseData().fromJson(json);
     } else if (type == (GetCollectionListResponseDataMerchant).toString()) {
       return GetCollectionListResponseDataMerchant().fromJson(json);
+    } else if (type == (OrderInfoProfitEntity).toString()) {
+      return OrderInfoProfitEntity().fromJson(json);
+    } else if (type == (OrderInfoProfitStore).toString()) {
+      return OrderInfoProfitStore().fromJson(json);
+    } else if (type == (OrderInfoProfitOnshelfStore).toString()) {
+      return OrderInfoProfitOnshelfStore().fromJson(json);
+    } else if (type == (OrderInfoProfitUser).toString()) {
+      return OrderInfoProfitUser().fromJson(json);
     } else if (type == (EstateFolds).toString()) {
       return EstateFolds().fromJson(json);
     } else if (type == (EventTypesEntity).toString()) {
@@ -5570,6 +5601,24 @@ class JsonConvert<T> {
       return data
           .map<GetCollectionListResponseDataMerchant>(
               (e) => GetCollectionListResponseDataMerchant().fromJson(e))
+          .toList() as M;
+    } else if (<OrderInfoProfitEntity>[] is M) {
+      return data
+          .map<OrderInfoProfitEntity>(
+              (e) => OrderInfoProfitEntity().fromJson(e))
+          .toList() as M;
+    } else if (<OrderInfoProfitStore>[] is M) {
+      return data
+          .map<OrderInfoProfitStore>((e) => OrderInfoProfitStore().fromJson(e))
+          .toList() as M;
+    } else if (<OrderInfoProfitOnshelfStore>[] is M) {
+      return data
+          .map<OrderInfoProfitOnshelfStore>(
+              (e) => OrderInfoProfitOnshelfStore().fromJson(e))
+          .toList() as M;
+    } else if (<OrderInfoProfitUser>[] is M) {
+      return data
+          .map<OrderInfoProfitUser>((e) => OrderInfoProfitUser().fromJson(e))
           .toList() as M;
     } else if (<EstateFolds>[] is M) {
       return data.map<EstateFolds>((e) => EstateFolds().fromJson(e)).toList()
