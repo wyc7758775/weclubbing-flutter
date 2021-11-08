@@ -93,16 +93,17 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
     final _text = _jsonUrl.firstWhereOrNull((e) => e.type == 'text');
     final image = _video?.image ?? _video?.value ?? item.url ?? "";
     final title = _text?.value ?? "";
+
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(
           VideoPlazaPageKeys.videoPlazaList,
           arguments: VideoPlazaListPageProps(
-            list: _listController.list,
-            pageCount: _listController.pageCount,
-            data: item,
-            index: index,
-          ),
+              list: _listController.list,
+              pageCount: _listController.pageCount,
+              data: item,
+              index: index,
+              onLike: _handleLike),
         );
       },
       child: VideoPlazaGoodsView(
@@ -152,5 +153,21 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
       _image = images != null && images.isNotEmpty ? images[0].toString() : "";
     } catch (_) {}
     return _image;
+  }
+
+  void _handleLike(GetVideoPlazaListItem item, int index, bool isLike) {
+    bool _shouldUpdate = false;
+    for (final _item in _listController.list) {
+      if (item.merchantCode != null &&
+          _item.merchantCode! != null &&
+          _item.merchantCode == item.merchantCode) {
+        _item.collect = isLike ? 1 : 0;
+        _listController.upadteAt(index, _item);
+        _shouldUpdate = true;
+      }
+    }
+    if (_shouldUpdate) {
+      setState(() {});
+    }
   }
 }

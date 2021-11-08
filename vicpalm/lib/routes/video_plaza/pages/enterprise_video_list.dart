@@ -144,10 +144,30 @@ class _EnterpriseVideoListState extends State<EnterpriseVideoList> {
             pageCount: _listController.pageCount,
             data: item,
             index: index,
+            onLike: _handleLike,
           ),
         );
       },
-      child: EnterpriseVideoListItem(item: item, index: index),
+      child: EnterpriseVideoListItem(
+        item: item,
+        index: index,
+      ),
     );
+  }
+
+  void _handleLike(GetVideoPlazaListItem item, int index, bool isLike) {
+    bool _shouldUpdate = true;
+    for (final _item in _listController.list) {
+      if (item.merchantCode != null &&
+          _item.merchantCode! != null &&
+          _item.merchantCode == item.merchantCode) {
+        _item.collect = isLike ? 1 : 0;
+        _listController.upadteAt(index, _item);
+        _shouldUpdate = true;
+      }
+    }
+    if (_shouldUpdate) {
+      setState(() {});
+    }
   }
 }
