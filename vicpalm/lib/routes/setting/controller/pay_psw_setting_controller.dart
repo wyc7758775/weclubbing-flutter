@@ -81,9 +81,11 @@ hasPin(false);
       final bool isOk = dic.data as bool;
       if (isOk){
         hasPinTrue(true);
+        block(true);
         // block("");
       }else{
         hasPinTrue(false);
+        block(false);
       }
 
       return result;
@@ -103,7 +105,8 @@ hasPin(false);
 
   Future<ApiClientResult<dynamic>> reSetPayPswWithOldPswAction({
     // String captcha="",
-    String pin="",
+    required String oldPin,
+    required String newPin,
     required PublicCallback block
   }) async {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
@@ -112,7 +115,7 @@ hasPin(false);
       _toastCancel();
     });
     try {
-      ApiClientResult result = await reSetPayPswWithOldPswService3(pin: pin );
+      ApiClientResult result = await reSetPayPswWithOldPswService3(oldPin: oldPin,newPin: newPin );
       print("重置支付密码" + result.toJson().toString());
       _toastCancel();
       if (result.result == true){

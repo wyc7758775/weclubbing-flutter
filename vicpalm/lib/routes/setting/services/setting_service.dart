@@ -258,7 +258,8 @@ mixin SettingService {
 
   Future<ApiClientResult<dynamic>> reSetPayPswWithOldPswService3({
     // required String captcha,
-    required String pin
+    required String oldPin,
+    required String newPin
   }) async {
 
     try {
@@ -268,13 +269,15 @@ mixin SettingService {
         DSToast.show(text:  "获取加密信息失败");
         ApiClientResult<dynamic>();
       }else{
-        final _encryptedPin = rsaPK.encrypt(pin);
+        final _encryptedOldPin = rsaPK.encrypt(oldPin);
+        final _encryptedNewPin = rsaPK.encrypt(newPin);
 
         final _result = await ApiClient()
-            .postResult<dynamic>(path: "/remote/personal/pin/reset",query: <String,String>{
+            .postResult<dynamic>(path: "/remote/personal/setPin",query: <String,String>{
           // "key":key,
           // "captcha":captcha,
-          "pin":_encryptedPin,
+          "oldPin":_encryptedOldPin,
+          "newPin":_encryptedNewPin,
         });
         return _result;
       }
