@@ -91,7 +91,6 @@ class _DSListViewState extends State<DSListView> {
     late Widget child;
     if (widget.controller.notify.state == DSListViewState.loading.index) {
       child = getLoadingView();
-      return child;
     } else if (widget.controller.notify.state == DSListViewState.noData.index) {
       child = getNoDataView();
     } else if (widget.controller.notify.state == DSListViewState.error.index) {
@@ -100,10 +99,21 @@ class _DSListViewState extends State<DSListView> {
       child = getContent();
     }
 
-    return EasyRefresh(
-      onRefresh: widget.onRefresh,
-      onLoad: widget.onLoad,
-      child: child,
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final height = constraints.maxHeight;
+
+        return EasyRefresh(
+          onRefresh: widget.onRefresh,
+          onLoad: widget.onLoad,
+          child: widget.controller.notify.state == DSListViewState.normal.index
+              ? child
+              : SizedBox(
+                  height: height,
+                  child: child,
+                ),
+        );
+      },
     );
     // return child;
   }
@@ -326,8 +336,12 @@ class EasyRefreshControllerEx extends EasyRefreshController {
   }
 
   /// 加载完成
-  Future<void> loadFinish() async {
-    notify.loadFinish();
+  Future<void> loadFinish(List<dynamic> list) async {
+    if (list.isEmpty) {
+      notify.loadNullData();
+    } else {
+      notify.loadFinish();
+    }
   }
 
   /// 加载无数据
