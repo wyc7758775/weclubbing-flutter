@@ -243,6 +243,8 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrad
 import 'package:com_weclubbing_vicpalm/generated/json/upgrade_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_pay_request_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/merchant_memberBalance_recharge_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_memberBalance_recharge_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_frpcodes_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_frpcodes_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_package_response_entity.dart';
@@ -277,6 +279,10 @@ import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entit
 import 'package:com_weclubbing_vicpalm/generated/json/sign_in_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/subbranch_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_noti_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_noti_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
@@ -1218,6 +1224,12 @@ class JsonConvert<T> {
         return upgradeRequestFromJson(data as UpgradeRequest, json) as T;
       case UserPayRequest:
         return userPayRequestFromJson(data as UserPayRequest, json) as T;
+      case MerchantMemberBalanceRechargeEntity:
+        return merchantMemberBalanceRechargeEntityFromJson(
+            data as MerchantMemberBalanceRechargeEntity, json) as T;
+      case MerchantMemberBalanceRechargeData:
+        return merchantMemberBalanceRechargeDataFromJson(
+            data as MerchantMemberBalanceRechargeData, json) as T;
       case PayFrpcodesModelEntity:
         return payFrpcodesModelEntityFromJson(
             data as PayFrpcodesModelEntity, json) as T;
@@ -1448,6 +1460,12 @@ class JsonConvert<T> {
             as T;
       case SubbranchListList:
         return subbranchListListFromJson(data as SubbranchListList, json) as T;
+      case SysMsgEntity:
+        return sysMsgEntityFromJson(data as SysMsgEntity, json) as T;
+      case SysMsgList:
+        return sysMsgListFromJson(data as SysMsgList, json) as T;
+      case SysMsgNotiEntity:
+        return sysMsgNotiEntityFromJson(data as SysMsgNotiEntity, json) as T;
       case BrowseRecordsResponseEntity:
         return browseRecordsResponseEntityFromJson(
             data as BrowseRecordsResponseEntity, json) as T;
@@ -2550,6 +2568,12 @@ class JsonConvert<T> {
         return upgradeRequestToJson(data as UpgradeRequest);
       case UserPayRequest:
         return userPayRequestToJson(data as UserPayRequest);
+      case MerchantMemberBalanceRechargeEntity:
+        return merchantMemberBalanceRechargeEntityToJson(
+            data as MerchantMemberBalanceRechargeEntity);
+      case MerchantMemberBalanceRechargeData:
+        return merchantMemberBalanceRechargeDataToJson(
+            data as MerchantMemberBalanceRechargeData);
       case PayFrpcodesModelEntity:
         return payFrpcodesModelEntityToJson(data as PayFrpcodesModelEntity);
       case PayPackageResponseData:
@@ -2738,6 +2762,12 @@ class JsonConvert<T> {
         return subbranchListEntityToJson(data as SubbranchListEntity);
       case SubbranchListList:
         return subbranchListListToJson(data as SubbranchListList);
+      case SysMsgEntity:
+        return sysMsgEntityToJson(data as SysMsgEntity);
+      case SysMsgList:
+        return sysMsgListToJson(data as SysMsgList);
+      case SysMsgNotiEntity:
+        return sysMsgNotiEntityToJson(data as SysMsgNotiEntity);
       case BrowseRecordsResponseEntity:
         return browseRecordsResponseEntityToJson(
             data as BrowseRecordsResponseEntity);
@@ -3985,6 +4015,12 @@ class JsonConvert<T> {
     if (type == (UserPayRequest).toString()) {
       return UserPayRequest().fromJson(json);
     }
+    if (type == (MerchantMemberBalanceRechargeEntity).toString()) {
+      return MerchantMemberBalanceRechargeEntity().fromJson(json);
+    }
+    if (type == (MerchantMemberBalanceRechargeData).toString()) {
+      return MerchantMemberBalanceRechargeData().fromJson(json);
+    }
     if (type == (PayFrpcodesModelEntity).toString()) {
       return PayFrpcodesModelEntity().fromJson(json);
     }
@@ -4245,6 +4281,15 @@ class JsonConvert<T> {
     }
     if (type == (SubbranchListList).toString()) {
       return SubbranchListList().fromJson(json);
+    }
+    if (type == (SysMsgEntity).toString()) {
+      return SysMsgEntity().fromJson(json);
+    }
+    if (type == (SysMsgList).toString()) {
+      return SysMsgList().fromJson(json);
+    }
+    if (type == (SysMsgNotiEntity).toString()) {
+      return SysMsgNotiEntity().fromJson(json);
     }
     if (type == (BrowseRecordsResponseEntity).toString()) {
       return BrowseRecordsResponseEntity().fromJson(json);
@@ -6317,6 +6362,18 @@ class JsonConvert<T> {
           .map<UserPayRequest>((e) => UserPayRequest().fromJson(e))
           .toList() as M;
     }
+    if (<MerchantMemberBalanceRechargeEntity>[] is M) {
+      return data
+          .map<MerchantMemberBalanceRechargeEntity>(
+              (e) => MerchantMemberBalanceRechargeEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantMemberBalanceRechargeData>[] is M) {
+      return data
+          .map<MerchantMemberBalanceRechargeData>(
+              (e) => MerchantMemberBalanceRechargeData().fromJson(e))
+          .toList() as M;
+    }
     if (<PayFrpcodesModelEntity>[] is M) {
       return data
           .map<PayFrpcodesModelEntity>(
@@ -6751,6 +6808,19 @@ class JsonConvert<T> {
     if (<SubbranchListList>[] is M) {
       return data
           .map<SubbranchListList>((e) => SubbranchListList().fromJson(e))
+          .toList() as M;
+    }
+    if (<SysMsgEntity>[] is M) {
+      return data.map<SysMsgEntity>((e) => SysMsgEntity().fromJson(e)).toList()
+          as M;
+    }
+    if (<SysMsgList>[] is M) {
+      return data.map<SysMsgList>((e) => SysMsgList().fromJson(e)).toList()
+          as M;
+    }
+    if (<SysMsgNotiEntity>[] is M) {
+      return data
+          .map<SysMsgNotiEntity>((e) => SysMsgNotiEntity().fromJson(e))
           .toList() as M;
     }
     if (<BrowseRecordsResponseEntity>[] is M) {

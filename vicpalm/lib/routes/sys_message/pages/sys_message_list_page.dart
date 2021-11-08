@@ -5,12 +5,14 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_p
 import 'package:com_weclubbing_vicpalm/routes/partner_details/pages/member_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_list_page_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sys_message/controller/sys_message_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/pages/sys_message_list_cell.dart';
 export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
@@ -34,6 +36,8 @@ class SysMessageListPage extends GetView<dynamic>
       .obs;
   final endtTime =
       (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
+  int pageIndex = 1;
+
   final typeList = <Map<String, Object>>[
     {"title": "全部消息"},
     {
@@ -96,9 +100,15 @@ class SysMessageListPage extends GetView<dynamic>
 
   /// 二级类型索引
   final secondTypeIndex2 = 0.obs;
-
+  /// 设置控制器
+  final _sysMessageListController = Get.find<SysMessageListController>();
   @override
+
+
+
   Widget build(BuildContext context) {
+    // _sysMessageListController.msgListAction(index: "1", limit: "20", permission: "0");
+    getDataFromService();
     return GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus!.unfocus();
@@ -200,7 +210,9 @@ class SysMessageListPage extends GetView<dynamic>
                                 onPress: () {
                                   // orderValue("amount");
                                   // pageIndex = 1;
-                                  // getDataFromService();
+                                  _sysMessageListController.deleteMsgAction(ids: _sysMessageListController.sysMsgArray[0].id.toString(),block: (dynamic v){
+                                    getDataFromService();
+                                  });
                                 },
                               ),
                               DSPopoverAction(
@@ -212,9 +224,9 @@ class SysMessageListPage extends GetView<dynamic>
                                 textStyle: TextStyle(
                                     fontSize: 11.0, color: Color(0xff37424D)),
                                 onPress: () {
-                                  // orderValue("userCount");
-                                  // pageIndex = 1;
-                                  // getDataFromService();
+                                  _sysMessageListController.deleteMsgAction(block: (dynamic v){
+                                    getDataFromService();
+                                  });
                                 },
                               )
                             ],
@@ -436,7 +448,13 @@ class SysMessageListPage extends GetView<dynamic>
                                               // mainAxisAlignment: MainAxisAlignment.spaceAround,
                                               children: [
                                                 GestureDetector(
-                                                  onTap: () {},
+                                                  onTap: () {
+                                                    typeIndex(0);
+                                                    secondTypeIndex(0);
+                                                    typeIndex2(0);
+                                                    secondTypeIndex2(0);
+                                                    action();
+                                                  },
                                                   child: Container(
                                                     alignment: Alignment.center,
                                                     width:
@@ -454,7 +472,11 @@ class SysMessageListPage extends GetView<dynamic>
                                                   ),
                                                 ),
                                                 GestureDetector(
-                                                  onTap: () {},
+                                                  onTap: () {
+
+                                                    getDataFromService();
+                                                    action();
+                                                  },
                                                   child: Container(
                                                       alignment:
                                                           Alignment.center,
@@ -617,8 +639,8 @@ class SysMessageListPage extends GetView<dynamic>
                                       startTime(dateString);
                                       print("startTime" +
                                           startTime.toString());
-                                      // pageIndex = 1;
-                                      // getDataFromService();
+                                      pageIndex = 1;
+                                      getDataFromService();
                                     });
                               },
                             ),
@@ -677,8 +699,8 @@ class SysMessageListPage extends GetView<dynamic>
                                       endtTime(dateString);
                                       print("endtTime" +
                                           endtTime.toString());
-                                      // pageIndex = 1;
-                                      // getDataFromService();
+                                      pageIndex = 1;
+                                      getDataFromService();
                                     });
                               },
                             ),
@@ -804,37 +826,77 @@ class SysMessageListPage extends GetView<dynamic>
                         // )
                       ]),
                     ),
+    Obx((){return
                     Expanded(
-                        child: ListView.separated(
-                            padding: const EdgeInsets.only(
-                                left: 12, right: 12, top: 10),
-                            itemCount: 10,
-                            separatorBuilder: (context, index) {
-                              return Container(
-                                // color: const Color(0xfff5f5f5),
-                                height: 10,
-                              );
-                            },
-                            itemBuilder: (context, index) {
-                              // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                              // if (index == list.length - 1 && list.length < 100) {
-                              //   _getMoreData(index);
-                              // }
+                      child: EasyRefresh(
+                        onRefresh: () async {
+                          pageIndex = 1;
+                          getDataFromService();
+                        },
 
-                              return GestureDetector(
-                                onTap: () {
+                        onLoad: () async {
+                          pageIndex = pageIndex + 1;
+                          getDataFromService();
+                        },
+                        
+                            child:
+
+                                  ListView.separated(
+                                      padding: const EdgeInsets.only(
+                                          left: 12, right: 12, top: 10),
+                                      itemCount: _sysMessageListController.sysMsgArray.length,
+                                      separatorBuilder: (context, index) {
+                                        return Container(
+                                          // color: const Color(0xfff5f5f5),
+                                          height: 10,
+                                        );
+                                      },
+                                      itemBuilder: (context, index) {
+                                        // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                                        // if (index == list.length - 1 && list.length < 100) {
+                                        //   _getMoreData(index);
+                                        // }
+
+                                        return GestureDetector(
+                                          onTap: () {
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
 //                             Get.toNamed<dynamic>(
-                                  // MemberCardManagerKeys.memberCardDetailsManager,
-                                  // arguments: _memberCardListController
-                                  //     .memberCardList[index]);
-                                },
-                                child: SysMessageListCell(
-                                  cell_index: index,
-                                ),
-                              ); //layoutCell(context,index);
-                            }))
+                                            // MemberCardManagerKeys.memberCardDetailsManager,
+                                            // arguments: _memberCardListController
+                                            //     .memberCardList[index]);
+                                          },
+                                          child: SysMessageListCell(
+                                            cell_index: index,
+                                            model: _sysMessageListController.sysMsgArray.length>0?_sysMessageListController.sysMsgArray[index]:null,
+                                          ),
+                                        ); //layoutCell(context,index);
+                                      })
+
+                        ,
+                      ),
+                    )
+    ;
+    })
                   ],
                 ))));
   }
+
+
+  void getDataFromService(){
+
+    String _time = startTime.value;//注意格式否则在DateTime.parse()时会报错
+    var _strtimes = DateTime.parse(_time );//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var _intendtime = _strtimes .millisecondsSinceEpoch;//方法一
+    String _time2 = endtTime.value;//注意格式否则在DateTime.parse()时会报错
+    var _strtimes2 = DateTime.parse(_time2 );//首先先将字符串格式的时间转为DateTime类型，因为millisecondsSinceEpoch方法转换要求为该格式
+    var _intendtime2 = _strtimes2 .millisecondsSinceEpoch;
+    // var _intendtime =  DateTime.fromMillisecondsSinceEpoch(_strtimes );
+
+    // _sysMessageListController.msgListAction(index: pageIndex.toString(), limit: "20", permission: "0",startDT: startTime.value,endDT: endtTime.value,types: "",roles: "",mainStoreCode: "");
+    _sysMessageListController.msgListAction(index: pageIndex.toString(), limit: "20", permission: "0",startDT: _intendtime,endDT:_intendtime2);
+  }
+
+
+
+
 }

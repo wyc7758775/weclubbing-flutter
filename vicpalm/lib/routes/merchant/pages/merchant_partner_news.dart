@@ -135,7 +135,7 @@ class MerchantPartnerNews extends StatelessWidget {
     showDialog<dynamic>(
         context: context,
         builder: (BuildContext context) {
-          final data = json.decode(item?.params ?? "") as Map;
+          final data = json.decode(item.params ?? "") as Map;
           return Material(
             color: Colors.transparent,
             child: DSTouchable(
@@ -156,14 +156,14 @@ class MerchantPartnerNews extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            item?.action == "clerkHot" ? "每日最热合伙人" : "新的合伙人",
+                            item.action == "clerkHot" ? "每日最热合伙人" : "新的合伙人",
                             style: TextStyle(
                               color: DSColors.black3,
                               fontSize: 18,
                             ),
                           ),
                           Text(
-                            Commons.getBusinessTime(item?.createdTime),
+                            Commons.getBusinessTime(item.createdTime),
                             style: TextStyle(
                               color: DSColors.black6,
                               fontSize: 13,
