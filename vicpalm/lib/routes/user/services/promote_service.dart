@@ -734,6 +734,174 @@ mixin PromoteService {
     }
   }
 
+  /// 获取我的个人代理信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<GetAgentPartnerStatusResponseData?> getAgentPartnerStatus({
+    required String userId,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<GetAgentPartnerStatusResponseData>(
+        path: PromoteApi.getAgentPartnerStatus,
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取推广人城市列表
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetPromoterRelationCityListResponseData>?>
+      getPromoterRelationCityList({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetPromoterRelationCityListResponseData>>(
+        path: PromoteApi.getPromoterRelationCityList,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getPromoterRelationCityList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户统计信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<GetPromoterRelationUserInfoResponseData?> getPromoterRelationUserInfo({
+    required String userId,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<GetPromoterRelationUserInfoResponseData>(
+        path: PromoteApi.getPromoterRelationUserInfo,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广企业列表
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetPromoterRelationTagListResponseData>?>
+      getPromoterRelationTagList({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetPromoterRelationTagListResponseData>>(
+        path: PromoteApi.getPromoterRelationTagList,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户已推广的分类
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<int?> getPromoterRelationMerchantCount({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: PromoteApi.getPromoterRelationMerchantCount,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
   /// 获取用户推广企业列表 测试: userId:99
   /// * [userId] 类型: String, 必填, 用户id
   /// * [skip] 类型: int, 必填, 跳过多少条

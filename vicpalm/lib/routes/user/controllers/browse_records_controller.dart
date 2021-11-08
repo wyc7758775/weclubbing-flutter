@@ -102,11 +102,13 @@ class BrowseRecordsController extends GetxController with UserService {
       if (pageIndex == "1") {
         _dataList.clear();
       }
-      _dataList.addAll(value.xList ?? []);
+
+      // _dataList.addAll(value.xList ?? []);
+
       if (value.count == _dataList.length) {
         easyRefreshController.finishLoad(noMore: true);
       } else {
-        easyRefreshController.loadFinish();
+        easyRefreshController.loadFinish(_dataList);
       }
     });
   }

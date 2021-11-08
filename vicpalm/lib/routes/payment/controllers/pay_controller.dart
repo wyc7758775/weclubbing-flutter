@@ -4,7 +4,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
+
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
@@ -35,6 +39,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// * [BuyType.agentLevel] 推广升级支付
 /// * [BuyType.memberRecharge] 会员充值支付
 /// * [BuyType.redEnvelope] 红包支付
+/// * [BuyType.orderBatch] 订单合并支付
 enum BuyType {
   /// 商品支付
   product,
@@ -77,6 +82,9 @@ enum BuyType {
 
   /// 红包支付
   redEnvelope,
+
+  /// 订单合并支付
+  orderBatch
 }
 
 /// 控制器
@@ -333,7 +341,7 @@ class PayController extends GetxController with PayService {
     required BuyType type,
     required dynamic model,
     Function(bool result)? callBack,
-  }) {
+  }) async {
     /// 设置内部类型
     internalType = type;
 
@@ -404,6 +412,7 @@ class PayController extends GetxController with PayService {
     } else if (internalType == BuyType.gift) {
     } else if (internalType == BuyType.agentLevel) {
     } else if (internalType == BuyType.memberRecharge) {
+// <<<<<<< HEAD
 
       final temp = internalModel as MemberRechargeRequest;
       temp.frpCode = selectPay;
@@ -428,16 +437,36 @@ class PayController extends GetxController with PayService {
       }
 
       memberRechargePay(
-        model: temp,
+        model: temp,).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
+// =======
+    } else if (internalType == BuyType.redEnvelope) {
+    } else if (internalType == BuyType.orderBatch) {
+      final temp = internalModel as OrderBatchRequest;
+      assert(temp.orderCodes != '');
+      temp.frpCode = selectPay;
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+      final loadingFn = DSToast.show(type: DSToastType.loading);
+      await getBatchPayInfo(
+        params: temp,
+// >>>>>>> 63e6e1c7ce284c4742cda3653b7aaa1c23173ed6
       ).then((value) {
         if (value != null) {
           judgeThirdOrBankType(item: value);
         }
       });
+// <<<<<<< HEAD
 
 
 
     } else if (internalType == BuyType.redEnvelope) {}
+// =======
+//       await loadingFn();
+//     }
+// >>>>>>> 63e6e1c7ce284c4742cda3653b7aaa1c23173ed6
 
     // if (selectType == "third") {
     //   /// ******************

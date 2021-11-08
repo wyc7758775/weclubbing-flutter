@@ -2,11 +2,14 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -133,7 +136,6 @@ class OrderDetailProduct extends StatelessWidget {
                               data: orderItem.eventTitle,
                               style: TextStyle(
                                   fontSize: 13, color: DSColors.black3),
-                              // overflow: TextOverflow.ellipsis,
                             )),
                             const SizedBox(
                               width: 40,
@@ -196,18 +198,31 @@ class OrderDetailProduct extends StatelessWidget {
     return Column(
       children: [
         Container(
+          padding: EdgeInsets.only(bottom: DSCommonStyles.spacingSm),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+            border: Border(bottom: BorderSide(color: DSColors.color_F8)),
           ),
-          height: 105,
+          // height: 105,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildRow('商品总价', totalPrice),
-              _buildRow('商品运费', carriage),
-              _buildRow('分享优惠', discountsCoupons),
-              _buildRow('使用券', vipCoupons),
-              _buildRow('预充值抵扣', balance),
+              PriceRow(name: '商品总价', value: totalPrice),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
+              PriceRow(name: '商品运费', value: carriage, isShowUnit: true),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
+              PriceRow(name: '分享优惠', value: discountsCoupons),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
+              PriceRow(name: '使用券', value: vipCoupons),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
+              PriceRow(name: '预充值抵扣', value: balance),
             ],
           ),
         ),
@@ -245,23 +260,6 @@ class OrderDetailProduct extends StatelessWidget {
             ],
           ),
         )
-      ],
-    );
-  }
-
-  /// 公共组件
-  Widget _buildRow(String name, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        DSText(
-          data: name,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
-        ),
-        DSText(
-          data: "-￥$value",
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
-        ),
       ],
     );
   }

@@ -120,4 +120,7 @@ class PayApi {
 
   /// user_settlement
   static String settlementInfoUrl = "/remote/biz/usersettlement/info";
+
+  /// order_batch
+  static String orderBatchPay = '/order/batchOrder/unipay_thirdpay';
 }

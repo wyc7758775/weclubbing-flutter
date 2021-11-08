@@ -139,9 +139,14 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            const Icon(
-                                              Icons.close,
-                                              color: Colors.transparent,
+                                            Container(
+                                              width: 48,
+                                              height: 48,
+                                              color: Colors.amber,
+                                              child: const Icon(
+                                                Icons.close,
+                                                color: Colors.transparent,
+                                              ),
                                             ),
                                             const Text("分享至"),
                                             DSTouchable(
@@ -151,6 +156,7 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                               child: Container(
                                                 width: 48,
                                                 height: 48,
+                                                color: Colors.amber,
                                                 child: Icon(
                                                   Icons.close,
                                                   color: DSColors.black,
@@ -159,6 +165,9 @@ class _InviteCardPageState extends State<InviteCardPage> {
                                             ),
                                           ],
                                         ),
+                                      ),
+                                      Container(
+                                        color: Colors.amber,
                                       ),
                                     ],
                                   ),
