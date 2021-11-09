@@ -81,7 +81,12 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
-    for (final ShoppingCartEntity entity in shoppingCartResponse) {
+    _chooseList.clear();
+    for (final temp in shoppingCartResponse) {
+      _chooseList.add(ShoppingCartEntity().fromJson(temp.toJson()));
+    }
+
+    for (final ShoppingCartEntity entity in _chooseList) {
       double totalDiscount = 0;
       double totalPrice = 0;
       double totalOrigin = 0;
@@ -113,7 +118,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
       }
     }
 
-    _chooseList(shoppingCartResponse);
+    // _chooseList(shoppingCartResponse);
   }
 
   ///第一次初始化
