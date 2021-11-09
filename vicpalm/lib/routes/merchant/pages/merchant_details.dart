@@ -235,6 +235,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
       /// 商品列表
       getGoodsListData();
+    } else {
+      /// 项目列表
+      estateController.getEstates(storeCode: merchantCode).then((projectList) {
+        if ((projectList.xList ?? []).isNotEmpty) {
+          helper.estateList(projectList.xList!);
+          helper.changeProjectIndex(0);
+        }
+      });
 
       /// 楼市文档
       estateController
@@ -243,14 +251,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
         documentList.addAll(value);
       });
     }
-
-    /// 项目列表
-    estateController.getEstates(storeCode: merchantCode).then((projectList) {
-      if ((projectList.xList ?? []).isNotEmpty) {
-        helper.estateList(projectList.xList!);
-        helper.changeProjectIndex(0);
-      }
-    });
 
     /// 是否显示签到
     controller

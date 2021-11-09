@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
@@ -14,6 +15,8 @@ import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/loader/loader.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
@@ -99,6 +102,8 @@ class EsignProtocolDetails extends StatelessWidget {
         final Map<String, String> params = <String, String>{};
         params['signUrl'] = signUrl;
         Get.toNamed<dynamic>(EsignPageKeys.htmlContent, arguments: params);
+      }else {
+        DSToast.show(text:'签署链接获取中');
       }
     }
   }
@@ -168,8 +173,13 @@ class EsignProtocolDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-      titleLabel: "协议详情",
+    return Scaffold(
+      appBar: const DSNavBar(title: Text("协议详情",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+          ))),
       body: Stack(children: [
         Column(children: [
           Expanded(

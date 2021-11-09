@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -40,7 +41,7 @@ class BrowseRecordsController extends GetxController with UserService {
 
   /// 刷新控制器
   // EasyRefreshController easyRefreshController = EasyRefreshController();
-  // EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
+  EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
 
   /// tab索引
   set tabIndex(int value) {
@@ -59,15 +60,15 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///浏览记录数据
-  // final _dataList = <BrowseRecordsResponseList>[].obs;
-  //
-  // ///浏览记录数据
-  // List<BrowseRecordsResponseList> get dataList => _dataList;
-  //
-  // ///浏览记录数据
-  // set dataList(List<BrowseRecordsResponseList> value) {
-  //   _dataList(value);
-  // }
+  final _dataList = <BrowseRecordsResponseList>[].obs;
+
+  ///浏览记录数据
+  List<BrowseRecordsResponseList> get dataList => _dataList;
+
+  ///浏览记录数据
+  set dataList(List<BrowseRecordsResponseList> value) {
+    _dataList(value);
+  }
 
   ///初始化标签树
   Future<void> initTagTree() async {
@@ -85,31 +86,32 @@ class BrowseRecordsController extends GetxController with UserService {
     _tabList.insert(0, tagTreeSubs);
   }
 
-  /*
   /// 获取数据
   Future<void> getData() async {
-    await getBrowseRecord(
+    await getBrowseRecords(
         tabList.isEmpty ? 'all' : tabList[_tabIndex.value].code,
         page.toString());
   }
 
   ///获取全部收藏
-  Future<void> getBrowseRecord(String? catalog, String pageIndex) async {
+  Future<void> getBrowseRecords(String? catalog, String pageIndex) async {
     if (catalog == null) {
       return;
     }
-    if (pageIndex == "1") {
-      _dataList.clear();
-    }
     getUserBrowseRecord(catalog, pageIndex).then((value) {
-      _dataList.addAll(value.xList);
+      if (pageIndex == "1") {
+        _dataList.clear();
+      }
+
+      // _dataList.addAll(value.xList ?? []);
+
       if (value.count == _dataList.length) {
         easyRefreshController.finishLoad(noMore: true);
+      } else {
+        easyRefreshController.loadFinish(_dataList);
       }
     });
   }
-
-   */
 
   /// 清空用户浏览记录
   void delBrowseRecord() {

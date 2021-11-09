@@ -1,0 +1,78 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+
+class CompanyPartnerNewsEntity with JsonConvert<CompanyPartnerNewsEntity> {
+  String? condition;
+  int? count;
+  @JSONField(name: "list")
+  List<CompanyPartnerNewsList>? xList;
+  int? index;
+  int? limit;
+  int? page;
+  bool? jumpDisable;
+  bool? firstDisable;
+  bool? prevDisable;
+  bool? nextDisable;
+  bool? lastDisable;
+  bool? jumpEnable;
+  dynamic? searchValue;
+}
+
+class CompanyPartnerNewsList with JsonConvert<CompanyPartnerNewsList> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? merchantCode;
+  CompanyInfoMerchant? merchant;
+  dynamic? type;
+  dynamic? typeName;
+  dynamic? liveMerchantInfo;
+  String? description;
+  String? url;
+  List<String>? fileUrls;
+  String? json;
+  String? jsonUrl;
+  int? likeCount;
+  dynamic? reason;
+  dynamic? reasonUrl;
+  dynamic? operatorId;
+  dynamic? operatorTime;
+  String? title;
+  String? action;
+  String? params;
+  dynamic? eventCodes;
+  dynamic? eventList;
+  int? platform;
+  int? level;
+  int? shares;
+  bool? isLike;
+  dynamic? userId;
+  dynamic? app;
+  dynamic? userNickname;
+  dynamic? userHeadimg;
+  dynamic? toMerchantCode;
+  int? clerk;
+  dynamic? address;
+  dynamic? provinceName;
+  dynamic? provinceCode;
+  dynamic? cityName;
+  dynamic? cityCode;
+  dynamic? areaName;
+  dynamic? areaCode;
+  dynamic? lng;
+  dynamic? lat;
+  dynamic? newsType;
+  dynamic? coverImg;
+  dynamic? coverImgSize;
+  String? isToll;
+  dynamic? estateEventCodes;
+  dynamic? routeEventCodes;
+  dynamic? routeInfo;
+  dynamic? estateInfo;
+  dynamic? isDraft;
+  dynamic? syncId;
+  List<dynamic>? syncBranchCodes;
+  dynamic? vsPcPubType;
+}

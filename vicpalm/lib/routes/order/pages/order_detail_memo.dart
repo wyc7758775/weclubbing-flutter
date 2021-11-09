@@ -31,9 +31,9 @@ class OrderDetailMemo extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            height: 55,
+            height: 45,
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),
             child: Row(
               children: [

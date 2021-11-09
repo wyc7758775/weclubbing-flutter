@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
@@ -28,8 +29,13 @@ class UnderReview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-      titleLabel: "详情",
+    return Scaffold(
+      appBar: const DSNavBar(title: Text("详情",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+          ))),
       body: SingleChildScrollView(
         child: Container(
           height: 150,
@@ -71,6 +77,7 @@ class UnderReview extends StatelessWidget {
           ),
         ),
       ),
+
     );
   }
 }

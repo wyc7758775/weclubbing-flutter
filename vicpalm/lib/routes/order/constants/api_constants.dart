@@ -10,4 +10,7 @@ class OrderApi {
 
   ///  购物车提交订单
   static const String submitCartPay = '/order/cart/submitCartsPay';
+
+  /// 订单详情
+  static const String orderDetailsForProfit = "/order/fastorder/info";
 }

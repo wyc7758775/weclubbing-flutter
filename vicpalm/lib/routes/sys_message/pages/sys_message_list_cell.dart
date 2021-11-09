@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -6,42 +7,81 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 class SysMessageListCell extends StatelessWidget {
   ///
   final int cell_index;
-
+final SysMsgList? model;
   ///
-  const SysMessageListCell({Key? key, required this.cell_index})
+  const SysMessageListCell({Key? key, required this.cell_index,required this.model})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     // return cell_index%2==0?layoutViews(context, cell_index):layoutViews2(context, cell_index);
-    if (cell_index==0){
+    if (model!=null&&model!.msgType!=null){
+      // if (model!.msgType=="msg.type.other"){
+      //   return layoutAnotherViews(context, cell_index);
+      // }else if (model!.msgType=="msg.type.order"){
+      //   return layoutOrderMsgView(context, cell_index);
+      // }else if (model!.msgType=="msg.type.clerk"){
+      //   return layoutCardViews(context, cell_index);
+      // }else if (model!.msgType=="msg.type.event"){
+      //   return layoutGoodsMsgView(context, cell_index);
+      // }else if (model!.msgType=="msg.type.product"){
+      //   return layoutSourceGoodsMsgView(context, cell_index);
+      // }else if (cell_index==5){
+      //   return layoutDaShangMsgView(context, cell_index);
+      // }else if (model!.msgType=="msg.type.productagent"){
+      //   return layoutAgentMsgView(context, cell_index);
+      // }else if (model!.msgType=="msg.type.checkin"){
+      //   return layoutOgnInfoMsgView(context, cell_index);
+      // }else if ("msg.type.news"){
+      //   return layoutDaShangMsgView(context, cell_index);
+      // }else if (cell_index==7){
+      //   return layoutDaShangMsgView(context, cell_index);
+      // }else if (cell_index==7){
+      //   return layoutDaShangMsgView(context, cell_index);
+      // }else if (cell_index==7){
+      //   return layoutDaShangMsgView(context, cell_index);
+      // }else{
+      //   return layoutAnotherViews(context, cell_index);
+      // }
+
+
+
+      if (model!.msgType == 'msg.type.clerk') {
+        return layoutCardViews(context, cell_index);
+      }else if (model!.msgType == 'msg.type.checkin') {
+        return layoutOgnInfoMsgView(context, cell_index);
+      }else if (model!.msgType == 'msg.type.other') {
+        return layoutAnotherViews(context, cell_index);
+      }else if (model!.msgType == 'msg.type.product') {//产品，制品；
+
+      }else if (model!.msgType == 'msg.type.order') {
+        return layoutOrderMsgView(context, cell_index);
+      }else if (model!.msgType == 'msg.type.event') {//事件，大事
+        if(model!.type == "eventTicket"){
+
+        }else{
+
+        }
+      }else if (model!.msgType == 'msg.type.productagent') {
+
+      }else if (model!.msgType == 'msg.type.gift') {
+
+      }else if (model!.msgType == 'msg.type.collect'){//采集；收藏
+
+      }else if(model!.msgType == 'msg.type.news'){//新闻，消息
+
+      }else if (model!.msgType == 'msg.type.merchant') {//商人，（尤指外贸）批发商
+
+      }else {
+
+      }
+
       return layoutAnotherViews(context, cell_index);
-    }else if (cell_index==1){
-      return layoutOrderMsgView(context, cell_index);
-    }else if (cell_index==2){
-      return layoutCardViews(context, cell_index);
-    }else if (cell_index==3){
-      return layoutGoodsMsgView(context, cell_index);
-    }else if (cell_index==4){
-      return layoutSourceGoodsMsgView(context, cell_index);
-    }else if (cell_index==5){
-      return layoutDaShangMsgView(context, cell_index);
-    }else if (cell_index==6){
-      return layoutAgentMsgView(context, cell_index);
-    }else if (cell_index==7){
-      return layoutOgnInfoMsgView(context, cell_index);
-    }else {
-      return layoutDaShangMsgView(context, cell_index);
+
+    }else{
+      return layoutAnotherViews(context, cell_index);
     }
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
-    return layoutDaShangMsgView(context, cell_index);
+
   }
 
   Widget layoutAnotherViews(BuildContext context, int cellIndex) {

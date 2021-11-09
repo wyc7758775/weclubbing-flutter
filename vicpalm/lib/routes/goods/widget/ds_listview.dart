@@ -98,10 +98,22 @@ class _DSListViewState extends State<DSListView> {
     } else {
       child = getContent();
     }
-    return EasyRefresh(
-      onRefresh: widget.onRefresh,
-      onLoad: widget.onLoad,
-      child: child,
+
+    return LayoutBuilder(
+      builder: (BuildContext context, BoxConstraints constraints) {
+        final height = constraints.maxHeight;
+
+        return EasyRefresh(
+          onRefresh: widget.onRefresh,
+          onLoad: widget.onLoad,
+          child: widget.controller.notify.state == DSListViewState.normal.index
+              ? child
+              : SizedBox(
+                  height: height,
+                  child: child,
+                ),
+        );
+      },
     );
     // return child;
   }
@@ -324,8 +336,12 @@ class EasyRefreshControllerEx extends EasyRefreshController {
   }
 
   /// 加载完成
-  void loadFinish() {
-    notify.loadFinish();
+  Future<void> loadFinish(List<dynamic> list) async {
+    if (list.isEmpty) {
+      notify.loadNullData();
+    } else {
+      notify.loadFinish();
+    }
   }
 
   /// 加载无数据

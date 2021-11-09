@@ -50,6 +50,12 @@ class _SubmitOrderState extends State<SubmitOrder> {
   final _addressController = Get.find<AddressController>();
   final _submitController = Get.find<GoodsSubmitController>();
 
+  ///
+  final nameController = TextEditingController();
+
+  ///
+  final phoneController = TextEditingController();
+
   /// 商品ID
   late String _goodsCode;
 
@@ -127,6 +133,10 @@ class _SubmitOrderState extends State<SubmitOrder> {
       }
     }
 
+    nameController.text =
+        _addressController.customerChooseAddress.linkman ?? "";
+    phoneController.text = _addressController.customerChooseAddress.phone ?? "";
+
     final String provinceCode =
         _addressController.customerChooseAddress.provinceCode ?? "";
     _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
@@ -167,7 +177,23 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   children: [
                     getGoodsAttr(),
                     if (addressTypeStr.value == "物流商品") getAddress(),
+                    if (addressTypeStr.value == "定金商品" ||
+                        addressTypeStr.value == "定金" ||
+                        addressTypeStr.value == "虚拟商品")
+                      Container(
+                        color: DSColors.white,
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
+                        child: Column(
+                          children: [
+                            addItem("姓名", nameController),
+                            addItem(
+                                "手机号", phoneController, TextInputType.phone),
+                            const SizedBox(height: 12),
+                          ],
+                        ),
+                      ),
                     getRemark(),
+                    Container(color: DSColors.white, height: 12),
                     getPay(),
                     if (goodsInfo.value.isVipStore == "1" &&
                         goodsInfo.value.currentUserIsEventStoreVip == "1")
@@ -337,11 +363,10 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
                 Container(
-                  decoration: BoxDecoration(
-                      border: Border.all(color: DSColors.color_E5)),
+                  margin: const EdgeInsets.only(right: 12),
                   child: DSStepperTheme(
                     data: DSStepperThemeData(
-                      labelColor: DSColors.black3,
+                      labelColor: DSColors.main_color_blue,
                       contentWidth: 40,
                       buttonWidth: 30,
                       contentHeight: 30,
@@ -349,7 +374,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                     ),
                     child: DSStepper(
                       value: buyNum.value,
-                      min: 0,
+                      min: 1,
                       max: stock.toDouble(),
                       change: (value) {
                         buyNum(int.parse(value));
@@ -474,8 +499,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   DSColors.black9, 14, 14),
             getKeyValue("商品总价", "￥$total" "0", DSColors.black3, DSColors.black9,
                 14, 14),
-            getKeyValue("商品折扣", "￥$zeKou" "0", DSColors.black3, DSColors.black9,
-                14, 14),
+            getKeyValue("商品折扣", "-￥$zeKou" "0", DSColors.black3,
+                DSColors.black9, 14, 14),
             if (addressTypeStr.value == "物流商品")
               Obx(() {
                 return getKeyValue(
@@ -503,9 +528,6 @@ class _SubmitOrderState extends State<SubmitOrder> {
                         vipDiscount.value.couponPriceYuan != null) {
                       return DSTouchable(
                         onPress: () {
-                          print(vipDiscount);
-                          print(discounts);
-                          print("aa");
                           Get.toNamed<dynamic>(
                               MemberCardManagerKeys.ticketListPage,
                               parameters: {
@@ -729,5 +751,26 @@ class _SubmitOrderState extends State<SubmitOrder> {
         buyNum1,
         memo1,
         userCode);
+  }
+
+  /// 收货地址标题
+  TextStyle get title1 => TextStyle(color: DSColors.black3, fontSize: 14);
+
+  ///  地址item
+  Widget addItem(String title, TextEditingController controller,
+      [TextInputType? type]) {
+    return Row(
+      children: [
+        Text(title, style: title1),
+        Flexible(
+          child: TextField(
+            controller: controller,
+            textAlign: TextAlign.right,
+            decoration: const InputDecoration(border: InputBorder.none),
+            keyboardType: type,
+          ),
+        ),
+      ],
+    );
   }
 }
