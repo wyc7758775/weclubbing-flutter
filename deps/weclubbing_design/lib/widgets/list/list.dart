@@ -735,6 +735,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       _listController.dataFromJson = widget.dataFromJson;
       _listController.dataToJson = widget.dataToJson;
     }
+    _listController.loaderController = DSLoaderController();
     _listController.addListener(_setState);
     super.initState();
   }

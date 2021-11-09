@@ -58,4 +58,7 @@ class MerchantApi {
   /// 企业合伙人动态列表
   static const String merchantPartnerNews =
       "/remote/biz/user/merchant/news/page/clerk";
+
+  /// 根据支付Code获取 企业信息
+  static const String merchantByPayCode = "/remote/merchant/byPayCode";
 }

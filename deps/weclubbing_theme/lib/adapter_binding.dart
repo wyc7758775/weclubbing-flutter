@@ -1,33 +1,26 @@
-import 'dart:async';
-import 'dart:collection';
-import 'dart:ui';
-
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-
-part 'screen_adapter_util.dart';
+part of 'weclubbing_theme.dart';
 
 ///
-void runScreenAdapterApp(Widget app) {
-  ScreenAdapterBinding.ensureInitialized()
+void runWBAdapterApp(Widget app) {
+  WBAdapterBinding.ensureInitialized()
+    // ignore: invalid_use_of_protected_member
     ..scheduleAttachRootWidget(app)
     ..scheduleWarmUpFrame();
 }
 
 ///
-class ScreenAdapterBinding extends WidgetsFlutterBinding {
+class WBAdapterBinding extends WidgetsFlutterBinding {
   ///
   static WidgetsBinding ensureInitialized() {
-    if (WidgetsBinding.instance == null) ScreenAdapterBinding();
+    if (WidgetsBinding.instance == null) WBAdapterBinding();
     return WidgetsBinding.instance!;
   }
 
   @override
   ViewConfiguration createViewConfiguration() {
     return ViewConfiguration(
-      size: ScreenAdapterUtil.getSize(),
-      devicePixelRatio: ScreenAdapterUtil.getDevicePixelRatio(),
+      size: WBAdapter().adaptScreenSize,
+      devicePixelRatio: WBAdapter().adaptScreenDevicePixelRatio,
     );
   }
 
@@ -46,12 +39,12 @@ class ScreenAdapterBinding extends WidgetsFlutterBinding {
 
   final Queue<PointerEvent> _pendingPointerEvents = Queue<PointerEvent>();
 
-  void _handlePointerDataPacket(PointerDataPacket packet) {
+  void _handlePointerDataPacket(ui.PointerDataPacket packet) {
     _pendingPointerEvents.addAll(
       PointerEventConverter.expand(
         packet.data,
-        // 适配事件的转换比率,采用我们修改的
-        ScreenAdapterUtil.getDevicePixelRatio(),
+        // 适配事件的转换比率
+        WBAdapter().adaptScreenDevicePixelRatio,
       ),
     );
     if (!locked) _flushPointerEventQueue();

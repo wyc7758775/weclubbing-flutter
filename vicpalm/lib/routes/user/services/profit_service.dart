@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/gift_history_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
@@ -686,5 +687,21 @@ mixin ProfitService {
       Logger().debug('scanBankcard', error: e);
     }
     return <dynamic, dynamic>{};
+  }
+
+  /// 打赏收益详情
+  Future<GiftHistoryEntity> getGiftHistoryService(
+      {required String code}) async {
+    try {
+      final result = await ApiClient().postResult<GiftHistoryEntity>(
+          path: ApiProfit.giftHistory, query: <String, String>{"code": code});
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug('scanBankcard', error: e);
+    }
+    return GiftHistoryEntity();
   }
 }

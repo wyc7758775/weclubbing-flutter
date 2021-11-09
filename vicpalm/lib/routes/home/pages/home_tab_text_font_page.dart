@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:screen_adapter/screen_adapter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../constants/page_keys.dart';
 
@@ -141,10 +138,10 @@ class _HomeTabTextFontPageState extends State<HomeTabTextFontPage>
                 ),
               ),
               const SizedBox(width: double.infinity, height: 16),
-              DSText(
-                data:
-                    "响应式参数：\n\n设计稿宽度(width):${ScreenAdapter().screenAdapterDesignSize.width}\n\n设计稿高度(height):${ScreenAdapter().screenAdapterDesignSize.height}\n\n设计稿像素密度(pixelRatio):${ScreenAdapter().screenAdapterDesignSize.pixelRatio}\n\n设备宽度(screenWidth):${ScreenAdapter().screenWidth}\n\n设备高度(screenHeight):${ScreenAdapter().screenHeight}\n\n设备像素密度(screenPixelRatio):${ScreenAdapter().screenPixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenAdapter().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenAdapter().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenAdapter().scaleHeight}\n\n最小缩放系数(scaleMinimum = min(scaleWidth, scaleHeight)):${ScreenAdapter().scaleMinimum}",
-              ),
+              // DSText(
+              //   data:
+              //       "响应式参数：\n\n设计稿宽度(width):${ScreenAdapter().design.width}\n\n设计稿高度(height):${ScreenAdapter().design.height}\n\n设计稿像素密度(pixelRatio):${ScreenAdapter().design.pixelRatio}\n\n设备宽度(screenWidth):${ScreenAdapter().screenWidth}\n\n设备高度(screenHeight):${ScreenAdapter().screenHeight}\n\n设备像素密度(screenPixelRatio):${ScreenAdapter().screenPixelRatio}\n\n系统字体缩放(textScaleFactor):${ScreenAdapter().textScaleFactor}\n\n宽度缩放系数(scaleWidth = screenWidth / width):${ScreenAdapter().scaleWidth}\n\n高度缩放系数(scaleHeight = screenHeight / height):${ScreenAdapter().scaleHeight}\n\n最小缩放系数(scaleMinimum = min(scaleWidth, scaleHeight)):${ScreenAdapter().scaleMinimum}",
+              // ),
               const SizedBox(width: double.infinity, height: 16),
               DSPicker(
                 level: 2,
@@ -194,45 +191,45 @@ class _HomeTabTextFontPageState extends State<HomeTabTextFontPage>
                   color: Colors.black,
                 ),
               ),
-              if (_responsive) ...[
-                const SizedBox(width: double.infinity, height: 16),
-                DSText(
-                  data: '按宽度缩放(FS:${_fs.sw})',
-                  style: TextStyle(
-                    fontWeight: _fw,
-                    fontSize: _fs.sw,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(width: double.infinity, height: 16),
-                DSText(
-                  data: '按高度缩放(FS:${_fs.sh})',
-                  style: TextStyle(
-                    fontWeight: _fw,
-                    fontSize: _fs.sh,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(width: double.infinity, height: 16),
-                DSText(
-                  data: '按最小缩放(FS:${_fs.sm})',
-                  style: TextStyle(
-                    fontWeight: _fw,
-                    fontSize: _fs.sm,
-                    color: Colors.black,
-                  ),
-                ),
-                const SizedBox(width: double.infinity, height: 16),
-                DSText(
-                  data:
-                      '自定义字体缩放(FS:${_fs.sfs} = pt + (screenPixelRatio - pixelRatio) * 2',
-                  style: TextStyle(
-                    fontWeight: _fw,
-                    fontSize: _fs.sfs,
-                    color: Colors.black,
-                  ),
-                ),
-              ],
+              // if (_responsive) ...[
+              //   const SizedBox(width: double.infinity, height: 16),
+              //   DSText(
+              //     data: '按宽度缩放(FS:${_fs.sw})',
+              //     style: TextStyle(
+              //       fontWeight: _fw,
+              //       fontSize: _fs.sw,
+              //       color: Colors.black,
+              //     ),
+              //   ),
+              //   const SizedBox(width: double.infinity, height: 16),
+              //   DSText(
+              //     data: '按高度缩放(FS:${_fs.sh})',
+              //     style: TextStyle(
+              //       fontWeight: _fw,
+              //       fontSize: _fs.sh,
+              //       color: Colors.black,
+              //     ),
+              //   ),
+              //   const SizedBox(width: double.infinity, height: 16),
+              //   DSText(
+              //     data: '按最小缩放(FS:${_fs.sm})',
+              //     style: TextStyle(
+              //       fontWeight: _fw,
+              //       fontSize: _fs.sm,
+              //       color: Colors.black,
+              //     ),
+              //   ),
+              //   const SizedBox(width: double.infinity, height: 16),
+              //   DSText(
+              //     data:
+              //         '自定义字体缩放(FS:${_fs.sfs} = pt + (screenPixelRatio - pixelRatio) * 2',
+              //     style: TextStyle(
+              //       fontWeight: _fw,
+              //       fontSize: _fs.sfs,
+              //       color: Colors.black,
+              //     ),
+              //   ),
+              // ],
             ],
           ),
         ),

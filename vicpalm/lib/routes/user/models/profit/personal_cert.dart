@@ -28,7 +28,9 @@ class PersonalCert with JsonConvert<PersonalCert> {
 
   /// 身份证号
   String? url;
-  // dynamic? memo;
+
+  ///
+  String? memo;
 
   ///
   String? operatorId;
