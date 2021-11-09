@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/enterprise_video_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
@@ -193,7 +194,8 @@ class VideoPlazaListItem extends StatelessWidget {
                             onPressed: () {
                               Get.toNamed<dynamic>(
                                 UserPageKeys.enterpriseVideoList,
-                                arguments: item,
+                                arguments: EnterprisePageProps(
+                                    onLike: onLike, item: item),
                               );
                             },
                           ),
