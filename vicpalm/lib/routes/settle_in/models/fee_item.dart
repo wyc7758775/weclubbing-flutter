@@ -1,0 +1,58 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+///  资费列表
+class FeeItem with JsonConvert<FeeItem> {
+  String? img;
+  dynamic? agreement;
+  String? imgBtn;
+  int? ultimate;
+  int? fee;
+  int? channel;
+  String? typeName;
+  FeeItemDefaultSelect? defaultSelect;
+  String? description;
+  int? merchant;
+  String? imgItem;
+  String? title;
+  String? type;
+  int? feeRaw;
+  String? groupIcon;
+  String? url;
+  int? offline;
+  String? groupName;
+  String? protocol;
+  String? name;
+  String? roleName;
+  int? online;
+  String? text;
+  String? merchantType;
+}
+
+class FeeItemDefaultSelect with JsonConvert<FeeItemDefaultSelect> {
+  int? modifiedTime;
+  dynamic? parent;
+  String? code;
+  int? hidden;
+  int? feep;
+  int? fee;
+  String? promoterSettleIncomeId;
+  String? description;
+  String? timeType;
+  String? timeTypeName;
+  int? timeValue;
+  String? title;
+  String? type;
+  dynamic? products;
+  int? createdTime;
+  String? id;
+  dynamic? ticketCode;
+  int? timeCheck;
+  int? level;
+  int? timeField;
+  dynamic? optional;
+  int? sort;
+  dynamic? parentName;
+  dynamic? nodes;
+  String? timeText;
+  String? name;
+}

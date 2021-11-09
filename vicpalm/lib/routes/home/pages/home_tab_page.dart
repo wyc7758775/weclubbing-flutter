@@ -1,13 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/home_tab_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_chatroom_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_recommend_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/home_tab_video_plaza_list.dart';
@@ -268,7 +268,8 @@ class _HomeTabPageState extends State<HomeTabPage>
                 ),
                 text: '掌创推荐',
                 onPress: () {
-                  Get.toNamed<dynamic>(GoodsPageKeys.goodsRecommend);
+                  // Get.toNamed<dynamic>(GoodsPageKeys.goodsRecommend);
+                  Get.toNamed<dynamic>(SettlePageKeys.settleIn);
                 },
               ),
               DSGridItem(
