@@ -101,7 +101,7 @@ class VideoGoodsView extends StatelessWidget {
                       data: goodsName,
                       style:
                           TextStyle(fontSize: 15, color: DSColors.color_27292B),
-                      maxLines: 2,
+                      maxLines: goodsLine,
                       overflow: TextOverflow.ellipsis,
                     ))
                   ],
