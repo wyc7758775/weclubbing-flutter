@@ -16,4 +16,13 @@ class HomeApiKeys {
 
   /// 直播间列表
   static const String getChatroomList = '/im/chatroom/merchant/list';
+
+  /// create by 韦斌 on 2021/11/8 17:00
+  /// 说明: 商家列表
+  static const String getMerchantListUrl = "/remote/merchant/list";
+
+  /// create by 韦斌 on 2021/11/8 16:58
+  /// 说明: 商家动态接口
+  static const String getMerchantNewsPageUrl =
+      "/remote/biz/user/merchant/news/page";
 }
