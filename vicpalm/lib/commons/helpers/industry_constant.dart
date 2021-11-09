@@ -1,7 +1,7 @@
 /// 行业参数
 class IndustryConstant {
   // static const String ROOT_HOME_TAG = "merchantHome";
-  // static const String ROOT_TAG = "merchant";
+  static const String ROOT_TAG = "merchant";
   // static const String APP_NAME = "weclubbing";
   // static const String APP_NAME_STRING = "掌创人生";
   // static const String Customer_NAME = "掌创客服";
