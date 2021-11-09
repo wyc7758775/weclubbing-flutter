@@ -339,6 +339,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_tag_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_partner_details_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shares_partner_details_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/customer_order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/study_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
@@ -1725,6 +1727,9 @@ class JsonConvert<T> {
       case SharesPartnerDetailsModelCustomerCountList7:
         return sharesPartnerDetailsModelCustomerCountList7FromJson(
             data as SharesPartnerDetailsModelCustomerCountList7, json) as T;
+      case CustomerOrderInfoEntity:
+        return customerOrderInfoEntityFromJson(
+            data as CustomerOrderInfoEntity, json) as T;
       case StudyResponse:
         return studyResponseFromJson(data as StudyResponse, json) as T;
       case StudyResponseModifiedTime:
@@ -3027,6 +3032,8 @@ class JsonConvert<T> {
       case SharesPartnerDetailsModelCustomerCountList7:
         return sharesPartnerDetailsModelCustomerCountList7ToJson(
             data as SharesPartnerDetailsModelCustomerCountList7);
+      case CustomerOrderInfoEntity:
+        return customerOrderInfoEntityToJson(data as CustomerOrderInfoEntity);
       case StudyResponse:
         return studyResponseToJson(data as StudyResponse);
       case StudyResponseModifiedTime:
@@ -4172,6 +4179,8 @@ class JsonConvert<T> {
     } else if (type ==
         (SharesPartnerDetailsModelCustomerCountList7).toString()) {
       return SharesPartnerDetailsModelCustomerCountList7().fromJson(json);
+    } else if (type == (CustomerOrderInfoEntity).toString()) {
+      return CustomerOrderInfoEntity().fromJson(json);
     } else if (type == (StudyResponse).toString()) {
       return StudyResponse().fromJson(json);
     } else if (type == (StudyResponseModifiedTime).toString()) {
@@ -6484,6 +6493,11 @@ class JsonConvert<T> {
       return data
           .map<SharesPartnerDetailsModelCustomerCountList7>(
               (e) => SharesPartnerDetailsModelCustomerCountList7().fromJson(e))
+          .toList() as M;
+    } else if (<CustomerOrderInfoEntity>[] is M) {
+      return data
+          .map<CustomerOrderInfoEntity>(
+              (e) => CustomerOrderInfoEntity().fromJson(e))
           .toList() as M;
     } else if (<StudyResponse>[] is M) {
       return data

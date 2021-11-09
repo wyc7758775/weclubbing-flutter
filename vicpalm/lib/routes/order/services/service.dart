@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/api_constants.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
@@ -144,5 +145,24 @@ mixin OrderService {
     }
 
     return OrderInfoProfitEntity();
+  }
+
+  /// 收益获取订单信息
+  Future<CustomerOrderInfoEntity> getCustomerOrderInfoService(
+      {required String orderCode}) async {
+    try {
+      final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
+          path: OrderApi.customerOrderInfo,
+          query: <String, String>{"orderCode": orderCode},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return CustomerOrderInfoEntity();
   }
 }

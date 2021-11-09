@@ -721,10 +721,10 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
      */
 
     String image = "";
-    if ((item?.picture ?? "").toString().startsWith("http")) {
-      image = item!.picture!;
+    if ((item.picture ?? "").toString().startsWith("http")) {
+      image = item.picture!;
     } else {
-      final temp = Commons.getGoodsImg(item!.picture);
+      final temp = Commons.getGoodsImg(item.picture);
       image = temp.isNotEmpty ? temp[0].toString() : "";
     }
     final data = <String, dynamic>{};
