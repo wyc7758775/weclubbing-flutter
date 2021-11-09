@@ -137,12 +137,29 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                         .format(format: "yyyy年MM月dd日");
                 statusString = item.statusName ?? "";
 
-                return UnExamineUnArrivalItem(
-                  image: image,
-                  title: title,
-                  money: money,
-                  time: time,
-                  statusString: statusString,
+                return DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrivalDetails,
+                        parameters: {
+                          "relationCode": item.relationCode ?? "",
+                          "subTitle": item.statusName ?? "",
+                          "money": item.amountYuan ?? "",
+                          "title": "详情",
+                          "goodsName": item.summary ?? "",
+                          "goodsImage": item.picture ?? "",
+                          "goodsPrice": item.amountYuan ?? "",
+                          "createTime": DateTime.fromMillisecondsSinceEpoch(
+                                  item.createdTime ?? 0)
+                              .format(format: "yyyy年MM月dd日 HH:mm:ss"),
+                        });
+                  },
+                  child: UnExamineUnArrivalItem(
+                    image: image,
+                    title: title,
+                    money: money,
+                    time: time,
+                    statusString: statusString,
+                  ),
                 );
               },
             )
@@ -169,12 +186,24 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                     .format(format: "yyyy年MM月dd日");
                 final statusString = item.memo;
 
-                return UnExamineUnArrivalItem(
-                  image: image ?? "",
-                  title: title ?? "",
-                  money: money,
-                  time: time,
-                  statusString: statusString ?? "",
+                return DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrivalDetails,
+                        parameters: {
+                          "relationCode": item.relationCode ?? "",
+                          "subTitle": item.memo ?? "",
+                          "money":
+                              "￥${Util.getPriceInFen2yuan((item.amount ?? 0).toString())}",
+                          "title": "未到账金额详情"
+                        });
+                  },
+                  child: UnExamineUnArrivalItem(
+                    image: image ?? "",
+                    title: title ?? "",
+                    money: money,
+                    time: time,
+                    statusString: statusString ?? "",
+                  ),
                 );
               },
             ),

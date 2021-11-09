@@ -333,7 +333,7 @@ class _MyProfitState extends State<MyProfit> {
                   Expanded(
                       child: Text(
                     titles[index],
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                    style: TextStyle(color: DSColors.black, fontSize: 15),
                   )),
                   if (index == 2)
                     Container(

@@ -846,4 +846,21 @@ mixin CompanyService {
 
     return CompanyPartnerNewsEntity();
   }
+
+  /// 根据支付Code获取 企业信息
+  Future<MerchantInfoMerchant> getMerchantByPayCodeService(
+      {required String payCode}) async {
+    try {
+      final result = await ApiClient().getResult<MerchantInfoMerchant>(
+          path: MerchantApi.merchantByPayCode,
+          query: <String, String>{"payCode": payCode});
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantByPayCodeService", error: e);
+    }
+
+    return MerchantInfoMerchant();
+  }
 }
