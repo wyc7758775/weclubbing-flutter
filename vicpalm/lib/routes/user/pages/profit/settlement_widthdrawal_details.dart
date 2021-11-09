@@ -50,30 +50,37 @@ class SettlementWithdrawalDetails extends GetView<ProfitController> {
                         ),
                 ),
                 const SizedBox(height: 2),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      data["title"].toString(),
-                      style: TextStyle(fontSize: 14, color: DSColors.black),
-                    ),
-                  ],
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 56),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          data["title"].toString(),
+                          style: TextStyle(fontSize: 14, color: DSColors.black),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "￥${data["money"].toString()}",
+                  data["money"].toString(),
                   style: TextStyle(
                       fontSize: 24,
                       color: DSColors.black,
                       fontWeight: FontWeight.bold),
                 ),
-                const SizedBox(height: 2),
-                if (data["subTitle"].toString().isNotEmpty)
+                if ((data["subTitle"] ?? "").toString().isNotEmpty)
+                  const SizedBox(height: 2),
+                if ((data["subTitle"] ?? "").toString().isNotEmpty)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 56),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Expanded(
+                        Flexible(
                           child: Text(
                             data["subTitle"].toString(),
                             style:

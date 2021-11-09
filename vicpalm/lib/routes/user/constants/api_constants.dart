@@ -84,4 +84,7 @@ class ApiProfit {
 
   ///  清空用户浏览记录
   static const String clearBrowRecord = "/order/browsrecord/clearBrowRecord";
+
+  /// 获取打赏信息
+  static const String giftHistory = "/remote/gift/history";
 }

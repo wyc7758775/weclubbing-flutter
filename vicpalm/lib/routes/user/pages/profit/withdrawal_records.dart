@@ -120,9 +120,9 @@ class WithdrawalRecords extends GetView<ProfitController> {
                       "appTitle": "提现记录详情",
                       "image": "assets/images/wallet/wallet_yinhangka.png",
                       "title": "钱包提现",
-                      "money": Util.getPriceInFen2yuan(
+                      "money": "￥${Util.getPriceInFen2yuan(
                         item.realAmount.toString(),
-                      ),
+                      )}",
                       "subTitle": "",
                       "data": [
                         {"key": "提现银行", "value": item.bank},

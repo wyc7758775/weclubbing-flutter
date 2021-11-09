@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -448,14 +449,19 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           dataList.addAll(result.xList ?? []);
 
           return DSListRequestNetworkResult<UnExamineInfoList>(
-            noMore: true, //dataList.length >= (result.count ?? 0),
+            noMore: dataList.length >= (result.count ?? 0),
             data: dataList, //dataList,
           );
         },
         itemBuilder: (UnExamineInfoList? item, int index) {
           // final item = dataList[index];
-          final temp = Commons.getGoodsImg(item!.picture);
-          final image = temp.isNotEmpty ? temp[0].toString() : "";
+          String image = "";
+          if ((item?.picture ?? "").toString().startsWith("http")) {
+            image = item!.picture!;
+          } else {
+            final temp = Commons.getGoodsImg(item!.picture);
+            image = temp.isNotEmpty ? temp[0].toString() : "";
+          }
           return DSTouchable(
             onPress: () {
               toDetails(item);
@@ -518,7 +524,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                                 ),
                               ),
                               Text(
-                                "￥${item.amountYuan}",
+                                "${item.type == "type_pay" ? "-" : ""}￥${item.amountYuan}",
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.color_FF3B30),
                               )
@@ -684,7 +690,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
    */
 
   /// 详情
-  void toDetails(UnExamineInfoList item) {
+  Future<void> toDetails(UnExamineInfoList item) async {
     /*
     final data = {
       "appTitle": "全部交易详情",
@@ -714,7 +720,220 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
 
      */
 
-    Get.find<OrderController>()
-        .getOrderDetailsByProfit(relationCode: item.relationCode ?? "");
+    String image = "";
+    if ((item.picture ?? "").toString().startsWith("http")) {
+      image = item.picture!;
+    } else {
+      final temp = Commons.getGoodsImg(item.picture);
+      image = temp.isNotEmpty ? temp[0].toString() : "";
+    }
+    final data = <String, dynamic>{};
+    List<Map<String, String>> keyValues = <Map<String, String>>[];
+    data["appTitle"] = "全部交易详情";
+    data["image"] =
+        image.isEmpty ? "assets/images/wallet/wallet_gift.png" : image;
+    data["money"] =
+        "${item.type == "type_pay" ? "-" : ""}￥${item.amountYuan ?? ""}";
+
+    final typeRow = {
+      "key": "交易类型",
+      "value": SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? "")
+    };
+    final dayRow = {
+      "key": item.type != "type_income" ? "支付时间" : "收入时间",
+      "value": DateTime.fromMillisecondsSinceEpoch(item.tradingTime ?? 0)
+          .format(format: "yyyy年MM月dd日 HH:mm:ss")
+    };
+
+    if (item.relationType == "relation_type_customer_order") {
+      /// 拿订单
+      final value = await Get.find<OrderController>()
+          .getOrderDetailsByProfit(relationCode: item.relationCode ?? "");
+
+      String typeTitle = "";
+      var fromStoreName = value.onshelfStore?.name ?? '';
+      var userName = value.user?.nickname ?? '';
+
+      if (item.type == 'type_pay') {
+        typeTitle = '购买-从' + fromStoreName + '买入';
+      } else if (item.type == 'type_income') {
+        typeTitle = '卖出-给' + userName;
+        // if (item.status != 2 && item.status != 4) {
+        //   subTitle = item.result ?? "";
+        // }
+      } else if (item.type == 'type_refund') {
+        typeTitle =
+            '商家-' + (value.store?.name ?? "") + '-' + (item.statusName ?? "");
+      }
+
+      data["title"] = typeTitle;
+      data["subTitle"] = SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? "");
+      keyValues.add({"key": "商品名称", "value": value.productName ?? ""});
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_merchant_pay") {
+      /// 入驻续费
+      final value = await Get.find<CompanyController>()
+          .getMerchantByPayCode(payCode: item.relationCode ?? "");
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "入驻企业", "value": value.name ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_gift") {
+      /// 打赏消费
+      final value =
+          await controller.getGiftHistory(code: item.relationCode ?? "");
+      data["title"] = item.type == "type_pay"
+          ? '打赏-给' + (value.toUserNickname ?? "")
+          : "打赏-来自" + (value.fromUserNickname ?? "");
+
+      keyValues.add({
+        "key": item.type == 'type_pay' ? '给Ta打赏' : '收到打赏',
+        "value": (item.amountYuan ?? "")
+      });
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_token_recharge") {
+      /// 会员充值
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_pay_user") {
+      /// 个人代理
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_member_balance_refund") {
+      /// 预充值退款
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_merchant_service") {
+      /// 增值服务
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_group") {
+      /// 红包
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": "交易成功"});
+      keyValues.add({"key": "交易类型", "value": "红包"});
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    }
+    data["data"] = keyValues;
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
   }
 }
