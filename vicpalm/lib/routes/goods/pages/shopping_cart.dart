@@ -127,6 +127,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
           data: _shoppingCartController.dataList,
         );
       },
+      listController: _shoppingCartController.listController,
       itemBuilder: (Map<String, Object>? item, int index) {
         final List list = (item!["list"]! as List).obs;
         return Column(
@@ -291,7 +292,6 @@ class _ShoppingCartState extends State<ShoppingCart> {
           ],
         );
       },
-      listController: _shoppingCartController.listController,
     );
   }
 
