@@ -113,6 +113,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   /// 是否选中
   bool isChoose = false;
 
+  /// 商家code,后面赋值，不是服务器返回
+  late String? storeCode;
+
   ///活动数据
   ShoppingEventItems? event;
 }
