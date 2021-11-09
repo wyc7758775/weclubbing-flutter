@@ -2,16 +2,12 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///购物车控制器
 class ShoppingCartController extends GetxController with ShoppingCartService {
   ///构造
   ShoppingCartController();
-
-  ///用户控制器
-  final _userController = Get.find<UserController>();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;
@@ -61,13 +57,18 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   final _dataList = <Map<String, Object>>[].obs;
 
   ///取值
-  // ignore: invalid_use_of_protected_member
-  List<Map<String, Object>> get dataList => _dataList.value;
+  List<Map<String, Object>> get dataList => _dataList;
 
   ///赋值
   set dataList(List<Map<String, Object>> value) {
     _dataList(value);
   }
+
+  ///  是否选择了商品
+  final isChoose = false.obs;
+
+  ///  列表控制器
+  final listController = DSListController<Map<String, Object>>();
 
   ///初始化
   @override
@@ -88,13 +89,9 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///刷新购物车列表
   Future<void> shoppingCartDataList() async {
     ///初始化购物车
-    if (_userController.userInfo.id != '') {
-      cartList = await getShoppingCartList();
-    } else {
-      DSToast.show(text: '请先登录');
-    }
-
+    cartList = await getShoppingCartList();
     _dataList.clear();
+    isChoose(false);
 
     ///初始化列表
     for (int i = 0; i < cartList.length; i++) {
@@ -115,7 +112,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   }
 
   ///移除购物车  商品
-  Future<bool> removeCommodity() async {
+  Future<void> removeCommodity() async {
     final ids = <String>[];
     for (int i = 0; i < _dataList.length; i++) {
       final map = _dataList[i];
@@ -127,11 +124,14 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
         }
       }
     }
-    final _result = await delShoppingCartList(ids);
-    DSToast.show(text: _result.message);
-    shoppingCartDataList();
-    init();
-    return _result.result;
+    if (ids.isNotEmpty) {
+      final _result = await delShoppingCartList(ids);
+      DSToast.show(text: _result.message);
+    }
+
+    listController.silentRefresh();
+    await shoppingCartDataList();
+    await init();
   }
 
   ///立即结算
@@ -196,6 +196,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       _dataList[i] = temp;
     }
     _price(howMuch());
+    value ? isChoose(true) : isChoose(check());
   }
 
   ///更改数量
@@ -238,6 +239,7 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     temp['list'] = array;
     _dataList[row] = temp;
     _price(howMuch());
+    value ? isChoose(true) : isChoose(check());
   }
 
   ///子项选择
@@ -262,5 +264,23 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
     }
     list[row] = temp;
     _price(howMuch());
+    value ? isChoose(true) : isChoose(check());
+  }
+
+  ///  是否选择
+  bool check() {
+    for (var list in dataList) {
+      if (list['tag'] as bool) {
+        return true;
+      }
+      if ((list['list'] as List<bool>).isNotEmpty) {
+        for (var item in (list['list'] as List<bool>)) {
+          if (item) {
+            return true;
+          }
+        }
+      }
+    }
+    return false;
   }
 }
