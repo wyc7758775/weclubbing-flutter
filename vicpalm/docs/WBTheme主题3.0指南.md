@@ -2,6 +2,8 @@
 
 ## 获取主题
 ```dart
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+
 Widget buildSomeWidget() {
     final _theme = context.theme;
 }
@@ -23,6 +25,8 @@ Widget buildSomeWidget() {
         children: [
             // 直接使用
             Text('文字1', style: context.t16),
+            // 改变字体粗细
+            Text('文字1', style: context.t16.fw600),
             // 自定义适配
             Text(
                 '文字2',
