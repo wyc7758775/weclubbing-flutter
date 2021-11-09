@@ -37,9 +37,7 @@ class EsignListItem extends StatelessWidget {
       onPress: itemOnPress,
       child: Container(
         alignment: Alignment.center,
-        constraints: const BoxConstraints(
-            minHeight: 74
-        ),
+        constraints: const BoxConstraints(minHeight: 74),
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
@@ -65,9 +63,8 @@ class EsignListItem extends StatelessWidget {
                       Expanded(
                         child: Text(
                           "${item.fileName}",
-                          style: TextStyle(
-                              color: DSColors.black3,
-                              fontSize: 16),
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 16),
                         ),
                       ),
                     ],
@@ -83,8 +80,8 @@ class EsignListItem extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 signDateStr,
-                                style:
-                                const TextStyle(color: Color(0xff858C96), fontSize: 11),
+                                style: const TextStyle(
+                                    color: Color(0xff858C96), fontSize: 11),
                               ),
                             ),
                           ],

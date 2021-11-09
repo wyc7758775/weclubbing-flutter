@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/cupertino.dart';
@@ -24,6 +25,8 @@ class OrderDetailOrderMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String defaultPayMode = '未支付';
+    String? finalPayMode = orderDetailEntity.payMode;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
@@ -34,9 +37,9 @@ class OrderDetailOrderMessage extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            height: 55,
+            height: 45,
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),
             child: Row(
               children: [
@@ -50,7 +53,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
           Container(
             height: 80,
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -89,7 +92,8 @@ class OrderDetailOrderMessage extends StatelessWidget {
                               child: DSText(
                                 data: "复制",
                                 style: TextStyle(
-                                    color: DSColors.black9, fontSize: 14),
+                                    color: DSColors.black9,
+                                    fontSize: DSCommonStyles.fontSizePrimary),
                               ),
                             ))
                       ],
@@ -104,7 +108,9 @@ class OrderDetailOrderMessage extends StatelessWidget {
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
                     DSText(
-                      data: Util.getEndTimeText(orderDetailEntity.createdTime),
+                      data: DateTime.fromMillisecondsSinceEpoch(
+                              orderDetailEntity.createdTime)
+                          .toString(),
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
                   ],
@@ -122,7 +128,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   style: TextStyle(fontSize: 12, color: DSColors.black9),
                 ),
                 DSText(
-                  data: orderDetailEntity.payMode,
+                  data: finalPayMode,
                   style: TextStyle(fontSize: 12, color: DSColors.black9),
                 )
               ],

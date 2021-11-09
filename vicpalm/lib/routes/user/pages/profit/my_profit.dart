@@ -43,10 +43,6 @@ class _MyProfitState extends State<MyProfit> {
   @override
   void initState() {
     super.initState();
-
-    Future.delayed(Duration.zero, () {
-      refresh();
-    });
   }
 
   @override
@@ -54,7 +50,10 @@ class _MyProfitState extends State<MyProfit> {
     return PageWidget(
       titleLabel: "我的收益",
       body: DSLoader(
-        request: controller.getMyProfitData,
+        request: () async {
+          await refresh();
+          return const DSLoaderEvent.done();
+        },
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: Column(
@@ -348,14 +347,14 @@ class _MyProfitState extends State<MyProfit> {
                       child: Obx(() {
                         return Text(
                           controller.userIdState.value.status == null
-                              ? "未认证"
+                              ? "无状态"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
-                                          : "未认证",
+                                          : "无状态",
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         );

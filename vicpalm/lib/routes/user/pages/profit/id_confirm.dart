@@ -111,8 +111,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             color: DSColors.color_F8,
             child: Row(
               children: [
-                DSText(
-                  data: "拍摄/上传二代身份证",
+                Text(
+                  "拍摄/上传二代身份证",
                   style: TextStyle(
                     color: DSColors.black3,
                     fontSize: 15,
@@ -143,10 +143,29 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                       color: controller.userIdState.value.status == 2
                           ? DSColors.black9
                           : DSColors.color_FF6300),
-                )
+                ),
               ],
             ),
           ),
+          if (controller.userIdState.value.status == 0)
+            Container(
+              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+              color: DSColors.color_F8,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      "原因：${controller.userIdState.value.memo ?? ""}",
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: controller.userIdState.value.status == 2
+                              ? DSColors.black9
+                              : DSColors.color_FF6300),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           Container(
             padding:
                 const EdgeInsets.only(left: 22, right: 22, top: 26, bottom: 18),
@@ -238,10 +257,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   Widget getMessage() {
     if (controller.userIdState.value.validST != null &&
         controller.userIdState.value.validET != null) {
-      validST(DateTime.fromMicrosecondsSinceEpoch(
+      validST(DateTime.fromMillisecondsSinceEpoch(
               controller.userIdState.value.validST!)
           .format(format: "yyyy.MM.dd"));
-      validET(DateTime.fromMicrosecondsSinceEpoch(
+      validET(DateTime.fromMillisecondsSinceEpoch(
               controller.userIdState.value.validET!)
           .format(format: "yyyy.MM.dd"));
     }
@@ -329,22 +348,24 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                       ? DateTime.now().add(const Duration(
                           days: -2,
                         ))
-                      : DateTime.parse(validST.value),
+                      : DateTime.parse(validST.value.replaceAll(".", "-")),
                   onConfirm: (value) {
-                    final start = value.format(format: "yyyy-MM-dd");
+                    final start = value.format(format: "yyyy.MM.dd");
 
                     DSDatetimePicker.show(
                         type: DSDatetimePickerType.date,
-                        maxDate: DateTime.now().add(const Duration(
-                          hours: 23,
-                        )),
+                        minDate:
+                            DateTime.parse(validET.value.replaceAll(".", "-")),
                         defaultDate: validST.value.isEmpty
                             ? DateTime.now().add(const Duration(
-                                days: -2,
+                                days: -1,
                               ))
-                            : DateTime.parse(validET.value),
+                            : DateTime.parse(validET.value.replaceAll(".", "-"))
+                                .add(const Duration(
+                                hours: 23,
+                              )),
                         onConfirm: (value) {
-                          final end = value.format(format: "yyyy-MM-dd");
+                          final end = value.format(format: "yyyy.MM.dd");
 
                           validST(start);
                           validET(end);
@@ -377,7 +398,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                         return Text(
                           effectiveDate,
                           style:
-                              TextStyle(color: DSColors.black3, fontSize: 15),
+                              TextStyle(color: DSColors.black6, fontSize: 15),
                           textAlign: TextAlign.end,
                         );
                       }),
@@ -438,6 +459,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
         .then((value) {
       if (value != null) {
         if (type == 0) {
+          if (value.name == null && value.num == null) {
+            DSToast.show(text: "抱歉，无法识别当前图片，请重新上传");
+            return;
+          }
           name.text = value.name ?? "";
           idNo.text = value.num ?? "";
         } else {
@@ -446,6 +471,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 DateTime.parse(value.startDate!).format(format: "yyyy.MM.dd"));
             validET(
                 DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+          } else {
+            DSToast.show(text: "抱歉，无法识别当前图片，请重新上传");
           }
         }
       }
@@ -465,15 +492,15 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 borderRadius: const BorderRadius.all(Radius.circular(20)),
                 color: DSColors.primaryColor),
             child: Center(
-              child: DSText(
-                data: "提交审核",
+              child: Text(
+                "提交审核",
                 style: TextStyle(color: DSColors.white, fontSize: 15),
               ),
             ),
           ),
         ),
-        DSText(
-          data: "信息仅用于身份验证，我们保障您的信息安全",
+        Text(
+          "信息仅用于身份验证，我们保障您的信息安全",
           style: TextStyle(fontSize: 13, color: DSColors.color_728fc6),
         )
       ],
@@ -498,13 +525,38 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
       DSToast.show(text: "请重新识别身份证有效期");
       return;
     }
+
+    final sd = DateTime.parse(validST.value.replaceAll(".", "-"))
+        .millisecondsSinceEpoch;
+    final ed = DateTime.parse(validET.value.replaceAll(".", "-"))
+        .millisecondsSinceEpoch;
+    bool isMatch = true;
+    if ((controller.userIdState.value.urls ?? "").isNotEmpty) {
+      final temp = controller.userIdState.value.urls ?? "";
+      final urls = json.decode(temp) as List;
+
+      if (urls.length == 1) {
+        isMatch = front.value == urls[0].toString();
+      } else if (urls.length > 1) {
+        isMatch = back.value == urls[1].toString() &&
+            front.value == urls[0].toString();
+      }
+    }
+    if (sd == controller.userIdState.value.validST &&
+        ed == controller.userIdState.value.validET &&
+        name.text == controller.userIdState.value.name &&
+        idNo.text == controller.userIdState.value.url &&
+        !isMatch) {
+      DSToast.show(text: "您当前没有做任何修改");
+      return;
+    }
     controller
         .submitIdConfirm(
             name: name.text,
             url: idNo.text,
             urls: [front.value, back.value],
-            validST: validST.value,
-            validET: validET.value)
+            validST: "2021-01-01",
+            validET: "2021-01-02")
         .then((value) {
       if (value) {
         Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);

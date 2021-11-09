@@ -115,7 +115,30 @@ class WithdrawalRecords extends GetView<ProfitController> {
                 // final item = dataList[index];
                 return DSTouchable(
                   onPress: () {
-                    toDetails(index);
+                    /// 2021-11-8 小梁说提现的状态，就是交易成功，交易类型就必定是提现
+                    final data = {
+                      "appTitle": "提现记录详情",
+                      "image": "assets/images/wallet/wallet_yinhangka.png",
+                      "title": "钱包提现",
+                      "money": Util.getPriceInFen2yuan(
+                        item.realAmount.toString(),
+                      ),
+                      "subTitle": "",
+                      "data": [
+                        {"key": "提现银行", "value": item.bank},
+                        {"key": "当前状态", "value": "交易成功"},
+                        {"key": "交易类型", "value": "提现"},
+                        {
+                          "key": "提现日期",
+                          "value": DateTime.fromMicrosecondsSinceEpoch(
+                                  item.createdTime ?? 0)
+                              .format(format: "yyyy-MM-dd HH:mm:ss")
+                        },
+                        {"key": "交易单号", "value": item.code},
+                        {"key": "备注", "value": item.statusName},
+                      ]
+                    };
+                    toDetails(data);
                   },
                   child: WithdrawalItem(
                     date: DateTime.fromMicrosecondsSinceEpoch(
@@ -123,7 +146,10 @@ class WithdrawalRecords extends GetView<ProfitController> {
                         .format(format: "yyyy-MM-dd HH:mm:ss"),
                     image: item.bankName ?? "",
                     title: item.bank ?? "",
-                    money: Util.getPriceInFen2yuan(item.realAmount.toString()),
+                    money: Util.getPriceInFen2yuan(
+                      item.realAmount.toString(),
+                    ),
+                    statusName: item.statusName ?? "",
                   ),
                 );
               },
@@ -307,21 +333,23 @@ class WithdrawalRecords extends GetView<ProfitController> {
   }
 
   /// 详情
-  void toDetails(int index) {
-    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
+  void toDetails(Map data) {
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
   }
 }
 
 /// 提现Item
 class WithdrawalItem extends StatelessWidget {
   ///
-  const WithdrawalItem(
-      {Key? key,
-      required this.image,
-      required this.title,
-      required this.date,
-      required this.money})
-      : super(key: key);
+  const WithdrawalItem({
+    Key? key,
+    required this.image,
+    required this.title,
+    required this.date,
+    required this.money,
+    required this.statusName,
+  }) : super(key: key);
 
   /// 图片
   final String image;
@@ -334,6 +362,9 @@ class WithdrawalItem extends StatelessWidget {
 
   /// 金额
   final String money;
+
+  /// 状态
+  final String statusName;
 
   @override
   Widget build(BuildContext context) {
@@ -373,19 +404,28 @@ class WithdrawalItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      Text(
+                        "￥$money",
+                        style: TextStyle(fontSize: 14, color: DSColors.black3),
+                      ),
                     ],
                   ),
-                  Text(
-                    date,
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        date,
+                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      ),
+                      Text(
+                        statusName,
+                        style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-          ),
-          DSText(
-            data: "￥$money",
-            style: TextStyle(fontSize: 14, color: DSColors.black3),
           ),
         ],
       ),

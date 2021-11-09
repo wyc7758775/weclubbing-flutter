@@ -221,19 +221,25 @@ class _BonusPageState extends State<BonusPage> {
                           _bonusController.endTime.value.isEmpty
                               ? null
                               : DateTime.parse(_bonusController.endTime.value);
+
+                      final DateTime? startDate = _bonusController
+                              .startTime.isEmpty
+                          ? null
+                          : DateTime.parse(_bonusController.startTime.value);
                       DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          maxDate: maxDate?.add(const Duration(
-                            hours: 23,
-                            minutes: 59,
-                            seconds: 59,
-                          )),
-                          onConfirm: (value) {
-                            _bonusController
-                                .startTime(value.format(format: "yyyy-MM-dd"));
-                            // _bonusController.getIncomeCounts();
-                            // getData(isRefresh: true);
-                          });
+                        type: DSDatetimePickerType.date,
+                        maxDate: maxDate?.add(const Duration(
+                          hours: 23,
+                          minutes: 59,
+                          seconds: 59,
+                        )),
+                        // defaultDate: startDate,
+                        onConfirm: (value) {
+                          _bonusController
+                              .startTime(value.format(format: "yyyy-MM-dd"));
+                          _bonusController.getIncomeCounts();
+                        },
+                      );
                     },
                     child: Text(
                       _bonusController.startTime.value.isEmpty
@@ -249,14 +255,14 @@ class _BonusPageState extends State<BonusPage> {
                           ? null
                           : DateTime.parse(_bonusController.startTime.value);
                       DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          minDate: minDate,
-                          onConfirm: (value) {
-                            _bonusController
-                                .endTime(value.format(format: "yyyy-MM-dd"));
-                            // _bonusController.getIncomeCounts();
-                            // getData(isRefresh: true);
-                          });
+                        type: DSDatetimePickerType.date,
+                        minDate: minDate,
+                        onConfirm: (value) {
+                          _bonusController
+                              .endTime(value.format(format: "yyyy-MM-dd"));
+                          _bonusController.getIncomeCounts();
+                        },
+                      );
                     },
                     child: Text(
                       _bonusController.endTime.value.isEmpty

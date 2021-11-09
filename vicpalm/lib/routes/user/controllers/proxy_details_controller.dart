@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// create by 韦斌 on 2021/11/1 15:14
 /// 说明: 代理人详情控制器
@@ -18,6 +19,10 @@ class ProxyDetailsController extends GetxController with PromoteService {
 
   /// 路由参数
   final info = (Get.arguments as Map<String, dynamic>).obs;
+
+  /// 入驻企业刷新控制器
+  final settledEnterpriseController =
+      DSListController<GetUserMerchantListResponseData>();
 
   /// 初始化
   @override
@@ -311,6 +316,22 @@ class ProxyDetailsController extends GetxController with PromoteService {
     });
   }
 
+  /// 处理参数问题
+  String? handleParams({
+    int index = 0,
+  }) {
+    if (filterList[index]["index"] == -1) {
+      return "";
+    }
+    if (filterList[index]["dataList"][filterList[index]["index"]]["params"] !=
+        "") {
+      return filterList[index]["dataList"][filterList[index]["index"]]["params"]
+          .toString();
+    }
+
+    return "";
+  }
+
   /// 获取下级用户的团队数量(个人代理,推广员)
   Future<DSListRequestNetworkResult<GetUserMerchantListResponseData>>
       getUserMerchantLists(
@@ -331,10 +352,24 @@ class ProxyDetailsController extends GetxController with PromoteService {
 
     final int skip = (page - 1) * 20;
 
+    final start = startDT.isNotEmpty
+        ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+        : "";
+
+    final end = endDT.isNotEmpty
+        ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+        : "";
+
+    handleParams();
+
     final result = await getUserMerchantList(
       skip: skip,
       limit: 20,
       userId: item.id!,
+      startDT: start,
+      endDT: end,
+      merchantCityId: handleParams(index: 0),
+      tagCode: handleParams(index: 1),
     );
 
     if (result != null) {

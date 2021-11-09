@@ -1,18 +1,20 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_batch_pay.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/radio/radio.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
@@ -24,17 +26,28 @@ class OrderItem extends StatelessWidget {
   ///用户控制器
   final _userController = UserController();
 
+  /// 订单控制器
   final _orderController = OrderController();
 
+  /// 合并订单模块
+  final _orderPayController = Get.find<OrderBatchPayController>();
+
   ///
-  OrderItem({Key? key, required this.order, required this.listController})
+  OrderItem(
+      {Key? key,
+      required this.order,
+      required this.listController,
+      this.isShowRadio})
       : super(key: key);
 
-  ///
+  /// 订单Item的参数
   final OrderInfoEntity order;
 
-  ///
+  /// 订单列表的控制器
   final DSListController<OrderInfoEntity> listController;
+
+  /// 是否显示下面待支付栏 - 只有待支付列表出现
+  final bool? isShowRadio;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +81,7 @@ class OrderItem extends StatelessWidget {
         .getOrderStatusText(
             status: order.status,
             addressType: order.addressType,
-            endPayTime: order.endPayTime.toDouble(),
+            endPayTime: order.endPayTime,
             isSigned: order.isSigned,
             dueTime: order.dueTime,
             onshelfStoreCode: order.onshelfStoreCode,
@@ -87,6 +100,7 @@ class OrderItem extends StatelessWidget {
           },
           child: Row(
             children: [
+              _buildRadio(),
               ClipRRect(
                 borderRadius: const BorderRadius.all(Radius.circular(6)),
                 child: Image.network(
@@ -115,102 +129,30 @@ class OrderItem extends StatelessWidget {
         ));
   }
 
-  /// 订单商品信息
-  Widget _buildGoodsInfo() {
-    final OrderInfoItems items = order.items[0];
-    final Map _goodsImages = json.decode(
-      items.productFileUrls[0].toString(),
-    ) as Map;
-    final List images = _goodsImages["illustration"] as List;
-    final String goodsImage = images[0].toString();
-    final String goodsName = items.productName;
-    final String goodsSku = items.skuName;
-    final String num = items.num.toString();
-    final String price = (items.price / 100).toDouble().toString();
-    return IntrinsicHeight(
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: const BorderRadius.all(Radius.circular(8)),
-            child: Image.network(
-              goodsImage,
-              width: 100,
-              height: 100,
-              fit: BoxFit.cover,
-            ),
-          ),
-          Expanded(
-              child: Container(
-            margin: const EdgeInsets.only(left: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                            child: DSText(
-                          data: goodsName,
-                          style:
-                              TextStyle(fontSize: 14, color: DSColors.black3),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        )),
-                        SizedBox(
-                          width: DSCommonStyles.spacingSm,
-                        ),
-                        DSText(
-                          data: "￥$price",
-                          style:
-                              TextStyle(fontSize: 14, color: DSColors.black3),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: DSText(
-                            data: goodsSku,
-                            overflow: TextOverflow.ellipsis,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black9),
-                          ),
-                        ),
-                        SizedBox(
-                          width: DSCommonStyles.spacingSm,
-                        ),
-                        DSText(
-                          data: "X$num",
-                          style:
-                              TextStyle(fontSize: 14, color: DSColors.black9),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                TagTypeGoods(
-                  typeCode: order.items[0].typeCode,
-                  addressType: order.addressType,
-                  goodsPay: order.items[0].eventTypeCode,
-                ),
-              ],
-            ),
-          ))
-        ],
+  /// 待支付的选择按钮
+  Widget _buildRadio() {
+    if (isShowRadio == null || !isShowRadio!) {
+      return const SizedBox();
+    }
+    return SizedBox(
+      width: 50,
+      height: 50,
+      child: DSRadio(
+        mainAxisSize: MainAxisSize.min,
+        onChanged: (checked) {
+          _orderPayController.handleChangeOrder(order);
+        },
       ),
     );
   }
 
+  /// 订单商品信息
+  Widget _buildGoodsInfo() {
+    return OrderProductItem(orderInstance: order);
+  }
+
   /// 价格 件数 总结
   Widget _buildFinalPrice() {
-    final OrderInfoItems items = order.items[0];
     final String total = Util.getPriceInFen2yuan(order.totalPrice.toString());
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
@@ -312,7 +254,9 @@ class OrderItem extends StatelessWidget {
   Widget buildOptions() {
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<String, Widget> userButtons = {
-      'emptyView': const DSText(data: ''),
+      'emptyView': const SizedBox(
+        width: 80,
+      ),
       'imUser': const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
       'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
@@ -340,8 +284,14 @@ class OrderItem extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '删除'),
-      'pay': const DSButton(
-          type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
+      'pay': DSButton(
+          onPress: () {
+            _orderPayController.handleChangeOrder(order);
+            Get.toNamed<dynamic>(OrderPageKeys.orderBatchPay);
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '立即支付'),
       'cancel': DSButton(
           onPress: () {
             DSDialog.show(
@@ -418,17 +368,26 @@ class OrderItem extends StatelessWidget {
         damagePrice: orderItems.damagePrice,
         onshelfStoreCode: order.onshelfStoreCode ?? '',
         storeCode: order.storeCode);
+    // 虚拟商品文字的表述 为了不让其位置过于居右，所以在只有一个按钮的时候，在给加一个空按钮
+    // 目的是为了按钮位置的平衡
+    final extraButtons = ['damage', 'payment'];
+    if (target.length < 2 && !extraButtons.contains(target[0])) {
+      target.add('emptyView');
+    }
+
     List<Widget> tempList = []; // 占位符
     userButtons.forEach((key, value) {
       if (target.contains(key)) {
         tempList.add(value);
       }
     });
+
     return SizedBox(
       height: 50,
       child: Row(
         children: [
-          Expanded(child: Container()),
+          // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
+          _buildDeadline(),
           Expanded(
               child: Row(
             // crossAxisAlignment: CrossAxisAlignment.end,
@@ -438,5 +397,34 @@ class OrderItem extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildDeadline() {
+    if (order.status != 1) {
+      return const Expanded(
+        child: SizedBox(),
+      );
+    }
+    return Expanded(
+        child: Row(
+      children: [
+        Text(
+          '截止时间: ',
+          style: TextStyle(
+              color: DSColors.black6, fontSize: DSCommonStyles.fontSizePrimary),
+        ),
+        DSCountdown(
+          duration: Duration(milliseconds: order.endPayTime),
+          onChange: (value) {},
+          builder: (value) {
+            return Text(
+              Util.getEndTimeText(order.endPayTime,
+                  hasUnitType: DateUnitType.hours),
+              style: TextStyle(color: DSColors.black6, fontSize: 14),
+            );
+          },
+        )
+      ],
+    ));
   }
 }

@@ -1,13 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -15,117 +13,171 @@ export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 /// 提现/收入详情
 @GetXRouteGetPage(
     name: UserPageKeys.settlementWithdrawalDetails, binding: ProfitBinding)
+// ignore: must_be_immutable
 class SettlementWithdrawalDetails extends GetView<ProfitController> {
   ///
   const SettlementWithdrawalDetails({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    ///
-    final List<Map<String, String>> temp = [
-      {"key": "商品名称", "value": "闺女"},
-      {"key": "当前状态", "value": "交易成功"},
-      {"key": "交易类型", "value": "订单收益"},
-      {"key": "收入时间", "value": "2021年08月15日 18:52:04"},
-      {"key": "交易单号", "value": "166666666666"},
-      {"key": "商户单号", "value": "133333333"}
-    ];
+    final data = Get.arguments as Map;
+
+    final temp = data["data"] as List<Map>;
 
     return PageWidget(
-      titleLabel: "全部交易详情",
-      body: Container(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            Container(
-              height: 165,
-              margin: const EdgeInsets.only(bottom: 2),
-              decoration: BoxDecoration(
-                  color: DSColors.white,
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.elliptical(20, 20),
-                    bottomRight: Radius.elliptical(-20, -20),
-                  )),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ClipRRect(
-                      borderRadius: BorderRadius.circular(17.5),
-                      child: Image.network(
-                        CardCommon.squareImage,
-                        width: 35,
-                        height: 35,
-                      )),
-                  const SizedBox(
-                    height: 6,
+      titleLabel:
+          data["appTitle"] == null ? "全部交易详情" : data["appTitle"].toString(),
+      body: Column(
+        children: [
+          Container(
+            color: DSColors.white,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 30),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(17.5),
+                  child: data["image"].toString().startsWith("http")
+                      ? Image.network(
+                          data["image"].toString(),
+                          width: 56,
+                          height: 56,
+                        )
+                      : Image.asset(
+                          data["image"].toString(),
+                          width: 56,
+                          height: 56,
+                        ),
+                ),
+                const SizedBox(height: 2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      data["title"].toString(),
+                      style: TextStyle(fontSize: 14, color: DSColors.black),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  "￥${data["money"].toString()}",
+                  style: TextStyle(
+                      fontSize: 24,
+                      color: DSColors.black,
+                      fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 2),
+                if (data["subTitle"].toString().isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 56),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            data["subTitle"].toString(),
+                            style:
+                                TextStyle(fontSize: 13, color: DSColors.black9),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      DSText(
-                        data: "卖出-给小娟儿",
-                        style: TextStyle(fontSize: 12, color: DSColors.black),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  DSText(
-                    data: "￥55.00",
-                    style: TextStyle(fontSize: 26, color: DSColors.black),
-                  ),
-                  const SizedBox(
-                    height: 6,
-                  ),
-                  DSText(
-                    data: "订单收益",
-                    style: TextStyle(fontSize: 12, color: DSColors.black9),
-                  ),
-                ],
-              ),
+                const SizedBox(height: 28),
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 56),
+                  color: DSColors.borderColor,
+                  height: 0.5,
+                )
+              ],
             ),
-            Container(
-              decoration: BoxDecoration(
-                  color: DSColors.white,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(20),
-                    topRight: Radius.circular(20),
-                  )),
-              padding: const EdgeInsets.all(30),
-              child: Row(
-                children: [
-                  Expanded(
-                      child: Wrap(
-                    spacing: 12,
-                    direction: Axis.vertical,
-                    children: temp.map((data) {
-                      return getRow(data["key"]!, data["value"]!);
-                    }).toList(),
-                  )),
-                ],
-              ),
-            )
-          ],
-        ),
+          ),
+          Container(
+            color: DSColors.white,
+            padding:
+                const EdgeInsets.only(left: 56, right: 56, top: 28, bottom: 24),
+            child: Row(
+              children: [
+                Expanded(
+                    child: Wrap(
+                  spacing: 8,
+                  direction: Axis.vertical,
+                  children: temp.map((data) {
+                    return getRow(data["key"], data["value"]);
+                  }).toList(),
+                )),
+              ],
+            ),
+          )
+        ],
       ),
     );
   }
 
   ///
-  Widget getRow(String key, String value) {
+  Widget getRow(dynamic key, dynamic value) {
+    if (key == null || value == null) {
+      return Container();
+    }
     return Row(
       children: [
-        DSText(
-          data: key,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
+        SizedBox(
+          width: 85,
+          child: Text(
+            key.toString(),
+            style: TextStyle(fontSize: 14, color: DSColors.black6),
+          ),
         ),
-        const SizedBox(
-          width: 30,
-        ),
-        DSText(
-            data: value, style: TextStyle(fontSize: 12, color: DSColors.black3))
+        Text(value.toString(),
+            style: TextStyle(fontSize: 14, color: DSColors.black3))
       ],
     );
+  }
+
+  /// 获取交易类型
+  static String getTypeTitle(String type, String relationType) {
+    String title = '';
+    try {
+      if (type == 'type_refund') {
+        if (relationType == 'relation_type_customer_order') {
+          title = '订单退款';
+        } else if (relationType == "relation_type_merchant_pay") {
+          title = '入驻续费退款';
+        } else if (relationType == 'relation_type_gift') {
+          title = '打赏退款';
+        } else if (relationType == 'relation_type_pay_user') {
+          title = '个人代理';
+        }
+      } else if (type == 'type_income') {
+        if (relationType == 'relation_type_customer_order') {
+          title = '订单收益';
+        } else if (relationType == "relation_type_merchant_pay") {
+          title = '入驻续费收益';
+        } else if (relationType == 'relation_type_gift') {
+          title = '打赏收益';
+        } else if (relationType == 'relation_type_merchant_service') {
+          title = '增值服务';
+        } else if (relationType == 'relation_type_member_balance_refund') {
+          title = '预充值退款';
+        } else if (relationType == 'relation_type_pay_user') {
+          title = '个人代理';
+        }
+      } else if (type == 'type_pay') {
+        if (relationType == 'relation_type_customer_order') {
+          title = '订单购买';
+        } else if (relationType == "relation_type_merchant_pay") {
+          title = '入驻续费支付';
+        } else if (relationType == 'relation_type_gift') {
+          title = '打赏消费';
+        } else if (relationType == 'relation_type_token_recharge') {
+          title = '会员充值';
+        } else if (relationType == 'relation_type_pay_user') {
+          title = '个人代理';
+        }
+      }
+    } catch (e) {
+      title = "";
+    }
+    return title;
   }
 }

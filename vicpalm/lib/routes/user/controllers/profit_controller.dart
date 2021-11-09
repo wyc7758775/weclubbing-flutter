@@ -129,13 +129,6 @@ class ProfitController extends GetxController with UserService, ProfitService {
     );
   }
 
-  /// 获取我的收益页面数据
-  Future<DSLoaderEvent> getMyProfitData() async {
-    // getUserMoney();
-    // getUserIDState();
-    return const DSLoaderEvent.done();
-  }
-
   /// 获取用户收益金额
   Future<void> getUserMoney() async {
     final _result = await getSettlementSum();
@@ -242,6 +235,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
       validET: validET,
     );
     if (result.success) {
+      getUserIDState();
       return true;
     } else {
       DSToast.show(text: result.message);

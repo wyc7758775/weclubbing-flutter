@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/promoters_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/promote_common.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -53,89 +54,6 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
 
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
-
-  /// tab模板
-  Widget tabTemplate({
-    required String title,
-    Function? onPress,
-    bool isShow = false,
-  }) {
-    return Expanded(
-      child: DSTouchable(
-        onPress: () {
-          if (onPress != null) {
-            onPress();
-          }
-        },
-        child: Container(
-          width: MediaQuery.of(context).size.width,
-          height: 44,
-          // color: _promoterTeamController.currentIndex == index
-          //     ? DSColors.black3
-          //     : Colors.deepOrange,
-          color: Colors.white,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                title,
-                style: TextStyle(
-                  color: isShow ? DSColors.primaryColor : DSColors.black,
-                  fontWeight: isShow ? FontWeight.bold : FontWeight.normal,
-                ),
-              ),
-              const SizedBox(
-                height: 4,
-              ),
-              Container(
-                width: 20,
-                height: 3,
-                decoration: BoxDecoration(
-                  color: isShow ? DSColors.primaryColor : Colors.transparent,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// 一级模板
-  Widget firstTemplate({
-    required String title,
-    required String value,
-  }) {
-    return Expanded(
-      child: Container(
-        color: DSColors.white,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 12,
-                color: DSColors.black6,
-              ),
-            ),
-            const SizedBox(
-              height: 4,
-            ),
-            Text(
-              value,
-              maxLines: 1,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   /// 用户信息
   Widget userInfoView() {
@@ -231,7 +149,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
       ),
       child: Row(
         children: [
-          firstTemplate(
+          ManageSecondaryTemplate(
             title: "TA给我的年费收益(元)",
             value: Util.getPriceInFen2yuan(
               (income?.sumUserYear ?? "0.00").toString(),
@@ -242,7 +160,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
             height: 46,
             color: DSColors.borderColor,
           ),
-          firstTemplate(
+          ManageSecondaryTemplate(
             title: "TA二级给我的年费收益(元)",
             value: Util.getPriceInFen2yuan(
               (income?.sumLowerYear ?? "0.00").toString(),
@@ -264,7 +182,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
       ),
       child: Row(
         children: [
-          firstTemplate(
+          ManageSecondaryTemplate(
             title: "TA的年费入驻(家)",
             value: (merchant?.countUserYear ?? "0").toString(),
           ),
@@ -273,7 +191,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
             height: 46,
             color: DSColors.borderColor,
           ),
-          firstTemplate(
+          ManageSecondaryTemplate(
             title: "TA二级的年费入驻(家)",
             value: (merchant?.countLowerYear ?? "0").toString(),
           ),
@@ -298,7 +216,11 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                     : DateTime.parse(_proxyDetailsController.endDT);
                 DSDatetimePicker.show(
                   type: DSDatetimePickerType.date,
-                  maxDate: maxDate,
+                  maxDate: maxDate?.add(const Duration(
+                    hours: 23,
+                    minutes: 59,
+                    seconds: 59,
+                  )),
                   onConfirm: (value) {
                     _proxyDetailsController.startDT =
                         value.format(format: "yyyy-MM-dd");
@@ -547,6 +469,9 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                             if (cancels != null) {
                               cancels!();
                             }
+
+                            _proxyDetailsController.settledEnterpriseController
+                                .refresh();
 
                             // _proxyDetailsController.getData();
                           },
@@ -822,6 +747,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
         countView(text: "入驻${_proxyDetailsController.userMerchantCount}家"),
         Expanded(
           child: DSList<GetUserMerchantListResponseData>.list(
+            listController: _proxyDetailsController.settledEnterpriseController,
             requestNetworkData: _proxyDetailsController.getUserMerchantLists,
             itemBuilder: (GetUserMerchantListResponseData item, int index) {
               return MerchantItemPage(
@@ -889,17 +815,17 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
               child: Obx(() {
                 return Row(
                   children: [
-                    tabTemplate(
+                    ManageTabTemplate(
                       title: "收入",
                       isShow: _proxyDetailsController.firstIndex == 0,
-                      onPress: () {
+                      onTap: () {
                         _proxyDetailsController.firstIndex = 0;
                       },
                     ),
-                    tabTemplate(
+                    ManageTabTemplate(
                       title: "企业数",
                       isShow: _proxyDetailsController.firstIndex == 1,
-                      onPress: () {
+                      onTap: () {
                         _proxyDetailsController.firstIndex = 1;
                       },
                     ),
@@ -921,17 +847,17 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
               child: Obx(() {
                 return Row(
                   children: [
-                    tabTemplate(
+                    ManageTabTemplate(
                       title: "入驻企业",
                       isShow: _proxyDetailsController.secondIndex == 0,
-                      onPress: () {
+                      onTap: () {
                         _proxyDetailsController.secondIndex = 0;
                       },
                     ),
-                    tabTemplate(
+                    ManageTabTemplate(
                       title: "旗下推广员",
                       isShow: _proxyDetailsController.secondIndex == 1,
-                      onPress: () {
+                      onTap: () {
                         _proxyDetailsController.secondIndex = 1;
                       },
                     ),

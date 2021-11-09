@@ -155,105 +155,113 @@ class NewsDetails extends GetView<CompanyController> {
                 border: Border(
                     top: BorderSide(width: 0.5, color: DSColors.borderColor))),
             padding: const EdgeInsets.only(left: 16, right: 16, top: 12),
-            child: Stack(
+            child: Column(
               children: [
                 Container(),
-                SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.network(
-                              companyImage,
-                              width: 40,
-                              height: 40,
-                              fit: BoxFit.cover,
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.network(
+                                companyImage,
+                                width: 40,
+                                height: 40,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  companyName,
-                                  style: TextStyle(
-                                      fontSize: 15,
-                                      color: DSColors.black3,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                                Text(
-                                  _time,
-                                  style: TextStyle(
-                                      fontSize: 12, color: DSColors.black6),
-                                ),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        introduce,
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
-                      ),
-                      const SizedBox(
-                        height: 12,
-                      ),
-                      Column(
-                        children: fileList.map((map) {
-                          if (map["type"].toString() == "image" &&
-                              (map["value"].toString().endsWith(".jpg") ||
-                                  map["value"].toString().endsWith(".bmp") ||
-                                  map["value"].toString().endsWith(".jpeg") ||
-                                  map["value"].toString().endsWith(".png"))) {
-                            return Image.network(
-                              map["value"].toString(),
-                              fit: BoxFit.cover,
-                            );
-                          } else if (map["type"].toString() == "video" ||
-                              (map["type"].toString() == "image" &&
-                                  (map["value"].toString().endsWith(".mp4") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".3gp") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".avi") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".mpeg") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".mov") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".m4v") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".flv") ||
-                                      map["value"]
-                                          .toString()
-                                          .endsWith(".mp3")))) {
-                            final temp = VideoPlayerController.network(
-                                map["value"].toString());
-                            return VideoPlayer(temp);
-                          } else {
-                            return Container();
-                          }
-                        }).toList(),
-                      )
-                    ],
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    companyName,
+                                    style: TextStyle(
+                                        fontSize: 15,
+                                        color: DSColors.black3,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                  Text(
+                                    _time,
+                                    style: TextStyle(
+                                        fontSize: 12, color: DSColors.black6),
+                                  ),
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          introduce,
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 14),
+                        ),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        Column(
+                          children: fileList.map((map) {
+                            if (map["type"].toString() == "image" &&
+                                (map["value"].toString().endsWith(".jpg") ||
+                                    map["value"].toString().endsWith(".bmp") ||
+                                    map["value"].toString().endsWith(".jpeg") ||
+                                    map["value"].toString().endsWith(".png"))) {
+                              return Image.network(
+                                map["value"].toString(),
+                                fit: BoxFit.cover,
+                              );
+                            } else if (map["type"].toString() == "video" ||
+                                (map["type"].toString() == "image" &&
+                                    (map["value"].toString().endsWith(".mp4") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".3gp") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".avi") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".mpeg") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".mov") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".m4v") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".flv") ||
+                                        map["value"]
+                                            .toString()
+                                            .endsWith(".mp3")))) {
+                              final temp = VideoPlayerController.network(
+                                  map["value"].toString());
+                              return VideoPlayer(temp);
+                            } else {
+                              return Container();
+                            }
+                          }).toList(),
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom:
-                        MediaQueryData.fromWindow(window).padding.bottom + 20,
+                Container(
+                    padding: EdgeInsets.only(
+                        top: 12,
+                        bottom: 12 +
+                            (MediaQueryData.fromWindow(window).padding.bottom ==
+                                    0
+                                ? 12
+                                : MediaQueryData.fromWindow(window)
+                                    .padding
+                                    .bottom)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -262,19 +270,22 @@ class NewsDetails extends GetView<CompanyController> {
                             child: Obx(() {
                               return Column(
                                 children: [
-                                  Icon(
-                                      isLike.value
-                                          ? Icons.star
-                                          : Icons.star_border,
-                                      size: 30,
-                                      color: isLike.value
-                                          ? DSColors.yellow_600
-                                          : DSColors.black6),
+                                  isLike.value
+                                      ? Icon(Icons.star,
+                                          size: 20,
+                                          color: DSColors.color_FF6300)
+                                      : DSImage.asset(
+                                          "assets/images/icon_collect.png",
+                                          width: 20,
+                                        ),
                                   const SizedBox(width: 4),
                                   Text(
                                     "收藏",
                                     style: TextStyle(
-                                        color: DSColors.black6, fontSize: 12),
+                                        color: isLike.value
+                                            ? DSColors.color_FF6300
+                                            : DSColors.black6,
+                                        fontSize: 12),
                                   )
                                 ],
                               );
