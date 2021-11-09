@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/gift_history_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_arrival_info.dart';
@@ -248,5 +249,10 @@ class ProfitController extends GetxController with UserService, ProfitService {
     // configure 正面（人像面）传0或者不传  背面（国徽面）传1
     final result = await scanIdCard(url: url, configure: configure);
     return result;
+  }
+
+  /// 打赏收益
+  Future<GiftHistoryEntity> getGiftHistory({required String code}) async {
+    return await getGiftHistoryService(code: code);
   }
 }

@@ -11,4 +11,8 @@ class HomePageKeys {
 
   /// 主页
   static const String shoppingCart = '/shoppingcart';
+
+  /// create by 韦斌 on 2021/11/8 15:23
+  /// 说明:
+  static const String homeSearchPage = "/HomeSearchPage";
 }

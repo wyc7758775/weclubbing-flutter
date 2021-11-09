@@ -2,15 +2,13 @@ part of 'screen_adapter.dart';
 
 ///
 class ScreenAdapterUtil {
-  static double _devicePixelRatio = 2.0;
+  static double _devicePixelRatio = 3.0;
 
   static double _screenWidth = 375.0;
 
-  static double _screenHeight = 667.0;
+  static double _screenHeight = 812.0;
 
   static double _screenStandard = 375.0;
-
-  static Size _screenSize = Size.zero;
 
   static bool _autoTextSize = true;
 
@@ -22,47 +20,68 @@ class ScreenAdapterUtil {
     _autoTextSize = isAutoTextSize;
   }
 
-  /// 根据设置 的 宽度 来得到 devicePixelRatio
+  /// 根据设置的 宽度 来得到 devicePixelRatio
   static double getDevicePixelRatio() {
-    final originalSize = window.physicalSize / window.devicePixelRatio;
+    final originalSize = ui.window.physicalSize / ui.window.devicePixelRatio;
     final originalWidth = originalSize.width;
     final originalHeight = originalSize.height;
     if (originalHeight > originalWidth) {
       // 竖屏
       _devicePixelRatio =
-          window.physicalSize.width / ScreenAdapterUtil._screenStandard;
+          ui.window.physicalSize.width / ScreenAdapterUtil._screenStandard;
     } else {
       // 横屏
       _devicePixelRatio =
-          window.physicalSize.height / ScreenAdapterUtil._screenStandard;
+          ui.window.physicalSize.height / ScreenAdapterUtil._screenStandard;
     }
     return _devicePixelRatio;
   }
 
-  /// 根据设置的宽度，来得到对应的高度
-  static Size getSize() {
+  // static double getSystemDevicePixelRatio() {
+  //   return getRealSize(getDevicePixelRatio());
+  // }
+
+  /// 根据设置的 宽度 来得到对应的高度
+  static Size getScreenSize() {
     // 如果是横屏就已宽度为基准
-    final originalSize = window.physicalSize / window.devicePixelRatio;
+    final originalSize = ui.window.physicalSize / ui.window.devicePixelRatio;
     final originalWidth = originalSize.width;
     final originalHeight = originalSize.height;
     if (originalHeight > originalWidth) {
       // 竖屏
-      _screenHeight = window.physicalSize.height / getDevicePixelRatio();
+      _screenHeight = ui.window.physicalSize.height / getDevicePixelRatio();
       _screenWidth = _screenStandard;
-      _screenSize = Size(_screenStandard, _screenHeight);
-      return _screenSize;
+      return Size(_screenStandard, _screenHeight);
     } else {
       // 横屏
-      _screenWidth = window.physicalSize.width / getDevicePixelRatio();
+      _screenWidth = ui.window.physicalSize.width / getDevicePixelRatio();
       _screenHeight = _screenStandard;
-      _screenSize = Size(_screenWidth, _screenStandard);
-      return _screenSize;
+      return Size(_screenWidth, _screenStandard);
     }
   }
 
-  ///
-  static Size getScreenSize() {
-    return _screenSize;
+  /// 获取设计尺寸
+  static Size getDesignSize() {
+    final _size = getScreenSize();
+    return Size(getRealSize(_size.width), getRealSize(_size.height));
+  }
+
+  /// 获取真正的大小，比如 kToolbarHeight kBottomNavigationBarHeight
+  static double getRealSize(double size) {
+    return size / (_devicePixelRatio / ui.window.devicePixelRatio);
+  }
+
+  /// 获取原始尺寸
+  // static Size getSystemSize() {
+  //   final _size = getScreenSize();
+  //   return Size(getRealSize(_size.width), getRealSize(_size.height));
+  // }
+
+  static Theme _adapterTheme(BuildContext context, Widget? widget) {
+    return Theme(
+      data: Theme.of(context).copyWith(),
+      child: widget!,
+    );
   }
 
   ///
@@ -104,18 +123,6 @@ class ScreenAdapterUtil {
         viewPadding: adapterViewPadding,
       ),
       child: _adapterTheme(context, widget),
-    );
-  }
-
-  /// 获取真正的大小，比如 kToolbarHeight kBottomNavigationBarHeight
-  static double getRealSize(double size) {
-    return size / (_devicePixelRatio / window.devicePixelRatio);
-  }
-
-  static Theme _adapterTheme(BuildContext context, Widget? widget) {
-    return Theme(
-      data: Theme.of(context).copyWith(),
-      child: widget!,
     );
   }
 }

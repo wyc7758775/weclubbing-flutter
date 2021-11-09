@@ -9,7 +9,7 @@ class ScreenController extends GetxController {
   ScreenController();
 
   /// 设计稿尺寸
-  late ScreenAdapterDesignSize _screenAdapterDesignSize;
+  late ScreenAdapterDesign _screenAdapterDesignSize;
 
   /// 初始化
   @override
@@ -28,12 +28,12 @@ class ScreenController extends GetxController {
 
   /// 设计稿尺寸
   final screenAdapterDesignSize =
-      const ScreenAdapterDesignSize().obs; // const Size(414, 896).obs;
+      const ScreenAdapterDesign().obs; // const Size(414, 896).obs;
 
   /// 刷新
   Future<void> flush() async {
     screenAdapterDesignSize(
-      const ScreenAdapterDesignSize().merge(_screenAdapterDesignSize),
+      const ScreenAdapterDesign().merge(_screenAdapterDesignSize),
     );
   }
 }

@@ -329,9 +329,9 @@ Map<String, dynamic> orderInfoProfitEntityToJson(OrderInfoProfitEntity entity) {
   data['typeCode'] = entity.typeCode;
   data['trackingNumberExist'] = entity.trackingNumberExist;
   data['isSigned'] = entity.isSigned;
-  data['store'] = entity.store.toJson();
-  data['onshelfStore'] = entity.onshelfStore.toJson();
-  data['user'] = entity.user.toJson();
+  data['store'] = entity.store?.toJson();
+  data['onshelfStore'] = entity.onshelfStore?.toJson();
+  data['user'] = entity.user?.toJson();
   data['afterSale'] = entity.afterSale;
   data['startDeliveryTime'] = entity.startDeliveryTime;
   data['endDeliveryTime'] = entity.endDeliveryTime;

@@ -154,4 +154,7 @@ class UserPageKeys {
 
   ///企业视频列表
   static const String enterpriseVideoList = "/enterpriseVideoList";
+
+  /// 未审核未到账金额
+  static const String unExamineUnArrivalDetails = "/unExamineUnArrivalDetails";
 }
