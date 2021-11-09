@@ -37,7 +37,7 @@ class AppConfig {
   static const industry = 'vicpalm';
 
   /// 设计稿尺寸
-  static const screenAdapterDesignSize = ScreenAdapterDesignSize(
+  static const screenAdapterDesignSize = ScreenAdapterDesign(
       // width: 375.0,
       // height: 667.0,
       // pixelRatio: 2.0,

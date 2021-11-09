@@ -86,6 +86,8 @@ dependencies:
     path: ../deps/weclubbing_helper
   weclubbing_storage:
     path: ../deps/weclubbing_storage
+  weclubbing_theme:
+    path: ../deps/weclubbing_theme
 #  wtbase:
 #    path: ./wtbase
 #  临时添加,将中文转为拼音
