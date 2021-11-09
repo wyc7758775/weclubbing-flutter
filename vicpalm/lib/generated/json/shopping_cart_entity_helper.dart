@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 
 shoppingCartEntityFromJson(ShoppingCartEntity data, Map<String, dynamic> json) {
   if (json['storeCode'] != null) {
@@ -147,8 +148,9 @@ shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
         : json['eventEndTime'].toInt();
   }
   if (json['coupons'] != null) {
-    data.coupons =
-        (json['coupons'] as List).map((v) => v).toList().cast<dynamic>();
+    data.coupons = (json['coupons'] as List)
+        .map((v) => GoodsCouponsEntity().fromJson(v))
+        .toList();
   }
   if (json['productTypeCodeName'] != null) {
     data.productTypeCodeName = json['productTypeCodeName'].toString();
@@ -191,7 +193,7 @@ Map<String, dynamic> shoppingCartItemsToJson(ShoppingCartItems entity) {
   data['numPerUser'] = entity.numPerUser;
   data['autoFinishTime'] = entity.autoFinishTime;
   data['eventEndTime'] = entity.eventEndTime;
-  data['coupons'] = entity.coupons;
+  data['coupons'] = entity.coupons?.map((v) => v.toJson())?.toList();
   data['productTypeCodeName'] = entity.productTypeCodeName;
   data['typeName'] = entity.typeName;
   data['isChoose'] = entity.isChoose;
