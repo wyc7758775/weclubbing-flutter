@@ -1695,6 +1695,13 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
+  weclubbing_theme:
+    dependency: "direct main"
+    description:
+      path: "../deps/weclubbing_theme"
+      relative: true
+    source: path
+    version: "0.0.1"
   win32:
     dependency: transitive
     description:

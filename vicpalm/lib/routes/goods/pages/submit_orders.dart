@@ -192,6 +192,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                           ],
                         ),
                       ),
+                    getReturn(),
                     getRemark(),
                     Container(color: DSColors.white, height: 12),
                     getPay(),
@@ -262,7 +263,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
                           DSText(
                             data: "￥$price",
                             style: TextStyle(
-                                color: DSColors.color_FF3B30, fontSize: 14),
+                                color: DSColors.color_FF3B30,
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(
                             height: 4,
@@ -270,7 +273,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                           DSText(
                             data: "库存 $stock",
                             style:
-                                TextStyle(color: DSColors.black9, fontSize: 8),
+                                TextStyle(color: DSColors.black9, fontSize: 12),
                           ),
                         ],
                       ),
@@ -436,6 +439,37 @@ class _SubmitOrderState extends State<SubmitOrder> {
     });
   }
 
+  /// 退款
+  Widget getReturn() {
+    /// 是否支持退货
+    var _returnAble = "";
+
+    /// 违约金
+    var _penalty = "";
+
+    _returnAble = goodsInfo.value.product?.returnAble == 1 ? "支持退货" : "不可退货";
+    if (goodsInfo.value.product?.typeCode == "deposit" &&
+        goodsInfo.value.product?.returnAble == 1) {
+      _penalty = "违约金：¥${(chooseSpec['damagePrice'] as int) / 100}";
+    }
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      color: DSColors.white,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(_returnAble, style: title1),
+          if (_penalty.isNotEmpty)
+            Text(
+              _penalty,
+              style: TextStyle(color: DSColors.color_FF3B30, fontSize: 12),
+            ),
+        ],
+      ),
+    );
+  }
+
   /// 备注
   Widget getRemark() {
     return Container(
@@ -535,7 +569,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                 "id": "0",
                                 "storeCode":
                                     goodsInfo.value.merchant?.code ?? "",
-                                "price": "123",
+                                "price": total,
                                 "sku": "true",
                                 "eventCode": goodsInfo.value.code ?? '',
                                 "onshelfCode":
@@ -548,9 +582,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                 "provinceCode": _addressController
                                         .customerAddress.provinceCode ??
                                     ""
-                              }, arguments: (dynamic v) {
-                            print(v);
-                          });
+                              },
+                              arguments: (dynamic v) {});
                         },
                         child: DSImage.asset(
                           'assets/images/allow_coupon@3x.png',
@@ -738,6 +771,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
     final vipCoupons = vipDiscount.value;
     const String memo1 = '留言';
 
+    _addressController.customerChooseAddress.phone = phoneController.text;
+    _addressController.customerChooseAddress.linkman = nameController.text;
+
     /// 用户编码
     final userCode =
         Get.parameters["userCode"] == null ? "" : Get.parameters["userCode"]!;
@@ -766,8 +802,10 @@ class _SubmitOrderState extends State<SubmitOrder> {
           child: TextField(
             controller: controller,
             textAlign: TextAlign.right,
-            decoration: const InputDecoration(border: InputBorder.none),
+            decoration: const InputDecoration(
+                border: InputBorder.none, counterText: ''),
             keyboardType: type,
+            maxLength: type != null ? 11 : 10,
           ),
         ),
       ],

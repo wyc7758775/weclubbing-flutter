@@ -1,0 +1,6 @@
+package com.example.weclubbing_theme_example
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity: FlutterActivity() {
+}

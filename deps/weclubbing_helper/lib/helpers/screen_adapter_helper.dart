@@ -11,9 +11,10 @@ extension ScreenExtension on num {
 
   /// 是否适配给定屏幕(dp)宽高
   bool _dpMatch(double w, double h) {
-    return (ScreenAdapter().screenWidth == w &&
-            ScreenAdapter().screenHeight == h) ||
-        (ScreenAdapter().screenWidth == h && ScreenAdapter().screenHeight == w);
+    return (ScreenAdapter().adaptScreenWidth == w &&
+            ScreenAdapter().adaptScreenHeight == h) ||
+        (ScreenAdapter().adaptScreenWidth == h &&
+            ScreenAdapter().adaptScreenHeight == w);
   }
 
   /// 是否适配给定屏幕宽(dp)范围
@@ -22,9 +23,9 @@ extension ScreenExtension on num {
     num upper,
   ) {
     if ((ScreenAdapter().orientation == Orientation.portrait &&
-            ScreenAdapter().screenWidth._isClamp(lower, upper)) ||
+            ScreenAdapter().adaptScreenWidth._isClamp(lower, upper)) ||
         (ScreenAdapter().orientation == Orientation.landscape &&
-            ScreenAdapter().screenHeight._isClamp(lower, upper))) {
+            ScreenAdapter().adaptScreenHeight._isClamp(lower, upper))) {
       return true;
     }
     return false;
@@ -33,9 +34,9 @@ extension ScreenExtension on num {
   /// 是否适配给定屏幕高(dp)范围
   bool _dpMatchHeightInterval(num lower, num upper) {
     if ((ScreenAdapter().orientation == Orientation.portrait &&
-            ScreenAdapter().screenHeight._isClamp(lower, upper)) ||
+            ScreenAdapter().adaptScreenHeight._isClamp(lower, upper)) ||
         (ScreenAdapter().orientation == Orientation.landscape &&
-            ScreenAdapter().screenWidth._isClamp(lower, upper))) {
+            ScreenAdapter().adaptScreenWidth._isClamp(lower, upper))) {
       return true;
     }
     return false;
@@ -45,21 +46,21 @@ extension ScreenExtension on num {
 
   /// <<<<<< 适配固定宽, 高, 字体大小 <<<<<<
 
-  /// 宽度适配
-  /// [ScreenAdapter.scaleByWidth]
-  double get sw => ScreenAdapter().scaleByWidth(this);
+  // /// 宽度适配
+  // /// [ScreenAdapter.scaleByWidth]
+  // double get sw => ScreenAdapter().scaleByWidth(this);
 
-  /// 高度适配
-  /// [ScreenAdapter.scaleByHeight]
-  double get sh => ScreenAdapter().scaleByHeight(this);
+  // /// 高度适配
+  // /// [ScreenAdapter.scaleByHeight]
+  // double get sh => ScreenAdapter().scaleByHeight(this);
 
-  /// 宽高适配
-  /// [ScreenAdapter.scaleByMinimum]
-  double get sm => ScreenAdapter().scaleByMinimum(this);
+  // /// 宽高适配
+  // /// [ScreenAdapter.scaleByMinimum]
+  // double get sm => ScreenAdapter().scaleByMinimum(this);
 
-  /// 字体大小按像素比例自定义适配
-  /// [ScreenAdapter.customFontSize]
-  double get sfs => ScreenAdapter().customFontSize(this);
+  // /// 字体大小按像素比例自定义适配
+  // /// [ScreenAdapter.customFontSize]
+  // double get sfs => ScreenAdapter().customFontSize(this);
 
   /// >>>>>> 适配固定宽, 高, 字体大小 >>>>>>
 

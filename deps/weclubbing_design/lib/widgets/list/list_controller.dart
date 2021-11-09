@@ -19,15 +19,15 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
         );
 
   /// 数据加载控制器
-  final loaderController = DSLoaderController();
+  DSLoaderController? loaderController; // = DSLoaderController();
 
   /// 状态
   _DSListState<ItemType>? listState;
 
   /// 静默刷新
   Future<void> silentRefresh() async {
-    if (!loaderController.isDone) {
-      loaderController.loading();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
       return;
     }
     return listState?.requestNetwork(1);
@@ -35,8 +35,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
 
   /// 静默加载
   Future<void> silentLoad() async {
-    if (!loaderController.isDone) {
-      loaderController.loading();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
       return;
     }
     return listState?.requestNetwork(pageCount);
@@ -44,8 +44,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
 
   /// 刷新
   Future<void> refresh() async {
-    if (!loaderController.isDone) {
-      loaderController.loading();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
       return;
     }
     return callRefresh();
@@ -53,8 +53,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
 
   /// 加载
   Future<void> load() async {
-    if (!loaderController.isDone) {
-      loaderController.loading();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
       return;
     }
     return callLoad();
@@ -64,8 +64,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void add(ItemType item) {
     super.add(item);
-    if (!loaderController.isDone) {
-      loaderController.done();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -73,8 +73,11 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void addAll(List<ItemType>? list) {
     super.addAll(list);
-    if (list != null && list.isNotEmpty && !loaderController.isDone) {
-      loaderController.done();
+    if (list != null &&
+        list.isNotEmpty &&
+        loaderController != null &&
+        !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -82,8 +85,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void insert(int index, ItemType item) {
     super.insert(index, item);
-    if (!loaderController.isDone) {
-      loaderController.done();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -91,8 +94,11 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void insertAll(int index, List<ItemType>? list) {
     super.insertAll(index, list);
-    if (list != null && list.isNotEmpty && !loaderController.isDone) {
-      loaderController.done();
+    if (list != null &&
+        list.isNotEmpty &&
+        loaderController != null &&
+        !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -100,8 +106,11 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void insertAllHead(List<ItemType>? list) {
     super.insertAllHead(list);
-    if (list != null && list.isNotEmpty && !loaderController.isDone) {
-      loaderController.done();
+    if (list != null &&
+        list.isNotEmpty &&
+        loaderController != null &&
+        !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -109,8 +118,11 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void insertAllTail(List<ItemType>? list) {
     super.insertAllTail(list);
-    if (list != null && list.isNotEmpty && !loaderController.isDone) {
-      loaderController.done();
+    if (list != null &&
+        list.isNotEmpty &&
+        loaderController != null &&
+        !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -118,8 +130,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void removeAt(int index, ItemType item) {
     super.removeAt(index, item);
-    if (!loaderController.isDone) {
-      loaderController.done();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -127,8 +139,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   @override
   void upadteAt(int index, ItemType item) {
     super.upadteAt(index, item);
-    if (!loaderController.isDone) {
-      loaderController.done();
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.done();
     }
   }
 
@@ -138,5 +150,7 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
     super.dispose();
     // super.clear();
     super.destroy();
+    loaderController?.dispose();
+    loaderController = null;
   }
 }
