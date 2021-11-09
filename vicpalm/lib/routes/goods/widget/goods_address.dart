@@ -38,7 +38,7 @@ class GoodsAddress extends GetView<AddressController> {
   final addController = TextEditingController();
 
   /// 收货地址标题
-  TextStyle get title1 => TextStyle(fontSize: 14, color: DSColors.black6);
+  TextStyle get title1 => TextStyle(fontSize: 14, color: DSColors.black3);
 
   /// 收货地址内容
   TextStyle get content => TextStyle(fontSize: 14, color: DSColors.black3);
@@ -245,8 +245,10 @@ class GoodsAddress extends GetView<AddressController> {
           child: TextField(
             controller: controller,
             textAlign: TextAlign.right,
-            decoration: const InputDecoration(border: InputBorder.none),
+            decoration: const InputDecoration(
+                border: InputBorder.none, counterText: ''),
             keyboardType: type,
+            maxLength: type != null ? 11 : 10,
           ),
         ),
       ],

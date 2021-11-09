@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 
 ///购物车实体
 class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
@@ -102,7 +103,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   int? eventEndTime;
 
   ///优惠券列表
-  late List<dynamic>? coupons;
+  List<GoodsCouponsEntity>? coupons;
 
   ///产品类型代码名称  物流 到店
   late String? productTypeCodeName;
