@@ -350,11 +350,13 @@ class OrderMakeController extends GetxController with OrderMakeService {
     ///筛选出物流
     for (final ShoppingCartEntity entity in _chooseList) {
       for (final ShoppingCartItems item in entity.items) {
+        final String storeCode = entity.storeCode ?? "";
         if (item.productTypeCode == "logistics") {
           final String code = item.productCode ?? "";
           if (code != "") {
             productCodes.add(code);
             logisticsItems[code] = item;
+            logisticsItems[code]!.storeCode = storeCode;
           }
         }
       }
@@ -367,18 +369,42 @@ class OrderMakeController extends GetxController with OrderMakeService {
   Map<String, CartLogisticsTempleEntity> filetCartLogisticList(
       List<CartLogisticsTempleEntity> temples,
       Map<String, ShoppingCartItems> items) {
-    Map<String, CartLogisticsTempleEntity> templesDeal = {};
+    final templesDeal = <String, CartLogisticsTempleEntity>{};
+
+    final totalLogistics = <String, double>{};
 
     ///把物流价格和是否配送都赋值进去
     for (final temple in temples) {
       final code = temple.productCode ?? "";
+
       if (code != "") {
         final item = items[temple.productCode];
         if (item != null) {
           templesDeal[code] = calculateCartLogistic(temple, item);
         }
+        final storeCode = item!.storeCode ?? "";
+        if (storeCode != "" && templesDeal[code] != null) {
+          final price = templesDeal[code]!.deliveryPrice ?? 0; //确定非空后才用叹号
+          if (totalLogistics[storeCode] != null) {
+            totalLogistics[storeCode] =
+                totalLogistics[storeCode]! + price; //确定非空后才用叹号
+          } else {
+            totalLogistics[storeCode] = price;
+          }
+        }
       }
     }
+
+    ///重新赋值物流总价
+    totalLogistics.forEach((key, value) {
+      if (totalPriceMap[key] != null) {
+        totalPriceMap[key]!.totalLogistics = value;
+      } else {
+        totalPriceMap[key] = CartSubmitPriceEntity();
+        totalPriceMap[key]!.totalLogistics = value;
+      }
+    });
+
     return templesDeal;
   }
 
@@ -388,10 +414,10 @@ class OrderMakeController extends GetxController with OrderMakeService {
     final templeCalculate = temple;
 
     ///是否支持配送
-    bool? delivery;
+    bool? delivery = false;
 
     ///配送总价
-    double? deliveryPrice;
+    double? deliveryPrice = 0;
 
     if (templeCalculate.areaType == 1) {
       //包邮
@@ -443,6 +469,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
         delivery = false;
         deliveryPrice = 0;
       }
+    } else {
+      delivery = false;
+      deliveryPrice = 0;
     }
 
     ///赋值进去
