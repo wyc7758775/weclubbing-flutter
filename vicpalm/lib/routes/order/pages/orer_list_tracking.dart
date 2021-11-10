@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_item.dart';
@@ -15,61 +17,60 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 /// 订单列表 - 待发货
 class OrderListTracking extends StatefulWidget {
   ///
-  const OrderListTracking({Key? key}) : super(key: key);
+  OrderListTracking({Key? key, this.orderBelongToType = OrderBelongToType.user})
+      : super(key: key);
 
+  ///
+  OrderBelongToType orderBelongToType;
   @override
   _OrderListTrackingState createState() => _OrderListTrackingState();
 }
 
-class _OrderListTrackingState extends State<OrderListTracking> with AutomaticKeepAliveClientMixin, OrderService {
+class _OrderListTrackingState extends State<OrderListTracking>
+    with AutomaticKeepAliveClientMixin, OrderService {
   ///
   final trackingGoodsListController = DSListController<OrderInfoEntity>();
 
-  /// 获取订单列表数据
-  Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
-      int index) async {
-    try {
-      String statuses = '[1, 2, 3, 4, 5]';
-      String status = '2';
-      String statusCode = 'tracking';
-
-      final result =
-      await getAllOrderList("$index", '', statuses, status, statusCode);
-
-      return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getOrderList',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return DSListRequestNetworkResult<OrderInfoEntity>(
-      noMore: true,
-    );
-  }
+  ///
+  final _orderController = Get.find<OrderController>();
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
     return SizeCacheWidget(
         child: DSList<OrderInfoEntity>.list(
+            listController: trackingGoodsListController,
+            padding: EdgeInsets.symmetric(
+              horizontal: DSCommonStyles.spacingSm,
+              vertical: DSCommonStyles.spacingSm,
+            ),
+            frameRendering: true,
+            frameRenderingPlaceholderBuilder: _placeholderBuilder,
+            requestNetworkData: (int index) async => _orderController.getList(
+                index, OrderBelongToType.business, OrderStatusType.tracking),
+            itemBuilder: _itemBuilder));
+  }
+
+  Widget _placeholderBuilder(OrderInfoEntity item, int index) {
+    return OrderItem(order: item, listController: trackingGoodsListController);
+  }
+
+  Widget _itemBuilder(OrderInfoEntity item, int index) {
+    if (item.isNull) {
+      return const SizedBox();
+    }
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+          'code': item.code,
+          'callback': trackingGoodsListController
+        });
+      },
+      child: OrderItem(
+          order: item,
           listController: trackingGoodsListController,
-          padding: EdgeInsets.symmetric(
-            horizontal: DSCommonStyles.spacingSm,
-            vertical: DSCommonStyles.spacingSm,
-          ),
-          requestNetworkData: (int index) async => getOrderList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-              index: index,
-              child: DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-                      parameters: {'code': item.code});
-                },
-                child: OrderItem(order: item, listController: trackingGoodsListController),
-              )),
-        ));
+          orderBelongTo: widget.orderBelongToType),
+    );
   }
 
   @override

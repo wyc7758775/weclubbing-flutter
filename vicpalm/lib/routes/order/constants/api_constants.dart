@@ -10,4 +10,7 @@ class OrderApi {
 
   ///  购物车提交订单
   static const String submitCartPay = '/order/cart/submitCartsPay';
+
+  /// 商家订单
+  static const String orderListByMerchant = '/order//batchOrder/storeOrders';
 }

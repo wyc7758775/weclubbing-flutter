@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
+import 'order_list_after.dart';
 import 'order_list_all.dart';
 import 'order_list_pay.dart';
 import 'order_list_receiving.dart';
@@ -33,10 +35,12 @@ class OrderList extends StatefulWidget {
 }
 
 class _OrderListState extends State<OrderList>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   late TabController _tabController;
   List<String> titles = ["全部", "待支付", "待核销", "待发货", "待收货"];
   final _orderController = Get.find<OrderController>();
+
+  List<Widget> orderList = [];
 
   @override
   void initState() {
@@ -44,8 +48,10 @@ class _OrderListState extends State<OrderList>
     super.initState();
 
     if (Get.arguments['orderType'] == 'business') {
-      titles = ['待支付', '待发货', '待核销', '待收货', '售后'];
+      titles = ['待支付', '待核销', '待发货', '待收货', '售后'];
     }
+
+    orderList = _getOrderList();
 
     _tabController = TabController(length: titles.length, vsync: this);
     _orderController.tabIndex = Get.arguments['index'] as int;
@@ -59,6 +65,8 @@ class _OrderListState extends State<OrderList>
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
+    print('我的订单列表');
     return PageWidget(
       titleLabel: "我的订单",
       action: [_buildActions()],
@@ -119,30 +127,53 @@ class _OrderListState extends State<OrderList>
     );
   }
 
+  /// 获取当前列表类型
+  List<Widget> _getOrderList() {
+    final List<Widget> userList = [
+      const OrderListAll(),
+      OrderListPay(),
+      OrderListService(),
+      OrderListTracking(),
+      OrderListReceiving(),
+    ];
+
+    final List<Widget> businessList = [
+      OrderListPay(
+        orderBelongToType: OrderBelongToType.business,
+      ), // 待支付
+      OrderListService(
+        orderBelongToType: OrderBelongToType.business,
+      ), // 带核销
+      OrderListTracking(
+        orderBelongToType: OrderBelongToType.business,
+      ), // 待发货
+      OrderListReceiving(
+        orderBelongToType: OrderBelongToType.business,
+      ), // 待收货
+      const OrderListAfter(), // 售后
+    ];
+
+    List<Widget> tempList = [];
+    final String orderType = Get.arguments['orderType'].toString();
+    // todo：之后替换成OrderBelongToType 接口
+    if (orderType == 'user') {
+      tempList = userList;
+    } else if (orderType == 'business') {
+      tempList = businessList;
+    }
+    return tempList;
+  }
+
   /// 订单list
   Widget _getContent() {
-    /// tabs
-    const Map<String, List> tabs = {
-      'user': <Widget>[
-        OrderListAll(),
-        OrderListPay(),
-        OrderListService(),
-        OrderListTracking(),
-        OrderListReceiving(),
-      ],
-      'business': <Widget>[
-        OrderListPay(), // 待支付
-        OrderListService(), // 带核销
-        OrderListTracking(), // 待发货
-        OrderListReceiving(), // 待收货
-        OrderListReceiving(), // 售后
-      ]
-    };
     return Expanded(
       child: TabBarView(
         controller: _tabController,
-        children: tabs[Get.arguments['orderType'].toString()] as List<Widget>,
+        children: orderList,
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

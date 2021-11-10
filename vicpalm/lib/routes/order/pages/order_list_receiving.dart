@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_item.dart';
@@ -15,8 +19,12 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 /// 订单列表 - 待收货
 class OrderListReceiving extends StatefulWidget {
   ///
-  const OrderListReceiving({Key? key}) : super(key: key);
+  OrderListReceiving(
+      {Key? key, this.orderBelongToType = OrderBelongToType.user})
+      : super(key: key);
 
+  ///
+  OrderBelongToType orderBelongToType;
   @override
   _OrderListReceivingState createState() => _OrderListReceivingState();
 }
@@ -26,54 +34,42 @@ class _OrderListReceivingState extends State<OrderListReceiving>
   ///
   final receivingGoodsListController = DSListController<OrderInfoEntity>();
 
-  /// 获取订单列表数据
-  Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
-      int index) async {
-    try {
-      String statuses = '[1, 2, 3, 4, 5]';
-      String status = '2';
-      String statusCode = 'receiving';
-
-      final result =
-          await getAllOrderList("$index", '', statuses, status, statusCode);
-
-      return DSListRequestNetworkResult<OrderInfoEntity>(data: result);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getOrderList',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return DSListRequestNetworkResult<OrderInfoEntity>(
-      noMore: true,
-    );
-  }
+  ///
+  final _orderController = Get.find<OrderController>();
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return SizeCacheWidget(
-        child: DSList<OrderInfoEntity>.list(
+    return DSList<OrderInfoEntity>.list(
       listController: receivingGoodsListController,
       padding: EdgeInsets.symmetric(
         horizontal: DSCommonStyles.spacingSm,
         vertical: DSCommonStyles.spacingSm,
       ),
-      requestNetworkData: (int index) async => getOrderList(index),
-      itemBuilder: (item, index) => FrameSeparateWidget(
-          index: index,
-          child: DSTouchable(
-            onPress: () {
-              Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-                'code': item.code,
-                'callback': receivingGoodsListController
-              });
-            },
-            child: OrderItem(
-                order: item, listController: receivingGoodsListController),
-          )),
-    ));
+      requestNetworkData: (int index) async => _orderController.getList(
+          index, OrderBelongToType.business, OrderStatusType.receiving),
+      frameRenderingPlaceholderBuilder: _placeholderBuilder,
+      itemBuilder: _itemBuilder,
+    );
+  }
+
+  Widget _placeholderBuilder(OrderInfoEntity item, int index) {
+    return OrderItem(order: item, listController: receivingGoodsListController);
+  }
+
+  Widget _itemBuilder(OrderInfoEntity item, int index) {
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+          'code': item.code,
+          'callback': receivingGoodsListController
+        });
+      },
+      child: OrderItem(
+          order: item,
+          listController: receivingGoodsListController,
+          orderBelongTo: widget.orderBelongToType),
+    );
   }
 
   @override

@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
@@ -37,7 +38,7 @@ class OrderDetails extends GetView<dynamic> {
   ///
   final _orderController = Get.find<OrderController>();
 
-  /// orderitem 控制器
+  /// orderItem 控制器
   final _orderItemController = Get.put(OrderItemController());
 
   ///用户控制器
@@ -353,14 +354,15 @@ class OrderDetails extends GetView<dynamic> {
     final OrderInfoItems orderItems = _orderController.orderInfoEntity.items[0];
     var order = _orderController.orderInfoEntity;
     final String couponCode = _orderController.getCouponCodes();
-    final Map<String, Widget> userButtons = {
-      'emptyView': const SizedBox(
+    final Map<OrderButtonInUser, Widget> userButtons = {
+      OrderButtonInUser.emptyView: const SizedBox(
         width: 80,
       ),
-      'imUser': const DSButton(
+      OrderButtonInUser.imUser: const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
-      'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
-      'delete': DSButton(
+      OrderButtonInUser.imMerchant:
+          const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      OrderButtonInUser.delete: DSButton(
           onPress: () {
             // todo: 做到这里
             _orderController.delete(order);
@@ -387,9 +389,9 @@ class OrderDetails extends GetView<dynamic> {
           },
           size: DSButtonSize.medium,
           text: '删除'),
-      'pay': const DSButton(
+      OrderButtonInUser.pay: const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '立即支付'),
-      'cancel': DSButton(
+      OrderButtonInUser.cancel: DSButton(
           onPress: () {
             DSDialog.show(
                 titleText: '取消该订单',
@@ -413,14 +415,14 @@ class OrderDetails extends GetView<dynamic> {
           },
           size: DSButtonSize.medium,
           text: '取消订单'),
-      'showQr': DSButton(
+      OrderButtonInUser.showQr: DSButton(
           onPress: () {
             _orderController.qrShow(couponCode);
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '出示券码'),
-      'affirmReceipt': DSButton(
+      OrderButtonInUser.affirmReceipt: DSButton(
           onPress: () {
             DSDialog.show(
                 titleText: '确认收货',
@@ -445,10 +447,10 @@ class OrderDetails extends GetView<dynamic> {
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '确认收货'),
-      'evidence': const DSButton(
+      OrderButtonInUser.evidence: const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
-      'damage': const DSText(data: '退款将被扣除违约金'),
-      'payment': const Expanded(
+      OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
+      OrderButtonInUser.payment: const Expanded(
         child: Text(
           '该定金商品不可退款',
           textAlign: TextAlign.right,
@@ -456,7 +458,9 @@ class OrderDetails extends GetView<dynamic> {
         ),
       ),
     };
-    List<String> target = _orderItemController.getUserButtons(
+    List<OrderButtonInUser> target = _orderItemController.getUserButtons(
+        // Get.arguments['orderBelongTo'] as OrderBelongToType,
+        OrderBelongToType.user,
         status: order.status,
         typeCode: orderItems.typeCode,
         addressType: order.addressType,
@@ -465,10 +469,11 @@ class OrderDetails extends GetView<dynamic> {
         returnAble: orderItems.returnAble,
         damagePrice: orderItems.damagePrice,
         onshelfStoreCode: order.onshelfStoreCode ?? '',
-        storeCode: order.storeCode);
-    final extraButtons = ['damage', 'payment'];
+        storeCode: order.storeCode,
+        merchantCode: order.storeCode);
+    final extraButtons = [OrderButtonInUser.damage, OrderButtonInUser.payment];
     if (target.length < 2 && !extraButtons.contains(target[0])) {
-      target.add('emptyView');
+      target.add(OrderButtonInUser.emptyView);
     }
 
     List<Widget> tempList = []; // 占位符

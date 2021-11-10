@@ -1,10 +1,12 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/esign/services/main_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -12,7 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'order_item_controller.dart';
 
 /// 控制器
-class OrderController extends GetxController with OrderService, MainService {
+class OrderController extends GetxController with OrderMakeService {
   /// 初始化
   OrderController();
 
@@ -357,7 +359,7 @@ class OrderController extends GetxController with OrderService, MainService {
     searchListController.refresh();
   }
 
-  /// 获取订单列表数据
+  /// 获取订单列表数据 - 只有在搜索的地方用到这个了
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index) async {
     try {
@@ -377,6 +379,51 @@ class OrderController extends GetxController with OrderService, MainService {
     return DSListRequestNetworkResult<OrderInfoEntity>(
       noMore: true,
     );
+  }
+
+  /// 获取订单列表
+  Future<DSListRequestNetworkResult<T>> getList<T>(
+    int index,
+    OrderBelongToType orderBelongToType,
+    OrderStatusType orderStatus,
+  ) async {
+    List<T>? result;
+    try {
+      if (orderBelongToType == OrderBelongToType.user) {
+        // String statuses = '[1]';
+        // String? status;
+        // String? statusCode;
+        // result =
+        //     await getAllOrderList("$index", '', statuses, status, statusCode)
+        //         as List<T>;
+      } else if (orderBelongToType == OrderBelongToType.business) {
+        if (orderStatus == OrderStatusType.receiving) {
+          result = await getOrderListByMerchant(
+              pageIndex: index.toString(),
+              status: '2',
+              statusCode: 'receiving') as List<T>;
+        } else if (orderStatus == OrderStatusType.tracking) {
+          result = await getOrderListByMerchant(
+              pageIndex: index.toString(),
+              status: '2',
+              statusCode: 'tracking') as List<T>;
+        } else if (orderStatus == OrderStatusType.after) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([4, 5]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        }
+      }
+      // return DSListRequestNetworkResult<T>(data: result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return DSListRequestNetworkResult<T>(
+        data: result, noMore: result == null || result.isEmpty);
   }
 
   /// 确认收货 🐶
