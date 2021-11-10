@@ -411,6 +411,7 @@ class GoodsMessage extends StatelessWidget {
             ],
           ),
         ),
+        /*
         Container(
           height: 12,
         ),
@@ -489,7 +490,7 @@ class GoodsMessage extends StatelessWidget {
               ),
             ],
           ),
-        )
+        )*/
       ],
     );
   }

@@ -89,15 +89,15 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
           return Column(
             children: [
               Container(
-                padding: const EdgeInsets.only(top: 28, bottom: 16),
+                padding: const EdgeInsets.only(top: 24, bottom: 12),
                 color: DSColors.white,
                 child: Column(
                   children: [
                     Text(Get.parameters["subTitle"] ?? "",
                         style: TextStyle(color: DSColors.black6, fontSize: 14)),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 8),
                     Text(Get.parameters["money"] ?? "",
-                        style: TextStyle(color: DSColors.black3, fontSize: 20)),
+                        style: TextStyle(color: DSColors.black3, fontSize: 24)),
                   ],
                 ),
               ),
@@ -128,12 +128,12 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                         child: Text(
                                       title,
                                       style: TextStyle(
-                                          fontSize: 16, color: DSColors.black3),
+                                          fontSize: 14, color: DSColors.black3),
                                     )),
                                     Text(
                                       money,
                                       style: TextStyle(
-                                          color: DSColors.black3, fontSize: 13),
+                                          color: DSColors.black3, fontSize: 14),
                                     ),
                                   ],
                                 ),
@@ -153,13 +153,13 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                         skuName,
                                         style: TextStyle(
                                             color: DSColors.black6,
-                                            fontSize: 14),
+                                            fontSize: 13),
                                       ),
                                       Text(
                                         count,
                                         style: TextStyle(
                                             color: DSColors.black6,
-                                            fontSize: 12),
+                                            fontSize: 13),
                                       ),
                                     ],
                                   )
@@ -175,7 +175,8 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                         children: [
                           Text(
                             "商品总价",
-                            style: TextStyle(color: DSColors.black6),
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
                           ),
                           Text(
                             totalMoney,
@@ -225,15 +226,16 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                 return Text(
                                   copy.value ? "已复制" : "复制",
                                   style: TextStyle(
-                                      color: DSColors.black6, fontSize: 14),
+                                      color: DSColors.black6, fontSize: 11),
                                 );
                               }),
                             ),
                           )
                         ],
                       ),
+                    if (type == "1") const SizedBox(height: 8),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Text(
                           createTime,
