@@ -31,74 +31,89 @@ class SettleIn extends StatelessWidget {
     return PageWidget(
         showAppBar: false,
         backgroundColor: context.color_f8f8f8,
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              Center(
-                child: Container(
-                  height: 100,
-                  color: context.color_2e6dff,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      DSTouchable(
-                          onPress: () {
-                            Get.back<dynamic>();
-                          },
-                          child: Row(
-                            children: [
-                              const SizedBox(width: 12),
-                              Icon(
-                                Icons.arrow_back_ios,
-                                color: context.color_white,
-                              ),
-                            ],
-                          )),
-                      Row(
-                        children: [
-                          const SizedBox(width: 24),
-                          Text(
-                            '入驻掌创人生',
-                            style: context.t17
-                                .copyWith(color: context.color_white),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            '公共事务',
-                            style: context.t12
-                                .copyWith(color: context.color_white),
-                          ),
-                          Icon(
-                            Icons.arrow_forward_ios,
-                            color: context.color_white,
-                            size: 12,
-                          ),
-                          const SizedBox(width: 12),
-                        ],
-                      ),
-                    ],
-                  ),
+        body: Column(
+          children: [
+            Center(
+              child: Container(
+                height: 100,
+                color: context.color_2e6dff,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSTouchable(
+                        onPress: () {
+                          Get.back<dynamic>();
+                        },
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 12),
+                            Icon(
+                              Icons.arrow_back_ios,
+                              color: context.color_white,
+                            ),
+                          ],
+                        )),
+                    Row(
+                      children: [
+                        const SizedBox(width: 24),
+                        Text(
+                          '入驻掌创人生',
+                          style:
+                              context.t17.copyWith(color: context.color_white),
+                        ),
+                      ],
+                    ),
+                    DSTouchable(
+                        onPress: (){DSToast.show(text: "公共事务入驻");},
+
+                        child: Row(
+                      children: [
+                        Text(
+                          '公共事务',
+                          style:
+                          context.t12.copyWith(color: context.color_white),
+                        ),
+                        Icon(Icons.arrow_forward_ios,
+                            color: context.color_white, size: 12),
+                        const SizedBox(width: 12),
+                      ],
+                    )),
+                  ],
                 ),
               ),
-              Column(
-                children: [
-                  getPerson(context),
-                  const SizedBox(height: 12),
-                  getCompany(context),
-                ],
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    getPerson(context),
+                    const SizedBox(height: 12),
+                    getCompany(context),
+                  ],
+                ),
               ),
-            ],
-          ),
+            ),
+            DSTouchable(
+                onPress: () {
+                  DSToast.show(text: '去入驻');
+                },
+                child: Container(
+                    height: 70,
+                    width: MediaQuery.of(context).size.width,
+                    color: context.color_white,
+                    padding: const EdgeInsets.all(12.0),
+                    child: Obx(() =>
+                        DSImage.network(controller.chooseItem.imgBtn ?? "")))),
+          ],
         ));
   }
 
   /// 个人版
   Widget getPerson(BuildContext context) {
     return Container(
-      color: context.color_white,
+      decoration: BoxDecoration(
+          color: context.color_white,
+          borderRadius: const BorderRadius.all(Radius.circular(20))),
       child: Column(
         children: [
           Container(
@@ -114,12 +129,38 @@ class SettleIn extends StatelessWidget {
           Obx(() => Column(
                 children: controller.data
                     .map((e) => e.groupName == "个人版"
-                        ? Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: DSImage.network(
-                              e.imgItem ?? "",
-                              width: MediaQuery.of(context).size.width - 24,
-                            ),
+                        ? Stack(
+                            children: [
+                              DSTouchable(
+                                  onPress: () {
+                                    DSToast.show(text: '跳去web');
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 12),
+                                    child: DSImage.network(
+                                      e.imgItem ?? "",
+                                      width: MediaQuery.of(context).size.width -
+                                          24,
+                                    ),
+                                  )),
+                              Positioned(
+                                  top: 12,
+                                  right: 12,
+                                  child: DSTouchable(
+                                    onPress: () {
+                                      controller.chooseItem = e;
+                                    },
+                                    child: Obx(() => Container(
+                                          width: 20,
+                                          height: 20,
+                                          color: e.merchantType ==
+                                                  controller
+                                                      .chooseItem.merchantType
+                                              ? context.color_red
+                                              : context.color_white,
+                                        )),
+                                  ))
+                            ],
                           )
                         : Container())
                     .toList(),
@@ -132,7 +173,9 @@ class SettleIn extends StatelessWidget {
   /// 企业版
   Widget getCompany(BuildContext context) {
     return Container(
-      color: context.color_white,
+      decoration: BoxDecoration(
+          color: context.color_white,
+          borderRadius: const BorderRadius.all(Radius.circular(20))),
       margin: const EdgeInsets.only(top: 12),
       child: Column(
         children: [
@@ -149,12 +192,39 @@ class SettleIn extends StatelessWidget {
           Obx(() => Column(
                 children: controller.data
                     .map((e) => e.groupName == "企业版"
-                        ? Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: DSImage.network(
-                              e.imgItem ?? "",
-                              width: MediaQuery.of(context).size.width - 24,
-                            ),
+                        ? Stack(
+                            children: [
+                              DSTouchable(
+                                onPress: () {
+                                  DSToast.show(text: '跳去web');
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(bottom: 12),
+                                  child: DSImage.network(
+                                    e.imgItem ?? "",
+                                    width:
+                                        MediaQuery.of(context).size.width - 24,
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                  top: 12,
+                                  right: 12,
+                                  child: DSTouchable(
+                                    onPress: () {
+                                      controller.chooseItem = e;
+                                    },
+                                    child: Obx(() => Container(
+                                          width: 20,
+                                          height: 20,
+                                          color: e.merchantType ==
+                                                  controller
+                                                      .chooseItem.merchantType
+                                              ? context.color_red
+                                              : context.color_white,
+                                        )),
+                                  ))
+                            ],
                           )
                         : Container())
                     .toList(),
