@@ -33,11 +33,14 @@ const Duration wbThemeAnimationDuration = Duration(milliseconds: 200);
 
 /// 自定义主题
 class WBTheme extends StatelessWidget {
+  /// 默认主题
+  static final _defaultTheme = WBThemeData.light();
+
   /// 上下文主题数据
   static WBThemeData of(BuildContext context) {
     final inheritedTheme =
         context.dependOnInheritedWidgetOfExactType<_InheritedTheme>();
-    return inheritedTheme?.theme.data ?? WBThemeData.light();
+    return inheritedTheme?.theme.data ?? _defaultTheme;
   }
 
   /// 构造
