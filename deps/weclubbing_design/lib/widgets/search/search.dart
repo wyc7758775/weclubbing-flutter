@@ -227,6 +227,9 @@ class _DSSearchState extends State<DSSearch> {
           InkWell(
             onTap: () {
               controller.clear();
+              if(widget.onChange != null){
+                widget.onChange!(controller.text);
+              }
               setState(() {});
             },
             child: Container(
