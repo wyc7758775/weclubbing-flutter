@@ -69,9 +69,8 @@ class IMChatSettingController extends GetxController with IMService {
       getImSelectedMerchants(_userController.userInfo.merchantCode.toString());
     }
 
-    ///
+    /// 群详情信息
     final _group = await getGroupInfo(_props.groupId);
-    print(_group);
   }
 
   /// 初始化

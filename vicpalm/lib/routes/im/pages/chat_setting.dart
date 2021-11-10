@@ -58,14 +58,13 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
                     children: [
                       _buildGrid(),
                       _checkMoreMember(),
-                      // const SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       DSCell(
                         onPress: () {
                           Get.toNamed<dynamic>(IMPageKeys.imChatGroupNameChange,
                               parameters: {
                                 "name": _settingController.groupName.value
                               }, arguments: (dynamic value) {
-                            print('=====返回值');
                             // Navigator.pop(context, "我是返回值");
                             _settingController.changeGroupName =
                                 value['name'].toString();
@@ -211,6 +210,7 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
     final _props = Get.arguments as IMChatSettingPageProps;
     return Container(
       height: 30,
+      color: DSColors.white,
       child: Center(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -230,11 +230,11 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
                 type: DSTextType.title4,
               ),
             ),
-            DSImage.asset(
-              'assets/images/im/im_selector_default.png',
-              width: 20,
-              height: 20,
-            ),
+            // DSImage.asset(
+            //   'assets/images/im/im_selector_default.png',
+            //   width: 20,
+            //   height: 20,
+            // ),
           ],
         ),
       ),

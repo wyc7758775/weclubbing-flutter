@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/pa
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -151,6 +152,9 @@ class UserGripController {
         break;
       case '业务团队':
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+        break;
+      case '开始直播':
+        Get.toNamed<dynamic>(LivePageKeys.livePush);
         break;
       default:
     }
