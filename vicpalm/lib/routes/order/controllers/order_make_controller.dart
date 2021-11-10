@@ -81,7 +81,12 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
   ///赋值
   set chooseList(List<ShoppingCartEntity> shoppingCartResponse) {
-    for (final ShoppingCartEntity entity in shoppingCartResponse) {
+    _chooseList.clear();
+    for (final temp in shoppingCartResponse) {
+      _chooseList.add(ShoppingCartEntity().fromJson(temp.toJson()));
+    }
+
+    for (final ShoppingCartEntity entity in _chooseList) {
       double totalDiscount = 0;
       double totalPrice = 0;
       double totalOrigin = 0;
@@ -99,7 +104,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
         }
         final int price = item.price as int;
         totalOrigin = totalOrigin + price;
-        totalPrice = totalPrice + price;
+        final discount = item.coupons ?? <GoodsCouponsEntity>[];
+        final number = item.num;
+        totalDiscount = calculateDiscount(discount, int.parse(number ?? "1"));
       }
       final storeCode = entity.storeCode ?? "";
       if (storeCode != "") {
@@ -108,12 +115,12 @@ class OrderMakeController extends GetxController with OrderMakeService {
         submitPrice.totalDiscount = totalDiscount;
         submitPrice.totalLogistics = 0;
         submitPrice.totalOrigin = totalOrigin;
-        submitPrice.totalPrice = totalPrice;
+        submitPrice.totalPrice = totalOrigin - totalDiscount;
         totalPriceMap[storeCode] = submitPrice;
       }
     }
 
-    _chooseList(shoppingCartResponse);
+    // _chooseList(shoppingCartResponse);
   }
 
   ///第一次初始化
@@ -312,20 +319,30 @@ class OrderMakeController extends GetxController with OrderMakeService {
   Future<void> getVipCoupon(String provinceCode) async {
     final temp = getCoupon('0', _chooseList, provinceCode, _vipCouponMap);
     //转成Map
-    dealVioCoupon(await temp);
+    dealVipCoupon(await temp);
   }
 
   ///优惠券转化
-  void dealVioCoupon(List<ShoppingCartSubmitResponseEntity> temp) {
+  void dealVipCoupon(List<ShoppingCartSubmitResponseEntity> temp) {
     _vipCouponList(temp);
     final map = <String, ShoppingCartSubmitResponseEntity>{};
     for (final coupon in temp) {
       final storeCode = coupon.storeCode ?? "";
       if (storeCode != "") {
         map[storeCode] = coupon;
+
+        ///赋值优惠价格
+        double price = map[storeCode]?.couponPrice!.toDouble() ?? 0; //确定非空后才用叹号
+
+        if (totalPriceMap[storeCode] != null) {
+          totalPriceMap[storeCode]!.vipDicount = price; //确定非空后才用叹号
+        }
       }
     }
     _vipCouponMap(map);
+
+    ///总价重新计算
+    calculateTotalPrice();
   }
 
   ///点击跳转选择后返回优惠券选着
@@ -405,6 +422,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
       }
     });
 
+    ///总价重新计算
+    calculateTotalPrice();
+
     return templesDeal;
   }
 
@@ -481,6 +501,53 @@ class OrderMakeController extends GetxController with OrderMakeService {
     return templeCalculate;
   }
 
+  ///计算总价,物流/vip计算后重新计算一次
+  ///物流和vip已经在其他地方计算了，这里只计算总价
+  void calculateTotalPrice() {
+    for (final ShoppingCartEntity entity in _chooseList) {
+      double totalDiscount = 0;
+      double totalOrigin = 0;
+
+      ///过滤掉不配送的价格
+      for (final ShoppingCartItems item in entity.items) {
+        if (item.productTypeCode == "logistics") {
+          final logistics =
+              _logisticsTemple[item.productCode] ?? CartLogisticsTempleEntity();
+          if (logistics.productCode != null) {
+            //如果不配送，就过滤掉
+            if (logistics.delivery == false) {
+              continue;
+            }
+          }
+        }
+        final int price = item.price as int;
+        totalOrigin = totalOrigin + price;
+        final discount = item.coupons ?? <GoodsCouponsEntity>[];
+        final number = item.num;
+        totalDiscount = calculateDiscount(discount, int.parse(number ?? "1"));
+      }
+      final storeCode = entity.storeCode ?? "";
+      if (storeCode != "") {
+        if (totalPriceMap[storeCode] != null) {
+          final vipDiscount = totalPriceMap[storeCode]!.vipDicount ?? 0;
+          final totalLogistics = totalPriceMap[storeCode]!.totalLogistics ?? 0;
+          totalPriceMap[storeCode]!.totalDiscount = totalDiscount;
+          totalPriceMap[storeCode]!.totalOrigin = totalOrigin;
+          totalPriceMap[storeCode]!.totalPrice =
+              totalOrigin - totalDiscount - vipDiscount + totalLogistics;
+        } else {
+          totalPriceMap[storeCode] = CartSubmitPriceEntity();
+          const vipDiscount = 0;
+          const totalLogistics = 0;
+          totalPriceMap[storeCode]!.totalDiscount = totalDiscount;
+          totalPriceMap[storeCode]!.totalOrigin = totalOrigin;
+          totalPriceMap[storeCode]!.totalPrice =
+              totalOrigin - totalDiscount - vipDiscount + totalLogistics;
+        }
+      }
+    }
+  }
+
   ///计算折扣
   double calculateDiscount(List<GoodsCouponsEntity> discounts, int buyNum) {
     double zeKou = 0;
@@ -489,7 +556,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
         var num = 1;
         if (list.operation == "add") {
           num = 1;
-        } else if (list.operation == "add_and_multiply") {
+        } else if (list.operation == "add_and_multiply" && buyNum != 0) {
           num = buyNum;
         }
         // value非空  空的肯定是接口问题

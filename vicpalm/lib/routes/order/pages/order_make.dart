@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
@@ -200,6 +201,20 @@ class _OrderTakeState extends State<OrderTake> {
             priceTotal += item.price ?? 0;
           }
           moneyTotal = priceTotal;
+
+          final storePrice = _orderTackController
+              .totalPriceMap[entity.storeCode] as CartSubmitPriceEntity;
+          final totalOrigin =
+              Util.getPriceInFen2yuan(storePrice.totalOrigin.toString());
+          final totalLogistics =
+              Util.getPriceInFen2yuan(storePrice.totalLogistics.toString());
+          final totalDiscount =
+              Util.getPriceInFen2yuan(storePrice.totalDiscount.toString());
+          final vipDiscount =
+              Util.getPriceInFen2yuan(storePrice.vipDicount.toString());
+          final totalPrice =
+              Util.getPriceInFen2yuan(storePrice.totalPrice.toString());
+
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
             margin: const EdgeInsets.only(bottom: 10),
@@ -256,7 +271,7 @@ class _OrderTakeState extends State<OrderTake> {
                     ),
                     Text(
                       // "￥${(priceTotal / 100).toDouble().toString()}",
-                      "￥${((_orderTackController.totalPriceMap[entity.storeCode] as CartSubmitPriceEntity).totalOrigin).toString()}",
+                      "￥$totalOrigin",
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                   ],
@@ -272,7 +287,7 @@ class _OrderTakeState extends State<OrderTake> {
                       style: TextStyle(color: DSColors.black3, fontSize: 12),
                     ),
                     Text(
-                      "￥${((_orderTackController.totalPriceMap[entity.storeCode] as CartSubmitPriceEntity).totalDiscount).toString()}",
+                      "￥$totalDiscount",
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                   ],
@@ -288,7 +303,7 @@ class _OrderTakeState extends State<OrderTake> {
                       style: TextStyle(color: DSColors.black3, fontSize: 12),
                     ),
                     Text(
-                      "￥${((_orderTackController.totalPriceMap[entity.storeCode] as CartSubmitPriceEntity).totalLogistics).toString()}",
+                      "￥$totalLogistics",
                       style: TextStyle(color: DSColors.black9, fontSize: 12),
                     ),
                   ],
@@ -332,7 +347,7 @@ class _OrderTakeState extends State<OrderTake> {
                         ),
                       ),
                       Text(
-                        "-￥10.00",
+                        "-￥$vipDiscount",
                         style: TextStyle(
                             color: DSColors.color_FF6300, fontSize: 12),
                       ),
@@ -357,7 +372,7 @@ class _OrderTakeState extends State<OrderTake> {
                       style: TextStyle(color: DSColors.black3, fontSize: 14),
                     ),
                     DSText(
-                      data: "￥${(moneyTotal / 100).toDouble().toString()}",
+                      data: "￥$totalPrice",
                       style: TextStyle(color: DSColors.black3, fontSize: 16),
                     ),
                   ],

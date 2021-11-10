@@ -8,11 +8,11 @@ class GoodsCouponsEntity with JsonConvert<GoodsCouponsEntity> {
   double? status;
   String? code;
   String? userCode;
-  dynamic userNickname;
+  String? userNickname;
   String? eventCode;
   String? productCode;
   String? storeCode;
-  dynamic customerOrderCode;
+  String? customerOrderCode;
   double? isVisible;
   String? name;
   String? typeCode;
@@ -24,9 +24,9 @@ class GoodsCouponsEntity with JsonConvert<GoodsCouponsEntity> {
   double? typeCount;
   String? skuProperties;
   String? onshelfCode;
-  dynamic batchCode;
-  dynamic cartCode;
-  dynamic type;
+  String? batchCode;
+  String? cartCode;
+  String? type;
   double? valueYuan;
   String? typeCodeName;
   String? typeCodeEnum;

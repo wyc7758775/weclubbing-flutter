@@ -26,6 +26,7 @@ import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/submit_order_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -196,6 +197,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                     getRemark(),
                     Container(color: DSColors.white, height: 12),
                     getPay(),
+                    if (addressTypeStr.value != "物流商品") getHint(context),
                     if (goodsInfo.value.isVipStore == "1" &&
                         goodsInfo.value.currentUserIsEventStoreVip == "1")
                       getRecharge(),
@@ -616,6 +618,20 @@ class _SubmitOrderState extends State<SubmitOrder> {
         ),
       );
     });
+  }
+
+  ///  地址提示  Settle in
+  Widget getHint(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 12, bottom: 12),
+      padding: const EdgeInsets.all(12),
+      color: DSColors.white,
+      child: Text(
+        "您本次购买的商品不需要填写收货地址，请仔细确定每个"
+        "商品所需的购买信息，如姓名、手机号码等。",
+        style: context.t14.copyWith(color: context.color_858c96),
+      ),
+    );
   }
 
   /// 会员充值
