@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
@@ -221,7 +222,13 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       maxHeight: MediaQuery.of(context).size.width,
                     ),
                     SliverToBoxAdapter(
-                      child: getGoodsMessage(),
+                      child: DSTouchable(
+                          onPress: () {
+                            ShareUtil().initFluWx().then((value) {
+                              ShareUtil().share();
+                            });
+                          },
+                          child: getGoodsMessage()),
                     ),
                     SliverToBoxAdapter(
                       child: getSku(),
