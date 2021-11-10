@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -38,6 +39,17 @@ class OrderController extends GetxController with OrderMakeService {
 
   ///
   final allGoodsListController = DSListController<OrderInfoEntity>();
+
+  /// 当前界面的Tab
+  final _orderPages = <Widget>[].obs;
+
+  ///
+  List<Widget> get orderPages => _orderPages;
+
+  ///
+  set orderPages(List<Widget> list) {
+    _orderPages(list);
+  }
 
   /// 当前tabIndex
   final _tabIndex = 0.obs;
@@ -360,6 +372,7 @@ class OrderController extends GetxController with OrderMakeService {
   }
 
   /// 获取订单列表数据 - 只有在搜索的地方用到这个了
+  /// todo: 统一调用下面的getOrderList
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index) async {
     try {

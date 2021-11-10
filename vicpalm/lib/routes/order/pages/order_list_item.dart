@@ -275,9 +275,11 @@ class OrderItem extends StatelessWidget {
     String value = '';
     Color boxColor = const Color(0xfffff8f2);
     Color textColor = const Color(0xffFF6F00);
+    String currentStoreCode = order.storeCode;
     if (!isChannelBool && isAgentStoreBool && order.store != null) {
       name = '代销';
       value = order.store?.name ?? '';
+      currentStoreCode = order.store?.code ?? '';
     } else if (isChannelBool &&
         !isAgentStoreBool &&
         order.onshelfStore != null) {
@@ -285,6 +287,7 @@ class OrderItem extends StatelessWidget {
       value = order.onshelfStore?.name ?? '';
       boxColor = const Color(0x0D2E6DFF);
       textColor = const Color(0xff2E6DFF);
+      currentStoreCode = order.onshelfStore?.code ?? '';
     }
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
@@ -300,10 +303,15 @@ class OrderItem extends StatelessWidget {
           SizedBox(
             width: DSCommonStyles.spacingXs,
           ),
-          Text(
-            value,
-            style: const TextStyle(color: Colors.black),
-          )
+          DSTouchable(
+              onPress: () => {
+                    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                        arguments: order.storeCode)
+                  },
+              child: Text(
+                value,
+                style: const TextStyle(color: Colors.black),
+              ))
         ],
       ),
     );
@@ -467,18 +475,10 @@ class OrderItem extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '联系买家'),
-      OrderButtonInMerchant.imAgent: DSButton(
-          onPress: () {
-            _orderController.qrShow(couponCode);
-          },
-          size: DSButtonSize.medium,
-          text: '联系代理'),
-      OrderButtonInMerchant.imStore: DSButton(
-          onPress: () {
-            _orderController.qrShow(couponCode);
-          },
-          size: DSButtonSize.medium,
-          text: '联系厂家'),
+      OrderButtonInMerchant.imAgent:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系代理'),
+      OrderButtonInMerchant.imStore:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系厂家'),
     };
     final OrderInfoItems orderItems = order.items[0];
     List<T> target = _orderItemController.getUserButtons<T>(
@@ -496,16 +496,11 @@ class OrderItem extends StatelessWidget {
           order.storeCode, // 暂时用这个code,应该是要用代理权限那个界面传过来的code
     );
     List<Widget> tempList = []; // 占位符
-    // 虚拟商品文字的表述 为了不让其位置过于居右，所以在只有一个按钮的时候，在给加一个空按钮
-    // 目的是为了按钮位置的平衡
     if (orderBelongTo == OrderBelongToType.user) {
       final extraButtons = [
         OrderButtonInUser.damage,
         OrderButtonInUser.payment
       ];
-      // if (target.length < 2 && !extraButtons.contains(target[0])) {
-      //   target.add(OrderButtonInUser.emptyView as T);
-      // }
       userButtons.forEach((key, value) {
         if (target.contains(key)) {
           tempList.add(_packContainer(value));

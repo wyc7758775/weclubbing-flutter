@@ -54,7 +54,7 @@ class _OrderListReceivingState extends State<OrderListReceiving>
   }
 
   Widget _placeholderBuilder(OrderInfoEntity item, int index) {
-    return OrderItem(order: item, listController: receivingGoodsListController);
+    return const SizedBox();
   }
 
   Widget _itemBuilder(OrderInfoEntity item, int index) {

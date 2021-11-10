@@ -51,7 +51,7 @@ class _OrderListState extends State<OrderList>
       titles = ['待支付', '待核销', '待发货', '待收货', '售后'];
     }
 
-    orderList = _getOrderList();
+    _orderController.orderPages = _getOrderList();
 
     _tabController = TabController(length: titles.length, vsync: this);
     _orderController.tabIndex = Get.arguments['index'] as int;
@@ -66,7 +66,6 @@ class _OrderListState extends State<OrderList>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    print('我的订单列表');
     return PageWidget(
       titleLabel: "我的订单",
       action: [_buildActions()],
@@ -155,7 +154,7 @@ class _OrderListState extends State<OrderList>
 
     List<Widget> tempList = [];
     final String orderType = Get.arguments['orderType'].toString();
-    // todo：之后替换成OrderBelongToType 接口
+    // todo：之后替换成OrderBelongToType接口
     if (orderType == 'user') {
       tempList = userList;
     } else if (orderType == 'business') {
@@ -169,7 +168,7 @@ class _OrderListState extends State<OrderList>
     return Expanded(
       child: TabBarView(
         controller: _tabController,
-        children: orderList,
+        children: _orderController.orderPages,
       ),
     );
   }

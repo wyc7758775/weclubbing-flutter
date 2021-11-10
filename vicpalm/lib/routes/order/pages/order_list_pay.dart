@@ -107,7 +107,7 @@ class _OrderListPayState extends State<OrderListPay>
   }
 
   Widget _placeholderBuilder(OrderInfoEntity item, int index) {
-    return OrderItem(order: item, listController: payGoodSListController);
+    return const SizedBox();
   }
 
   Widget _itemBuilder(OrderInfoEntity item, int index) {

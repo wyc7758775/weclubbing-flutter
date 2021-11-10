@@ -715,20 +715,42 @@ class OrderItemController extends GetxController {
 
   /// 根据条件返回商家订单的按钮
   List<OrderButtonInMerchant> getMerchantButtons() {
-    List<OrderButtonInMerchant> tempList = [];
+    List<OrderButtonInMerchant> tempList = merchantButtonDefault();
+    List<OrderButtonInMerchant> tempButton = [];
     if (conditionMap.status == 1) {
-      tempList = merchantButtonStatus1();
+      tempButton = merchantButtonStatus1();
     } else if (conditionMap.status == 2) {
-      tempList = merchantButtonStatus2();
+      tempButton = merchantButtonStatus2();
     } else if (conditionMap.status == 3) {
-      tempList = merchantButtonStatus3();
+      tempButton = merchantButtonStatus3();
     } else if (conditionMap.status == 4) {
-      tempList = merchantButtonStatus4();
+      tempButton = merchantButtonStatus4();
     } else if (conditionMap.status == 5) {
-      tempList = merchantButtonStatus5();
+      tempButton = merchantButtonStatus5();
+    }
+
+    for (int i = 0; i < tempButton.length; i++) {
+      tempList.add(tempButton[i]);
     }
 
     return tempList;
+  }
+
+  /// 商家按钮功能的逻辑
+  List<OrderButtonInMerchant> merchantButtonDefault() {
+    List<OrderButtonInMerchant> tempButtons = [OrderButtonInMerchant.imUser];
+    bool isChannelBool = isChannel(
+        storeCode: conditionMap.storeCode,
+        merchantCode: conditionMap.merchantCode);
+    bool isAgentBool = isAgentStore(
+        onshelfStoreCode: conditionMap.onshelfStoreCode,
+        merchantCode: conditionMap.merchantCode);
+    if (!isChannelBool && isAgentBool) {
+      tempButtons.add(OrderButtonInMerchant.imStore);
+    } else if (isChannelBool && !isAgentBool) {
+      tempButtons.add(OrderButtonInMerchant.imAgent);
+    }
+    return tempButtons;
   }
 
   /// 商店按钮 - 状态1

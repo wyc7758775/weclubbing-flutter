@@ -80,7 +80,7 @@ class _OrderListServiceState extends State<OrderListService>
   }
 
   Widget _placeholderBuilder(OrderInfoEntity item, int index) {
-    return OrderItem(order: item, listController: serviceGoodsListController);
+    return const SizedBox();
   }
 
   Widget _itemBuilder(OrderInfoEntity item, int index) {

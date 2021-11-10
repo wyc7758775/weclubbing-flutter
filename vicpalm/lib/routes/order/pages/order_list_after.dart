@@ -58,7 +58,7 @@ class _OrderListTrackingState extends State<OrderListAfter>
   }
 
   Widget _placeholderBuilder(OrderInfoEntity item, int index) {
-    return OrderItem(order: item, listController: trackingGoodsListController);
+    return const SizedBox();
   }
 
   Widget _itemBuilder(OrderInfoEntity item, int index) {
