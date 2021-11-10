@@ -1,8 +1,7 @@
 part of 'weclubbing_theme.dart';
 
-@immutable
-
 /// 设计稿规范类
+@immutable
 class WBDesign with Diagnosticable {
   /// 构造
   const WBDesign({
