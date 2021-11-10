@@ -73,6 +73,7 @@ class OrderItem extends StatelessWidget {
           _buildGoodsInfo(),
           _buildFinalPrice(),
           _buildAddress(),
+          _buildAgentInfo(),
           _buildOptions()
         ],
       ),
@@ -81,8 +82,8 @@ class OrderItem extends StatelessWidget {
 
   /// 头部企业信息和订单已完成情况
   Widget _buildMerchantInfo() {
-    final String companyImage = order.onshelfStore.bgUrls[0];
-    final String companyName = order.onshelfStore.name;
+    final String companyImage = order.onshelfStore?.bgUrls[0] ?? '';
+    final String companyName = order.onshelfStore?.name ?? '';
     final OrderInfoItems orderItems = order.items[0];
 
     final String orderStatusText = _orderItemController
@@ -210,7 +211,7 @@ class OrderItem extends StatelessWidget {
     if (order.addressType != 'merchant') {
       return const SizedBox();
     }
-    final String companyName = order.onshelfStore.name;
+    final String companyName = order.onshelfStore?.name ?? '';
     final String address = order.address;
     final String lat = order.lat.toString();
     final String lng = order.lng.toString();
@@ -253,6 +254,57 @@ class OrderItem extends StatelessWidget {
             )
           ],
         ),
+      ),
+    );
+  }
+
+  /// 代理 - 代销
+  Widget _buildAgentInfo() {
+    if (!_orderItemController.hasAgentStore(
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
+        storeCode: order.storeCode)) {
+      return const SizedBox();
+    }
+    bool isChannelBool = _orderItemController.isChannel(
+        storeCode: order.storeCode,
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    bool isAgentStoreBool = _orderItemController.isAgentStore(
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    String name = '代销';
+    String value = '';
+    Color boxColor = const Color(0xfffff8f2);
+    Color textColor = const Color(0xffFF6F00);
+    if (!isChannelBool && isAgentStoreBool && order.store != null) {
+      name = '代销';
+      value = order.store?.name ?? '';
+    } else if (isChannelBool &&
+        !isAgentStoreBool &&
+        order.onshelfStore != null) {
+      name = '代理';
+      value = order.onshelfStore?.name ?? '';
+      boxColor = const Color(0x0D2E6DFF);
+      textColor = const Color(0xff2E6DFF);
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
+      child: Row(
+        children: [
+          Container(
+            color: boxColor,
+            child: Text(
+              name,
+              style: TextStyle(color: textColor),
+            ),
+          ),
+          SizedBox(
+            width: DSCommonStyles.spacingXs,
+          ),
+          Text(
+            value,
+            style: const TextStyle(color: Colors.black),
+          )
+        ],
       ),
     );
   }
@@ -506,12 +558,10 @@ class OrderItem extends StatelessWidget {
     }
   }
 
+  /// 截止时间
   Widget _buildDeadline() {
     if (order.status != 1) {
       return const SizedBox();
-      // return const Expanded(
-      //   child: SizedBox(),
-      // );
     }
     return Container(
         child: Row(

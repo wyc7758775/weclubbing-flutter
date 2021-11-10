@@ -146,11 +146,11 @@ class OrderController extends GetxController with OrderMakeService {
   Map<String, String> getMerchantInfo() {
     Map<String, String> merchantIcons = {
       'merchant': _orderInfoEntity.value.user.headimg,
-      'customer': _orderInfoEntity.value.onshelfStore.bgUrls[0]
+      'customer': _orderInfoEntity.value.onshelfStore?.bgUrls[0] ?? ''
     };
     Map<String, String> merchantNames = {
       'merchant': _orderInfoEntity.value.user.nickname,
-      'customer': _orderInfoEntity.value.onshelfStore.name
+      'customer': _orderInfoEntity.value.onshelfStore?.name ?? ''
     };
     return {
       'merchantIcon': merchantIcons[_currentOrderType.value]!,
@@ -260,9 +260,9 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 获取虚拟物流的地址信息
   Map<String, String> getAddressByVirtualLogistics() {
-    String addr = _orderInfoEntity.value.store.storeAddr;
-    String lng = _orderInfoEntity.value.store.storeLat.toString();
-    String lat = _orderInfoEntity.value.store.storeLat.toString();
+    String addr = _orderInfoEntity.value.store?.storeAddr ?? '';
+    String lng = _orderInfoEntity.value.store?.storeLat.toString() ?? '';
+    String lat = _orderInfoEntity.value.store?.storeLat.toString() ?? '';
     if (_orderInfoEntity.value.items[0].typeCode == 'estate') {
       addr = _orderInfoEntity.value.items[0].eventAddress.toString();
       lng = _orderInfoEntity.value.items[0].eventLng.toString();
@@ -343,8 +343,8 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 获取联系商家的信息
   Map<String, String> getLinkMan(OrderInfoEntity order) {
-    String merchantName = order.onshelfStore.name;
-    String phone = order.onshelfStore.phone;
+    String merchantName = order.onshelfStore?.name ?? '异常';
+    String phone = order.onshelfStore?.phone ?? '***********';
     if (order.addressType == 'merchant' &&
         order.items[0].typeCode == 'logistics') {
       merchantName = order.linkman;

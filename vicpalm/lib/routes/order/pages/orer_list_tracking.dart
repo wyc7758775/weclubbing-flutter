@@ -56,9 +56,6 @@ class _OrderListTrackingState extends State<OrderListTracking>
   }
 
   Widget _itemBuilder(OrderInfoEntity item, int index) {
-    if (item.isNull) {
-      return const SizedBox();
-    }
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {

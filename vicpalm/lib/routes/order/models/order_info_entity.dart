@@ -30,10 +30,10 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   late int count;
 
   ///商家信息
-  late OrderInfoStore store;
+  late OrderInfoStore? store;
 
   ///商家商家信息
-  late OrderInfoOnshelfStore onshelfStore;
+  late OrderInfoOnshelfStore? onshelfStore;
 
   ///用户信息
   late OrderInfoUser user;

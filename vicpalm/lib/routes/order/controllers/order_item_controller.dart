@@ -27,7 +27,7 @@ class OrderItemController extends GetxController {
   /// 0.2. 是否有代理商
   bool hasAgentStore(
       {required String onshelfStoreCode, required String storeCode}) {
-    return onshelfStoreCode == storeCode;
+    return onshelfStoreCode != storeCode;
   }
 
   /// 0.3. 是否渠道商
@@ -774,7 +774,6 @@ class OrderItemController extends GetxController {
           conditionMap.addressType == 'merchant' &&
           isAgentStoreBool &&
           conditionMap.trackingNumberExist) {
-        print('大神');
         if (conditionMap.isSigned == 0) {
           tempList.add(OrderButtonInMerchant.signIn);
         } else {

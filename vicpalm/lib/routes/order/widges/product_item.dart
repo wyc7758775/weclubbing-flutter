@@ -40,8 +40,7 @@ class OrderProductItem extends StatelessWidget {
     final String num = items.num.toString();
     final String price = Util.getPriceInFen2yuan(items.price.toString());
     return Container(
-      padding:
-          EdgeInsets.only(bottom: index > 0 && index < maxLength - 1 ? 12 : 0),
+      padding: EdgeInsets.only(bottom: index < maxLength - 1 ? 12 : 0),
       child: IntrinsicHeight(
         child: Row(
           children: [
@@ -126,8 +125,4 @@ class OrderProductItem extends StatelessWidget {
       ),
     );
   }
-
-  // SizedBox(
-  // height: index > 0 && index < maxLength - 1 ? 12 : 0,
-  // ),
 }
