@@ -196,4 +196,20 @@ mixin FreightService {
   //   }
   //   return _ferightEntity;
   // }
+
+  /// 根据商品物流模板ID，获取物流模板详情
+  Future<FerightEbtityList> getFreightDetailsService(
+      {required String code}) async {
+    try {
+      final result = await ApiClient().getResult<FerightEbtityList>(
+          path: FreightApi.logisticsTempleInfo,
+          query: <String, String>{"code": code});
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getFreightDetails", error: e);
+    }
+    return FerightEbtityList();
+  }
 }

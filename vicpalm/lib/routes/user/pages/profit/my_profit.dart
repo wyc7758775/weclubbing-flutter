@@ -45,6 +45,10 @@ class _MyProfitState extends State<MyProfit> {
     super.initState();
   }
 
+  Future<bool> preventExit() async {
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
@@ -65,20 +69,6 @@ class _MyProfitState extends State<MyProfit> {
           );
         },
       ),
-      /*
-      body: EasyRefresh(
-        onRefresh: refresh,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              getPanel(),
-              getAction(),
-            ],
-          ),
-        ),
-      ),
-
-       */
     );
   }
 

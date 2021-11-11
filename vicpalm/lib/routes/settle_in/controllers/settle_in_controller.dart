@@ -19,6 +19,18 @@ class SettleInController extends GetxController with SettleInService {
     _data(val);
   }
 
+  ///
+  final _chooseItem = FeeItem().obs;
+
+  /// get
+  FeeItem get chooseItem => _chooseItem.value;
+
+  /// set
+  set chooseItem(FeeItem val) {
+    _chooseItem(val);
+    _chooseItem.refresh();
+  }
+
   ///  初始化
   @override
   void onInit() {

@@ -305,6 +305,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
                 ],
               ),
             ),
+
+            /// 2021-11-09，莫诗华修改，产品说，下单页不可选规格了，上一页传进来的,所以注释掉了
+            /*
             Column(
               children: specData.asMap().keys.map((item) {
                 return Container(
@@ -360,6 +363,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                 );
               }).toList(),
             ),
+
+             */
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

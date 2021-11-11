@@ -79,6 +79,10 @@ class UserPageKeys {
   /// 运费模板编辑页
   static const String freightInfo = "/freightInfo";
 
+  /// 获取运费模板详情
+  static const String proLogisticsInfo =
+      "/order/logisticstemple/getProLogisticsInfo";
+
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
 
