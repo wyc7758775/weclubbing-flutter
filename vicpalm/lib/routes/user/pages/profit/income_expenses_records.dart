@@ -287,44 +287,52 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
       }
       final List temp = typeList[typeIndex.value]["children"]! as List;
       return Container(
-        height: 52,
         color: DSColors.color_F8,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.all(12),
         child: Row(
-          children: temp.asMap().keys.map((index) {
-            return DSTouchable(
-                onPress: () {
-                  secondTypeIndex(index);
-                  // getData(isRefresh: true);
-                  listController.callRefresh();
-                },
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 21, vertical: 3.5),
-                  margin: const EdgeInsets.only(right: 16),
-                  constraints: const BoxConstraints(
-                    minWidth: 50,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(20)),
-                    color: secondTypeIndex.value == index
-                        ? DSColors.primaryColor.withOpacity(0.15)
-                        : DSColors.color_F8,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        temp[index]["title"]!.toString(),
-                        style: TextStyle(
-                            color: secondTypeIndex.value == index
-                                ? DSColors.primaryColor
-                                : DSColors.black3),
-                      ),
-                    ],
-                  ),
-                ));
-          }).toList(),
+          children: [
+            Expanded(
+              child: Wrap(
+                runSpacing: 8,
+                children: temp.asMap().keys.map((index) {
+                  return DSTouchable(
+                      onPress: () {
+                        secondTypeIndex(index);
+                        // getData(isRefresh: true);
+                        listController.callRefresh();
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 21, vertical: 3.5),
+                        margin: const EdgeInsets.only(right: 16),
+                        constraints: const BoxConstraints(
+                          minWidth: 50,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                          color: secondTypeIndex.value == index
+                              ? DSColors.primaryColor.withOpacity(0.15)
+                              : DSColors.color_F8,
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              temp[index]["title"]!.toString(),
+                              style: TextStyle(
+                                  color: secondTypeIndex.value == index
+                                      ? DSColors.primaryColor
+                                      : DSColors.black3),
+                            ),
+                          ],
+                        ),
+                      ));
+                }).toList(),
+              ),
+            ),
+          ],
         ),
       );
     });

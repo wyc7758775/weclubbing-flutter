@@ -103,17 +103,10 @@ class SettlementWithdrawalDetails extends GetView<ProfitController> {
             color: DSColors.white,
             padding:
                 const EdgeInsets.only(left: 56, right: 56, top: 28, bottom: 24),
-            child: Row(
-              children: [
-                Expanded(
-                    child: Wrap(
-                  spacing: 8,
-                  direction: Axis.vertical,
-                  children: temp.map((data) {
-                    return getRow(data["key"], data["value"]);
-                  }).toList(),
-                )),
-              ],
+            child: Column(
+              children: temp.map((data) {
+                return getRow(data["key"], data["value"]);
+              }).toList(),
             ),
           )
         ],
@@ -123,21 +116,27 @@ class SettlementWithdrawalDetails extends GetView<ProfitController> {
 
   ///
   Widget getRow(dynamic key, dynamic value) {
-    if (key == null || value == null) {
+    if ((key ?? "").toString().isEmpty || (value ?? "").toString().isEmpty) {
       return Container();
     }
-    return Row(
-      children: [
-        SizedBox(
-          width: 85,
-          child: Text(
-            key.toString(),
-            style: TextStyle(fontSize: 14, color: DSColors.black6),
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 85,
+            child: Text(
+              key.toString(),
+              style: TextStyle(fontSize: 14, color: DSColors.black6),
+            ),
           ),
-        ),
-        Text(value.toString(),
-            style: TextStyle(fontSize: 14, color: DSColors.black3))
-      ],
+          Expanded(
+            child: Text(value.toString(),
+                style: TextStyle(fontSize: 14, color: DSColors.black3)),
+          )
+        ],
+      ),
     );
   }
 

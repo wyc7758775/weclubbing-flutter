@@ -395,7 +395,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                       const SizedBox(height: 8),
                       SizedBox(
-                        height: 32,
                         child: Row(
                           children: [
                             Flexible(
