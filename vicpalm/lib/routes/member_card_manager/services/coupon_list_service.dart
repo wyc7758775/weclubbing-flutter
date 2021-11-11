@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
@@ -71,6 +72,48 @@ mixin CouponListService {
     return ApiClientResult<List<CouponList>>();
   }
 
+
+  /// 会员卡列表
+  Future<ApiClientResult<List<CouponList>>>getcheckPreChangeReturnCouponListSKUService({
+    required String userCode,
+    required String storeCode,
+    required String eventCode,
+    required String onshelfCode,
+    required String properties,
+    required String productCode,
+    required String number,
+    required String provinceCode,
+
+
+  }) async {
+    final List<CouponList> addressList = [];
+    try {
+      final _result = await ApiClient()
+          .getResult<List<CouponList>>(path: "/cloud/vip/system/vip/coupon/issue/checkSkuReturnCouponList",query: <String,String>{
+        "userCode":userCode,
+        "storeCode":storeCode,
+        "eventCode":eventCode,
+        "onshelfCode":onshelfCode,
+        "properties":properties,
+        "productCode":productCode,
+        "number":number,
+        "provinceCode":provinceCode,
+      });
+
+      print("获取用户可用的预充值优惠券列表" + _result.toJson().toString());
+
+      return _result;
+
+
+    } catch (error, stackTrace) {
+      Logger().debug(
+        '',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return ApiClientResult<List<CouponList>>();
+  }
 
 
 

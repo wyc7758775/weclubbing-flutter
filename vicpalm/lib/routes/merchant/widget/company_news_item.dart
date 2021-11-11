@@ -2,20 +2,22 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/constants/constants_keys.dart';
 
 /// 企业动态
 class CompanyNewsItem extends StatelessWidget {
   ///
-  const CompanyNewsItem({Key? key, required this.news, this.onCollectionBack})
+  CompanyNewsItem({Key? key, required this.news, this.onCollectionBack})
       : super(key: key);
 
   /// 类型
@@ -24,29 +26,12 @@ class CompanyNewsItem extends StatelessWidget {
   /// 工具类点击收藏企业回调
   final Function? onCollectionBack;
 
+  /// 图片横竖
+  final isVertical = false.obs;
+
   @override
   Widget build(BuildContext context) {
-    final _timeNow = DateTime.now();
-    final _timeService = DateTime.fromMillisecondsSinceEpoch(
-            news.createdTime ?? news.createdTime ?? 0)
-        .toLocal();
-    final difference = _timeNow.difference(_timeService);
-
-    String _time = "";
-    if (difference.inDays == 0) {
-      _time = _timeService.format(format: "HH:mm");
-    } else if (difference.inDays == 1) {
-      _time = "昨天${_timeService.format(format: "HH:mm")}";
-    } else if (difference.inDays == 2) {
-      _time = "前天${_timeService.format(format: "HH:mm")}";
-    } else if (difference.inDays > 2) {
-      if (_timeNow.year != _timeService.year) {
-        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
-      } else {
-        _time = _timeService.format(format: "MM月DD日HH:mm");
-      }
-    }
-
+    /*
     Widget res = Container();
     switch (news.action) {
       case "merchant":
@@ -80,10 +65,433 @@ class CompanyNewsItem extends StatelessWidget {
         );
     }
 
+     */
+
+    if (news.action == "clerk" ||
+        news.action == "clerkHot" ||
+        news.action == "clerkNew") {
+      return ClerkNewsItem(news: news);
+    } else if (news.action == "live") {
+      return LiveNewsItem(news: news);
+    } else if (news.action == "h5" || news.action == "news") {
+      return WebNewsItem(news: news);
+    } else {
+      return Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: DSColors.white,
+        ),
+        child: Column(
+          children: [
+            getHeader(),
+            getContent(),
+            getGoodsItem(),
+            SizedBox(
+              height: 41,
+              child: CompanyNewsTool(
+                newsInfo: news,
+                showLike: false,
+                onCollectionBack: onCollectionBack,
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  /// 动态头
+  Widget getHeader() {
+    final _timeNow = DateTime.now();
+    final _timeService = DateTime.fromMillisecondsSinceEpoch(
+            news.createdTime ?? news.createdTime ?? 0)
+        .toLocal();
+    final difference = _timeNow.difference(_timeService);
+
+    String _time = "";
+    if (difference.inDays == 0) {
+      _time = _timeService.format(format: "HH:mm");
+    } else if (difference.inDays == 1) {
+      _time = "昨天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays == 2) {
+      _time = "前天${_timeService.format(format: "HH:mm")}";
+    } else if (difference.inDays > 2) {
+      if (_timeNow.year != _timeService.year) {
+        _time = _timeService.format(format: "YYYY年MM月dd日HH:mm");
+      } else {
+        _time = _timeService.format(format: "MM月dd日HH:mm");
+      }
+    }
+
+    final _merchant = news.merchant;
+    final _companyName = _merchant?.name ?? "";
+    final _companyImage = _merchant?.headimg ?? "";
+    final _type = news.type ?? "";
+    Color _typeColor = DSColors.color_D8;
+    if (news.action == "merchant") {
+      _typeColor = DSColors.primaryColor;
+      if (_merchant?.merchantType != null) {
+        _typeColor = DSColors.color_7EA4FC;
+      }
+    }
+
+    final merchantType = _merchant?.merchantType ?? "";
+    String tagName = "";
+    if (CheckInConstantsKeys.checkInTypeNameMap[merchantType] != null) {
+      tagName =
+          CheckInConstantsKeys.checkInTypeNameMap[merchantType].toString();
+    }
+    Widget tag = Container(
+      margin: const EdgeInsets.only(top: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          color: DSColors.color_FFB74D),
+      child: Text(
+        "自控",
+        style: const TextStyle(fontSize: 11),
+      ),
+    );
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      child: res,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
+              child: Image.network(
+                _companyImage,
+                width: 40,
+                height: 40,
+                fit: BoxFit.cover,
+              ),
+            ),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.only(left: 6),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  _companyName,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      color: DSColors.black3,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              // tag,
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          _time,
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black6),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 4, vertical: 2),
+                          constraints: const BoxConstraints(
+                            minWidth: 50,
+                          ),
+                          decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(20)),
+                            border: Border.all(color: _typeColor),
+                          ),
+                          child: Center(
+                            child: Text(
+                              _type,
+                              style: TextStyle(fontSize: 10, color: _typeColor),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
+      ),
     );
+  }
+
+  /// 动态内容
+  Widget getContent() {
+    /// 图片
+    final List<String> fileUrls = [];
+    final List<Map> fileList = [];
+    String introduce = "";
+    if (news.json != null) {
+      news.json = news.json!.replaceAll("\t", "");
+      final List jsonDataArr = json.decode(news.json ?? "") as List;
+      if (jsonDataArr.isNotEmpty) {
+        for (int i = 0; i < jsonDataArr.length; i++) {
+          final Map map = jsonDataArr[i] as Map;
+          if (map["type"].toString() == "image" &&
+              (map["value"].toString().endsWith(".jpg") ||
+                  map["value"].toString().endsWith(".bmp") ||
+                  map["value"].toString().endsWith(".jpeg") ||
+                  map["value"].toString().endsWith(".png") ||
+                  map["value"].toString().endsWith(".JPG") ||
+                  map["value"].toString().endsWith(".BMP") ||
+                  map["value"].toString().endsWith(".JPEG") ||
+                  map["value"].toString().endsWith(".PNG") ||
+                  map["value"].toString().endsWith(".gif") ||
+                  map["value"].toString().endsWith(".GIF"))) {
+            map["isImage"] = true;
+            fileUrls.add(map["value"].toString());
+            fileList.add(map);
+          } else if (map["type"].toString() == "video" ||
+              (map["type"].toString() == "image" &&
+                  (map["value"].toString().endsWith(".mp4") ||
+                      map["value"].toString().endsWith(".3gp") ||
+                      map["value"].toString().endsWith(".avi") ||
+                      map["value"].toString().endsWith(".mpeg") ||
+                      map["value"].toString().endsWith(".mov") ||
+                      map["value"].toString().endsWith(".m4v") ||
+                      map["value"].toString().endsWith(".flv") ||
+                      map["value"].toString().endsWith(".mp3")))) {
+            map["isVide"] = true;
+            fileUrls.add(map["image"].toString());
+            fileList.add(map);
+          } else if (map["type"] == "link") {
+            fileUrls.add(map["image"].toString());
+            if (map["is3D"] != null && map["is3D"] as bool) {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "3DImg",
+                "value": map["image"].toString()
+              });
+            } else {
+              fileList.add(<String, dynamic>{
+                "isImage": false,
+                "type": "link",
+                "value": map["image"].toString()
+              });
+            }
+          } else if (map["type"] == "web" &&
+              map["value"] != null &&
+              (map["value"] as Map)["value"] != null &&
+              (map["value"] as Map)["image"] != null) {
+            fileList.add(<String, dynamic>{
+              "isImage": false,
+              "type": "3DImg",
+              "value": (map["value"] as Map)["image"].toString()
+            });
+            fileUrls.add((map["value"] as Map)["image"].toString());
+          } else if (map["type"] == "text") {
+            introduce = map["value"].toString();
+          }
+        }
+      }
+    }
+
+    if (fileUrls.length == 1) {
+      loadImage(fileUrls[0].toString(), (ImageInfo value) {
+        if (value.image.width > value.image.height) {
+          isVertical(false);
+        } else {
+          isVertical(true);
+        }
+      });
+    }
+
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
+            arguments: news.id);
+      },
+      child: Column(
+        children: [
+          if (introduce.isNotEmpty)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    introduce,
+                    style: TextStyle(fontSize: 15, color: DSColors.black3),
+                  ),
+                ),
+              ],
+            ),
+          if (fileUrls.isNotEmpty && introduce.isNotEmpty)
+            const SizedBox(height: 8),
+          if (fileUrls.length == 1)
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          fileUrls[0],
+                          fit: BoxFit.fitWidth,
+                        ),
+                      ),
+                    ),
+                    Obx(() {
+                      return isVertical.value
+                          ? Expanded(
+                              child: Container(),
+                            )
+                          : Container();
+                    }),
+                  ],
+                ),
+                if (fileList[0]["isVideo"] != null)
+                  Center(
+                    child: Icon(
+                      Icons.play_circle_outline,
+                      size: 30,
+                      color: DSColors.white,
+                    ),
+                  )
+              ],
+            )
+          else if (fileUrls.length > 1)
+            LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) {
+                double cell = (constraints.maxWidth -
+                        ((fileUrls.length == 2 ? 2 : 3) - 1) * 4) /
+                    (fileUrls.length == 2 ? 2 : 3);
+                return Wrap(
+                  spacing: 4,
+                  runSpacing: 4,
+                  children: fileUrls.map((item) {
+                    return ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: Image.network(
+                        item.toString(),
+                        width: cell,
+                        height: cell,
+                        fit: BoxFit.cover,
+                      ),
+                    );
+                  }).toList(),
+                );
+              },
+            )
+        ],
+      ),
+    );
+  }
+
+  /// 商品
+  Widget getGoodsItem() {
+    if ((news.eventList ?? []).isNotEmpty) {
+      final item = news.eventList![0];
+      String images = "";
+      String title = item.title ?? "";
+      String minPrice = item.minPriceYuan ?? "";
+      try {
+        images = Commons.getGoodsImg(item.fileJson)[0].toString();
+      } catch (e) {
+        // ignore: avoid_print
+        print(e);
+      }
+      return DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+              parameters: {"code": item.code ?? ""});
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: DSColors.color_F8),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  images,
+                  width: 64,
+                  height: 64,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          title,
+                          style:
+                              TextStyle(fontSize: 14, color: DSColors.black3),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 2),
+                    TagTypeGoods(
+                        goodsPay: item.typeCode,
+                        addressType: item.addressType,
+                        typeCode: item.product?.typeCode),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          "￥",
+                          style: TextStyle(
+                              fontSize: 10, color: DSColors.color_FFB74D),
+                        ),
+                        Text(
+                          minPrice,
+                          style: TextStyle(
+                              fontSize: 14, color: DSColors.color_FFB74D),
+                        )
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  ///
+  void loadImage(String url, Function loadBack) {
+    final Image image = Image.network(url);
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(ImageStreamListener(
+      (ImageInfo info, bool _) {
+        loadBack(info);
+      },
+    ));
   }
 
 /*
@@ -358,7 +766,7 @@ class MerchantNewsItem extends StatelessWidget {
             ),
             child: Obx(() {
               return CompanyNewsTool(
-                news: news,
+                newsInfo: news,
                 showLike: true,
                 like: isLike.value,
                 onCollectionBack: onCollectionBack,
@@ -820,7 +1228,7 @@ class GoodsNewsItem extends StatelessWidget {
                 ),
               ),
               child: CompanyNewsTool(
-                news: news,
+                newsInfo: news,
                 showLike: false,
                 onCollectionBack: onCollectionBack,
               ),
@@ -850,7 +1258,6 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     Get.find<CompanyController>()
@@ -1124,7 +1531,7 @@ class OtherNewsItem extends StatelessWidget {
         }
       });
 
-      return Container();
+      // return Container();
     }
 
     return Container(
@@ -1223,9 +1630,8 @@ class OtherNewsItem extends StatelessWidget {
           ),
           DSTouchable(
             onPress: () {
-              Get.find<CompanyController>().newsDetails = news;
-              Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails)!
-                  .then((dynamic value) {});
+              Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
+                  arguments: news.id);
             },
             child: Container(
               margin: const EdgeInsets.only(bottom: 12),
@@ -1244,9 +1650,8 @@ class OtherNewsItem extends StatelessWidget {
           if (fileUrls.length == 1)
             DSTouchable(
               onPress: () {
-                Get.find<CompanyController>().newsDetails = news;
-                Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails)!
-                    .then((dynamic value) {});
+                Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
+                    arguments: news.id);
               },
               child: Stack(
                 alignment: Alignment.center,
@@ -1287,7 +1692,7 @@ class OtherNewsItem extends StatelessWidget {
               border: Border(top: BorderSide(color: DSColors.color_E5)),
             ),
             child: CompanyNewsTool(
-              news: news,
+              newsInfo: news,
               showLike: false,
               onCollectionBack: onCollectionBack,
             ),
@@ -1315,16 +1720,17 @@ class CompanyNewsTool extends StatelessWidget {
   ///
   CompanyNewsTool({
     Key? key,
-    required this.news,
+    required CompanyNewsList newsInfo,
     required this.showLike,
     bool? like,
     required this.onCollectionBack,
   }) : super(key: key) {
     isLike(like ?? false);
+    news(newsInfo);
   }
 
   /// 动态
-  final CompanyNewsList news;
+  final news = CompanyNewsList().obs;
 
   /// 是否喜欢
   final isLike = false.obs;
@@ -1337,115 +1743,89 @@ class CompanyNewsTool extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            if (showLike)
-              DSTouchable(
-                onPress: likeAction,
-                child: Obx(() {
-                  return Row(
-                    children: [
-                      Icon(
-                        isLike.value ? Icons.star : Icons.star_border,
-                        size: 20,
-                        color: isLike.value
-                            ? DSColors.yellow_600
-                            : DSColors.black6,
-                      ),
-                      DSText(
-                        data: (news.likeCount ?? 0).toString(), //"200",
-                        style: TextStyle(color: DSColors.black6, fontSize: 12),
-                      ),
-                    ],
-                  );
-                }),
-              ),
-            if (showLike)
-              const SizedBox(
-                width: 60,
-              ),
-            DSTouchable(
+    return Obx(() {
+      return Row(
+        children: [
+          DSTouchable(
+              onPress: likeAction,
+              child: Row(
+                children: [
+                  Image.asset(
+                    "assets/images/merchant/icon_zan.png",
+                    width: 16,
+                  ),
+                  const SizedBox(width: 4),
+                  Text((news.value.likeCount ?? 0).toString(),
+                      style: TextStyle(fontSize: 12, color: DSColors.black6)),
+                ],
+              )),
+          const SizedBox(width: 24),
+          DSTouchable(
               onPress: share,
               child: Row(
                 children: [
-                  DSIcon(
-                    icon: Iconfont.iconShareBack,
-                    size: 20,
-                    color: DSColors.black6,
+                  Image.asset(
+                    "assets/images/merchant/icon_share.png",
+                    width: 16,
                   ),
-                  DSText(
-                    data: " 分享", //(news.shares ?? 0).toString(), //"200",
-                    style: TextStyle(color: DSColors.black6, fontSize: 12),
-                  ),
+                  const SizedBox(width: 4),
+                  Text((news.value.shares ?? 0).toString(),
+                      style: TextStyle(fontSize: 12, color: DSColors.black6)),
                 ],
-              ),
-            ),
-            const SizedBox(
-              width: 60,
-            ),
-            DSTouchable(
-              onPress: contact,
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.star_border,
-                    size: 20,
-                    color: DSColors.black6,
-                  ),
-                  DSText(
-                    data: "联系",
-                    style: TextStyle(color: DSColors.black6, fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        DSButtonTheme.merge(
-          data: const DSButtonThemeData(
-            buttonNormalTypeBackgroundColor: Colors.transparent,
-            buttonMediumSizePaddingVertical: 0,
-            buttonMediumSizePaddingHorizontal: 0,
-          ),
-          child: DSPopoverButton(
-            popoverBoxShadow: const [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 5.0,
-              )
-            ],
-            popoverBuilder: (context) {
-              return DSPopoverActions(
-                children: <Widget>[
-                  DSPopoverAction(
-                    text: '收藏商家',
-                    onPress: collectionMerchant,
-                  ),
-                  DSPopoverAction(
-                    text: '举报商家',
-                    onPress: reportMerchant,
-                  ),
-                ],
-              );
-            },
-            child: Icon(
-              Icons.more_horiz,
-              size: 20,
-              color: DSColors.black6,
+              )),
+          Expanded(child: Container()),
+          DSTouchable(
+            onPress: contact,
+            child: Image.asset(
+              "assets/images/merchant/icon_merchant_news_cantact.png",
+              width: 16,
             ),
           ),
-        )
-      ],
-    );
+          const SizedBox(
+            width: 24,
+          ),
+          DSButtonTheme.merge(
+            data: const DSButtonThemeData(
+              buttonNormalTypeBackgroundColor: Colors.transparent,
+              buttonMediumSizePaddingVertical: 0,
+              buttonMediumSizePaddingHorizontal: 0,
+            ),
+            child: DSPopoverButton(
+              popoverBoxShadow: const [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 5.0,
+                )
+              ],
+              popoverBuilder: (context) {
+                return DSPopoverActions(
+                  children: <Widget>[
+                    DSPopoverAction(
+                      text: '收藏商家',
+                      onPress: collectionMerchant,
+                    ),
+                    DSPopoverAction(
+                      text: '举报商家',
+                      onPress: reportMerchant,
+                    ),
+                  ],
+                );
+              },
+              child: Image.asset(
+                "assets/images/merchant/icon_more_point.png",
+                width: 16,
+              ),
+            ),
+          )
+        ],
+      );
+    });
   }
 
   /// 收藏商家
   void collectionMerchant() {
     Get.find<CompanyController>()
-        .collectionNews(newId: news.merchant?.id ?? "", collection: true)
+        .collectionNews(newId: news.value.merchant?.id ?? "", collection: true)
         .then((value) {
       if (value) {
         DSToast.show(text: "已收藏");
@@ -1460,19 +1840,23 @@ class CompanyNewsTool extends StatelessWidget {
   void reportMerchant() {}
 
   /// 喜欢
-  void likeAction() {
-    Get.find<CompanyController>()
-        .collectionNews(newId: news.id ?? "", collection: !isLike.value)
-        .then((value) {
-      if (value) {
-        isLike(!isLike.value);
-        if (isLike.value) {
-          DSToast.show(text: "已收藏");
-        } else {
-          DSToast.show(text: "已取消收藏");
-        }
+  void likeAction() async {
+    final temp = await Get.find<CompanyController>()
+        .collectionNews(newId: news.value.id ?? "", collection: !isLike.value);
+
+    if (temp) {
+      final value = await Get.find<CompanyController>()
+          .getNewsInfo(id: news.value.id ?? "");
+
+      news(value);
+
+      isLike(!isLike.value);
+      if (isLike.value) {
+        DSToast.show(text: "已收藏");
+      } else {
+        DSToast.show(text: "已取消收藏");
       }
-    });
+    }
   }
 
   /// 分享

@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
@@ -11,7 +12,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -83,7 +86,14 @@ mixin CompanyService {
           if (_companyGoodsType.isDataValid) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+
+            int count = 0;
+            for (var temp in _resultData.companyGoodsType!.typeList) {
+              count += temp.count ?? 0;
+            }
+
             all.name = "全部商品";
+            all.count = count;
             _resultData.companyGoodsType!.typeList.insert(0, all);
           }
 
@@ -375,15 +385,15 @@ mixin CompanyService {
   Future<CompanyGoods> getCompanyGoods(String merchantCode, int page,
       {String? typeCode}) async {
     CompanyGoods _goods = CompanyGoods();
-    var prame = <String, dynamic>{
-      'merchantCode': merchantCode,
+    var parame = <String, dynamic>{
+      'storeCode': merchantCode,
       'page': page,
       'categoryCode': typeCode
     };
-    prame.removeWhere((key, dynamic value) => value == null);
+    parame.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyGoods>(
-          path: MerchantApi.storeHomePage, query: prame);
+          path: MerchantApi.storeHomePage, query: parame);
       if (_result.isDataValid) {
         _goods = _result.data!;
       }
@@ -426,7 +436,7 @@ mixin CompanyService {
     queryParameters.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<CompanyNews>(
-        path: MerchantApi.merchantStatus,
+        path: MerchantApi.newsList,
         query: queryParameters,
       );
       if (_result.isDataValid) {
@@ -520,7 +530,8 @@ mixin CompanyService {
   Future<CompanyNewsList?> getNewsInfo({required String id}) async {
     try {
       final _result = await ApiClient().getResult<CompanyNewsList>(
-          path: MerchantApi.newInfo, query: <String, String>{'newsId': id});
+          path: MerchantApi.newInfo,
+          query: <String, dynamic>{'newsId': id, 'setMerchant': true});
       if (_result.result && _result.data != null) {
         return _result.data!;
       }
@@ -660,7 +671,7 @@ mixin CompanyService {
   Future<bool> signInCheckStatus({required String merchantCode}) async {
     if (_userController.userInfo.code != null) {
       var parameter = {
-        'merchantCode': merchantCode,
+        'storeCode': merchantCode,
         'userCode': _userController.userInfo.code!
       };
       try {
@@ -696,7 +707,7 @@ mixin CompanyService {
         final _result = await ApiClient().getResult<dynamic>(
             path: MerchantApi.signIn,
             query: <String, String>{
-              'merchantCode': merchantCode,
+              'storeCode': merchantCode,
               'userCode': _userController.userInfo.code!
             });
         return _result;
@@ -765,7 +776,7 @@ mixin CompanyService {
       String url = "";
 
       final data = <String, String>{
-        'key': "2386c02744785fd630236d114a53829c",
+        'key': AppConfig.aMapWebKey,
         "keywords": key,
         "types": type ?? "",
         "offset": (limit ?? 5).toString(),
@@ -799,5 +810,58 @@ mixin CompanyService {
       Logger().debug("getEstateList", error: e);
     }
     return [];
+  }
+
+  /// 获取合伙人动态
+  /// msh 2021/11/06 15:23
+  ///
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 企业code
+  /// * [limit] 类型: [String], 每页显示
+  /// * [index] 类型: [int], 页码
+  /// 结果：
+  ///
+  /// * [CompanyPartnerNewsEntity] - 如果为null则返回空的实体
+
+  Future<CompanyPartnerNewsEntity> getMerchantPartnerNewsService({
+    required String merchantCode,
+    required int page,
+    int? limit,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<CompanyPartnerNewsEntity>(
+          path: MerchantApi.merchantPartnerNews,
+          query: <String, String>{
+            "merchantCode": merchantCode,
+            "index": page.toString(),
+            "limit": (limit ?? 20).toString(),
+            "setMerchant": "true",
+          });
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug('signInCheckStatus', error: e);
+    }
+
+    return CompanyPartnerNewsEntity();
+  }
+
+  /// 根据支付Code获取 企业信息
+  Future<MerchantInfoMerchant> getMerchantByPayCodeService(
+      {required String payCode}) async {
+    try {
+      final result = await ApiClient().getResult<MerchantInfoMerchant>(
+          path: MerchantApi.merchantByPayCode,
+          query: <String, String>{"payCode": payCode});
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantByPayCodeService", error: e);
+    }
+
+    return MerchantInfoMerchant();
   }
 }

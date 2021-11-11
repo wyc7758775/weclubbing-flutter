@@ -43,10 +43,10 @@ class _MyProfitState extends State<MyProfit> {
   @override
   void initState() {
     super.initState();
+  }
 
-    Future.delayed(Duration.zero, () {
-      refresh();
-    });
+  Future<bool> preventExit() async {
+    return false;
   }
 
   @override
@@ -54,7 +54,10 @@ class _MyProfitState extends State<MyProfit> {
     return PageWidget(
       titleLabel: "我的收益",
       body: DSLoader(
-        request: controller.getMyProfitData,
+        request: () async {
+          await refresh();
+          return const DSLoaderEvent.done();
+        },
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: Column(
@@ -66,20 +69,6 @@ class _MyProfitState extends State<MyProfit> {
           );
         },
       ),
-      /*
-      body: EasyRefresh(
-        onRefresh: refresh,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              getPanel(),
-              getAction(),
-            ],
-          ),
-        ),
-      ),
-
-       */
     );
   }
 
@@ -125,31 +114,38 @@ class _MyProfitState extends State<MyProfit> {
                       decoration: BoxDecoration(
                         border: Border(
                             bottom: BorderSide(
-                                color: DSColors.white.withOpacity(0.5))),
+                                color: DSColors.white.withOpacity(0.1))),
                       ),
                       child: DSTouchable(
                         onPress: toMoneyHelp,
                         child: Row(
                           children: [
                             Expanded(
-                              child: DSText(
-                                data: "可提现金额(元)",
+                              child: Text(
+                                "可提现金额(元)",
                                 style: TextStyle(
-                                    color: DSColors.white, fontSize: 12),
+                                    color: DSColors.white, fontSize: 13),
                               ),
                             ),
-                            Icon(
-                              Icons.help_outline,
-                              color: DSColors.white,
-                              size: 14,
-                            ),
-                            const SizedBox(
-                              width: 8,
-                            ),
-                            DSText(
-                              data: "金额问题",
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.white),
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 1),
+                                  child: Icon(
+                                    Icons.help_outline,
+                                    color: DSColors.white,
+                                    size: 16,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 2,
+                                ),
+                                Text(
+                                  "金额问题",
+                                  style: TextStyle(
+                                      fontSize: 12, color: DSColors.white),
+                                )
+                              ],
                             )
                           ],
                         ),
@@ -162,8 +158,8 @@ class _MyProfitState extends State<MyProfit> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Obx(() => DSText(
-                              data: Util.getPriceInFen2yuan(controller
+                        Obx(() => Text(
+                              Util.getPriceInFen2yuan(controller
                                   .settlementEntity.waiting
                                   .toString()),
                               style: TextStyle(
@@ -171,9 +167,7 @@ class _MyProfitState extends State<MyProfit> {
                                 fontSize: 32,
                               ),
                             )),
-                        const SizedBox(
-                          height: 12,
-                        ),
+                        const SizedBox(height: 12),
                         Row(
                           children: [
                             Expanded(
@@ -230,7 +224,9 @@ class _MyProfitState extends State<MyProfit> {
                         decoration: BoxDecoration(
                             border: index != 2
                                 ? Border(
-                                    right: BorderSide(color: DSColors.color_E5))
+                                    right: BorderSide(
+                                        width: 0.5,
+                                        color: DSColors.borderColor))
                                 : null),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -298,7 +294,7 @@ class _MyProfitState extends State<MyProfit> {
     ];
     return Container(
       color: DSColors.white,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      padding: const EdgeInsets.only(left: 12),
       child: Column(
         children: titles.asMap().keys.map((index) {
           return DSTouchable(
@@ -306,18 +302,20 @@ class _MyProfitState extends State<MyProfit> {
               actions(index);
             },
             child: Container(
-              height: 45,
+              padding: const EdgeInsets.only(right: 12),
+              height: 48,
               decoration: BoxDecoration(
                 border: index != titles.length - 1
-                    ? Border(bottom: BorderSide(color: DSColors.color_EE))
+                    ? Border(
+                        bottom:
+                            BorderSide(width: 0.5, color: DSColors.borderColor))
                     : null,
               ),
               child: Row(
                 children: [
                   Image.asset(
                     icons[index],
-                    width: 22,
-                    height: 22,
+                    width: 20,
                   ),
                   const SizedBox(
                     width: 8,
@@ -325,7 +323,7 @@ class _MyProfitState extends State<MyProfit> {
                   Expanded(
                       child: Text(
                     titles[index],
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                    style: TextStyle(color: DSColors.black, fontSize: 15),
                   )),
                   if (index == 2)
                     Container(
@@ -339,14 +337,14 @@ class _MyProfitState extends State<MyProfit> {
                       child: Obx(() {
                         return Text(
                           controller.userIdState.value.status == null
-                              ? "未认证"
+                              ? "无状态"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
-                                          : "未认证",
+                                          : "无状态",
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         );
@@ -376,7 +374,7 @@ class _MyProfitState extends State<MyProfit> {
       /// 跳转未到账
       Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrival, arguments: 1);
     } else if (index == 2) {
-      /// 身份认证
+      /// 银行卡列表
       Get.toNamed<dynamic>(UserPageKeys.bankCardList);
     }
   }

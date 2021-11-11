@@ -177,6 +177,38 @@ class BankCardController extends GetxController with ProfitService {
     return result;
   }
 
+  /// 编辑对公银行卡
+  Future<bool> editMerchantBankCard({
+    required String merchantName,
+    required String bankCard,
+    required String phone,
+    required String bankCode,
+    String? id,
+  }) async {
+    late bool result;
+    if (id == null) {
+      /// 添加
+      result = await addMerchantBankCardService(
+          merchantName: merchantName,
+          bankCard: bankCard,
+          phone: phone,
+          bankCode: bankCode);
+    } else {
+      /// 编辑
+      result = await addMerchantBankCardService(
+          merchantName: merchantName,
+          bankCard: bankCard,
+          phone: phone,
+          bankCode: bankCode,
+          id: id);
+    }
+
+    if (result) {
+      DSToast.show(text: "操作成功");
+    }
+    return result;
+  }
+
   /// 判断是否有密码
   Future<bool> hadPassword() async {
     final bool result = await personalHavePin();
@@ -199,5 +231,10 @@ class BankCardController extends GetxController with ProfitService {
      */
     final bool result = await personalCheckPin(Util.md5(password) ?? "");
     return result;
+  }
+
+  /// 扫描银行卡
+  Future<Map<dynamic, dynamic>> getScanBankcard({required String url}) async {
+    return await scanBankcard(url: url);
   }
 }

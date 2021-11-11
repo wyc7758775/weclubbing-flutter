@@ -87,31 +87,31 @@ class RealNameACPage extends GetView<dynamic> {
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-    if (model != null &&
-        (model is PersonalAcEntity) &&
-        (model as PersonalAcEntity) != null) {
-      _realNameACController.imageUrlZ(
-          "https://img1.baidu.com/it/u=4233525975,1489151226&fm=26&fmt=auto");
-      _realNameACController.imageUrlF(
-          "https://img1.baidu.com/it/u=2400892058,1494982090&fm=26&fmt=auto");
-      _realNameACController.name((model as PersonalAcEntity).name != null
-          ? (model as PersonalAcEntity).name.toString()
-          : "");
-
-      _realNameACController.cardNumber((model as PersonalAcEntity).url != null
-          ? (model as PersonalAcEntity).url.toString()
-          : "");
-
-      if ((model as PersonalAcEntity).operatorTime != null) {
-        ///时间戳转时间
-        DateTime createTime = DateTime.fromMillisecondsSinceEpoch(
-            int.parse((model as PersonalAcEntity).operatorTime.toString()));
-
-        ///该操作调用库转为12时制时间；2020-03-09 12:55:50.000
-        String time = createTime.toLocal().toString().substring(0, 10);
-        _realNameACController.cardOperatorTime(time);
-      }
-    }
+    // if (model != null &&
+    //     (model is PersonalAcEntity) &&
+    //     (model as PersonalAcEntity) != null) {
+    //   _realNameACController.imageUrlZ(
+    //       "https://img1.baidu.com/it/u=4233525975,1489151226&fm=26&fmt=auto");
+    //   _realNameACController.imageUrlF(
+    //       "https://img1.baidu.com/it/u=2400892058,1494982090&fm=26&fmt=auto");
+    //   _realNameACController.name((model as PersonalAcEntity).name != null
+    //       ? (model as PersonalAcEntity).name.toString()
+    //       : "");
+    //
+    //   _realNameACController.cardNumber((model as PersonalAcEntity).url != null
+    //       ? (model as PersonalAcEntity).url.toString()
+    //       : "");
+    //
+    //   if ((model as PersonalAcEntity).operatorTime != null) {
+    //     ///时间戳转时间
+    //     DateTime createTime = DateTime.fromMillisecondsSinceEpoch(
+    //         int.parse((model as PersonalAcEntity).operatorTime.toString()));
+    //
+    //     ///该操作调用库转为12时制时间；2020-03-09 12:55:50.000
+    //     String time = createTime.toLocal().toString().substring(0, 10);
+    //     _realNameACController.cardOperatorTime(time);
+    //   }
+    // }
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -272,11 +272,20 @@ class RealNameACPage extends GetView<dynamic> {
                                       SizedBox(
                                         height: 10,
                                       ),
-                                      Text(list[index].toString(),
-                                          style: const TextStyle(
-                                            color: Colors.black, //设置字体颜色
-                                            fontSize: 14, //设置字体大小
-                                          )),
+                                      Row(
+                                        children: [Text(list[index].toString(),
+                                            style: const TextStyle(
+                                              color: Color(0xff27292B), //设置字体颜色
+                                              fontSize: 14, //设置字体大小
+                                            )),
+                                          Text((model as PersonalAcEntity).status==1?"  审核中":(model as PersonalAcEntity).status==0?"  点击查看被拒原因":"",
+                                              style: const TextStyle(
+                                                color: Color(0xffff3b30), //设置字体颜色
+                                                fontSize: 12, //设置字体大小
+                                              )),
+                                        ]
+                                      ),
+
                                       SizedBox(
                                         height: 10,
                                       ),
@@ -284,7 +293,11 @@ class RealNameACPage extends GetView<dynamic> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          sfz(context, "拍摄/上传身份证国徽面", 0),
+                                          sfz(
+                                              context,
+                                              "拍摄/上传身份证"
+                                              "国徽面",
+                                              0),
                                           sfz(context, "拍摄/上传身份证人像面", 1)
                                         ],
                                       )
@@ -307,7 +320,7 @@ class RealNameACPage extends GetView<dynamic> {
                                             width: 90,
                                             child: Text(list[index].toString(),
                                                 style: const TextStyle(
-                                                  color: Colors.black, //设置字体颜色
+                                                  color: Color(0xff27292b), //设置字体颜色
                                                   fontSize: 14, //设置字体大小
                                                 )),
                                           ),
@@ -362,7 +375,7 @@ class RealNameACPage extends GetView<dynamic> {
                                                   textAlign: TextAlign.right,
                                                   style: const TextStyle(
                                                     color:
-                                                        Colors.black, //设置字体颜色
+                                                        Color(0xff27292b), //设置字体颜色
                                                     fontSize: 14, //设置字体大小
                                                   ),
                                                   obscureText: false,
@@ -426,9 +439,9 @@ class RealNameACPage extends GetView<dynamic> {
               ),
               Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: Color(0xFFFF0000), width: 0.5),
+                    border: Border.all(color: Color(0xFFf0f0f0), width: 0.5),
                     // 边色与边宽度
-                    color: Color(0xFF9E9E9E),
+                    color: Color(0xFFffffff),
                     // 底色
 // borderRadius: new BorderRadius.circular((20.0)), // 圆角度
                     borderRadius: const BorderRadius.vertical(

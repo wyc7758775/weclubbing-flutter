@@ -1,31 +1,28 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/controller/real_name_ac_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/setting/bindings/real_name_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
-@GetXRouteGetPage(
-  name: UserPageKeys.promoter,
-  binding: RealnameACBinding,
-)
+@GetXRouteGetPage(name: UserPageKeys.promoter)
 
 ///
 class BecomePromoter extends StatelessWidget {
   ///
-  /// 控制器
-  final _realNameACController = Get.find<RealNameACController>();
+  final controller = Get.put(PormoterController());
 
-  BecomePromoter({Key? key}) : super(key: key);
+  ///我的姓名的控制器
+  TextEditingController nameController = TextEditingController();
+
+  ///邀请码的控制器
+  TextEditingController passController = TextEditingController();
 
   ///
   // const CorporateRanKings({Key? key}) : super(key: key);
@@ -41,282 +38,118 @@ class BecomePromoter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      titleLabel: "身份认证",
+      titleLabel: "投诉",
       body: SingleChildScrollView(
-        child: Column(children: [
-          Column(
+        child: SizedBox(
+          height: MediaQuery.of(context).size.height,
+          child: Column(
             children: [
-              Center(
+              text(title: "投诉原因"),
+              Container(
+                height: 175,
+                margin: const EdgeInsets.fromLTRB(8, 8, 8, 20),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.black26, width: 1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: TextField(
+                  controller: passController,
+                  maxLength: 200,
+                  maxLines: 7,
+                  decoration: const InputDecoration(
+                      contentPadding:
+                          EdgeInsets.only(left: 8, top: 8, right: 8),
+                      border: InputBorder.none,
+                      hintText: "请填写投诉原因",
+                      hintStyle: TextStyle(
+                        color: Colors.black26,
+                        fontSize: 14,
+                      )),
+                ),
+              ),
+              text(title: "图片证据"),
+              Padding(
+                padding: const EdgeInsets.only(left: 12, top: 18),
+                child: DSFilePicker(
+                  fileType: FileType.image,
+                  cellWidth: 110,
+                  max: 6,
+                  pickerType: PickerType.all,
+                  fileList: controller.albumUrlList,
+                  callBack: (value) {
+                    controller.albumUrlUploadList = value;
+                    for (var temp in value) {
+                      if (temp.url != null) {
+                        controller.albumUrlList.add(temp.url ?? "");
+                      }
+                    }
+
+                    // _editCardController.albumUrlList = value;
+                    // print('print 19:45: ${value}');
+                  },
+                ),
+              ),
+              SafeArea(
+                bottom: true,
                 child: Container(
-                  margin: EdgeInsets.only(top: 22),
-                  child: Text(
-                    "您正在提交和xxx相关协议的质料",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  //margin: const EdgeInsets.only(bottom: 30),
+                  height: 45,
+                  width: 350,
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.all(Radius.circular(25)),
+                    color: Color.fromARGB(255, 47, 109, 255),
+                  ),
+                  child: TextButton(
+                    onPressed: () async {
+                      var a = <String>[];
+                      for (var temp in controller.albumUrlUploadList) {
+                        if (temp.url != 0) {
+                          a.add(temp.url ?? "");
+                        }
+                      }
+                      var b = <String, String>{
+                        "complaintAttachment": json.encode(a),
+                      };
+                      final result = await controller.comPlaint(
+                          dataId: "1",
+                          complaintContent: passController.text,
+                          complaintAttachment:
+                              b["complaintAttachment"].toString());
+                      if (result?.result ?? false) {
+                        passController.text = "";
+                        controller.albumUrlList.clear();
+                      }
+                    },
+                    child: const Text(
+                      "提交",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          Container(
-            margin: EdgeInsets.only(top: 16),
-            decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
-                color: Colors.white),
-            height: 208,
-            width: 351,
-            child: Column(
-              children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  height: 20,
-                  //  color: Colors.black26,
-                  child: Row(
-                    children: [
-                      Container(
-                          margin: const EdgeInsets.only(left: 12),
-                          // color: Colors.amberAccent,
-                          height: 20,
-                          width: 63,
-                          child: const DSText(
-                            data: "*姓名",
-                            //style: TextStyle(color: Colors.red),
-                          )),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(17, 0, 0, 0),
-                        //   color: Colors.amberAccent,
-                        height: 20,
-                        width: 255,
-                        child: const TextField(
-                          // controller: nameController,
-                          decoration: InputDecoration(
-                              contentPadding: EdgeInsets.only(bottom: 11.5),
-                              border: InputBorder.none,
-                              hintText: "请输入姓名",
-                              hintStyle: TextStyle(
-                                color: Colors.black26,
-                                fontSize: 14,
-                              )),
-                        ),
-                      )
-                    ],
-                  ),
-                ), //输入姓名
-                Container(
-                  margin: EdgeInsets.only(top: 15),
-                  width: 327,
-                  height: 1,
-                  color: Colors.black26,
-                ), //分割线
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  height: 20,
-                  //  color: Colors.black26,
-                  child: Row(
-                    children: [
-                      Container(
-                          margin: const EdgeInsets.only(left: 12),
-                          // color: Colors.amberAccent,
-                          height: 20,
-                          width: 63,
-                          child: const DSText(
-                            data: "邀请码",
-                            //style: TextStyle(color: Colors.red),
-                          )),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(17, 0, 0, 0),
-                        //   color: Colors.amberAccent,
-                        height: 20,
-                        width: 255,
-                        child: const TextField(
-                          // controller: nameController,
-                          decoration: InputDecoration(
-                              contentPadding: EdgeInsets.only(bottom: 11.5),
-                              border: InputBorder.none,
-                              hintText: "请填写邀请码",
-                              hintStyle: TextStyle(
-                                color: Colors.black26,
-                                fontSize: 14,
-                              )),
-                        ),
-                      )
-                    ],
-                  ),
-                ), //输入邀请码
-                Container(
-                  margin: EdgeInsets.only(top: 15),
-                  width: 327,
-                  height: 1,
-                  color: Colors.black26,
-                ), //分割线
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  height: 20,
-                  //  color: Colors.black26,
-                  child: Row(
-                    children: [
-                      Container(
-                          margin: const EdgeInsets.only(left: 12),
-                          // color: Colors.amberAccent,
-                          height: 20,
-                          width: 63,
-                          child: const DSText(
-                            data: "*身份证号",
-                            //style: TextStyle(color: Colors.red),
-                          )),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(17, 0, 0, 0),
-                        //   color: Colors.amberAccent,
-                        height: 20,
-                        width: 255,
-                        child: const TextField(
-                          // controller: nameController,
-                          decoration: InputDecoration(
-                              contentPadding: EdgeInsets.only(bottom: 11.5),
-                              border: InputBorder.none,
-                              hintText: "请输入身份证",
-                              hintStyle: TextStyle(
-                                color: Colors.black26,
-                                fontSize: 14,
-                              )),
-                        ),
-                      )
-                    ],
-                  ),
-                ), //输入身份证
-                Container(
-                  margin: EdgeInsets.only(top: 15),
-                  width: 327,
-                  height: 1,
-                  color: Colors.black26,
-                ), //分割线
-                Container(
-                  margin: const EdgeInsets.only(top: 16),
-                  height: 20,
-                  //  color: Colors.black26,
-                  child: Row(
-                    children: [
-                      Container(
-                          margin: const EdgeInsets.only(left: 12),
-                          // color: Colors.amberAccent,
-                          height: 20,
-                          width: 63,
-                          child: const DSText(
-                            data: "*联系方式",
-                            //style: TextStyle(color: Colors.red),
-                          )),
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(17, 0, 0, 0),
-                        //   color: Colors.amberAccent,
-                        height: 20,
-                        width: 255,
-                        child: const TextField(
-                          // controller: nameController,
-                          decoration: InputDecoration(
-                              contentPadding: EdgeInsets.only(bottom: 11.5),
-                              border: InputBorder.none,
-                              hintText: "请输入联系方式",
-                              hintStyle: TextStyle(
-                                color: Colors.black26,
-                                fontSize: 14,
-                              )),
-                        ),
-                      )
-                    ],
-                  ),
-                ), //输入联系方式
-              ],
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.only(top: 12),
-            decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
-                color: Colors.white),
-            height: 390,
-            width: 351,
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(12, 16, 0, 0),
-                      child: const DSText(
-                        data: "身份证反面（人像面）",
-                        style: TextStyle(fontSize: 14),
-                      ),
-                    ),
-                  ],
-                ),
-                sfz(1),
-                Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(12, 16, 0, 0),
-                      child: const DSText(
-                        data: "身份证正面（国徽面）",
-                        style: TextStyle(fontSize: 14),
-                      ),
-                    ),
-                  ],
-                ),
-                sfz(0),
-              ],
-            ),
-          ),
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
-              color: Color.fromARGB(
-                255,
-                46,
-                109,
-                255,
-              ),
-            ),
-            margin: const EdgeInsets.only(top: 16),
-            height: 44,
-            width: 343,
-            child: const Center(
-                child: DSText(
-              data: "下一步",
-              style: TextStyle(color: Colors.white, fontSize: 16),
-            )),
-          ),
-        ]),
+        ),
       ),
     );
   }
 
-  Widget sfz(int index) {
+  ///
+  Widget text({required String title}) {
     return Container(
-        width: 221,
-        height: 135,
-        margin: EdgeInsets.only(top: 12),
-        decoration: const BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
-            color: Color.fromRGBO(248, 248, 248, 1)),
-        child: Obx(() {
-          return index == 0
-              ? ((_realNameACController.imageF.value != null &&
-                      _realNameACController.imageF.value.id != "0")
-                  ? Image(
-                      image: AssetEntityImageProvider(
-                          _realNameACController.imageF.value,
-                          isOriginal: false),
-                      fit: BoxFit.contain)
-                  : DSImage.asset(
-                      'assets/images/icon_back@2x.png',
-                    ))
-              : ((_realNameACController.imageZ.value != null &&
-                      _realNameACController.imageZ.value.id != "0")
-                  ? Image(
-                      image: AssetEntityImageProvider(
-                          _realNameACController.imageZ.value,
-                          isOriginal: false),
-                      fit: BoxFit.contain)
-                  : DSImage.asset(
-                      'assets/images/icon_positive@2x.png',
-                    ));
-        }));
+      margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      child: Row(
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 16),
+          ),
+        ],
+      ),
+    );
   }
 }

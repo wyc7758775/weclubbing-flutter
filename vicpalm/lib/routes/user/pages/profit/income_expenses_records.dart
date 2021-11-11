@@ -2,10 +2,13 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/profit/settlement_widthdrawal_details.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -232,7 +235,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     );
                   }),
                   Icon(
-                    Icons.arrow_drop_up,
+                    Icons.keyboard_arrow_up,
                     size: 20,
                     color: DSColors.primaryColor,
                   ),
@@ -263,7 +266,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                     );
                   }),
                   Icon(
-                    Icons.arrow_drop_down,
+                    Icons.keyboard_arrow_down,
                     size: 20,
                     color: DSColors.black3,
                   ),
@@ -340,51 +343,50 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           Container(
             margin: const EdgeInsets.only(right: 12),
             child: Obx(() {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DSTouchable(
-                    onPress: () {
-                      final DateTime? maxDate = endTime.value.isEmpty
-                          ? null
-                          : DateTime.parse(endTime.value)
-                              .add(const Duration(days: 1));
-                      DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          maxDate: maxDate?.add(const Duration(
-                              hours: 23, minutes: 59, seconds: 59)),
-                          onConfirm: (value) {
-                            startTime(value.format(format: "yyyy-MM-dd"));
-                            // getData(isRefresh: true);
-                            listController.callRefresh();
-                          });
-                    },
-                    child: DSText(
-                      data: startTime.value.isEmpty ? "起始日期" : startTime.value,
+              return DSTouchable(
+                onPress: () {
+                  DSDatetimePicker.show(
+                      type: DSDatetimePickerType.date,
+                      maxDate: DateTime.now().add(const Duration(
+                        hours: 23,
+                      )),
+                      defaultDate: startTime.value.isEmpty
+                          ? DateTime.now().add(const Duration(
+                              days: -1,
+                            ))
+                          : DateTime.parse(startTime.value),
+                      onConfirm: (value) {
+                        final start = value.format(format: "yyyy-MM-dd");
+
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            minDate: DateTime.parse(start),
+                            defaultDate: DateTime.parse(start)
+                                .add(const Duration(days: 1)),
+                            onConfirm: (value) {
+                              final end = value.format(format: "yyyy-MM-dd");
+
+                              startTime(start);
+                              endTime(end);
+
+                              listController.callRefresh();
+                            });
+                      });
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      startTime.value.isEmpty ? "起始日期" : startTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
-                  ),
-                  DSTouchable(
-                    onPress: () {
-                      final DateTime? minDate = startTime.value.isEmpty
-                          ? null
-                          : DateTime.parse(startTime.value);
-                      DSDatetimePicker.show(
-                          type: DSDatetimePickerType.date,
-                          minDate: minDate,
-                          onConfirm: (value) {
-                            endTime(value.format(format: "yyyy-MM-dd"));
-                            // getData(isRefresh: true);
-                            listController.callRefresh();
-                          });
-                    },
-                    child: DSText(
-                      data: endTime.value.isEmpty ? "结束日期" : endTime.value,
+                    Text(
+                      endTime.value.isEmpty ? "结束日期" : endTime.value,
                       style: TextStyle(color: DSColors.black3, fontSize: 11),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               );
             }),
           ),
@@ -395,9 +397,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           ),
           Expanded(
             child: Obx(() {
-              return DSText(
-                data:
-                    "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
+              return Text(
+                "收入￥${Util.getPriceInFen2yuan(totalIncome.toString())}   支出￥${Util.getPriceInFen2yuan(totalExpend.toString())}",
                 style: TextStyle(fontSize: 12, color: DSColors.black6),
                 textAlign: TextAlign.end,
               );
@@ -448,46 +449,65 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           dataList.addAll(result.xList ?? []);
 
           return DSListRequestNetworkResult<UnExamineInfoList>(
-            noMore: true, //dataList.length >= (result.count ?? 0),
+            noMore: dataList.length >= (result.count ?? 0),
             data: dataList, //dataList,
           );
         },
         itemBuilder: (UnExamineInfoList? item, int index) {
-          final item = dataList[index];
-          final temp = Commons.getGoodsImg(item.picture);
-          final image = temp.isNotEmpty ? temp[0].toString() : "";
+          // final item = dataList[index];
+          String image = "";
+          if ((item?.picture ?? "").toString().startsWith("http")) {
+            image = item!.picture!;
+          } else {
+            final temp = Commons.getGoodsImg(item!.picture);
+            image = temp.isNotEmpty ? temp[0].toString() : "";
+          }
           return DSTouchable(
             onPress: () {
-              toDetails();
+              toDetails(item);
             },
             child: Container(
               padding: const EdgeInsets.only(top: 12),
               margin: const EdgeInsets.symmetric(horizontal: 12),
-              color: DSColors.white,
+              decoration: BoxDecoration(
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor)),
+                color: DSColors.white,
+              ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  image.isEmpty
-                      ? Image.asset(
-                          "assets/images/wallet/wallet_gift.png",
-                          width: 30,
-                          height: 30,
-                          fit: BoxFit.cover,
-                        )
-                      : DSImage.network(
-                          image,
-                          width: 38,
-                          height: 38,
-                          fit: BoxFit.cover,
-                        ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: DSColors.color_F8,
+                      ),
+                      child: Center(
+                        child: image.isEmpty
+                            ? Image.asset(
+                                "assets/images/wallet/wallet_gift.png",
+                                width: 30,
+                                height: 30,
+                                fit: BoxFit.cover,
+                              )
+                            : DSImage.network(
+                                image,
+                                width: 38,
+                                height: 38,
+                                fit: BoxFit.cover,
+                              ),
+                      ),
+                    ),
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Container(
                       padding: const EdgeInsets.only(bottom: 11),
-                      decoration: BoxDecoration(
-                        border: Border(
-                            bottom: BorderSide(color: DSColors.color_EE)),
-                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -503,14 +523,15 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              DSText(
-                                data: "￥${item.amountYuan}",
+                              Text(
+                                "${item.type == "type_pay" ? "-" : ""}￥${item.amountYuan}",
                                 style: TextStyle(
                                     fontSize: 14, color: DSColors.color_FF3B30),
                               )
                             ],
                           ),
                           Container(
+                            margin: const EdgeInsets.only(top: 2),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 1),
                             decoration: BoxDecoration(
@@ -522,27 +543,30 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                                   color: DSColors.black6, fontSize: 12),
                             ),
                           ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  DateTime.fromMicrosecondsSinceEpoch(
-                                          item.createdTime ?? 0)
-                                      .format(format: "yyyy-MM-dd HH:mm:ss"),
-                                  style: TextStyle(
-                                      color: DSColors.black9, fontSize: 12),
+                          Container(
+                            margin: const EdgeInsets.only(top: 4),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    DateTime.fromMicrosecondsSinceEpoch(
+                                            item.createdTime ?? 0)
+                                        .format(format: "yyyy-MM-dd HH:mm:ss"),
+                                    style: TextStyle(
+                                        color: DSColors.black9, fontSize: 12),
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                item.statusName ?? "",
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color:
-                                        (item.status == 4 || item.status == 2)
-                                            ? DSColors.black6
-                                            : DSColors.color_FF3B30),
-                              )
-                            ],
+                                Text(
+                                  item.statusName ?? "",
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color:
+                                          (item.status == 4 || item.status == 2)
+                                              ? DSColors.black6
+                                              : DSColors.color_FF3B30),
+                                )
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -666,7 +690,250 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
    */
 
   /// 详情
-  void toDetails() {
-    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
+  Future<void> toDetails(UnExamineInfoList item) async {
+    /*
+    final data = {
+      "appTitle": "全部交易详情",
+      "image": image.isEmpty
+          ? "assets/images/wallet/wallet_yinhangka.png"
+          : image.isEmpty,
+      "title": "",
+      "money": item.amountYuan,
+      "subTitle": SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? ""),
+      "data": [
+        {"key": "商品名称", "value": item.title},
+        {"key": "当前状态", "value": "交易成功"},
+        {"key": "交易类型", "value": "提现"},
+        {
+          "key": "提现日期",
+          "value": DateTime.fromMicrosecondsSinceEpoch(item.createdTime ?? 0)
+              .format(format: "yyyy-MM-dd HH:mm:ss")
+        },
+        {"key": "交易单号", "value": item.code},
+        {"key": "备注", "value": item.statusName},
+      ]
+    };
+
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
+
+     */
+
+    String image = "";
+    if ((item.picture ?? "").toString().startsWith("http")) {
+      image = item.picture!;
+    } else {
+      final temp = Commons.getGoodsImg(item.picture);
+      image = temp.isNotEmpty ? temp[0].toString() : "";
+    }
+    final data = <String, dynamic>{};
+    List<Map<String, String>> keyValues = <Map<String, String>>[];
+    data["appTitle"] = "全部交易详情";
+    data["image"] =
+        image.isEmpty ? "assets/images/wallet/wallet_gift.png" : image;
+    data["money"] =
+        "${item.type == "type_pay" ? "-" : ""}￥${item.amountYuan ?? ""}";
+
+    final typeRow = {
+      "key": "交易类型",
+      "value": SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? "")
+    };
+    final dayRow = {
+      "key": item.type != "type_income" ? "支付时间" : "收入时间",
+      "value": DateTime.fromMillisecondsSinceEpoch(item.tradingTime ?? 0)
+          .format(format: "yyyy年MM月dd日 HH:mm:ss")
+    };
+
+    if (item.relationType == "relation_type_customer_order") {
+      /// 拿订单
+      final value = await Get.find<OrderController>()
+          .getOrderDetailsByProfit(relationCode: item.relationCode ?? "");
+
+      String typeTitle = "";
+      var fromStoreName = value.onshelfStore?.name ?? '';
+      var userName = value.user?.nickname ?? '';
+
+      if (item.type == 'type_pay') {
+        typeTitle = '购买-从' + fromStoreName + '买入';
+      } else if (item.type == 'type_income') {
+        typeTitle = '卖出-给' + userName;
+        // if (item.status != 2 && item.status != 4) {
+        //   subTitle = item.result ?? "";
+        // }
+      } else if (item.type == 'type_refund') {
+        typeTitle =
+            '商家-' + (value.store?.name ?? "") + '-' + (item.statusName ?? "");
+      }
+
+      data["title"] = typeTitle;
+      data["subTitle"] = SettlementWithdrawalDetails.getTypeTitle(
+          item.type ?? "", item.relationType ?? "");
+      keyValues.add({"key": "商品名称", "value": value.productName ?? ""});
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_merchant_pay") {
+      /// 入驻续费
+      final value = await Get.find<CompanyController>()
+          .getMerchantByPayCode(payCode: item.relationCode ?? "");
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "入驻企业", "value": value.name ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_gift") {
+      /// 打赏消费
+      final value =
+          await controller.getGiftHistory(code: item.relationCode ?? "");
+      data["title"] = item.type == "type_pay"
+          ? '打赏-给' + (value.toUserNickname ?? "")
+          : "打赏-来自" + (value.fromUserNickname ?? "");
+
+      keyValues.add({
+        "key": item.type == 'type_pay' ? '给Ta打赏' : '收到打赏',
+        "value": (item.amountYuan ?? "")
+      });
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_token_recharge") {
+      /// 会员充值
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_pay_user") {
+      /// 个人代理
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_member_balance_refund") {
+      /// 预充值退款
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_merchant_service") {
+      /// 增值服务
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": item.statusName ?? ""});
+      keyValues.add(typeRow);
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    } else if (item.relationType == "relation_type_group") {
+      /// 红包
+      data["title"] = item.summary ?? "";
+      keyValues.add({"key": "当前状态", "value": "交易成功"});
+      keyValues.add({"key": "交易类型", "value": "红包"});
+      keyValues.add(dayRow);
+      if (item.code != null) {
+        keyValues.add({"key": "交易单号", "value": item.code!});
+      }
+      if (item.relationCode != null) {
+        keyValues.add({"key": "商户单号", "value": item.relationCode!});
+      }
+      if (item.payMode != null) {
+        keyValues.add({
+          "key": "支付方式",
+          "value": item.payMode == "WEIXIN_GZH" ? "微信支付" : "银联支付"
+        });
+      }
+      keyValues.add({"key": "备注", "value": item.statusName ?? ""});
+    }
+    data["data"] = keyValues;
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
   }
 }

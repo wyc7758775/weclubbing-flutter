@@ -95,6 +95,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
 
   /// 初始化滚动监听
   void initScrollController() {
+    /*
     scrollController.addListener(() {
       if (detailY == 0) {
         RenderBox renderBox =
@@ -132,7 +133,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
       } else if (_isEnd.value) {
         _currentIndex(2);
       }
-    });
+    });*/
   }
 
   final _attrIndex = 0.obs;
@@ -222,7 +223,7 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
           } else if (item["areaType"].toString() == "2") {
             /// 付费
             logistic = true;
-            price = item["basicPrice"] as double;
+            price = (item["basicPrice"] as int).toDouble();
             if (value["chargeType"] != null &&
                 value["chargeType"].toString() == "1") {
               int weight = 1;
@@ -370,6 +371,12 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   Future<List<GetGoodsSpecListResponseData>> getGoodsSpecLists(
       String productCode) async {
     return getGoodsSpecList(productCode);
+  }
+
+  /// 分享后提交已分享
+  Future<bool> submitShared(
+      {required String eventCode, required String typeCode}) async {
+    return await submitSharedService(eventCode: eventCode, typeCode: typeCode);
   }
 
   /// 1、获取普通优惠券

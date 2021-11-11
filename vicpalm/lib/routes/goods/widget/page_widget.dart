@@ -1,7 +1,9 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 页面组件
 class PageWidget extends StatelessWidget {
@@ -26,6 +28,7 @@ class PageWidget extends StatelessWidget {
     this.appBarColor,
     this.drawer,
     this.resizeToAvoidBottomInset,
+    this.isTouchHideInput,
     this.onWillPop,
     this.bottomNavigationBar,
     this.floatingActionButton,
@@ -91,13 +94,16 @@ class PageWidget extends StatelessWidget {
   bool? resizeToAvoidBottomInset;
 
   /// 返回触发
-  Function? onWillPop;
+  Function()? onWillPop;
 
   /// 导航栏
   Widget? bottomNavigationBar;
 
   /// 浮动按钮
   Widget? floatingActionButton;
+
+  /// 是否触碰隐藏软键盘
+  bool? isTouchHideInput;
 
   /// 浮动按钮位置
   FloatingActionButtonLocation? floatingActionButtonLocation;
@@ -116,7 +122,7 @@ class PageWidget extends StatelessWidget {
     mContext = context;
 
     return WillPopScope(
-      onWillPop: willPop,
+      onWillPop: (onWillPop == null) ? null : willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,
@@ -125,12 +131,11 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onVerticalDragEnd: (details) {
-            FocusScope.of(context).requestFocus(FocusNode());
-          },
-          onPanDown: (details) {
-            FocusScope.of(context).requestFocus(FocusNode());
-          },
+          onPanDown: (isTouchHideInput ?? true)
+              ? (details) {
+                  FocusScope.of(context).requestFocus(FocusNode());
+                }
+              : null,
           child: body,
         ),
         bottomNavigationBar: bottomNavigationBar,
@@ -171,7 +176,13 @@ class PageWidget extends StatelessWidget {
                 .merge(titleStyle),
           ),
       leadingWidth: leadingWidth,
-      leading: leading,
+      leading: leading ??
+          DSTouchable(
+              onPress: willPop,
+              child: Icon(
+                Icons.arrow_back_ios,
+                color: DSColors.black3,
+              )),
       iconTheme: IconThemeData(color: leadingColor),
       actions: temp,
     );
@@ -179,11 +190,11 @@ class PageWidget extends StatelessWidget {
 
   /// 返回事件
   Future<bool> willPop() async {
-    if (onWillPop != null) {
-      onWillPop!();
-    } else {
-      Navigator.pop(mContext!);
-    }
-    return false;
+    // if (onWillPop != null) {
+    //   onWillPop!();
+    // } else {
+    Navigator.pop(mContext!);
+    // }
+    return true;
   }
 }

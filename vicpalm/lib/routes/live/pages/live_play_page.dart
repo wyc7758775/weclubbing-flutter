@@ -1,20 +1,15 @@
+import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 界面
+/// 直播-用户端-播放界面
 @GetXRouteGetPage(name: LivePageKeys.livePlay, binding: LivePlayBinding)
 class LivePlayPage extends StatefulWidget {
   ///
@@ -69,6 +64,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                   // height: height,
                   child: AliPlayer(
                     controller: _controller!,
+                    showControls: false,
                     deviceOrientationsOnEnterFullScreen: const [
                       DeviceOrientation.landscapeLeft,
                       DeviceOrientation.landscapeRight,

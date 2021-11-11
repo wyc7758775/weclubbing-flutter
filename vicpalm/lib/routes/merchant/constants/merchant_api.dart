@@ -14,6 +14,9 @@ class MerchantApi {
   static const String newsTypeList =
       '/remote/biz/user/merchant/news/published/type/list';
 
+  /// 商家已发布动态列表
+  static const String newsList = "/remote/biz/user/merchant/news/page";
+
   /// 商家已发布商品类型
   static const String eventTypeList = '/order/eventType/getEventTypes';
 
@@ -50,5 +53,12 @@ class MerchantApi {
       '/cloud/vip/system/vip/system/signInCheckStatus';
 
   /// 用户在商家首页签到
-  static const String signIn = '/cloud/vip/system/vip/system/signInCheckStatus';
+  static const String signIn = '/cloud/vip/system/vip/system/signIn';
+
+  /// 企业合伙人动态列表
+  static const String merchantPartnerNews =
+      "/remote/biz/user/merchant/news/page/clerk";
+
+  /// 根据支付Code获取 企业信息
+  static const String merchantByPayCode = "/remote/merchant/byPayCode";
 }

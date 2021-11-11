@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -40,6 +41,7 @@ class Page1 extends GetView<dynamic> with UserService {
   Map<String, dynamic> dic = Get.parameters;
   @override
   Widget build(BuildContext context) {
+    getDataFromService();
     return Expanded(
       child: Obx(() {
         return EasyRefresh(
@@ -400,15 +402,25 @@ class CouponListPage extends GetView<dynamic> with UserService {
     if (dic["select"] != null && dic["select"] == "true") {
       _couponListController.selectedModelID(dic["id"] as String);
     }
-
+    print(userInfo.id);
     dic["select"] != null && dic["select"] == "true"
-        ? _couponListController.getcheckPreChangeReturnCouponListAction(
+        ? dic["sku"] != null && dic["sku"] == "true"
+        ? _couponListController.getcheckPreChangeReturnCouponListSKUAction(
+      userCode: userInfo.code.toString(),
+      storeCode: dic["storeCode"]!=null?(dic["storeCode"] as String):"",
+      eventCode: dic["eventCode"]!=null?(dic["eventCode"] as String):"",
+      onshelfCode: dic["onshelfCode"]!=null?(dic["onshelfCode"] as String):"",
+      properties: dic["properties"]!=null?(dic["properties"] as String):"",
+      provinceCode: dic["provinceCode"]!=null?(dic["provinceCode"] as String):"",
+      number: dic["number"]!=null?(dic["number"] as String):"",
+      productCode: dic["productCode"]!=null?(dic["productCode"] as String):"",
+    ) : _couponListController.getcheckPreChangeReturnCouponListAction(
             userCode: userInfo.code.toString(),
             storeCode: (dic["storeCode"] as String),
             price: (dic["price"] as String),
           )
         :
-        print("object");
+        print(userInfo.id);
     // _couponListController.getCouponListAction(
     //         userCode: userInfo.code.toString(),
     //         //userInfo.code.toString(),
@@ -451,16 +463,28 @@ class CouponListPage extends GetView<dynamic> with UserService {
                   Obx(() {
                     return this.tabIndex.value == 0
                         ? SizedBox()
-                        : InkWell(
-                            onTap: () {
-                              // Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
-                            },
+                        : GestureDetector(
+                      onTap: () {
+                        DSDialog.show(
+                            titleText: "预充值说明",
+                            labelText:
+                            "是否全部删除已使用/已失效记录？",
+                            confirmText: "确认删除");
+                      },
                             child: Container(
                               alignment: Alignment.center,
-                              child: Icon(
-                                Icons.delete,
-                                color: Colors.black,
-                              ),
+                                width: 40,
+                                height: 40,
+                              child:
+                              Image.asset(
+                                'assets/images/membercard/icon_delete.png',
+                                width: 16,
+                                height: 16,
+                              )
+                              // Icon(
+                              //   Icons.delete,
+                              //   color: Colors.black,
+                              // ),
                             ),
                           );
                   }),

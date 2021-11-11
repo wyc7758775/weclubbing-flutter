@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -46,71 +47,73 @@ class Search extends GetView<dynamic> {
   Widget getSearch() {
     return DSSearchTheme(
       data: DSSearchThemeData(
-          iconColor: DSColors.black9,
-          padding: 0,
-          actionPadding: 5,
-          color: DSColors.color_F8,
-          backgroundColor: DSColors.color_EE),
-      child: DSSearch(
-        placeholder: "请输入搜索关键字...",
-        value: _searchController.keyword.value,
-        showClear: true,
-        onChange: (value) {
-          _searchController.keyword(value);
-        },
-        ahead: [
-          DSTouchable(
-            onPress: () {
-              Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage);
-            },
-            child: Obx(() {
-              return Container(
-                width: 60,
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: DSText(
-                        data: _searchController.city,
-                        style: TextStyle(color: DSColors.black3),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+        iconColor: DSColors.black9,
+        padding: 0,
+        actionPadding: 5,
+        color: DSColors.color_F8,
+        backgroundColor: DSColors.color_EE,
+      ),
+      child: Obx(() {
+        return DSSearch(
+          placeholder: "请输入搜索关键字...",
+          value: _searchController.keyword.value,
+          showClear: true,
+          onChange: (value) {
+            _searchController.keyword(value);
+          },
+          ahead: [
+            DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage);
+              },
+              child: Obx(() {
+                return Container(
+                  width: 60,
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          _searchController.city,
+                          style: TextStyle(color: DSColors.black3),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        size: 20,
+                        color: DSColors.black3,
+                      )
+                    ],
+                  ),
+                );
+              }),
+            ),
+          ],
+          actions: [
+            Obx(() {
+              return DSTouchable(
+                  onPress: () {
+                    if (_searchController.keyword.value.isEmpty) {
+                      Get.back<dynamic>();
+                    } else {
+                      _searchController.search();
+                    }
+                  },
+                  child: SizedBox(
+                    width: 50,
+                    child: Center(
+                      child: Text(
+                        _searchController.keyword.value.isEmpty ? "取消" : "搜索",
+                        style: TextStyle(color: DSColors.black9),
                       ),
                     ),
-                    Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 20,
-                      color: DSColors.black3,
-                    )
-                  ],
-                ),
-              );
-            }),
-          ),
-        ],
-        actions: [
-          Obx(() {
-            return DSTouchable(
-                onPress: () {
-                  if (_searchController.keyword.value.isEmpty) {
-                    Get.back<dynamic>();
-                  } else {
-                    _searchController.search();
-                  }
-                },
-                child: SizedBox(
-                  width: 50,
-                  child: Center(
-                    child: DSText(
-                      data:
-                          _searchController.keyword.value.isEmpty ? "取消" : "搜索",
-                      style: TextStyle(color: DSColors.black9),
-                    ),
-                  ),
-                ));
-          })
-        ],
-        showIcon: true,
-      ),
+                  ));
+            })
+          ],
+          showIcon: true,
+        );
+      }),
     );
   }
 
@@ -125,29 +128,36 @@ class Search extends GetView<dynamic> {
           Row(
             children: [
               Expanded(
-                  child: DSText(
-                      data: "历史记录",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: DSColors.black,
-                          fontWeight: FontWeight.bold))),
+                child: Text(
+                  "历史记录",
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: DSColors.black,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
               DSTouchable(
-                  onPress: () {
-                    _searchController.clearHistory();
-                  },
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.delete_outline,
-                        size: 20,
-                        color: DSColors.color_CC,
+                onPress: () {
+                  _searchController.clearHistory();
+                },
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.delete_outline,
+                      size: 20,
+                      color: DSColors.color_CC,
+                    ),
+                    Text(
+                      "清空",
+                      style: TextStyle(
+                        color: DSColors.black9,
+                        fontSize: 14,
                       ),
-                      DSText(
-                        data: "清空",
-                        style: TextStyle(color: DSColors.black9, fontSize: 14),
-                      ),
-                    ],
-                  ))
+                    ),
+                  ],
+                ),
+              )
             ],
           ),
           Container(
@@ -166,6 +176,11 @@ class Search extends GetView<dynamic> {
                   children:
                       _searchController.historyList.asMap().keys.map((index) {
                     return DSTag(
+                      click: () {
+                        _searchController
+                            .keyword(_searchController.historyList[index]);
+                        _searchController.search();
+                      },
                       isFold: false,
                       title: _searchController.historyList[index],
                     );
@@ -184,12 +199,14 @@ class Search extends GetView<dynamic> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        DSText(
-            data: "热门搜索",
-            style: TextStyle(
-                fontSize: 18,
-                color: DSColors.black,
-                fontWeight: FontWeight.bold)),
+        Text(
+          "热门搜索",
+          style: TextStyle(
+            fontSize: 18,
+            color: DSColors.black,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 24),
           child: Wrap(

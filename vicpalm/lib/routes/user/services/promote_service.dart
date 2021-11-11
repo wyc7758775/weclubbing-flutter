@@ -12,6 +12,11 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_expire_mine_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_city_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_tag_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
@@ -729,6 +734,174 @@ mixin PromoteService {
     }
   }
 
+  /// 获取我的个人代理信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<GetAgentPartnerStatusResponseData?> getAgentPartnerStatus({
+    required String userId,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<GetAgentPartnerStatusResponseData>(
+        path: PromoteApi.getAgentPartnerStatus,
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取推广人城市列表
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetPromoterRelationCityListResponseData>?>
+      getPromoterRelationCityList({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetPromoterRelationCityListResponseData>>(
+        path: PromoteApi.getPromoterRelationCityList,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getPromoterRelationCityList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户统计信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<GetPromoterRelationUserInfoResponseData?> getPromoterRelationUserInfo({
+    required String userId,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<GetPromoterRelationUserInfoResponseData>(
+        path: PromoteApi.getPromoterRelationUserInfo,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广企业列表
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetPromoterRelationTagListResponseData>?>
+      getPromoterRelationTagList({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GetPromoterRelationTagListResponseData>>(
+        path: PromoteApi.getPromoterRelationTagList,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户已推广的分类
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<int?> getPromoterRelationMerchantCount({
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: PromoteApi.getPromoterRelationMerchantCount,
+        query: <String, String>{
+          "userId": userId,
+        },
+        showLoading: false,
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAgentPartnerStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
   /// 获取用户推广企业列表 测试: userId:99
   /// * [userId] 类型: String, 必填, 用户id
   /// * [skip] 类型: int, 必填, 跳过多少条
@@ -849,7 +1022,7 @@ mixin PromoteService {
       );
 
       if (_result.isDataValid) {
-        return _result.data;
+        return _result.data!;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -861,6 +1034,10 @@ mixin PromoteService {
 
     return null;
   }
+
+  /// ******************
+  /// 代理团队
+  /// ******************
 
   /// 获取用户团队统计信息
   ///
@@ -903,23 +1080,22 @@ mixin PromoteService {
   /// * [userId] 类型: [String], 必填, 用户id
   ///
   /// * [loading] 类型: bool, 选填, 是否显示loading
-  Future<ApiClientResult<Map<String, dynamic>>?> getUserTeamCount({
+  Future<int?> getUserTeamCount({
     required String userId,
     bool? loading,
   }) async {
     try {
-      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+      final _result = await ApiClient().getResult<int>(
         path: PromoteApi.getUserTeamCountUrl,
         showLoading: loading ?? false,
         query: <String, String>{
           "userId": userId,
         },
       );
-      return _result;
 
-      // if (_result.isDataValid) {
-      //   return _result.data;
-      // }
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
     } catch (error, stackTrace) {
       Logger().debug(
         'getUserTeamCount',
@@ -965,6 +1141,380 @@ mixin PromoteService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getUserTeamList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// ********************
+  /// 代理人/推广员详情
+  /// ********************
+
+  /// 获取下级用户团队统计信息
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [lowerId] 类型: [String], 必填, 下级id
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<GetUserLowerInfoResponseData?> getUserLowerInfo({
+    required String userId,
+    required String lowerId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<GetUserLowerInfoResponseData>(
+        path: PromoteApi.getUserLowerInfoUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+          "lowerId": lowerId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserLowerInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广的分类
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetUserTagListResponseData>?> getUserTagList({
+    required String userId,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserTagListResponseData>>(
+        path: PromoteApi.getUserTagListUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserTagList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户已推广的城市
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<List<GetUserCityListResponseData>?> getUserCityList({
+    required String userId,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserCityListResponseData>>(
+        path: PromoteApi.getUserCityListUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserCityList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取用户推广企业列表
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<int?> getUserMerchantCount({
+    required String userId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: PromoteApi.getUserMerchantCountUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserMerchantCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取下级用户的团队数量(个人代理,推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [lowerId] 类型: [String], 必填, 下级id
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<int?> getUserLowerTeamCount({
+    required String userId,
+    required String lowerId,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<int>(
+        path: PromoteApi.getUserLowerTeamCountUrl,
+        showLoading: loading ?? false,
+        query: <String, String>{
+          "userId": userId,
+          "lowerId": lowerId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserLowerTeamCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取下级用户的团队数量(个人代理,推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [skip] 类型: [int], 必填, 跳过多少条
+  /// * [limit] 类型: [int], 必填, 每页多少条
+  ///
+  /// * [startDT] 类型: [String], 选填, 开始时间20190801
+  /// * [endDT] 类型: [String], 选填, 结束时间20190801
+  /// * [merchantCityId] 类型: [String], 选填, 城市id
+  /// * [tagCode] 类型: [String], 选填, 行业编码
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<List<GetUserMerchantListResponseData>?> getUserMerchantList({
+    required String userId,
+    required int skip,
+    required int limit,
+    String? startDT,
+    String? endDT,
+    String? merchantCityId,
+    String? tagCode,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserMerchantListResponseData>>(
+        path: PromoteApi.getUserMerchantListUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "skip": skip,
+          "limit": limit,
+          "startDT": startDT,
+          "endDT": endDT,
+          "merchantCityId": merchantCityId,
+          "tagCode": tagCode,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserMerchantList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 获取下级用户的团队列表(个人代理、推广员)
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 用户id
+  /// * [lowerId] 类型: [String], 必填, 下级id
+  /// * [skip] 类型: [int], 必填, 跳过多少条
+  /// * [limit] 类型: [int], 必填, 每页多少条
+  ///
+  /// * [loading] 类型: bool, 选填, 是否显示loading
+  Future<List<GetUserLowerTeamListResponseData>?> getUserLowerTeamList({
+    required String userId,
+    required String lowerId,
+    required int skip,
+    required int limit,
+    bool? loading,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetUserLowerTeamListResponseData>>(
+        path: PromoteApi.getUserLowerTeamListUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "lowerId": lowerId,
+          "skip": skip,
+          "limit": limit,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserLowerTeamList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 保存请求参数, 参数随便添加
+  ///
+  /// * [appId] 类型: [String], 选填, appId
+  /// * [scene] 类型: [String], 选填, scene
+  /// * [page] 类型: [String], 选填, page
+  /// * [size] 类型: [String], 选填, size
+  /// * [userId] 类型: [String], 选填, userId
+  /// * [userCode] 类型: [String], 选填, userCode
+  /// * [inviteCode] 类型: [String], 选填, inviteCode
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<String?> getParamsSave({
+    String? appId,
+    String? scene,
+    String? page,
+    String? size,
+    String? userId,
+    String? userCode,
+    String? inviteCode,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: PromoteApi.getParamsSaveUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "appId": appId,
+          "scene": scene,
+          "page": page,
+          "size": size,
+          "userId": userId,
+          "userCode": userCode,
+          "inviteCode": inviteCode,
+        },
+      );
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getParamsSave',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
+  /// 保存请求参数, 参数随便添加
+  ///
+  /// * [userId] 类型: [String], 必填, 接收用户ID
+  /// * [scene] 类型: [String], 必填, 场景
+  /// * [page] 类型: [String], 必填, 页面
+  ///
+  /// * [appId] 类型: [String], 选填, appId
+  /// * [size] 类型: [String], 选填, 尺寸
+  ///
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  Future<String?> getWxmlQrcodeMap({
+    required String userId,
+    required String scene,
+    required String page,
+    String? appId,
+    String? size,
+    bool? loading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<String>(
+        path: PromoteApi.getWxmlQrcodeMapUrl,
+        showLoading: loading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "scene": scene,
+          "page": page,
+          "appId": appId,
+          "size": size,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getWxmlQrcodeMap',
         error: error,
         stackTrace: stackTrace,
       );

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
@@ -47,78 +48,60 @@ class AccountCancelPage extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            Expanded(
-                child: Column(
+            // Expanded(
+            //     child:
+                Column(
               children: [
+                const SizedBox(height: 37),
                 Image.asset(
-                  'assets/images/bbb.png',
-                  width: MediaQuery.of(context).size.width - 32,
-                  height: (MediaQuery.of(context).size.width - 32) * 158 / 343,
+                  'assets/images/setting/zhuxiao_phone.png',
+                  width: 48,
+                  height: 48,
                 ),
                 const SizedBox(height: 24),
                 const Text("注销规则",
                     style: TextStyle(
-                        color: Color(0xff525558), //设置字体颜色
-                        fontSize: 18,
+                        color: Color(0xff27292B), //设置字体颜色
+                        fontSize: 17,
                         fontWeight: CustomTheme.fontWeightBold //设置字体大小
                         )),
                 const SizedBox(height: 15),
                 Container(
                   width: MediaQuery.of(context).size.width - 48 * 2,
                   child: const Text(
-                      "1.注销后您将无法登陆、使用账号。 \n2.注销后该账号的个人资料和历史信息（包括但不限于用户名、头像、需求、订单记录、绑定信息等）都将无法找回。 \n3.注销后您该账号已绑定的手机号、微信、微博等账号关联将无法登陆至掌尚约平台，所有关联信息将被清除。",
+                      "1.注销后您将无法登陆、使用账号。 \n\n2.注销后该账号的个人资料和历史信息(包括但 不限于用户名、头像、需求、订单记录、绑定 信息等)都将无法找回。 \n\n3.注销后您该账号已绑定的手机号、微信、微 博等账号关联将无法登陆至掌尚约平台，所有 关联信息将被清除。",
                       style: TextStyle(
-                        color: Color(0xff525558), //设置字体颜色
-                        fontSize: 12, //设置字体大小
+                        color: Color(0xff27292B), //设置字体颜色
+                        fontSize: 14, //设置字体大小
                       )),
                 ),
               ],
-            )),
-            Container(
-              // margin: EdgeInsets.only(top: 50),
-              width: MediaQuery.of(context).size.width - 32,
-              height: 40,
-              child: ElevatedButton(
+            // )
+    ),
+            const SizedBox(height: 40),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(22),
+              child: Container(
+                alignment: Alignment.center,
+                color: Color(0xff2E6DFF),
+                width: MediaQuery.of(context).size.width - 24,
+                height: 44,
+                child: GestureDetector(
                   // color: Colors.blue,
-                  onPressed: (){
-
-    Get.toNamed<dynamic>(SettingPageKeys.accountDelete);
-
-    },
+                  onTap: () {
+                    Get.toNamed<dynamic>(SettingPageKeys.accountDelete);
+                  },
                   child: Text("申请注销",
                       style:
                           const TextStyle(color: Colors.white, fontSize: 16.0)),
-                  // shape: const RoundedRectangleBorder(
-                  //     side: BorderSide.none,
-                  //     borderRadius:
-                  //     BorderRadius.all(Radius.circular(20))),
-                  style: ButtonStyle(
-                    backgroundColor:
-                        MaterialStateProperty.all(Colors.blue), //背景颜色
-                    foregroundColor:
-                        MaterialStateProperty.all(Colors.black), //字体颜色
-                    // overlayColor: MaterialStateProperty.all(
-                    //     Color(0xffffffff)), // 高亮色
-                    shadowColor:
-                        MaterialStateProperty.all(Color(0xffffffff)), //阴影颜色
-                    elevation: MaterialStateProperty.all(0), //阴影值
-                    textStyle:
-                        MaterialStateProperty.all(TextStyle(fontSize: 12)), //字体
-                    side: MaterialStateProperty.all(
-                        BorderSide(width: 1, color: Color(0xffCAD0DB))), //边框
-                    shape: MaterialStateProperty.all(const StadiumBorder(
-                        side: BorderSide(
-                      //设置 界面效果
-                      style: BorderStyle.solid,
-                      color: Color(0xffFF7F24),
-                    ))), //圆角弧度
-                  )),
+                ),
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
             const Text("注销不可逆，请谨慎操作",
                 style: TextStyle(
-                  color: Color(0xff9A9A9A), //设置字体颜色
-                  fontSize: 11,
+                  color: Color(0xffABB1B8), //设置字体颜色
+                  fontSize: 14,
                 )),
             const SizedBox(height: 55),
           ],

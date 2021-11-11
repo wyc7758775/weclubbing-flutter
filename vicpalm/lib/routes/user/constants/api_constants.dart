@@ -21,6 +21,9 @@ class ApiProfit {
   /// 绑定银行卡
   static const String bankCardAdd = "/remote/bankcard/save";
 
+  /// 绑定对公银行卡
+  static const String companyBankCardAdd = "remote/";
+
   /// 获取未审核金额列表 收支记录列表
   static const String userSettlements =
       "/remote/fastSettlement/userSettlements";
@@ -81,4 +84,7 @@ class ApiProfit {
 
   ///  清空用户浏览记录
   static const String clearBrowRecord = "/order/browsrecord/clearBrowRecord";
+
+  /// 获取打赏信息
+  static const String giftHistory = "/remote/gift/history";
 }

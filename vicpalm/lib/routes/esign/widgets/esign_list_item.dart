@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,9 @@ class EsignListItem extends StatelessWidget {
 
   /// item点击处理
   void itemOnPress() {
-    Get.toNamed<dynamic>(EsignPageKeys.protocolDetail);
+    final Map<String, dynamic> params = <String, dynamic>{};
+    params['protocolData'] = item;
+    Get.toNamed<dynamic>(EsignPageKeys.protocolDetail, arguments: params);
   }
 
   @override
@@ -34,9 +37,7 @@ class EsignListItem extends StatelessWidget {
       onPress: itemOnPress,
       child: Container(
         alignment: Alignment.center,
-        constraints: const BoxConstraints(
-            minHeight: 74
-        ),
+        constraints: const BoxConstraints(minHeight: 74),
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
@@ -62,9 +63,8 @@ class EsignListItem extends StatelessWidget {
                       Expanded(
                         child: Text(
                           "${item.fileName}",
-                          style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 16),
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 16),
                         ),
                       ),
                     ],
@@ -80,8 +80,8 @@ class EsignListItem extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 signDateStr,
-                                style:
-                                const TextStyle(color: Color(0xff858C96), fontSize: 11),
+                                style: const TextStyle(
+                                    color: Color(0xff858C96), fontSize: 11),
                               ),
                             ),
                           ],

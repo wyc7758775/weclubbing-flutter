@@ -5,6 +5,10 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recharge_page_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -28,6 +32,7 @@ class RechargePage extends GetView<dynamic>
           " 00:00:00" as String)
       .obs;
   final open = false.obs;
+  final bankCardNomber = "".obs;
   var screenList = ['50', '100', '200', '500', "1000", "2000"];
   var cellList = [
     '微信支付',
@@ -114,7 +119,11 @@ class RechargePage extends GetView<dynamic>
                     },
                     child: Container(
                       alignment: Alignment.center,
-                      child: Icon(Icons.whatshot),
+                      child: Image.asset(
+                        "assets/images/membercard/icon_circle_question.png",
+                        width: 20,
+                        height: 20,
+                      ),
                     ),
                   ),
                   const SizedBox(
@@ -197,6 +206,59 @@ class RechargePage extends GetView<dynamic>
                               itemExtent: 48.0);
 
                         }),
+
+                        Obx((){
+                          return
+                             SliverToBoxAdapter(
+                              child: GestureDetector(
+                                onTap: (){
+                                  Get.toNamed<dynamic>(UserPageKeys.editBankCard)!
+                                      .then((dynamic value) {
+                                    if (value != null) {
+                                      _rechargePageController.getBankerCardListAction();
+                                    }
+                                  });
+                                      },
+                                child: Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  height: _rechargePageController.bankEntityList.value.length==0?48:0,
+                                  // color: Colors.green,
+                                  child:
+                                  // _rechargePageController.bankEntityList.value.length ==1 ?
+                                  Container(
+                                    padding: EdgeInsets.only(left: 16, right: 16),
+                                    color: Colors.transparent,
+                                    child: Container(
+                                      color: Colors.white,
+                                      padding: EdgeInsets.only(left: 16, right: 16),
+                                      child: Row(
+                                        children: [
+                                          SizedBox(
+                                            width: 28,
+                                          ),
+                                          Image.asset(
+                                            "assets/images/membercard/icon_bankcard.png",
+                                            width: 20,
+                                            height: 20,
+                                          ),
+                                          SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                          '添加银行卡',
+                                          style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                                        )],
+                                      ),
+                                    ),
+                                  )
+                                        // :SizedBox()
+                                  ,
+                                ),
+                              ),
+                            )
+    ;
+                        })
+      ,
                         SliverToBoxAdapter(
                           child: Container(
                             padding: EdgeInsets.only(left: 16, right: 16),
@@ -230,65 +292,136 @@ class RechargePage extends GetView<dynamic>
                         SliverPadding(
                           padding: EdgeInsets.all(20),
                         ),
+                        SliverToBoxAdapter(child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Container(
+                            padding: EdgeInsets.only(left: 16,right: 16),
+                              color: Colors.transparent,
+                              child: Container(
+                                  padding: EdgeInsets.only(left: 12,right: 12),
+                                  color: Colors.white,
+                                  child: ThirdPartyPayPopups())),
+                        ),),
+                        SliverPadding(
+                          padding: EdgeInsets.all(20),
+                        ),
                         SliverToBoxAdapter(
                           child: Container(
                             height: 120,
                             // color: Colors.green,
                             child: Column(
                               children: [
-                                GestureDetector(
-                                  onTap: (){
-                                    Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"预充值说明"});
-                                  },
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: const [
-                                      Icon(
-                                        Icons.question_answer,
-                                        color: Color(0xff2F95FB),
-                                      ),
-                                      Text(
-                                        '我了解并同意《充值服务说明》',
-                                        style: TextStyle(
-                                            color: Color(0xff2F95FB),
-                                            fontSize: 12),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
+                                // GestureDetector(
+                                //   onTap: (){
+                                //     Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"预充值说明"});
+                                //   },
+                                //   child: Row(
+                                //     mainAxisAlignment: MainAxisAlignment.center,
+                                //     children: const [
+                                //       Icon(
+                                //         Icons.question_answer,
+                                //         color: Color(0xff2F95FB),
+                                //       ),
+                                //       Text(
+                                //         '我了解并同意《充值服务说明》',
+                                //         style: TextStyle(
+                                //             color: Color(0xff2F95FB),
+                                //             fontSize: 12),
+                                //       )
+                                //     ],
+                                //   ),
+                                // ),
+                                // const SizedBox(
+                                //   height: 16,
+                                // ),
                                 GestureDetector(
                                   onTap: () {
-                                    if (payType.value == "微信支付") {
-                                      _rechargePageController.action();
-                                    } else {
+                                    // if (payType.value == "微信支付") {
+                                    //   // _rechargePageController.action();
+                                    //
+                                    //
+                                    //
+                                    //
+                                    //   Get.put(PayController()).paySubmit(
+                                    //       model: MemberRechargeRequest(
+                                    //         channel: "channel_wechat",
+                                    //         merchantCode: userInfo
+                                    //             .merchantCode
+                                    //             .toString(),
+                                    //         amount: 50,//selectedPrice.value,
+                                    //         couponCode: (selectedModel.value
+                                    //         as CouponList)
+                                    //             .code
+                                    //             .toString(),
+                                    //         frpCode: "",
+                                    //         bankCard: bankCardNomber.value,
+                                    //         // Get.put(PayController()).testInputController.value.text,
+                                    //         // orderCode: "",
+                                    //       ),
+                                    //       type: BuyType.memberRecharge,
+                                    //       callBack: (value) {
+                                    //         print('print 14:55: ${value}');
+                                    //       });
+                                    //
+                                    //
+                                    // } else {
+
                                       if (selectedModel == null ||
                                           selectedModel.value == null ||
                                           selectedModel.value.code == null ||
                                           selectedModel.value.code == "") {
-                                        _rechargePageController
-                                            .rechargeOptAction(
-                                                channel: "channel_joinpay",
-                                                merchantCode: userInfo
-                                                    .merchantCode
-                                                    .toString(),
-                                                amount: selectedPrice.value);
+
+
+                                        Get.put(PayController()).paySubmit(
+                                            model: MemberRechargeRequest(
+                                              channel: "channel_joinpay",
+                                              merchantCode: userInfo
+                                                  .merchantCode
+                                                  .toString(),
+                                              amount: 50,//selectedPrice.value,
+                                              couponCode: (selectedModel.value
+                                              as CouponList)
+                                                  .code
+                                                  .toString(),
+                                              frpCode: "",
+                                              bankCard: bankCardNomber.value,
+                                              // Get.put(PayController()).testInputController.value.text,
+                                              // orderCode: "",
+                                            ),
+                                            type: BuyType.memberRecharge,
+                                            callBack: (value) {
+                                              print('print 14:55: ${value}');
+                                            });
+
+
+                                        // });
                                       } else {
-                                        _rechargePageController
-                                            .rechargeOptAction(
-                                                channel: "channel_joinpay",
-                                                merchantCode: userInfo
-                                                    .merchantCode
-                                                    .toString(),
-                                                amount: selectedPrice.value,
-                                                couponCode: (selectedModel.value
-                                                        as CouponList)
-                                                    .code
-                                                    .toString());
+
+                                              Get.put(PayController()).paySubmit(
+                                                  model: MemberRechargeRequest(
+                                                    channel: "channel_joinpay",
+                                                    merchantCode: userInfo
+                                                        .merchantCode
+                                                        .toString(),
+                                                    amount: 50,//selectedPrice.value,
+                                                    couponCode: (selectedModel.value
+                                                    as CouponList)
+                                                        .code
+                                                        .toString(),
+                                                    frpCode: "",
+                                                    bankCard: bankCardNomber.value,
+                                                // Get.put(PayController()).testInputController.value.text,
+                                                // orderCode: "",
+                                              ),
+                                              type: BuyType.memberRecharge,
+                                              callBack: (value) {
+                                                print('print 14:55: ${value}');
+                                              });
+
+                                        //
+                                        // });
                                       }
-                                    }
+                                    // }
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(
@@ -664,7 +797,8 @@ class RechargePage extends GetView<dynamic>
     return GestureDetector(
       onTap: () {
         if (index == 1) {
-          Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
+          Get.toNamed<dynamic>(UserPageKeys.bankCardList)!
+              .then((dynamic value) {
             if (value != null) {
               _rechargePageController.getBankerCardListAction();
             }
@@ -690,7 +824,7 @@ class RechargePage extends GetView<dynamic>
                   Row(
                     children: [
                       Image.asset(
-                        "assets/images/ic_launcher_ios.jpg",
+                        index==0?"assets/images/membercard/icon_wechatpay.png":"assets/images/membercard/icon_bankcard.png",
                         width: 20,
                         height: 20,
                       ),
@@ -711,11 +845,17 @@ class RechargePage extends GetView<dynamic>
                           return this.payType.value == "微信支付"
                               ? Row(
                                   children: [
-                                    Icon(
-                                      Icons.select_all,
-                                      size: 14.0,
-                                      color: Color(0xff2F95FB),
+                                    // Icon(
+                                    //   Icons.select_all,
+                                    //   size: 14.0,
+                                    //   color: Color(0xff2F95FB),
+                                    // )
+                                    Image.asset(
+                                      "assets/images/membercard/建设银行.png",
+                                      width: 20,
+                                      height: 20,
                                     )
+
                                   ],
                                 )
                               : SizedBox();
@@ -749,7 +889,8 @@ class RechargePage extends GetView<dynamic>
   Widget Cell4(BuildContext context, int index) {
     return GestureDetector(
       onTap: () {
-        this.payType((_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString());
+        bankCardNomber((_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!=null?(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard:"");
+        this.payType(((_rechargePageController.bankEntityList.value[index] as BankEntity).bank!=null?(_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString():"")+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring((_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length>=4?(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length-4:0,(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length).toString());
         // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
       },
       child: Container(
@@ -770,7 +911,7 @@ class RechargePage extends GetView<dynamic>
                         width: 28,
                       ),
                       Image.asset(
-                        "assets/images/ic_launcher_ios.jpg",
+                        "assets/images/membercard/建设银行.png",
                         width: 16,
                         height: 16,
                       ),
@@ -779,7 +920,7 @@ class RechargePage extends GetView<dynamic>
                       ),
                       Obx((){return
                         DSText(
-                            data: (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString(),
+                            data: ((_rechargePageController.bankEntityList.value[index] as BankEntity).bank!=null?(_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString():"")+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring((_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length>=4?(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length-4:0,(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length).toString(),
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                             style:
@@ -790,7 +931,7 @@ class RechargePage extends GetView<dynamic>
                     ],
                   ),
                   Obx(() {
-                    return this.payType.value == (_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString()+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring(15,19).toString()
+                    return this.payType.value == ((_rechargePageController.bankEntityList.value[index] as BankEntity).bank!=null?(_rechargePageController.bankEntityList.value[index] as BankEntity).bank.toString():"")+(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.substring((_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length>=4?(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length-4:0,(_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length).toString()
                         ? Row(
                             children: [
                               Icon(

@@ -3,6 +3,21 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:crypton/crypton.dart';
 
+/// 时间单位类型
+enum DateUnitType {
+  ///
+  day,
+
+  ///
+  hours,
+
+  ///
+  minutes,
+
+  ///
+  seconds
+}
+
 /// util
 class Util {
   /// 单例
@@ -45,7 +60,7 @@ class Util {
     final double filtterYuan = tempPrice / 100;
     final String finalyPrice = sample
         ? filterRadixPoint(filtterYuan).toString()
-        : filtterYuan.toString();
+        : filterZeroPoint(filtterYuan);
 
     return finalyPrice;
   }
@@ -55,8 +70,28 @@ class Util {
     return p.truncate();
   }
 
+  /// 小数点后面只有一位需要补全一个0
+  static String filterZeroPoint(double num, [int postion = 2]) {
+    String tempNum = '0';
+    if ((num.toString().length - num.toString().lastIndexOf(".") - 1) <
+        postion) {
+      tempNum = num.toStringAsFixed(postion)
+          .substring(0, num.toString().lastIndexOf(".") + postion + 1)
+          .toString();
+    } else {
+      tempNum = num.toString()
+          .substring(0, num.toString().lastIndexOf(".") + postion + 1)
+          .toString();
+    }
+    return tempNum;
+  }
+
   /// 倒计时，精确到秒; params为时间戳,13位
-  static String getEndTimeText(int endTime, {int? nowTime}) {
+  /// @endTime:截止的时间
+  /// @nowTIme:当前时间或者开始时间
+  /// @hasUnitType:要返回的时间单位
+  static String getEndTimeText(int endTime,
+      {int? nowTime, DateUnitType? hasUnitType = DateUnitType.day}) {
     nowTime ??= DateTime.now().millisecondsSinceEpoch;
     // ignore: parameter_assignments
     endTime = endTime.toString().length < 13
@@ -83,8 +118,16 @@ class Util {
     final leave3 = leave2 % (60 * 1000);
     final String seconds = filterSinpleNum(leave3 / 1000);
 
-    return '$days:$hours:$minutes:$seconds';
+    Map<DateUnitType, String> tempData = {
+      DateUnitType.day: '$days:$hours:$minutes:$seconds',
+      DateUnitType.hours: '$hours:$minutes:$seconds',
+      DateUnitType.minutes: '$minutes:$seconds',
+      DateUnitType.seconds: '$seconds',
+    };
+    return tempData[hasUnitType].toString();
   }
+
+  /// 要显示的的时间类型
 
   /// 数字没有超过两位数在前面默认加一个0
   static String filterSinpleNum(double? number) {

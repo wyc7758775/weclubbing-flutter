@@ -21,7 +21,11 @@ class VideoPlazaListPageProps {
     this.pageCount = 1,
     required this.data,
     required this.index,
+    this.onLike,
   });
+
+  /// 关注回调
+  final Function(GetVideoPlazaListItem item, int index, bool isLike)? onLike;
 
   ///
   final bool fromEnterprise;
@@ -176,14 +180,8 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
   @override
   Widget build(BuildContext context) {
     const physics = PageScrollPhysics();
-    final _w = MediaQuery
-        .of(context)
-        .size
-        .width;
-    final _h = MediaQuery
-        .of(context)
-        .size
-        .height;
+    final _w = MediaQuery.of(context).size.width;
+    final _h = MediaQuery.of(context).size.height;
     return Scaffold(
       backgroundColor: Colors.black,
       body: NotificationListener(
@@ -192,10 +190,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
               notification is ScrollUpdateNotification) {
             final PageMetrics metrics = notification.metrics as PageMetrics;
             playerY.value = metrics.pixels -
-                currentIndex * MediaQuery
-                    .of(context)
-                    .size
-                    .height;
+                currentIndex * MediaQuery.of(context).size.height;
           } else if (notification is ScrollEndNotification) {
             playerY.value = 0.0;
             PageMetrics metrics = notification.metrics as PageMetrics;
@@ -255,6 +250,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
       index: index,
       active: currentIndex == index,
       isFirstRenderShow: isFirstRenderShow,
+      onLike: _handleLike,
     );
   }
 
@@ -277,5 +273,21 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
     _aliPlayerListController.pause();
     _aliPlayerListController.aliPlayer
         .moveTo(uid: _listController.dataAt(currentIndex)!.id!.toString());
+  }
+
+  void _handleLike(GetVideoPlazaListItem item, int index, bool isLike) {
+    bool _shouldUpdate = true;
+    for (final _item in _listController.list) {
+      if (item.merchantCode != null &&
+          _item.merchantCode! != null &&
+          _item.merchantCode == item.merchantCode) {
+        _item.collect = isLike ? 1 : 0;
+        _listController.upadteAt(index, _item);
+        _shouldUpdate = true;
+      }
+    }
+    if (_shouldUpdate) {
+      setState(() {});
+    }
   }
 }

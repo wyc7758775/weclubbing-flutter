@@ -37,6 +37,10 @@ class PromoteController extends GetxController with PromoteService {
   /// 管理刷新控制器
   DSRefresherController manageRefresher = DSRefresherController();
 
+  /// 列表刷新控制器
+  final listController =
+      DSListController<GetPromoterRelationMerchantListResponseData>();
+
   /// 初始化
   @override
   void onInit() {
@@ -84,7 +88,8 @@ class PromoteController extends GetxController with PromoteService {
   /// 推广管理请求数据
   Future<void> manageRequest() async {
     /// 获取推广管理的所有数据
-    getManageAllDatas();
+
+    getManageData();
 
     /// 获取列表
     await getData(isRefresh: true);
@@ -110,6 +115,17 @@ class PromoteController extends GetxController with PromoteService {
   ///
   set manageCurrentIndex(int value) {
     _manageCurrentIndex(value);
+  }
+
+  /// 时间下标
+  final _timeCurrentIndex = 0.obs;
+
+  /// 获取时间下标
+  int get timeCurrentIndex => _timeCurrentIndex.value;
+
+  /// 设置时间下标
+  set timeCurrentIndex(int value) {
+    _timeCurrentIndex(value);
   }
 
   /// 认证数据
@@ -147,16 +163,71 @@ class PromoteController extends GetxController with PromoteService {
     _merchantBankCard(value);
   }
 
-  /// 推广管理总数据
-  final _manageAllData = GetManageAllDataResponseEntity().obs;
+  // /// 推广管理总数据
+  // final _manageAllData = GetManageAllDataResponseEntity().obs;
+  //
+  // /// 获取推广管理总数据
+  // GetManageAllDataResponseEntity get manageAllData => _manageAllData.value;
+  //
+  // /// 设置推广管理总数据
+  // set manageAllData(GetManageAllDataResponseEntity value) {
+  //   _manageAllData(value);
+  // }
 
-  /// 获取推广管理总数据
-  GetManageAllDataResponseEntity get manageAllData => _manageAllData.value;
+  /// *****************
+  /// 推广管理
+  /// *****************
 
-  /// 设置推广管理总数据
-  set manageAllData(GetManageAllDataResponseEntity value) {
-    _manageAllData(value);
+  /// 是否筛选
+  final _isFilter = false.obs;
+
+  /// 获取是否筛选
+  bool get isFilter => _isFilter.value;
+
+  /// 设置是否筛选
+  set isFilter(bool value) {
+    _isFilter(value);
   }
+
+  /// 获取我的个人代理信息
+  final _agentPartnerStatus = GetAgentPartnerStatusResponseData().obs;
+
+  ///
+  GetAgentPartnerStatusResponseData get agentPartnerStatus =>
+      _agentPartnerStatus.value;
+
+  ///
+  set agentPartnerStatus(GetAgentPartnerStatusResponseData value) {
+    _agentPartnerStatus(value);
+  }
+
+  /// 获取用户统计信息
+  final _promoterRelationUserInfo =
+      GetPromoterRelationUserInfoResponseData().obs;
+
+  ///
+  GetPromoterRelationUserInfoResponseData get promoterRelationUserInfo =>
+      _promoterRelationUserInfo.value;
+
+  ///
+  set promoterRelationUserInfo(GetPromoterRelationUserInfoResponseData value) {
+    _promoterRelationUserInfo(value);
+  }
+
+  /// 获取用户已推广的分类
+  final _promoterRelationMerchantCount = 0.obs;
+
+  ///
+  int get promoterRelationMerchantCount => _promoterRelationMerchantCount.value;
+
+  ///
+  set promoterRelationMerchantCount(int value) {
+    _promoterRelationMerchantCount(value);
+  }
+
+  /// ********************
+  /// 推广管理结束
+  /// ********************
 
   /// 用户推广企业列表
   final _merchantList = <GetPromoterRelationMerchantListResponseData>[].obs;
@@ -224,7 +295,8 @@ class PromoteController extends GetxController with PromoteService {
         },
       ],
       "index": -1,
-      "title": "推广的城市"
+      "title": "推广的城市",
+      "noTitle": "暂未有可选城市",
     },
     {
       "dataList": [
@@ -234,7 +306,8 @@ class PromoteController extends GetxController with PromoteService {
         },
       ],
       "index": -1,
-      "title": "推广的分类"
+      "title": "推广的分类",
+      "noTitle": "暂未有可选分类",
     }
   ].obs;
 
@@ -272,15 +345,20 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 获取对公银行卡
-  Future<void> getMerchantBankCards() async {
+  Future<bool> getMerchantBankCards() async {
     final result = await getMerchantBankCard();
 
     if (result != null) {
       _merchantBankCard(result);
+      return true;
     }
+    return false;
   }
 
+  /// 已遗弃
+  ///
   /// 获取管理总数据
+  ///
   Future<void> getManageAllDatas() async {
     if (userId == null) {
       DSToast.show(text: "用户id为空!");
@@ -294,26 +372,26 @@ class PromoteController extends GetxController with PromoteService {
       final result = await getManageAllData(userId: userId!);
 
       if (result != null) {
-        _manageAllData(result);
+        // _manageAllData(result);
 
         /// 推广的城市
         if (result.promoterRelationCityList != null) {
-          final Map<String, String> cityMap = {};
           result.promoterRelationCityList?.map((e) {
+            final Map<String, String> cityMap = {};
             cityMap["value"] = e.name!;
             cityMap["params"] = e.id!;
+            cityList.add(cityMap);
           }).toList();
-          cityList.add(cityMap);
         }
 
         /// 推广分类
         if (result.promoterRelationTagList != null) {
-          final Map<String, String> tagMap = {};
           result.promoterRelationTagList?.map((e) {
+            final Map<String, String> tagMap = {};
             tagMap["value"] = e.name!;
             tagMap["params"] = e.code!;
+            tagList.add(tagMap);
           }).toList();
-          tagList.add(tagMap);
         }
         filterList[0]["dataList"] = cityList;
         filterList[1]["dataList"] = tagList;
@@ -326,6 +404,113 @@ class PromoteController extends GetxController with PromoteService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 获取我的个人代理信息
+  Future<void> getAgentPartnerStatusInfo() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+
+    getAgentPartnerStatus(
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        _agentPartnerStatus(value);
+      }
+    });
+  }
+
+  /// 获取推广人城市列表
+  Future<void> getPromoterRelationCityLists() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+    final List<Map<String, String>> cityList = [];
+
+    getPromoterRelationCityList(
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        value.map((e) {
+          final Map<String, String> cityMap = {};
+          cityMap["value"] = e.name!;
+          cityMap["params"] = e.id!;
+          cityList.add(cityMap);
+        }).toList();
+
+        filterList[0]["dataList"] = cityList;
+        filterList.assignAll(filterList.toList());
+      }
+    });
+  }
+
+  /// 获取用户统计信息
+  Future<void> getPromoterRelationUserInfos() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+
+    getPromoterRelationUserInfo(
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        _promoterRelationUserInfo(value);
+      }
+    });
+  }
+
+  /// 获取用户推广企业列表
+  Future<void> getPromoterRelationTagLists() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+    final List<Map<String, String>> tagList = [];
+
+    getPromoterRelationTagList(
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        value.map((e) {
+          final Map<String, String> tagMap = {};
+          tagMap["value"] = e.name!;
+          tagMap["params"] = e.code!;
+          tagList.add(tagMap);
+        }).toList();
+
+        filterList[1]["dataList"] = tagList;
+        filterList.assignAll(filterList.toList());
+      }
+    });
+  }
+
+  /// 获取用户已推广的分类
+  Future<void> getPromoterRelationMerchantCounts() async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return;
+    }
+
+    getPromoterRelationMerchantCount(
+      userId: userId!,
+    ).then((value) {
+      if (value != null) {
+        _promoterRelationMerchantCount(value);
+      }
+    });
+  }
+
+  /// 第二版推广管理请求数据
+  Future<void> getManageData() async {
+    getAgentPartnerStatusInfo();
+    getPromoterRelationCityLists();
+    getPromoterRelationUserInfos();
+    getPromoterRelationTagLists();
+    getPromoterRelationMerchantCounts();
   }
 
   /// 页码
@@ -342,13 +527,16 @@ class PromoteController extends GetxController with PromoteService {
   String? handleParams({
     int index = 0,
   }) {
+    if (filterList[index]["index"] == -1) {
+      return "";
+    }
     if (filterList[index]["dataList"][filterList[index]["index"]]["params"] !=
         "") {
       return filterList[index]["dataList"][filterList[index]["index"]]["params"]
           .toString();
     }
 
-    return null;
+    return "";
   }
 
   /// 获取用户推广企业列表
@@ -379,13 +567,60 @@ class PromoteController extends GetxController with PromoteService {
       endDT: endDT.isNotEmpty
           ? DateTime.parse(endDT).format(format: "yyyyMMdd")
           : "",
-      // merchantCityId: handleParams(index: 0),
-      // tagCode: handleParams(index: 1),
+      merchantCityId: handleParams(index: 0),
+      tagCode: handleParams(index: 1),
     ).then((value) {
       if (value != null) {
         _merchantList.addAll(value);
       }
     });
+  }
+
+  /// 获取用户推广企业列表
+  Future<
+      DSListRequestNetworkResult<
+          GetPromoterRelationMerchantListResponseData>> getDatas(
+    int page,
+  ) async {
+    if (userId == null) {
+      DSToast.show(text: "用户id为空!");
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
+    }
+
+    print(
+        'print 18:02: ${startDT.isNotEmpty ? DateTime.parse(startDT).format(format: "yyyyMMdd") : ""}');
+
+    const int limit = 20;
+    final int skip = (page - 1) * limit;
+
+    final _result = await getPromoterRelationMerchantList(
+      limit: limit,
+      skip: skip,
+      userId: userId!,
+      startDT: startDT.isNotEmpty
+          ? DateTime.parse(startDT).format(format: "yyyyMMdd")
+          : "",
+      endDT: endDT.isNotEmpty
+          ? DateTime.parse(endDT).format(format: "yyyyMMdd")
+          : "",
+      // merchantCityId: handleParams(index: 0),
+      // tagCode: handleParams(index: 1),
+    );
+
+    if (_result != null) {
+      return DSListRequestNetworkResult(
+        noMore: _result.isEmpty,
+        data: _result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 
   /// 审核状态

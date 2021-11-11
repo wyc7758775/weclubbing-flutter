@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/ds_listview.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
@@ -19,7 +20,7 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   /// tab索引
-  final _tabIndex = 99.obs;
+  final _tabIndex = 0.obs;
 
   /// tab索引
   int get tabIndex => _tabIndex.value;
@@ -31,8 +32,7 @@ class BrowseRecordsController extends GetxController with UserService {
   int get page => _page.value;
 
   ///刷新控制器
-  final DSListController<BrowseRecordsResponseList> listController =
-      DSListController<BrowseRecordsResponseList>();
+  final listController = DSListController<BrowseRecordsResponseList>();
 
   /// 页码
   set page(int value) {
@@ -41,16 +41,11 @@ class BrowseRecordsController extends GetxController with UserService {
 
   /// 刷新控制器
   // EasyRefreshController easyRefreshController = EasyRefreshController();
-  // EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
+  EasyRefreshControllerEx easyRefreshController = EasyRefreshControllerEx();
 
   /// tab索引
   set tabIndex(int value) {
     _tabIndex(value);
-    _page(1);
-    // dataList.clear();
-    // getBrowseRecord(tabList[value].code, page.toString());
-    // getData(page);
-    listController.callRefresh();
   }
 
   ///tabList
@@ -65,15 +60,15 @@ class BrowseRecordsController extends GetxController with UserService {
   }
 
   ///浏览记录数据
-  // final _dataList = <BrowseRecordsResponseList>[].obs;
-  //
-  // ///浏览记录数据
-  // List<BrowseRecordsResponseList> get dataList => _dataList;
-  //
-  // ///浏览记录数据
-  // set dataList(List<BrowseRecordsResponseList> value) {
-  //   _dataList(value);
-  // }
+  final _dataList = <BrowseRecordsResponseList>[].obs;
+
+  ///浏览记录数据
+  List<BrowseRecordsResponseList> get dataList => _dataList;
+
+  ///浏览记录数据
+  set dataList(List<BrowseRecordsResponseList> value) {
+    _dataList(value);
+  }
 
   ///初始化标签树
   Future<void> initTagTree() async {
@@ -91,31 +86,32 @@ class BrowseRecordsController extends GetxController with UserService {
     _tabList.insert(0, tagTreeSubs);
   }
 
-  /*
   /// 获取数据
   Future<void> getData() async {
-    await getBrowseRecord(
+    await getBrowseRecords(
         tabList.isEmpty ? 'all' : tabList[_tabIndex.value].code,
         page.toString());
   }
 
   ///获取全部收藏
-  Future<void> getBrowseRecord(String? catalog, String pageIndex) async {
+  Future<void> getBrowseRecords(String? catalog, String pageIndex) async {
     if (catalog == null) {
       return;
     }
-    if (pageIndex == "1") {
-      _dataList.clear();
-    }
     getUserBrowseRecord(catalog, pageIndex).then((value) {
-      _dataList.addAll(value.xList);
+      if (pageIndex == "1") {
+        _dataList.clear();
+      }
+
+      // _dataList.addAll(value.xList ?? []);
+
       if (value.count == _dataList.length) {
         easyRefreshController.finishLoad(noMore: true);
+      } else {
+        easyRefreshController.loadFinish(_dataList);
       }
     });
   }
-
-   */
 
   /// 清空用户浏览记录
   void delBrowseRecord() {
@@ -127,20 +123,9 @@ class BrowseRecordsController extends GetxController with UserService {
     });
   }
 
-  /// 获取浏览记录
-  Future<DSListRequestNetworkResult<BrowseRecordsResponseList>> getData(
-      int page) async {
-    // final List<BrowseRecordsResponseList> data = [];
-
-    final result = await getUserBrowseRecord(
-        tabIndex == 99 ? "all" : tabList[_tabIndex.value].code!,
-        page.toString());
-
-    // data.addAll(result.xList ?? []);
-
-    return DSListRequestNetworkResult<BrowseRecordsResponseList>(
-      noMore: result.xList == null || result.xList!.isEmpty,
-      data: result.xList,
-    );
+  ///获取全部收藏
+  Future<BrowseRecordsResponseEntity> getBrowseRecord(
+      String? catalog, String pageIndex) async {
+    return await getUserBrowseRecord(catalog ?? "all", pageIndex);
   }
 }

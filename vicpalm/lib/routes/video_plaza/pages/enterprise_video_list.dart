@@ -16,10 +16,26 @@ import 'package:weclubbing_design/widgets/list/list.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
 ///
+class EnterprisePageProps {
+  ///
+  EnterprisePageProps({
+    required this.item,
+    this.onLike,
+  });
+
+  /// 当前已请求数据列表
+  final GetVideoPlazaListItem item;
+
+  /// 关注回调
+  final Function(GetVideoPlazaListItem item, int index, bool isLike)? onLike;
+}
+
+///
 @GetXRouteGetPage(name: UserPageKeys.enterpriseVideoList)
 class EnterpriseVideoList extends StatefulWidget {
-  ///
   const EnterpriseVideoList({Key? key}) : super(key: key);
+
+  ///
 
   @override
   _EnterpriseVideoListState createState() => _EnterpriseVideoListState();
@@ -32,7 +48,9 @@ class _EnterpriseVideoListState extends State<EnterpriseVideoList> {
   @override
   Widget build(BuildContext context) {
     final _controller = Get.find<VideoPlazaController>();
-    final _item = Get.arguments as GetVideoPlazaListItem;
+    final _args = Get.arguments as EnterprisePageProps;
+    final _item = _args.item;
+    final onLike = _args.onLike;
     return DSNavBarTheme.merge(
       data: DSNavBarTheme.of(context).copyWith(
         navBarBackgroundColor: const Color.fromRGBO(15, 28, 60, 1),
@@ -139,15 +157,34 @@ class _EnterpriseVideoListState extends State<EnterpriseVideoList> {
         Get.toNamed<dynamic>(
           VideoPlazaPageKeys.videoPlazaList,
           arguments: VideoPlazaListPageProps(
-            fromEnterprise: true,
-            list: _listController.list,
-            pageCount: _listController.pageCount,
-            data: item,
-            index: index,
-          ),
+              fromEnterprise: true,
+              list: _listController.list,
+              pageCount: _listController.pageCount,
+              data: item,
+              index: index,
+              onLike: _handleLike),
         );
       },
-      child: EnterpriseVideoListItem(item: item, index: index),
+      child: EnterpriseVideoListItem(
+        item: item,
+        index: index,
+      ),
     );
+  }
+
+  void _handleLike(GetVideoPlazaListItem item, int index, bool isLike) {
+    bool _shouldUpdate = true;
+    for (final _item in _listController.list) {
+      if (item.merchantCode != null &&
+          _item.merchantCode! != null &&
+          _item.merchantCode == item.merchantCode) {
+        _item.collect = isLike ? 1 : 0;
+        _listController.upadteAt(index, _item);
+        _shouldUpdate = true;
+      }
+    }
+    if (_shouldUpdate) {
+      setState(() {});
+    }
   }
 }

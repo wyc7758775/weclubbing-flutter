@@ -3,7 +3,9 @@ import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.da
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 
 /// 控制器
@@ -96,17 +98,6 @@ class CompanyController extends GetxController with CompanyService {
   /// 是否展示企业信息
   set showDetails(bool value) {
     _showDetails(value);
-  }
-
-  /// 动态详情
-  final _newsDetails = CompanyNewsList().obs;
-
-  /// 动态详情
-  CompanyNewsList get newsDetails => _newsDetails.value;
-
-  /// 动态详情
-  set newsDetails(CompanyNewsList value) {
-    _newsDetails(value);
   }
 
   /// 获取企业信息
@@ -227,7 +218,30 @@ class CompanyController extends GetxController with CompanyService {
 
   /// 获取企业商品
   Future<CompanyGoods> getMerchantGoodsList(
-      {required String merchantCode, required int page}) async {
-    return await getCompanyGoods(merchantCode, page);
+      {required String merchantCode,
+      required int page,
+      String? typeCode}) async {
+    return await getCompanyGoods(merchantCode, page, typeCode: typeCode);
+  }
+
+  /// 获取动态详情
+  Future<CompanyNewsList?> getNewsInfoById({required String id}) async {
+    return await getNewsInfo(id: id);
+  }
+
+  /// 获取企业合伙人动态
+  Future<CompanyPartnerNewsEntity> getMerchantPartnerNews({
+    required String merchantCode,
+    required int page,
+    int? limit,
+  }) async {
+    return await getMerchantPartnerNewsService(
+        merchantCode: merchantCode, page: page);
+  }
+
+  /// 根据支付Code获取 企业信息
+  Future<MerchantInfoMerchant> getMerchantByPayCode(
+      {required String payCode}) async {
+    return await getMerchantByPayCodeService(payCode: payCode);
   }
 }

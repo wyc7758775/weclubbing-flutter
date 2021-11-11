@@ -12,7 +12,7 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   late String storeCode;
 
   ///上架商家code
-  late String onshelfStoreCode;
+  late String? onshelfStoreCode;
 
   ///订单用户code
   late String userCode;
@@ -39,7 +39,7 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   late OrderInfoUser user;
 
   ///地址
-  late String address;
+  late String address = '';
 
   ///联系人
   late String linkman;
@@ -281,7 +281,8 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///
   late int price;
-  // late dynamic afterSale;
+  late dynamic afterSale;
+
   ///
   late List<OrderInfoItemsCoupons> coupons;
   // late dynamic eventAddress;
@@ -298,6 +299,15 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///
   late int payPrice;
+
+  /// 用在房地产地址
+  late String? eventAddress;
+
+  /// 用在房地产地址经度
+  late int? eventLng;
+
+  /// 房地产纬度
+  late int? eventLat;
 }
 
 ///

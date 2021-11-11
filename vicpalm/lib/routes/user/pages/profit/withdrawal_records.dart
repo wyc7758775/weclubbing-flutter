@@ -90,85 +90,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
       titleLabel: "提现记录",
       body: Column(
         children: [
-          Container(
-            decoration: BoxDecoration(
-              border: Border(
-                  top: BorderSide(color: DSColors.color_E5),
-                  bottom: BorderSide(color: DSColors.color_E5)),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  color: DSColors.color_E5,
-                  height: 45,
-                  constraints: BoxConstraints(
-                      minWidth: MediaQuery.of(context).size.width / 2),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    children: [
-                      DSTouchable(
-                        onPress: () {
-                          showDatePicker(0);
-                        },
-                        child: Obx(() {
-                          return DSText(
-                            data: startTime.value.isEmpty
-                                ? "起始日期"
-                                : startTime.value,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
-                          );
-                        }),
-                      ),
-                      const SizedBox(width: 6),
-                      DSText(
-                        data: "至",
-                        style: TextStyle(color: DSColors.black3, fontSize: 14),
-                      ),
-                      const SizedBox(width: 6),
-                      DSTouchable(
-                        onPress: () {
-                          showDatePicker(1);
-                        },
-                        child: Obx(() {
-                          return DSText(
-                            data:
-                                endTime.value.isEmpty ? "结束日期" : endTime.value,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
-                          );
-                        }),
-                      ),
-                      const SizedBox(width: 12),
-                      Icon(
-                        Icons.calendar_today_outlined,
-                        size: 25,
-                        color: DSColors.black3,
-                      )
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Obx(() {
-                          return DSText(
-                            data:
-                                "共计￥${Util.getPriceInFen2yuan(controller.withdrawalSum)}",
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 12),
-                          );
-                        }),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          getDateTime(),
           Expanded(
             child: DSList<BillOutsResponseList>.list(
               listController: listController,
@@ -182,18 +104,41 @@ class WithdrawalRecords extends GetView<ProfitController> {
                     endTime: endTime.value.isEmpty ? null : endTime.value,
                     pageIndex: pageIndex);
 
-                dataList.addAll(result.xList ?? []);
+                // dataList.addAll(result.xList ?? []);
 
                 return DSListRequestNetworkResult<BillOutsResponseList>(
-                  noMore: dataList.length >= (result.count ?? 0),
-                  data: dataList,
+                  noMore: result.xList == null || (result.xList ?? []).isEmpty,
+                  data: result.xList,
                 );
               },
               itemBuilder: (BillOutsResponseList item, int index) {
-                final item = dataList[index];
+                // final item = dataList[index];
                 return DSTouchable(
                   onPress: () {
-                    toDetails(index);
+                    /// 2021-11-8 小梁说提现的状态，就是交易成功，交易类型就必定是提现
+                    final data = {
+                      "appTitle": "提现记录详情",
+                      "image": "assets/images/wallet/wallet_yinhangka.png",
+                      "title": "钱包提现",
+                      "money": "￥${Util.getPriceInFen2yuan(
+                        item.realAmount.toString(),
+                      )}",
+                      "subTitle": "",
+                      "data": [
+                        {"key": "提现银行", "value": item.bank},
+                        {"key": "当前状态", "value": "交易成功"},
+                        {"key": "交易类型", "value": "提现"},
+                        {
+                          "key": "提现日期",
+                          "value": DateTime.fromMicrosecondsSinceEpoch(
+                                  item.createdTime ?? 0)
+                              .format(format: "yyyy-MM-dd HH:mm:ss")
+                        },
+                        {"key": "交易单号", "value": item.code},
+                        {"key": "备注", "value": item.statusName},
+                      ]
+                    };
+                    toDetails(data);
                   },
                   child: WithdrawalItem(
                     date: DateTime.fromMicrosecondsSinceEpoch(
@@ -201,7 +146,10 @@ class WithdrawalRecords extends GetView<ProfitController> {
                         .format(format: "yyyy-MM-dd HH:mm:ss"),
                     image: item.bankName ?? "",
                     title: item.bank ?? "",
-                    money: Util.getPriceInFen2yuan(item.realAmount.toString()),
+                    money: Util.getPriceInFen2yuan(
+                      item.realAmount.toString(),
+                    ),
+                    statusName: item.statusName ?? "",
                   ),
                 );
               },
@@ -242,11 +190,118 @@ class WithdrawalRecords extends GetView<ProfitController> {
     );
   }
 
+  ///
+  Widget getDateTime() {
+    return Container(
+      height: 58,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: DSColors.color_F2)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(right: 12),
+            child: Obx(() {
+              return DSTouchable(
+                onPress: () {
+                  DSDatetimePicker.show(
+                      type: DSDatetimePickerType.date,
+                      maxDate: DateTime.now().add(const Duration(
+                        hours: 23,
+                      )),
+                      defaultDate: startTime.value.isEmpty
+                          ? DateTime.now().add(const Duration(
+                              days: -1,
+                            ))
+                          : DateTime.parse(startTime.value),
+                      onConfirm: (value) {
+                        final start = value.format(format: "yyyy-MM-dd");
+
+                        DSDatetimePicker.show(
+                            type: DSDatetimePickerType.date,
+                            minDate: DateTime.parse(start),
+                            defaultDate: DateTime.parse(start)
+                                .add(const Duration(days: 1)),
+                            onConfirm: (value) {
+                              final end = value.format(format: "yyyy-MM-dd");
+
+                              startTime(start);
+                              endTime(end);
+
+                              listController.callRefresh();
+                            });
+                      });
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      startTime.value.isEmpty ? "起始日期" : startTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
+                    ),
+                    Text(
+                      endTime.value.isEmpty ? "结束日期" : endTime.value,
+                      style: TextStyle(color: DSColors.black3, fontSize: 11),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ),
+          Icon(
+            Icons.keyboard_arrow_down,
+            size: 20,
+            color: DSColors.black6,
+          ),
+          Expanded(
+            child: Obx(() {
+              return Text(
+                "共计￥${Util.getPriceInFen2yuan(controller.withdrawalSum)}",
+                style: TextStyle(fontSize: 12, color: DSColors.black6),
+                textAlign: TextAlign.end,
+              );
+            }),
+          )
+        ],
+      ),
+    );
+  }
+
   /// 弹窗选日期
-  void showDatePicker(int type) {
-    final DateTime? maxDate = endTime.value.isEmpty
-        ? null
-        : DateTime.parse(endTime.value).add(const Duration(days: 1));
+  void showDatePicker() {
+    DSDatetimePicker.show(
+        type: DSDatetimePickerType.date,
+        maxDate: DateTime.now().add(const Duration(
+          hours: 23,
+        )),
+        defaultDate: startTime.value.isEmpty
+            ? DateTime.now().add(const Duration(
+                days: -1,
+              ))
+            : DateTime.parse(startTime.value),
+        onConfirm: (value) {
+          final start = value.format(format: "yyyy-MM-dd");
+
+          DSDatetimePicker.show(
+              type: DSDatetimePickerType.date,
+              minDate: DateTime.parse(start),
+              defaultDate: DateTime.parse(start).add(const Duration(days: 1)),
+              onConfirm: (value) {
+                final end = value.format(format: "yyyy-MM-dd");
+
+                startTime(start);
+                endTime(end);
+
+                listController.callRefresh();
+              });
+        });
+
+    /*
+    final DateTime? maxDate =
+        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
     final DateTime? minDate =
         startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
 
@@ -254,6 +309,17 @@ class WithdrawalRecords extends GetView<ProfitController> {
         type: DSDatetimePickerType.date,
         maxDate: type == 0 ? maxDate : null,
         minDate: type == 1 ? minDate : null,
+        defaultDate: type == 0
+            ? (startTime.value.isEmpty
+                ? DateTime.now().add(const Duration(
+                    days: -2,
+                  ))
+                : DateTime.parse(startTime.value))
+            : (endTime.value.isEmpty
+                ? DateTime.now().add(const Duration(
+                    days: -1,
+                  ))
+                : DateTime.parse(endTime.value)),
         onConfirm: (value) {
           if (type == 0) {
             startTime(value.format(format: "yyyy-MM-dd"));
@@ -263,24 +329,27 @@ class WithdrawalRecords extends GetView<ProfitController> {
           // getData(isRefresh: true);
           listController.callRefresh();
         });
+    */
   }
 
   /// 详情
-  void toDetails(int index) {
-    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails);
+  void toDetails(Map data) {
+    Get.toNamed<dynamic>(UserPageKeys.settlementWithdrawalDetails,
+        arguments: data);
   }
 }
 
 /// 提现Item
 class WithdrawalItem extends StatelessWidget {
   ///
-  const WithdrawalItem(
-      {Key? key,
-      required this.image,
-      required this.title,
-      required this.date,
-      required this.money})
-      : super(key: key);
+  const WithdrawalItem({
+    Key? key,
+    required this.image,
+    required this.title,
+    required this.date,
+    required this.money,
+    required this.statusName,
+  }) : super(key: key);
 
   /// 图片
   final String image;
@@ -294,13 +363,17 @@ class WithdrawalItem extends StatelessWidget {
   /// 金额
   final String money;
 
+  /// 状态
+  final String statusName;
+
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 70,
       margin: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.color_E5))),
+          border: Border(
+              bottom: BorderSide(width: 0.5, color: DSColors.borderColor))),
       child: Row(
         children: [
           ClipRRect(
@@ -331,19 +404,28 @@ class WithdrawalItem extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      Text(
+                        "￥$money",
+                        style: TextStyle(fontSize: 14, color: DSColors.black3),
+                      ),
                     ],
                   ),
-                  DSText(
-                    data: date,
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        date,
+                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      ),
+                      Text(
+                        statusName,
+                        style: TextStyle(fontSize: 12, color: DSColors.black3),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-          ),
-          DSText(
-            data: "￥$money",
-            style: TextStyle(fontSize: 14, color: DSColors.black3),
           ),
         ],
       ),

@@ -1,18 +1,18 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:video_thumbnail/video_thumbnail.dart' as thumbnail;
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:get/get.dart';
-import 'package:video_thumbnail/video_thumbnail.dart' as thumbnail;
-import 'dart:math';
 
 import 'ds_photo_view.dart';
 
@@ -284,10 +284,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                     onPress: () {
                       if (widget.delBack != null) {
                         widget.delBack!(
-                            index: i,
-                            path: widget.type == WidgetType.loc
-                                ? item.path!
-                                : item.url!);
+                            index: i, path: item.url ?? item.path ?? "");
                       }
                       fileList.remove(item);
                       if (item.uploadId != null) {
@@ -646,9 +643,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
               temp.state = 1;
               temp.progress = done.toDouble() / total.toDouble() * 100;
               fileList.refresh();
-              if (widget.callBack != null) {
-                widget.callBack!(fileList);
-              }
+              // if (widget.callBack != null) {
+              //   widget.callBack!(fileList);
+              // }
             }
           }
         }, onSuccess: (String uploadId, String url, String objectKey) {

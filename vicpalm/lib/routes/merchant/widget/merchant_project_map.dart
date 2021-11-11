@@ -65,19 +65,28 @@ class MerchantProjectMap extends StatelessWidget {
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 34, left: 16, right: 16),
+        margin: const EdgeInsets.only(top: 12, left: 12, right: 12),
+        padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: DSColors.white,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "项目周边",
-              style: TextStyle(fontSize: 16, color: DSColors.black),
+              style: TextStyle(
+                fontSize: 17,
+                color: DSColors.black3,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: SizedBox(
-                height: 120,
+                height: 132,
                 child: AMapWidget(
                   apiKey: AppConfig.aMapKey,
                   onMapCreated: onMapCreated,
@@ -85,181 +94,196 @@ class MerchantProjectMap extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
-            Container(
-              height: 244,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: DSColors.white,
-              ),
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: 40,
-                    child: Obx(() {
-                      int count = helper.mapDataList.length > 4
-                          ? 4
-                          : helper.mapDataList.length;
-
-                      double width =
-                          (MediaQuery.of(context).size.width - 32) / count;
-
-                      return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children:
+            const SizedBox(height: 18),
+            Column(
+              children: [
+                SizedBox(
+                  height: 31,
+                  // padding: EdgeInsets.only(left: 16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Obx(() {
+                          List<Widget> list =
                               helper.mapDataList.asMap().keys.map((index) {
                             final item = helper.mapDataList[index];
                             return DSTouchable(
                                 onPress: () {
                                   tabIndex(index);
                                 },
-                                child: SizedBox(
-                                  width: width,
-                                  child: Column(
-                                    children: [
-                                      Expanded(
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            ImageIcon(
-                                              AssetImage(
-                                                  item["icon"].toString()),
-                                              size: 20,
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        ImageIcon(
+                                          AssetImage(item["icon"].toString()),
+                                          size: 16,
+                                          color: index == tabIndex.value
+                                              ? DSColors.primaryColor
+                                              : DSColors.black9,
+                                        ),
+                                        const SizedBox(
+                                          width: 2,
+                                        ),
+                                        Text(
+                                          item["title"].toString(),
+                                          style: TextStyle(
                                               color: index == tabIndex.value
                                                   ? DSColors.primaryColor
                                                   : DSColors.black9,
-                                            ),
-                                            const SizedBox(
-                                              width: 2,
-                                            ),
-                                            Text(
-                                              item["title"].toString(),
-                                              style: TextStyle(
-                                                  color: index == tabIndex.value
-                                                      ? DSColors.primaryColor
-                                                      : DSColors.black9,
-                                                  fontSize: 14),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                      Container(
-                                        height: 2,
-                                        width: 20,
-                                        color: index == tabIndex.value
-                                            ? DSColors.primaryColor
-                                            : null,
-                                      )
-                                    ],
-                                  ),
-                                ));
-                          }).toList(),
-                        ),
-                      );
-                    }),
-                  ),
-                  Expanded(
-                      child: MediaQuery.removePadding(
-                    context: context,
-                    removeTop: true,
-                    removeBottom: true,
-                    child: Obx(() {
-                      final map = helper.mapDataList[tabIndex.value];
-                      final list = map["data"] as RxList<AmapPoisPois>;
-
-                      return ListView.builder(
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: list.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          final item = list[index];
-                          return Container(
-                            decoration: BoxDecoration(
-                                border: Border(
-                                    bottom:
-                                        BorderSide(color: DSColors.color_E5))),
-                            constraints: const BoxConstraints(minHeight: 70),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        item.name ?? "",
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            color: DSColors.black),
-                                      ),
+                                              fontSize: 15),
+                                        )
+                                      ],
                                     ),
-                                    SizedBox(
-                                      width: 80,
-                                      child: Text(
-                                        "${item.distance ?? 0}m",
-                                        style: TextStyle(
-                                            fontSize: 12,
-                                            color: DSColors.black9),
-                                        textAlign: TextAlign.end,
-                                      ),
+                                    Container(
+                                      margin: const EdgeInsets.only(top: 4),
+                                      height: 2,
+                                      width: 16,
+                                      color: index == tabIndex.value
+                                          ? DSColors.primaryColor
+                                          : null,
                                     )
                                   ],
+                                ));
+                          }).toList();
+
+                          /*
+                          for (int i = list.length; i >= 0; i--) {
+                            if (list.length > 4) {
+                              list.removeLast();
+                            }
+                          }*/
+
+                          if (helper.mapDataList.length > 4) {
+                            return SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Wrap(spacing: 32, children: list),
+                            );
+                          } else {
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: list,
+                            );
+                          }
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
+                Obx(() {
+                  final map = helper.mapDataList[tabIndex.value];
+                  final list = map["data"] as RxList<AmapPoisPois>;
+                  return Column(
+                    children: list.asMap().keys.map((i) {
+                      final item = list[i];
+                      if (i > 3) {
+                        return Container();
+                      }
+                      return Container(
+                        decoration: BoxDecoration(
+                            border: i == 3
+                                ? null
+                                : Border(
+                                    bottom: BorderSide(
+                                        width: 0.5,
+                                        color: DSColors.borderColor))),
+                        padding: const EdgeInsets.only(top: 12, bottom: 12),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    item.name ?? "",
+                                    style: TextStyle(
+                                        fontSize: 15, color: DSColors.black3),
+                                  ),
                                 ),
-                                const SizedBox(height: 8),
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: map["title"].toString() == "交通"
-                                          ? Wrap(
-                                              spacing: 6,
-                                              runSpacing: 3,
-                                              children: item.address
-                                                  .toString()
-                                                  .split(";")
-                                                  .map((temp) {
-                                                return Container(
-                                                  padding: const EdgeInsets
-                                                          .symmetric(
-                                                      vertical: 2,
-                                                      horizontal: 3),
-                                                  decoration: BoxDecoration(
-                                                    border: Border.all(
-                                                        color: DSColors
-                                                            .primaryColor),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            20),
-                                                  ),
-                                                  child: Text(
-                                                    "$temp路",
-                                                    style: TextStyle(
-                                                        color: DSColors
-                                                            .primaryColor,
-                                                        fontSize: 10),
-                                                  ),
-                                                );
-                                              }).toList(),
-                                            )
-                                          : Text(
-                                              item.address ?? "",
-                                              style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: DSColors.black9),
-                                            ),
-                                    ),
-                                    const SizedBox(width: 80)
-                                  ],
+                                SizedBox(
+                                  width: 80,
+                                  child: Text(
+                                    "${item.distance ?? 0}m",
+                                    style: TextStyle(
+                                        fontSize: 13, color: DSColors.black9),
+                                    textAlign: TextAlign.end,
+                                  ),
                                 )
                               ],
                             ),
-                          );
-                        },
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: map["title"].toString() == "交通"
+                                      ? Wrap(
+                                          spacing: 4,
+                                          runSpacing: 4,
+                                          children: item.address
+                                              .toString()
+                                              .split(";")
+                                              .map((temp) {
+                                            return Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 2,
+                                                      horizontal: 6),
+                                              decoration: BoxDecoration(
+                                                border: Border.all(
+                                                    color:
+                                                        DSColors.primaryColor),
+                                                borderRadius:
+                                                    BorderRadius.circular(20),
+                                              ),
+                                              child: Text(
+                                                "$temp路",
+                                                style: TextStyle(
+                                                    color:
+                                                        DSColors.primaryColor,
+                                                    fontSize: 11),
+                                              ),
+                                            );
+                                          }).toList(),
+                                        )
+                                      : Text(
+                                          item.address ?? "",
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              color: DSColors.black9),
+                                        ),
+                                ),
+                                // const SizedBox(width: 80)
+                              ],
+                            )
+                          ],
+                        ),
                       );
-                    }),
-                  )),
-                ],
-              ),
+                    }).toList(),
+                  );
+                })
+
+                /*
+                Expanded(
+                    child: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  removeBottom: true,
+                  child: Obx(() {
+                    final map = helper.mapDataList[tabIndex.value];
+                    final list = map["data"] as RxList<AmapPoisPois>;
+
+                    return ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: list.length,
+                      itemBuilder: (BuildContext context, int index) {
+                      },
+                    );
+                  }),
+                )),
+                */
+              ],
             )
           ],
         ),

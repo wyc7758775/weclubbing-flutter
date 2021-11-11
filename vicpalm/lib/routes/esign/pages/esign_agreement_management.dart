@@ -1,17 +1,29 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/esign/bindings/agreement_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/widgets/esign_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+export 'package:com_weclubbing_vicpalm/routes/esign/bindings/agreement_list_bindings.dart';
 
-@GetXRouteGetPage(name: EsignPageKeys.agreementManagement)
+@GetXRouteGetPage(
+    name: EsignPageKeys.agreementManagement,
+    binding: AgreementListBinding,
+    middlewares: [
+      MustSignIn,
+    ],
+)
 
 /// 协议管理列表
 class EsingAgreementManagement extends StatelessWidget {
@@ -21,14 +33,19 @@ class EsingAgreementManagement extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-      titleLabel: "协议管理",
+    return Scaffold(
+      appBar: const DSNavBar(title: Text("协议管理",
+          style: TextStyle(
+              color: CustomTheme.naviBarTitleColor, //设置字体颜色
+              fontSize: CustomTheme.fontSize18,
+              fontFamily: CustomTheme.fontFamily //设置字体大小ß
+          ))),
       body: DSList<List<AgreementListItem>>.list(
-          listController: _controller.listController,
-          requestNetworkData: _controller.getAgreementList,
-          itemBuilder: _buildItem,
-        ),
-      );
+        listController: _controller.listController,
+        requestNetworkData: _controller.getAgreementList,
+        itemBuilder: _buildItem,
+      ),
+    );
   }
 
   Widget _buildAgreementItem(AgreementListItem item) {

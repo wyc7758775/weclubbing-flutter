@@ -27,60 +27,33 @@ class MerchantElite extends StatelessWidget {
     }
 
     return Container(
-      height: 60,
-      margin: const EdgeInsets.only(left: 12, right: 12, top: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      height: 68,
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(10)),
         color: DSColors.white,
       ),
       child: Row(
         children: [
-          Container(
-            margin: const EdgeInsets.only(right: 15),
-            width: 25,
-            height: 25,
-            decoration: BoxDecoration(
-                borderRadius: const BorderRadius.all(Radius.circular(10)),
-                color: DSColors.black3),
-            child: Center(
-              child: Icon(
-                Icons.flag,
-                color: DSColors.white,
-                size: 18,
-              ),
-            ),
+          Image.asset(
+            "assets/images/merchant/ic_merchant_elite.png",
+            width: 39,
           ),
           Expanded(
-            child: Text(
-              "旗下精英",
-              style: TextStyle(color: DSColors.black, fontSize: 14),
-            ),
+            child: Container(),
           ),
-          Stack(
-            alignment: Alignment.bottomCenter,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Positioned(
-                bottom: 0,
-                left: 8,
-                right: 8,
-                child: Container(
-                  height: 8,
-                  color: DSColors.color_F8CA93,
-                ),
+              Text(
+                countStr.toString(),
+                style: TextStyle(fontSize: 18, color: DSColors.black),
               ),
-              Row(
-                children: [
-                  Text(
-                    countStr,
-                    style: TextStyle(fontSize: 18, color: DSColors.black),
-                  ),
-                  Text(
-                    "人",
-                    style: TextStyle(fontSize: 12, color: DSColors.black),
-                  ),
-                ],
-              )
+              Text(
+                "人",
+                style: TextStyle(fontSize: 16, color: DSColors.black),
+              ),
             ],
           )
         ],

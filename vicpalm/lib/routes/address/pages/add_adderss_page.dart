@@ -141,7 +141,7 @@ class AddAddressPage extends StatelessWidget {
                   },
                   child: Row(
                     children: [
-                      Text('所有地区', style: title1),
+                      Text('所在地区', style: title1),
                       const SizedBox(width: 24),
                       Flexible(
                         child: Obx(
@@ -149,7 +149,7 @@ class AddAddressPage extends StatelessWidget {
                             _editAddressController
                                         .customerAddress.provinceName ==
                                     null
-                                ? '请选择所在地址'
+                                ? '请选择所在地区'
                                 : "${_editAddressController.customerAddress.provinceName}"
                                     "${_editAddressController.customerAddress.cityName}"
                                     "${_editAddressController.customerAddress.areaName}",

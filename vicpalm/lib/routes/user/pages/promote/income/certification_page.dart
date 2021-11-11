@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -7,15 +6,11 @@ import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_bindin
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/certification_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/camera_page.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
-import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
-import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
@@ -282,6 +277,10 @@ class _CertificationPageState extends State<CertificationPage> {
                     : [_certificationController.license],
                 callBack: (value) {
                   _certificationController.licenseUploadList = value;
+
+                  if ((value[0].url ?? "").isNotEmpty) {
+                    _certificationController.license = value[0].url!;
+                  }
                   // _editCardController.videoUrl = value[0];
                 },
                 delBack: ({required int index, required String path}) {
@@ -358,8 +357,11 @@ class _CertificationPageState extends State<CertificationPage> {
                               fileType: FileType.image,
                               cellWidth: MediaQuery.of(context).size.width,
                               cellHeight: 100,
-                              addBuilder: (BuildContext context, Size size,
-                                  Function action) {
+                              addBuilder: (
+                                BuildContext context,
+                                Size size,
+                                Function action,
+                              ) {
                                 return DSTouchable(
                                   onPress: () {
                                     action();
@@ -375,6 +377,8 @@ class _CertificationPageState extends State<CertificationPage> {
                                 _certificationController.idCardFrontUploadList =
                                     value;
                                 if (value[0].url != null) {
+                                  _certificationController.idCardFront =
+                                      value[0].url!;
                                   _certificationController.handleScanIdCard(
                                     url: value[0].url!,
                                     configure: 1,
@@ -434,6 +438,8 @@ class _CertificationPageState extends State<CertificationPage> {
                                     value;
 
                                 if (value[0].url != null) {
+                                  _certificationController.idCardBack =
+                                      value[0].url!;
                                   _certificationController.handleScanIdCard(
                                     url: value[0].url!,
                                     configure: 0,
@@ -553,8 +559,9 @@ class _CertificationPageState extends State<CertificationPage> {
                           allow: true,
                         ), //只允许输入数字，字母
                       ],
+                      textCapitalization: TextCapitalization.words,
 
-                      // keyboardType: TextInputType.number,
+                      // keyboardType: TextInputType.text,
                       decoration: InputDecoration(
                         hintTextDirection: TextDirection.rtl,
                         hintText: "请输入证件号码",
@@ -927,6 +934,9 @@ class _CertificationPageState extends State<CertificationPage> {
                         : [_certificationController.authorization],
                     callBack: (value) {
                       _certificationController.authorizationUploadList = value;
+                      if ((value[0].url ?? "").isNotEmpty) {
+                        _certificationController.authorization = value[0].url!;
+                      }
                       // _editCardController.videoUrl = value[0];
                     },
                     delBack: ({

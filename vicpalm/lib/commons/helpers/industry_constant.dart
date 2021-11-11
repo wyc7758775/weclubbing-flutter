@@ -1,11 +1,11 @@
 /// 行业参数
 class IndustryConstant {
   // static const String ROOT_HOME_TAG = "merchantHome";
-  // static const String ROOT_TAG = "merchant";
+  static const String ROOT_TAG = "merchant";
   // static const String APP_NAME = "weclubbing";
   // static const String APP_NAME_STRING = "掌创人生";
   // static const String Customer_NAME = "掌创客服";
-  // static const String APP_SHORT_NAME = "掌创";
+  static const String APP_SHORT_NAME = "掌创";
   //
   // /// 2021/9/16版本  wx6d7d3c07c837534e
   // static const String wxAppId = "wxb76f085893553aa2";

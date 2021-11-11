@@ -60,6 +60,10 @@ class UserPageKeys {
   /// 说明: 代理团队
   static const String promoterTeamPage = "/promoterTeamPage";
 
+  /// create by 韦斌 on 2021/11/1 14:50
+  /// 说明: 代理人详情
+  static const String proxyDetailsPage = "/ProxyDetailsPage";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 
@@ -74,6 +78,10 @@ class UserPageKeys {
 
   /// 运费模板编辑页
   static const String freightInfo = "/freightInfo";
+
+  /// 获取运费模板详情
+  static const String proLogisticsInfo =
+      "/order/logisticstemple/getProLogisticsInfo";
 
   /// 收支记录
   static const String incomeExpensesRecords = "/incomeExpensesRecords";
@@ -150,4 +158,7 @@ class UserPageKeys {
 
   ///企业视频列表
   static const String enterpriseVideoList = "/enterpriseVideoList";
+
+  /// 未审核未到账金额
+  static const String unExamineUnArrivalDetails = "/unExamineUnArrivalDetails";
 }

@@ -3,6 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -11,8 +13,8 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: SettingPageKeys.aboutUs)
 class AbountUsPage extends StatelessWidget {
-  const AbountUsPage({Key? key}) : super(key: key);
-
+  // const AbountUsPage({Key? key}) : super(key: key);
+  final loadOk = false.obs;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,11 +30,21 @@ class AbountUsPage extends StatelessWidget {
       body:  Center(
       child: Expanded(
       child:
-      WebView(
-      initialUrl: "https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/about_us.html",
-      //JS执行模式 是否允许JS执行
-      javascriptMode: JavascriptMode.unrestricted,
-    )))
+      Stack(
+        children: [WebView(
+        initialUrl: "https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/about_us.html",
+        //JS执行模式 是否允许JS执行
+        javascriptMode: JavascriptMode.unrestricted,
+          onPageFinished: (url) {
+            loadOk(true);
+          },
+    ),
+          Obx(() {
+            return loadOk.value==true?SizedBox():Container(
+              color: Colors.white,
+            );
+          })]
+      )))
 
 
       // Center(

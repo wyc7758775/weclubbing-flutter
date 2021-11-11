@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bank_sms_response_entity.dart';
@@ -14,12 +15,14 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/gift_r
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/merchant_step_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/merchant_type_buy_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/red_envelope_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrade_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/merchant_memberBalance_recharge_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_package_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/settlement_info_response_entity.dart';
@@ -116,7 +119,7 @@ mixin PayService {
     // int? password,
     // int? cleartext,
     required ProductRequest model,
-    bool showLoading = true,
+    bool showLoading = false,
     bool showErrorToast = true,
   }) async {
     try {
@@ -172,7 +175,7 @@ mixin PayService {
   /// * [model] 类型: [ShoppingRequest], 选填, 请求模型
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> shoppingPay({
+  Future<PayResponseData?> shoppingPay({
     // required List<dynamic> carts,
     // required String frpCode,
     // String? vipCouponCodesPram,
@@ -193,7 +196,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
           path: getPayLink(mark: PayApi.shoppingPayUrl),
           showLoading: showLoading,
           showErrorToast: showErrorToast,
@@ -214,7 +217,7 @@ mixin PayService {
           );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('shoppingPay', error: e);
@@ -836,7 +839,7 @@ mixin PayService {
   ///
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> memberRechargePay({
+  Future<PayResponseData?> memberRechargePay({
     required MemberRechargeRequest model,
     bool showLoading = true,
     bool showErrorToast = true,
@@ -846,7 +849,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.memberRechargePayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -854,11 +857,12 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('memberRechargePay', error: e);
     }
+    return null;
   }
 
   /// 红包支付
@@ -950,7 +954,7 @@ mixin PayService {
   ///
   /// * [showErrorToast] 类型: bool, 选填, 是否显示操作信息
   /// * [showLoading] 类型: bool, 选填, 是否显示loading
-  Future<BankSmsResponseData?> verifyBankSms({
+  Future<ApiClientResult<BankSmsResponseData>?> verifyBankSms({
     required String orderCode,
     required String orderType,
     required String payerName,
@@ -958,7 +962,7 @@ mixin PayService {
     required String payerBankCardNo,
     required String payerMobile,
     required String smsCode,
-    bool showErrorToast = true,
+    bool showErrorToast = false,
     bool showLoading = true,
   }) async {
     try {
@@ -978,9 +982,7 @@ mixin PayService {
         },
       );
 
-      if (_result.isDataValid) {
-        return _result.data!;
-      }
+      return _result;
     } on Exception catch (e) {
       Logger().debug('verifyBankSms', error: e);
     }
@@ -1039,5 +1041,25 @@ mixin PayService {
     }
 
     return null;
+  }
+
+  /// 订单合并支付
+  /// @orderCodes: 订单编号以逗号相隔
+  Future<PayResponseData?> getBatchPayInfo(
+      {required OrderBatchRequest params}) async {
+    try {
+      final _result = await ApiClient().postResult<PayResponseData>(
+          path: PayApi.orderBatchPay,
+          showErrorToast: true,
+          query: <String, String>{
+            'orderCodes': params.orderCodes.toString(),
+            'frpCode': params.frpCode.toString()
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug('getBatchPayInfo->订单合并支付', error: error);
+    }
   }
 }

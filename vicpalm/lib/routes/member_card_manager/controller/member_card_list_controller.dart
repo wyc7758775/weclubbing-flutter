@@ -60,7 +60,9 @@ class MemberCardListController extends GetxController with MemberCardListService
       print("会员卡列表"+result.toJson().toString());
       ApiClientResult<MemberCardListEntity> model = result;
       final MemberCardListEntity entity = model.data!;
-
+      if (index=="1"||index==1){
+        memberCardList.clear();
+      }
       if (entity.xList!.length > 0){
         memberCardList.addAll(entity.xList!);
         print("clerkList"+memberCardList.toString());

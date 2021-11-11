@@ -437,6 +437,9 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
 				? int.tryParse(json['price'])
 				: json['price'].toInt();
 	}
+	if (json['afterSale'] != null) {
+		data.afterSale = json['afterSale'];
+	}
 	if (json['coupons'] != null) {
 		data.coupons = (json['coupons'] as List).map((v) => OrderInfoItemsCoupons().fromJson(v)).toList();
 	}
@@ -459,6 +462,19 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
 		data.payPrice = json['payPrice'] is String
 				? int.tryParse(json['payPrice'])
 				: json['payPrice'].toInt();
+	}
+	if (json['eventAddress'] != null) {
+		data.eventAddress = json['eventAddress'].toString();
+	}
+	if (json['eventLng'] != null) {
+		data.eventLng = json['eventLng'] is String
+				? int.tryParse(json['eventLng'])
+				: json['eventLng'].toInt();
+	}
+	if (json['eventLat'] != null) {
+		data.eventLat = json['eventLat'] is String
+				? int.tryParse(json['eventLat'])
+				: json['eventLat'].toInt();
 	}
 	return data;
 }
@@ -484,11 +500,15 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
 	data['returnAble'] = entity.returnAble;
 	data['damagePrice'] = entity.damagePrice;
 	data['price'] = entity.price;
+	data['afterSale'] = entity.afterSale;
 	data['coupons'] =  entity.coupons.map((v) => v.toJson()).toList();
 	data['status'] = entity.status;
 	data['balanceAmount'] = entity.balanceAmount;
 	data['autoFinishTime'] = entity.autoFinishTime;
 	data['payPrice'] = entity.payPrice;
+	data['eventAddress'] = entity.eventAddress;
+	data['eventLng'] = entity.eventLng;
+	data['eventLat'] = entity.eventLat;
 	return data;
 }
 

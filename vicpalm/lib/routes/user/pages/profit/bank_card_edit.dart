@@ -1,10 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/bank_card_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -29,6 +32,9 @@ class _BankCardEditState extends State<BankCardEdit> {
   /// 控制器
   BankCardController controller = Get.find<BankCardController>();
 
+  /// 收益控制器
+  final profitController = Get.find<ProfitController>();
+
   /// 卡号
   final cardNo = TextEditingController();
 
@@ -41,8 +47,17 @@ class _BankCardEditState extends State<BankCardEdit> {
   /// 预留手机号
   final phone = TextEditingController();
 
+  /// 公司名称
+  final merchantName = TextEditingController();
+
+  /// 联行号
+  final businessCode = TextEditingController();
+
   /// 是否默认银行卡
   final isDefault = false.obs;
+
+  /// tabIndex
+  final tabIndex = 0.obs;
 
   @override
   void initState() {
@@ -62,21 +77,64 @@ class _BankCardEditState extends State<BankCardEdit> {
   Widget build(BuildContext context) {
     return PageWidget(
         titleLabel: Get.arguments == null ? "添加银行卡" : "编辑银行卡",
-        backgroundColor: DSColors.white,
-        body: Container(
-          padding: const EdgeInsets.only(left: 12),
+        backgroundColor: DSColors.color_F8,
+        body: Column(
+          children: [
+            if (cardId == null) getTab(),
+            if (controller.userInfo.merchantCode == null)
+
+              /// 不是企业
+              getPersonal()
+            else if (controller.bankCard.id != null)
+              controller.bankCard.isCompanyAccount == 1
+                  ? getMerchant()
+                  : getPersonal()
+            else
+              Obx(() {
+                if (tabIndex.value == 0) {
+                  return getPersonal();
+                } else {
+                  return getMerchant();
+                }
+              }),
+            const SizedBox(height: 24),
+            DSTouchable(
+                onPress: action,
+                child: Container(
+                  height: 44,
+                  margin: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: Center(
+                    child: Text(
+                      "确定",
+                      style: TextStyle(color: DSColors.white, fontSize: 15),
+                    ),
+                  ),
+                ))
+          ],
+        ));
+  }
+
+  /// 个人
+  Widget getPersonal() {
+    return Column(
+      children: [
+        Container(
+          color: DSColors.white,
           child: Column(
             children: [
               getRow(
-                title: "卡号",
+                title: "银行卡号",
                 hint: "请输入银行卡卡号",
                 textEditingController: cardNo,
                 action: DSTouchable(
                   onPress: cardNoScan,
-                  child: Icon(
-                    Icons.settings_overscan_sharp,
-                    size: 25,
-                    color: DSColors.black6,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
                   ),
                 ),
               ),
@@ -86,10 +144,9 @@ class _BankCardEditState extends State<BankCardEdit> {
                 textEditingController: id,
                 action: DSTouchable(
                   onPress: idScan,
-                  child: Icon(
-                    Icons.settings_overscan_sharp,
-                    size: 25,
-                    color: DSColors.black6,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
                   ),
                 ),
               ),
@@ -100,50 +157,133 @@ class _BankCardEditState extends State<BankCardEdit> {
               ),
               getRow(
                 color: DSColors.red,
-                title: "银行卡预留的手机号",
+                title: "手机号码",
                 hint: "请输入银行卡预留的手机号",
                 textEditingController: phone,
               ),
-              Container(
-                padding: const EdgeInsets.only(right: 12),
-                height: 40,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    DSText(
-                      data: "设置默认银行卡",
-                      style: TextStyle(fontSize: 14, color: DSColors.black3),
-                    ),
-                    Obx(() {
-                      return Switch(
-                          activeColor: DSColors.primaryColor,
-                          value: isDefault.value,
-                          onChanged: (value) {
-                            isDefault(value);
-                          });
-                    })
-                  ],
-                ),
-              ),
-              const SizedBox(
-                height: 40,
-              ),
-              DSTouchable(
-                  onPress: action,
-                  child: Container(
-                    height: 40,
-                    margin: const EdgeInsets.only(right: 12),
-                    color: DSColors.primaryColor,
-                    child: Center(
-                      child: DSText(
-                        data: "同意协议并绑定",
-                        style: TextStyle(color: DSColors.white),
-                      ),
-                    ),
-                  ))
             ],
           ),
-        ));
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          margin: const EdgeInsets.only(top: 21),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "设置默认银行卡",
+                style: TextStyle(fontSize: 15, color: DSColors.black3),
+              ),
+              Obx(() {
+                return CupertinoSwitch(
+                    activeColor: DSColors.primaryColor,
+                    value: isDefault.value,
+                    onChanged: (value) {
+                      isDefault(value);
+                    });
+              })
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// 对公
+  Widget getMerchant() {
+    return Column(
+      children: [
+        Container(
+          color: DSColors.white,
+          child: Column(
+            children: [
+              getRow(
+                title: "银行卡号",
+                hint: "请输入银行卡卡号",
+                textEditingController: cardNo,
+                action: DSTouchable(
+                  onPress: cardNoScan,
+                  child: Image.asset(
+                    "assets/images/icon_scan@3x.png",
+                    width: 25,
+                  ),
+                ),
+              ),
+              getRow(
+                title: "公司名称",
+                hint: "请输入公司名称",
+                textEditingController: merchantName,
+              ),
+              getRow(
+                title: "联行号",
+                hint: "请输入联行号",
+                textEditingController: businessCode,
+              ),
+              getRow(
+                color: DSColors.red,
+                title: "手机号码",
+                hint: "请输入银行卡预留的手机号",
+                textEditingController: phone,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget getTab() {
+    final titles = ["个人账户", "对公账户"];
+    return Container(
+      color: DSColors.white,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      margin: const EdgeInsets.only(bottom: 10),
+      child: IntrinsicHeight(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: titles.asMap().keys.map((index) {
+            return Obx(() {
+              return DSTouchable(
+                onPress: () {
+                  tabIndex(index);
+
+                  cardNo.text = "";
+                  id.text = "";
+                  phone.text = "";
+                  name.text = "";
+                  businessCode.text = "";
+                  merchantName.text = "";
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Text(
+                      titles[index],
+                      style: TextStyle(
+                          color: tabIndex.value == index
+                              ? DSColors.primaryColor
+                              : DSColors.black3,
+                          fontSize: 15),
+                    ),
+                    const SizedBox(height: 4),
+                    if (index == tabIndex.value)
+                      Container(
+                        height: 3,
+                        width: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(3),
+                          color: DSColors.primaryColor,
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            });
+          }).toList(),
+        ),
+      ),
+    );
   }
 
   /// 内容行
@@ -154,28 +294,30 @@ class _BankCardEditState extends State<BankCardEdit> {
       Widget? action,
       Color? color}) {
     return Container(
-      height: 40,
+      height: 48,
       padding: const EdgeInsets.only(right: 12),
+      margin: const EdgeInsets.only(left: 12),
       decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: DSColors.color_EE))),
+        border: Border(bottom: BorderSide(color: DSColors.borderColor)),
+        color: DSColors.white,
+      ),
       child: Row(
         children: [
-          DSText(
-            data: title,
-            style: TextStyle(fontSize: 14, color: color ?? DSColors.black3),
-          ),
-          const SizedBox(
-            width: 12,
+          SizedBox(
+            width: 88,
+            child: Text(
+              title,
+              style: TextStyle(fontSize: 15, color: DSColors.black3),
+            ),
           ),
           Expanded(
             child: TextField(
-              textAlign: TextAlign.right,
               controller: textEditingController,
               decoration: InputDecoration(
                   isDense: true,
                   border: InputBorder.none,
                   hintText: hint,
-                  hintStyle: const TextStyle(fontSize: 14),
+                  hintStyle: TextStyle(fontSize: 15, color: DSColors.black9),
                   contentPadding: EdgeInsets.zero),
             ),
           ),
@@ -190,19 +332,72 @@ class _BankCardEditState extends State<BankCardEdit> {
   }
 
   /// 银行卡扫描
-  void cardNoScan() {}
+  Future<void> cardNoScan() async {
+    AliyunController().pickerFile(
+        context: context,
+        max: 1,
+        pickBack: (urls) {
+          if (urls.isNotEmpty) {
+            controller.getScanBankcard(url: urls[0]).then((value) {
+              cardNo.text = value["number"].toString();
+            });
+          }
+        });
+  }
 
   /// 身份证扫描
-  void idScan() {}
+  void idScan() {
+    AliyunController().pickerFile(
+        context: context,
+        max: 1,
+        pickBack: (urls) {
+          if (urls.isNotEmpty) {
+            profitController.getIdMsgByImage(urls[0], 0).then((value) {
+              id.text = value?.num ?? "";
+            });
+          }
+        });
+  }
 
   /// 操作
   void action() {
-    if (cardNo.text.isEmpty ||
-        id.text.isEmpty ||
-        name.text.isEmpty ||
-        phone.text.isEmpty) {
-      DSToast.show(text: "请输入正确的信息");
-      return;
+    bool isCompany = false;
+    if (controller.bankCard.id != null &&
+        controller.bankCard.isCompanyAccount == 1) {
+      isCompany = true;
+    }
+    if (tabIndex.value == 1) {
+      isCompany = true;
+    }
+
+    if (isCompany) {
+      if (cardNo.text.isEmpty) {
+        DSToast.show(text: "请输入银行卡号");
+        return;
+      } else if (merchantName.text.isEmpty) {
+        DSToast.show(text: "请输入公司名称");
+        return;
+      } else if (businessCode.text.isEmpty) {
+        DSToast.show(text: "请输入联行号");
+        return;
+      } else if (phone.text.isEmpty || phone.text.length != 11) {
+        DSToast.show(text: "请输入正确的预留的手机号");
+        return;
+      }
+    } else {
+      if (cardNo.text.isEmpty) {
+        DSToast.show(text: "请输入银行卡号");
+        return;
+      } else if (id.text.isEmpty) {
+        DSToast.show(text: "请输入身份证号");
+        return;
+      } else if (name.text.isEmpty) {
+        DSToast.show(text: "请输入持卡人姓名");
+        return;
+      } else if (phone.text.isEmpty || phone.text.length != 11) {
+        DSToast.show(text: "请输入正确的预留的手机号");
+        return;
+      }
     }
 
     checkPassword();
@@ -223,7 +418,7 @@ class _BankCardEditState extends State<BankCardEdit> {
   void showPassword() {
     PaymentPassword.show(
         message: "绑定银行卡",
-        result: (value) {
+        result: (value, pin) {
           if (value) {
             submit();
           }

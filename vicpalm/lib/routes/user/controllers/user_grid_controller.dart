@@ -111,11 +111,17 @@ class UserGripController {
       case '待发货':
       case '待收获':
       case '售后':
-        Get.toNamed<dynamic>(OrderPageKeys.orderList,
-            arguments: getOrderListIndex(e.toString()));
+        Get.toNamed<dynamic>(OrderPageKeys.orderList, arguments: {
+          'index': getOrderListIndex(e.toString()),
+          'orderType': 'user'
+        });
         break;
-      case '收获地址':
-        Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
+      case '订单管理':
+        Get.toNamed<dynamic>(OrderPageKeys.orderList,
+            arguments: {'index': 0, 'orderType': 'business'});
+        break;
+      case '收货地址':
+        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
         break;
       case '协议管理':
         Get.toNamed<dynamic>(EsignPageKeys.agreementManagement);
@@ -438,10 +444,10 @@ class UserGripController {
   List<DSGridItem> iconInAccessibility() {
     return [
       DSGridItem(
-        text: "收获地址",
+        text: "收货地址",
         icon: DSIcons.photoO,
         onPress: () {
-          _navRoutersPress('收获地址');
+          _navRoutersPress('收货地址');
         },
       ),
       DSGridItem(

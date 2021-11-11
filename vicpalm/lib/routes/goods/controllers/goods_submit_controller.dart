@@ -1,14 +1,21 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_submit_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/payment_password_dailog.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///提交订单控制器
@@ -22,6 +29,12 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
   ///用户控制器
   final _userController = Get.find<UserController>();
 
+  ///
+  final _payController = Get.put(PayController());
+
+  ///
+  final _appController = Get.find<AppController>();
+
   /// 初始化
   Future<void> init() async {}
 
@@ -30,6 +43,72 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
   void onInit() {
     super.onInit();
     init();
+  }
+
+  /// 普通优惠券
+  /// chooseSku 选中的sku
+  Future<List<GoodsCouponsEntity>> getCoupons(
+    Map<String, dynamic> chooseSku,
+  ) async {
+    List<GoodsCouponsEntity> res = [];
+
+    ///判断是否登录
+    if (_userController.userInfo.id != '') {
+      final onshelfCode = chooseSku["onshelfCode"] as String;
+      final properties = chooseSku["properties"] as String;
+
+      final temp = getGoodsCouponsLists(onshelfCode, properties);
+
+      return temp;
+    }
+    return res;
+  }
+
+  ///获取优惠券,因为会员优惠券是基于普通优惠券基础，所以都一起拿
+  ///需要的参数
+  ///1、商品code
+  ///2、选中的skuProperties
+  ///3、provinceCode
+  ///4、couponCodes选中会员优惠券id
+  ///5、选中购买数量num
+  Future<GoodsVipCounponsResponseEntityEntity> getVipCoupons(
+    String eventCode,
+    String productCode,
+    String storeCode,
+    Map<String, dynamic> chooseSku,
+    String provinceCode,
+    List<String> couponCodes,
+    List<String> couponIds,
+    int num,
+  ) async {
+    GoodsVipCounponsResponseEntityEntity res =
+        GoodsVipCounponsResponseEntityEntity();
+
+    ///判断是否登录
+    if (_userController.userInfo.id != '' &&
+        eventCode != null &&
+        eventCode != "") {
+      final onshelfCode = chooseSku["onshelfCode"] as String;
+      final properties = chooseSku["properties"] as String;
+      final userCode = _userController.userInfo.code as String;
+
+      if (onshelfCode != "" && properties != "") {
+        final temp = getGoodsVipCouponList(
+            eventCode,
+            onshelfCode,
+            productCode,
+            storeCode,
+            userCode,
+            num,
+            properties,
+            couponCodes,
+            provinceCode,
+            couponIds);
+
+        return temp;
+      }
+    }
+    return res;
   }
 
   /// 提交订单前校验参数,提交前先校验一轮商品状态
@@ -92,26 +171,47 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
 
     /// 定金玩法提示
     if (data.product?.typeCode == "deposit" && data.product?.returnAble == 1) {
-      final damagePrice =
-          ((specMap["damagePrice"] as int) / 100).toDouble() * buyNum;
+      if (specMap["damagePrice"] != null) {
+        final int damagePrice = (specMap["damagePrice"] as int) * buyNum;
 
-      ///弹窗提示违约金，然后再调用submit
+        ///弹窗提示违约金，然后再调用submit
+        DSDialog.show(
+            titleText: "支付提醒",
+            messageText: "如需退款商家将扣除违约金¥" +
+                Util.getPriceInFen2yuan(damagePrice.toString()),
+            onConfirm: () {
+              ///先测试
+              submit(data, specMap, address, coupons, vipCoupons, buyNum, memo,
+                  clerkCode);
+            });
+      }
     }
 
     ///到店商品核销提示
-    if (data.product?.typeCode == "service" &&
+    else if (data.product?.typeCode == "service" &&
         data.product?.autoFinishTime != null) {
       ///提示核销多少天后核销时间到期，然后再调用submit
+      DSDialog.show(
+          titleText: "核销期限",
+          messageText: "支付成功${data.product?.autoFinishTime}天后，自动核销",
+          onConfirm: () {
+            ///先测试
+            submit(data, specMap, address, coupons, vipCoupons, buyNum, memo,
+                clerkCode);
+          });
     }
 
     /// 判断是否要保存物流地址，如果id为空，就是不是现成的地址
-    if (data.product?.typeCode == "logistics" && address.id == null) {
+    else if (data.product?.typeCode == "logistics" && address.id == null) {
       ///请求提交保存物流地址，然后再调用submit
+      DSToast.show(text: '还未处理没有地址情况,生成地址的情况');
+      submit(
+          data, specMap, address, coupons, vipCoupons, buyNum, memo, clerkCode);
+    } else {
+      ///先测试
+      submit(
+          data, specMap, address, coupons, vipCoupons, buyNum, memo, clerkCode);
     }
-
-    ///先测试
-    submit(
-        data, specMap, address, coupons, vipCoupons, buyNum, memo, clerkCode);
   }
 
   ///进一步校验
@@ -148,6 +248,23 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
       } else if (data.product?.typeCode == 'logistics') {
         ///真物流
         if (data.addressType == 'user') {
+          if (address.linkman.toString().isEmpty) {
+            DSToast.show(text: '请填写购买人姓名');
+            return;
+          }
+
+          if (!checkPhone(address.phone.toString())) {
+            DSToast.show(text: '请填写购买人手机号码');
+            return;
+          }
+
+          if (address.provinceCode.toString().isEmpty ||
+              address.cityCode.toString().isEmpty ||
+              address.address.toString().isEmpty) {
+            DSToast.show(text: '请填写购买人地址');
+            return;
+          }
+
           params['address'] = address.provinceName.toString() +
               address.cityName.toString() +
               address.areaName.toString() +
@@ -243,17 +360,85 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
 
     if (data.typeCode == 'universalRebate') {
       /// 全民赚佣
-      rebateEventNewSkuOrder(params);
+      Future.delayed(Duration.zero, () async {
+        final oderCode = await rebateEventNewSkuOrder(params);
+        checkVipBalance(oderCode, data, vipCoupons, true);
+      });
     } else if (data.typeCode == 'original') {
       /// 原价商品
-      originalEventNewSkuOrder(params);
+      Future.delayed(Duration.zero, () async {
+        final oderCode = await originalEventNewSkuOrder(params);
+        checkVipBalance(oderCode, data, vipCoupons, true);
+      });
     } else if (data.typeCode == 'inreward') {
       /// 名片商城
-      params['inviteCode'] = clerkCode;
-      internalRewardSkuOrderNew(params);
+      if (clerkCode == "") {
+        params['inviteCode'] = _userController.userInfo.code;
+      } else {
+        params['inviteCode'] = clerkCode;
+      }
+      Future.delayed(Duration.zero, () async {
+        final oderCode = await internalRewardSkuOrderNew(params);
+        checkVipBalance(oderCode, data, vipCoupons, true);
+      });
     } else {
       DSToast.show(text: '该商品类型不支持购买');
       return;
+    }
+  }
+
+  ///校验是否可以会员充值卷抵扣
+  void checkVipBalance(String orderCode, GetGoodsInfoResponseData data,
+      GoodsVipCounponsResponseEntityEntity vipCoupons, bool useBalance) {
+    if (orderCode != "") {
+      int balance = 0;
+      if (vipCoupons.allowDeductionBalance != 0 &&
+          data.isVipStore == "1" &&
+          data.currentUserIsEventStoreVip == "1" &&
+          data.allowCoupon != "0") {
+        balance = vipCoupons.allowDeductionBalance ?? 0;
+      }
+
+      if (useBalance && balance > 0) {
+        /// 使用支付密码校验
+
+        PaymentPassword.show(
+            message: "请输入支付密码",
+            result: (value, pin) {
+              final String password = pin;
+              if (value && password != "") {
+                final rsaPK = _appController.computedRSAPublicKey;
+                _payController.paySubmit(
+                    model: ProductRequest(
+                      orderCode: orderCode,
+                      deductBalance: 1,
+                      password: rsaPK!.encrypt(password),
+                      // orderCode: "",
+                    ),
+                    type: BuyType.product,
+                    callBack: (value) {
+                      value
+                          ? Get.toNamed<dynamic>(GoodsPageKeys.paySuccess)
+                          : null;
+                    });
+              } else {
+                DSToast.show(text: '密码错误');
+              }
+            });
+      } else {
+        /// 直接调起支付
+        ///
+        _payController.paySubmit(
+            model: ProductRequest(
+              orderCode: orderCode,
+              deductBalance: 0,
+              // orderCode: "",
+            ),
+            type: BuyType.product,
+            callBack: (value) {
+              Get.toNamed<dynamic>(GoodsPageKeys.paySuccess);
+            });
+      }
     }
   }
 

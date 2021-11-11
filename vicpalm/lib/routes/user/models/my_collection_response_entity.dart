@@ -53,6 +53,9 @@ class MyCollectionResponseList with JsonConvert<MyCollectionResponseList> {
   ///是否选中
   bool isChoose = false;
 
+  /// 是否展示遮罩
+  bool showMask = false;
+
   // dynamic? id;
   ///code
   String? code;
@@ -119,7 +122,7 @@ class MyCollectionResponseListInfo
   String? productTypeCode;
 
   ///状态
-  int? status;
+  int? status; // 2是正常，其他过期
 
   ///类型代码
   String? typeCode;

@@ -79,4 +79,21 @@ class GoodsApi {
   /// 提交名片商城商品
   static const String internalRewardEventSubmit =
       "/order/internalrewardevent/newSkuOrder";
+
+  ///  ========================guess : 猜你喜欢======================
+  /// 猜你喜欢直播
+  static const String guessChatrooms = "/remote/guess/chatrooms";
+
+  /// 猜你喜欢企业
+  static const String guessMerchants = "/remote/guess/merchants";
+
+  /// 提交已分享 internalrewardevent
+  static const String submitSharedInternalRewardEvent =
+      "/order/internalrewardevent/attend";
+
+  /// 提交已分享 original
+  static const String submitSharedOriginalEvent = "/order/originalevent/attend";
+
+  /// 提交已分享 rewardevent
+  static const String submitSharedRewardEvent = "/order/rewardevent/attend";
 }

@@ -26,33 +26,30 @@ class MerchantIntro extends StatelessWidget {
     final String address = merchantInfo.merchant?.addr ?? "";
 
     return Container(
-      margin: const EdgeInsets.all(12),
-      padding: const EdgeInsets.only(left: 10, top: 20),
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
           color: DSColors.white),
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.only(bottom: 20),
+            padding: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
             ),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 16,
-                  color: DSColors.black9,
+                Image.asset(
+                  "assets/images/icon_position.png",
+                  width: 20,
                 ),
-                const SizedBox(
-                  width: 6,
-                ),
+                const SizedBox(width: 16),
                 Expanded(
                     child: Text(
                   address,
-                  style: TextStyle(fontSize: 12, color: DSColors.black),
+                  style: TextStyle(fontSize: 15, color: DSColors.black3),
                 )),
                 DSTouchable(
                     onPress: () async {
@@ -65,41 +62,47 @@ class MerchantIntro extends StatelessWidget {
                           });
                     },
                     child: Container(
-                      width: 50,
+                      margin: const EdgeInsets.only(left: 16),
+                      padding: const EdgeInsets.only(left: 13),
                       decoration: BoxDecoration(
-                        border:
-                            Border(left: BorderSide(color: DSColors.color_E5)),
+                        border: Border(
+                            left: BorderSide(
+                                width: 0.5, color: DSColors.borderColor)),
                       ),
-                      child: Center(
-                        child: DSText(
-                          data: "导航",
-                          style:
-                              TextStyle(fontSize: 12, color: DSColors.black9),
-                        ),
+                      child: Column(
+                        children: [
+                          Image.asset(
+                            "assets/images/icon_merchant_navigator.png",
+                            width: 16,
+                          ),
+                          Text(
+                            "导航",
+                            style:
+                                TextStyle(fontSize: 12, color: DSColors.black6),
+                          )
+                        ],
                       ),
                     ))
               ],
             ),
           ),
           Container(
-            padding: const EdgeInsets.only(top: 25, bottom: 20),
+            padding: const EdgeInsets.only(top: 14),
             child: IntrinsicHeight(
               child: Obx(() {
                 return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.list_alt_rounded,
-                      color: DSColors.black9,
-                      size: 16,
+                    Image.asset(
+                      "assets/images/icon_synopsis.png",
+                      width: 20,
                     ),
                     const SizedBox(
-                      width: 6,
+                      width: 16,
                     ),
                     Expanded(
-                      child: DSText(
-                        data: intro,
-                        style: TextStyle(fontSize: 12, color: DSColors.black),
+                      child: Text(
+                        intro,
+                        style: TextStyle(fontSize: 15, color: DSColors.black3),
                         overflow: showDetails.value
                             ? TextOverflow.visible
                             : TextOverflow.ellipsis,
@@ -113,16 +116,15 @@ class MerchantIntro extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SizedBox(
+                          Container(
+                            alignment: Alignment.centerRight,
                             width: 50,
-                            child: Center(
-                              child: Icon(
-                                showDetails.value
-                                    ? Icons.keyboard_arrow_up
-                                    : Icons.keyboard_arrow_down,
-                                color: DSColors.black9,
-                                size: 15,
-                              ),
+                            child: Icon(
+                              showDetails.value
+                                  ? Icons.keyboard_arrow_up
+                                  : Icons.keyboard_arrow_down,
+                              color: DSColors.black9,
+                              size: 20,
                             ),
                           ),
                         ],
