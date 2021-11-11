@@ -217,13 +217,19 @@ class OrderMakeController extends GetxController with OrderMakeService {
         ///vip优惠券
         ///如果使用优惠券
         final scode = entity.storeCode ?? "";
-        if (scode != "") {
-          final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
-          vipCouponCodes["storeCode"] = scode;
-          vipCouponCodes["vipCouponCodes"] =
-              _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
 
-          vipCouponCodesPram.add(vipCouponCodes);
+        if (scode != "" &&
+            _vipCouponMap[scode] != null &&
+            _vipCouponMap[scode]?.couponPrice != null) {
+          final couponPrice = _vipCouponMap[scode]?.couponPrice ?? 0;
+          if (couponPrice != 0) {
+            final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
+            vipCouponCodes["storeCode"] = scode;
+            vipCouponCodes["vipCouponCodes"] =
+                _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
+
+            vipCouponCodesPram.add(vipCouponCodes);
+          }
         }
         if (useDiscount) {}
 
@@ -249,16 +255,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["areaCode"] = address.areaCode;
         } else if (item.productTypeCode == "service") {
           //到店商品
-          param["address"] = item.event?.address;
-          param["phone"] = item.event?.phone;
-          param["linkman"] = item.event?.linkman;
-          param["provinceName"] = item.event?.provinceName;
-          param["provinceCode"] = item.event?.provinceCode;
-          param["cityName"] = item.event?.cityName;
-          param["cityCode"] = item.event?.cityCode;
-          param["areaName"] = item.event?.areaName;
-          param["areaCode"] = item.event?.areaCode;
-          param["areaCode"] = item.event?.areaCode;
+          param["address"] = item.eventAddr;
+          param["lat"] = item.eventLat;
+          param["lng"] = item.eventLng;
         } else if (item.productTypeCode == "virtual") {
           //虚拟商品
           if (address.phone.toString().isEmpty ||
@@ -283,16 +282,10 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["linkman"] = address.linkman;
         } else if (item.productTypeCode == "fresh") {
           //生鲜商品，先按到店模式去赋值地址
-          param["address"] = item.event?.address;
-          param["phone"] = item.event?.phone;
-          param["linkman"] = item.event?.linkman;
-          param["provinceName"] = item.event?.provinceName;
-          param["provinceCode"] = item.event?.provinceCode;
-          param["cityName"] = item.event?.cityName;
-          param["cityCode"] = item.event?.cityCode;
-          param["areaName"] = item.event?.areaName;
-          param["areaCode"] = item.event?.areaCode;
-          param["areaCode"] = item.event?.areaCode;
+          //到店商品
+          param["address"] = item.eventAddr;
+          param["lat"] = item.eventLat;
+          param["lng"] = item.eventLng;
         }
         carts.add(param);
       }
@@ -336,10 +329,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
               final rsaPK = _appController.computedRSAPublicKey;
               _payController.paySubmit(
                   model: ShoppingRequest(
-                    carts: const JsonEncoder().convert(carts),
+                    carts: carts,
                     deductBalance: deductBalance,
-                    vipCouponCodesPram:
-                        const JsonEncoder().convert(vipCouponCodesPram),
+                    vipCouponCodesPram: vipCouponCodesPram,
                     password: rsaPK!.encrypt(password),
                   ),
                   type: BuyType.shopping,
@@ -351,10 +343,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
     } else {
       _payController.paySubmit(
           model: ShoppingRequest(
-              carts: const JsonEncoder().convert(carts),
+              carts: carts,
               deductBalance: deductBalance,
-              vipCouponCodesPram:
-                  const JsonEncoder().convert(vipCouponCodesPram)),
+              vipCouponCodesPram: vipCouponCodesPram),
           type: BuyType.shopping,
           callBack: (value) {});
     }

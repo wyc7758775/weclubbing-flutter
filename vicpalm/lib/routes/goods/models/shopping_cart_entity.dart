@@ -111,14 +111,20 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///类型名  玩法全民赚佣
   late String? typeName;
 
+  ///到店地址
+  late String? eventAddr;
+
+  ///到店经纬度
+  late String? eventLng;
+
+  ///到店经纬度
+  late String? eventLat;
+
   /// 是否选中
   bool isChoose = false;
 
   /// 商家code,后面赋值，不是服务器返回
   String? storeCode;
-
-  ///活动数据
-  ShoppingEventItems? event;
 }
 
 ///event
