@@ -63,6 +63,17 @@ class OrderMakeController extends GetxController with OrderMakeService {
     _useDiscount(value);
   }
 
+  ///是否需要物流地址
+  final _useLogistics = false.obs;
+
+  /// 是否需要物流地址
+  bool get useLogistics => _useLogistics.value;
+
+  /// 是否需要物流地址
+  set useLogistics(bool value) {
+    _useLogistics(value);
+  }
+
   ///购物车信息
   final _chooseList = <ShoppingCartEntity>[].obs;
 
@@ -86,6 +97,12 @@ class OrderMakeController extends GetxController with OrderMakeService {
   Map<String, ShoppingCartSubmitResponseEntity> get vipCouponMap =>
       _vipCouponMap;
 
+  ///允许抵扣的金额
+  final _allowDeductionBalance = 0.obs;
+
+  /// 允许抵扣的金额
+  int get allowDeductionBalance => _allowDeductionBalance.value;
+
   ///把全部价格加上去
   final _totalPriceMap = <String, CartSubmitPriceEntity>{}.obs;
 
@@ -101,7 +118,6 @@ class OrderMakeController extends GetxController with OrderMakeService {
     for (final temp in shoppingCartResponse) {
       _chooseList.add(ShoppingCartEntity().fromJson(temp.toJson()));
     }
-
     for (final ShoppingCartEntity entity in _chooseList) {
       double totalDiscount = 0;
       double totalPrice = 0;
@@ -109,12 +125,15 @@ class OrderMakeController extends GetxController with OrderMakeService {
       for (final ShoppingCartItems item in entity.items) {
         if (item.productTypeCode == "logistics") {
           entity.logisticsItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "service") {
           entity.serviceItems.add(item);
         } else if (item.productTypeCode == "virtual") {
           entity.virtualItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "deposit") {
           entity.depositItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "fresh") {
           entity.freshItems.add(item);
         }
@@ -288,7 +307,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
       DSDialog.show(
           titleText: "支付提醒",
           messageText:
-              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,您可以另选择收货地址后继续结算",
+              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,继续支付将忽略不配送商品",
           confirmText: "继续支付",
           onConfirm: () {
             cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
@@ -572,6 +591,17 @@ class OrderMakeController extends GetxController with OrderMakeService {
       }
     }
 
+    ///计算允许抵扣的金额
+    ///_allowDeductionBalance
+    int balance = 0;
+    _vipCouponMap.forEach((key, value) {
+      final preChangeInfo = value.preChangeInfo;
+      if (preChangeInfo.allowDeductionBalance != null &&
+          preChangeInfo.allowDeductionBalance != 0) {
+        balance += preChangeInfo.allowDeductionBalance!;
+      }
+    });
+    _allowDeductionBalance(balance);
     _totalPriceMap(mapPrice);
     calculateFinal();
   }

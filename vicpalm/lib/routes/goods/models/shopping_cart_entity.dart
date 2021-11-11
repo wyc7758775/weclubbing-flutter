@@ -64,7 +64,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   late String? productTypeCode;
 
   ///活动地址
-  late String? eventAddress;
+  String? eventAddress;
 
   ///价格
   late int? price;
