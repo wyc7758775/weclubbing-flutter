@@ -34,6 +34,9 @@ personalCertFromJson(PersonalCert data, Map<String, dynamic> json) {
 	if (json['url'] != null) {
 		data.url = json['url'].toString();
 	}
+	if (json['memo'] != null) {
+		data.memo = json['memo'].toString();
+	}
 	if (json['operatorId'] != null) {
 		data.operatorId = json['operatorId'].toString();
 	}
@@ -71,6 +74,7 @@ Map<String, dynamic> personalCertToJson(PersonalCert entity) {
 	data['name'] = entity.name;
 	data['urls'] = entity.urls;
 	data['url'] = entity.url;
+	data['memo'] = entity.memo;
 	data['operatorId'] = entity.operatorId;
 	data['operatorTime'] = entity.operatorTime;
 	data['audit'] = entity.audit;

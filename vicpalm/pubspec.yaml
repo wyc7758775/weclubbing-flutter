@@ -2,10 +2,12 @@
 dependencies:
   aliyun_oss:
     path: ../deps/aliyun_oss
-#  aliyun_oos_pro:
-#    path: ../deps/aliyun_oos_pro
-  amap_flutter_location: ^2.0.0
-  amap_flutter_map: ^2.0.1
+  amap_flutter_map:
+    path: ../deps/amap_flutter_map
+  amap_flutter_location:
+    path: ../deps/amap_flutter_location
+#  amap_flutter_location: ^2.0.0
+#  amap_flutter_map: ^2.0.1
   azlistview: ^2.0.0-nullsafety.0
   back_to_desktop:
     path: ../deps/back_to_desktop
@@ -70,6 +72,8 @@ dependencies:
   sentry_flutter: ^5.0.0
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  tx_lite_av_sdk:
+    path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3
   uuid: ^3.0.4
   value_layout_builder: ^0.3.1
@@ -86,6 +90,8 @@ dependencies:
     path: ../deps/weclubbing_helper
   weclubbing_storage:
     path: ../deps/weclubbing_storage
+  weclubbing_theme:
+    path: ../deps/weclubbing_theme
 #  wtbase:
 #    path: ./wtbase
 #  临时添加,将中文转为拼音

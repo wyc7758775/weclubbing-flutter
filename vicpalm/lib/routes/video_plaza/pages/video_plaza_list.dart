@@ -21,7 +21,11 @@ class VideoPlazaListPageProps {
     this.pageCount = 1,
     required this.data,
     required this.index,
+    this.onLike,
   });
+
+  /// 关注回调
+  final Function(GetVideoPlazaListItem item, int index, bool isLike)? onLike;
 
   ///
   final bool fromEnterprise;
@@ -246,6 +250,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
       index: index,
       active: currentIndex == index,
       isFirstRenderShow: isFirstRenderShow,
+      onLike: _handleLike,
     );
   }
 
@@ -268,5 +273,21 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
     _aliPlayerListController.pause();
     _aliPlayerListController.aliPlayer
         .moveTo(uid: _listController.dataAt(currentIndex)!.id!.toString());
+  }
+
+  void _handleLike(GetVideoPlazaListItem item, int index, bool isLike) {
+    bool _shouldUpdate = true;
+    for (final _item in _listController.list) {
+      if (item.merchantCode != null &&
+          _item.merchantCode! != null &&
+          _item.merchantCode == item.merchantCode) {
+        _item.collect = isLike ? 1 : 0;
+        _listController.upadteAt(index, _item);
+        _shouldUpdate = true;
+      }
+    }
+    if (_shouldUpdate) {
+      setState(() {});
+    }
   }
 }

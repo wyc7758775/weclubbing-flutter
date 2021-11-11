@@ -195,12 +195,16 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple
 import 'package:com_weclubbing_vicpalm/generated/json/cart_logistics_temple_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_submit_price_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/cart_submit_price_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/customer_order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_info_profit_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_business_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_list_business_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
@@ -275,6 +279,8 @@ import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_inf
 import 'package:com_weclubbing_vicpalm/generated/json/real_source_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -311,6 +317,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bill_outs_respo
 import 'package:com_weclubbing_vicpalm/generated/json/bill_outs_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/default_bank_card_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/profit/gift_history_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/gift_history_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/id_card_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/id_card_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
@@ -1115,6 +1123,9 @@ class JsonConvert<T> {
       case CartSubmitPriceEntity:
         return cartSubmitPriceEntityFromJson(
             data as CartSubmitPriceEntity, json) as T;
+      case CustomerOrderInfoEntity:
+        return customerOrderInfoEntityFromJson(
+            data as CustomerOrderInfoEntity, json) as T;
       case LogisticsEntity:
         return logisticsEntityFromJson(data as LogisticsEntity, json) as T;
       case LogisticsList:
@@ -1152,6 +1163,18 @@ class JsonConvert<T> {
       case OrderInfoProductFileJsonObj:
         return orderInfoProductFileJsonObjFromJson(
             data as OrderInfoProductFileJsonObj, json) as T;
+      case OrderInfoProfitEntity:
+        return orderInfoProfitEntityFromJson(
+            data as OrderInfoProfitEntity, json) as T;
+      case OrderInfoProfitStore:
+        return orderInfoProfitStoreFromJson(data as OrderInfoProfitStore, json)
+            as T;
+      case OrderInfoProfitOnshelfStore:
+        return orderInfoProfitOnshelfStoreFromJson(
+            data as OrderInfoProfitOnshelfStore, json) as T;
+      case OrderInfoProfitUser:
+        return orderInfoProfitUserFromJson(data as OrderInfoProfitUser, json)
+            as T;
       case OrderListBusinessEntity:
         return orderListBusinessEntityFromJson(
             data as OrderListBusinessEntity, json) as T;
@@ -1484,6 +1507,11 @@ class JsonConvert<T> {
             data as RealSourceInfoListFileJsonObj, json) as T;
       case PersonalAcEntity:
         return personalAcEntityFromJson(data as PersonalAcEntity, json) as T;
+      case FeeItem:
+        return feeItemFromJson(data as FeeItem, json) as T;
+      case FeeItemDefaultSelect:
+        return feeItemDefaultSelectFromJson(data as FeeItemDefaultSelect, json)
+            as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
             data as GetWechatOpenIdResponseData, json) as T;
@@ -1643,6 +1671,8 @@ class JsonConvert<T> {
             as T;
       case DefaultBankCard:
         return defaultBankCardFromJson(data as DefaultBankCard, json) as T;
+      case GiftHistoryEntity:
+        return giftHistoryEntityFromJson(data as GiftHistoryEntity, json) as T;
       case IdCardInfo:
         return idCardInfoFromJson(data as IdCardInfo, json) as T;
       case IdCardInfoCardRegion:
@@ -2505,6 +2535,8 @@ class JsonConvert<T> {
             data as CartLogisticsTempleLogisticsTemple);
       case CartSubmitPriceEntity:
         return cartSubmitPriceEntityToJson(data as CartSubmitPriceEntity);
+      case CustomerOrderInfoEntity:
+        return customerOrderInfoEntityToJson(data as CustomerOrderInfoEntity);
       case LogisticsEntity:
         return logisticsEntityToJson(data as LogisticsEntity);
       case LogisticsList:
@@ -2537,6 +2569,15 @@ class JsonConvert<T> {
       case OrderInfoProductFileJsonObj:
         return orderInfoProductFileJsonObjToJson(
             data as OrderInfoProductFileJsonObj);
+      case OrderInfoProfitEntity:
+        return orderInfoProfitEntityToJson(data as OrderInfoProfitEntity);
+      case OrderInfoProfitStore:
+        return orderInfoProfitStoreToJson(data as OrderInfoProfitStore);
+      case OrderInfoProfitOnshelfStore:
+        return orderInfoProfitOnshelfStoreToJson(
+            data as OrderInfoProfitOnshelfStore);
+      case OrderInfoProfitUser:
+        return orderInfoProfitUserToJson(data as OrderInfoProfitUser);
       case OrderListBusinessEntity:
         return orderListBusinessEntityToJson(data as OrderListBusinessEntity);
       case OrderListBusinessList:
@@ -2819,6 +2860,10 @@ class JsonConvert<T> {
             data as RealSourceInfoListFileJsonObj);
       case PersonalAcEntity:
         return personalAcEntityToJson(data as PersonalAcEntity);
+      case FeeItem:
+        return feeItemToJson(data as FeeItem);
+      case FeeItemDefaultSelect:
+        return feeItemDefaultSelectToJson(data as FeeItemDefaultSelect);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -2965,6 +3010,8 @@ class JsonConvert<T> {
         return billOutsResponseListToJson(data as BillOutsResponseList);
       case DefaultBankCard:
         return defaultBankCardToJson(data as DefaultBankCard);
+      case GiftHistoryEntity:
+        return giftHistoryEntityToJson(data as GiftHistoryEntity);
       case IdCardInfo:
         return idCardInfoToJson(data as IdCardInfo);
       case IdCardInfoCardRegion:
@@ -3952,6 +3999,9 @@ class JsonConvert<T> {
     if (type == (CartSubmitPriceEntity).toString()) {
       return CartSubmitPriceEntity().fromJson(json);
     }
+    if (type == (CustomerOrderInfoEntity).toString()) {
+      return CustomerOrderInfoEntity().fromJson(json);
+    }
     if (type == (LogisticsEntity).toString()) {
       return LogisticsEntity().fromJson(json);
     }
@@ -3996,6 +4046,18 @@ class JsonConvert<T> {
     }
     if (type == (OrderInfoProductFileJsonObj).toString()) {
       return OrderInfoProductFileJsonObj().fromJson(json);
+    }
+    if (type == (OrderInfoProfitEntity).toString()) {
+      return OrderInfoProfitEntity().fromJson(json);
+    }
+    if (type == (OrderInfoProfitStore).toString()) {
+      return OrderInfoProfitStore().fromJson(json);
+    }
+    if (type == (OrderInfoProfitOnshelfStore).toString()) {
+      return OrderInfoProfitOnshelfStore().fromJson(json);
+    }
+    if (type == (OrderInfoProfitUser).toString()) {
+      return OrderInfoProfitUser().fromJson(json);
     }
     if (type == (OrderListBusinessEntity).toString()) {
       return OrderListBusinessEntity().fromJson(json);
@@ -4369,6 +4431,12 @@ class JsonConvert<T> {
     if (type == (PersonalAcEntity).toString()) {
       return PersonalAcEntity().fromJson(json);
     }
+    if (type == (FeeItem).toString()) {
+      return FeeItem().fromJson(json);
+    }
+    if (type == (FeeItemDefaultSelect).toString()) {
+      return FeeItemDefaultSelect().fromJson(json);
+    }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
     }
@@ -4550,6 +4618,9 @@ class JsonConvert<T> {
     }
     if (type == (DefaultBankCard).toString()) {
       return DefaultBankCard().fromJson(json);
+    }
+    if (type == (GiftHistoryEntity).toString()) {
+      return GiftHistoryEntity().fromJson(json);
     }
     if (type == (IdCardInfo).toString()) {
       return IdCardInfo().fromJson(json);
@@ -6228,6 +6299,12 @@ class JsonConvert<T> {
               (e) => CartSubmitPriceEntity().fromJson(e))
           .toList() as M;
     }
+    if (<CustomerOrderInfoEntity>[] is M) {
+      return data
+          .map<CustomerOrderInfoEntity>(
+              (e) => CustomerOrderInfoEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<LogisticsEntity>[] is M) {
       return data
           .map<LogisticsEntity>((e) => LogisticsEntity().fromJson(e))
@@ -6306,6 +6383,28 @@ class JsonConvert<T> {
       return data
           .map<OrderInfoProductFileJsonObj>(
               (e) => OrderInfoProductFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoProfitEntity>[] is M) {
+      return data
+          .map<OrderInfoProfitEntity>(
+              (e) => OrderInfoProfitEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoProfitStore>[] is M) {
+      return data
+          .map<OrderInfoProfitStore>((e) => OrderInfoProfitStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoProfitOnshelfStore>[] is M) {
+      return data
+          .map<OrderInfoProfitOnshelfStore>(
+              (e) => OrderInfoProfitOnshelfStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoProfitUser>[] is M) {
+      return data
+          .map<OrderInfoProfitUser>((e) => OrderInfoProfitUser().fromJson(e))
           .toList() as M;
     }
     if (<OrderListBusinessEntity>[] is M) {
@@ -6954,6 +7053,14 @@ class JsonConvert<T> {
           .map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e))
           .toList() as M;
     }
+    if (<FeeItem>[] is M) {
+      return data.map<FeeItem>((e) => FeeItem().fromJson(e)).toList() as M;
+    }
+    if (<FeeItemDefaultSelect>[] is M) {
+      return data
+          .map<FeeItemDefaultSelect>((e) => FeeItemDefaultSelect().fromJson(e))
+          .toList() as M;
+    }
     if (<GetWechatOpenIdResponseData>[] is M) {
       return data
           .map<GetWechatOpenIdResponseData>(
@@ -7269,6 +7376,11 @@ class JsonConvert<T> {
     if (<DefaultBankCard>[] is M) {
       return data
           .map<DefaultBankCard>((e) => DefaultBankCard().fromJson(e))
+          .toList() as M;
+    }
+    if (<GiftHistoryEntity>[] is M) {
+      return data
+          .map<GiftHistoryEntity>((e) => GiftHistoryEntity().fromJson(e))
           .toList() as M;
     }
     if (<IdCardInfo>[] is M) {

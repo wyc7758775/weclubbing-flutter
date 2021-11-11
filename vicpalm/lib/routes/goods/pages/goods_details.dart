@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
@@ -22,6 +23,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
@@ -83,6 +87,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
 
   /// 运费模板
   final postageModel = <dynamic, dynamic>{}.obs;
+
+  final freightInfo = FerightEbtityList().obs;
 
   /// 优惠券
   final discounts = <GoodsCouponsEntity>[].obs;
@@ -170,6 +176,25 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       specMap(temp.goodsSpecMap);
       specData(temp.goodsSpecList);
       setChooseSpec();
+
+      if (goodsInfo.value.product?.typeCode == "logistics") {
+        /// 获取商品运费模板
+        Get.find<FreightController>()
+            .getFreightDetails(
+                code: goodsInfo.value.product?.logistictempCode ?? "")
+            .then((value) {
+          freightInfo(value);
+        });
+
+        _addressController.init().then((value) {
+          final provinceCode =
+              _addressController.customerChooseAddress.provinceCode ?? "";
+          if (provinceCode.isNotEmpty) {
+            _goodsController.calculationPostage(provinceCode, chooseSpec,
+                postage, logistic, buyNum.value, postageModel);
+          }
+        });
+      }
       // getCoupons();
     }
   }
@@ -197,7 +222,16 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       maxHeight: MediaQuery.of(context).size.width,
                     ),
                     SliverToBoxAdapter(
-                      child: getGoodsMessage(),
+                      child: DSTouchable(
+                          onPress: () {
+                            ShareUtil().initFluWx().then((value) {
+                              ShareUtil().share();
+                            });
+                          },
+                          child: getGoodsMessage()),
+                    ),
+                    SliverToBoxAdapter(
+                      child: getSku(),
                     ),
                     SliverToBoxAdapter(
                       child: GoodsCardShop(
@@ -283,6 +317,176 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     return Obx(() {
       final _goods = goodsInfo.value;
       return GoodsAddress(goods: _goods);
+    });
+  }
+
+  /// 展示Sku
+  Widget getSku() {
+    return Obx(() {
+      List<Widget> skus = [];
+      const max = 4;
+
+      String attrTitle = "";
+      for (final temp in specData) {
+        if (temp.name != null) {
+          if (!attrTitle.contains(temp.name!)) {
+            attrTitle += temp.name! + "/";
+          }
+        }
+      }
+      if (attrTitle.isNotEmpty) {
+        attrTitle = attrTitle.substring(0, attrTitle.length - 1);
+      }
+      for (final key in specMap.keys) {
+        if (skus.length < max) {
+          final item = specMap[key];
+          final url = item!["url"].toString();
+          skus.add(ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: DSImage.network(
+              url,
+              width: 32,
+              height: 32,
+              fit: BoxFit.cover,
+            ),
+          ));
+        }
+      }
+
+      return DSTouchable(
+        onPress: () {
+          showAttr(0);
+        },
+        child: Container(
+          margin: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.all(12),
+          color: DSColors.white,
+          child: Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "选择",
+                    style: TextStyle(
+                      color: DSColors.black6,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                      child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            attrTitle,
+                            style:
+                                TextStyle(color: DSColors.black3, fontSize: 15),
+                          ),
+                          Icon(
+                            Icons.keyboard_arrow_right,
+                            size: 15,
+                            color: DSColors.black6,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        height: 32,
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: ClipRect(
+                                child: Wrap(
+                                  spacing: 4,
+                                  clipBehavior: Clip.hardEdge,
+                                  children: skus,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              decoration: BoxDecoration(
+                                  color: DSColors.color_F8,
+                                  borderRadius: BorderRadius.circular(2)),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
+                              child: Text(
+                                "共${specData.length}种分类可以选择",
+                                style: TextStyle(
+                                    color: DSColors.black6, fontSize: 14),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+                ],
+              ),
+              if (goodsInfo.value.product?.typeCode == "logistics")
+                const SizedBox(height: 12),
+              if (goodsInfo.value.product?.typeCode == "logistics" &&
+                  freightInfo.value.id != null)
+                DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(
+                      UserPageKeys.freightInfo,
+                      arguments: {"item": freightInfo.value},
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      Text(
+                        "发货",
+                        style: TextStyle(
+                          color: DSColors.black6,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        freightInfo.value.sourceAreaName ?? "",
+                        style: TextStyle(color: DSColors.black),
+                      ),
+                      const SizedBox(width: 12),
+                      if (postage.isNotEmpty)
+                        Row(
+                          children: [
+                            Text("发至",
+                                style: TextStyle(
+                                    color: DSColors.black3, fontSize: 14)),
+                            const SizedBox(width: 10),
+                            Text(
+                                "${_addressController.customerAddress.provinceName} ${_addressController.customerAddress.provinceName == _addressController.customerAddress.cityName ? _addressController.customerAddress.areaName : _addressController.customerAddress.cityName}",
+                                style: TextStyle(
+                                    color: DSColors.black3, fontSize: 14)),
+                            const SizedBox(width: 10),
+                            Text(
+                              (double.parse(postage.value)) == 0
+                                  ? "免运费"
+                                  : "${postage.value}元",
+                              style: TextStyle(
+                                  color: DSColors.black3, fontSize: 14),
+                            )
+                          ],
+                        ),
+                      Expanded(child: Container()),
+                      Icon(
+                        Icons.keyboard_arrow_right,
+                        size: 15,
+                        color: DSColors.black6,
+                      ),
+                    ],
+                  ),
+                )
+            ],
+          ),
+        ),
+      );
     });
   }
 
@@ -397,7 +601,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                   padding: const EdgeInsets.only(top: 12, bottom: 12),
                   child: Obx(() {
                     return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        // crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
                             width: 40,
@@ -895,7 +1099,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       child: DSTouchable(
                         onPress: () {
                           if (goodsInfo.value.code != null) {
-                            showAttr();
+                            showAttr(0);
                           }
                         },
                         child: Container(
@@ -918,12 +1122,18 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     Expanded(
                       child: DSTouchable(
                         onPress: () {
+                          if (goodsInfo.value.code != null) {
+                            showAttr(1);
+                          }
+                          /*
                           Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
                               arguments: {
                                 "goodsInfo": goodsInfo.value,
                                 "specData": specData,
                                 "specMap": specMap,
                               });
+
+                           */
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -980,8 +1190,8 @@ class _GoodsDetailsState extends State<GoodsDetails> {
      */
   }
 
-  /// 弹出购物车
-  void showAttr() {
+  /// 弹出规格窗 0,购物车，1立即购买
+  void showAttr(int type) {
     final Widget content = Obx(() {
       final String url = chooseSpec["url"].toString();
       final String price = ((chooseSpec["price"] as int) / 100).toString();
@@ -1002,80 +1212,84 @@ class _GoodsDetailsState extends State<GoodsDetails> {
         color: Colors.transparent,
         child: Column(
           children: [
-            SizedBox(
-              height: 100,
-              child: Stack(
-                children: [
-                  Container(
-                    height: 80,
-                    margin: const EdgeInsets.only(top: 20),
-                    padding: const EdgeInsets.only(left: 128, right: 16),
-                    decoration: BoxDecoration(
-                      color: DSColors.white,
-                      borderRadius: const BorderRadius.only(
-                          topRight: Radius.circular(12),
-                          topLeft: Radius.circular(12)),
+            Container(
+              padding: const EdgeInsets.only(left: 12, right: 12, top: 12),
+              color: DSColors.white,
+              child: IntrinsicHeight(
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: const BorderRadius.all(Radius.circular(5)),
+                      child: Image.network(
+                        url,
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
+                      ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: DSText(
-                                data: "￥$price",
-                                style: TextStyle(
-                                    color: DSColors.color_FF6300, fontSize: 14),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "￥",
+                                      style: TextStyle(
+                                          color: DSColors.color_FF6300,
+                                          fontSize: 13),
+                                    ),
+                                    Text(
+                                      price,
+                                      style: TextStyle(
+                                          color: DSColors.color_FF6300,
+                                          fontSize: 20),
+                                    )
+                                  ],
+                                ),
                               ),
-                            ),
-                            DSTouchable(
-                              onPress: () {
-                                Navigator.pop(context);
-                              },
-                              child: Icon(
-                                Icons.close,
-                                size: 25,
-                                color: DSColors.black3,
+                              DSTouchable(
+                                onPress: () {
+                                  Navigator.pop(context);
+                                },
+                                child: Text(
+                                  "取消",
+                                  style: TextStyle(
+                                      color: DSColors.black6, fontSize: 15),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 2,
-                        ),
-                        DSText(
-                          data: "库存$stock",
-                          style: TextStyle(color: DSColors.black6, fontSize: 8),
-                        ),
-                        const SizedBox(
-                          height: 3,
-                        ),
-                        DSText(
-                          data: title,
-                          style: TextStyle(color: DSColors.black, fontSize: 10),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                      left: 16,
-                      top: 0,
-                      child: SizedBox(
-                        width: 100,
-                        height: 100,
-                        child: ClipRRect(
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(5)),
-                          child: Image.network(
-                            url,
-                            width: 100,
-                            height: 100,
-                            fit: BoxFit.cover,
+                            ],
                           ),
-                        ),
-                      ))
-                ],
+                          const SizedBox(height: 2),
+                          Text(
+                            "库存$stock",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 12),
+                          ),
+                          Expanded(child: Container()),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 2, horizontal: 4),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(2),
+                                color: DSColors.color_F8),
+                            child: Text(
+                              title,
+                              style: TextStyle(
+                                  color: DSColors.black3, fontSize: 10),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
             Expanded(
@@ -1200,44 +1414,84 @@ class _GoodsDetailsState extends State<GoodsDetails> {
             ),
             Container(
               padding: EdgeInsets.only(
-                  top: 10,
-                  left: 12,
-                  right: 12,
-                  bottom: MediaQuery.of(context).padding.bottom),
-              decoration: BoxDecoration(
-                border:
-                    Border(top: BorderSide(width: 8, color: DSColors.color_E5)),
-                color: DSColors.white,
-              ),
-              child: DSTouchable(
-                onPress: () {
-                  _goodsController
-                      .addShoppingCart(
-                          _goodsCode,
-                          chooseSpec["properties"].toString(),
-                          chooseSpec["onshelfCode"].toString(),
-                          buyNum.value)
-                      .then((value) {
-                    if (value) {
-                      Navigator.pop(context);
-                    }
-                  });
-                },
-                child: Container(
-                  height: 50,
-                  decoration: BoxDecoration(
-                    color: DSColors.primaryColor,
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                  ),
-                  child: Center(
-                    child: DSText(
-                      data: "加入购物车",
-                      style: TextStyle(fontSize: 14, color: DSColors.white),
+                  left: 16,
+                  right: 16,
+                  top: 8,
+                  bottom: 12 +
+                      (MediaQueryData.fromWindow(window).padding.bottom == 0
+                          ? 12
+                          : MediaQueryData.fromWindow(window).padding.bottom)),
+              decoration: BoxDecoration(color: DSColors.white, boxShadow: [
+                BoxShadow(
+                    color: DSColors.black.withOpacity(0.1),
+                    offset: const Offset(0.0, 1),
+                    blurRadius: 10.0,
+                    spreadRadius: 1.0)
+              ]),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: DSTouchable(
+                        onPress: () {
+                          _goodsController
+                              .addShoppingCart(
+                                  _goodsCode,
+                                  chooseSpec["properties"].toString(),
+                                  chooseSpec["onshelfCode"].toString(),
+                                  buyNum.value)
+                              .then((value) {
+                            if (value) {
+                              Navigator.pop(context);
+                            }
+                          });
+                        },
+                        child: Container(
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: DSColors.primaryColor.withOpacity(0.6),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "加入购物车",
+                              style: TextStyle(
+                                  fontSize: 14, color: DSColors.white),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    Expanded(
+                      child: DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(GoodsPageKeys.submitOrder,
+                              arguments: {
+                                "goodsInfo": goodsInfo.value,
+                                "specData": specData,
+                                "specMap": specMap,
+                                "chooseSpec": chooseSpec
+                              });
+                        },
+                        child: Container(
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: DSColors.primaryColor,
+                          ),
+                          child: Center(
+                            child: Text(
+                              "立即购买",
+                              style: TextStyle(
+                                  fontSize: 14, color: DSColors.white),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       );

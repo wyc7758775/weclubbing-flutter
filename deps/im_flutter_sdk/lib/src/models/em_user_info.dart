@@ -44,6 +44,7 @@ class EMUserInfo {
     this.birth,
     this.ext,
     this.expireTime = 0,
+    this.selected = false,
   });
 
   /// 用户环信Id
@@ -75,6 +76,9 @@ class EMUserInfo {
 
   /// 过期时间
   final int expireTime;
+
+  /// 选中状态
+  final bool selected;
 
   /// 序列化为 [EMUserInfo]
   factory EMUserInfo.fromJson(Map<String, dynamic>? map) {

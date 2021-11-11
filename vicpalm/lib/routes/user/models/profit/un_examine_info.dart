@@ -38,10 +38,10 @@ class UnExamineInfoList with JsonConvert<UnExamineInfoList> {
   String? relationType;
   String? relationCode;
   String? batchNum;
-  // dynamic result;
+  String? result;
   int? serviceAmount;
   int? isReaded;
-  // dynamic payMode;
+  String? payMode;
   String? summary;
   String? picture;
   String? title;

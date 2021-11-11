@@ -13,7 +13,8 @@ class GoodsImages extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List images = Commons.getGoodsImg(goods.fileJson ?? "");
+    List images =
+        Commons.checkGoodsImages(Commons.getGoodsImg(goods.fileJson ?? ""));
 
     return Container(
       decoration: BoxDecoration(

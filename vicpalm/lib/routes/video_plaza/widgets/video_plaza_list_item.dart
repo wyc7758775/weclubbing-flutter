@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/enterprise_video_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/widgets/video_plaza_list_item_controls.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_list_controller.dart';
@@ -15,7 +16,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 class VideoPlazaListItem extends StatelessWidget {
-  final _VideoPlazaController = Get.put(VideoPlazaController());
+  final _VideoPlazaController = Get.find<VideoPlazaController>();
 
   VideoPlazaListItem({
     Key? key,
@@ -24,6 +25,7 @@ class VideoPlazaListItem extends StatelessWidget {
     required this.index,
     required this.active,
     required this.isFirstRenderShow,
+    this.onLike,
   }) : super(key: key);
 
   /// 播放器控制器
@@ -41,13 +43,13 @@ class VideoPlazaListItem extends StatelessWidget {
   /// 第一帧是否显示
   final bool isFirstRenderShow;
 
-  ///
-  final isLike = 0.obs;
+  /// 关注回调
+  final Function(GetVideoPlazaListItem item, int index, bool isLike)? onLike;
+
   @override
   Widget build(BuildContext context) {
     final _args = Get.arguments as VideoPlazaListPageProps;
     final List images = Commons.getGoodsImg(item.orderEvent!.image ?? "");
-    isLike(item.collect);
     final _w = MediaQuery.of(context).size.width;
     final _h = MediaQuery.of(context).size.height;
     return Container(
@@ -123,22 +125,23 @@ class VideoPlazaListItem extends StatelessWidget {
                       )),
                       TextButton(
                         onPressed: () {
+                          bool isLike = item.collect == 1;
                           switch (item.collect) {
                             case 0:
                               _VideoPlazaController.addCollection(
                                   item.merchantCode!, CollectionType.company);
-                              DSToast.show(text: '收藏成功');
-                              isLike(1);
+                              DSToast.show(text: '关注成功');
+                              isLike = true;
                               item.collect = 1;
-
                               break;
                             case 1:
-                              DSToast.show(text: '您已取消收藏');
+                              DSToast.show(text: '您已取消关注');
                               _VideoPlazaController.cancelCollection(
                                   item.merchantCode!, CollectionType.company);
-                              isLike(0);
+                              isLike = false;
                               item.collect = 0;
                           }
+                          onLike?.call(item, index, isLike);
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 5),
@@ -155,9 +158,9 @@ class VideoPlazaListItem extends StatelessWidget {
                               ],
                             ),
                           ),
-                          child: Obx(() => Center(
-                                child: Attention(isLike.value),
-                              )),
+                          child: Center(
+                            child: Attention(item.collect ?? 0),
+                          ),
                         ),
                       )
                     ],
@@ -190,8 +193,10 @@ class VideoPlazaListItem extends StatelessWidget {
                             ),
                             onPressed: () {
                               Get.toNamed<dynamic>(
-                                  UserPageKeys.enterpriseVideoList,
-                                  arguments: item);
+                                UserPageKeys.enterpriseVideoList,
+                                arguments: EnterprisePageProps(
+                                    onLike: onLike, item: item),
+                              );
                             },
                           ),
                         ),

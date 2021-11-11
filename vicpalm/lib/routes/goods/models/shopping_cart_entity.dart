@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 
 ///购物车实体
 class ShoppingCartEntity with JsonConvert<ShoppingCartEntity> {
@@ -63,7 +64,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   late String? productTypeCode;
 
   ///活动地址
-  late String? eventAddress;
+  String? eventAddress;
 
   ///价格
   late int? price;
@@ -76,6 +77,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
 
   ///SKU名
   late String? skuName;
+
+  ///关联code
+  String? refUserCode;
 
   ///状态
   late int? status;
@@ -102,7 +106,7 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   int? eventEndTime;
 
   ///优惠券列表
-  late List<dynamic>? coupons;
+  List<GoodsCouponsEntity>? coupons;
 
   ///产品类型代码名称  物流 到店
   late String? productTypeCodeName;
@@ -110,11 +114,20 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///类型名  玩法全民赚佣
   late String? typeName;
 
+  ///到店地址
+  late String? eventAddr;
+
+  ///到店经纬度
+  late String? eventLng;
+
+  ///到店经纬度
+  late String? eventLat;
+
   /// 是否选中
   bool isChoose = false;
 
-  ///活动数据
-  ShoppingEventItems? event;
+  /// 商家code,后面赋值，不是服务器返回
+  String? storeCode;
 }
 
 ///event

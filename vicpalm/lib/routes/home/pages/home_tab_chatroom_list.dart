@@ -92,6 +92,7 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
       live: item.status ?? 0,
       isPrivate: item.isPrivate ?? 0,
       hot: item.affiliationsCount ?? 0,
+      ps: item.password,
     );
   }
 }

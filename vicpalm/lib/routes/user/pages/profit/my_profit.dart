@@ -45,6 +45,10 @@ class _MyProfitState extends State<MyProfit> {
     super.initState();
   }
 
+  Future<bool> preventExit() async {
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
@@ -65,20 +69,6 @@ class _MyProfitState extends State<MyProfit> {
           );
         },
       ),
-      /*
-      body: EasyRefresh(
-        onRefresh: refresh,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              getPanel(),
-              getAction(),
-            ],
-          ),
-        ),
-      ),
-
-       */
     );
   }
 
@@ -333,7 +323,7 @@ class _MyProfitState extends State<MyProfit> {
                   Expanded(
                       child: Text(
                     titles[index],
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                    style: TextStyle(color: DSColors.black, fontSize: 15),
                   )),
                   if (index == 2)
                     Container(
@@ -347,14 +337,14 @@ class _MyProfitState extends State<MyProfit> {
                       child: Obx(() {
                         return Text(
                           controller.userIdState.value.status == null
-                              ? "未认证"
+                              ? "无状态"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
-                                          : "未认证",
+                                          : "无状态",
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         );

@@ -117,6 +117,9 @@ unExamineInfoListFromJson(UnExamineInfoList data, Map<String, dynamic> json) {
 	if (json['batchNum'] != null) {
 		data.batchNum = json['batchNum'].toString();
 	}
+	if (json['result'] != null) {
+		data.result = json['result'].toString();
+	}
 	if (json['serviceAmount'] != null) {
 		data.serviceAmount = json['serviceAmount'] is String
 				? int.tryParse(json['serviceAmount'])
@@ -126,6 +129,9 @@ unExamineInfoListFromJson(UnExamineInfoList data, Map<String, dynamic> json) {
 		data.isReaded = json['isReaded'] is String
 				? int.tryParse(json['isReaded'])
 				: json['isReaded'].toInt();
+	}
+	if (json['payMode'] != null) {
+		data.payMode = json['payMode'].toString();
 	}
 	if (json['summary'] != null) {
 		data.summary = json['summary'].toString();
@@ -163,8 +169,10 @@ Map<String, dynamic> unExamineInfoListToJson(UnExamineInfoList entity) {
 	data['relationType'] = entity.relationType;
 	data['relationCode'] = entity.relationCode;
 	data['batchNum'] = entity.batchNum;
+	data['result'] = entity.result;
 	data['serviceAmount'] = entity.serviceAmount;
 	data['isReaded'] = entity.isReaded;
+	data['payMode'] = entity.payMode;
 	data['summary'] = entity.summary;
 	data['picture'] = entity.picture;
 	data['title'] = entity.title;

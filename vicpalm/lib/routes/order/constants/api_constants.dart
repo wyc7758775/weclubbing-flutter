@@ -13,4 +13,10 @@ class OrderApi {
 
   /// 商家订单
   static const String orderListByMerchant = '/order//batchOrder/storeOrders';
+
+  /// 订单详情
+  static const String orderDetailsForProfit = "/order/fastorder/info";
+
+  /// 订单详情……在收益的未审核未到账详情中使用
+  static const String customerOrderInfo = "/order/customerorder/info";
 }

@@ -7,15 +7,14 @@ import 'package:flutter/services.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'constants/app_config.dart';
-import 'widgets/screen_adapter/screen_adapter.dart';
 
 /// app入口
 Future<void> run() async {
   /// 初始化
-  // WidgetsFlutterBinding.ensureInitialized();
-  ScreenAdapterBinding.ensureInitialized();
+  WBAdapterBinding.ensureInitialized();
 
   /// 设备方向，强制竖屏
   SystemChrome.setPreferredOrientations([
@@ -78,9 +77,9 @@ Future<void> run() async {
         options.dsn =
             'https://32984e6c498b442bb145b99689982e58@o316621.ingest.sentry.io/5781178';
       },
-      appRunner: () => runScreenAdapterApp(const App()),
+      appRunner: () => runWBAdapterApp(const App()),
     );
   } else {
-    runScreenAdapterApp(const App());
+    runWBAdapterApp(const App());
   }
 }

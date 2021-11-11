@@ -7,16 +7,17 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/string_value.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
+
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 
 import 'order_item_controller.dart';
 
@@ -161,6 +162,7 @@ class OrderController extends GetxController with OrderMakeService {
   /**
    *  订单信息
    */
+
   /// 1.获取商家信息: 商家名字和商家图片
   Map<String, String> getMerchantInfo() {
     Map<String, String> merchantIcons = {
@@ -526,10 +528,22 @@ class OrderController extends GetxController with OrderMakeService {
                   color: DSColors.color_CC, fontSize: CustomTheme.fontSize14),
               contentPadding: EdgeInsets.zero),
           onChanged: (String text) {
-            print('获取当前输入的内容：$text');
+            // print('获取当前输入的内容：$text');
           },
         ),
       ),
     );
+
+    /// 收益的交易详情获取订单数据
+    Future<OrderInfoProfitEntity> getOrderDetailsByProfit(
+        {required String relationCode}) async {
+      return await getOrderDetailsByProfitService(relationCode: relationCode);
+    }
+
+    /// 收益获取订单信息
+    Future<CustomerOrderInfoEntity> getCustomerOrderInfo(
+        {required String orderCode}) async {
+      return await getCustomerOrderInfoService(orderCode: orderCode);
+    }
   }
 }

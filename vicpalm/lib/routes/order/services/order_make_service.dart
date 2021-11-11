@@ -8,9 +8,11 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.
 import 'package:com_weclubbing_vicpalm/routes/order/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
@@ -36,7 +38,8 @@ mixin OrderMakeService {
       String operate,
       List<ShoppingCartEntity> shoppingCartList,
       String provinceCode,
-      Map<String, ShoppingCartSubmitResponseEntity> couponCodes) async {
+      Map<String, ShoppingCartSubmitResponseEntity> couponCodes,
+      Map<String, CartLogisticsTempleEntity> temples) async {
     List<ShoppingCartSubmitResponseEntity> res = [];
     //拼接参数  param 入参示例：
     // [{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]},
@@ -46,18 +49,40 @@ mixin OrderMakeService {
     for (final element in shoppingCartList) {
       final map = <String, dynamic>{};
       final carts = <String, dynamic>{};
-      map['storeCode'] = element.storeCode;
-      for (final item in element.items) {
-        carts['cartId'] = item.id;
-        carts['couponIds'] = item.coupons;
-      }
-      map['carts'] = <dynamic>[];
-      map['carts'].add(carts);
 
-      ///把对应的选择也传上去
-      map['couponCodes'] =
-          couponCodes[element.storeCode]?.currentUseVipCouponCodes ?? [];
-      a.add(map);
+      int count = 0;
+      for (final item in element.items) {
+        ///支持配送才传到服务器
+        if (item.productTypeCode == "logistics") {
+          final productCode = item.productCode;
+          if (productCode != null) {
+            if (temples[item.productCode] != null) {
+              final delivery = temples[productCode]!.delivery ?? false;
+              if (delivery == true) {
+                count++;
+                carts['cartId'] = item.id;
+                carts['couponIds'] = item.coupons;
+              }
+            }
+          }
+        } else {
+          carts['cartId'] = item.id;
+          carts['couponIds'] = item.coupons;
+          count++;
+        }
+      }
+
+      ///有商品了才上传
+      if (count > 0) {
+        map['storeCode'] = element.storeCode;
+        map['carts'] = <dynamic>[];
+        map['carts'].add(carts);
+
+        ///把对应的选择也传上去
+        map['couponCodes'] =
+            couponCodes[element.storeCode]?.currentUseVipCouponCodes ?? [];
+        a.add(map);
+      }
     }
     final jsonStringA = json.encode(a);
     if (_userController.userInfo.code != null) {
@@ -255,5 +280,43 @@ mixin OrderMakeService {
       Logger().debug(e);
     }
     return logisticsEntity;
+  }
+
+  /// 收益的交易详情获取订单数据
+  Future<OrderInfoProfitEntity> getOrderDetailsByProfitService(
+      {required String relationCode}) async {
+    try {
+      final result = await ApiClient().getResult<OrderInfoProfitEntity>(
+          path: OrderApi.orderDetailsForProfit,
+          query: <String, String>{"code": relationCode},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return OrderInfoProfitEntity();
+  }
+
+  /// 收益获取订单信息
+  Future<CustomerOrderInfoEntity> getCustomerOrderInfoService(
+      {required String orderCode}) async {
+    try {
+      final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
+          path: OrderApi.customerOrderInfo,
+          query: <String, String>{"orderCode": orderCode},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+
+    return CustomerOrderInfoEntity();
   }
 }

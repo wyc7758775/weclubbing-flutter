@@ -37,7 +37,7 @@ class AppConfig {
   static const industry = 'vicpalm';
 
   /// 设计稿尺寸
-  static const screenAdapterDesignSize = ScreenAdapterDesignSize(
+  static const screenAdapterDesignSize = ScreenAdapterDesign(
       // width: 375.0,
       // height: 667.0,
       // pixelRatio: 2.0,
@@ -63,4 +63,10 @@ class AppConfig {
     iosKey: '4b76d343bc286f4ffc70f6c6aab972b6',
     androidKey: '0fdb87e8da451735acffd3324ce77829',
   );
+
+  /// 高德地图web服务key
+  static const aMapWebKey = "0aed5621ebd3744d33e0165dcc613e5d";
+
+  /// 高德地图js  key
+  static const aMapJsKey = "669d6c62b6d5f61c4275deadb8b43657";
 }

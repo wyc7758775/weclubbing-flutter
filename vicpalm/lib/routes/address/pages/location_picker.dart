@@ -105,11 +105,16 @@ class _LocationPickerState extends State<LocationPicker> {
 
   void initData(Map<String, Object> loc) {
     if (loc["city"] != null) {
-      final latitude = loc["lat"] != null ? loc["lat"] as double : 0.0;
-      final longitude = loc["lng"] != null ? loc["lng"] as double : 0.0;
+      final latitude =
+          loc["latitude"] != null ? loc["latitude"] as double : 0.0;
+      final longitude =
+          loc["longitude"] != null ? loc["longitude"] as double : 0.0;
       lat(latitude);
       lng(longitude);
       listController.callRefresh();
+
+      _mapController?.moveCamera(
+          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
     }
   }
 
@@ -124,7 +129,13 @@ class _LocationPickerState extends State<LocationPicker> {
             getSearch(),
             getMap(context),
             getTabBar(),
-            getRecord(context),
+            Obx(() {
+              if (city.isNotEmpty || (lat > 0 && lng > 0)) {
+                return getRecord(context);
+              } else {
+                return Container();
+              }
+            }),
           ],
         ));
   }
@@ -247,6 +258,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 Future.delayed(const Duration(milliseconds: 1000), () {
                   if (value == keyWordController.text) {
                     // refresh();
+                    listController.callRefresh();
                   }
                 });
               },
@@ -273,6 +285,7 @@ class _LocationPickerState extends State<LocationPicker> {
           onCameraMoveEnd: _onCameraMoveEnd,
           onCameraMove: _onCameraMove,
           markers: set,
+          myLocationStyleOptions: MyLocationStyleOptions(true),
         ),
       );
     });
@@ -295,8 +308,6 @@ class _LocationPickerState extends State<LocationPicker> {
                 return DSTouchable(
                   onPress: () {
                     tabIndex(index);
-                    page = 1;
-                    // refresh();
                     listController.callRefresh();
                   },
                   child: Container(
@@ -332,31 +343,32 @@ class _LocationPickerState extends State<LocationPicker> {
         child: MediaQuery.removePadding(
       context: context,
       child: DSList<AmapPoisPois>.list(
+        listController: listController,
         requestNetworkData: (int pageIndex) async {
-          if (page == 1) {
+          if (pageIndex == 1) {
             mapDataList.clear();
           }
           List<AmapPoisPois> result;
           if (keyWordController.text.isNotEmpty) {
             result = await controller.getProjectMapAround(
-                key: keyWordController.text, city: city.value);
+                page: pageIndex, key: keyWordController.text, city: city.value);
           } else {
             result = await controller.getProjectMapAround(
                 lat: lat.value,
                 city: city.value,
                 lng: lng.value,
                 limit: 10,
+                page: pageIndex,
                 key: tabIndex.value == 99 ? " " : titles[tabIndex.value]);
           }
 
           mapDataList.addAll(result);
 
           return DSListRequestNetworkResult<AmapPoisPois>(
-            data: mapDataList,
+            data: result,
           );
         },
         itemBuilder: (AmapPoisPois item, int index) {
-          // final item = mapDataList[index];
           if (index == 0 && _mapController != null) {
             final temp = item.location.toString().split(",");
             Future.delayed(const Duration(milliseconds: 300), () {
