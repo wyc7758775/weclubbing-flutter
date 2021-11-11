@@ -205,6 +205,13 @@ extension WBThemeNumExtension on num {
 
 /// context 扩展
 extension WBThemeTextStyleExtension on TextStyle {
+  /// 鸿蒙黑体，仅适用于单独使用的价格数字
+  /// 若文本包含非数字及数字，请勿使用
+  TextStyle useHarmonyOSSans(FontWeight fw) => const TextStyle(
+        fontFamily: 'HarmonyOS_Sans',
+        package: 'weclubbing_theme',
+      ).merge(this);
+
   /// 字体粗细
   TextStyle setFW(FontWeight fw) => copyWith(fontWeight: fw);
 
