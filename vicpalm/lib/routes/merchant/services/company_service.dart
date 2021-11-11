@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
@@ -775,7 +776,7 @@ mixin CompanyService {
       String url = "";
 
       final data = <String, String>{
-        'key': "2386c02744785fd630236d114a53829c",
+        'key': AppConfig.aMapWebKey,
         "keywords": key,
         "types": type ?? "",
         "offset": (limit ?? 5).toString(),
