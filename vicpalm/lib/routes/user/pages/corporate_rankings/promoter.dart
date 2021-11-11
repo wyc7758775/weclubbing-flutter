@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_controller.dart';
@@ -76,11 +78,15 @@ class BecomePromoter extends StatelessWidget {
                   cellWidth: 110,
                   max: 6,
                   pickerType: PickerType.all,
-                  fileList: controller.albumUrlList.isEmpty
-                      ? []
-                      : controller.albumUrlList,
+                  fileList: controller.albumUrlList,
                   callBack: (value) {
                     controller.albumUrlUploadList = value;
+                    for (var temp in value) {
+                      if (temp.url != null) {
+                        controller.albumUrlList.add(temp.url ?? "");
+                      }
+                    }
+
                     // _editCardController.albumUrlList = value;
                     // print('print 19:45: ${value}');
                   },
@@ -98,8 +104,14 @@ class BecomePromoter extends StatelessWidget {
                   ),
                   child: TextButton(
                     onPressed: () {
-                      controller.become(code: passController.text);
-                      //print("++++++++++++++";${controller.become(code: passController.text)});
+                      // controller.become(code: passController.text);
+                      print(
+                          "++++++++++++++${controller.become(code: passController.text)}");
+
+                      var a = <String>["a"];
+                      var b = <String, String>{
+                        "complaintAttachment": json.encode(a)
+                      };
                     },
                     child: const Text(
                       "提交",
