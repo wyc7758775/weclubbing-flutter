@@ -172,7 +172,7 @@ Map<String, dynamic> orderInfoEntityToJson(OrderInfoEntity entity) {
   data['count'] = entity.count;
   data['store'] = entity.store?.toJson();
   data['onshelfStore'] = entity.onshelfStore?.toJson();
-  data['user'] = entity.user.toJson();
+  data['user'] = entity.user?.toJson();
   data['address'] = entity.address;
   data['linkman'] = entity.linkman;
   data['phone'] = entity.phone;
@@ -188,8 +188,8 @@ Map<String, dynamic> orderInfoEntityToJson(OrderInfoEntity entity) {
   data['payMode'] = entity.payMode;
   data['startDeliveryTime'] = entity.startDeliveryTime;
   data['endDeliveryTime'] = entity.endDeliveryTime;
-  data['variables'] = entity.variables.map((v) => v.toJson()).toList();
-  data['items'] = entity.items.map((v) => v.toJson()).toList();
+  data['variables'] = entity.variables?.map((v) => v.toJson())?.toList();
+  data['items'] = entity.items?.map((v) => v.toJson())?.toList();
   data['isSigned'] = entity.isSigned;
   data['payStatus'] = entity.payStatus;
   data['startTime'] = entity.startTime;
@@ -198,7 +198,7 @@ Map<String, dynamic> orderInfoEntityToJson(OrderInfoEntity entity) {
   data['eventLat'] = entity.eventLat;
   data['payPrice'] = entity.payPrice;
   data['productCode'] = entity.productCode;
-  data['product'] = entity.product.toJson();
+  data['product'] = entity.product?.toJson();
   data['isSignedEnum'] = entity.isSignedEnum;
   return data;
 }
@@ -514,7 +514,7 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
   data['damagePrice'] = entity.damagePrice;
   data['price'] = entity.price;
   data['afterSale'] = entity.afterSale;
-  data['coupons'] = entity.coupons.map((v) => v.toJson()).toList();
+  data['coupons'] = entity.coupons?.map((v) => v.toJson())?.toList();
   data['status'] = entity.status;
   data['balanceAmount'] = entity.balanceAmount;
   data['autoFinishTime'] = entity.autoFinishTime;
@@ -865,7 +865,7 @@ Map<String, dynamic> orderInfoProductToJson(OrderInfoProduct entity) {
   data['status'] = entity.status;
   data['code'] = entity.code;
   data['storeCode'] = entity.storeCode;
-  data['store'] = entity.store.toJson();
+  data['store'] = entity.store?.toJson();
   data['name'] = entity.name;
   data['url'] = entity.url;
   data['fileJson'] = entity.fileJson;
@@ -877,7 +877,7 @@ Map<String, dynamic> orderInfoProductToJson(OrderInfoProduct entity) {
   data['returnAble'] = entity.returnAble;
   data['autoDrawback'] = entity.autoDrawback;
   data['delayHours'] = entity.delayHours;
-  data['skus'] = entity.skus.map((v) => v.toJson()).toList();
+  data['skus'] = entity.skus?.map((v) => v.toJson())?.toList();
   data['startTime'] = entity.startTime;
   data['endTime'] = entity.endTime;
   data['sourceType'] = entity.sourceType;
@@ -904,7 +904,7 @@ Map<String, dynamic> orderInfoProductToJson(OrderInfoProduct entity) {
   data['typeCodeEnum'] = entity.typeCodeEnum;
   data['sourceTypeName'] = entity.sourceTypeName;
   data['statusName'] = entity.statusName;
-  data['fileJsonObj'] = entity.fileJsonObj.toJson();
+  data['fileJsonObj'] = entity.fileJsonObj?.toJson();
   data['priceYuan'] = entity.priceYuan;
   return data;
 }
@@ -1207,7 +1207,7 @@ Map<String, dynamic> orderInfoProductStoreToJson(OrderInfoProductStore entity) {
   data['merchantType'] = entity.merchantType;
   data['promoterId'] = entity.promoterId;
   data['promoterCT'] = entity.promoterCT;
-  data['merchantCity'] = entity.merchantCity.toJson();
+  data['merchantCity'] = entity.merchantCity?.toJson();
   data['merchantCityId'] = entity.merchantCityId;
   data['name'] = entity.name;
   data['shortName'] = entity.shortName;

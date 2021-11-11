@@ -118,6 +118,7 @@ class _OrderListPayState extends State<OrderListPay>
       },
       child: OrderItem(
           order: item,
+          isShowRadio: widget.orderBelongToType == OrderBelongToType.user,
           listController: payGoodSListController,
           orderBelongTo: widget.orderBelongToType),
     );

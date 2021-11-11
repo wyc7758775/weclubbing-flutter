@@ -99,3 +99,12 @@ enum OrderButtonInMerchant {
   /// 联系厂家
   imStore
 }
+
+/// 发货 - 核销 的入口key值
+enum OrderConsignmentPageType {
+  /// 发货 填写物流单号
+  consignment,
+
+  /// 收入输入核销码
+  checkQr
+}

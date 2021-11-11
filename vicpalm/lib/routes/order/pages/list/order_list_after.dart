@@ -4,8 +4,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/pages/order_details.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/pages/order_list_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/list/order_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
@@ -15,7 +15,11 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 /// 订单列表 - 售后
 class OrderListAfter extends StatefulWidget {
   ///
-  const OrderListAfter({Key? key}) : super(key: key);
+  OrderListAfter({Key? key, this.orderBelongToType = OrderBelongToType.user})
+      : super(key: key);
+
+  ///
+  OrderBelongToType orderBelongToType;
 
   @override
   _OrderListTrackingState createState() => _OrderListTrackingState();
@@ -65,19 +69,19 @@ class _OrderListTrackingState extends State<OrderListAfter>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            parameters: {'code': item.code});
+            parameters: {'code': item.code ?? ''});
       },
-      child:
-          OrderItem(order: item, listController: trackingGoodsListController),
+      child: OrderItem(
+          order: item,
+          listController: trackingGoodsListController,
+          orderBelongTo: widget.orderBelongToType),
     );
   }
 
   Widget _header() {
     return DSTouchable(
         onPress: () {
-          DSDatetimePicker.show(onConfirm: (value) {
-            print(value);
-          });
+          DSDatetimePicker.show(onConfirm: (value) {});
         },
         child: Container(
           width: 343,

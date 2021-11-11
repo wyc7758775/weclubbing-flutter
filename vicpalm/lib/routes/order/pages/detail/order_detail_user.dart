@@ -19,21 +19,24 @@ class OrderDetailUserInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (orderDetailEntity.items!.isEmpty) {
+      return const SizedBox();
+    }
     final String currentTypeCode =
-        Util.getGoodsTypeText(orderDetailEntity.items[0].typeCode);
+        Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     Map<String, String> phones = {
-      'EntityProduct': orderDetailEntity.user.phone,
+      'EntityProduct': orderDetailEntity.user!.phone,
       'VirtualProduct': orderDetailEntity.phone
     };
     Map<String, String> linkmans = {
-      'EntityProduct': orderDetailEntity.user.nickname,
-      'VirtualProduct': orderDetailEntity.linkman
+      'EntityProduct': orderDetailEntity.user?.nickname ?? '',
+      'VirtualProduct': orderDetailEntity.linkman ?? ''
     };
     String phone = phones[currentTypeCode].toString();
     String linkman = linkmans[currentTypeCode].toString();
 
     bool isShowUserInfo = orderDetailEntity.addressType == 'merchant' &&
-            orderDetailEntity.status > 1 ||
+            (orderDetailEntity.status ?? 0) > 1 ||
         currentTypeCode == 'VirtualProduct';
 
     if (!isShowUserInfo) {

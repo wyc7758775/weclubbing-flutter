@@ -3,14 +3,20 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/string_value.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/field/field.dart';
 
 import 'order_item_controller.dart';
 
@@ -23,7 +29,7 @@ class OrderController extends GetxController with OrderMakeService {
   final _userController = UserController();
 
   /// orderitem 控制器
-  final _orderItemController = OrderItemController();
+  final _orderItemController = Get.put(OrderItemController());
 
   /// 初始化
   @override
@@ -134,9 +140,10 @@ class OrderController extends GetxController with OrderMakeService {
     _orderInfo = await getOrderInfoByCode(code);
 
     _orderInfoEntity(_orderInfo);
-    for (var i in _orderInfo.variables) {
+
+    for (var i in _orderInfo.variables!) {
       if (i.keyName == 'tracking_number') {
-        var _result = await getLogisticsInformation(i.value);
+        var _result = await getLogisticsInformation(i.value!);
         _orderLogisticsEntity(_result);
       }
     }
@@ -157,11 +164,11 @@ class OrderController extends GetxController with OrderMakeService {
   /// 1.获取商家信息: 商家名字和商家图片
   Map<String, String> getMerchantInfo() {
     Map<String, String> merchantIcons = {
-      'merchant': _orderInfoEntity.value.user.headimg,
-      'customer': _orderInfoEntity.value.onshelfStore?.bgUrls[0] ?? ''
+      'merchant': _orderInfoEntity.value.user?.headimg ?? '',
+      'customer': _orderInfoEntity.value.onshelfStore?.bgUrls![0] ?? ''
     };
     Map<String, String> merchantNames = {
-      'merchant': _orderInfoEntity.value.user.nickname,
+      'merchant': _orderInfoEntity.value.user?.nickname ?? '',
       'customer': _orderInfoEntity.value.onshelfStore?.name ?? ''
     };
     return {
@@ -173,8 +180,8 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取商品总价
   String getTotalPrice() {
     int tempPrice = 0;
-    for (var item in _orderInfoEntity.value.items) {
-      tempPrice += (item.price * item.num);
+    for (var item in _orderInfoEntity.value.items!) {
+      tempPrice += (item.price! * item.num!);
     }
     return Util.getPriceInFen2yuan(tempPrice.toString());
   }
@@ -203,8 +210,8 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取分享优惠
   String getDiscountsCoupons() {
     int discountsAmount = 0;
-    for (var element in _orderInfoEntity.value.items) {
-      discountsAmount += element.discountsAmount;
+    for (var element in _orderInfoEntity.value.items!) {
+      discountsAmount += element.discountsAmount ?? 0;
     }
     return Util.getPriceInFen2yuan(discountsAmount.toString());
   }
@@ -212,11 +219,11 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取使用券
   String getVipCoupons() {
     int tempVipCoupons = 0;
-    for (var element in _orderInfoEntity.value.items) {
-      if (element.coupons.isNotEmpty) {
-        for (var coupon in element.coupons) {
+    for (var element in _orderInfoEntity.value.items!) {
+      if (element.coupons!.isNotEmpty) {
+        for (var coupon in element.coupons!) {
           if (coupon.typeCode == 'vip_pay') {
-            tempVipCoupons += coupon.value;
+            tempVipCoupons += coupon.value ?? 0;
           }
         }
       }
@@ -227,9 +234,9 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取预充值抵扣
   String getBalance() {
     int tempBalance = 0;
-    for (var element in _orderInfoEntity.value.items) {
-      if (element.balanceAmount.isNaN) {
-        tempBalance += element.balanceAmount;
+    for (var element in _orderInfoEntity.value.items!) {
+      if (element.balanceAmount!.isNaN) {
+        tempBalance += element.balanceAmount!;
       }
     }
 
@@ -240,7 +247,7 @@ class OrderController extends GetxController with OrderMakeService {
   bool isShowAfterSaleExpress() {
     bool isShow = false;
     var order = _orderInfoEntity.value;
-    if (order.items[0].productTypeCode == 'logistics' &&
+    if (order.items![0].productTypeCode == 'logistics' &&
         order.addressType == 'user' &&
         order.status == 5) {
       isShow = true;
@@ -251,7 +258,7 @@ class OrderController extends GetxController with OrderMakeService {
   /// 是否显示实体物流信息
   bool isShowExpress() {
     bool isShow = false;
-    if (_orderInfoEntity.value.items[0].productTypeCode == 'logistics' &&
+    if (_orderInfoEntity.value.items![0].productTypeCode == 'logistics' &&
         _orderInfoEntity.value.addressType == 'user' &&
         !isShowAfterSaleExpress()) {
       isShow = true;
@@ -266,7 +273,7 @@ class OrderController extends GetxController with OrderMakeService {
       'lng': _orderInfoEntity.value.lng.toString(),
       'lat': _orderInfoEntity.value.lat.toString(),
       'phone': _orderInfoEntity.value.phone,
-      'name': _orderInfoEntity.value.linkman
+      'name': _orderInfoEntity.value.linkman ?? ''
     };
   }
 
@@ -275,10 +282,10 @@ class OrderController extends GetxController with OrderMakeService {
     String addr = _orderInfoEntity.value.store?.storeAddr ?? '';
     String lng = _orderInfoEntity.value.store?.storeLat.toString() ?? '';
     String lat = _orderInfoEntity.value.store?.storeLat.toString() ?? '';
-    if (_orderInfoEntity.value.items[0].typeCode == 'estate') {
-      addr = _orderInfoEntity.value.items[0].eventAddress.toString();
-      lng = _orderInfoEntity.value.items[0].eventLng.toString();
-      lat = _orderInfoEntity.value.items[0].eventLat.toString();
+    if (_orderInfoEntity.value.items![0].typeCode == 'estate') {
+      addr = _orderInfoEntity.value.items![0].eventAddress.toString();
+      lng = _orderInfoEntity.value.items![0].eventLng.toString();
+      lat = _orderInfoEntity.value.items![0].eventLat.toString();
     }
     return {
       'addr': addr,
@@ -295,8 +302,8 @@ class OrderController extends GetxController with OrderMakeService {
 
     OrderInfoEntity tempOrderInfoEnity = data ?? _orderInfoEntity.value;
     List<String> tempData = [];
-    for (var i in tempOrderInfoEnity.items) {
-      tempData.add(i.code);
+    for (var i in tempOrderInfoEnity.items!) {
+      tempData.add(i.code!);
     }
     return tempData.join(',');
   }
@@ -304,12 +311,13 @@ class OrderController extends GetxController with OrderMakeService {
   /// 是否显示券码
   bool isShowCouponCode() {
     bool isShow = false;
-    if (Util.getGoodsTypeText(_orderInfoEntity.value.items[0].typeCode) ==
+    if (Util.getGoodsTypeText(
+            _orderInfoEntity.value.items![0].typeCode ?? '') ==
         'VirtualProduct') {
       return false;
     }
-    if ((_orderInfoEntity.value.items[0].typeCode == 'service' ||
-            _orderInfoEntity.value.items[0].typeCode == 'logistics') &&
+    if ((_orderInfoEntity.value.items![0].typeCode == 'service' ||
+            _orderInfoEntity.value.items![0].typeCode == 'logistics') &&
         _orderInfoEntity.value.addressType == 'merchant' &&
         _orderInfoEntity.value.status == 2) {
       isShow = true;
@@ -325,7 +333,7 @@ class OrderController extends GetxController with OrderMakeService {
     if (_currentOrderType.value == 'customer') {
       if (_orderInfoEntity.value.status == 1) {
         expressCode = '待付款无法查看!';
-      } else if (_orderInfoEntity.value.status > 1) {
+      } else if (_orderInfoEntity.value.status! > 1) {
         expressCode = '卖家暂未提供串码！';
       }
     } else if (_currentOrderType.value == 'merchant') {
@@ -335,17 +343,17 @@ class OrderController extends GetxController with OrderMakeService {
               ''); // todo: 这里的merchantCode还要判断是从权限判断那边过来的persmissionCode
       bool hasAgentStore = _orderItemController.hasAgentStore(
           onshelfStoreCode: _orderInfoEntity.value.onshelfStoreCode ?? '',
-          storeCode: _orderInfoEntity.value.storeCode);
+          storeCode: _orderInfoEntity.value.storeCode ?? '');
       expressCode = '您暂未提供串码！';
       if (isAgentStore && hasAgentStore) {
         expressCode = '厂家暂未提供串码!';
       }
     }
 
-    var variables = _orderInfoEntity.value.variables;
+    var variables = _orderInfoEntity.value.variables ?? [];
     for (var i in variables) {
       if (i.keyName == 'tracking_number') {
-        expressCode = i.value;
+        expressCode = i.value ?? '';
         break;
       }
     }
@@ -358,8 +366,8 @@ class OrderController extends GetxController with OrderMakeService {
     String merchantName = order.onshelfStore?.name ?? '异常';
     String phone = order.onshelfStore?.phone ?? '***********';
     if (order.addressType == 'merchant' &&
-        order.items[0].typeCode == 'logistics') {
-      merchantName = order.linkman;
+        order.items![0].typeCode == 'logistics') {
+      merchantName = order.linkman ?? '';
       phone = order.phone;
     }
 
@@ -442,7 +450,7 @@ class OrderController extends GetxController with OrderMakeService {
   /// 确认收货 🐶
   Future<void> receipt(OrderInfoEntity data) async {
     try {
-      await finishOrder(data.items[0].code);
+      await finishOrder(data.items![0].code ?? '');
     } catch (error, stackTrace) {
       Logger().debug(
         'getOrderList',
@@ -455,7 +463,7 @@ class OrderController extends GetxController with OrderMakeService {
   /// 删除 🐶
   Future<void> delete(OrderInfoEntity data) async {
     try {
-      await deleteOrder(data.items[0].code);
+      await deleteOrder(data.items![0].code ?? '');
     } catch (error, stackTrace) {
       Logger().debug(
         'getOrderList',
@@ -470,8 +478,8 @@ class OrderController extends GetxController with OrderMakeService {
     String tempCodes = '';
     List<String> codes = [];
 
-    for (var order in data.items) {
-      codes.add(order.code);
+    for (var order in data.items!) {
+      codes.add(order.code!);
     }
     tempCodes = codes.join(',').toString();
 
@@ -499,5 +507,29 @@ class OrderController extends GetxController with OrderMakeService {
         contentWidget: QrImage(
           data: data,
         ));
+  }
+
+  /// 商家 输入串码
+  void inputCode(OrderInfoEntity order) {
+    DSDialog.show(
+      titleText: '输入串码',
+      cancelText: null,
+      contentWidget: Material(
+        child: TextField(
+          maxLines: 3,
+          minLines: 1,
+          decoration: InputDecoration(
+              // isDense: true,
+              border: InputBorder.none,
+              hintText: OrderString.victualCode,
+              hintStyle: TextStyle(
+                  color: DSColors.color_CC, fontSize: CustomTheme.fontSize14),
+              contentPadding: EdgeInsets.zero),
+          onChanged: (String text) {
+            print('获取当前输入的内容：$text');
+          },
+        ),
+      ),
+    );
   }
 }

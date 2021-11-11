@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -48,7 +49,7 @@ class OrderItem extends StatelessWidget {
   /// 订单Item的参数
   final OrderInfoEntity order;
 
-  /// 当前订单类别j
+  /// 当前订单类别
   OrderBelongToType? orderBelongTo = OrderBelongToType.user;
 
   /// 订单列表的控制器
@@ -82,14 +83,17 @@ class OrderItem extends StatelessWidget {
 
   /// 头部企业信息和订单已完成情况
   Widget _buildMerchantInfo() {
-    final String companyImage = order.onshelfStore?.bgUrls[0] ?? '';
+    if (order.items!.isEmpty) {
+      return const SizedBox();
+    }
+    final String companyImage = order.onshelfStore?.bgUrls![0] ?? '';
     final String companyName = order.onshelfStore?.name ?? '';
-    final OrderInfoItems orderItems = order.items[0];
+    final OrderInfoItems orderItems = order.items![0];
 
     final String orderStatusText = _orderItemController
         .getOrderStatusText(
-            status: order.status,
-            addressType: order.addressType,
+            status: order.status ?? 0,
+            addressType: order.addressType ?? '',
             endPayTime: order.endPayTime,
             isSigned: order.isSigned,
             dueTime: order.dueTime,
@@ -97,7 +101,7 @@ class OrderItem extends StatelessWidget {
             merchantCode: _userController.userInfo.merchantCode,
             storeCode: order.storeCode,
             trackingNumberExist: order.trackingNumberExist,
-            typeCode: orderItems.typeCode)['tagText']
+            typeCode: orderItems.typeCode ?? '')['tagText']
         .toString();
 
     return SizedBox(
@@ -166,7 +170,7 @@ class OrderItem extends StatelessWidget {
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
         ? "包邮"
-        : (order.carriage / 100).toDouble().toString();
+        : (order.carriage ?? 1 / 100).toDouble().toString();
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12.5),
       decoration: BoxDecoration(
@@ -258,24 +262,31 @@ class OrderItem extends StatelessWidget {
     );
   }
 
+  /// 是否显示 代理 - 代销
+  bool isShowAgentInfo() {
+    return !_orderItemController.hasAgentStore(
+            onshelfStoreCode: order.onshelfStoreCode ?? '',
+            storeCode: order.storeCode ?? '') &&
+        orderBelongTo == OrderBelongToType.user &&
+        (order.store != null || order.onshelfStore != null);
+  }
+
   /// 代理 - 代销
   Widget _buildAgentInfo() {
-    if (!_orderItemController.hasAgentStore(
-        onshelfStoreCode: order.onshelfStoreCode ?? '',
-        storeCode: order.storeCode)) {
+    if (isShowAgentInfo()) {
       return const SizedBox();
     }
     bool isChannelBool = _orderItemController.isChannel(
-        storeCode: order.storeCode,
+        storeCode: order.storeCode ?? '',
         merchantCode: _userController.userInfo.merchantCode ?? '');
     bool isAgentStoreBool = _orderItemController.isAgentStore(
         onshelfStoreCode: order.onshelfStoreCode ?? '',
         merchantCode: _userController.userInfo.merchantCode ?? '');
-    String name = '代销';
+    String name = '';
     String value = '';
     Color boxColor = const Color(0xfffff8f2);
     Color textColor = const Color(0xffFF6F00);
-    String currentStoreCode = order.storeCode;
+    String currentStoreCode = order.storeCode ?? '';
     if (!isChannelBool && isAgentStoreBool && order.store != null) {
       name = '代销';
       value = order.store?.name ?? '';
@@ -288,6 +299,9 @@ class OrderItem extends StatelessWidget {
       boxColor = const Color(0x0D2E6DFF);
       textColor = const Color(0xff2E6DFF);
       currentStoreCode = order.onshelfStore?.code ?? '';
+    }
+    if (name == '') {
+      return const SizedBox();
     }
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
@@ -431,7 +445,8 @@ class OrderItem extends StatelessWidget {
       OrderButtonInMerchant.pay: const SizedBox(),
       OrderButtonInMerchant.checkQr: DSButton(
           onPress: () {
-            _orderController.qrShow(couponCode);
+            Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                arguments: {'key': OrderConsignmentPageType.checkQr});
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
@@ -445,24 +460,21 @@ class OrderItem extends StatelessWidget {
           text: '签收'),
       OrderButtonInMerchant.consignment: DSButton(
           onPress: () {
-            _orderController.qrShow(couponCode);
+            Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                arguments: {'key': OrderConsignmentPageType.consignment});
           },
           size: DSButtonSize.medium,
           type: DSButtonType.primary,
           text: '发货'),
       OrderButtonInMerchant.inputCode: DSButton(
           onPress: () {
-            _orderController.qrShow(couponCode);
+            _orderController.inputCode(order);
           },
           size: DSButtonSize.medium,
           type: DSButtonType.primary,
           text: '输入串码'),
-      OrderButtonInMerchant.delete: DSButton(
-          onPress: () {
-            _orderController.qrShow(couponCode);
-          },
-          size: DSButtonSize.medium,
-          text: '删除'),
+      OrderButtonInMerchant.delete:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '删除'),
       OrderButtonInMerchant.upAfter: DSButton(
           onPress: () {
             _orderController.qrShow(couponCode);
@@ -480,20 +492,21 @@ class OrderItem extends StatelessWidget {
       OrderButtonInMerchant.imStore:
           DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系厂家'),
     };
-    final OrderInfoItems orderItems = order.items[0];
+    final OrderInfoItems orderItems = order.items![0];
     List<T> target = _orderItemController.getUserButtons<T>(
       orderBelongTo,
-      status: order.status,
-      typeCode: orderItems.typeCode,
-      addressType: order.addressType,
-      isSigned: order.isSigned,
-      trackingNumberExist: order.trackingNumberExist,
-      returnAble: orderItems.returnAble,
-      damagePrice: orderItems.damagePrice,
+      status: order.status ?? 0,
+      typeCode: orderItems.typeCode ?? '',
+      addressType: order.addressType ?? '',
+      isSigned: order.isSigned ?? 0,
+      trackingNumberExist: order.trackingNumberExist!,
+      returnAble: orderItems.returnAble ?? 0,
+      damagePrice: orderItems.damagePrice ?? 0,
       onshelfStoreCode: order.onshelfStoreCode ?? '',
-      storeCode: order.storeCode,
+      storeCode: order.storeCode ?? '',
       merchantCode: _userController.userInfo.merchantCode ??
-          order.storeCode, // 暂时用这个code,应该是要用代理权限那个界面传过来的code
+          order.storeCode ??
+          '', // 暂时用这个code,应该是要用代理权限那个界面传过来的code
     );
     List<Widget> tempList = []; // 占位符
     if (orderBelongTo == OrderBelongToType.user) {
@@ -567,11 +580,11 @@ class OrderItem extends StatelessWidget {
               color: DSColors.black6, fontSize: DSCommonStyles.fontSizePrimary),
         ),
         DSCountdown(
-          duration: Duration(milliseconds: order.endPayTime),
+          duration: Duration(milliseconds: order.endPayTime ?? 0),
           onChange: (value) {},
           builder: (value) {
             return Text(
-              Util.getEndTimeText(order.endPayTime,
+              Util.getEndTimeText(order.endPayTime ?? 0,
                   hasUnitType: DateUnitType.hours),
               style: TextStyle(color: DSColors.black6, fontSize: 14),
             );

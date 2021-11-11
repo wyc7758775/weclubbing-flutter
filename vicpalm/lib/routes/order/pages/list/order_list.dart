@@ -47,7 +47,7 @@ class _OrderListState extends State<OrderList>
     // TODO: implement initState
     super.initState();
 
-    if (Get.arguments['orderType'] == 'business') {
+    if (Get.arguments['orderType'] == OrderBelongToType.business) {
       titles = ['待支付', '待核销', '待发货', '待收货', '售后'];
     }
 
@@ -76,7 +76,7 @@ class _OrderListState extends State<OrderList>
   }
 
   Widget _buildActions() {
-    if (Get.arguments['orderType'] == 'business') {
+    if (Get.arguments['orderType'] == OrderBelongToType.business) {
       return DSTouchable(
           child: Text('已完成订单',
               style: TextStyle(
@@ -98,7 +98,10 @@ class _OrderListState extends State<OrderList>
   Widget _buildSearch() {
     return DSTouchable(
         onPress: () {
-          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList);
+          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList, arguments: {
+            'index': 0,
+            'orderType': Get.arguments['orderType'] as OrderBelongToType
+          });
         },
         child: DSSearchTheme(
             data: DSSearchThemeData(padding: 20),
@@ -129,7 +132,7 @@ class _OrderListState extends State<OrderList>
   /// 获取当前列表类型
   List<Widget> _getOrderList() {
     final List<Widget> userList = [
-      const OrderListAll(),
+      OrderListAll(),
       OrderListPay(),
       OrderListService(),
       OrderListTracking(),
@@ -149,15 +152,18 @@ class _OrderListState extends State<OrderList>
       OrderListReceiving(
         orderBelongToType: OrderBelongToType.business,
       ), // 待收货
-      const OrderListAfter(), // 售后
+      OrderListAfter(
+        orderBelongToType: OrderBelongToType.business,
+      ), // 售后
     ];
 
     List<Widget> tempList = [];
-    final String orderType = Get.arguments['orderType'].toString();
+    final OrderBelongToType orderType =
+        Get.arguments['orderType'] as OrderBelongToType;
     // todo：之后替换成OrderBelongToType接口
-    if (orderType == 'user') {
+    if (orderType == OrderBelongToType.user) {
       tempList = userList;
-    } else if (orderType == 'business') {
+    } else if (orderType == OrderBelongToType.business) {
       tempList = businessList;
     }
     return tempList;

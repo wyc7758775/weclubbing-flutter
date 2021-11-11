@@ -66,12 +66,12 @@ class OrderItemController extends GetxController {
   bool isAgentStockUp(OrderInfoEntity order) {
     bool isStockUp = false;
 
-    if (order.items.isNotEmpty) {
-      if (order.items[0].typeCode == 'logistics' &&
+    if (order.items!.isNotEmpty) {
+      if (order.items![0].typeCode == 'logistics' &&
           order.addressType == 'merchant') {
         if (hasAgentStore(
                 onshelfStoreCode: order.onshelfStoreCode ?? '',
-                storeCode: order.storeCode) &&
+                storeCode: order.storeCode ?? '') &&
             order.isSigned == 0) {
           isStockUp = true;
         }

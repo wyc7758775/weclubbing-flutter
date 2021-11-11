@@ -20,4 +20,7 @@ class OrderPageKeys {
 
   /// 订单支付
   static const String orderBatchPay = '/orderBatchPay';
+
+  /// 订单发货 - 收入输入核销
+  static const String orderConsignment = '/orderConsignment';
 }
