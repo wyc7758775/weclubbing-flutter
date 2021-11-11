@@ -36,7 +36,7 @@ mixin PromoterService {
         'complaintContent': complaintContent,
         'complaintAttachment': complaintAttachment,
       },
-      loading: false,
+      loading: true,
     );
     return _result;
   }

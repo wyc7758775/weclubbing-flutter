@@ -100,7 +100,7 @@ class BecomePromoter extends StatelessWidget {
                     color: Color.fromARGB(255, 47, 109, 255),
                   ),
                   child: TextButton(
-                    onPressed: () {
+                    onPressed: () async {
                       var a = <String>[];
                       for (var temp in controller.albumUrlUploadList) {
                         if (temp.url != 0) {
@@ -110,11 +110,15 @@ class BecomePromoter extends StatelessWidget {
                       var b = <String, String>{
                         "complaintAttachment": json.encode(a),
                       };
-                      controller.comPlaint(
+                      final result = await controller.comPlaint(
                           dataId: "1",
                           complaintContent: passController.text,
                           complaintAttachment:
                               b["complaintAttachment"].toString());
+                      if (result?.result ?? false) {
+                        passController.text = "";
+                        controller.albumUrlList.clear();
+                      }
                     },
                     child: const Text(
                       "提交",
