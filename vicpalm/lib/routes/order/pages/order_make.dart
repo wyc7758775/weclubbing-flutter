@@ -437,7 +437,7 @@ class _OrderTakeState extends State<OrderTake> {
             children: [
               DSText(
                 data: title,
-                style: TextStyle(fontSize: 12, color: DSColors.blue),
+                style: TextStyle(fontSize: 12, color: DSColors.main_color_blue),
               ),
               const SizedBox(
                 height: 20,
