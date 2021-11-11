@@ -21,34 +21,36 @@ Widget buildSomeWidget() {
 /// 无需调用adaptFontSize适配
 /// t28 t26 t24 t22 
 /// t18 t17 t16 t15 t14 t13 t12 t11
+///
+/// 使用方式
+/// context.t16 直接使用
+/// context.t16.fw600 改变字体粗细
+/// context.t16.setFW(FontWeight.w800) 自定义字体粗细
+/// context.t16.black(context) 改变字体颜色
+/// context.t16.setColor(context.black) 自定义字体颜色
+/// context.adaptTextStyle(36) 自定义适配字体大小
+/// 鸿蒙黑体，仅适用于单独使用的价格数字
+/// 若文本包含非数字及数字，请勿使用
+/// context.t18.useHarmonyOSSans
+///
 Widget buildSomeWidget() {
     // final _typography = context.typography;
     final _typography = context.wbTypography;
     return Row(
         children: [
-            // 直接使用
             Text('文字1', style: context.t16),
-            // 改变字体粗细
             Text('文字1', style: context.t16.fw600),
-            // style: context.t16.setFW(FontWeight.w600),
-            // style: context.t16.copyWith(
-            //     fontWeight: FontWeight.w600,
-            // ),
-            // 改变字体颜色
             Text(
                 '文字1',
-                style: context.t16.setColor(context.black),
-                // style: context.t16.copyWith(
-                //     color: context.black,
-                // ),
+                style: context.t16.black(context),
             ),
-            // 自定义适配
             Text(
                 '文字2',
                 style: context.adaptTextStyle(36),
-                // style: context.t16.copyWith(
-                //     fontSize: 36.adaptFontSize,
-                // ),
+            ),
+            Text(
+                '8888.00',
+                style: context.t18.useHarmonyOSSans,
             ),
         ],
     );
