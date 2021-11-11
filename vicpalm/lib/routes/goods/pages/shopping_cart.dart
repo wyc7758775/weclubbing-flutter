@@ -400,7 +400,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
           DSToast.show(text: '商品已失效无法查看');
         } else {
           Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
-            "code": _shoppingCartController.cartList[index].items[i].code ?? ""
+            "code":
+                _shoppingCartController.cartList[index].items[i].eventCode ?? ""
           });
         }
       },
@@ -504,6 +505,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
                             Text(price.toString(), style: _priceText),
                             const Expanded(child: SizedBox()),
                             DSStepper(
+                              disable: _shoppingCartController.cartList[index]
+                                              .items[i].status ==
+                                          0 ||
+                                      _shoppingCartController
+                                              .cartList[index].items[i].stock ==
+                                          0
+                                  ? false
+                                  : true,
                               disableInput: false,
                               labelSize: 16,
                               value: num,
@@ -516,7 +525,15 @@ class _ShoppingCartState extends State<ShoppingCart> {
                               height: 20,
                               minMsg: '最小购买数量为1',
                               change: (a) {
-                                _shoppingCartController.changeNum(a, index, i);
+                                _shoppingCartController.cartList[index].items[i]
+                                                .status ==
+                                            0 ||
+                                        _shoppingCartController.cartList[index]
+                                                .items[i].stock ==
+                                            0
+                                    ? null
+                                    : _shoppingCartController.changeNum(
+                                        a, index, i);
                               },
                             ),
                           ],
