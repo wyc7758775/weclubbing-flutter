@@ -97,9 +97,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
               () => DSCheckbox(
                 value: _shoppingCartController.getAllState(),
                 onChanged: (a) {
-                  _shoppingCartController.changeAll(
-                    a!,
-                  );
+                  _shoppingCartController.changeAll(a!);
                 },
               ),
             ),
