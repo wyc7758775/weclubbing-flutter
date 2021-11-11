@@ -157,11 +157,17 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
           entity.storeName = _info.storeName;
           entity.count = temp.length;
           entity.storeCode = _info.storeCode;
+          entity.storePic = _info.storePic;
           chooseList.add(entity);
         }
       }
     }
-    Get.toNamed<dynamic>(OrderPageKeys.orderMake, arguments: chooseList);
+    if (chooseList.isNotEmpty) {
+      Get.toNamed<dynamic>(OrderPageKeys.orderMake, arguments: chooseList);
+    } else {
+      DSToast.show(text: "未选中商品");
+      return;
+    }
   }
 
   ///计算金额
@@ -185,12 +191,55 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
   ///全选，反选
   // ignore: avoid_positional_boolean_parameters
   void changeAll(bool value) {
+    if (status == "完成") {
+      for (int i = 0; i < _dataList.length; i++) {
+        final Map<String, Object> temp = _dataList[i];
+        temp["tag"] = value;
+        final List<bool> list = temp["list"]! as List<bool>;
+        for (int j = 0; j < list.length; j++) {
+          list[j] = value;
+        }
+        temp["list"] = list;
+        _dataList[i] = temp;
+      }
+      _price(howMuch());
+      value ? isChoose(true) : isChoose(check());
+    } else {
+      for (int i = 0; i < _dataList.length; i++) {
+        final Map<String, Object> temp = _dataList[i];
+
+        final List<bool> list = temp["list"]! as List<bool>;
+        for (int j = 0; j < list.length; j++) {
+          if (cartList[i].items[j].status == 0 ||
+              cartList[i].items[j].stock == 0) {
+            selectOne(false, i, j);
+          } else {
+            selectOne(value, i, j);
+          }
+          // list[j] = value;
+        }
+        temp["list"] = list;
+        _dataList[i] = temp;
+      }
+      _price(howMuch());
+      value ? isChoose(true) : isChoose(check());
+    }
+  }
+
+  ///全选，反选
+  void changeAll1(bool value) {
     for (int i = 0; i < _dataList.length; i++) {
       final Map<String, Object> temp = _dataList[i];
-      temp["tag"] = value;
+
       final List<bool> list = temp["list"]! as List<bool>;
       for (int j = 0; j < list.length; j++) {
-        list[j] = value;
+        if (cartList[i].items[j].status == 0 ||
+            cartList[i].items[j].stock == 0) {
+          selectOne(false, i, j);
+        } else {
+          selectOne(value, i, j);
+        }
+        // list[j] = value;
       }
       temp["list"] = list;
       _dataList[i] = temp;

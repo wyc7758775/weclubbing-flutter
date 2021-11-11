@@ -64,6 +64,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                   // height: height,
                   child: AliPlayer(
                     controller: _controller!,
+                    showControls: false,
                     deviceOrientationsOnEnterFullScreen: const [
                       DeviceOrientation.landscapeLeft,
                       DeviceOrientation.landscapeRight,

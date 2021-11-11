@@ -63,6 +63,17 @@ class OrderMakeController extends GetxController with OrderMakeService {
     _useDiscount(value);
   }
 
+  ///是否需要物流地址
+  final _useLogistics = false.obs;
+
+  /// 是否需要物流地址
+  bool get useLogistics => _useLogistics.value;
+
+  /// 是否需要物流地址
+  set useLogistics(bool value) {
+    _useLogistics(value);
+  }
+
   ///购物车信息
   final _chooseList = <ShoppingCartEntity>[].obs;
 
@@ -86,6 +97,12 @@ class OrderMakeController extends GetxController with OrderMakeService {
   Map<String, ShoppingCartSubmitResponseEntity> get vipCouponMap =>
       _vipCouponMap;
 
+  ///允许抵扣的金额
+  final _allowDeductionBalance = 0.obs;
+
+  /// 允许抵扣的金额
+  int get allowDeductionBalance => _allowDeductionBalance.value;
+
   ///把全部价格加上去
   final _totalPriceMap = <String, CartSubmitPriceEntity>{}.obs;
 
@@ -101,7 +118,6 @@ class OrderMakeController extends GetxController with OrderMakeService {
     for (final temp in shoppingCartResponse) {
       _chooseList.add(ShoppingCartEntity().fromJson(temp.toJson()));
     }
-
     for (final ShoppingCartEntity entity in _chooseList) {
       double totalDiscount = 0;
       double totalPrice = 0;
@@ -109,12 +125,15 @@ class OrderMakeController extends GetxController with OrderMakeService {
       for (final ShoppingCartItems item in entity.items) {
         if (item.productTypeCode == "logistics") {
           entity.logisticsItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "service") {
           entity.serviceItems.add(item);
         } else if (item.productTypeCode == "virtual") {
           entity.virtualItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "deposit") {
           entity.depositItems.add(item);
+          _useLogistics(true);
         } else if (item.productTypeCode == "fresh") {
           entity.freshItems.add(item);
         }
@@ -158,8 +177,8 @@ class OrderMakeController extends GetxController with OrderMakeService {
     /// 会员优惠券vipCouponCodesPram
     final List<dynamic> vipCouponCodesPram = <dynamic>[];
 
-    ///是否使用充值券
-    final deductBalance = useDiscount ? 1 : 0;
+    ///是否使用充值券,而且充值卷要大于0
+    final deductBalance = useDiscount && allowDeductionBalance > 0 ? 1 : 0;
 
     final address = _addressController.customerChooseAddress;
 
@@ -198,13 +217,19 @@ class OrderMakeController extends GetxController with OrderMakeService {
         ///vip优惠券
         ///如果使用优惠券
         final scode = entity.storeCode ?? "";
-        if (scode != "") {
-          final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
-          vipCouponCodes["storeCode"] = scode;
-          vipCouponCodes["vipCouponCodes"] =
-              _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
 
-          vipCouponCodesPram.add(vipCouponCodes);
+        if (scode != "" &&
+            _vipCouponMap[scode] != null &&
+            _vipCouponMap[scode]?.couponPrice != null) {
+          final couponPrice = _vipCouponMap[scode]?.couponPrice ?? 0;
+          if (couponPrice != 0) {
+            final Map<String, dynamic> vipCouponCodes = <String, dynamic>{};
+            vipCouponCodes["storeCode"] = scode;
+            vipCouponCodes["vipCouponCodes"] =
+                _vipCouponMap[scode]?.currentUseVipCouponCodes ?? [];
+
+            vipCouponCodesPram.add(vipCouponCodes);
+          }
         }
         if (useDiscount) {}
 
@@ -230,16 +255,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["areaCode"] = address.areaCode;
         } else if (item.productTypeCode == "service") {
           //到店商品
-          param["address"] = item.event?.address;
-          param["phone"] = item.event?.phone;
-          param["linkman"] = item.event?.linkman;
-          param["provinceName"] = item.event?.provinceName;
-          param["provinceCode"] = item.event?.provinceCode;
-          param["cityName"] = item.event?.cityName;
-          param["cityCode"] = item.event?.cityCode;
-          param["areaName"] = item.event?.areaName;
-          param["areaCode"] = item.event?.areaCode;
-          param["areaCode"] = item.event?.areaCode;
+          param["address"] = item.eventAddr;
+          param["lat"] = item.eventLat;
+          param["lng"] = item.eventLng;
         } else if (item.productTypeCode == "virtual") {
           //虚拟商品
           if (address.phone.toString().isEmpty ||
@@ -264,16 +282,10 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["linkman"] = address.linkman;
         } else if (item.productTypeCode == "fresh") {
           //生鲜商品，先按到店模式去赋值地址
-          param["address"] = item.event?.address;
-          param["phone"] = item.event?.phone;
-          param["linkman"] = item.event?.linkman;
-          param["provinceName"] = item.event?.provinceName;
-          param["provinceCode"] = item.event?.provinceCode;
-          param["cityName"] = item.event?.cityName;
-          param["cityCode"] = item.event?.cityCode;
-          param["areaName"] = item.event?.areaName;
-          param["areaCode"] = item.event?.areaCode;
-          param["areaCode"] = item.event?.areaCode;
+          //到店商品
+          param["address"] = item.eventAddr;
+          param["lat"] = item.eventLat;
+          param["lng"] = item.eventLng;
         }
         carts.add(param);
       }
@@ -285,14 +297,22 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
     ///存在不配送的商品
     if (noLogistics > 0) {
-      DSDialog.show(
-          titleText: "支付提醒",
-          messageText:
-              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,您可以另选择收货地址后继续结算",
-          confirmText: "继续支付",
-          onConfirm: () {
-            cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
-          });
+      if (noLogistics == carts.length) {
+        DSDialog.show(
+            titleText: "支付提醒",
+            messageText: "所有商品无法配送，因为所选收货地址不在商家设定配送区域内，请重新选择收货地址后再进行支付",
+            confirmText: "确定",
+            onConfirm: () {});
+      } else {
+        DSDialog.show(
+            titleText: "支付提醒",
+            messageText:
+                "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,继续支付将忽略不配送商品",
+            confirmText: "继续支付",
+            onConfirm: () {
+              cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+            });
+      }
     } else {
       cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
     }
@@ -309,10 +329,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
               final rsaPK = _appController.computedRSAPublicKey;
               _payController.paySubmit(
                   model: ShoppingRequest(
-                    carts: const JsonEncoder().convert(carts),
+                    carts: carts,
                     deductBalance: deductBalance,
-                    vipCouponCodesPram:
-                        const JsonEncoder().convert(vipCouponCodesPram),
+                    vipCouponCodesPram: vipCouponCodesPram,
                     password: rsaPK!.encrypt(password),
                   ),
                   type: BuyType.shopping,
@@ -324,10 +343,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
     } else {
       _payController.paySubmit(
           model: ShoppingRequest(
-              carts: const JsonEncoder().convert(carts),
+              carts: carts,
               deductBalance: deductBalance,
-              vipCouponCodesPram:
-                  const JsonEncoder().convert(vipCouponCodesPram)),
+              vipCouponCodesPram: vipCouponCodesPram),
           type: BuyType.shopping,
           callBack: (value) {});
     }
@@ -572,6 +590,17 @@ class OrderMakeController extends GetxController with OrderMakeService {
       }
     }
 
+    ///计算允许抵扣的金额
+    ///_allowDeductionBalance
+    int balance = 0;
+    _vipCouponMap.forEach((key, value) {
+      final preChangeInfo = value.preChangeInfo;
+      if (preChangeInfo.allowDeductionBalance != null &&
+          preChangeInfo.allowDeductionBalance != 0) {
+        balance += preChangeInfo.allowDeductionBalance!;
+      }
+    });
+    _allowDeductionBalance(balance);
     _totalPriceMap(mapPrice);
     calculateFinal();
   }
