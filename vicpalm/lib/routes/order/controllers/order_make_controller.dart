@@ -177,8 +177,8 @@ class OrderMakeController extends GetxController with OrderMakeService {
     /// 会员优惠券vipCouponCodesPram
     final List<dynamic> vipCouponCodesPram = <dynamic>[];
 
-    ///是否使用充值券
-    final deductBalance = useDiscount ? 1 : 0;
+    ///是否使用充值券,而且充值卷要大于0
+    final deductBalance = useDiscount && allowDeductionBalance > 0 ? 1 : 0;
 
     final address = _addressController.customerChooseAddress;
 
@@ -304,14 +304,22 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
     ///存在不配送的商品
     if (noLogistics > 0) {
-      DSDialog.show(
-          titleText: "支付提醒",
-          messageText:
-              "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,继续支付将忽略不配送商品",
-          confirmText: "继续支付",
-          onConfirm: () {
-            cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
-          });
+      if (noLogistics == carts.length) {
+        DSDialog.show(
+            titleText: "支付提醒",
+            messageText: "所有商品无法配送，因为所选收货地址不在商家设定配送区域内，请重新选择收货地址后再进行支付",
+            confirmText: "确定",
+            onConfirm: () {});
+      } else {
+        DSDialog.show(
+            titleText: "支付提醒",
+            messageText:
+                "有${noLogistics}个商品无法配送，因为所选收货地址不在商家设定配送区域内,继续支付将忽略不配送商品",
+            confirmText: "继续支付",
+            onConfirm: () {
+              cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
+            });
+      }
     } else {
       cartPay(cartsStr, vipCouponCodesPramStr, deductBalance);
     }
