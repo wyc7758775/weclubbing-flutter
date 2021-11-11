@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -93,7 +94,7 @@ class PageWidget extends StatelessWidget {
   bool? resizeToAvoidBottomInset;
 
   /// 返回触发
-  Function? onWillPop;
+  Function()? onWillPop;
 
   /// 导航栏
   Widget? bottomNavigationBar;
@@ -121,7 +122,7 @@ class PageWidget extends StatelessWidget {
     mContext = context;
 
     return WillPopScope(
-      onWillPop: willPop,
+      onWillPop: (onWillPop == null) ? null : willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,
@@ -189,11 +190,11 @@ class PageWidget extends StatelessWidget {
 
   /// 返回事件
   Future<bool> willPop() async {
-    if (onWillPop != null) {
-      onWillPop!();
-    } else {
-      Navigator.pop(mContext!);
-    }
-    return false;
+    // if (onWillPop != null) {
+    //   onWillPop!();
+    // } else {
+    Navigator.pop(mContext!);
+    // }
+    return true;
   }
 }
