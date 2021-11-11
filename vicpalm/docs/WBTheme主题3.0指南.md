@@ -5,7 +5,8 @@
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 Widget buildSomeWidget() {
-    final _theme = context.theme;
+    // final _theme = context.theme;
+    final _theme = context.wbTheme;
 }
 ```
 
@@ -21,12 +22,26 @@ Widget buildSomeWidget() {
 /// t28 t26 t24 t22 
 /// t18 t17 t16 t15 t14 t13 t12 t11
 Widget buildSomeWidget() {
+    // final _typography = context.typography;
+    final _typography = context.wbTypography;
     return Row(
         children: [
             // 直接使用
             Text('文字1', style: context.t16),
             // 改变字体粗细
             Text('文字1', style: context.t16.fw600),
+            // style: context.t16.setFW(FontWeight.w600),
+            // style: context.t16.copyWith(
+            //     fontWeight: FontWeight.w600,
+            // ),
+            // 改变字体颜色
+            Text(
+                '文字1',
+                style: context.t16.setColor(context.black),
+                // style: context.t16.copyWith(
+                //     color: context.black,
+                // ),
+            ),
             // 自定义适配
             Text(
                 '文字2',
@@ -82,6 +97,8 @@ Widget buildSomeWidget() {
 /// color_ff6300_14 主题辅助色透明度14%
 /// color_orange_14 主题辅助色透明度14%
 Widget buildSomeWidget() {
+    // final _colorScheme = context.colorScheme;
+    final _colorScheme = context.wbColorScheme;
     return Container(
         color: context.black,
     );
@@ -117,9 +134,11 @@ Widget buildSomeWidget() {
 /// iconSize44 图标尺寸 44
 /// iconSize48 图标尺寸 48
 Widget buildSomeWidget() {
+    // final _size = context.size;
+    final _size = context.wbSize;
     return Row(
         children: [
-            const SizedBox(height: context.size.s2),
+            const SizedBox(height: context.wbSize.s2),
             /// ... 略
         ],
     );

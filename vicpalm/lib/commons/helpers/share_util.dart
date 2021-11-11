@@ -41,6 +41,7 @@ class ShareUtil {
       thumbnail: fluwx.WeChatImage.network(CardCommon.squareImage),
       scene: fluwx.WeChatScene.SESSION,
     );
+
     fluwx.shareToWeChat(model);
   }
 }

@@ -1,15 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import 'alert_dialogs.dart';
-
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
   ///
-  LiveGoodsView(
+  const LiveGoodsView(
       {Key? key,
       required this.live,
       required this.isPrivate,
@@ -42,7 +42,7 @@ class LiveGoodsView extends StatelessWidget {
   /// 直播间背景
   final String bg;
 
-  /// 直播间背景
+  /// 直播间密碼
   final String? ps;
 
   @override
@@ -53,90 +53,83 @@ class LiveGoodsView extends StatelessWidget {
       onTap: () {
         // Get.toNamed<void>(LivePageKeys.livePlay);
 
-        showDialog<dynamic>(
-            context: Get.context!,
-            builder: (BuildContext context) {
-              return AlertDialogs(
-                  view: Container(
-                height: 100,
-                width: 250,
-                alignment: Alignment.center,
-                color: context.color_white,
-                child: Container(
-                  height: 30,
-                  // alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(5),
-                      border: Border.all(
-                          color: context.color_black_50, width: 0.5)),
-                  child: TextField(
-                    onChanged: (v) {
-                      passWord = v;
-                    },
-                    maxLines: 1,
-                    maxLength: 6,
-                    keyboardType: TextInputType.text,
-                    decoration: InputDecoration(
-                      contentPadding: const EdgeInsets.symmetric(vertical: 0.0),
-                      hintText: '请输入0~6位密码',
-                      counterText: "",
-                      border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide.none),
-                    ),
-                  ),
-                ),
-              ));
-            });
-
-        /*
         isPrivate == 1
-            ? DSDialog.show(
-                titleTextStyle: context.t16.fw500,
-                titleText: '房间密码',
-                cancelText: '忽略',
-                contentWidget: Material(
-                  child: Container(
-                    height: 100,
-                    width: 250,
-                    alignment: Alignment.center,
-                    color: context.color_white,
-                    child: Container(
-                      height: 30,
-                      // alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(5),
-                          border: Border.all(
-                              color: context.color_black_50, width: 0.5)),
-                      child: TextField(
-                        onChanged: (v) {
-                          passWord = v;
-                        },
-                        maxLines: 1,
-                        maxLength: 6,
-                        keyboardType: TextInputType.text,
-                        decoration: InputDecoration(
-                          contentPadding:
-                              const EdgeInsets.symmetric(vertical: 0.0),
-                          hintText: '请输入0~6位密码',
-                          counterText: "",
-                          border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(8),
-                              borderSide: BorderSide.none),
+            ? showDialog<dynamic>(
+                context: Get.context!,
+                builder: (BuildContext context) {
+                  return AlertDialogs(
+                      actionHidden: true,
+                      leftText: "忽略",
+                      view: Container(
+                        height: 160,
+                        width: 250,
+                        alignment: Alignment.center,
+                        color: context.color_white,
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 20),
+                            Text('房间密码', style: context.t16.fw500),
+                            Container(
+                              height: 30,
+                              margin: const EdgeInsets.fromLTRB(12, 20, 12, 20),
+                              // alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(5),
+                                  border: Border.all(
+                                      color: context.color_black_50,
+                                      width: 0.5)),
+                              child: TextField(
+                                onChanged: (v) {
+                                  passWord = v;
+                                },
+                                maxLines: 1,
+                                maxLength: 6,
+                                keyboardType: TextInputType.text,
+                                decoration: InputDecoration(
+                                  contentPadding:
+                                      const EdgeInsets.symmetric(vertical: 0.0),
+                                  hintText: '请输入0~6位密码',
+                                  counterText: "",
+                                  border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: BorderSide.none),
+                                ),
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.only(top: 8),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                children: [
+                                  DSTouchable(
+                                      onPress: () {
+                                        Get.back<dynamic>();
+                                      },
+                                      child: const Text("忽略")),
+                                  DSTouchable(
+                                      onPress: () {
+                                        if (passWord == ps) {
+                                          Get.back<dynamic>();
+                                          Future.delayed(
+                                              const Duration(milliseconds: 500),
+                                              () {
+                                            Get.toNamed<void>(
+                                                LivePageKeys.livePlay);
+                                          });
+                                        } else {
+                                          DSToast.show(text: '密码错误');
+                                        }
+                                      },
+                                      child: const Text("确定")),
+                                ],
+                              ),
+                            )
+                          ],
                         ),
-                      ),
-                    ),
-                  ),
-                ),
-                onConfirm: () {
-                  // print(passWord.text == ps);
-                  passWord == ps
-                      ? Get.toNamed<void>(LivePageKeys.livePlay)
-                      : DSToast.show(text: '密码错误');
+                      ));
                 })
             : Get.toNamed<void>(LivePageKeys.livePlay);
-
-         */
       },
       child: ClipRRect(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
