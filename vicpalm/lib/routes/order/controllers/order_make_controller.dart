@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
@@ -51,6 +52,9 @@ class OrderMakeController extends GetxController with OrderMakeService {
 
   ///
   final _appController = Get.find<AppController>();
+
+  ///购物车控制器
+  final _shoppingCartController = Get.find<ShoppingCartController>();
 
   /// 是否使用会员卡充值抵扣
   final _useDiscount = false.obs;
@@ -231,15 +235,19 @@ class OrderMakeController extends GetxController with OrderMakeService {
             vipCouponCodesPram.add(vipCouponCodes);
           }
         }
-        if (useDiscount) {}
 
         ///筛选出物流
         if (item.productTypeCode == "logistics") {
           /// 这里还要排查物流模板是否支持物流
-          if (address.phone.toString().isEmpty ||
+          if (address.phone == null ||
+              address.phone.toString().isEmpty ||
+              address.linkman == null ||
               address.linkman.toString().isEmpty ||
+              address.provinceCode == null ||
               address.provinceCode.toString().isEmpty ||
+              address.cityCode == null ||
               address.cityCode.toString().isEmpty ||
+              address.address == null ||
               address.address.toString().isEmpty) {
             DSToast.show(text: '请选物流地址');
             return;
@@ -260,8 +268,11 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["lng"] = item.eventLng;
         } else if (item.productTypeCode == "virtual") {
           //虚拟商品
-          if (address.phone.toString().isEmpty ||
+          if (address.phone == null ||
+              address.phone.toString().isEmpty ||
+              address.linkman == null ||
               address.linkman.toString().isEmpty ||
+              address.address == null ||
               address.address.toString().isEmpty) {
             DSToast.show(text: '请选物流地址');
             return;
@@ -271,8 +282,11 @@ class OrderMakeController extends GetxController with OrderMakeService {
           param["linkman"] = address.linkman;
         } else if (item.productTypeCode == "deposit") {
           //定金商品
-          if (address.phone.toString().isEmpty ||
+          if (address.phone == null ||
+              address.phone.toString().isEmpty ||
+              address.linkman == null ||
               address.linkman.toString().isEmpty ||
+              address.address == null ||
               address.address.toString().isEmpty) {
             DSToast.show(text: '请选物流地址');
             return;
@@ -335,7 +349,10 @@ class OrderMakeController extends GetxController with OrderMakeService {
                     password: rsaPK!.encrypt(password),
                   ),
                   type: BuyType.shopping,
-                  callBack: (value) {});
+                  callBack: (value) {
+                    ////刷新购物车列表
+                    _shoppingCartController.listController.refresh();
+                  });
             } else {
               DSToast.show(text: '密码错误');
             }
@@ -347,7 +364,10 @@ class OrderMakeController extends GetxController with OrderMakeService {
               deductBalance: deductBalance,
               vipCouponCodesPram: vipCouponCodesPram),
           type: BuyType.shopping,
-          callBack: (value) {});
+          callBack: (value) {
+            ////刷新购物车列表
+            _shoppingCartController.listController.refresh();
+          });
     }
   }
 
@@ -642,7 +662,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
         // value非空  空的肯定是接口问题
         zeKou = zeKou + list.value! * num;
       }
-      zeKou = zeKou / 100;
+      zeKou = zeKou;
     }
     return zeKou;
   }

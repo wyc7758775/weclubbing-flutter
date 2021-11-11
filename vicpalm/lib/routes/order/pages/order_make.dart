@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -269,49 +270,49 @@ class _OrderTakeState extends State<OrderTake> {
                   children: [
                     DSText(
                       data: "商品原价",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      style: context.t14,
                     ),
                     Text(
                       // "￥${(priceTotal / 100).toDouble().toString()}",
                       "￥$totalOrigin",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: TextStyle(color: DSColors.black9, fontSize: 13),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 24,
+                  height: 16,
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "分享优惠",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      style: context.t14,
                     ),
                     Text(
                       "￥$totalDiscount",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: TextStyle(color: DSColors.black9, fontSize: 13),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 24,
+                  height: 16,
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "物流运费",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      style: context.t14,
                     ),
                     Text(
                       "￥$totalLogistics",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: TextStyle(color: DSColors.black9, fontSize: 13),
                     ),
                   ],
                 ),
                 const SizedBox(
-                  height: 24,
+                  height: 16,
                 ),
                 DSTouchable(
                   onPress: () {},
@@ -325,8 +326,7 @@ class _OrderTakeState extends State<OrderTake> {
                       Expanded(
                         child: Text(
                           "使用券",
-                          style:
-                              TextStyle(color: DSColors.black3, fontSize: 12),
+                          style: context.t14,
                         ),
                       ),
                       Obx(() {
@@ -437,7 +437,7 @@ class _OrderTakeState extends State<OrderTake> {
             children: [
               DSText(
                 data: title,
-                style: TextStyle(fontSize: 12, color: DSColors.blue),
+                style: TextStyle(fontSize: 12, color: DSColors.main_color_blue),
               ),
               const SizedBox(
                 height: 20,
@@ -974,6 +974,7 @@ class _OrderTakeState extends State<OrderTake> {
                     onPress: () {
                       //_orderTackController.getVipCoupon();
                       _orderTackController.submitCart();
+                      // print(context.t12);
                     },
                     child: Container(
                       height: 36,

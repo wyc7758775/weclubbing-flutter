@@ -13,6 +13,17 @@ import 'chat_add_member_list.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/im/bindings/chat_setting_binding.dart';
 
+/// 跳转设置详情界面路由参数
+class IMChatSelectedMerchantsProps {
+  /// 构造
+  IMChatSelectedMerchantsProps({
+    required this.groupId,
+  });
+
+  /// 会话id
+  final String groupId;
+}
+
 @GetXRouteGetPage(
     name: IMPageKeys.iMChatSelectedMerchants, binding: IMChatSettingBinding)
 
@@ -29,7 +40,6 @@ class IMChatSelectedMerchantsPage extends GetView<IMChatSettingController> {
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '选择一个企业',
-        showLeading: false,
       ),
       body: _getContent(context),
     );
@@ -56,6 +66,7 @@ class IMChatSelectedMerchantsPage extends GetView<IMChatSettingController> {
   }
 
   Widget _itemBuilder(int index) {
+    final _props = Get.arguments as IMChatSelectedMerchantsProps;
     GetImSelectedMerchantsEntity item =
         _settingController.imSelectedMerchants[index];
     return Column(
@@ -63,7 +74,7 @@ class IMChatSelectedMerchantsPage extends GetView<IMChatSettingController> {
         DSCell(
           leftIconWidget: _imageLeft(item),
           titleWidget: _titleContent(item),
-          onPress: () => _handlePress(item, index),
+          onPress: () => _handlePress(item, index, groupId: _props.groupId),
         ),
         Row(children: const <Widget>[
           Divider(height: 1),
@@ -121,12 +132,14 @@ class IMChatSelectedMerchantsPage extends GetView<IMChatSettingController> {
     );
   }
 
-  void _handlePress(GetImSelectedMerchantsEntity item, int index) {
+  void _handlePress(GetImSelectedMerchantsEntity item, int index,
+      {String? groupId}) {
     if (item.code != null) {
       Get.toNamed<void>(
         IMPageKeys.imAddMember,
         arguments: IMChatAddMemberProps(
           code: item.code!,
+          groupId: groupId ?? '',
         ),
       );
     }

@@ -72,6 +72,8 @@ dependencies:
   sentry_flutter: ^5.0.0
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  tx_lite_av_sdk:
+    path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3
   uuid: ^3.0.4
   value_layout_builder: ^0.3.1
