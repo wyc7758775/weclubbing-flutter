@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
@@ -12,11 +13,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 
 /// 控制器
 class EditCardController extends GetxController with CardService {
@@ -368,7 +367,7 @@ class EditCardController extends GetxController with CardService {
     _videoUploadList(value);
   }
 
-  /// 上传图片到oss
+  /// 上传图片到ossgit commit -m
   Future<void> createOssStsUploadWithFile(
     List<AssetEntity>? assets, {
     String? type,

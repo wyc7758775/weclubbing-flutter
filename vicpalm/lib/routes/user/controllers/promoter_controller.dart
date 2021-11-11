@@ -51,8 +51,10 @@ class PormoterController extends GetxController
       complaintContent: complaintContent,
       complaintAttachment: complaintAttachment,
     );
+
     if (_result != null && _result.result!) {
       DSToast.show(text: _result.message);
     }
+    return _result;
   }
 }

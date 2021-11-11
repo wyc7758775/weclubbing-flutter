@@ -22,19 +22,21 @@ mixin PromoterService {
     String? complaintType,
     String? complaintLevel,
     String? dataId,
+
+    ///商家code
     String? complaintContent,
     String? complaintAttachment,
   }) async {
     final _result = await HttpControl().post<ResultInfo>(
-      '/remote/biz/service/complaint/handling ',
+      '/remote/biz/service/complaint/handling/add',
       data: {
         'complaintType': "live",
-        'complaintLevel': 1,
+        'complaintLevel': "1",
         'dataId': dataId,
         'complaintContent': complaintContent,
         'complaintAttachment': complaintAttachment,
       },
-      loading: false,
+      loading: true,
     );
     return _result;
   }

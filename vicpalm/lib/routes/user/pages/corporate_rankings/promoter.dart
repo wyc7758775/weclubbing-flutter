@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_controller.dart';
@@ -22,8 +24,6 @@ class BecomePromoter extends StatelessWidget {
   ///邀请码的控制器
   TextEditingController passController = TextEditingController();
 
-  BecomePromoter({Key? key}) : super(key: key);
-
   ///
   // const CorporateRanKings({Key? key}) : super(key: key);
 
@@ -37,7 +37,6 @@ class BecomePromoter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final frontList = <String>[];
     return PageWidget(
       titleLabel: "投诉",
       body: SingleChildScrollView(
@@ -76,11 +75,15 @@ class BecomePromoter extends StatelessWidget {
                   cellWidth: 110,
                   max: 6,
                   pickerType: PickerType.all,
-                  fileList: controller.albumUrlList.isEmpty
-                      ? []
-                      : controller.albumUrlList,
+                  fileList: controller.albumUrlList,
                   callBack: (value) {
                     controller.albumUrlUploadList = value;
+                    for (var temp in value) {
+                      if (temp.url != null) {
+                        controller.albumUrlList.add(temp.url ?? "");
+                      }
+                    }
+
                     // _editCardController.albumUrlList = value;
                     // print('print 19:45: ${value}');
                   },
@@ -97,9 +100,25 @@ class BecomePromoter extends StatelessWidget {
                     color: Color.fromARGB(255, 47, 109, 255),
                   ),
                   child: TextButton(
-                    onPressed: () {
-                      controller.become(code: passController.text);
-                      //print("++++++++++++++";${controller.become(code: passController.text)});
+                    onPressed: () async {
+                      var a = <String>[];
+                      for (var temp in controller.albumUrlUploadList) {
+                        if (temp.url != 0) {
+                          a.add(temp.url ?? "");
+                        }
+                      }
+                      var b = <String, String>{
+                        "complaintAttachment": json.encode(a),
+                      };
+                      final result = await controller.comPlaint(
+                          dataId: "1",
+                          complaintContent: passController.text,
+                          complaintAttachment:
+                              b["complaintAttachment"].toString());
+                      if (result?.result ?? false) {
+                        passController.text = "";
+                        controller.albumUrlList.clear();
+                      }
                     },
                     child: const Text(
                       "提交",
@@ -119,6 +138,7 @@ class BecomePromoter extends StatelessWidget {
     );
   }
 
+  ///
   Widget text({required String title}) {
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
@@ -126,7 +146,7 @@ class BecomePromoter extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 16),
           ),
         ],
       ),

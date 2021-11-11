@@ -25,16 +25,16 @@ packages:
   amap_flutter_location:
     dependency: "direct main"
     description:
-      name: amap_flutter_location
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "../deps/amap_flutter_location"
+      relative: true
+    source: path
     version: "2.0.0"
   amap_flutter_map:
     dependency: "direct main"
     description:
-      name: amap_flutter_map
-      url: "https://pub.flutter-io.cn"
-    source: hosted
+      path: "../deps/amap_flutter_map"
+      relative: true
+    source: path
     version: "2.0.2"
   analyzer:
     dependency: transitive
