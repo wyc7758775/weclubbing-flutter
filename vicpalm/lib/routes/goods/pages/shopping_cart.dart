@@ -97,7 +97,9 @@ class _ShoppingCartState extends State<ShoppingCart> {
               () => DSCheckbox(
                 value: _shoppingCartController.getAllState(),
                 onChanged: (a) {
-                  _shoppingCartController.changeAll(a!);
+                  _shoppingCartController.changeAll(
+                    a!,
+                  );
                 },
               ),
             ),
@@ -194,7 +196,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                 ),
                                 const SizedBox(width: 4),
                                 Container(
-                                  margin: const EdgeInsets.only(top: 14),
+                                  margin: const EdgeInsets.only(top: 4),
                                   child: DSImage.asset(
                                     "assets/images/icon_forward@3x.png",
                                     width: 4,
