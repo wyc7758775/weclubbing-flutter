@@ -136,6 +136,10 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   ///立即结算
   void pay() {
+    if (price < 0) {
+      DSToast.show(text: "未选中商品");
+      return;
+    }
     final List<ShoppingCartEntity> chooseList = [];
     for (int i = 0; i < _dataList.length; i++) {
       if (_dataList[i]['tag']! as bool) {
@@ -159,9 +163,6 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
           entity.storeCode = _info.storeCode;
           entity.storePic = _info.storePic;
           chooseList.add(entity);
-        } else {
-          DSToast.show(text: "未选中商品");
-          return;
         }
       }
     }
