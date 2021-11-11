@@ -157,7 +157,11 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
           entity.storeName = _info.storeName;
           entity.count = temp.length;
           entity.storeCode = _info.storeCode;
+          entity.storePic = _info.storePic;
           chooseList.add(entity);
+        } else {
+          DSToast.show(text: "未选中商品");
+          return;
         }
       }
     }
