@@ -1,3 +1,4 @@
+import 'package:back_to_desktop/back_to_desktop.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/bindings/home_binding.dart';
@@ -32,6 +33,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   late AnimationController _floatingPortAnimationController;
   late Animation<double> _floatingPortAnimation;
   late FloatingPortNotifier _floatingPortOffsetNotifier;
+
   Offset? _floatingPortInitOffset;
 
   final _homeController = Get.find<HomeController>();
@@ -115,62 +117,65 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       _floatingPortOffsetNotifier =
           FloatingPortNotifier(_floatingPortInitOffset!);
     }
-    return Scaffold(
-      body: Stack(
-        alignment: Alignment.bottomLeft,
-        children: [
-          DSTabBarView(
-            controller: _tabController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: _tabBarViewList,
-          ),
-          Container(
-            margin: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
-            decoration: BoxDecoration(
-              color: CustomTheme.white,
-              borderRadius: BorderRadius.circular(32),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x29000000),
-                  blurRadius: 6,
-                  offset: Offset(0, 3),
+    return WillPopScope(
+      onWillPop: _handlePop,
+      child: Scaffold(
+        body: Stack(
+          alignment: Alignment.bottomLeft,
+          children: [
+            DSTabBarView(
+              controller: _tabController,
+              physics: const NeverScrollableScrollPhysics(),
+              children: _tabBarViewList,
+            ),
+            Container(
+              margin: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
+              decoration: BoxDecoration(
+                color: CustomTheme.white,
+                borderRadius: BorderRadius.circular(32),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x29000000),
+                    blurRadius: 6,
+                    offset: Offset(0, 3),
+                  ),
+                ],
+              ),
+              clipBehavior: Clip.hardEdge,
+              child: DSTabBarTheme.merge(
+                data: DSTabBarThemeData(
+                  indicatorColor: CustomTheme.white,
+                  labelColor: CustomTheme.primary,
+                  labelStyle: CustomTheme.subheadline
+                      .copyWith(color: CustomTheme.primary),
+                  unselectedLabelColor: CustomTheme.black2,
+                  unselectedLabelStyle: CustomTheme.subheadline
+                      .copyWith(color: CustomTheme.black2),
                 ),
-              ],
-            ),
-            clipBehavior: Clip.hardEdge,
-            child: DSTabBarTheme.merge(
-              data: DSTabBarThemeData(
-                indicatorColor: CustomTheme.white,
-                labelColor: CustomTheme.primary,
-                labelStyle: CustomTheme.subheadline
-                    .copyWith(color: CustomTheme.primary),
-                unselectedLabelColor: CustomTheme.black2,
-                unselectedLabelStyle:
-                    CustomTheme.subheadline.copyWith(color: CustomTheme.black2),
-              ),
-              child: DSTabBar(
-                controller: _tabController,
-                tabs: _tabBarList,
-                indicatorWeight: 0,
-                onTap: _handleTabBarTap,
+                child: DSTabBar(
+                  controller: _tabController,
+                  tabs: _tabBarList,
+                  indicatorWeight: 0,
+                  onTap: _handleTabBarTap,
+                ),
               ),
             ),
-          ),
-          HomeFloatingPortBackground(
-            offsetNotifier: _floatingPortOffsetNotifier,
-            animation: _floatingPortAnimation,
-            animationController: _floatingPortAnimationController,
-          ),
-          HomeFloatingPort(
-            initOffset: _floatingPortInitOffset,
-            offsetNotifier: _floatingPortOffsetNotifier,
-            animation: _floatingPortAnimation,
-            animationController: _floatingPortAnimationController,
-            onChanging: () {
-              _tabController.animateTo(0);
-            },
-          ),
-        ],
+            HomeFloatingPortBackground(
+              offsetNotifier: _floatingPortOffsetNotifier,
+              animation: _floatingPortAnimation,
+              animationController: _floatingPortAnimationController,
+            ),
+            HomeFloatingPort(
+              initOffset: _floatingPortInitOffset,
+              offsetNotifier: _floatingPortOffsetNotifier,
+              animation: _floatingPortAnimation,
+              animationController: _floatingPortAnimationController,
+              onChanging: () {
+                _tabController.animateTo(0);
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -180,5 +185,11 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     if (index != _index) {
       _index = index;
     }
+  }
+
+  /// 安卓物理按键返回
+  Future<bool> _handlePop() async {
+    BackToDesktop.backToDesktop();
+    return false;
   }
 }
