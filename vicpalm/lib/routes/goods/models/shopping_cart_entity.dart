@@ -78,6 +78,9 @@ class ShoppingCartItems with JsonConvert<ShoppingCartItems> {
   ///SKU名
   late String? skuName;
 
+  ///关联code
+  String? refUserCode;
+
   ///状态
   late int? status;
 

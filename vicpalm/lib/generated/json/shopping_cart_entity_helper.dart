@@ -111,6 +111,9 @@ shoppingCartItemsFromJson(ShoppingCartItems data, Map<String, dynamic> json) {
   if (json['skuName'] != null) {
     data.skuName = json['skuName'].toString();
   }
+  if (json['refUserCode'] != null) {
+    data.refUserCode = json['refUserCode'].toString();
+  }
   if (json['status'] != null) {
     data.status = json['status'] is String
         ? int.tryParse(json['status'])
@@ -191,6 +194,7 @@ Map<String, dynamic> shoppingCartItemsToJson(ShoppingCartItems entity) {
   data['skuProperties'] = entity.skuProperties;
   data['num'] = entity.num;
   data['skuName'] = entity.skuName;
+  data['refUserCode'] = entity.refUserCode;
   data['status'] = entity.status;
   data['stock'] = entity.stock;
   data['weight'] = entity.weight;

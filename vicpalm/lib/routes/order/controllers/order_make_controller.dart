@@ -351,7 +351,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
                   type: BuyType.shopping,
                   callBack: (value) {
                     ////刷新购物车列表
-                    _shoppingCartController.refresh();
+                    _shoppingCartController.listController.refresh();
                   });
             } else {
               DSToast.show(text: '密码错误');
@@ -366,7 +366,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
           type: BuyType.shopping,
           callBack: (value) {
             ////刷新购物车列表
-            _shoppingCartController.refresh();
+            _shoppingCartController.listController.refresh();
           });
     }
   }
@@ -662,7 +662,7 @@ class OrderMakeController extends GetxController with OrderMakeService {
         // value非空  空的肯定是接口问题
         zeKou = zeKou + list.value! * num;
       }
-      zeKou = zeKou / 100;
+      zeKou = zeKou;
     }
     return zeKou;
   }
