@@ -104,14 +104,20 @@ class BecomePromoter extends StatelessWidget {
                   ),
                   child: TextButton(
                     onPressed: () {
-                      // controller.become(code: passController.text);
-                      print(
-                          "++++++++++++++${controller.become(code: passController.text)}");
-
-                      var a = <String>["a"];
+                      var a = <String>[];
+                      for (var temp in controller.albumUrlUploadList) {
+                        if (temp.url != 0) {
+                          a.add(temp.url ?? "");
+                        }
+                      }
                       var b = <String, String>{
-                        "complaintAttachment": json.encode(a)
+                        "complaintAttachment": json.encode(a),
                       };
+                      controller.comPlaint(
+                          dataId: "1",
+                          complaintContent: passController.text,
+                          complaintAttachment:
+                              b["complaintAttachment"].toString());
                     },
                     child: const Text(
                       "提交",
