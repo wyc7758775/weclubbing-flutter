@@ -28,7 +28,8 @@ mixin OrderMakeService {
       String operate,
       List<ShoppingCartEntity> shoppingCartList,
       String provinceCode,
-      Map<String, ShoppingCartSubmitResponseEntity> couponCodes) async {
+      Map<String, ShoppingCartSubmitResponseEntity> couponCodes,
+      Map<String, CartLogisticsTempleEntity> temples) async {
     List<ShoppingCartSubmitResponseEntity> res = [];
     //拼接参数  param 入参示例：
     // [{storeCode:xxxxxxx,carts:[{cartId:xx,couponIds:[xx,xx]}],couponCodes:[xxxx,xxxx]},
@@ -38,18 +39,40 @@ mixin OrderMakeService {
     for (final element in shoppingCartList) {
       final map = <String, dynamic>{};
       final carts = <String, dynamic>{};
-      map['storeCode'] = element.storeCode;
-      for (final item in element.items) {
-        carts['cartId'] = item.id;
-        carts['couponIds'] = item.coupons;
-      }
-      map['carts'] = <dynamic>[];
-      map['carts'].add(carts);
 
-      ///把对应的选择也传上去
-      map['couponCodes'] =
-          couponCodes[element.storeCode]?.currentUseVipCouponCodes ?? [];
-      a.add(map);
+      int count = 0;
+      for (final item in element.items) {
+        ///支持配送才传到服务器
+        if (item.productTypeCode == "logistics") {
+          final productCode = item.productCode;
+          if (productCode != null) {
+            if (temples[item.productCode] != null) {
+              final delivery = temples[productCode]!.delivery ?? false;
+              if (delivery == true) {
+                count++;
+                carts['cartId'] = item.id;
+                carts['couponIds'] = item.coupons;
+              }
+            }
+          }
+        } else {
+          carts['cartId'] = item.id;
+          carts['couponIds'] = item.coupons;
+          count++;
+        }
+      }
+
+      ///有商品了才上传
+      if (count > 0) {
+        map['storeCode'] = element.storeCode;
+        map['carts'] = <dynamic>[];
+        map['carts'].add(carts);
+
+        ///把对应的选择也传上去
+        map['couponCodes'] =
+            couponCodes[element.storeCode]?.currentUseVipCouponCodes ?? [];
+        a.add(map);
+      }
     }
     final jsonStringA = json.encode(a);
     if (_userController.userInfo.code != null) {
