@@ -24,8 +24,6 @@ class BecomePromoter extends StatelessWidget {
   ///邀请码的控制器
   TextEditingController passController = TextEditingController();
 
-  BecomePromoter({Key? key}) : super(key: key);
-
   ///
   // const CorporateRanKings({Key? key}) : super(key: key);
 
@@ -39,7 +37,6 @@ class BecomePromoter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final frontList = <String>[];
     return PageWidget(
       titleLabel: "投诉",
       body: SingleChildScrollView(
@@ -137,6 +134,7 @@ class BecomePromoter extends StatelessWidget {
     );
   }
 
+  ///
   Widget text({required String title}) {
     return Container(
       margin: const EdgeInsets.fromLTRB(8, 8, 8, 0),
@@ -144,7 +142,7 @@ class BecomePromoter extends StatelessWidget {
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 16),
+            style: const TextStyle(fontSize: 16),
           ),
         ],
       ),
