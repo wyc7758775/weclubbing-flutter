@@ -69,11 +69,13 @@ class _DesignPreviewState extends State<DesignPreview> {
       fontWeight: _fw,
       backgroundColor: Colors.blue,
     );
-    final _adaptTextStyle = context.typography.size1.copyWith(
-      fontSize: _fs.adaptFontSize,
-      fontWeight: _fw,
-      backgroundColor: Colors.blue,
-    );
+    final _adaptTextStyle = context.typography.size1
+        .copyWith(
+          fontSize: _fs.adaptFontSize,
+          // fontWeight: _fw,
+          backgroundColor: Colors.blue,
+        )
+        .setFW(_fw);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(title: const Text('WBTheme Demo')),
@@ -93,12 +95,19 @@ class _DesignPreviewState extends State<DesignPreview> {
             const Text('通过滚轮调整字体：'),
             const Text('系统：'),
             Text(
-              '字号 size ($_fs) 粗细 weight (${_fw.toString().replaceAll('FontWeight.w', '')})',
+              '字号 size (${_systemTextStyle.fontSize}) 粗细 weight (${_systemTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
               style: _systemTextStyle,
             ),
             const Text('适配：'),
             Text(
-              '字号 size (${_adaptTextStyle.fontSize}) 粗细 weight (${_fw.toString().replaceAll('FontWeight.w', '')})',
+              '字号 size (${_adaptTextStyle.fontSize}) 粗细 weight (${_adaptTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
+              style: _adaptTextStyle,
+            ),
+            TextField(
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                hintText: '输入框',
+              ),
               style: _adaptTextStyle,
             ),
             SizedBox(
