@@ -399,8 +399,9 @@ Widget? Attention(int a) {
         // fontWeight: FontWeight.w400,
       ),
     );
-  } else
+  } else {
     return null;
+  }
 }
 
 /// 商品类型
