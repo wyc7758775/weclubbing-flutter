@@ -124,11 +124,20 @@ class RouteGenerator {
         final FileStat file = item.statSync();
         if (file.type == FileSystemEntityType.file &&
             item.path.endsWith('.dart')) {
-          final CompilationUnit astRoot = parseFile(
-            path: item.path,
-            // ignore: deprecated_member_use
-            featureSet: FeatureSet.fromEnableFlags(<String>[]),
-          ).unit;
+          late CompilationUnit astRoot;
+          try{
+
+            astRoot = parseFile(
+              path: item.path,
+              // ignore: deprecated_member_use
+              featureSet: FeatureSet.fromEnableFlags(<String>[]),
+            ).unit;
+          }catch (e,t){
+            print('parseFile Error: ${item.path}');
+            print('parseFile Error: $e');
+            print('parseFile Error: $t');
+            continue;
+          }
           FileInfo? fileInfo;
           for (final CompilationUnitMember declaration
               in astRoot.declarations) {
