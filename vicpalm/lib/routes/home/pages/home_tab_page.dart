@@ -293,6 +293,9 @@ class _HomeTabPageState extends State<HomeTabPage>
                 onPress: () {
                   Get.toNamed<dynamic>(UserPageKeys.corporateRankings);
                 },
+                onLongPress: () {
+                  Get.toNamed<dynamic>(UserPageKeys.promoter);
+                },
               ),
             ],
           ),
