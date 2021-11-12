@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -17,7 +18,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
-import 'order_details.dart';
+import '../detail/order_details.dart';
 import 'order_list_item.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
@@ -78,26 +79,35 @@ class _OrderSearchState extends State<OrderSearch> {
 
   /// list
   Widget _buildList(BuildContext context) {
-    return SizeCacheWidget(
-        child: DSList<OrderInfoEntity>.list(
-      listController: _orderController.searchListController,
-      padding: EdgeInsets.symmetric(
-        horizontal: DSCommonStyles.spacingSm,
-        vertical: DSCommonStyles.spacingSm,
-      ),
-      requestNetworkData: (int index) async =>
-          _orderController.getOrderList(index),
-      itemBuilder: (item, index) => FrameSeparateWidget(
-          index: index,
-          child: DSTouchable(
-            onPress: () {
-              Get.to<dynamic>(OrderDetails());
-            },
-            child: OrderItem(
-              order: item,
-              listController: _orderController.searchListController,
-            ),
-          )),
-    ));
+    return DSList<OrderInfoEntity>.list(
+        listController: _orderController.searchListController,
+        padding: EdgeInsets.symmetric(
+          horizontal: DSCommonStyles.spacingSm,
+          vertical: DSCommonStyles.spacingSm,
+        ),
+        requestNetworkData: (int index) async =>
+            _orderController.getOrderList(index),
+        firstRefresh: true,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder);
+  }
+
+  Widget _placeholderBuilder(OrderInfoEntity item, int index) {
+    return const SizedBox();
+  }
+
+  Widget _itemBuilder(OrderInfoEntity item, int index) {
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
+          'code': item.code,
+          'callback': _orderController.searchListController
+        });
+      },
+      child: OrderItem(
+          order: item,
+          listController: _orderController.searchListController,
+          orderBelongTo: Get.arguments['orderType'] as OrderBelongToType),
+    );
   }
 }

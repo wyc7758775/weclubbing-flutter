@@ -81,7 +81,10 @@ class OrderDetailProduct extends StatelessWidget {
 
   Widget _buildBacthBaseInfo() {
     List<Widget> tempBaseInfo = [];
-    for (var element in _orderController.orderInfoEntity.items) {
+    if (_orderController.orderInfoEntity.items!.isEmpty) {
+      return const SizedBox();
+    }
+    for (var element in _orderController.orderInfoEntity.items!) {
       tempBaseInfo.add(_buildOrderBaseInfo(element));
     }
     return Column(
@@ -91,13 +94,13 @@ class OrderDetailProduct extends StatelessWidget {
 
   /// 商品基本信息
   Widget _buildOrderBaseInfo(OrderInfoItems orderItem) {
-    final String fileJson = orderItem.eventFileUrls[0];
+    final String fileJson = orderItem.eventFileUrls![0];
     final Map<String, dynamic> file =
         json.decode(fileJson) as Map<String, dynamic>;
     final String eventImage = file['illustration'][0] as String;
 
     final String price = Util.getPriceInFen2yuan(orderItem.price.toString());
-    final String skuName = orderItem.skuName;
+    final String skuName = orderItem.skuName ?? '';
     return Container(
       padding: const EdgeInsets.only(bottom: 20),
       child: DSTouchable(
@@ -170,9 +173,9 @@ class OrderDetailProduct extends StatelessWidget {
                       ],
                     ),
                     TagTypeGoods(
-                      typeCode: orderDetailEntity.items[0].typeCode,
+                      typeCode: orderDetailEntity.items![0].typeCode,
                       addressType: orderDetailEntity.addressType,
-                      goodsPay: orderDetailEntity.items[0].eventTypeCode,
+                      goodsPay: orderDetailEntity.items![0].eventTypeCode,
                     ),
                   ],
                 ),

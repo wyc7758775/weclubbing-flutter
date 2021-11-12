@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -20,17 +24,22 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 import 'order_list_item.dart';
 
-///
+/// 待支付订单列表
+// ignore: must_be_immutable
 class OrderListPay extends StatefulWidget {
   ///
-  const OrderListPay({Key? key}) : super(key: key);
+  OrderListPay({Key? key, this.orderBelongToType = OrderBelongToType.user})
+      : super(key: key);
+
+  /// 订单属于类别 'user' / 'business
+  OrderBelongToType orderBelongToType;
 
   @override
   _OrderListPayState createState() => _OrderListPayState();
 }
 
 class _OrderListPayState extends State<OrderListPay>
-    with AutomaticKeepAliveClientMixin, OrderService {
+    with AutomaticKeepAliveClientMixin, OrderMakeService {
   ///
   final payGoodSListController = DSListController<OrderInfoEntity>();
 
@@ -44,20 +53,25 @@ class _OrderListPayState extends State<OrderListPay>
   }
 
   /// 获取订单列表数据
-  Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
-      int index) async {
-    List<OrderInfoEntity>? result;
-    if (index == 1) {
-      print('初始化支付订单');
-      _orderBatchPayController.initData();
-    }
+  Future<DSListRequestNetworkResult<T>> getLists<T>(int index) async {
+    List<T>? result;
     try {
-      String statuses = '[1]';
-      String? status;
-      String? statusCode;
-
-      result =
-          await getAllOrderList("$index", '', statuses, status, statusCode);
+      if (widget.orderBelongToType == OrderBelongToType.user) {
+        String statuses = '[1]';
+        String? status;
+        String? statusCode;
+        result =
+            await getAllOrderList("$index", '', statuses, status, statusCode)
+                as List<T>;
+      } else if (widget.orderBelongToType == OrderBelongToType.business) {
+        result = await getOrderListByMerchant(
+          pageIndex: index.toString(),
+          // startTime: '',
+          // endTime: '',
+          statuses: json.encode([1]),
+        ) as List<T>;
+      }
+      // return DSListRequestNetworkResult<T>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
         'getOrderList',
@@ -65,7 +79,7 @@ class _OrderListPayState extends State<OrderListPay>
         stackTrace: stackTrace,
       );
     }
-    return DSListRequestNetworkResult<OrderInfoEntity>(
+    return DSListRequestNetworkResult<T>(
         data: result, noMore: result == null || result.isEmpty);
   }
 
@@ -75,31 +89,38 @@ class _OrderListPayState extends State<OrderListPay>
     return Column(
       children: [
         Expanded(
-            child: SizeCacheWidget(
-                child: DSList<OrderInfoEntity>.list(
+            child: DSList<OrderInfoEntity>.list(
           listController: payGoodSListController,
           padding: EdgeInsets.symmetric(
             horizontal: DSCommonStyles.spacingSm,
             vertical: DSCommonStyles.spacingSm,
           ),
-          requestNetworkData: (int index) async => getOrderList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-              index: index,
-              child: DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-                    'code': item.code,
-                    'callback': payGoodSListController
-                  });
-                },
-                child: OrderItem(
-                    isShowRadio: true,
-                    order: item,
-                    listController: payGoodSListController),
-              )),
-        ))),
+          frameRendering: true,
+          requestNetworkData: (int index) async =>
+              getLists<OrderInfoEntity>(index),
+          itemBuilder: _itemBuilder,
+          frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        )),
         _buildBatchPay(context)
       ],
+    );
+  }
+
+  Widget _placeholderBuilder(OrderInfoEntity item, int index) {
+    return const SizedBox();
+  }
+
+  Widget _itemBuilder(OrderInfoEntity item, int index) {
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: {'code': item.code, 'callback': payGoodSListController});
+      },
+      child: OrderItem(
+          order: item,
+          isShowRadio: widget.orderBelongToType == OrderBelongToType.user,
+          listController: payGoodSListController,
+          orderBelongTo: widget.orderBelongToType),
     );
   }
 

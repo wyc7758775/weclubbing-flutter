@@ -224,9 +224,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     SliverToBoxAdapter(
                       child: DSTouchable(
                           onPress: () {
-                            ShareUtil().initFluWx().then((value) {
-                              ShareUtil().share();
-                            });
+                            // ShareUtil().initFluWx().then((value) {
+                            //   ShareUtil().share();
+                            // });
                           },
                           child: getGoodsMessage()),
                     ),
@@ -395,7 +395,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                       const SizedBox(height: 8),
                       SizedBox(
-                        height: 32,
                         child: Row(
                           children: [
                             Flexible(

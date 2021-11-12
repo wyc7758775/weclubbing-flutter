@@ -19,8 +19,11 @@ class OrderProductItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Widget> currentProduct = [];
-    for (int i = 0; i < orderInstance.items.length; i++) {
-      currentProduct.add(_buildItems(context, i, orderInstance.items.length));
+    if (orderInstance.items!.isEmpty) {
+      return const SizedBox();
+    }
+    for (int i = 0; i < orderInstance.items!.length; i++) {
+      currentProduct.add(_buildItems(context, i, orderInstance.items!.length));
     }
 
     return Column(children: currentProduct);
@@ -29,19 +32,21 @@ class OrderProductItem extends StatelessWidget {
   /// 单个商品的样式
   /// @index 商品的数组索引值
   Widget _buildItems(BuildContext context, int index, int maxLength) {
-    final OrderInfoItems items = orderInstance.items[0];
+    if (orderInstance.items!.isEmpty) {
+      return const SizedBox();
+    }
+    final OrderInfoItems items = orderInstance.items![0];
     final Map _goodsImages = json.decode(
-      items.productFileUrls[0].toString(),
+      items.productFileUrls![0].toString(),
     ) as Map;
     final List images = _goodsImages["illustration"] as List;
     final String goodsImage = images[0].toString();
-    final String goodsName = items.productName;
-    final String goodsSku = items.skuName;
+    final String goodsName = items.productName ?? '';
+    final String goodsSku = items.skuName ?? '';
     final String num = items.num.toString();
     final String price = Util.getPriceInFen2yuan(items.price.toString());
     return Container(
-      padding:
-          EdgeInsets.only(bottom: index > 0 && index < maxLength - 1 ? 12 : 0),
+      padding: EdgeInsets.only(bottom: index < maxLength - 1 ? 12 : 0),
       child: IntrinsicHeight(
         child: Row(
           children: [
@@ -111,9 +116,9 @@ class OrderProductItem extends StatelessWidget {
                     ],
                   ),
                   TagTypeGoods(
-                    typeCode: orderInstance.items[0].typeCode,
+                    typeCode: orderInstance.items![0].typeCode,
                     addressType: orderInstance.addressType,
-                    goodsPay: orderInstance.items[0].eventTypeCode,
+                    goodsPay: orderInstance.items![0].eventTypeCode,
                   ),
                 ],
               ),
@@ -126,8 +131,4 @@ class OrderProductItem extends StatelessWidget {
       ),
     );
   }
-
-  // SizedBox(
-  // height: index > 0 && index < maxLength - 1 ? 12 : 0,
-  // ),
 }
