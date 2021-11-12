@@ -228,4 +228,10 @@ class FreightController extends GetxController
   Future<FerightEbtityList> getFreightDetails({required String code}) async {
     return await getFreightDetailsService(code: code);
   }
+
+  /// 根据商品物流模板ID，获取物流模板详情
+  Future<FerightEbtityList> getFreightProDetails(
+      String productCode, String provinceCodes) async {
+    return await getFreightProDetailsService(productCode, provinceCodes);
+  }
 }

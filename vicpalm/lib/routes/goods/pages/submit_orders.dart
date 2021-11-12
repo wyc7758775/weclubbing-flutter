@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/submit_order_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
@@ -17,9 +20,12 @@ import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/freight_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:json_annotation/json_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
@@ -79,19 +85,19 @@ class _SubmitOrderState extends State<SubmitOrder> {
   final buyNum = 1.obs;
 
   /// 邮费
-  final postage = "".obs;
+  final postage = "0".obs;
 
   /// 是否可邮寄
   final logistic = true.obs;
 
   /// 运费模板
-  final postageModel = <dynamic, dynamic>{}.obs;
+  final postageModel = FerightEbtityList().obs;
 
   /// 标签
   final addressTypeStr = "".obs;
 
   /// 选中会员预测值
-  final chooseVip = true.obs;
+  final chooseVip = false.obs;
 
   /// 优惠券
   final discounts = <GoodsCouponsEntity>[].obs;
@@ -140,8 +146,6 @@ class _SubmitOrderState extends State<SubmitOrder> {
 
     final String provinceCode =
         _addressController.customerChooseAddress.provinceCode ?? "";
-    _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
-        logistic, buyNum.value, postageModel);
 
     /// 添加对商品池的数据监听，
     _goodsController.addGoodsInfoMapListener(() {
@@ -153,11 +157,46 @@ class _SubmitOrderState extends State<SubmitOrder> {
       }
     });
 
+    /// 获取商品运费模板
+    if (goodsInfo.value.product?.typeCode == "logistics") {
+      _addressController.init().then((value) {
+        final provinceCode =
+            _addressController.customerChooseAddress.provinceCode ?? "";
+        Get.find<FreightController>()
+            .getFreightProDetails(goodsInfo.value.productCode ?? "",
+                const JsonEncoder().convert([provinceCode]))
+            .then((value) {
+          postageModel(value);
+
+          if (provinceCode.isNotEmpty) {
+            _goodsController.calculationPostage(provinceCode, chooseSpec,
+                postage, logistic, buyNum.value, postageModel.value);
+          }
+        });
+      });
+
+      ///监听地址每次变化
+      ever<CustomerAddress>(_addressController.customerAddressObs, (value) {
+        final provinceCode = value.provinceCode ?? "";
+        Get.find<FreightController>()
+            .getFreightProDetails(goodsInfo.value.productCode ?? "",
+                const JsonEncoder().convert([provinceCode]))
+            .then((value) {
+          postageModel(value);
+
+          if (provinceCode.isNotEmpty) {
+            _goodsController.calculationPostage(provinceCode, chooseSpec,
+                postage, logistic, buyNum.value, postageModel.value);
+          }
+        });
+      });
+    }
+
     buyNum.listen((value) {
       final String provinceCode =
           _addressController.customerChooseAddress.provinceCode ?? "";
       _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
-          logistic, buyNum.value, postageModel);
+          logistic, buyNum.value, postageModel.value);
     });
   }
 
@@ -398,7 +437,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                             postage,
                             logistic,
                             buyNum.value,
-                            postageModel);
+                            postageModel.value);
                       },
                     ),
                   ),
@@ -438,12 +477,14 @@ class _SubmitOrderState extends State<SubmitOrder> {
     final String provinceCode =
         _addressController.customerChooseAddress.provinceCode ?? "";
 
-    _goodsController
-        .getPostage(goodsInfo.value.productCode!, provinceCode, postageModel)
-        .then((value) {
-      _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
-          logistic, buyNum.value, postageModel);
-    });
+    if (goodsInfo.value.product?.typeCode == "logistics") {
+      if (postageModel.value.code != null) {
+        if (provinceCode.isNotEmpty) {
+          _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+              logistic, buyNum.value, postageModel.value);
+        }
+      }
+    }
   }
 
   /// 退款
@@ -567,37 +608,71 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   Obx(() {
                     if (vipDiscount.value.couponPriceYuan != "" &&
                         vipDiscount.value.couponPriceYuan != null) {
-                      return DSTouchable(
-                        onPress: () {
-                          Get.toNamed<dynamic>(
-                              MemberCardManagerKeys.ticketListPage,
-                              parameters: {
-                                "select": "true",
-                                "id": "0",
-                                "storeCode":
-                                    goodsInfo.value.merchant?.code ?? "",
-                                "price": total,
-                                "sku": "true",
-                                "eventCode": goodsInfo.value.code ?? '',
-                                "onshelfCode":
-                                    chooseSpec["onshelfCode"] as String,
-                                "properties":
-                                    chooseSpec["properties"] as String,
-                                "productCode":
-                                    goodsInfo.value.productCode ?? "",
-                                "number": buyNum.value.toString(),
-                                "provinceCode": _addressController
-                                        .customerAddress.provinceCode ??
-                                    ""
-                              },
-                              arguments: (dynamic v) {});
-                        },
-                        child: DSImage.asset(
-                          'assets/images/allow_coupon@3x.png',
-                          height: 24,
-                          width: 86,
-                        ),
-                      );
+                      final price = vipDiscount.value.couponPrice ?? 0;
+                      final priceYuan =
+                          vipDiscount.value.couponPriceYuan ?? "0";
+
+                      if (price == 0) {
+                        return DSTouchable(
+                            onPress: () {
+                              Get.toNamed<dynamic>(
+                                  MemberCardManagerKeys.ticketListPage,
+                                  parameters: {
+                                    "select": "true",
+                                    "id": "0",
+                                    "storeCode":
+                                        goodsInfo.value.merchant?.code ?? "",
+                                    "price": total,
+                                    "sku": "true",
+                                    "eventCode": goodsInfo.value.code ?? '',
+                                    "onshelfCode":
+                                        chooseSpec["onshelfCode"] as String,
+                                    "properties":
+                                        chooseSpec["properties"] as String,
+                                    "productCode":
+                                        goodsInfo.value.productCode ?? "",
+                                    "number": buyNum.value.toString(),
+                                    "provinceCode": _addressController
+                                            .customerAddress.provinceCode ??
+                                        ""
+                                  },
+                                  arguments: (dynamic v) {});
+                            },
+                            child: DSImage.asset(
+                              'assets/images/allow_coupon@3x.png',
+                              height: 24,
+                              width: 86,
+                            ));
+                      } else {
+                        return DSTouchable(
+                            onPress: () {
+                              Get.toNamed<dynamic>(
+                                  MemberCardManagerKeys.ticketListPage,
+                                  parameters: {
+                                    "select": "true",
+                                    "id": "0",
+                                    "storeCode":
+                                        goodsInfo.value.merchant?.code ?? "",
+                                    "price": total,
+                                    "sku": "true",
+                                    "eventCode": goodsInfo.value.code ?? '',
+                                    "onshelfCode":
+                                        chooseSpec["onshelfCode"] as String,
+                                    "properties":
+                                        chooseSpec["properties"] as String,
+                                    "productCode":
+                                        goodsInfo.value.productCode ?? "",
+                                    "number": buyNum.value.toString(),
+                                    "provinceCode": _addressController
+                                            .customerAddress.provinceCode ??
+                                        ""
+                                  },
+                                  arguments: (dynamic v) {});
+                            },
+                            child: Text("-￥$priceYuan",
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black9)));
+                      }
                     } else {
                       return Text('暂无符合条件的优惠券',
                           style: TextStyle(fontSize: 14, color: DSColors.red));
@@ -664,47 +739,108 @@ class _SubmitOrderState extends State<SubmitOrder> {
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
                 onChanged: (v) {
-                  chooseVip(v);
+                  bool useBalance = false;
+                  if (goodsInfo.value.currentUserIsEventStoreVip != null &&
+                      goodsInfo.value.allowCoupon != null &&
+                      goodsInfo.value.currentUserIsEventStoreVip == "1" &&
+                      goodsInfo.value.allowCoupon != "0") {
+                    useBalance = true;
+                  }
+                  if (useBalance) {
+                    chooseVip(v);
+                  } else {
+                    DSToast.show(text: '会员充值券不可用');
+                  }
                 },
               ),
             ),
           ),
           Expanded(child: Container()),
-          DSTouchable(
-            onPress: () {
-              // Get.put(PayController()).paySubmit(
-              //   selectType: "third",
-              // );
-              Get.put(PayController()).paySubmit(
-                  model: ProductRequest(
-                    orderCode:
-                        Get.put(PayController()).testInputController.value.text,
-                    // orderCode: "",
+          Obx(() {
+            final price = vipDiscount.value.allowDeductionBalance;
+            final priceYuan = vipDiscount.value.allowDeductionBalanceYuan;
+            bool useBalance = false;
+            if (goodsInfo.value.currentUserIsEventStoreVip != null &&
+                goodsInfo.value.allowCoupon != null &&
+                goodsInfo.value.currentUserIsEventStoreVip == "1" &&
+                goodsInfo.value.allowCoupon != "0") {
+              useBalance = true;
+            }
+            if (!useBalance || price == null || price == 0) {
+              return DSTouchable(
+                onPress: () {
+                  // Get.put(PayController()).paySubmit(
+                  //   selectType: "third",
+                  // );
+                  Get.put(PayController()).paySubmit(
+                      model: ProductRequest(
+                        orderCode: Get.put(PayController())
+                            .testInputController
+                            .value
+                            .text,
+                        // orderCode: "",
+                      ),
+                      type: BuyType.product,
+                      callBack: (value) {
+                        // print('print 14:55: $value');
+                      });
+                  // SmsPopup.show(result: (value) {}, data: SmsPopupModel());
+                },
+                child: Container(
+                  width: 56,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: DSColors.main_color_blue,
+                    ),
+                    borderRadius: const BorderRadius.all(Radius.circular(12)),
                   ),
-                  type: BuyType.product,
-                  callBack: (value) {
-                    // print('print 14:55: $value');
-                  });
-              // SmsPopup.show(result: (value) {}, data: SmsPopupModel());
-            },
-            child: Container(
-              width: 56,
-              height: 24,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: DSColors.main_color_blue,
+                  child: Center(
+                    child: Text(
+                      "充值",
+                      style: TextStyle(
+                          color: DSColors.main_color_blue, fontSize: 14),
+                    ),
+                  ),
                 ),
-                borderRadius: const BorderRadius.all(Radius.circular(12)),
-              ),
-              child: Center(
-                child: Text(
-                  "充值",
-                  style:
-                      TextStyle(color: DSColors.main_color_blue, fontSize: 14),
-                ),
-              ),
-            ),
-          )
+              );
+            } else {
+              return DSTouchable(
+                  onPress: () {
+                    // Get.put(PayController()).paySubmit(
+                    //   selectType: "third",
+                    // );
+                    Get.put(PayController()).paySubmit(
+                        model: ProductRequest(
+                          orderCode: Get.put(PayController())
+                              .testInputController
+                              .value
+                              .text,
+                          // orderCode: "",
+                        ),
+                        type: BuyType.product,
+                        callBack: (value) {
+                          // print('print 14:55: $value');
+                        });
+                    // SmsPopup.show(result: (value) {}, data: SmsPopupModel());
+                  },
+                  child: Center(
+                      child: Row(
+                    children: [
+                      DSImage.asset(
+                        'assets/images/wallet/icon_prepaid.png',
+                        height: 16,
+                        width: 16,
+                      ),
+                      Text(
+                        "抵用￥$priceYuan元",
+                        style: TextStyle(
+                            color: DSColors.main_color_blue, fontSize: 12),
+                      ),
+                    ],
+                  )));
+            }
+          })
         ],
       ),
     );
@@ -787,6 +923,15 @@ class _SubmitOrderState extends State<SubmitOrder> {
 
   /// 提交订单
   void submitOrder() {
+    if (goodsInfo.value.product?.typeCode == "logistics" &&
+        logistic.value == false) {
+      DSDialog.show(
+          titleText: "收货地址提醒",
+          messageText: "无法配送至收货地址所在地区,请重新选择收货地址",
+          onConfirm: () {});
+      return;
+    }
+
     /// 测试提交支付
     final coupons = discounts;
     final vipCoupons = vipDiscount.value;
