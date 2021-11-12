@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -113,12 +114,12 @@ class UserGripController {
       case '售后':
         Get.toNamed<dynamic>(OrderPageKeys.orderList, arguments: {
           'index': getOrderListIndex(e.toString()),
-          'orderType': 'user'
+          'orderType': OrderBelongToType.user
         });
         break;
       case '订单管理':
         Get.toNamed<dynamic>(OrderPageKeys.orderList,
-            arguments: {'index': 0, 'orderType': 'business'});
+            arguments: {'index': 0, 'orderType': OrderBelongToType.business});
         break;
       case '收货地址':
         Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);

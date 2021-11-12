@@ -67,16 +67,17 @@ class OrderBatchPayController extends GetxController {
   /// 当前是否显示批量支付入口
   /// 当前已经选择的订单
   void handleChangeOrder(OrderInfoEntity order) {
+    print('数据item：${order.code}');
     for (var i in _orders) {
       if (i.code == order.code) {
         _referenceOrders.remove(i);
-        reduceTotalPrice(order.totalPrice);
+        reduceTotalPrice(order.totalPrice ?? 0);
         _orders(_referenceOrders);
         return;
       }
     }
     _referenceOrders.add(order);
-    addTotalPrice(order.totalPrice);
+    addTotalPrice(order.totalPrice ?? 0);
     _orders(_referenceOrders);
   }
 
@@ -84,8 +85,8 @@ class OrderBatchPayController extends GetxController {
   String getOrderCodes() {
     List<String> orderCodes = [];
     for (var orderItem in _orders) {
-      for (var productItem in orderItem.items) {
-        orderCodes.add(productItem.code);
+      for (var productItem in orderItem.items!) {
+        orderCodes.add(productItem.code ?? '');
       }
     }
 

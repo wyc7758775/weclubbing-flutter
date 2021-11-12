@@ -3,7 +3,9 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
@@ -20,7 +22,7 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 ///
 class OrderItem extends StatelessWidget {
-  /// orderitem 控制器
+  /// orderItem 控制器
   final _orderItemController = Get.put(OrderItemController());
 
   ///用户控制器
@@ -32,16 +34,23 @@ class OrderItem extends StatelessWidget {
   /// 合并订单模块
   final _orderPayController = Get.find<OrderBatchPayController>();
 
+  /// 当前按钮
+  List<dynamic>? _options;
+
   ///
   OrderItem(
       {Key? key,
       required this.order,
       required this.listController,
-      this.isShowRadio})
+      this.isShowRadio,
+      this.orderBelongTo})
       : super(key: key);
 
   /// 订单Item的参数
   final OrderInfoEntity order;
+
+  /// 当前订单类别
+  OrderBelongToType? orderBelongTo = OrderBelongToType.user;
 
   /// 订单列表的控制器
   final DSListController<OrderInfoEntity> listController;
@@ -65,7 +74,8 @@ class OrderItem extends StatelessWidget {
           _buildGoodsInfo(),
           _buildFinalPrice(),
           _buildAddress(),
-          buildOptions()
+          _buildAgentInfo(),
+          _buildOptions()
         ],
       ),
     );
@@ -73,14 +83,17 @@ class OrderItem extends StatelessWidget {
 
   /// 头部企业信息和订单已完成情况
   Widget _buildMerchantInfo() {
-    final String companyImage = order.onshelfStore.bgUrls[0];
-    final String companyName = order.onshelfStore.name;
-    final OrderInfoItems orderItems = order.items[0];
+    if (order.items!.isEmpty) {
+      return const SizedBox();
+    }
+    final String companyImage = order.onshelfStore?.bgUrls![0] ?? '';
+    final String companyName = order.onshelfStore?.name ?? '';
+    final OrderInfoItems orderItems = order.items![0];
 
     final String orderStatusText = _orderItemController
         .getOrderStatusText(
-            status: order.status,
-            addressType: order.addressType,
+            status: order.status ?? 0,
+            addressType: order.addressType ?? '',
             endPayTime: order.endPayTime,
             isSigned: order.isSigned,
             dueTime: order.dueTime,
@@ -88,7 +101,7 @@ class OrderItem extends StatelessWidget {
             merchantCode: _userController.userInfo.merchantCode,
             storeCode: order.storeCode,
             trackingNumberExist: order.trackingNumberExist,
-            typeCode: orderItems.typeCode)['tagText']
+            typeCode: orderItems.typeCode ?? '')['tagText']
         .toString();
 
     return SizedBox(
@@ -157,7 +170,7 @@ class OrderItem extends StatelessWidget {
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
         ? "包邮"
-        : (order.carriage / 100).toDouble().toString();
+        : (order.carriage ?? 1 / 100).toDouble().toString();
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12.5),
       decoration: BoxDecoration(
@@ -202,7 +215,7 @@ class OrderItem extends StatelessWidget {
     if (order.addressType != 'merchant') {
       return const SizedBox();
     }
-    final String companyName = order.onshelfStore.name;
+    final String companyName = order.onshelfStore?.name ?? '';
     final String address = order.address;
     final String lat = order.lat.toString();
     final String lng = order.lng.toString();
@@ -249,18 +262,88 @@ class OrderItem extends StatelessWidget {
     );
   }
 
+  /// 是否显示 代理 - 代销
+  bool isShowAgentInfo() {
+    return !_orderItemController.hasAgentStore(
+            onshelfStoreCode: order.onshelfStoreCode ?? '',
+            storeCode: order.storeCode ?? '') &&
+        orderBelongTo == OrderBelongToType.user &&
+        (order.store != null || order.onshelfStore != null);
+  }
+
+  /// 代理 - 代销
+  Widget _buildAgentInfo() {
+    if (isShowAgentInfo()) {
+      return const SizedBox();
+    }
+    bool isChannelBool = _orderItemController.isChannel(
+        storeCode: order.storeCode ?? '',
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    bool isAgentStoreBool = _orderItemController.isAgentStore(
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    String name = '';
+    String value = '';
+    Color boxColor = const Color(0xfffff8f2);
+    Color textColor = const Color(0xffFF6F00);
+    String currentStoreCode = order.storeCode ?? '';
+    if (!isChannelBool && isAgentStoreBool && order.store != null) {
+      name = '代销';
+      value = order.store?.name ?? '';
+      currentStoreCode = order.store?.code ?? '';
+    } else if (isChannelBool &&
+        !isAgentStoreBool &&
+        order.onshelfStore != null) {
+      name = '代理';
+      value = order.onshelfStore?.name ?? '';
+      boxColor = const Color(0x0D2E6DFF);
+      textColor = const Color(0xff2E6DFF);
+      currentStoreCode = order.onshelfStore?.code ?? '';
+    }
+    if (name == '') {
+      return const SizedBox();
+    }
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
+      child: Row(
+        children: [
+          Container(
+            color: boxColor,
+            child: Text(
+              name,
+              style: TextStyle(color: textColor),
+            ),
+          ),
+          SizedBox(
+            width: DSCommonStyles.spacingXs,
+          ),
+          DSTouchable(
+              onPress: () => {
+                    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+                        arguments: order.storeCode)
+                  },
+              child: Text(
+                value,
+                style: const TextStyle(color: Colors.black),
+              ))
+        ],
+      ),
+    );
+  }
+
   /// 底部主要功能按钮button
   /// todo: 这里有待封装
-  Widget buildOptions() {
+  List<Widget> getOptions<T>() {
     final String couponCode = _orderController.getCouponCodes(order);
-    final Map<String, Widget> userButtons = {
-      'emptyView': const SizedBox(
+    final Map<OrderButtonInUser, Widget> userButtons = {
+      OrderButtonInUser.emptyView: const SizedBox(
         width: 80,
       ),
-      'imUser': const DSButton(
+      OrderButtonInUser.imUser: const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
-      'imMerchant': const DSButton(size: DSButtonSize.medium, text: '联系商家'),
-      'delete': DSButton(
+      OrderButtonInUser.imMerchant:
+          const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      OrderButtonInUser.delete: DSButton(
           onPress: () async {
             DSDialog.show(
                 titleText: '删除该订单',
@@ -284,7 +367,7 @@ class OrderItem extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '删除'),
-      'pay': DSButton(
+      OrderButtonInUser.pay: DSButton(
           onPress: () {
             _orderPayController.handleChangeOrder(order);
             Get.toNamed<dynamic>(OrderPageKeys.orderBatchPay);
@@ -292,7 +375,7 @@ class OrderItem extends StatelessWidget {
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '立即支付'),
-      'cancel': DSButton(
+      OrderButtonInUser.cancel: DSButton(
           onPress: () {
             DSDialog.show(
                 titleText: '取消该订单',
@@ -315,14 +398,14 @@ class OrderItem extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '取消订单'),
-      'showQr': DSButton(
+      OrderButtonInUser.showQr: DSButton(
           onPress: () {
             _orderController.qrShow(couponCode);
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '出示券码'),
-      'affirmReceipt': DSButton(
+      OrderButtonInUser.affirmReceipt: DSButton(
           onPress: () async {
             DSDialog.show(
                 titleText: '确认收货',
@@ -346,10 +429,10 @@ class OrderItem extends StatelessWidget {
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '确认收货'),
-      'evidence': const DSButton(
+      OrderButtonInUser.evidence: const DSButton(
           type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
-      'damage': const DSText(data: '退款将被扣除违约金'),
-      'payment': const Expanded(
+      OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
+      OrderButtonInUser.payment: const Expanded(
         child: Text(
           '该定金商品不可退款',
           textAlign: TextAlign.right,
@@ -357,55 +440,138 @@ class OrderItem extends StatelessWidget {
         ),
       ),
     };
-    final OrderInfoItems orderItems = order.items[0];
-    List<String> target = _orderItemController.getUserButtons(
-        status: order.status,
-        typeCode: orderItems.typeCode,
-        addressType: order.addressType,
-        isSigned: order.isSigned,
-        trackingNumberExist: order.trackingNumberExist,
-        returnAble: orderItems.returnAble,
-        damagePrice: orderItems.damagePrice,
-        onshelfStoreCode: order.onshelfStoreCode ?? '',
-        storeCode: order.storeCode);
-    // 虚拟商品文字的表述 为了不让其位置过于居右，所以在只有一个按钮的时候，在给加一个空按钮
-    // 目的是为了按钮位置的平衡
-    final extraButtons = ['damage', 'payment'];
-    if (target.length < 2 && !extraButtons.contains(target[0])) {
-      target.add('emptyView');
+    final Map<OrderButtonInMerchant, Widget> merchantButtons = {
+      OrderButtonInMerchant.emptyView: const SizedBox(width: 80),
+      OrderButtonInMerchant.pay: const SizedBox(),
+      OrderButtonInMerchant.checkQr: DSButton(
+          onPress: () {
+            Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                arguments: {'key': OrderConsignmentPageType.checkQr});
+          },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '扫码核销'),
+      OrderButtonInMerchant.signIn: DSButton(
+          onPress: () {
+            _orderController.qrShow(couponCode);
+          },
+          size: DSButtonSize.medium,
+          type: DSButtonType.primary,
+          text: '签收'),
+      OrderButtonInMerchant.consignment: DSButton(
+          onPress: () {
+            Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                arguments: {'key': OrderConsignmentPageType.consignment});
+          },
+          size: DSButtonSize.medium,
+          type: DSButtonType.primary,
+          text: '发货'),
+      OrderButtonInMerchant.inputCode: DSButton(
+          onPress: () {
+            _orderController.inputCode(order);
+          },
+          size: DSButtonSize.medium,
+          type: DSButtonType.primary,
+          text: '输入串码'),
+      OrderButtonInMerchant.delete:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '删除'),
+      OrderButtonInMerchant.upAfter: DSButton(
+          onPress: () {
+            _orderController.qrShow(couponCode);
+          },
+          size: DSButtonSize.medium,
+          text: '上传售后凭证'),
+      OrderButtonInMerchant.imUser: DSButton(
+          onPress: () {
+            _orderController.qrShow(couponCode);
+          },
+          size: DSButtonSize.medium,
+          text: '联系买家'),
+      OrderButtonInMerchant.imAgent:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系代理'),
+      OrderButtonInMerchant.imStore:
+          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系厂家'),
+    };
+    final OrderInfoItems orderItems = order.items![0];
+    List<T> target = _orderItemController.getUserButtons<T>(
+      orderBelongTo,
+      status: order.status ?? 0,
+      typeCode: orderItems.typeCode ?? '',
+      addressType: order.addressType ?? '',
+      isSigned: order.isSigned ?? 0,
+      trackingNumberExist: order.trackingNumberExist!,
+      returnAble: orderItems.returnAble ?? 0,
+      damagePrice: orderItems.damagePrice ?? 0,
+      onshelfStoreCode: order.onshelfStoreCode ?? '',
+      storeCode: order.storeCode ?? '',
+      merchantCode: _userController.userInfo.merchantCode ??
+          order.storeCode ??
+          '', // 暂时用这个code,应该是要用代理权限那个界面传过来的code
+    );
+    List<Widget> tempList = []; // 占位符
+    if (orderBelongTo == OrderBelongToType.user) {
+      final extraButtons = [
+        OrderButtonInUser.damage,
+        OrderButtonInUser.payment
+      ];
+      userButtons.forEach((key, value) {
+        if (target.contains(key)) {
+          tempList.add(_packContainer(value));
+        }
+      });
+    } else if (orderBelongTo == OrderBelongToType.business) {
+      merchantButtons.forEach((key, value) {
+        if (target.contains(key)) {
+          tempList.add(_packContainer(value));
+        }
+      });
     }
 
-    List<Widget> tempList = []; // 占位符
-    userButtons.forEach((key, value) {
-      if (target.contains(key)) {
-        tempList.add(value);
-      }
-    });
+    return tempList;
+  }
 
-    return SizedBox(
-      height: 50,
-      child: Row(
-        children: [
-          // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
-          _buildDeadline(),
-          Expanded(
-              child: Row(
-            // crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: tempList,
-          )),
-        ],
-      ),
+  Widget _packContainer(Widget data) {
+    return Container(
+      padding: EdgeInsets.only(left: DSCommonStyles.spacingXs),
+      child: data,
     );
   }
 
-  Widget _buildDeadline() {
-    if (order.status != 1) {
-      return const Expanded(
-        child: SizedBox(),
+  /// 按钮
+  Widget _buildOptions() {
+    if (orderBelongTo == OrderBelongToType.user) {
+      _options = getOptions<OrderButtonInUser>();
+    } else {
+      _options = getOptions<OrderButtonInMerchant>();
+    }
+    if (_options.isNull) {
+      return const SizedBox();
+    } else {
+      return SizedBox(
+        height: 50,
+        child: Row(
+          children: [
+            // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
+            _buildDeadline(),
+            Expanded(
+                child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              // crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: _options as List<Widget>,
+            )),
+          ],
+        ),
       );
     }
-    return Expanded(
+  }
+
+  /// 截止时间
+  Widget _buildDeadline() {
+    if (order.status != 1) {
+      return const SizedBox();
+    }
+    return Container(
         child: Row(
       children: [
         Text(
@@ -414,11 +580,11 @@ class OrderItem extends StatelessWidget {
               color: DSColors.black6, fontSize: DSCommonStyles.fontSizePrimary),
         ),
         DSCountdown(
-          duration: Duration(milliseconds: order.endPayTime),
+          duration: Duration(milliseconds: order.endPayTime ?? 0),
           onChange: (value) {},
           builder: (value) {
             return Text(
-              Util.getEndTimeText(order.endPayTime,
+              Util.getEndTimeText(order.endPayTime ?? 0,
                   hasUnitType: DateUnitType.hours),
               style: TextStyle(color: DSColors.black6, fontSize: 14),
             );

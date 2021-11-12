@@ -11,6 +11,9 @@ class OrderApi {
   ///  购物车提交订单
   static const String submitCartPay = '/order/cart/submitCartsPay';
 
+  /// 商家订单
+  static const String orderListByMerchant = '/order//batchOrder/storeOrders';
+
   /// 订单详情
   static const String orderDetailsForProfit = "/order/fastorder/info";
 

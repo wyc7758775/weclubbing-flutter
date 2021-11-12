@@ -3,544 +3,544 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 ///订单详情实体
 class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   ///id
-  late String id;
+  String? id;
 
   ///订单编号
-  late String code;
+  String? code;
 
   ///商家code
-  late String storeCode;
+  String? storeCode;
 
   ///上架商家code
-  late String? onshelfStoreCode;
+  String? onshelfStoreCode;
 
   ///订单用户code
-  late String userCode;
+  String? userCode;
 
   ///订单状态
-  late int status;
+  int? status;
 
   ///总价
-  late int totalPrice;
+  int? totalPrice;
 
   ///运费
-  late int carriage;
+  int? carriage;
 
   ///总数
-  late int count;
+  int? count;
 
   ///商家信息
-  late OrderInfoStore store;
+  OrderInfoStore? store;
 
   ///商家商家信息
-  late OrderInfoOnshelfStore onshelfStore;
+  OrderInfoOnshelfStore? onshelfStore;
 
   ///用户信息
-  late OrderInfoUser user;
+  OrderInfoUser? user;
 
   ///地址
-  late String address = '';
+  String address = '?';
 
   ///联系人
-  late String linkman;
+  String? linkman;
 
   ///联系电话
-  late String phone;
+  String phone = '?';
 
   ///地址类型
-  late String addressType;
+  String? addressType;
 
   ///订单备注
-  late String customerOrderMemo;
+  String? customerOrderMemo;
 
   ///经度
-  late int lng;
+  int? lng;
 
   ///纬度
-  late int lat;
+  int? lat;
 
   ///发货时间
-  late int dueTime;
+  int? dueTime;
 
   ///下单时间
-  late int beginTime;
-  // late dynamic carriageBatchCode;
-  ///跟踪号码存在???
-  late bool trackingNumberExist;
+  int? beginTime;
+  // dynamic? carriageBatchCode;
+  ///跟踪号码存在?
+  bool? trackingNumberExist;
 
   ///结束支付时间
-  late int endPayTime;
+  int? endPayTime;
 
   ///创建时间
-  late int createdTime;
+  int? createdTime;
 
-  // late dynamic modifiedTime;
+  // dynamic? modifiedTime;
 
   ///支付类型
-  late String payMode;
+  String? payMode;
 
   ///开始交货时间
-  late int startDeliveryTime;
+  int? startDeliveryTime;
 
   ///结束交货时间
-  late int endDeliveryTime;
+  int? endDeliveryTime;
 
   ///订单变量
-  late List<OrderInfoVariables> variables;
+  List<OrderInfoVariables>? variables;
 
   ///items
-  late List<OrderInfoItems> items;
+  List<OrderInfoItems>? items;
 
   ///？？？ 是否已经牵手？
-  late int isSigned;
+  int? isSigned;
 
   ///支付状态
-  late int payStatus;
+  int? payStatus;
 
   ///开始时间
-  late int startTime;
+  int? startTime;
 
   ///活动地址
-  late String eventAddress;
+  String? eventAddress;
 
   ///经纬度
-  late double eventLng;
+  double? eventLng;
 
   ///经纬度
-  late double eventLat;
+  double? eventLat;
 
   ///支付价格
-  late int payPrice;
-  // late dynamic refUserCode;
+  int? payPrice;
+  // dynamic? refUserCode;
 
   ///产品code
-  late String productCode;
+  String? productCode;
 
   ///产品
-  late OrderInfoProduct product;
+  OrderInfoProduct? product;
 
   ///？？？
-  late String isSignedEnum;
+  String? isSignedEnum;
 }
 
 ///商家信息
 class OrderInfoStore with JsonConvert<OrderInfoStore> {
   ///商家地址
-  late String storeAddr;
+  String? storeAddr;
 
   ///商家编号
-  late String code;
+  String? code;
 
   ///商家图片
-  late List<String> bgUrls;
+  List<String>? bgUrls;
 
   ///商家号码
-  late String storePhone;
+  String? storePhone;
 
   ///经纬度
-  late double storeLat;
+  double? storeLat;
 
   ///商家名称
-  late String name;
+  String? name;
 
   ///商家id
-  late int id;
+  int? id;
 
   ///商户用户id
-  late int userId;
+  int? userId;
 
   ///经纬度
-  late double storeLng;
+  double? storeLng;
 }
 
 ///上架商家信息
 class OrderInfoOnshelfStore with JsonConvert<OrderInfoOnshelfStore> {
   ///商家编号
-  late String code;
+  String? code;
 
   ///商家号码
-  late String phone;
+  String phone = '?';
 
   ///商家图片
-  late List<String> bgUrls;
+  List<String>? bgUrls;
 
   ///商家名称
-  late String name;
+  String? name;
 
   ///经纬度
-  late double onshelfStoreLng;
+  double? onshelfStoreLng;
 
   ///商家id
-  late int id;
+  int? id;
 
   ///经纬度
-  late double onshelfStoreLat;
+  double? onshelfStoreLat;
 
   ///商户用户id
-  late int userId;
+  int? userId;
 
   ///上架店铺地址
-  late String onshelfStoreAddr;
+  String? onshelfStoreAddr;
 }
 
 ///用户信息
 class OrderInfoUser with JsonConvert<OrderInfoUser> {
   ///用户头像
-  late String headimg;
+  String headimg = '?';
 
   ///用户电话
-  late String phone;
+  String phone = '?';
 
   ///用户昵称
-  late String nickname;
+  String nickname = '?';
 
   ///用户Id
-  late int id;
+  int? id;
 }
 
 ///订单关系人（谁分享出来的）
 class OrderInfoVariables with JsonConvert<OrderInfoVariables> {
   ///ID
-  late String id;
+  String? id;
 
   ///订单code
-  late String orderCode;
+  String? orderCode;
 
   ///关系人名
-  late String keyName;
+  String? keyName;
 
   ///值
-  late String value;
+  String? value;
 
   ///关系code
-  late String keyNameEnum;
+  String? keyNameEnum;
 
   ///关系名
-  late String keyNameName;
+  String? keyNameName;
 }
 
 ///
 class OrderInfoItems with JsonConvert<OrderInfoItems> {
   ///子订单号
-  late String code;
+  String? code;
 
   ///货源类型
-  late String productCode;
+  String? productCode;
 
   ///货源类型
-  late String productTypeCode;
+  String? productTypeCode;
 
   ///货源名称
-  late String productName;
-  // late dynamic productDescription;
-  // late dynamic productFileUrl;
+  String? productName;
+  // dynamic? productDescription;
+  // dynamic? productFileUrl;
   ///货源图片
-  late List<String> productFileUrls;
+  List<String>? productFileUrls;
 
   ///货源类型
-  late String sourceType;
-  // late dynamic infoJson;
+  String? sourceType;
+  // dynamic? infoJson;
 
   ///
-  late String supplyPrice;
+  String? supplyPrice;
 
   ///活动code
-  late String eventCode;
+  String? eventCode;
 
   ///活动类型
-  late String eventTypeCode;
+  String? eventTypeCode;
 
   ///活动标题
-  late String eventTitle;
-  // late dynamic eventDescription;
-  // late dynamic eventFileUrl;
+  String? eventTitle;
+  // dynamic? eventDescription;
+  // dynamic? eventFileUrl;
 
   ///活动图片
-  late List<String> eventFileUrls;
+  List<String>? eventFileUrls;
 
   ///数量
-  late int num;
+  int? num;
 
   ///价格
-  late int totalPrice;
+  int? totalPrice;
 
   ///折扣金额
-  late int discountsAmount;
+  int? discountsAmount;
 
   ///SKU名
-  late String skuName;
+  String? skuName;
 
   ///类型
-  late String typeCode;
+  String? typeCode;
 
   ///
-  late int returnAble;
+  int? returnAble;
 
   ///
-  late int damagePrice;
+  int? damagePrice;
 
   ///
-  late int price;
-  late dynamic afterSale;
+  int? price;
+  dynamic? afterSale;
 
   ///
-  late List<OrderInfoItemsCoupons> coupons;
-  // late dynamic eventAddress;
-  // late dynamic eventLat;
-  // late dynamic eventLng;
+  List<OrderInfoItemsCoupons>? coupons;
+  // dynamic? eventAddress;
+  // dynamic? eventLat;
+  // dynamic? eventLng;
   ///
-  late int status;
-  // late dynamic finishMemo;
+  int? status;
+  // dynamic? finishMemo;
   ///
-  late int balanceAmount;
+  int? balanceAmount;
 
   ///
-  late int autoFinishTime;
+  int? autoFinishTime;
 
   ///
-  late int payPrice;
+  int? payPrice;
 
   /// 用在房地产地址
-  late String? eventAddress;
+  String? eventAddress;
 
   /// 用在房地产地址经度
-  late int? eventLng;
+  int? eventLng;
 
   /// 房地产纬度
-  late int? eventLat;
+  int? eventLat;
 }
 
 ///
 class OrderInfoItemsCoupons with JsonConvert<OrderInfoItemsCoupons> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String userCode;
-  // late dynamic userNickname;
-  late String eventCode;
-  late String productCode;
-  late String storeCode;
-  late String customerOrderCode;
-  late int isVisible;
-  late String name;
-  late String typeCode;
-  late int startTime;
-  late int endTime;
-  late int value;
-  late String operation;
-  late int minPrice;
-  late int typeCount;
-  late String skuProperties;
-  late String onshelfCode;
-  // late dynamic batchCode;
-  // late dynamic cartCode;
-  late String typeCodeName;
-  late String typeCodeEnum;
-  late String operationEnum;
-  late String statusStr;
-  late int valueYuan;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? userCode;
+  // dynamic? userNickname;
+  String? eventCode;
+  String? productCode;
+  String? storeCode;
+  String? customerOrderCode;
+  int? isVisible;
+  String? name;
+  String? typeCode;
+  int? startTime;
+  int? endTime;
+  int? value;
+  String? operation;
+  int? minPrice;
+  int? typeCount;
+  String? skuProperties;
+  String? onshelfCode;
+  // dynamic? batchCode;
+  // dynamic? cartCode;
+  String? typeCodeName;
+  String? typeCodeEnum;
+  String? operationEnum;
+  String? statusStr;
+  int? valueYuan;
 }
 
 class OrderInfoProduct with JsonConvert<OrderInfoProduct> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String storeCode;
-  late OrderInfoProductStore store;
-  late String name;
-  // late dynamic description;
-  late String url;
-  late String fileJson;
-  late int price;
-  // late dynamic unit;
-  late int stock;
-  late int numPerUser;
-  late String typeCode;
-  late int autoFinishTime;
-  late int returnAble;
-  late int autoDrawback;
-  // late dynamic skuProperties;
-  // late dynamic skuName;
-  late int delayHours;
-  late List<OrderInfoProductSkus> skus;
-  late int startTime;
-  late int endTime;
-  late String sourceType;
-  late int hidden;
-  late int draft;
-  late int isDraftReaded;
-  // late List<dynamic> variables;
-  late String tagCode;
-  late String tagName;
-  late int autoAgent;
-  late int agentNum;
-  late int onshelfNum;
-  late bool agented;
-  // late dynamic currentAuditProductSub;
-  // late dynamic logistictempCode;
-  // late dynamic orderLogisticsTemple;
-  late int agentUnreaded;
-  // late List<dynamic> categoryCodes;
-  late String introduce;
-  late int isLockSku;
-  late int isLockInrewardBonus;
-  late int createdUserId;
-  // late dynamic createdUserName;
-  late int sellOut;
-  // late dynamic travelEventType;
-  late int houseEventCount;
-  // late dynamic estateProductInfo;
-  // late dynamic sourceAgentList;
-  // late dynamic attachSpec;
-  // late dynamic attachSpecList;
-  late String sourceTypeEnum;
-  late String returnAbleEnum;
-  late String autoDrawbackEnum;
-  late String autoAgentEnum;
-  late String typeCodeEnum;
-  late String sourceTypeName;
-  late String statusName;
-  late OrderInfoProductFileJsonObj fileJsonObj;
-  late int priceYuan;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? storeCode;
+  OrderInfoProductStore? store;
+  String? name;
+  // dynamic? description;
+  String? url;
+  String? fileJson;
+  int? price;
+  // dynamic? unit;
+  int? stock;
+  int? numPerUser;
+  String? typeCode;
+  int? autoFinishTime;
+  int? returnAble;
+  int? autoDrawback;
+  // dynamic? skuProperties;
+  // dynamic? skuName;
+  int? delayHours;
+  List<OrderInfoProductSkus>? skus;
+  int? startTime;
+  int? endTime;
+  String? sourceType;
+  int? hidden;
+  int? draft;
+  int? isDraftReaded;
+  // List<dynamic>? variables;
+  String? tagCode;
+  String? tagName;
+  int? autoAgent;
+  int? agentNum;
+  int? onshelfNum;
+  bool? agented;
+  // dynamic? currentAuditProductSub;
+  // dynamic? logistictempCode;
+  // dynamic? orderLogisticsTemple;
+  int? agentUnreaded;
+  // List<dynamic>? categoryCodes;
+  String? introduce;
+  int? isLockSku;
+  int? isLockInrewardBonus;
+  int? createdUserId;
+  // dynamic? createdUserName;
+  int? sellOut;
+  // dynamic? travelEventType;
+  int? houseEventCount;
+  // dynamic? estateProductInfo;
+  // dynamic? sourceAgentList;
+  // dynamic? attachSpec;
+  // dynamic? attachSpecList;
+  String? sourceTypeEnum;
+  String? returnAbleEnum;
+  String? autoDrawbackEnum;
+  String? autoAgentEnum;
+  String? typeCodeEnum;
+  String? sourceTypeName;
+  String? statusName;
+  OrderInfoProductFileJsonObj? fileJsonObj;
+  int? priceYuan;
 }
 
 class OrderInfoProductStore with JsonConvert<OrderInfoProductStore> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String userId;
-  late String checkInType;
-  late int checkInFee;
-  late int checkInST;
-  late int checkInET;
-  // late dynamic channelType;
-  // late dynamic reason;
-  // late dynamic reasonUrl;
-  late String merchantType;
-  // late dynamic merchantTypeAudit;
-  // late dynamic merchantTypeAuditTime;
-  late String promoterId;
-  late int promoterCT;
-  late OrderInfoProductStoreMerchantCity merchantCity;
-  // late dynamic merchantProvince;
-  // late dynamic merchantArea;
-  late String merchantCityId;
-  late String name;
-  late String shortName;
-  late String phone;
-  late int hiddenPhone;
-  late String addr;
-  late String bg;
-  late List<String> bgUrls;
-  // late dynamic openingTime;
-  late double lng;
-  late double lat;
-  late String intro;
-  late String userName;
-  late String userNickname;
-  late String userPhone;
-  late int hot;
-  late String userHeadimg;
-  late int hotRankLocal;
-  late int hotRankProvince;
-  late int hotRankCountry;
-  late String tagCode;
-  late String tagName;
-  late String tagNameBig;
-  late int tagRankLocal;
-  late int tagRankProvince;
-  late int tagRankCountry;
-  late int hidden;
-  late int distance;
-  late String tagCodeBig;
-  late int lookEachOther;
-  late int isFavorites;
-  // late dynamic favoritesUserId;
-  late int nature;
-  late String incharge;
-  late String inchargePhone;
-  late String headimg;
-  // late dynamic docs;
-  // late dynamic albumBg;
-  late int certified;
-  // late dynamic template;
-  // late dynamic templates;
-  late int offlinePayment;
-  late int trial;
-  // late dynamic trialET;
-  late int trialMerchant;
-  late int trialChannel;
-  late int trialUltimate;
-  late int trialDemotionMerchant;
-  late int trialDemotionChannel;
-  // late dynamic isLive;
-  // late dynamic recordingUrl;
-  late int cardNum;
-  // late dynamic amapGeo;
-  late bool eventNews;
-  // late dynamic vr;
-  late String natureName;
-  late String statusName;
-  late String hiddenPhoneSrc;
-  late int official;
-  late int ultimate;
-  late int merchantTypeStatus;
-  late int channelET;
-  late int ultimateET;
-  late int channel;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? userId;
+  String? checkInType;
+  int? checkInFee;
+  int? checkInST;
+  int? checkInET;
+  // dynamic? channelType;
+  // dynamic? reason;
+  // dynamic? reasonUrl;
+  String? merchantType;
+  // dynamic? merchantTypeAudit;
+  // dynamic? merchantTypeAuditTime;
+  String? promoterId;
+  int? promoterCT;
+  OrderInfoProductStoreMerchantCity? merchantCity;
+  // dynamic? merchantProvince;
+  // dynamic? merchantArea;
+  String? merchantCityId;
+  String? name;
+  String? shortName;
+  String phone = '?';
+  int? hiddenPhone;
+  String? addr;
+  String? bg;
+  List<String>? bgUrls;
+  // dynamic? openingTime;
+  double? lng;
+  double? lat;
+  String? intro;
+  String? userName;
+  String? userNickname;
+  String? userPhone;
+  int? hot;
+  String? userHeadimg;
+  int? hotRankLocal;
+  int? hotRankProvince;
+  int? hotRankCountry;
+  String? tagCode;
+  String? tagName;
+  String? tagNameBig;
+  int? tagRankLocal;
+  int? tagRankProvince;
+  int? tagRankCountry;
+  int? hidden;
+  int? distance;
+  String? tagCodeBig;
+  int? lookEachOther;
+  int? isFavorites;
+  // dynamic? favoritesUserId;
+  int? nature;
+  String? incharge;
+  String? inchargePhone;
+  String? headimg;
+  // dynamic? docs;
+  // dynamic? albumBg;
+  int? certified;
+  // dynamic? template;
+  // dynamic? templates;
+  int? offlinePayment;
+  int? trial;
+  // dynamic? trialET;
+  int? trialMerchant;
+  int? trialChannel;
+  int? trialUltimate;
+  int? trialDemotionMerchant;
+  int? trialDemotionChannel;
+  // dynamic? isLive;
+  // dynamic? recordingUrl;
+  int? cardNum;
+  // dynamic? amapGeo;
+  bool? eventNews;
+  // dynamic? vr;
+  String? natureName;
+  String? statusName;
+  String? hiddenPhoneSrc;
+  int? official;
+  int? ultimate;
+  int? merchantTypeStatus;
+  int? channelET;
+  int? ultimateET;
+  int? channel;
 }
 
 class OrderInfoProductStoreMerchantCity
     with JsonConvert<OrderInfoProductStoreMerchantCity> {
-  late String id;
-  late String code;
-  // late dynamic pcode;
-  late String name;
-  late String cityCode;
-  late int agentUserId;
-  late String agentUserName;
-  late int sort;
-  late double lng;
-  late double lat;
-  late int tid;
-  late String orderCode;
-  late String pcodeStr;
+  String? id;
+  String? code;
+  // dynamic? pcode;
+  String? name;
+  String? cityCode;
+  int? agentUserId;
+  String? agentUserName;
+  int? sort;
+  double? lng;
+  double? lat;
+  int? tid;
+  String? orderCode;
+  String? pcodeStr;
 }
 
 class OrderInfoProductSkus with JsonConvert<OrderInfoProductSkus> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String productCode;
-  late String name;
-  late int price;
-  late int suggestedPrice;
-  late int damagePrice;
-  late int stock;
-  late String url;
-  late String properties;
-  // late dynamic productSpecs;
-  late int weight;
-  // late dynamic newsInfo;
-  // late dynamic storeCode;
-  // late dynamic newsId;
-  late int sharePartnerBonus;
-  late int causePartnerBonus;
-  late String priceYuan;
-  late String suggestedPriceYuan;
-  late String damagePriceYuan;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? productCode;
+  String? name;
+  int? price;
+  int? suggestedPrice;
+  int? damagePrice;
+  int? stock;
+  String? url;
+  String? properties;
+  // dynamic? productSpecs;
+  int? weight;
+  // dynamic? newsInfo;
+  // dynamic? storeCode;
+  // dynamic? newsId;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  String? priceYuan;
+  String? suggestedPriceYuan;
+  String? damagePriceYuan;
 }
 
 class OrderInfoProductFileJsonObj
     with JsonConvert<OrderInfoProductFileJsonObj> {
-  late List<String> illustration;
-  late List<String> longPicture;
+  List<String>? illustration;
+  List<String>? longPicture;
 }
