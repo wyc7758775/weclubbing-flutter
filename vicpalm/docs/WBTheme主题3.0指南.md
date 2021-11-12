@@ -13,8 +13,9 @@ Widget buildSomeWidget() {
 ## 文字
 ```dart
 /// 文字样式分类
+/// 字体统一使用 HarmonyOS_Sans_SC 鸿蒙黑体
 /// color颜色统一为Color(0xFF27292B)
-/// fontWeight文字粗细统一为FontWeight.w500
+/// fontWeight文字粗细统一为FontWeight.w400
 /// t前缀代表textStyle/typography
 /// 后缀数字如28，代表字体大小
 /// 已做自适应适配，无需再次适配
@@ -29,9 +30,6 @@ Widget buildSomeWidget() {
 /// context.t16.black(context) 改变字体颜色
 /// context.t16.setColor(context.black) 自定义字体颜色
 /// context.adaptTextStyle(36) 自定义适配字体大小
-/// 鸿蒙黑体，仅适用于单独使用的价格数字
-/// 若文本包含非数字及数字，请勿使用
-/// context.t18.useHarmonyOSSans
 ///
 Widget buildSomeWidget() {
     // final _typography = context.typography;
@@ -47,10 +45,6 @@ Widget buildSomeWidget() {
             Text(
                 '文字2',
                 style: context.adaptTextStyle(36),
-            ),
-            Text(
-                '8888.00',
-                style: context.t18.useHarmonyOSSans,
             ),
         ],
     );

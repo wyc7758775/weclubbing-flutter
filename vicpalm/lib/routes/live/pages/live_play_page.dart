@@ -66,11 +66,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
                   child: AliPlayer(
                     controller: _controller!,
                     // showControls: false,
-                    overlay: Container(
-                      width: 100,
-                      height: 100,
-                      color: Colors.red,
-                    ),
                     deviceOrientationsOnEnterFullScreen: const [
                       DeviceOrientation.landscapeLeft,
                       DeviceOrientation.landscapeRight,
@@ -79,6 +74,9 @@ class _LivePlayPageState extends State<LivePlayPage> {
                       DeviceOrientation.portraitUp,
                     ],
                     firstFrameImage: _snapshot,
+                    overlay: Expanded(
+                      child: Container(),
+                    ),
                   ),
                 ),
             ],

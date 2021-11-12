@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_r
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -203,15 +204,14 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
     RxString postage,
     RxBool isLogistic,
     int num,
-    RxMap value,
+    FerightEbtityList value,
   ) {
     double price = 0;
     bool logistic = false;
     String provinceName = "";
     String decribe = "";
 
-    final List payAreaList =
-        (value["chargerDetailList"] ?? <dynamic>[]) as List;
+    final List payAreaList = value.chargerDetailList ?? <dynamic>[];
 
     if (payAreaList.isNotEmpty) {
       for (int i = 0; i < payAreaList.length; i++) {
@@ -227,8 +227,8 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
             /// 付费
             logistic = true;
             price = (item["basicPrice"] as int).toDouble();
-            if (value["chargeType"] != null &&
-                value["chargeType"].toString() == "1") {
+            if (value.chargeType != null &&
+                value.chargeType.toString() == "1") {
               int weight = 1;
               if (sku["weight"] != null) {
                 weight = sku["weight"] as int;
@@ -274,8 +274,8 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
               decribe =
                   "(单件商品重${g2Kg(sku["weight"] as int)}kg，配送到$provinceName在${g2Kg(item["proBasicNum"] as int)}kg内${fen2Yuan(item["basicPrice"] as int)}元每增${g2Kg(item["increaseNum"] as int)}kg增加${fen2Yuan(item["increasePrice"] as int)}元)";
             }
-          } else if (value["chargeType"] != null &&
-              value["chargeType"].toString() == "2") {
+          } else if (value.chargeType != null &&
+              value.chargeType.toString() == "2") {
             if (item["increasePrice"] != null &&
                 item["increaseNum"] != null &&
                 item["proBasicNum"] != null &&
