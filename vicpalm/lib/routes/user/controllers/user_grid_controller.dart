@@ -160,7 +160,7 @@ class UserGripController {
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;
       case '开始直播':
-        Get.toNamed<dynamic>(LivePageKeys.livePush);
+        Get.toNamed<dynamic>(LivePageKeys.liveStart);
         break;
       default:
     }
