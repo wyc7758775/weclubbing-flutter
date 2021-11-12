@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_skeleton.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
@@ -114,7 +115,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
     specMap(Get.arguments["specMap"] as Map<String, Map<String, dynamic>>);
     setChooseSpec();
     _goodsCode = goodsInfo.value.code ?? '';
-    getCoupons();
+    getCoupons([]);
     if (goodsInfo.value.product?.typeCode != null) {
       switch (goodsInfo.value.product?.typeCode) {
         case "service":
@@ -566,6 +567,11 @@ class _SubmitOrderState extends State<SubmitOrder> {
       }
       zeKou = zeKou / 100;
     }
+    var vipZekou = 0.00;
+    if (vipDiscount.value.couponPriceYuan != null &&
+        vipDiscount.value.couponPriceYuan != "") {
+      vipZekou = double.parse(vipDiscount.value.couponPriceYuan!);
+    }
     return Obx(() {
       final String total =
           (((chooseSpec["price"] as int) / 100) * buyNum.value).toString();
@@ -635,8 +641,17 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                     "provinceCode": _addressController
                                             .customerAddress.provinceCode ??
                                         ""
-                                  },
-                                  arguments: (dynamic v) {});
+                                  }, arguments: (dynamic v) {
+                                ///刷新优惠券
+                                if (v != null &&
+                                    v.code != null &&
+                                    v.code != "") {
+                                  final code = v.code as String;
+                                  final list = <String>[];
+                                  list.add(code);
+                                  getCoupons(list);
+                                }
+                              });
                             },
                             child: DSImage.asset(
                               'assets/images/allow_coupon@3x.png',
@@ -666,8 +681,17 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                     "provinceCode": _addressController
                                             .customerAddress.provinceCode ??
                                         ""
-                                  },
-                                  arguments: (dynamic v) {});
+                                  }, arguments: (dynamic v) {
+                                ///刷新优惠券
+                                if (v != null &&
+                                    v.code != null &&
+                                    v.code != "") {
+                                  final code = v.code as String;
+                                  final list = <String>[];
+                                  list.add(code);
+                                  getCoupons(list);
+                                }
+                              });
                             },
                             child: Text("-￥$priceYuan",
                                 style: TextStyle(
@@ -688,7 +712,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
             ),
             getKeyValue(
                 "订单总价",
-                "￥${(((chooseSpec["price"] as int) / 100) * buyNum.value) - zeKou + (double.parse(postage.value) / 100)}",
+                "￥${(((chooseSpec["price"] as int) / 100) * buyNum.value) - zeKou - vipZekou + (double.parse(postage.value) / 100)}",
                 DSColors.black3,
                 DSColors.red,
                 16,
@@ -899,12 +923,12 @@ class _SubmitOrderState extends State<SubmitOrder> {
   }
 
   ///获取优惠券，普通优惠券和vip前后关联，先后关系
-  void getCoupons() {
+  void getCoupons(List<String> couponCodes) {
     Future.delayed(Duration.zero, () async {
       discounts(await _submitController.getCoupons(chooseSpec));
       final String provinceCode =
           _addressController.customerChooseAddress.provinceCode ?? "";
-      final List<String> couponCodes = [];
+      //final List<String> couponCodes = [];
       final String code = goodsInfo.value.code ?? "";
       final String productCode = goodsInfo.value.productCode ?? "";
       final String storeCode = goodsInfo.value.storeCode ?? "";
