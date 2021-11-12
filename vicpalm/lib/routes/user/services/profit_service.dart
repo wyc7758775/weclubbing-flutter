@@ -140,19 +140,24 @@ mixin ProfitService {
   }
 
   /// 添加对公银行卡
-  Future<bool> addMerchantBankCardService({
+  Future<ApiClientResult?> addMerchantBankCardService({
     required String merchantName,
     required String bankCard,
+    required String bankName,
     required String phone,
     required String bankCode,
+    required int isDefault,
     String? id,
   }) async {
     final data = {
       "merchantCode": userInfo.merchantCode!,
       "name": merchantName,
       "bankCard": bankCard,
+      "bankName": bankName,
       "phone": phone,
       "bankCode": bankCode,
+      "isDefault": isDefault,
+      "isCompany": 1,
     };
     if (id != null) {
       data["id"] = id;
@@ -161,17 +166,15 @@ mixin ProfitService {
     bool tag = false;
 
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
         path: ApiProfit.companyBankCardAdd,
         query: data,
       );
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 解除绑定

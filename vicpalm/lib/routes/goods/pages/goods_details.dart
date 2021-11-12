@@ -224,9 +224,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     SliverToBoxAdapter(
                       child: DSTouchable(
                           onPress: () {
-                            // ShareUtil().initFluWx().then((value) {
-                            //   ShareUtil().share();
-                            // });
+                            ShareUtil().initFluWx().then((value) {
+                              ShareUtil().share();
+                            });
                           },
                           child: getGoodsMessage()),
                     ),
@@ -465,9 +465,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                                     color: DSColors.black3, fontSize: 14)),
                             const SizedBox(width: 10),
                             Text(
-                              (double.parse(postage.value)) == 0
-                                  ? "免运费"
-                                  : "${postage.value}元",
+                              logistic.value
+                                  ? (double.parse(postage.value)) == 0
+                                      ? "免运费"
+                                      : "${postage.value}元"
+                                  : "无法配送",
                               style: TextStyle(
                                   color: DSColors.black3, fontSize: 14),
                             )
