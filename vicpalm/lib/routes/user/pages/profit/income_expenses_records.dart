@@ -760,8 +760,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
           .getOrderDetailsByProfit(relationCode: item.relationCode ?? "");
 
       String typeTitle = "";
-      var fromStoreName = value.onshelfStore?.name ?? '';
-      var userName = value.user?.nickname ?? '';
+      final fromStoreName = value.onshelfStore?.name ?? '';
+      final userName = value.user?.nickname ?? '';
 
       if (item.type == 'type_pay') {
         typeTitle = '购买-从' + fromStoreName + '买入';
