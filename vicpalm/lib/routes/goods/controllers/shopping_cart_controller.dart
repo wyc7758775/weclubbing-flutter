@@ -243,8 +243,16 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
       final list = map['list'] as List<bool>;
       int index = 0;
       for (var item in items) {
-        if (item.status != 0 && item.stock != 0) {
-          res = list[index];
+        if (status == "编辑") {
+          if (item.status != 0 && item.stock != 0) {
+            if (!list[index]) {
+              return false;
+            }
+          }
+        } else {
+          if (!list[index]) {
+            return false;
+          }
         }
         index++;
       }
