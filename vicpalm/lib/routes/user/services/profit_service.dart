@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
@@ -41,8 +42,8 @@ mixin ProfitService {
   Future<bool> personalHavePin() async {
     var tag = false;
     try {
-      final result =
-          await ApiClient().postResult<bool>(path: ApiProfit.havePin);
+      final result = await ApiClient()
+          .postResult<bool>(path: ApiProfit.havePin, showLoading: true);
       if (result.data != null) {
         tag = result.data!;
       }
@@ -58,7 +59,9 @@ mixin ProfitService {
 
     try {
       final result = await ApiClient().postResult<bool>(
-          path: ApiProfit.checkPin, query: <String, String>{"pin": pin});
+          path: ApiProfit.checkPin,
+          query: <String, String>{"pin": pin},
+          showLoading: true);
       if (result.data != null) {
         tag = result.data!;
       }
@@ -102,7 +105,7 @@ mixin ProfitService {
 
    */
   /// 添加银行卡
-  Future<bool> addBankCard({
+  Future<ApiClientResult?> addBankCard({
     required String name,
     required String idCard,
     required String bankCard,
@@ -123,20 +126,17 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    bool tag = false;
-
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
         path: ApiProfit.bankCardAdd,
         query: data,
+        showLoading: true,
       );
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 添加对公银行卡

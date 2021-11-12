@@ -448,7 +448,11 @@ class _BankCardEditState extends State<BankCardEdit> {
       );
     }
     if (result) {
-      Get.back<dynamic>(result: true);
+      // Get.back<dynamic>(result: true);
+      // Get.offUntil(page, (route) => false)
+      Get.until((route) {
+        return Get.currentRoute == UserPageKeys.bankCardList;
+      });
     }
   }
 }

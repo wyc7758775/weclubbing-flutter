@@ -109,7 +109,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
                     ),
                     DSText(
                       data: DateTime.fromMillisecondsSinceEpoch(
-                              orderDetailEntity.createdTime)
+                              orderDetailEntity.createdTime!)
                           .toString(),
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),
