@@ -25,8 +25,8 @@ class OrderDetailUserInfo extends StatelessWidget {
     final String currentTypeCode =
         Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     Map<String, String> phones = {
-      'EntityProduct': orderDetailEntity.user!.phone,
-      'VirtualProduct': orderDetailEntity.phone
+      'EntityProduct': orderDetailEntity.user?.phone ?? '',
+      'VirtualProduct': orderDetailEntity.phone ?? ''
     };
     Map<String, String> linkmans = {
       'EntityProduct': orderDetailEntity.user?.nickname ?? '',

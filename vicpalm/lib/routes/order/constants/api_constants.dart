@@ -19,4 +19,14 @@ class OrderApi {
 
   /// 订单详情……在收益的未审核未到账详情中使用
   static const String customerOrderInfo = "/order/customerorder/info";
+
+  /// 查询当前输入的物流单号是否正常
+  static const String hasTrack = '/order/tracking/search';
+
+  /// 绑定订单号和物流单号
+  static const String submitTrackNumber =
+      '/order/batchOrder/submitTrackingNumber';
+
+  /// 签收
+  static const String signOrder = '/order/customerorder/signOrder';
 }

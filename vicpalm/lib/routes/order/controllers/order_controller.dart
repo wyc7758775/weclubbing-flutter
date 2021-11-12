@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/string_value.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
@@ -271,10 +272,10 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取实体物流的地址信息
   Map<String, String> getAddressByEntityLogistics() {
     return {
-      'addr': _orderInfoEntity.value.address,
+      'addr': _orderInfoEntity.value.address ?? '',
       'lng': _orderInfoEntity.value.lng.toString(),
       'lat': _orderInfoEntity.value.lat.toString(),
-      'phone': _orderInfoEntity.value.phone,
+      'phone': _orderInfoEntity.value.phone ?? '',
       'name': _orderInfoEntity.value.linkman ?? ''
     };
   }
@@ -370,7 +371,7 @@ class OrderController extends GetxController with OrderMakeService {
     if (order.addressType == 'merchant' &&
         order.items![0].typeCode == 'logistics') {
       merchantName = order.linkman ?? '';
-      phone = order.phone;
+      phone = order.phone ?? '';
     }
 
     return {'merchantName': merchantName, 'phone': phone};
@@ -533,17 +534,45 @@ class OrderController extends GetxController with OrderMakeService {
         ),
       ),
     );
+  }
 
-    /// 收益的交易详情获取订单数据
-    Future<OrderInfoProfitEntity> getOrderDetailsByProfit(
-        {required String relationCode}) async {
-      return await getOrderDetailsByProfitService(relationCode: relationCode);
-    }
+  /// 收益的交易详情获取订单数据
+  Future<OrderInfoProfitEntity> getOrderDetailsByProfit(
+      {required String relationCode}) async {
+    return await getOrderDetailsByProfitService(relationCode: relationCode);
+  }
 
-    /// 收益获取订单信息
-    Future<CustomerOrderInfoEntity> getCustomerOrderInfo(
-        {required String orderCode}) async {
-      return await getCustomerOrderInfoService(orderCode: orderCode);
-    }
+  /// 收益获取订单信息
+  Future<CustomerOrderInfoEntity> getCustomerOrderInfo(
+      {required String orderCode}) async {
+    return await getCustomerOrderInfoService(orderCode: orderCode);
+  }
+
+  /// 商家签收
+  void signOrderHandle(OrderInfoEntity order,
+      DSListController<OrderInfoEntity>? listController) {
+    DSDialog.show(
+        titleText: '确定签收该订单',
+        messageText: '删除该订单后不会留存有记录',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await signOrder(orderCode: '');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            listController?.refresh();
+            await loadingFn();
+          }
+        });
+  }
+
+  /// 跳转IM
+  void routeChat(OrderInfoEntity order, String type) {
+    Get.toNamed<dynamic>(IMPageKeys.imChat);
   }
 }

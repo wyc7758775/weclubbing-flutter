@@ -319,4 +319,75 @@ mixin OrderMakeService {
 
     return CustomerOrderInfoEntity();
   }
+
+  /// 查询物流单号是否正常
+  Future<dynamic> getHasTrack({required String num}) async {
+    try {
+      final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
+          path: OrderApi.hasTrack,
+          query: <String, String>{"num": num},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 物流单号和订单进行绑定 - 发货
+  Future<dynamic> submitTrackNumber(
+      {required String orderCodes, required String trackingNumber}) async {
+    try {
+      final result = await ApiClient().getResult<dynamic>(
+          path: OrderApi.hasTrack,
+          query: <String, String>{
+            "orderCodes": orderCodes,
+            'trackingNumber': trackingNumber
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 签收
+  Future<dynamic> signOrder({required String orderCode}) async {
+    try {
+      final result = await ApiClient().getResult<dynamic>(
+          path: OrderApi.signOrder,
+          query: <String, String>{
+            "orderCode": orderCode,
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 核销
+  /// @code：核销码 @mergeOrder:不懂是啥，是否是合并订单？0 否 1 是?
+  Future<dynamic> checkQrOrder({required int code}) async {
+    try {
+      final result = await ApiClient().getResult<dynamic>(
+          path: OrderApi.signOrder,
+          query: <String, int>{"code": code, "mergeOrder": 0},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
 }
