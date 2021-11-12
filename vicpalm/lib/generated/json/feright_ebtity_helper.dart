@@ -137,6 +137,9 @@ ferightEbtityListFromJson(FerightEbtityList data, Map<String, dynamic> json) {
 	if (json['notlogisticAreaList'] != null) {
 		data.notlogisticAreaList = (json['notlogisticAreaList'] as List).map((v) => FerightEbtityListNotlogisticAreaList().fromJson(v)).toList();
 	}
+	if (json['chargerDetailList'] != null) {
+		data.chargerDetailList = (json['chargerDetailList'] as List).map((v) => FerightEbtityListNotlogisticAreaList().fromJson(v)).toList();
+	}
 	if (json['isAllFreeShipp'] != null) {
 		data.isAllFreeShipp = json['isAllFreeShipp'] is String
 				? int.tryParse(json['isAllFreeShipp'])
@@ -168,6 +171,7 @@ Map<String, dynamic> ferightEbtityListToJson(FerightEbtityList entity) {
 	data['freeShippAreaList'] =  entity.freeShippAreaList?.map((v) => v.toJson())?.toList();
 	data['payAreaList'] =  entity.payAreaList?.map((v) => v.toJson())?.toList();
 	data['notlogisticAreaList'] =  entity.notlogisticAreaList?.map((v) => v.toJson())?.toList();
+	data['chargerDetailList'] =  entity.chargerDetailList?.map((v) => v.toJson())?.toList();
 	data['isAllFreeShipp'] = entity.isAllFreeShipp;
 	return data;
 }
@@ -197,6 +201,22 @@ ferightEbtityListFreeShippAreaListFromJson(FerightEbtityListFreeShippAreaList da
 	}
 	if (json['provinceName'] != null) {
 		data.provinceName = json['provinceName'].toString();
+	}
+	if (json['proBasicNum'] != null) {
+		data.proBasicNum = json['proBasicNum'] is String
+				? int.tryParse(json['proBasicNum'])
+				: json['proBasicNum'].toInt();
+	}
+	if (json['basicPrice'] != null) {
+		data.basicPrice = json['basicPrice'].toString();
+	}
+	if (json['increaseNum'] != null) {
+		data.increaseNum = json['increaseNum'] is String
+				? int.tryParse(json['increaseNum'])
+				: json['increaseNum'].toInt();
+	}
+	if (json['increasePrice'] != null) {
+		data.increasePrice = json['increasePrice'].toString();
 	}
 	if (json['areaType'] != null) {
 		data.areaType = json['areaType'] is String
@@ -238,6 +258,10 @@ Map<String, dynamic> ferightEbtityListFreeShippAreaListToJson(FerightEbtityListF
 	data['logistictempCode'] = entity.logistictempCode;
 	data['provinceCode'] = entity.provinceCode;
 	data['provinceName'] = entity.provinceName;
+	data['proBasicNum'] = entity.proBasicNum;
+	data['basicPrice'] = entity.basicPrice;
+	data['increaseNum'] = entity.increaseNum;
+	data['increasePrice'] = entity.increasePrice;
 	data['areaType'] = entity.areaType;
 	data['isArrival'] = entity.isArrival;
 	data['freePostageNum'] = entity.freePostageNum;

@@ -49,7 +49,7 @@ class FerightEbtityList with JsonConvert<FerightEbtityList> {
   List<FerightEbtityListFreeShippAreaList>? freeShippAreaList;
   List<FerightEbtityListNotlogisticAreaList>? payAreaList;
   List<FerightEbtityListNotlogisticAreaList>? notlogisticAreaList;
-  // dynamic? chargerDetailList;
+  List<FerightEbtityListNotlogisticAreaList>? chargerDetailList;
   int? isAllFreeShipp;
 }
 
@@ -63,10 +63,10 @@ class FerightEbtityListFreeShippAreaList
   String? logistictempCode;
   String? provinceCode;
   String? provinceName;
-  // dynamic? proBasicNum;
-  // dynamic? basicPrice;
-  // dynamic? increaseNum;
-  // dynamic? increasePrice;
+  int? proBasicNum;
+  String? basicPrice;
+  int? increaseNum;
+  String? increasePrice;
   int? areaType;
   int? isArrival;
   int? freePostageNum;
