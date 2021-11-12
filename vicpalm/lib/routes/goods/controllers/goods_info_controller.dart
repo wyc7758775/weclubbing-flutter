@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.
 import 'package:com_weclubbing_vicpalm/routes/goods/services/goods_info_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -173,8 +174,10 @@ class GoodsInfoController extends GetxController with GoodsInfoService {
   /// 添加购物车
   Future<bool> addShoppingCart(String eventCode, String skuProperties,
       String onshelfCode, int num) async {
-    final bool value = await Get.find<ShoppingCartController>()
-        .addShoppingCart(eventCode, skuProperties, onshelfCode, num);
+    final userInfo = Get.find<UserController>().userInfo;
+    final bool value = await Get.find<ShoppingCartController>().addShoppingCart(
+        eventCode, skuProperties, onshelfCode, num,
+        refUserCode: userInfo.code);
     if (value) {
       DSToast.show(text: "添加成功");
     } else {

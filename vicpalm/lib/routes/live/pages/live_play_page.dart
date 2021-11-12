@@ -55,6 +55,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
     return OrientationBuilder(
       builder: (BuildContext context, Orientation orientation) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           body: Column(
             children: [
               if (_controller != null)
@@ -64,7 +65,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                   // height: height,
                   child: AliPlayer(
                     controller: _controller!,
-                    showControls: false,
+                    // showControls: false,
                     deviceOrientationsOnEnterFullScreen: const [
                       DeviceOrientation.landscapeLeft,
                       DeviceOrientation.landscapeRight,
@@ -73,6 +74,9 @@ class _LivePlayPageState extends State<LivePlayPage> {
                       DeviceOrientation.portraitUp,
                     ],
                     firstFrameImage: _snapshot,
+                    overlay: Expanded(
+                      child: Container(),
+                    ),
                   ),
                 ),
             ],

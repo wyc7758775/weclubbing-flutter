@@ -1,15 +1,32 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 
 /// 绑定类
-/// https://github.com/jonataslaw/getx/blob/master/documentation/zh_CN/dependency_management.md
 class LivePlayBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<LivePlayController>(() {
-      return LivePlayController();
-    });
+    Get.lazyPut<LivePlayController>(() => LivePlayController());
+  }
+}
+
+/// 绑定类
+class LivePushBinding implements Bindings {
+  /// 绑定控制器
+  @override
+  void dependencies() {
+    Get.lazyPut<LivePushController>(() => LivePushController());
+  }
+}
+
+/// 绑定类
+class LiveStartBinding implements Bindings {
+  /// 绑定控制器
+  @override
+  void dependencies() {
+    Get.lazyPut<LiveStartController>(() => LiveStartController());
   }
 }

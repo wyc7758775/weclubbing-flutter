@@ -102,10 +102,16 @@ class GithubLanguage {
 }
 
 class Languages extends GithubLanguage with ISuspensionBean {
+  ///
   String? tagIndex;
+
+  ///
   String? pinyin;
+
+  ///
   String? shortPinyin;
 
+  ///
   int? id;
 
   ///
@@ -119,6 +125,8 @@ class Languages extends GithubLanguage with ISuspensionBean {
 
   ///
   int? role;
+
+  bool selected = false;
 
   Languages.fromJson(Map<String, dynamic> json) : super.fromJson(json);
 

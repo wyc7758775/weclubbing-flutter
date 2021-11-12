@@ -32,8 +32,8 @@ class WBTypographyData with Diagnosticable {
 
   /// 自定义
   factory WBTypographyData.apply({
-    String? fontFamily,
-    String? fontPackage,
+    String? fontFamily = 'HarmonyOS_Sans_SC_Regular',
+    String? fontPackage = 'weclubbing_theme',
     double fontSizeFactor = 1.0,
     double fontSizeDelta = 0.0,
     Color? color,
@@ -47,7 +47,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size1',
         fontFamily: fontFamily,
         fontSize: 28.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -61,7 +62,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size2',
         fontFamily: fontFamily,
         fontSize: 26.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -75,7 +77,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size3',
         fontFamily: fontFamily,
         fontSize: 24.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -89,7 +92,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size4',
         fontFamily: fontFamily,
         fontSize: 22.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -103,7 +107,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size5',
         fontFamily: fontFamily,
         fontSize: 18.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -117,7 +122,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size6',
         fontFamily: fontFamily,
         fontSize: 17.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -131,7 +137,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size7',
         fontFamily: fontFamily,
         fontSize: 16.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -145,7 +152,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size8',
         fontFamily: fontFamily,
         fontSize: 15.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -159,7 +167,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size9',
         fontFamily: fontFamily,
         fontSize: 14.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -173,7 +182,7 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size10',
         fontFamily: fontFamily,
         fontSize: 13.adaptFontSize,
-        fontWeight: FontWeight.w500,
+        fontWeight: FontWeight.w400,
         color: color,
         package: fontPackage,
       ).apply(
@@ -187,7 +196,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size11',
         fontFamily: fontFamily,
         fontSize: 12.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(
@@ -201,7 +211,8 @@ class WBTypographyData with Diagnosticable {
         debugLabel: 'size12',
         fontFamily: fontFamily,
         fontSize: 11.adaptFontSize,
-        fontWeight: ui.FontWeight.w500,
+        fontWeight: ui.FontWeight.w400,
+        fontStyle: FontStyle.normal,
         color: color,
         package: fontPackage,
       ).apply(

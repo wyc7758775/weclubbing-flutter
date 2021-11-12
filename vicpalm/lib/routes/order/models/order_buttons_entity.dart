@@ -28,14 +28,19 @@ class OrderButtonsEntity {
   String storeCode;
 
   ///
-  OrderButtonsEntity(
-      [this.status = 0,
-      this.typeCode = 'logistice',
-      this.addressType = 'user',
-      this.isSigned = 0,
-      this.trackingNumberExist = false,
-      this.returnAble = 0,
-      this.damagePrice = 0,
-      this.onshelfStoreCode = '',
-      this.storeCode = '']);
+  String merchantCode;
+
+  ///
+  OrderButtonsEntity([
+    this.status = 0,
+    this.typeCode = 'logistice',
+    this.addressType = 'user',
+    this.isSigned = 0,
+    this.trackingNumberExist = false,
+    this.returnAble = 0,
+    this.damagePrice = 0,
+    this.onshelfStoreCode = '',
+    this.storeCode = '',
+    this.merchantCode = '',
+  ]);
 }

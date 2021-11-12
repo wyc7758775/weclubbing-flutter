@@ -16,7 +16,7 @@ class OrderDetailMemo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (orderDetailEntity.customerOrderMemo.isEmpty) {
+    if (orderDetailEntity.customerOrderMemo!.isEmpty) {
       return const SizedBox();
     }
 
@@ -47,7 +47,7 @@ class OrderDetailMemo extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: Text(
-              orderDetailEntity.customerOrderMemo,
+              orderDetailEntity.customerOrderMemo!,
               textAlign: TextAlign.left,
               style: const TextStyle(color: Colors.black),
             ),

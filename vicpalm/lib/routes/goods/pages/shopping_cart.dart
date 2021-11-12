@@ -14,6 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -40,7 +41,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
   TextStyle _skuTextStyle() => TextStyle(fontSize: 12, color: DSColors.black6);
 
   /// 商品标题文字样式 产品
-  TextStyle get productStyle => TextStyle(fontSize: 14, color: DSColors.black3);
+  TextStyle get productStyle => context.t14.fw600;
 
   /// 商家名称样式
   TextStyle get titleStyle => TextStyle(fontSize: 12, color: DSColors.black3);
@@ -139,74 +140,74 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   borderRadius: BorderRadius.circular(10.0)),
               child: Column(
                 children: [
-                  Row(
-                    children: [
-                      Container(
-                          margin: const EdgeInsets.fromLTRB(8, 3, 0, 0),
-                          width: 24,
-                          height: 24,
-                          child: Obx(
-                              () => _shoppingCartController.dataList.isNotEmpty
-                                  ? DSCheckbox(
-                                      value: _shoppingCartController
-                                          .dataList[index]["tag"]! as bool,
-                                      isDisable: titleEnable(index),
-                                      padding: EdgeInsets.zero,
-                                      onChanged: (val) {
-                                        _shoppingCartController.titleSelect(
-                                            val!, index);
-                                      },
-                                    )
-                                  : Container())),
-                      Container(
-                        padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: DSImage.network(
-                              _shoppingCartController.cartList[index].storePic!,
-                              width: 18,
-                              height: 18,
-                              fit: BoxFit.cover //铺满全屏
-                              ),
-                        ),
-                      ),
-                      Expanded(
-                        child: DSTouchable(
-                          onPress: () {
-                            Get.toNamed<dynamic>(
-                                CompanyPageKeys.companyDetailsPage,
-                                arguments: _shoppingCartController
-                                    .cartList[index].storeCode);
-                          },
-                          child: SizedBox(
+                  SizedBox(
+                    height: 34,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                            margin: const EdgeInsets.fromLTRB(8, 8, 0, 0),
+                            width: 24,
                             height: 24,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                const SizedBox(width: 4),
-                                Flexible(
-                                  child: Text(
-                                    _shoppingCartController
-                                            .cartList[index].storeName ??
-                                        "",
-                                    style: titleStyle,
-                                  ),
+                            child: Obx(() =>
+                                _shoppingCartController.dataList.isNotEmpty
+                                    ? DSCheckbox(
+                                        value: _shoppingCartController
+                                            .dataList[index]["tag"]! as bool,
+                                        isDisable: titleEnable(index),
+                                        padding: EdgeInsets.zero,
+                                        onChanged: (val) {
+                                          _shoppingCartController.titleSelect(
+                                              val!, index);
+                                        },
+                                      )
+                                    : Container())),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(8, 8, 4, 0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: DSImage.network(
+                                _shoppingCartController
+                                    .cartList[index].storePic!,
+                                width: 18,
+                                height: 18,
+                                fit: BoxFit.cover //铺满全屏
                                 ),
-                                const SizedBox(width: 4),
-                                Container(
-                                  margin: const EdgeInsets.only(top: 4),
-                                  child: DSImage.asset(
+                          ),
+                        ),
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.only(top: 9),
+                            child: DSTouchable(
+                              onPress: () {
+                                Get.toNamed<dynamic>(
+                                    CompanyPageKeys.companyDetailsPage,
+                                    arguments: _shoppingCartController
+                                        .cartList[index].storeCode);
+                              },
+                              child: Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      _shoppingCartController
+                                              .cartList[index].storeName ??
+                                          "",
+                                      style: context.t13,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  DSImage.asset(
                                     "assets/images/icon_forward@3x.png",
                                     width: 4,
                                     height: 7,
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   MediaQuery.removePadding(
                     removeTop: true,
@@ -225,7 +226,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                                   children: [
                                     Container(
                                         margin: const EdgeInsets.fromLTRB(
-                                            8, 43, 8, 56),
+                                            8, 0, 8, 0),
                                         width: 24,
                                         height: 24,
                                         child: Obx(
@@ -400,11 +401,13 @@ class _ShoppingCartState extends State<ShoppingCart> {
           DSToast.show(text: '商品已失效无法查看');
         } else {
           Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
-            "code": _shoppingCartController.cartList[index].items[i].code ?? ""
+            "code":
+                _shoppingCartController.cartList[index].items[i].eventCode ?? ""
           });
         }
       },
-      child: SizedBox(
+      child: Container(
+          padding: const EdgeInsets.only(top: 8, bottom: 16),
           width: MediaQuery.of(context).size.width - 100,
           child: Column(
             children: [
@@ -484,11 +487,15 @@ class _ShoppingCartState extends State<ShoppingCart> {
                         Row(
                           children: [
                             const SizedBox(width: 12),
-                            getTag(_shoppingCartController
-                                .cartList[index].items[i].productTypeCodeName!),
+                            getTag(
+                                _shoppingCartController.cartList[index].items[i]
+                                    .productTypeCodeName!,
+                                context),
                             const SizedBox(width: 4),
-                            getTag(_shoppingCartController
-                                .cartList[index].items[i].typeName!),
+                            getTag(
+                                _shoppingCartController
+                                    .cartList[index].items[i].typeName!,
+                                context),
                           ],
                         ),
                         const SizedBox(height: 6),
@@ -504,6 +511,14 @@ class _ShoppingCartState extends State<ShoppingCart> {
                             Text(price.toString(), style: _priceText),
                             const Expanded(child: SizedBox()),
                             DSStepper(
+                              disable: _shoppingCartController.cartList[index]
+                                              .items[i].status ==
+                                          0 ||
+                                      _shoppingCartController
+                                              .cartList[index].items[i].stock ==
+                                          0
+                                  ? false
+                                  : true,
                               disableInput: false,
                               labelSize: 16,
                               value: num,
@@ -516,7 +531,15 @@ class _ShoppingCartState extends State<ShoppingCart> {
                               height: 20,
                               minMsg: '最小购买数量为1',
                               change: (a) {
-                                _shoppingCartController.changeNum(a, index, i);
+                                _shoppingCartController.cartList[index].items[i]
+                                                .status ==
+                                            0 ||
+                                        _shoppingCartController.cartList[index]
+                                                .items[i].stock ==
+                                            0
+                                    ? null
+                                    : _shoppingCartController.changeNum(
+                                        a, index, i);
                               },
                             ),
                           ],
@@ -579,80 +602,51 @@ class _ShoppingCartState extends State<ShoppingCart> {
 }
 
 ///获取标签
-Widget getTag(String type) {
+Widget getTag(String type, BuildContext context) {
   switch (type) {
     case '到店服务':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '到店商品',
-          style: TextStyle(fontSize: 11, color: DSColors.blue),
-        ),
-      );
+      return blueTag(context, "到店服务");
     case '原价':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 255, 99, 0),
-            borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '原价商品',
-          style: TextStyle(fontSize: 11, color: DSColors.color_FF6300),
-        ),
-      );
+      return redTag(context, "原价商品");
     case '物流商品':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '物流商品',
-          style: TextStyle(fontSize: 11, color: DSColors.main_color_blue),
-        ),
-      );
+      return blueTag(context, "物流商品");
     case '名片商城':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '名片商城',
-          style: TextStyle(fontSize: 11, color: DSColors.red),
-        ),
-      );
+      return redTag(context, "名片商城");
     case '订金':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '订金商品',
-          style: TextStyle(fontSize: 11, color: DSColors.yellow_600),
-        ),
-      );
+      return blueTag(context, "订金自提");
+    case '全民赚佣':
+      return redTag(context, "全民赚佣");
+    case '虚拟商品':
+      return blueTag(context, "虚拟商品");
     default:
-      return Container(
-        height: 18,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: DSText(
-          data: type,
-          style: TextStyle(fontSize: 11, color: DSColors.red),
-        ),
-      );
+      return redTag(context, type);
   }
+}
+
+///  标签
+Widget blueTag(BuildContext context, String str) {
+  return Container(
+    height: 18,
+    width: 56,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
+    decoration: BoxDecoration(
+        color: const Color(0xFF2E6DFF).withOpacity(0.14),
+        borderRadius: BorderRadius.circular(9.0)),
+    child: Text(str, style: context.t11.color_2e6dff(context)),
+  );
+}
+
+///  标签
+Widget redTag(BuildContext context, String str) {
+  return Container(
+    height: 18,
+    width: 56,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
+    decoration: BoxDecoration(
+        color: const Color(0xffFF6300).withOpacity(0.14),
+        borderRadius: BorderRadius.circular(9.0)),
+    child: Text(str, style: context.t11.color_ff6300(context)),
+  );
 }

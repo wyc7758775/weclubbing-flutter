@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -72,7 +73,7 @@ class _OrderTakeState extends State<OrderTake> {
                 child: SingleChildScrollView(
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 10),
+                        horizontal: 12, vertical: 12),
                     child: Column(
                       children: [
                         if (_orderTackController.useLogistics) getAddress(),
@@ -214,8 +215,8 @@ class _OrderTakeState extends State<OrderTake> {
               (storePrice.totalPrice ?? "0").toString());
 
           return Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(12)),
               color: DSColors.white,
@@ -231,7 +232,7 @@ class _OrderTakeState extends State<OrderTake> {
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
-                        child: Image.network(
+                        child: DSImage.network(
                           companyImage,
                           width: 20,
                           height: 20,
@@ -241,20 +242,21 @@ class _OrderTakeState extends State<OrderTake> {
                       const SizedBox(
                         width: 5,
                       ),
-                      Expanded(
-                          child: Text(
-                        companyName,
-                        style: TextStyle(fontSize: 12, color: DSColors.black),
+                      Flexible(
+                          child: Row(
+                        children: [
+                          Text(companyName, style: context.t13),
+                          Icon(
+                            Icons.keyboard_arrow_right,
+                            size: 20,
+                            color: DSColors.black9,
+                          ),
+                        ],
                       )),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        size: 20,
-                        color: DSColors.black9,
-                      ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
                 getGoodsView("定金商品", entity.depositItems,
                     _orderTackController.logisticsTemple),
                 getGoodsView("物流商品", entity.logisticsItems,
@@ -269,52 +271,43 @@ class _OrderTakeState extends State<OrderTake> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "商品原价",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
-                    ),
+                    DSText(data: "商品原价", style: context.t14),
                     Text(
                       // "￥${(priceTotal / 100).toDouble().toString()}",
                       "￥$totalOrigin",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: context.t14.color_abb1b8(context),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 24,
-                ),
+                const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "分享优惠",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      style: context.t14,
                     ),
                     Text(
                       "￥$totalDiscount",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: context.t14.color_abb1b8(context),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 24,
-                ),
+                const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       "物流运费",
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      style: context.t14,
                     ),
                     Text(
                       "￥$totalLogistics",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      style: context.t14.color_abb1b8(context),
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 24,
-                ),
+                const SizedBox(height: 12),
                 DSTouchable(
                   onPress: () {},
                   child: Row(
@@ -325,11 +318,7 @@ class _OrderTakeState extends State<OrderTake> {
                         size: 20,
                       ),
                       Expanded(
-                        child: Text(
-                          "使用券",
-                          style:
-                              TextStyle(color: DSColors.black3, fontSize: 12),
-                        ),
+                        child: Text("使用券", style: context.t14),
                       ),
                       Obx(() {
                         final vipCoupon =
@@ -376,15 +365,13 @@ class _OrderTakeState extends State<OrderTake> {
                               },
                               child: Text(
                                 "-￥$vipDiscount",
-                                style: TextStyle(
-                                    color: DSColors.black9, fontSize: 12),
+                                style: context.t14.color_abb1b8(context),
                               ),
                             );
                           }
                         } else {
                           return Text('暂无符合条件的优惠券',
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.black9));
+                              style: context.t14.color_abb1b8(context));
                         }
                       }),
                       Icon(
@@ -403,14 +390,8 @@ class _OrderTakeState extends State<OrderTake> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "商家商品小计",
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
-                    ),
-                    DSText(
-                      data: "￥$totalPrice",
-                      style: TextStyle(color: DSColors.black3, fontSize: 16),
-                    ),
+                    Text("商家商品小计", style: context.t15),
+                    Text("￥$totalPrice", style: context.t16),
                   ],
                 ),
               ],
@@ -439,31 +420,20 @@ class _OrderTakeState extends State<OrderTake> {
             children: [
               DSText(
                 data: title,
-                style: TextStyle(fontSize: 12, color: DSColors.main_color_blue),
+                style: context.t12.copyWith(color: DSColors.main_color_blue),
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 12),
               if (items.length == 1)
                 getSingleGoods(items[0], delivery)
               else
                 getWrapGoods(items, logisticsTemple),
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               if (isService)
                 Row(
                   children: [
-                    Expanded(
-                        child: DSText(
-                      data: "到店商品地址",
-                      style: TextStyle(
-                          color: DSColors.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold),
-                    )),
+                    Expanded(child: Text("到店商品地址", style: context.t15)),
                     DSText(
-                      data: "查看",
-                      style: TextStyle(color: DSColors.black9, fontSize: 12),
-                    ),
+                        data: "查看", style: context.t15.color_abb1b8(context)),
                     Icon(
                       Icons.keyboard_arrow_right,
                       size: 20,
@@ -471,7 +441,7 @@ class _OrderTakeState extends State<OrderTake> {
                     ),
                   ],
                 ),
-              if (isService) const SizedBox(height: 20),
+              if (isService) const SizedBox(height: 12),
             ],
           );
   }
@@ -487,15 +457,15 @@ class _OrderTakeState extends State<OrderTake> {
                 borderRadius: const BorderRadius.all(Radius.circular(3)),
                 child: Image.network(
                   items.eventFileJson ?? "",
-                  width: 70,
-                  height: 70,
+                  width: 60,
+                  height: 60,
                   fit: BoxFit.cover,
                 ),
               ),
               if (delivery == false)
                 Container(
-                  width: 70,
-                  height: 70,
+                  width: 60,
+                  height: 60,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(3),
                       color: DSColors.black.withOpacity(0.4)),
@@ -511,9 +481,7 @@ class _OrderTakeState extends State<OrderTake> {
                 )
             ],
           ),
-          const SizedBox(
-            width: 8,
-          ),
+          const SizedBox(width: 8),
           Expanded(
               child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -522,12 +490,9 @@ class _OrderTakeState extends State<OrderTake> {
               Row(
                 children: [
                   Expanded(
-                    child: DSText(
-                      data: items.eventName ?? "",
-                      style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: DSColors.black),
+                    child: Text(
+                      items.eventName ?? "",
+                      style: context.t14.fw600,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -535,24 +500,23 @@ class _OrderTakeState extends State<OrderTake> {
               ),
               DSText(
                 data: items.skuName,
-                style: TextStyle(color: DSColors.black9, fontSize: 10),
+                style: context.t12.color_858c96(context),
               ),
               Row(
                 children: [
                   DSText(
                     data: "￥",
-                    style: TextStyle(fontSize: 8, color: DSColors.color_FFB74D),
+                    style: context.t12.copyWith(color: DSColors.color_FFB74D),
                   ),
                   Expanded(
-                    child: DSText(
-                      data: ((items.price ?? 0) / 100).toDouble().toString(),
-                      style:
-                          TextStyle(fontSize: 13, color: DSColors.color_FFB74D),
+                    child: Text(
+                      ((items.price ?? 0) / 100).toDouble().toString(),
+                      style: context.t16.copyWith(color: DSColors.color_FFB74D),
                     ),
                   ),
                   DSText(
                     data: "x${items.num ?? 1}",
-                    style: TextStyle(fontSize: 8, color: DSColors.black9),
+                    style: context.t14.color_abb1b8(context),
                   ),
                 ],
               )
@@ -668,53 +632,29 @@ class _OrderTakeState extends State<OrderTake> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "总商品原价",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                DSText(
-                  data: "￥$totalOriginString",
-                  style: TextStyle(fontSize: 16, color: DSColors.black3),
-                ),
+                Text("总商品原价", style: context.t15),
+                Text("￥$totalOriginString", style: context.t16),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "总分享优惠",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                DSText(
-                  data: "￥-$totalDiscountString",
-                  style: TextStyle(fontSize: 16, color: DSColors.black3),
-                ),
+                Text("总分享优惠", style: context.t15),
+                Text("￥-$totalDiscountString", style: context.t16),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "总会员优惠",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                DSText(
-                  data: "￥-$vipDiscountString",
-                  style: TextStyle(fontSize: 16, color: DSColors.black3),
-                ),
+                Text("总会员优惠", style: context.t15),
+                Text("￥-$vipDiscountString", style: context.t16),
               ],
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "总物流运费",
-                  style: TextStyle(color: DSColors.black3, fontSize: 14),
-                ),
-                DSText(
-                  data: "￥$totalLogisticsString",
-                  style: TextStyle(fontSize: 16, color: DSColors.black3),
-                ),
+                Text("总物流运费", style: context.t15),
+                Text("￥$totalLogisticsString", style: context.t15),
               ],
             ),
           ],
@@ -924,21 +864,20 @@ class _OrderTakeState extends State<OrderTake> {
                       width: 5,
                     ),
                     Expanded(
-                      child: DSText(
-                        data: "使用会员卡已充值抵扣",
-                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      child: Text(
+                        "使用会员卡已充值抵扣",
+                        style: context.t15,
                       ),
                     ),
                     if (_orderTackController.allowDeductionBalance > 0)
-                      DSText(
-                        data:
-                            "￥${Util.getPriceInFen2yuan(_orderTackController.allowDeductionBalance.toString())}",
-                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      Text(
+                        "￥${Util.getPriceInFen2yuan(_orderTackController.allowDeductionBalance.toString())}",
+                        style: context.t14.color_abb1b8(context),
                       )
                     else
-                      DSText(
-                        data: "无可用预充值抵扣",
-                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      Text(
+                        "无可用预充值抵扣",
+                        style: context.t14.color_abb1b8(context),
                       )
                   ],
                 );
@@ -946,7 +885,7 @@ class _OrderTakeState extends State<OrderTake> {
             ),
           ),
           Container(
-            height: 50,
+            height: 48,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: [
@@ -958,14 +897,18 @@ class _OrderTakeState extends State<OrderTake> {
                   final totalPrice = Util.getPriceInFen2yuan(total.toString());
                   return Row(
                     children: [
-                      DSText(
-                        data: "需支付",
-                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      Text(
+                        "需支付",
+                        style: context.t12.color_abb1b8(context),
                       ),
-                      DSText(
-                        data: "￥$totalPrice",
-                        style: TextStyle(
-                            fontSize: 15, color: DSColors.main_color_blue),
+                      const SizedBox(width: 8),
+                      Text("￥",
+                          style: context.t14
+                              .copyWith(color: DSColors.main_color_blue)),
+                      Text(
+                        totalPrice,
+                        style: context.t18
+                            .copyWith(color: DSColors.main_color_blue),
                       ),
                     ],
                   );
@@ -979,6 +922,7 @@ class _OrderTakeState extends State<OrderTake> {
                     },
                     child: Container(
                       height: 36,
+                      margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
                       decoration: BoxDecoration(
                         color: DSColors.main_color_blue,
                         borderRadius:
@@ -988,7 +932,7 @@ class _OrderTakeState extends State<OrderTake> {
                       child: Center(
                         child: Text(
                           "立即支付",
-                          style: TextStyle(color: DSColors.white, fontSize: 14),
+                          style: context.t15.color_white(context),
                         ),
                       ),
                     ),

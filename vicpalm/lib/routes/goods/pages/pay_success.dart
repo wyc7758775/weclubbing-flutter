@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_resp
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods/bindings/pay_success_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -261,17 +260,7 @@ class _PaySuccessState extends State<PaySuccess> {
   ///  直播列表模块
   Widget _itemBuilder(GetChatroomListResponseData item, int index) {
     return LiveGoodsView(
-      liveTitle: item.description ?? "",
-      name: item.name ?? "",
-      headImg: OssHelper.resizeImage(item.userHeadimg ?? ""),
-      bg: OssHelper.resizeImage(
-        item.bgUrl ?? "",
-        width: 500,
-        height: 500,
-      ),
-      live: item.status ?? 0,
-      isPrivate: item.isPrivate ?? 0,
-      hot: item.affiliationsCount ?? 0,
+      item: item,
     );
   }
 }
