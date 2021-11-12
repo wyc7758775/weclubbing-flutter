@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -29,7 +28,7 @@ class OrderItem extends StatelessWidget {
   final _userController = UserController();
 
   /// 订单控制器
-  final _orderController = OrderController();
+  final _orderController = Get.put(OrderController());
 
   /// 合并订单模块
   final _orderPayController = Get.find<OrderBatchPayController>();
@@ -216,7 +215,7 @@ class OrderItem extends StatelessWidget {
       return const SizedBox();
     }
     final String companyName = order.onshelfStore?.name ?? '';
-    final String address = order.address;
+    final String address = order.address ?? '';
     final String lat = order.lat.toString();
     final String lng = order.lng.toString();
     return Container(
@@ -453,7 +452,7 @@ class OrderItem extends StatelessWidget {
           text: '扫码核销'),
       OrderButtonInMerchant.signIn: DSButton(
           onPress: () {
-            _orderController.qrShow(couponCode);
+            _orderController.signOrderHandle(order, listController);
           },
           size: DSButtonSize.medium,
           type: DSButtonType.primary,
@@ -483,14 +482,22 @@ class OrderItem extends StatelessWidget {
           text: '上传售后凭证'),
       OrderButtonInMerchant.imUser: DSButton(
           onPress: () {
-            _orderController.qrShow(couponCode);
+            _orderController.routeChat(order, 'user');
           },
           size: DSButtonSize.medium,
           text: '联系买家'),
-      OrderButtonInMerchant.imAgent:
-          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系代理'),
-      OrderButtonInMerchant.imStore:
-          DSButton(onPress: () {}, size: DSButtonSize.medium, text: '联系厂家'),
+      OrderButtonInMerchant.imAgent: DSButton(
+          onPress: () {
+            _orderController.routeChat(order, 'agent');
+          },
+          size: DSButtonSize.medium,
+          text: '联系代理'),
+      OrderButtonInMerchant.imStore: DSButton(
+          onPress: () {
+            _orderController.routeChat(order, 'store');
+          },
+          size: DSButtonSize.medium,
+          text: '联系厂家'),
     };
     final OrderInfoItems orderItems = order.items![0];
     List<T> target = _orderItemController.getUserButtons<T>(
@@ -544,7 +551,7 @@ class OrderItem extends StatelessWidget {
     } else {
       _options = getOptions<OrderButtonInMerchant>();
     }
-    if (_options.isNull) {
+    if (_options == null) {
       return const SizedBox();
     } else {
       return SizedBox(
@@ -571,8 +578,7 @@ class OrderItem extends StatelessWidget {
     if (order.status != 1) {
       return const SizedBox();
     }
-    return Container(
-        child: Row(
+    return Row(
       children: [
         Text(
           '截止时间: ',
@@ -591,6 +597,6 @@ class OrderItem extends StatelessWidget {
           },
         )
       ],
-    ));
+    );
   }
 }

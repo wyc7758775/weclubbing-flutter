@@ -448,9 +448,6 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
         ? int.tryParse(json['price'])
         : json['price'].toInt();
   }
-  if (json['afterSale'] != null) {
-    data.afterSale = json['afterSale'];
-  }
   if (json['coupons'] != null) {
     data.coupons = (json['coupons'] as List)
         .map((v) => OrderInfoItemsCoupons().fromJson(v))
@@ -513,7 +510,6 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
   data['returnAble'] = entity.returnAble;
   data['damagePrice'] = entity.damagePrice;
   data['price'] = entity.price;
-  data['afterSale'] = entity.afterSale;
   data['coupons'] = entity.coupons?.map((v) => v.toJson())?.toList();
   data['status'] = entity.status;
   data['balanceAmount'] = entity.balanceAmount;

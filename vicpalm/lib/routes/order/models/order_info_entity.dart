@@ -39,13 +39,13 @@ class OrderInfoEntity with JsonConvert<OrderInfoEntity> {
   OrderInfoUser? user;
 
   ///地址
-  String address = '?';
+  String? address;
 
   ///联系人
   String? linkman;
 
   ///联系电话
-  String phone = '?';
+  String? phone;
 
   ///地址类型
   String? addressType;
@@ -159,7 +159,7 @@ class OrderInfoOnshelfStore with JsonConvert<OrderInfoOnshelfStore> {
   String? code;
 
   ///商家号码
-  String phone = '?';
+  String? phone;
 
   ///商家图片
   List<String>? bgUrls;
@@ -186,13 +186,13 @@ class OrderInfoOnshelfStore with JsonConvert<OrderInfoOnshelfStore> {
 ///用户信息
 class OrderInfoUser with JsonConvert<OrderInfoUser> {
   ///用户头像
-  String headimg = '?';
+  String? headimg;
 
   ///用户电话
-  String phone = '?';
+  String? phone;
 
   ///用户昵称
-  String nickname = '?';
+  String? nickname;
 
   ///用户Id
   int? id;
@@ -281,7 +281,7 @@ class OrderInfoItems with JsonConvert<OrderInfoItems> {
 
   ///
   int? price;
-  dynamic? afterSale;
+  // dynamic afterSale;
 
   ///
   List<OrderInfoItemsCoupons>? coupons;
@@ -433,7 +433,7 @@ class OrderInfoProductStore with JsonConvert<OrderInfoProductStore> {
   String? merchantCityId;
   String? name;
   String? shortName;
-  String phone = '?';
+  String? phone;
   int? hiddenPhone;
   String? addr;
   String? bg;

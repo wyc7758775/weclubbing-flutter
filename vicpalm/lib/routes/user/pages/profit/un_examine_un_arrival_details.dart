@@ -45,12 +45,12 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
       backgroundColor: DSColors.white,
       body: DSLoader(
         request: () async {
-          if (type == "1") {
-            final info = await controller.getCustomerOrderInfo(
-                orderCode: orderCode ?? "");
-
-            orderInfo(info);
-          }
+          // if (type == "1") {
+          //   final info = await controller.getCustomerOrderInfo(
+          //       orderCode: orderCode ?? "");
+          //
+          //   orderInfo(info);
+          // }
 
           return const DSLoaderEvent.done();
         },
