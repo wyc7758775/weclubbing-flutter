@@ -31,19 +31,22 @@ abstract class OrderApis {
   /// 获取订单分页
   @GET("/order/batchOrder/memberOrders")
   Future<ApiClientResult<OrderListResponseEntity>> getOrderList(
-    //页码 pageLimit
-    @Query("pageIndex") String pageIndex,
-    //页码 pageLimit
-    @Query("pageLimit") String pageLimit, [
-    //状态 (1:未付款; 2:待使用、已发货、待发货; 3:售后 )
-    @Query("statuses") String? statuses,
-    //状态(1:未付款; 2:待使用、已发货、待发货; 5:售后 )
-    @Query("status") String? status,
-    //订单状态，status=2时，待核销：waiting;待发货：tracking，待收货：receiving
-    @Query("statusCode") String? statusCode,
-    //关键词 搜索用
-    @Query("keyword") String? keyword,
-  ]);
+      //页码 pageLimit
+      @Query("pageIndex") String pageIndex,
+      //页码 pageLimit
+      @Query("pageLimit") String pageLimit,
+      [
+      //状态 (1:未付款; 2:待使用、已发货、待发货; 3:售后 )
+      @Query("statuses") String? statuses,
+      //状态(1:未付款; 2:待使用、已发货、待发货; 5:售后 )
+      @Query("status") String? status,
+      //订单状态，status=2时，待核销：waiting;待发货：tracking，待收货：receiving
+      @Query("statusCode") String? statusCode,
+      //关键词 搜索用
+      @Query("keyword") String? keyword,
+
+      /// 是否把订单合并
+      @Query('mergeOrder') int? mergeOrder]);
 
   /// 客户取消订单
   @POST("/order/batchOrder/cancel")

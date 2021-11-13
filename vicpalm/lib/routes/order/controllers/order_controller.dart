@@ -435,6 +435,9 @@ class OrderController extends GetxController with OrderMakeService {
               as List<T>;
         } else if (orderStatus == OrderStatusType.pay) {
           result = await getAllOrderList("$index", '', '[1]') as List<T>;
+        } else if (orderStatus == OrderStatusType.after) {
+          result = await getAllOrderList("$index", '', '[4, 5]', null, null, 0)
+              as List<T>;
         }
       } else if (orderBelongToType == OrderBelongToType.business) {
         if (orderStatus == OrderStatusType.receiving) {

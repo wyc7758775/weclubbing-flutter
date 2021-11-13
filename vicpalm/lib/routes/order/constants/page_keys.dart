@@ -26,4 +26,7 @@ class OrderPageKeys {
 
   /// 商家已经完成的订单列表
   static const String orderFinish = '/orderFinish';
+
+  /// 用户售后订单列表
+  static const String orderAfter = '/orderAfter';
 }

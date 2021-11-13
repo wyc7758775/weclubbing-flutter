@@ -111,11 +111,13 @@ class UserGripController {
       case '待核销':
       case '待发货':
       case '待收获':
-      case '售后':
         Get.toNamed<dynamic>(OrderPageKeys.orderList, arguments: {
           'index': getOrderListIndex(e.toString()),
           'orderType': OrderBelongToType.user
         });
+        break;
+      case '售后':
+        Get.toNamed<dynamic>(OrderPageKeys.orderAfter);
         break;
       case '订单管理':
         Get.toNamed<dynamic>(OrderPageKeys.orderList,

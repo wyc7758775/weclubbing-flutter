@@ -172,23 +172,15 @@ mixin OrderMakeService {
   }
 
   /// 获取所有订单列表 - 旧版
-  Future<List<OrderInfoEntity>> getAllOrderList(
-    String page,
-    String keyword, [
-    String? statuses,
-    String? status,
-    String? statusCode,
-  ]) async {
+  Future<List<OrderInfoEntity>> getAllOrderList(String page, String keyword,
+      [String? statuses,
+      String? status,
+      String? statusCode,
+      int? mergeOrder]) async {
     late ApiClientResult<OrderListResponseEntity> _result;
     try {
       _result = await _orderRepository.getOrderList(
-        page,
-        '10',
-        statuses,
-        status,
-        statusCode,
-        keyword,
-      );
+          page, '10', statuses, status, statusCode, keyword, mergeOrder);
     } catch (e) {
       Logger().error(e);
     }
