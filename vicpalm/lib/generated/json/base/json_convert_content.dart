@@ -201,6 +201,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
@@ -1132,6 +1134,9 @@ class JsonConvert<T> {
         return logisticsListFromJson(data as LogisticsList, json) as T;
       case OrderDeleteEntity:
         return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityFromJson(
+            data as OrderGetTrackingEntity, json) as T;
       case OrderInfoEntity:
         return orderInfoEntityFromJson(data as OrderInfoEntity, json) as T;
       case OrderInfoStore:
@@ -2543,6 +2548,8 @@ class JsonConvert<T> {
         return logisticsListToJson(data as LogisticsList);
       case OrderDeleteEntity:
         return orderDeleteEntityToJson(data as OrderDeleteEntity);
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case OrderInfoEntity:
         return orderInfoEntityToJson(data as OrderInfoEntity);
       case OrderInfoStore:
@@ -4010,6 +4017,9 @@ class JsonConvert<T> {
     }
     if (type == (OrderDeleteEntity).toString()) {
       return OrderDeleteEntity().fromJson(json);
+    }
+    if (type == (OrderGetTrackingEntity).toString()) {
+      return OrderGetTrackingEntity().fromJson(json);
     }
     if (type == (OrderInfoEntity).toString()) {
       return OrderInfoEntity().fromJson(json);
@@ -6318,6 +6328,12 @@ class JsonConvert<T> {
     if (<OrderDeleteEntity>[] is M) {
       return data
           .map<OrderDeleteEntity>((e) => OrderDeleteEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderGetTrackingEntity>[] is M) {
+      return data
+          .map<OrderGetTrackingEntity>(
+              (e) => OrderGetTrackingEntity().fromJson(e))
           .toList() as M;
     }
     if (<OrderInfoEntity>[] is M) {

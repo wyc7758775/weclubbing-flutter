@@ -42,12 +42,15 @@ class _OrderListState extends State<OrderList>
 
   List<Widget> orderList = [];
 
+  OrderBelongToType orderType = OrderBelongToType.user;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    orderType = Get.arguments['orderType'] as OrderBelongToType;
 
-    if (Get.arguments['orderType'] == OrderBelongToType.business) {
+    if (orderType == OrderBelongToType.business) {
       titles = ['待支付', '待核销', '待发货', '待收货', '售后'];
     }
 
@@ -76,7 +79,7 @@ class _OrderListState extends State<OrderList>
   }
 
   Widget _buildActions() {
-    if (Get.arguments['orderType'] == OrderBelongToType.business) {
+    if (orderType == OrderBelongToType.business) {
       return DSTouchable(
           child: Text('已完成订单',
               style: TextStyle(
@@ -160,7 +163,6 @@ class _OrderListState extends State<OrderList>
     List<Widget> tempList = [];
     final OrderBelongToType orderType =
         Get.arguments['orderType'] as OrderBelongToType;
-    // todo：之后替换成OrderBelongToType接口
     if (orderType == OrderBelongToType.user) {
       tempList = userList;
     } else if (orderType == OrderBelongToType.business) {

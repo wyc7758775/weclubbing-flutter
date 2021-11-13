@@ -109,6 +109,7 @@ class OrderItemController extends GetxController {
    * 一、获取订单状态描述
    */
   /// @params{status: 订单状态, aftersaleStatus: 售后的状态, endPayTime: 订单截止时间, orderType：当前查看的是商家或者用户角度}
+  /// 这里写得太垃圾了， 起码也应该给一个class来规定传进来得参数
   Map<String, Object> getOrderStatusText(
       {int status = 0,
       String addressType = 'user',
@@ -158,7 +159,7 @@ class OrderItemController extends GetxController {
       String? merchantCode,
       String? storeCode,
       bool? trackingNumberExist,
-      dynamic? afterSale,
+      dynamic afterSale,
       int? isSigned,
       String typeCode = 'logistics'}) {
     return <String, dynamic>{
@@ -189,9 +190,8 @@ class OrderItemController extends GetxController {
         return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
       },
       'status5': () {
-        final Map<int, String> orderAfterStatusMap = orderAdterStateus(
-            afterSaleStatus, 'return_order',
-            dueTime: dueTime);
+        final Map<int, String> orderAfterStatusMap =
+            orderAfterStatus(afterSaleStatus, 'return_order', dueTime: dueTime);
         return {
           0: orderAfterStatusMap[0].toString(),
           1: orderAfterStatusMap[1].toString(),
@@ -201,7 +201,7 @@ class OrderItemController extends GetxController {
   }
 
   /// 订单售后判断 (get)
-  Map<int, String> orderAdterStateus(int? afterSaleStatus, String? typeCode,
+  Map<int, String> orderAfterStatus(int? afterSaleStatus, String? typeCode,
       {String orderType = 'customer',
       String addressType = 'user',
       int? dueTime}) {
@@ -241,7 +241,7 @@ class OrderItemController extends GetxController {
       String? orderType,
       int? dueTime,
       int? endTime,
-      dynamic? afterSale = true,
+      dynamic afterSale = true,
       required String typeCode,
       required String addressType,
       required String onshelfStoreCode,
@@ -814,8 +814,9 @@ class OrderItemController extends GetxController {
   List<OrderButtonInMerchant> merchantButtonStatus2OfVirtual() {
     List<OrderButtonInMerchant> tempList = [OrderButtonInMerchant.imUser];
     if (isChannel(
-        storeCode: conditionMap.storeCode,
-        merchantCode: conditionMap.merchantCode)) {
+            storeCode: conditionMap.storeCode,
+            merchantCode: conditionMap.merchantCode) &&
+        conditionMap.typeCode == 'virtual') {
       tempList.add(OrderButtonInMerchant.inputCode);
     }
     return tempList;

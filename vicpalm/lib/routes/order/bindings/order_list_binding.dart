@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/logistics_contro
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_consignment_check_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_item_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_status_controller.dart';
 
 ///
 class OrderListBinding implements Bindings {

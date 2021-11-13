@@ -9,14 +9,12 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:keframe/frame_separate_widget.dart';
-import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -114,7 +112,10 @@ class _OrderListPayState extends State<OrderListPay>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            arguments: {'code': item.code, 'callback': payGoodSListController});
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: payGoodSListController));
       },
       child: OrderItem(
           order: item,

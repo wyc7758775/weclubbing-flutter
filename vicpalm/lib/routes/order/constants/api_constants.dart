@@ -29,4 +29,7 @@ class OrderApi {
 
   /// 签收
   static const String signOrder = '/order/customerorder/signOrder';
+
+  /// 核销券码
+  static const String finishService = '/order/batchOrder/finish';
 }

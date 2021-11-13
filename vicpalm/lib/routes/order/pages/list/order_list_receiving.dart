@@ -57,10 +57,11 @@ class _OrderListReceivingState extends State<OrderListReceiving>
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-          'code': item.code,
-          'callback': receivingGoodsListController
-        });
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: receivingGoodsListController));
       },
       child: OrderItem(
           order: item,

@@ -108,3 +108,15 @@ enum OrderConsignmentPageType {
   /// 收入输入核销码
   checkQr
 }
+
+/// 订单联系人的对象
+enum OrderImTargetType {
+  /// 个人
+  user,
+
+  /// 厂家
+  store,
+
+  /// 代理k
+  agent
+}

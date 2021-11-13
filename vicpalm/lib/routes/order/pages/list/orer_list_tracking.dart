@@ -35,6 +35,11 @@ class _OrderListTrackingState extends State<OrderListTracking>
   final _orderController = Get.find<OrderController>();
 
   @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     super.build(context);
     return SizeCacheWidget(
@@ -58,10 +63,11 @@ class _OrderListTrackingState extends State<OrderListTracking>
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-          'code': item.code,
-          'callback': trackingGoodsListController
-        });
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: trackingGoodsListController));
       },
       child: OrderItem(
           order: item,

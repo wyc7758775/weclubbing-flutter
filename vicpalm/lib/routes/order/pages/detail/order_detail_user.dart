@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,11 +12,15 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 ///
 class OrderDetailUserInfo extends StatelessWidget {
   ///
-  const OrderDetailUserInfo({Key? key, required this.orderDetailEntity})
+  const OrderDetailUserInfo(
+      {Key? key, required this.orderDetailEntity, required this.orderBelongTo})
       : super(key: key);
 
   ///
   final OrderInfoEntity orderDetailEntity;
+
+  /// 当前widget属于商家还是用户
+  final OrderBelongToType orderBelongTo;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +42,8 @@ class OrderDetailUserInfo extends StatelessWidget {
 
     bool isShowUserInfo = orderDetailEntity.addressType == 'merchant' &&
             (orderDetailEntity.status ?? 0) > 1 ||
-        currentTypeCode == 'VirtualProduct';
+        currentTypeCode == 'VirtualProduct' ||
+        orderBelongTo == OrderBelongToType.business;
 
     if (!isShowUserInfo) {
       return const SizedBox();

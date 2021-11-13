@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/string_value.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
@@ -17,10 +18,11 @@ import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'order_item_controller.dart';
+import 'order_status_controller.dart';
 
 /// 控制器
 class OrderController extends GetxController with OrderMakeService {
@@ -377,13 +379,26 @@ class OrderController extends GetxController with OrderMakeService {
     return {'merchantName': merchantName, 'phone': phone};
   }
 
+  /// 获取商家视角的用户数据
+  Map<String, String> getLinkManInUser(OrderInfoEntity order) {
+    String merchantName = order.user?.nickname ?? '异常';
+    String phone = order.user?.phone ?? '***********';
+    if (order.addressType == 'merchant' &&
+        order.items![0].typeCode == 'logistics') {
+      merchantName = order.linkman ?? '';
+      phone = order.phone ?? '';
+    }
+
+    return {'merchantName': merchantName, 'phone': phone};
+  }
+
   /// 搜索列表
   void getSearchListByKeywork() {
     searchListController.refresh();
   }
 
   /// 获取订单列表数据 - 只有在搜索的地方用到这个了
-  /// todo: 统一调用下面的getOrderList
+  /// todo: 统一调用下面的getList
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index) async {
     try {
@@ -557,7 +572,7 @@ class OrderController extends GetxController with OrderMakeService {
         onConfirm: () async {
           final loadingFn = DSToast.show(type: DSToastType.loading);
           try {
-            await signOrder(orderCode: '');
+            await signOrder(orderCode: order.code ?? '');
           } catch (error, stackTrace) {
             Logger().debug(
               'signOrder',
@@ -571,8 +586,24 @@ class OrderController extends GetxController with OrderMakeService {
         });
   }
 
-  /// 跳转IM
-  void routeChat(OrderInfoEntity order, String type) {
-    Get.toNamed<dynamic>(IMPageKeys.imChat);
+  /// 跳转IM 买家 - 商家 - 厂家
+  void routeChat(OrderInfoEntity order, OrderImTargetType type) {
+    String? id;
+    if (type == OrderImTargetType.user) {
+      id = order.user?.id.toString() ?? '';
+    } else if (type == OrderImTargetType.agent) {
+      id = order.onshelfStore?.userId.toString() ?? '';
+    } else if (type == OrderImTargetType.store) {
+      id = order.store?.userId.toString() ?? '';
+    }
+    if (id != null) {
+      Get.toNamed<void>(
+        IMPageKeys.imChatDetail,
+        arguments: IMChatDetailPageProps(
+          id: id,
+          type: EMConversationType.Chat,
+        ),
+      );
+    }
   }
 }

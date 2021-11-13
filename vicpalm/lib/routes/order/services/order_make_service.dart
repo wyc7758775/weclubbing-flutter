@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
@@ -321,9 +322,9 @@ mixin OrderMakeService {
   }
 
   /// 查询物流单号是否正常
-  Future<dynamic> getHasTrack({required String num}) async {
+  Future<OrderGetTrackingEntity?> getHasTrack({required String num}) async {
     try {
-      final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
+      final result = await ApiClient().getResult<OrderGetTrackingEntity>(
           path: OrderApi.hasTrack,
           query: <String, String>{"num": num},
           showLoading: true);
@@ -337,11 +338,11 @@ mixin OrderMakeService {
   }
 
   /// 物流单号和订单进行绑定 - 发货
-  Future<dynamic> submitTrackNumber(
+  Future<OrderGetTrackingEntity?> submitTrackNumber(
       {required String orderCodes, required String trackingNumber}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
-          path: OrderApi.hasTrack,
+      final result = await ApiClient().getResult<OrderGetTrackingEntity>(
+          path: OrderApi.submitTrackNumber,
           query: <String, String>{
             "orderCodes": orderCodes,
             'trackingNumber': trackingNumber
@@ -356,10 +357,10 @@ mixin OrderMakeService {
     }
   }
 
-  /// 签收
-  Future<dynamic> signOrder({required String orderCode}) async {
+  /// 签收 🐶
+  Future<OrderDeleteEntity?> signOrder({required String orderCode}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
+      final result = await ApiClient().postResult<OrderDeleteEntity>(
           path: OrderApi.signOrder,
           query: <String, String>{
             "orderCode": orderCode,
@@ -375,12 +376,13 @@ mixin OrderMakeService {
   }
 
   /// 核销
-  /// @code：核销码 @mergeOrder:不懂是啥，是否是合并订单？0 否 1 是?
-  Future<dynamic> checkQrOrder({required int code}) async {
+  /// @orderCodes：核销码 @mergeOrder:不懂是啥，是否是合并订单？0 否 1 是?
+  Future<OrderGetTrackingEntity?> checkQrOrder(
+      {required String orderCodes}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
-          path: OrderApi.signOrder,
-          query: <String, int>{"code": code, "mergeOrder": 0},
+      final result = await ApiClient().postResult<OrderGetTrackingEntity>(
+          path: OrderApi.finishService,
+          query: <String, String>{"orderCodes": orderCodes},
           showLoading: true);
 
       if (result.data != null) {
