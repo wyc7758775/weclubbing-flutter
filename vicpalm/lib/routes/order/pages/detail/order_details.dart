@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -111,8 +110,9 @@ class OrderDetails extends GetView<dynamic> {
                     _buildVirtualCode(), // 虚拟串号
                     _buildOrderUser(),
                     OrderDetailProduct(
-                        orderDetailEntity:
-                            _orderController.orderInfoEntity), // 商品信息
+                      orderDetailEntity: _orderController.orderInfoEntity,
+                      orderBelongTo: _props.orderBelongType,
+                    ), // 商品信息
                     OrderDetailMemo(
                         orderDetailEntity:
                             _orderController.orderInfoEntity), // 备注

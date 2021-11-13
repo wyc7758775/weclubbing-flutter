@@ -25,7 +25,10 @@ enum OrderStatusType {
   receiving,
 
   /// 售后
-  after
+  after,
+
+  /// 已经完成的订单
+  finish
 }
 
 /// 用户订单的按钮编号

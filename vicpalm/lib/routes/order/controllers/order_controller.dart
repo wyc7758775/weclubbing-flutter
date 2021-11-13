@@ -166,19 +166,20 @@ class OrderController extends GetxController with OrderMakeService {
    *  订单信息
    */
 
-  /// 1.获取商家信息: 商家名字和商家图片
-  Map<String, String> getMerchantInfo() {
-    Map<String, String> merchantIcons = {
-      'merchant': _orderInfoEntity.value.user?.headimg ?? '',
-      'customer': _orderInfoEntity.value.onshelfStore?.bgUrls![0] ?? ''
+  /// 1.获取商家信息: 商家名字和商家图片 - 用户名字或者商家信息
+  Map<String, String> getMerchantInfo(OrderBelongToType orderBelongTo) {
+    Map<OrderBelongToType, String> merchantIcons = {
+      OrderBelongToType.business: _orderInfoEntity.value.user?.headimg ?? '',
+      OrderBelongToType.user:
+          _orderInfoEntity.value.onshelfStore?.bgUrls![0] ?? ''
     };
-    Map<String, String> merchantNames = {
-      'merchant': _orderInfoEntity.value.user?.nickname ?? '',
-      'customer': _orderInfoEntity.value.onshelfStore?.name ?? ''
+    Map<OrderBelongToType, String> merchantNames = {
+      OrderBelongToType.business: _orderInfoEntity.value.user?.nickname ?? '',
+      OrderBelongToType.user: _orderInfoEntity.value.onshelfStore?.name ?? ''
     };
     return {
-      'merchantIcon': merchantIcons[_currentOrderType.value]!,
-      'merchantName': merchantNames[_currentOrderType.value]!
+      'merchantIcon': merchantIcons[orderBelongTo] as String,
+      'merchantName': merchantNames[orderBelongTo] as String
     };
   }
 
@@ -429,12 +430,12 @@ class OrderController extends GetxController with OrderMakeService {
     List<T>? result;
     try {
       if (orderBelongToType == OrderBelongToType.user) {
-        // String statuses = '[1]';
-        // String? status;
-        // String? statusCode;
-        // result =
-        //     await getAllOrderList("$index", '', statuses, status, statusCode)
-        //         as List<T>;
+        if (orderStatus == OrderStatusType.all) {
+          result = await getAllOrderList("$index", keyword, '[1, 2, 3, 4, 5]')
+              as List<T>;
+        } else if (orderStatus == OrderStatusType.pay) {
+          result = await getAllOrderList("$index", '', '[1]') as List<T>;
+        }
       } else if (orderBelongToType == OrderBelongToType.business) {
         if (orderStatus == OrderStatusType.receiving) {
           result = await getOrderListByMerchant(
@@ -449,6 +450,21 @@ class OrderController extends GetxController with OrderMakeService {
         } else if (orderStatus == OrderStatusType.after) {
           result = await getOrderListByMerchant(
             statuses: json.encode([4, 5]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        } else if (orderStatus == OrderStatusType.all) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([1, 2, 3, 4, 5]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        } else if (orderStatus == OrderStatusType.pay) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([1]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        } else if (orderStatus == OrderStatusType.finish) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([3]),
             pageIndex: index.toString(),
           ) as List<T>;
         }

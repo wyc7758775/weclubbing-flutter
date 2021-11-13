@@ -6,6 +6,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/list/order_search.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_finish.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -81,6 +83,12 @@ class _OrderListState extends State<OrderList>
   Widget _buildActions() {
     if (orderType == OrderBelongToType.business) {
       return DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(OrderPageKeys.orderFinish,
+                arguments: OrderFinisProps(
+                    orderBelongTo:
+                        Get.arguments['orderType'] as OrderBelongToType));
+          },
           child: Text('已完成订单',
               style: TextStyle(
                   color: DSColors.black,
@@ -101,10 +109,10 @@ class _OrderListState extends State<OrderList>
   Widget _buildSearch() {
     return DSTouchable(
         onPress: () {
-          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList, arguments: {
-            'index': 0,
-            'orderType': Get.arguments['orderType'] as OrderBelongToType
-          });
+          Get.toNamed<dynamic>(OrderPageKeys.orderSearchList,
+              arguments: OrderSearchProps(
+                  orderBelongTo:
+                      Get.arguments['orderType'] as OrderBelongToType));
         },
         child: DSSearchTheme(
             data: DSSearchThemeData(padding: 20),

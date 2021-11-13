@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
@@ -19,7 +20,8 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 /// 订单详情 - 商品详情
 class OrderDetailProduct extends StatelessWidget {
   ///
-  OrderDetailProduct({Key? key, required this.orderDetailEntity})
+  OrderDetailProduct(
+      {Key? key, required this.orderDetailEntity, required this.orderBelongTo})
       : super(key: key);
 
   ///
@@ -27,6 +29,9 @@ class OrderDetailProduct extends StatelessWidget {
 
   ///
   final _orderController = Get.find<OrderController>();
+
+  ///
+  final OrderBelongToType orderBelongTo;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +55,8 @@ class OrderDetailProduct extends StatelessWidget {
 
   /// 商家管理
   Widget _buildMerchantInfo() {
-    Map<String, String> merchantInfo = _orderController.getMerchantInfo();
+    Map<String, String> merchantInfo =
+        _orderController.getMerchantInfo(orderBelongTo);
     return SizedBox(
       height: 50,
       child: Row(
