@@ -51,6 +51,13 @@ class _ShoppingCartState extends State<ShoppingCart> {
       TextStyle(fontSize: 18, color: DSColors.color_FF6300);
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    _shoppingCartController.price = 0;
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PageWidget(
       backgroundColor: DSColors.black26,
@@ -134,7 +141,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
         return Column(
           children: [
             Container(
-              margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+              margin: const EdgeInsets.fromLTRB(15, 12, 15, 4),
               decoration: BoxDecoration(
                   color: DSColors.white,
                   borderRadius: BorderRadius.circular(10.0)),
@@ -317,18 +324,21 @@ class _ShoppingCartState extends State<ShoppingCart> {
     if (_shoppingCartController.status == '编辑') {
       return Row(
         children: [
-          Text(
-            '合计：',
-            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
-          ),
-          Obx(
-            () => DSText(
-              data:
-                  '¥ ${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
-              style: TextStyle(
-                color: DSColors.blue,
+          Text('合计：', style: context.t14.fw600),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '¥',
+                style: context.t14.color_2e6dff(context),
+                textAlign: TextAlign.end,
               ),
-            ),
+              Obx(
+                () => Text(
+                    '${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
+                    style: context.t18.color_2e6dff(context)),
+              ),
+            ],
           ),
           const SizedBox(width: 5),
           DSButton(
@@ -503,12 +513,21 @@ class _ShoppingCartState extends State<ShoppingCart> {
                           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const SizedBox(width: 10),
-                            Text('¥',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: DSColors.color_FF6300)),
-                            Text(price.toString(), style: _priceText),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Column(
+                                  children: [
+                                    Text('¥',
+                                        textAlign: TextAlign.center,
+                                        style:
+                                            context.t12.color_ff6300(context)),
+                                    const SizedBox(height: 2),
+                                  ],
+                                ),
+                                Text(price.toString(), style: _priceText),
+                              ],
+                            ),
                             const Expanded(child: SizedBox()),
                             DSStepper(
                               disable: _shoppingCartController.cartList[index]
