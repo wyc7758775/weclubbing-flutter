@@ -73,12 +73,17 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
           return DSPopoverActions(
             children: <Widget>[
               DSPopoverAction(
-                icon: Icons.add,
+                // icon: .add,
+                text: '成为合伙人',
+                onPress: () => _homeTabController.jumpApplyCard(),
+              ),
+              DSPopoverAction(
+                // icon: Icons.add,
                 text: '申请名片',
                 onPress: () => _homeTabController.jumpApplyCard(),
               ),
               DSPopoverAction(
-                icon: Icons.qr_code_scanner,
+                // icon: Icons.qr_code_scanner,
                 text: '扫一扫',
                 onPress: () => _homeTabController.jumpScan(),
               ),

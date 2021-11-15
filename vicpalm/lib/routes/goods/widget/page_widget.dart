@@ -194,6 +194,6 @@ class PageWidget extends StatelessWidget {
     } else {
       Navigator.pop(mContext!);
     }
-    return false;
+    return true;
   }
 }

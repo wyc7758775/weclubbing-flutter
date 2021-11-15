@@ -119,7 +119,8 @@ class _HomeTabPageState extends State<HomeTabPage>
       titleSpacing: 0,
       title: DSTouchable(
         onPress: () {
-          Get.to<dynamic>(Search());
+          // Get.to<dynamic>(Search());
+          Get.toNamed<dynamic>(HomePageKeys.search);
         },
         child: SizedBox(
           height: 44,

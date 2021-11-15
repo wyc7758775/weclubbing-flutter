@@ -121,6 +121,7 @@ flutter:
     - assets/images/
     - assets/images/emoji/
     - assets/images/card/
+    - assets/images/card/tempCard/
     - assets/images/e_sign/
     - assets/images/ground/
     - assets/images/home/
