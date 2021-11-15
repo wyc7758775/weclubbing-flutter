@@ -109,7 +109,16 @@ class BankCardController extends GetxController with ProfitService {
     // }
 
     final result = await delBandCard(bankCard.id ?? "");
-    return result;
+    if (result == null) {
+      DSToast.show(text: "数据返回错误，请联系管理员");
+      return false;
+    }
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+    } else {
+      DSToast.show(text: result.message ?? "操作失败");
+    }
+    return result.result;
   }
 
   /// 编辑银行卡
@@ -120,93 +129,55 @@ class BankCardController extends GetxController with ProfitService {
       required String phone,
       required String name,
       bool isDefault = false}) async {
-    /*
-    late ApiClientResult<bool> result;
-    if (cardId == null) {
-      /// 添加
-      result = await addBankCard(
-          name: name,
-          idCard: idNo,
-          bankCard: cardNo,
-          phone: phone,
-          isDefault: isDefault ? 1 : 0);
-    } else {
-      /// 编辑
-      result = await addBankCard(
-          id: cardId,
-          name: name,
-          idCard: idNo,
-          bankCard: cardNo,
-          phone: phone,
-          isDefault: isDefault ? 1 : 0);
-    }
+    final result = await addBankCard(
+        id: cardId,
+        name: name,
+        idCard: idNo,
+        bankCard: cardNo,
+        phone: phone,
+        isDefault: isDefault ? 1 : 0);
 
-    if (result.result) {
-      DSToast.show(text: "操作成功");
-      return true;
-    } else {
-      DSToast.show(text: result.message);
+    if (result == null) {
+      DSToast.show(text: "数据返回错误，请联系管理员");
       return false;
     }
-
-     */
-
-    late bool result;
-    if (cardId == null) {
-      /// 添加
-      result = await addBankCard(
-          name: name,
-          idCard: idNo,
-          bankCard: cardNo,
-          phone: phone,
-          isDefault: isDefault ? 1 : 0);
-    } else {
-      /// 编辑
-      result = await addBankCard(
-          id: cardId,
-          name: name,
-          idCard: idNo,
-          bankCard: cardNo,
-          phone: phone,
-          isDefault: isDefault ? 1 : 0);
-    }
-
-    if (result) {
+    if (result.result) {
       DSToast.show(text: "操作成功");
+    } else {
+      DSToast.show(text: result.message ?? "操作失败");
     }
-    return result;
+    return result.result;
   }
 
   /// 编辑对公银行卡
   Future<bool> editMerchantBankCard({
     required String merchantName,
     required String bankCard,
+    required String bankName,
     required String phone,
     required String bankCode,
+    bool isDefault = false,
     String? id,
   }) async {
-    late bool result;
-    if (id == null) {
-      /// 添加
-      result = await addMerchantBankCardService(
-          merchantName: merchantName,
-          bankCard: bankCard,
-          phone: phone,
-          bankCode: bankCode);
-    } else {
-      /// 编辑
-      result = await addMerchantBankCardService(
-          merchantName: merchantName,
-          bankCard: bankCard,
-          phone: phone,
-          bankCode: bankCode,
-          id: id);
-    }
+    final result = await addMerchantBankCardService(
+        merchantName: merchantName,
+        bankCard: bankCard,
+        bankName: bankName,
+        phone: phone,
+        bankCode: bankCode,
+        isDefault: isDefault ? 1 : 0,
+        id: id);
 
-    if (result) {
-      DSToast.show(text: "操作成功");
+    if (result == null) {
+      DSToast.show(text: "数据返回错误，请联系管理员");
+      return false;
     }
-    return result;
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+    } else {
+      DSToast.show(text: result.message ?? "操作失败");
+    }
+    return result.result;
   }
 
   /// 判断是否有密码

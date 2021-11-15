@@ -713,6 +713,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   /// 是否含有头部
   bool get hasHeader => widget.header != null;
 
+  /// 是否含有空视图
+  bool get hasEmpty => _listController.itemCount == 0;
+
   /// 是否含有尾部
   bool get hasFooter => widget.footer != null;
 
@@ -720,6 +723,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   int _getItemCount() {
     int _count = _listController.itemCount;
     if (hasHeader) _count += 1;
+    if (hasEmpty) _count += 1;
     if (hasFooter) _count += 1;
     return _count;
   }
@@ -845,8 +849,10 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       firstRefresh: widget.firstRefresh,
       topBouncing: widget.topBouncing,
       bottomBouncing: widget.bottomBouncing,
-      onRefresh: widget.refreshable ? _refresh : null, // () async {},
-      onLoad: widget.loadable ? _load : null, // () async {},
+      onRefresh: widget.refreshable ? _refresh : null,
+      // () async {},
+      onLoad: widget.loadable ? _load : null,
+      // () async {},
       builder: (_) =>
           _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
     );
@@ -861,6 +867,26 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
 
   /// 自定义列表渲染
   Widget _listBuilder() {
+    final _itemCount = _getItemCount();
+
+    /// 空数据
+    if (hasEmpty) {
+      return CustomScrollView(
+        slivers: [
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: List<Widget>.generate(
+                _itemCount,
+                (index) => _itemBuilder(context, index),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+
     final _listDelegate = DSListDelegate(
       closeToTrailing: widget.closeToTrailing,
       lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,
@@ -888,7 +914,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
           listDelegate: _listDelegate,
-          itemCount: _getItemCount(),
+          itemCount: _itemCount,
           itemBuilder: _itemBuilder,
         );
         break;
@@ -916,7 +942,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           clipBehavior: widget.clipBehavior,
           listDelegate: _listDelegate,
           gridDelegate: gridDelegate,
-          itemCount: _getItemCount(),
+          itemCount: _itemCount,
           itemBuilder: _itemBuilder,
         );
         break;
@@ -948,7 +974,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
           gridDelegate: gridDelegate,
-          itemCount: _getItemCount(),
+          itemCount: _itemCount,
           itemBuilder: _itemBuilder,
         );
         break;
@@ -960,6 +986,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   Widget _itemBuilder(BuildContext context, int listIndex) {
+    final _itemCount = _getItemCount();
     int index = listIndex;
     // 头部
     if (hasHeader) {
@@ -968,8 +995,17 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       }
       index -= 1;
     }
+    if (hasEmpty) {
+      if (index == 0) {
+        return widget.emptyWidget ??
+            DSLoaderWidget.empty(onReload: () {
+              _listController.callRefresh();
+            });
+      }
+      index -= 1;
+    }
     // 尾部
-    if (hasFooter && _getItemCount() == listIndex + 1) {
+    if (hasFooter && _itemCount == listIndex + 1) {
       return widget.footer!;
     }
 
@@ -982,9 +1018,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       _load();
     }
 
-    const _emptyWidget = SizedBox.shrink();
-    if (index > _getItemCount()) {
-      return _emptyWidget;
+    const _empty = SizedBox.shrink();
+    if (index > _itemCount) {
+      return _empty;
     }
     final item = _listController.dataAt(index);
     if (item == null) {

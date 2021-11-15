@@ -26,6 +26,7 @@ class ThemeController extends GetxController {
   final _themeData = ThemeData(
           brightness: Brightness.light,
           primaryColor: Colors.blue,
+          platform: TargetPlatform.iOS,
           visualDensity: VisualDensity.adaptivePlatformDensity)
       .obs;
 

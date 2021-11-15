@@ -1,19 +1,39 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/bindings/home_search_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_search_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
-class Search extends GetView<dynamic> {
-  final _searchController = Get.put(SearchController());
+export 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/home/bindings/home_search_binding.dart';
+
+@GetXRouteGetPage(
+  name: HomePageKeys.search,
+  binding: HomeSearchBinding,
+)
+class Search extends StatefulWidget {
+  @override
+  State<Search> createState() => _SearchState();
+}
+
+class _SearchState extends State<Search> {
+  final _homeSearchController = Get.find<HomeSearchController>();
+
+  @override
+  void initState() {
+    super.initState();
+    _homeSearchController.getHistoryLists();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,10 +76,10 @@ class Search extends GetView<dynamic> {
       child: Obx(() {
         return DSSearch(
           placeholder: "请输入搜索关键字...",
-          value: _searchController.keyword.value,
+          value: _homeSearchController.keyword,
           showClear: true,
           onChange: (value) {
-            _searchController.keyword(value);
+            _homeSearchController.keyword = value;
           },
           ahead: [
             DSTouchable(
@@ -73,7 +93,7 @@ class Search extends GetView<dynamic> {
                     children: [
                       Flexible(
                         child: Text(
-                          _searchController.city,
+                          _homeSearchController.city,
                           style: TextStyle(color: DSColors.black3),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -94,17 +114,18 @@ class Search extends GetView<dynamic> {
             Obx(() {
               return DSTouchable(
                   onPress: () {
-                    if (_searchController.keyword.value.isEmpty) {
+                    if (_homeSearchController.keyword.isEmpty) {
                       Get.back<dynamic>();
                     } else {
-                      _searchController.search();
+                      _homeSearchController.search();
+                      Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
                     }
                   },
                   child: SizedBox(
                     width: 50,
                     child: Center(
                       child: Text(
-                        _searchController.keyword.value.isEmpty ? "取消" : "搜索",
+                        _homeSearchController.keyword.isEmpty ? "取消" : "搜索",
                         style: TextStyle(color: DSColors.black9),
                       ),
                     ),
@@ -139,7 +160,7 @@ class Search extends GetView<dynamic> {
               ),
               DSTouchable(
                 onPress: () {
-                  _searchController.clearHistory();
+                  _homeSearchController.clearHistory();
                 },
                 child: Row(
                   children: [
@@ -173,16 +194,19 @@ class Search extends GetView<dynamic> {
                 return Wrap(
                   spacing: 20,
                   runSpacing: 25,
-                  children:
-                      _searchController.historyList.asMap().keys.map((index) {
+                  children: _homeSearchController.historyList
+                      .asMap()
+                      .keys
+                      .map((index) {
                     return DSTag(
                       click: () {
-                        _searchController
-                            .keyword(_searchController.historyList[index]);
-                        _searchController.search();
+                        _homeSearchController.keyword =
+                            _homeSearchController.historyList[index];
+                        _homeSearchController.search();
+                        Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
                       },
                       isFold: false,
-                      title: _searchController.historyList[index],
+                      title: _homeSearchController.historyList[index],
                     );
                   }).toList(),
                 );
@@ -209,50 +233,38 @@ class Search extends GetView<dynamic> {
         ),
         Container(
           padding: const EdgeInsets.symmetric(vertical: 24),
-          child: Wrap(
-            spacing: 20,
-            runSpacing: 25,
-            children: [],
+          child: DSTagTheme(
+            data: DSTagThemeData(
+                borderRadius: 5,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                color: DSColors.color_EE,
+                titleStyle: TextStyle(fontSize: 14, color: DSColors.black9)),
+            child: Obx(() {
+              return Wrap(
+                spacing: 20,
+                runSpacing: 25,
+                children: _homeSearchController.hotSearchList
+                    .asMap()
+                    .keys
+                    .map((index) {
+                  return DSTag(
+                    click: () {
+                      _homeSearchController.keyword =
+                          _homeSearchController.hotSearchList[index].keyword ??
+                              "";
+                      _homeSearchController.search();
+                      Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
+                    },
+                    isFold: false,
+                    title: _homeSearchController.hotSearchList[index].keyword ??
+                        "",
+                  );
+                }).toList(),
+              );
+            }),
           ),
         )
       ],
     );
   }
-
-  /*
-  final themeController = Get.put(ThemeController());
-  Widget getTemp() {
-    return Column(
-      children: [
-        ListTile(
-          title: Text("暗黑模式"),
-          leading: Theme.of(Get.context!).brightness == Brightness.light
-              ? Icon(Icons.access_alarms_sharp)
-              : Icon(Icons.airplanemode_active),
-          trailing: Obx(() {
-            return CupertinoSwitch(
-              activeColor: DSColors.primaryColor,
-              value: themeController.isDark,
-              onChanged: (bool value) {
-                themeController.switchTheme(isDark: value);
-              },
-            );
-          }),
-        ),
-        InkWell(
-          onTap: () {
-            MaterialColor color =
-                Colors.primaries[Random().nextInt(Colors.primaries.length - 1)];
-            themeController.primaryColor = color;
-          },
-          child: Container(
-            width: 100,
-            height: 100,
-            color: DSColors.primaryColor,
-          ),
-        )
-      ],
-    );
-  }
-  */
 }

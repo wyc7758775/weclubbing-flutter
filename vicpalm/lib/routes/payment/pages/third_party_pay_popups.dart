@@ -104,13 +104,7 @@ class _ThirdPartyPayPopupsState extends State<ThirdPartyPayPopups> {
         },
         child: Container(
           height: 45,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: DSColors.color_E5,
-              ),
-            ),
-          ),
+          color: Colors.transparent,
           child: Row(
             children: [
               Text(

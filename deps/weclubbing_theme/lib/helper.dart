@@ -1,3 +1,5 @@
+// ignore_for_file: non_constant_identifier_names
+
 part of 'weclubbing_theme.dart';
 
 /// context 扩展
@@ -206,7 +208,49 @@ extension WBThemeNumExtension on num {
 /// context 扩展
 extension WBThemeTextStyleExtension on TextStyle {
   /// 字体粗细
-  TextStyle setFW(FontWeight fw) => copyWith(fontWeight: fw);
+  TextStyle setFW(FontWeight fw) {
+    String _fontFamily = 'HarmonyOS_Sans_SC_Regular';
+    switch (fw) {
+      case FontWeight.w100:
+      case FontWeight.w200:
+        _fontFamily = 'HarmonyOS_Sans_SC_Thin';
+        break;
+      case FontWeight.w300:
+        _fontFamily = 'HarmonyOS_Sans_SC_Light';
+        break;
+      case FontWeight.w400:
+        _fontFamily = 'HarmonyOS_Sans_SC_Regular';
+        break;
+      case FontWeight.w500:
+        _fontFamily = 'HarmonyOS_Sans_SC_Medium';
+        break;
+      case FontWeight.w600:
+        _fontFamily = 'HarmonyOS_Sans_SC_Bold';
+        break;
+      case FontWeight.w700:
+      case FontWeight.w800:
+      case FontWeight.w900:
+        _fontFamily = 'HarmonyOS_Sans_SC_Black';
+        break;
+      default:
+        break;
+    }
+    return merge(
+      TextStyle(
+        fontFamily: _fontFamily,
+        package: 'weclubbing_theme',
+      ),
+    ).copyWith(fontWeight: fw);
+  }
+
+  /// 字体粗细 100
+  TextStyle get fw100 => setFW(FontWeight.w100);
+
+  /// 字体粗细 200
+  TextStyle get fw200 => setFW(FontWeight.w200);
+
+  /// 字体粗细 300
+  TextStyle get fw300 => setFW(FontWeight.w300);
 
   /// 字体粗细 400
   TextStyle get fw400 => setFW(FontWeight.w400);
@@ -216,6 +260,36 @@ extension WBThemeTextStyleExtension on TextStyle {
 
   /// 字体粗细 600
   TextStyle get fw600 => setFW(FontWeight.w600);
+
+  /// 字体粗细 700
+  TextStyle get fw700 => setFW(FontWeight.w700);
+
+  /// 字体粗细 800
+  TextStyle get fw800 => setFW(FontWeight.w800);
+
+  /// 字体粗细 900
+  TextStyle get fw900 => setFW(FontWeight.w900);
+
+  /// 纤细体
+  TextStyle get thin => fw200;
+
+  /// 细体
+  TextStyle get light => fw300;
+
+  /// 常规体
+  TextStyle get regular => fw400;
+
+  /// 常规体
+  TextStyle get normal => fw400;
+
+  /// 中粗体
+  TextStyle get medium => fw500;
+
+  /// 粗体
+  TextStyle get bold => fw600;
+
+  /// 极粗体
+  TextStyle get black => fw700;
 
   /// 颜色
   TextStyle setColor(Color color) => copyWith(color: color);
