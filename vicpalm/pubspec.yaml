@@ -125,6 +125,7 @@ flutter:
     - assets/images/
     - assets/images/emoji/
     - assets/images/card/
+    - assets/images/card/tempCard/
     - assets/images/e_sign/
     - assets/images/ground/
     - assets/images/home/
@@ -144,6 +145,7 @@ flutter:
     - assets/images/im/
     - assets/images/setting/
     - assets/images/membercard/
+    - assets/images/live/
   fonts:
     - family: Iconfont
       fonts:

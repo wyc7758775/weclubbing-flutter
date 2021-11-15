@@ -261,9 +261,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     SliverToBoxAdapter(
                       child: DSTouchable(
                           onPress: () {
-                            // ShareUtil().initFluWx().then((value) {
-                            //   ShareUtil().share();
-                            // });
+                            ShareUtil().initFluWx().then((value) {
+                              ShareUtil().share();
+                            });
                           },
                           child: getGoodsMessage()),
                     ),
@@ -474,27 +474,40 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       arguments: {"item": freightInfo.value},
                     );
                   },
-                  child: Row(
+                  child: Column(
                     children: [
-                      Text(
-                        "发货",
-                        style: TextStyle(
-                          color: DSColors.black6,
-                          fontSize: 14,
-                        ),
+                      Row(
+                        children: [
+                          Text(
+                            "发货",
+                            style: TextStyle(
+                              color: DSColors.black6,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            freightInfo.value.sourceAreaName ?? "",
+                            style: TextStyle(color: DSColors.black),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(child: Container()),
+                          Icon(
+                            Icons.keyboard_arrow_right,
+                            size: 15,
+                            color: DSColors.black6,
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 12),
-                      Text(
-                        freightInfo.value.sourceAreaName ?? "",
-                        style: TextStyle(color: DSColors.black),
-                      ),
-                      const SizedBox(width: 12),
+                      if (postage.isNotEmpty) const SizedBox(height: 8),
                       if (postage.isNotEmpty)
                         Row(
                           children: [
-                            Text("发至",
-                                style: TextStyle(
-                                    color: DSColors.black3, fontSize: 14)),
+                            Flexible(
+                              child: Text("发至",
+                                  style: TextStyle(
+                                      color: DSColors.black3, fontSize: 14)),
+                            ),
                             const SizedBox(width: 10),
                             Text(
                                 "${_addressController.customerAddress.provinceName} ${_addressController.customerAddress.provinceName == _addressController.customerAddress.cityName ? _addressController.customerAddress.areaName : _addressController.customerAddress.cityName}",
@@ -502,20 +515,16 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                                     color: DSColors.black3, fontSize: 14)),
                             const SizedBox(width: 10),
                             Text(
-                              (double.parse(postage.value)) == 0
-                                  ? "免运费"
-                                  : "${postage.value}元",
+                              logistic.value
+                                  ? (double.parse(postage.value)) == 0
+                                      ? "免运费"
+                                      : "${postage.value}元"
+                                  : "无法配送",
                               style: TextStyle(
                                   color: DSColors.black3, fontSize: 14),
                             )
                           ],
                         ),
-                      Expanded(child: Container()),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        size: 15,
-                        color: DSColors.black6,
-                      ),
                     ],
                   ),
                 )

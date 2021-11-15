@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
@@ -43,34 +44,18 @@ class _MyCartPageState extends State<MyCartPage>
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration.zero, () {
-      _loadData(isRefresh: true);
-    });
-  }
-
-  Future<bool> _refresh() async {
-    await _loadData(isRefresh: true);
-    return true;
-  }
-
-  Future<void> _loadData({bool isRefresh = false}) async {
-    if (isRefresh) {
-      _myCardController.pageIndex = 1;
-    } else {
-      _myCardController.pageIndex++;
-    }
-    await _myCardController.getMyCards();
   }
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
     return Container(
-      height: 105,
-      margin: const EdgeInsets.only(
-        left: 16,
-        right: 16,
-        top: 12,
+      // height: 105,
+      margin: EdgeInsets.only(
+        left: DSCommonStyles.spacingMd,
+        right: DSCommonStyles.spacingMd,
+        top: DSCommonStyles.spacingSm,
       ),
+      padding: EdgeInsets.all(DSCommonStyles.spacingSm),
       decoration: BoxDecoration(
         color: Colors.white,
         // color: Colors.orange,
@@ -187,7 +172,7 @@ class _MyCartPageState extends State<MyCartPage>
                 _myCardController.currentFilterIndex,
                 value!,
               );
-              _loadData(isRefresh: true);
+              _myCardController.getMyCardDsListController.refresh();
               if (cancels != null) {
                 cancels!();
               }
@@ -229,7 +214,7 @@ class _MyCartPageState extends State<MyCartPage>
                 _myCardController.currentFilterIndex,
                 value!,
               );
-              _loadData(isRefresh: true);
+              _myCardController.getMyCardDsListController.refresh();
               if (cancels != null) {
                 cancels!();
               }
@@ -267,7 +252,6 @@ class _MyCartPageState extends State<MyCartPage>
             child: DSTouchable(
               onPress: () {
                 _myCardController.handleReset();
-                _myCardController.handleRefreshList();
               },
               child: Container(
                 alignment: Alignment.center,
@@ -281,8 +265,7 @@ class _MyCartPageState extends State<MyCartPage>
               onPress: () {
                 if (cancels != null) {
                   cancels!();
-                  _myCardController.handleRefreshList();
-                  _loadData(isRefresh: true);
+                  _myCardController.getMyCardDsListController.refresh();
                 }
               },
               child: Container(
@@ -460,34 +443,48 @@ class _MyCartPageState extends State<MyCartPage>
               ),
             ),
             Expanded(
-              child: Obx(() {
-                return EasyRefresh(
-                  /// 下拉刷新
-                  onRefresh: _refresh,
-
-                  /// 上拉加载
-                  onLoad: _loadData,
-
-                  /// 控制器
-                  controller: _myCardController.easyRefreshController,
-                  child: ListView.builder(
-                    itemCount: _myCardController.cardDataList.length + 1,
-                    itemBuilder: (BuildContext context, int index) {
-                      if (index == 0) {
-                        return _myCardController.cardLiveList.isEmpty
-                            ? Container()
-                            : _getLiveBroadcastList();
-                      } else {
-                        final item = _myCardController.cardDataList[index - 1];
-                        return _itemBuilder(item);
-                      }
-                      // final item = _myCardController.cardDataList[index];
-                      // return _itemBuilder(item, index);
-                    },
-                  ),
-                );
-              }),
+              child: DSList<CardInfoResponseData>.list(
+                listController: _myCardController.getMyCardDsListController,
+                requestNetworkData: _myCardController.getMyCardNew,
+                header: Obx(() {
+                  return _myCardController.cardLiveList.isEmpty
+                      ? Container()
+                      : _getLiveBroadcastList();
+                }),
+                itemBuilder: (CardInfoResponseData item, int index) {
+                  return _itemBuilder(item);
+                },
+              ),
             ),
+            // Expanded(
+            //   child: Obx(() {
+            //     return EasyRefresh(
+            //       /// 下拉刷新
+            //       onRefresh: _refresh,
+            //
+            //       /// 上拉加载
+            //       onLoad: _loadData,
+            //
+            //       /// 控制器
+            //       controller: _myCardController.easyRefreshController,
+            //       child: ListView.builder(
+            //         itemCount: _myCardController.cardDataList.length + 1,
+            //         itemBuilder: (BuildContext context, int index) {
+            //           if (index == 0) {
+            //             return _myCardController.cardLiveList.isEmpty
+            //                 ? Container()
+            //                 : _getLiveBroadcastList();
+            //           } else {
+            //             final item = _myCardController.cardDataList[index - 1];
+            //             return _itemBuilder(item);
+            //           }
+            //           // final item = _myCardController.cardDataList[index];
+            //           // return _itemBuilder(item, index);
+            //         },
+            //       ),
+            //     );
+            //   }),
+            // ),
             // const SizedBox(
             //   height: 100,
             // ),

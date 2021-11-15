@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_history_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
@@ -8,6 +9,43 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_ra
 /// create by 韦斌 on 2021/11/8 16:58
 /// 说明: 首页搜索列表数据层
 mixin HomeSearchService {
+  /// 获取搜索关键字
+  ///
+  /// * 参数
+  ///
+  /// * [skip] 类型: [int], 选填, 从第X条开始
+  /// * [limit] 类型: [String], 选填, X条/页
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  ///
+  Future<List<GetHistoryResponseData>?> getHistoryList({
+    String? skip,
+    String? limit,
+    bool? showLoading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<List<GetHistoryResponseData>>(
+        path: HomeApiKeys.getHistoryUrl,
+        showLoading: showLoading ?? false,
+        query: <String, dynamic>{
+          'skip': skip,
+          'limit': limit,
+        },
+      );
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getHistory',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
   /// 获取企业列表
   ///
   /// * 参数

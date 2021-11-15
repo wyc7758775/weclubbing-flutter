@@ -39,7 +39,13 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
   final _homeSearchController = Get.find<HomeSearchController>();
 
   /// 搜索框控制器
-  final _searchController = Get.put(SearchController());
+  // final _searchController = Get.put(SearchController());
+
+  @override
+  void initState() {
+    super.initState();
+    _homeSearchController.getMerchantLists();
+  }
 
   Widget search() {
     return DSSearchTheme(
@@ -52,15 +58,15 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
       ),
       child: DSSearch(
         placeholder: "请输入搜索关键字...",
-        value: _searchController.keyword.value,
+        value: _homeSearchController.keyword,
         // showClear: true,
         onChange: (value) {
-          _searchController.keyword(value);
+          _homeSearchController.keyword = value;
         },
         ahead: [
           DSTouchable(
             onPress: () {
-              _searchController.keyword("");
+              _homeSearchController.keyword = "";
               Get.back<dynamic>();
             },
             child: Icon(
@@ -73,6 +79,7 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         actions: [
           DSTouchable(
             onPress: () {
+              _homeSearchController.search();
               _homeSearchController.newsController.refresh();
               _homeSearchController.goodsController.refresh();
               _homeSearchController.getMerchantLists();
@@ -240,7 +247,7 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
     );
   }
 
-  /// 商家界面
+  /// 商品界面
   Widget goodsView() {
     return Container(
       width: MediaQuery.of(context).size.width,
@@ -351,5 +358,10 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

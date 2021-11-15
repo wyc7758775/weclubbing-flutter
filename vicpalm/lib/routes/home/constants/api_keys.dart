@@ -17,6 +17,10 @@ class HomeApiKeys {
   /// 直播间列表
   static const String getChatroomList = '/im/chatroom/merchant/list';
 
+  /// create by 韦斌 on 2021/11/9 21:03
+  /// 说明: 热门搜索关键字
+  static const String getHistoryUrl = "/remote/searchHistory/hotList";
+
   /// create by 韦斌 on 2021/11/8 17:00
   /// 说明: 商家列表
   static const String getMerchantListUrl = "/remote/merchant/list";

@@ -67,6 +67,5 @@ class SearchController extends GetxController {
   /// 搜索
   void search() {
     addHistory();
-    Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
   }
 }

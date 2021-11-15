@@ -70,6 +70,14 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
       ]
     },
     {"title": "售后退款"},
+    {
+      "title": "红包",
+      "children": [
+        {"title": "全部"},
+        {"title": "收到的红包"},
+        {"title": "给TA的红包"}
+      ]
+    }
   ];
 
   /// 起始日期

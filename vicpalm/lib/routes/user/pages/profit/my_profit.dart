@@ -30,6 +30,9 @@ class MyProfit extends StatefulWidget {
 class _MyProfitState extends State<MyProfit> {
   final controller = Get.find<ProfitController>();
 
+  final temp = false.obs;
+  final opacity = 1.0.obs;
+
   /// 刷新
   Future<bool> refresh() async {
     await Future.wait([
