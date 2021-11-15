@@ -11,6 +11,7 @@ class DSLoaderWidget extends StatelessWidget {
     this.reloadText,
     this.textStyle,
     this.reloadTextStyle,
+    this.padding,
     this.onReload,
     this.builder,
   }) : super(key: key);
@@ -23,6 +24,7 @@ class DSLoaderWidget extends StatelessWidget {
     String? reloadText,
     this.textStyle,
     this.reloadTextStyle,
+    this.padding,
     this.onReload,
   })  : loading = false,
         asset = asset ?? 'assets/images/loader_offline.png',
@@ -41,6 +43,7 @@ class DSLoaderWidget extends StatelessWidget {
         reloadText = null,
         textStyle = null,
         reloadTextStyle = null,
+        padding = null,
         onReload = null,
         super(key: key);
 
@@ -52,6 +55,7 @@ class DSLoaderWidget extends StatelessWidget {
     String? reloadText,
     this.textStyle,
     this.reloadTextStyle,
+    this.padding,
     this.onReload,
   })  : loading = false,
         asset = asset ?? 'assets/images/loader_empty.png',
@@ -68,6 +72,7 @@ class DSLoaderWidget extends StatelessWidget {
     String? reloadText,
     this.textStyle,
     this.reloadTextStyle,
+    this.padding,
     this.onReload,
   })  : loading = false,
         asset = asset ?? 'assets/images/loader_error.png',
@@ -93,6 +98,9 @@ class DSLoaderWidget extends StatelessWidget {
 
   /// 重新加载文字样式
   final TextStyle? reloadTextStyle;
+
+  /// 内边距
+  final EdgeInsetsGeometry? padding;
 
   /// 重新加载回调
   final VoidCallback? onReload;
@@ -126,6 +134,7 @@ class DSLoaderWidget extends StatelessWidget {
     return DefaultTextStyle(
       style: _textStyle,
       child: Container(
+        padding: padding ?? EdgeInsets.symmetric(vertical: 50),
         color: Colors.transparent,
         alignment: Alignment.center,
         child: _widget ??
@@ -144,7 +153,7 @@ class DSLoaderWidget extends StatelessWidget {
                 const SizedBox(height: 10),
                 if (reloadText != null)
                   GestureDetector(
-                    onTap: onReload,
+                    onTap: () => _reload(context),
                     child: Text(reloadText!, style: _reloadTextStyle),
                   )
               ],
@@ -154,4 +163,13 @@ class DSLoaderWidget extends StatelessWidget {
   }
 
   Widget get _loading => const DSLoading(size: 24);
+
+  /// 刷新
+  void _reload(BuildContext context) {
+    if (onReload != null) {
+      onReload!();
+      return;
+    }
+    DSLoader.of(context).state._reset();
+  }
 }

@@ -25,7 +25,6 @@ class LiveGoodsView extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Get.toNamed<void>(LivePageKeys.livePlay);
-
         item.isPrivate == 1
             ? showDialog<dynamic>(
                 context: Get.context!,
@@ -85,7 +84,12 @@ class LiveGoodsView extends StatelessWidget {
                                         if (passWord == item.password) {
                                           Get.back<dynamic>();
                                           Get.toNamed<void>(
-                                              LivePageKeys.livePlay);
+                                              LivePageKeys.livePlay,
+                                              parameters: {
+                                                "id":
+                                                    item.chatroomId.toString(),
+                                                "url": item.recordingUrl ?? ""
+                                              });
                                         } else {
                                           DSToast.show(text: '密码错误');
                                         }
@@ -98,7 +102,10 @@ class LiveGoodsView extends StatelessWidget {
                         ),
                       ));
                 })
-            : Get.toNamed<void>(LivePageKeys.livePlay);
+            : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+                "id": item.chatroomId ?? "",
+                "url": item.recordingUrl ?? ""
+              });
       },
       child: ClipRRect(
         borderRadius: const BorderRadius.all(Radius.circular(8)),

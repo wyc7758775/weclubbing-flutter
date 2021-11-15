@@ -103,6 +103,9 @@ class _SubmitOrderState extends State<SubmitOrder> {
   /// 优惠券
   final discounts = <GoodsCouponsEntity>[].obs;
 
+  ///会员code
+  final couponCodes = <String>[].obs;
+
   /// vip 优惠券
   final vipDiscount = GoodsVipCounponsResponseEntityEntity().obs;
 
@@ -115,7 +118,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
     specMap(Get.arguments["specMap"] as Map<String, Map<String, dynamic>>);
     setChooseSpec();
     _goodsCode = goodsInfo.value.code ?? '';
-    getCoupons([]);
+    getCoupons();
     if (goodsInfo.value.product?.typeCode != null) {
       switch (goodsInfo.value.product?.typeCode) {
         case "service":
@@ -194,6 +197,10 @@ class _SubmitOrderState extends State<SubmitOrder> {
     }
 
     buyNum.listen((value) {
+      ///更新优惠券
+      getCoupons();
+
+      ///更新物流费
       final String provinceCode =
           _addressController.customerChooseAddress.provinceCode ?? "";
       _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
@@ -428,17 +435,6 @@ class _SubmitOrderState extends State<SubmitOrder> {
                       max: stock.toDouble(),
                       change: (value) {
                         buyNum(int.parse(value));
-
-                        final String provinceCode = _addressController
-                                .customerChooseAddress.provinceCode ??
-                            "";
-                        _goodsController.calculationPostage(
-                            provinceCode,
-                            chooseSpec,
-                            postage,
-                            logistic,
-                            buyNum.value,
-                            postageModel.value);
                       },
                     ),
                   ),
@@ -649,7 +645,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                   final code = v.code as String;
                                   final list = <String>[];
                                   list.add(code);
-                                  getCoupons(list);
+                                  couponCodes(list);
+                                  getCoupons();
                                 }
                               });
                             },
@@ -689,7 +686,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                                   final code = v.code as String;
                                   final list = <String>[];
                                   list.add(code);
-                                  getCoupons(list);
+                                  couponCodes(list);
+                                  getCoupons();
                                 }
                               });
                             },
@@ -923,7 +921,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
   }
 
   ///获取优惠券，普通优惠券和vip前后关联，先后关系
-  void getCoupons(List<String> couponCodes) {
+  void getCoupons() {
     Future.delayed(Duration.zero, () async {
       discounts(await _submitController.getCoupons(chooseSpec));
       final String provinceCode =

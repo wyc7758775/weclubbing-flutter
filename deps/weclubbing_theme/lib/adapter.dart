@@ -1,7 +1,7 @@
 part of 'weclubbing_theme.dart';
 
 /// 屏幕适配类
-class WBAdapter {
+class WBAdapter with Diagnosticable {
   /// 默认
   static const _defalutDesign = WBDesign();
 
@@ -43,18 +43,16 @@ class WBAdapter {
   Orientation _orientation = Orientation.portrait;
 
   /// 文字缩放系数
-  double _textScaleFactor = ui.window.textScaleFactor;
+  double _textScaleFactor = window.textScaleFactor;
 
   /// 屏幕像素比例
-  double _screenDevicePixelRatio = ui.window.devicePixelRatio;
+  double _screenDevicePixelRatio = window.devicePixelRatio;
 
   /// 屏幕宽度
-  double _screenWidth =
-      ui.window.physicalSize.width / ui.window.devicePixelRatio;
+  double _screenWidth = window.physicalSize.width / window.devicePixelRatio;
 
   /// 屏幕高度
-  double _screenHeight =
-      ui.window.physicalSize.height / ui.window.devicePixelRatio;
+  double _screenHeight = window.physicalSize.height / window.devicePixelRatio;
 
   /// 配置
   static WBAdapter init(
@@ -67,9 +65,9 @@ class WBAdapter {
       ..design = design ?? const WBDesign()
       .._orientation = orientation
       .._textScaleFactor = _query.textScaleFactor
-      .._screenDevicePixelRatio = _query.devicePixelRatio
-      .._screenWidth = _query.size.width
-      .._screenHeight = _query.size.height;
+      .._screenDevicePixelRatio = window.devicePixelRatio
+      .._screenWidth = window.physicalSize.width / window.devicePixelRatio
+      .._screenHeight = window.physicalSize.height / window.devicePixelRatio;
     return _instance!;
   }
 
@@ -92,16 +90,16 @@ class WBAdapter {
   double get screenHeight => _screenHeight;
 
   ///
-  Size get _adaptSize => ui.window.physicalSize / ui.window.devicePixelRatio;
+  Size get _adaptSize => window.physicalSize / window.devicePixelRatio;
 
   /// 获取适配设备像素密度
   double get adaptScreenDevicePixelRatio {
     if (_adaptSize.height > _adaptSize.width) {
       // 竖屏
-      return ui.window.physicalSize.width / design.width;
+      return window.physicalSize.width / design.width;
     }
     // 横屏
-    return ui.window.physicalSize.height / design.width;
+    return window.physicalSize.height / design.width;
   }
 
   /// 获取适配尺寸 [Size]
@@ -110,11 +108,11 @@ class WBAdapter {
     if (_adaptSize.height > _adaptSize.width) {
       // 竖屏
       return Size(design.width,
-          ui.window.physicalSize.height / adaptScreenDevicePixelRatio);
+          window.physicalSize.height / adaptScreenDevicePixelRatio);
     }
     // 横屏
-    return Size(ui.window.physicalSize.width / adaptScreenDevicePixelRatio,
-        design.width);
+    return Size(
+        window.physicalSize.width / adaptScreenDevicePixelRatio, design.width);
   }
 
   /// 设备宽度(pt/dp)
@@ -129,23 +127,97 @@ class WBAdapter {
 
   /// 字体大小按像素比例适配
   double adaptFontSize(num value) {
-    double _factor = 1.0;
-    // 设计、设备、适配像素密度任二相等不做适配
+    double _value = value * 1.0;
+    // 像素密度，设计=适配/设备=适配，不做适配
+    // 3=3=3
+    // 3>2=2
     if (design.devicePixelRatio == adaptScreenDevicePixelRatio ||
-        design.devicePixelRatio == _screenDevicePixelRatio ||
         adaptScreenDevicePixelRatio == _screenDevicePixelRatio) {
-      return value * _factor;
+      return _value;
     }
-    final _min = min(adaptScreenDevicePixelRatio, _screenDevicePixelRatio);
-    final _max = max(adaptScreenDevicePixelRatio, _screenDevicePixelRatio);
-    // 若像素密度（设计 > 设备，缩小，否则放大）
-    if (design.devicePixelRatio > _screenDevicePixelRatio) {
-      // 缩小
-      _factor = _min / _max;
-    } else {
-      // 放大
-      _factor = _max / _min;
+    // 像素密度，设计=设备，x+设备-适配
+    if (design.devicePixelRatio == _screenDevicePixelRatio) {
+      // 3=3>2.88
+      if (adaptScreenDevicePixelRatio < _screenDevicePixelRatio) {
+        _value = _value + adaptScreenDevicePixelRatio / _screenDevicePixelRatio;
+      }
+      // 3=3>3.424
+      else {
+        _value = _value - _screenDevicePixelRatio / adaptScreenDevicePixelRatio;
+      }
     }
-    return (value * _factor * 10).truncateToDouble() / 10;
+    // 像素密度，适配>设计>设备
+    if (adaptScreenDevicePixelRatio > design.devicePixelRatio &&
+        design.devicePixelRatio > _screenDevicePixelRatio) {
+      // 5.867>3>2.625
+      // 4.32>3>2
+      if (adaptScreenDevicePixelRatio / _screenDevicePixelRatio > 1.5) {
+        _value = _value * design.devicePixelRatio / adaptScreenDevicePixelRatio;
+      }
+      // 3.06>3>2.625
+      else {
+        _value = _value * adaptScreenDevicePixelRatio / design.devicePixelRatio;
+      }
+    }
+    // 像素密度，适配>设备>设计
+    // 3.84>3.5>3
+    if (adaptScreenDevicePixelRatio > _screenDevicePixelRatio &&
+        _screenDevicePixelRatio > design.devicePixelRatio) {
+      _value = _value * adaptScreenDevicePixelRatio / _screenDevicePixelRatio;
+    }
+    // 像素密度，适配<设计<设备
+    // 2.88<3<3.375
+    if (adaptScreenDevicePixelRatio < design.devicePixelRatio &&
+        design.devicePixelRatio < _screenDevicePixelRatio) {
+      _value = _value * design.devicePixelRatio / adaptScreenDevicePixelRatio;
+    }
+    // 像素密度，适配<设备<设计
+    // 1.28<1.5<3.0
+    if (adaptScreenDevicePixelRatio < _screenDevicePixelRatio &&
+        _screenDevicePixelRatio < design.devicePixelRatio) {
+      _value = _value * _screenDevicePixelRatio / adaptScreenDevicePixelRatio;
+    }
+    // 像素密度，设计>适配>设备
+    // 3.0>2.88>2.75
+    if (design.devicePixelRatio > adaptScreenDevicePixelRatio &&
+        adaptScreenDevicePixelRatio > _screenDevicePixelRatio) {
+      _value = _value * design.devicePixelRatio / _screenDevicePixelRatio;
+    }
+    // 像素密度，设备>适配>设计
+    if (_screenDevicePixelRatio > adaptScreenDevicePixelRatio &&
+        adaptScreenDevicePixelRatio > design.devicePixelRatio) {
+      _value = _value * adaptScreenDevicePixelRatio / design.devicePixelRatio;
+    }
+    return _toDoubleAsFixed2(_value);
+  }
+
+  double _toDoubleAsFixed2(num value) {
+    return (value * 1000).round() / 1000;
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other.runtimeType != runtimeType) {
+      return false;
+    }
+    return other is WBAdapter &&
+        design == other.design &&
+        textScaleFactor == other.textScaleFactor &&
+        screenDevicePixelRatio == other.screenDevicePixelRatio &&
+        adaptScreenDevicePixelRatio == other.adaptScreenDevicePixelRatio;
+  }
+
+  @override
+  int get hashCode {
+    final List<Object?> values = <Object?>[
+      design,
+      textScaleFactor,
+      screenDevicePixelRatio,
+      adaptScreenDevicePixelRatio,
+    ];
+    return hashList(values);
   }
 }
