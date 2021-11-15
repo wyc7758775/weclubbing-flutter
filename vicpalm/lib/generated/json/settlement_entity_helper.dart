@@ -66,6 +66,16 @@ settlementEntityFromJson(SettlementEntity data, Map<String, dynamic> json) {
 				? int.tryParse(json['merchant_pending'])
 				: json['merchant_pending'].toInt();
 	}
+	if (json['merchant_withdraw'] != null) {
+		data.merchantWithdraw = json['merchant_withdraw'] is String
+				? int.tryParse(json['merchant_withdraw'])
+				: json['merchant_withdraw'].toInt();
+	}
+	if (json['merchant_incomeWait'] != null) {
+		data.merchantIncomeWait = json['merchant_incomeWait'] is String
+				? int.tryParse(json['merchant_incomeWait'])
+				: json['merchant_incomeWait'].toInt();
+	}
 	return data;
 }
 
@@ -84,5 +94,7 @@ Map<String, dynamic> settlementEntityToJson(SettlementEntity entity) {
 	data['OutstandingOrdersIncome'] = entity.outstandingOrdersIncome;
 	data['incomeWait'] = entity.incomeWait;
 	data['merchant_pending'] = entity.merchantPending;
+	data['merchant_withdraw'] = entity.merchantWithdraw;
+	data['merchant_incomeWait'] = entity.merchantIncomeWait;
 	return data;
 }

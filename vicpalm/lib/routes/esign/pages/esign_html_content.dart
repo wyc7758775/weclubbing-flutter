@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -15,9 +14,9 @@ export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 ///第三方签约页面
 class EsignHtmlContent extends StatelessWidget {
   /// 协议数据
-  late String signUrl;
+  late final String signUrl;
 
-  ///
+  /// 构造函数
   EsignHtmlContent({Key? key}) : super(key: key) {
     final dynamic signUrlParams = Get.arguments['signUrl'];
     signUrl = signUrlParams as String;

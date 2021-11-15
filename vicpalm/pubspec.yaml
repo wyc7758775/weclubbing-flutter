@@ -135,6 +135,7 @@ flutter:
     - assets/images/merchant/
     - assets/images/user/
     - assets/images/user/promote/
+    - assets/images/user/user_tab_page/
     - assets/
     - assets/json/
     - assets/images/im/
