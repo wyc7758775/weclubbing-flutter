@@ -607,7 +607,8 @@ class OrderItemController extends GetxController {
       required int damagePrice,
       required String onshelfStoreCode,
       required String storeCode,
-      required String merchantCode}) {
+      required String merchantCode,
+      dynamic afterSale}) {
     conditionMap = OrderButtonsEntity(
         status,
         typeCode,
@@ -618,7 +619,8 @@ class OrderItemController extends GetxController {
         damagePrice,
         onshelfStoreCode,
         storeCode,
-        merchantCode);
+        merchantCode,
+        afterSale);
 
     /// 用户默认的按钮
     List<T> target = []; // 目标数组
@@ -710,7 +712,17 @@ class OrderItemController extends GetxController {
 
   /// status5: sale after
   List<OrderButtonInUser> userButtonByStatus5() {
-    return [OrderButtonInUser.evidence, OrderButtonInUser.imMerchant];
+    dynamic afterSale = conditionMap.afterSale;
+    if (afterSale != null) {
+      if ((afterSale.status == 2 || afterSale.status == 4) &&
+          afterSale.typeCode == 'return_order') {
+        if (conditionMap.typeCode == "logistics" &&
+            conditionMap.addressType == "user") {
+          return [OrderButtonInUser.evidence, OrderButtonInUser.imMerchant];
+        }
+      }
+    }
+    return [OrderButtonInUser.imMerchant];
   }
 
   /// 根据条件返回商家订单的按钮

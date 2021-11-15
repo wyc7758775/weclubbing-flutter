@@ -123,3 +123,15 @@ enum OrderImTargetType {
   /// 代理k
   agent
 }
+
+/// 订单详情中商品旁白的按钮
+enum OrderDetailProductButton {
+  ///
+  none,
+
+  /// 发起售后
+  after,
+
+  /// 取消售后申请
+  cancle,
+}

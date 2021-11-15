@@ -32,4 +32,7 @@ class OrderApi {
 
   /// 核销券码
   static const String finishService = '/order/batchOrder/finish';
+
+  /// 用户发起售后
+  static const String complainOrder = '/order/customerorder/complain';
 }

@@ -225,15 +225,16 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取使用券
   String getVipCoupons() {
     int tempVipCoupons = 0;
-    for (var element in _orderInfoEntity.value.items!) {
-      if (element.coupons!.isNotEmpty) {
-        for (var coupon in element.coupons!) {
-          if (coupon.typeCode == 'vip_pay') {
-            tempVipCoupons += coupon.value ?? 0;
+    _orderInfoEntity.value.items?.forEach((orderItem) {
+      if (orderItem.coupons != null && orderItem.coupons!.isNotEmpty) {
+        for (int i = 0; i < orderItem.coupons!.length; i++) {
+          if (orderItem.coupons != null &&
+              orderItem.coupons![i].typeCode == 'vip_pay') {
+            tempVipCoupons += orderItem.coupons![i].value ?? 0;
           }
         }
       }
-    }
+    });
     return Util.getPriceInFen2yuan(tempVipCoupons.toString());
   }
 
@@ -329,6 +330,63 @@ class OrderController extends GetxController with OrderMakeService {
       isShow = true;
     }
     return isShow;
+  }
+
+  /// 获取订单详情item中的action button
+  OrderDetailProductButton getDetailProductButton(OrderInfoEntity order,
+      OrderInfoItems orderItem, OrderBelongToType orderBelongTo) {
+    OrderDetailProductButton tempButton = OrderDetailProductButton.none;
+
+    if (orderBelongTo == OrderBelongToType.business) return tempButton;
+
+    int status = order.status ?? 0;
+    int returnAble = orderItem.returnAble ?? 0;
+    dynamic afterSale;
+    if (orderItem.afterSale != null) {
+      afterSale = orderItem.afterSale;
+    }
+    print('售后的数据列表：${orderItem.afterSale}');
+
+    if (status == 2) {
+      tempButton = isShowAfterButton(returnAble, afterSale);
+    } else if (status == 5) {
+      tempButton = isShowCancelAfterButton(afterSale);
+    }
+    return tempButton;
+  }
+
+  /// 是否显示售后按钮
+  OrderDetailProductButton isShowAfterButton(
+      int returnAble, dynamic afterSale) {
+    bool isAfterStatus = true;
+    dynamic afterStatus = afterSale?.status ?? 0;
+    if (afterSale != null ||
+        afterStatus == 1 ||
+        afterStatus == 2 ||
+        afterStatus == 4 ||
+        afterStatus == 5) {
+      isAfterStatus = false;
+    }
+
+    if (isAfterStatus && returnAble == 1) {
+      return OrderDetailProductButton.after;
+    }
+
+    return OrderDetailProductButton.none;
+  }
+
+  /// 是否显示取消售后
+  OrderDetailProductButton isShowCancelAfterButton(dynamic afterSale) {
+    if (afterSale != null) {
+      bool isAfterStatus = afterSale.status == 1 ||
+          afterSale.status == 2 ||
+          afterSale.status == 3 ||
+          afterSale.status == 4;
+      if (isAfterStatus) {
+        return OrderDetailProductButton.cancle;
+      }
+    }
+    return OrderDetailProductButton.none;
   }
 
   /// 获取串号
@@ -438,6 +496,12 @@ class OrderController extends GetxController with OrderMakeService {
         } else if (orderStatus == OrderStatusType.after) {
           result = await getAllOrderList("$index", '', '[4, 5]', null, null, 0)
               as List<T>;
+        } else if (orderStatus == OrderStatusType.tracking) {
+          result = await getAllOrderList("$index", '', null, '2', 'tracking')
+              as List<T>;
+        } else if (orderStatus == OrderStatusType.receiving) {
+          result = await getAllOrderList("$index", '', null, '2', 'receiving')
+              as List<T>;
         }
       } else if (orderBelongToType == OrderBelongToType.business) {
         if (orderStatus == OrderStatusType.receiving) {
@@ -472,7 +536,6 @@ class OrderController extends GetxController with OrderMakeService {
           ) as List<T>;
         }
       }
-      // return DSListRequestNetworkResult<T>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
         'getOrderList',

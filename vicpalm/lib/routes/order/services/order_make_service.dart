@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_action_after_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -375,6 +376,38 @@ mixin OrderMakeService {
       final result = await ApiClient().postResult<OrderGetTrackingEntity>(
           path: OrderApi.finishService,
           query: <String, String>{"orderCodes": orderCodes},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 投诉订单
+  /// @orderCode: 订单号
+  /// @typeCode: 投诉类型，return_order/refund_order 申请退货退款/申请仅退款
+  /// @title：选择的理由
+  /// @description: 描述
+  /// @url
+  Future<OrderActionAfterEntity?> complainOrder(
+      {required String orderCode,
+      required String typeCode,
+      required String title,
+      String? description,
+      String? url}) async {
+    try {
+      final result = await ApiClient().postResult<OrderActionAfterEntity>(
+          path: OrderApi.complainOrder,
+          query: <String, String>{
+            "orderCode": orderCode,
+            "typeCode": typeCode,
+            "title": title,
+            "description": description ?? '',
+            "url": url ?? ''
+          },
           showLoading: true);
 
       if (result.data != null) {

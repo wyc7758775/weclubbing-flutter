@@ -43,7 +43,7 @@ class _OrderListReceivingState extends State<OrderListReceiving>
         vertical: DSCommonStyles.spacingSm,
       ),
       requestNetworkData: (int index) async => _orderController.getList(
-          index, OrderBelongToType.business, OrderStatusType.receiving),
+          index, widget.orderBelongToType, OrderStatusType.receiving),
       firstRefresh: true,
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,

@@ -223,21 +223,20 @@ class OrderAction extends StatelessWidget {
           text: '联系厂家'),
     };
     final OrderInfoItems orderItems = order.items![0];
-    List<T> target = _orderItemController.getUserButtons<T>(
-      orderBelongTo,
-      status: order.status ?? 0,
-      typeCode: orderItems.typeCode ?? '',
-      addressType: order.addressType ?? '',
-      isSigned: order.isSigned ?? 0,
-      trackingNumberExist: order.trackingNumberExist!,
-      returnAble: orderItems.returnAble ?? 0,
-      damagePrice: orderItems.damagePrice ?? 0,
-      onshelfStoreCode: order.onshelfStoreCode ?? '',
-      storeCode: order.storeCode ?? '',
-      merchantCode: _userController.userInfo.merchantCode ??
-          order.storeCode ??
-          '', // 暂时用这个code,应该是要用代理权限那个界面传过来的code
-    );
+    List<T> target = _orderItemController.getUserButtons<T>(orderBelongTo,
+        status: order.status ?? 0,
+        typeCode: orderItems.typeCode ?? '',
+        addressType: order.addressType ?? '',
+        isSigned: order.isSigned ?? 0,
+        trackingNumberExist: order.trackingNumberExist!,
+        returnAble: orderItems.returnAble ?? 0,
+        damagePrice: orderItems.damagePrice ?? 0,
+        onshelfStoreCode: order.onshelfStoreCode ?? '',
+        storeCode: order.storeCode ?? '',
+        merchantCode: _userController.userInfo.merchantCode ??
+            order.storeCode ??
+            '', // 暂时用这个code,应该是要用代理权限那个界面传过来的code
+        afterSale: orderItems.afterSale);
     List<Widget> tempList = []; // 占位符
     if (orderBelongTo == OrderBelongToType.user) {
       final extraButtons = [

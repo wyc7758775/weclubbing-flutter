@@ -52,7 +52,7 @@ class _OrderListTrackingState extends State<OrderListTracking>
             frameRendering: true,
             frameRenderingPlaceholderBuilder: _placeholderBuilder,
             requestNetworkData: (int index) async => _orderController.getList(
-                index, OrderBelongToType.business, OrderStatusType.tracking),
+                index, widget.orderBelongToType, OrderStatusType.tracking),
             itemBuilder: _itemBuilder));
   }
 

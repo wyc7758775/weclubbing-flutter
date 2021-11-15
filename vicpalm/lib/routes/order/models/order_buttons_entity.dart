@@ -30,17 +30,20 @@ class OrderButtonsEntity {
   ///
   String merchantCode;
 
+  /// 售后
+  dynamic afterSale;
+
   ///
-  OrderButtonsEntity([
-    this.status = 0,
-    this.typeCode = 'logistice',
-    this.addressType = 'user',
-    this.isSigned = 0,
-    this.trackingNumberExist = false,
-    this.returnAble = 0,
-    this.damagePrice = 0,
-    this.onshelfStoreCode = '',
-    this.storeCode = '',
-    this.merchantCode = '',
-  ]);
+  OrderButtonsEntity(
+      [this.status = 0,
+      this.typeCode = 'logistice',
+      this.addressType = 'user',
+      this.isSigned = 0,
+      this.trackingNumberExist = false,
+      this.returnAble = 0,
+      this.damagePrice = 0,
+      this.onshelfStoreCode = '',
+      this.storeCode = '',
+      this.merchantCode = '',
+      this.afterSale]);
 }

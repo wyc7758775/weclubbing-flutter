@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_status_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_adress.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_after.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_express.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_memo.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_order_message.dart';
@@ -109,6 +110,7 @@ class OrderDetails extends GetView<dynamic> {
                     _buildCouponCode(), // 消费券码
                     _buildVirtualCode(), // 虚拟串号
                     _buildOrderUser(),
+                    _buildAfter(),
                     OrderDetailProduct(
                       orderDetailEntity: _orderController.orderInfoEntity,
                       orderBelongTo: _props.orderBelongType,
@@ -322,6 +324,13 @@ class OrderDetails extends GetView<dynamic> {
         style: TextStyle(fontSize: 12, color: DSColors.white),
       );
     }
+  }
+
+  /// 售后相关
+  Widget _buildAfter() {
+    return OrderDetailAfter(
+        orderBelongTo: _props.orderBelongType,
+        orderDetailEntity: _orderController.orderInfoEntity);
   }
 
   /// 订单状态

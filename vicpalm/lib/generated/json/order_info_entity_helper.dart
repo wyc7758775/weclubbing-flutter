@@ -61,12 +61,14 @@ orderInfoEntityFromJson(OrderInfoEntity data, Map<String, dynamic> json) {
     data.customerOrderMemo = json['customerOrderMemo'].toString();
   }
   if (json['lng'] != null) {
-    data.lng =
-        json['lng'] is String ? int.tryParse(json['lng']) : json['lng'].toInt();
+    data.lng = json['lng'] is String
+        ? double.tryParse(json['lng'])
+        : json['lng'].toDouble();
   }
   if (json['lat'] != null) {
-    data.lat =
-        json['lat'] is String ? int.tryParse(json['lat']) : json['lat'].toInt();
+    data.lat = json['lat'] is String
+        ? double.tryParse(json['lat'])
+        : json['lat'].toDouble();
   }
   if (json['dueTime'] != null) {
     data.dueTime = json['dueTime'] is String
@@ -77,6 +79,9 @@ orderInfoEntityFromJson(OrderInfoEntity data, Map<String, dynamic> json) {
     data.beginTime = json['beginTime'] is String
         ? int.tryParse(json['beginTime'])
         : json['beginTime'].toInt();
+  }
+  if (json['carriageBatchCode'] != null) {
+    data.carriageBatchCode = json['carriageBatchCode'];
   }
   if (json['trackingNumberExist'] != null) {
     data.trackingNumberExist = json['trackingNumberExist'];
@@ -90,6 +95,9 @@ orderInfoEntityFromJson(OrderInfoEntity data, Map<String, dynamic> json) {
     data.createdTime = json['createdTime'] is String
         ? int.tryParse(json['createdTime'])
         : json['createdTime'].toInt();
+  }
+  if (json['modifiedTime'] != null) {
+    data.modifiedTime = json['modifiedTime'];
   }
   if (json['payMode'] != null) {
     data.payMode = json['payMode'].toString();
@@ -147,11 +155,17 @@ orderInfoEntityFromJson(OrderInfoEntity data, Map<String, dynamic> json) {
         ? int.tryParse(json['payPrice'])
         : json['payPrice'].toInt();
   }
+  if (json['refUserCode'] != null) {
+    data.refUserCode = json['refUserCode'];
+  }
   if (json['productCode'] != null) {
     data.productCode = json['productCode'].toString();
   }
   if (json['product'] != null) {
     data.product = OrderInfoProduct().fromJson(json['product']);
+  }
+  if (json['activityInfo'] != null) {
+    data.activityInfo = json['activityInfo'];
   }
   if (json['isSignedEnum'] != null) {
     data.isSignedEnum = json['isSignedEnum'].toString();
@@ -182,9 +196,11 @@ Map<String, dynamic> orderInfoEntityToJson(OrderInfoEntity entity) {
   data['lat'] = entity.lat;
   data['dueTime'] = entity.dueTime;
   data['beginTime'] = entity.beginTime;
+  data['carriageBatchCode'] = entity.carriageBatchCode;
   data['trackingNumberExist'] = entity.trackingNumberExist;
   data['endPayTime'] = entity.endPayTime;
   data['createdTime'] = entity.createdTime;
+  data['modifiedTime'] = entity.modifiedTime;
   data['payMode'] = entity.payMode;
   data['startDeliveryTime'] = entity.startDeliveryTime;
   data['endDeliveryTime'] = entity.endDeliveryTime;
@@ -197,8 +213,10 @@ Map<String, dynamic> orderInfoEntityToJson(OrderInfoEntity entity) {
   data['eventLng'] = entity.eventLng;
   data['eventLat'] = entity.eventLat;
   data['payPrice'] = entity.payPrice;
+  data['refUserCode'] = entity.refUserCode;
   data['productCode'] = entity.productCode;
   data['product'] = entity.product?.toJson();
+  data['activityInfo'] = entity.activityInfo;
   data['isSignedEnum'] = entity.isSignedEnum;
   return data;
 }
@@ -227,6 +245,9 @@ orderInfoStoreFromJson(OrderInfoStore data, Map<String, dynamic> json) {
   if (json['name'] != null) {
     data.name = json['name'].toString();
   }
+  if (json['storeMerchantType'] != null) {
+    data.storeMerchantType = json['storeMerchantType'].toString();
+  }
   if (json['id'] != null) {
     data.id =
         json['id'] is String ? int.tryParse(json['id']) : json['id'].toInt();
@@ -252,6 +273,7 @@ Map<String, dynamic> orderInfoStoreToJson(OrderInfoStore entity) {
   data['storePhone'] = entity.storePhone;
   data['storeLat'] = entity.storeLat;
   data['name'] = entity.name;
+  data['storeMerchantType'] = entity.storeMerchantType;
   data['id'] = entity.id;
   data['userId'] = entity.userId;
   data['storeLng'] = entity.storeLng;
@@ -262,6 +284,9 @@ orderInfoOnshelfStoreFromJson(
     OrderInfoOnshelfStore data, Map<String, dynamic> json) {
   if (json['code'] != null) {
     data.code = json['code'].toString();
+  }
+  if (json['headimg'] != null) {
+    data.headimg = json['headimg'].toString();
   }
   if (json['phone'] != null) {
     data.phone = json['phone'].toString();
@@ -289,6 +314,9 @@ orderInfoOnshelfStoreFromJson(
         ? double.tryParse(json['onshelfStoreLat'])
         : json['onshelfStoreLat'].toDouble();
   }
+  if (json['onshelfMerchantType'] != null) {
+    data.onshelfMerchantType = json['onshelfMerchantType'].toString();
+  }
   if (json['userId'] != null) {
     data.userId = json['userId'] is String
         ? int.tryParse(json['userId'])
@@ -303,12 +331,14 @@ orderInfoOnshelfStoreFromJson(
 Map<String, dynamic> orderInfoOnshelfStoreToJson(OrderInfoOnshelfStore entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['code'] = entity.code;
+  data['headimg'] = entity.headimg;
   data['phone'] = entity.phone;
   data['bgUrls'] = entity.bgUrls;
   data['name'] = entity.name;
   data['onshelfStoreLng'] = entity.onshelfStoreLng;
   data['id'] = entity.id;
   data['onshelfStoreLat'] = entity.onshelfStoreLat;
+  data['onshelfMerchantType'] = entity.onshelfMerchantType;
   data['userId'] = entity.userId;
   data['onshelfStoreAddr'] = entity.onshelfStoreAddr;
   return data;
@@ -386,6 +416,12 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
   if (json['productName'] != null) {
     data.productName = json['productName'].toString();
   }
+  if (json['productDescription'] != null) {
+    data.productDescription = json['productDescription'].toString();
+  }
+  if (json['productFileUrl'] != null) {
+    data.productFileUrl = json['productFileUrl'];
+  }
   if (json['productFileUrls'] != null) {
     data.productFileUrls = (json['productFileUrls'] as List)
         .map((v) => v.toString())
@@ -394,6 +430,9 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
   }
   if (json['sourceType'] != null) {
     data.sourceType = json['sourceType'].toString();
+  }
+  if (json['infoJson'] != null) {
+    data.infoJson = json['infoJson'];
   }
   if (json['supplyPrice'] != null) {
     data.supplyPrice = json['supplyPrice'].toString();
@@ -406,6 +445,12 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
   }
   if (json['eventTitle'] != null) {
     data.eventTitle = json['eventTitle'].toString();
+  }
+  if (json['eventDescription'] != null) {
+    data.eventDescription = json['eventDescription'];
+  }
+  if (json['eventFileUrl'] != null) {
+    data.eventFileUrl = json['eventFileUrl'];
   }
   if (json['eventFileUrls'] != null) {
     data.eventFileUrls = (json['eventFileUrls'] as List)
@@ -448,15 +493,30 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
         ? int.tryParse(json['price'])
         : json['price'].toInt();
   }
+  if (json['afterSale'] != null) {
+    data.afterSale = OrderInfoItemsAfterSale().fromJson(json['afterSale']);
+  }
   if (json['coupons'] != null) {
     data.coupons = (json['coupons'] as List)
         .map((v) => OrderInfoItemsCoupons().fromJson(v))
         .toList();
   }
+  if (json['eventAddress'] != null) {
+    data.eventAddress = json['eventAddress'];
+  }
+  if (json['eventLat'] != null) {
+    data.eventLat = json['eventLat'];
+  }
+  if (json['eventLng'] != null) {
+    data.eventLng = json['eventLng'];
+  }
   if (json['status'] != null) {
     data.status = json['status'] is String
         ? int.tryParse(json['status'])
         : json['status'].toInt();
+  }
+  if (json['finishMemo'] != null) {
+    data.finishMemo = json['finishMemo'];
   }
   if (json['balanceAmount'] != null) {
     data.balanceAmount = json['balanceAmount'] is String
@@ -468,23 +528,26 @@ orderInfoItemsFromJson(OrderInfoItems data, Map<String, dynamic> json) {
         ? int.tryParse(json['autoFinishTime'])
         : json['autoFinishTime'].toInt();
   }
+  if (json['remarks'] != null) {
+    data.remarks = json['remarks'];
+  }
+  if (json['orderAfter'] != null) {
+    data.orderAfter = OrderInfoItemsOrderAfter().fromJson(json['orderAfter']);
+  }
+  if (json['logisticsInfo'] != null) {
+    data.logisticsInfo =
+        OrderInfoItemsLogisticsInfo().fromJson(json['logisticsInfo']);
+  }
+  if (json['skuProperties'] != null) {
+    data.skuProperties = json['skuProperties'].toString();
+  }
+  if (json['userProvinceCode'] != null) {
+    data.userProvinceCode = json['userProvinceCode'].toString();
+  }
   if (json['payPrice'] != null) {
     data.payPrice = json['payPrice'] is String
         ? int.tryParse(json['payPrice'])
         : json['payPrice'].toInt();
-  }
-  if (json['eventAddress'] != null) {
-    data.eventAddress = json['eventAddress'].toString();
-  }
-  if (json['eventLng'] != null) {
-    data.eventLng = json['eventLng'] is String
-        ? int.tryParse(json['eventLng'])
-        : json['eventLng'].toInt();
-  }
-  if (json['eventLat'] != null) {
-    data.eventLat = json['eventLat'] is String
-        ? int.tryParse(json['eventLat'])
-        : json['eventLat'].toInt();
   }
   return data;
 }
@@ -495,12 +558,17 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
   data['productCode'] = entity.productCode;
   data['productTypeCode'] = entity.productTypeCode;
   data['productName'] = entity.productName;
+  data['productDescription'] = entity.productDescription;
+  data['productFileUrl'] = entity.productFileUrl;
   data['productFileUrls'] = entity.productFileUrls;
   data['sourceType'] = entity.sourceType;
+  data['infoJson'] = entity.infoJson;
   data['supplyPrice'] = entity.supplyPrice;
   data['eventCode'] = entity.eventCode;
   data['eventTypeCode'] = entity.eventTypeCode;
   data['eventTitle'] = entity.eventTitle;
+  data['eventDescription'] = entity.eventDescription;
+  data['eventFileUrl'] = entity.eventFileUrl;
   data['eventFileUrls'] = entity.eventFileUrls;
   data['num'] = entity.num;
   data['totalPrice'] = entity.totalPrice;
@@ -510,14 +578,21 @@ Map<String, dynamic> orderInfoItemsToJson(OrderInfoItems entity) {
   data['returnAble'] = entity.returnAble;
   data['damagePrice'] = entity.damagePrice;
   data['price'] = entity.price;
+  data['afterSale'] = entity.afterSale?.toJson();
   data['coupons'] = entity.coupons?.map((v) => v.toJson())?.toList();
+  data['eventAddress'] = entity.eventAddress;
+  data['eventLat'] = entity.eventLat;
+  data['eventLng'] = entity.eventLng;
   data['status'] = entity.status;
+  data['finishMemo'] = entity.finishMemo;
   data['balanceAmount'] = entity.balanceAmount;
   data['autoFinishTime'] = entity.autoFinishTime;
+  data['remarks'] = entity.remarks;
+  data['orderAfter'] = entity.orderAfter?.toJson();
+  data['logisticsInfo'] = entity.logisticsInfo?.toJson();
+  data['skuProperties'] = entity.skuProperties;
+  data['userProvinceCode'] = entity.userProvinceCode;
   data['payPrice'] = entity.payPrice;
-  data['eventAddress'] = entity.eventAddress;
-  data['eventLng'] = entity.eventLng;
-  data['eventLat'] = entity.eventLat;
   return data;
 }
 
@@ -546,6 +621,9 @@ orderInfoItemsCouponsFromJson(
   }
   if (json['userCode'] != null) {
     data.userCode = json['userCode'].toString();
+  }
+  if (json['userNickname'] != null) {
+    data.userNickname = json['userNickname'];
   }
   if (json['eventCode'] != null) {
     data.eventCode = json['eventCode'].toString();
@@ -604,6 +682,15 @@ orderInfoItemsCouponsFromJson(
   if (json['onshelfCode'] != null) {
     data.onshelfCode = json['onshelfCode'].toString();
   }
+  if (json['batchCode'] != null) {
+    data.batchCode = json['batchCode'];
+  }
+  if (json['cartCode'] != null) {
+    data.cartCode = json['cartCode'];
+  }
+  if (json['type'] != null) {
+    data.type = json['type'];
+  }
   if (json['typeCodeName'] != null) {
     data.typeCodeName = json['typeCodeName'].toString();
   }
@@ -613,13 +700,13 @@ orderInfoItemsCouponsFromJson(
   if (json['operationEnum'] != null) {
     data.operationEnum = json['operationEnum'].toString();
   }
-  if (json['statusStr'] != null) {
-    data.statusStr = json['statusStr'].toString();
-  }
   if (json['valueYuan'] != null) {
     data.valueYuan = json['valueYuan'] is String
         ? int.tryParse(json['valueYuan'])
         : json['valueYuan'].toInt();
+  }
+  if (json['statusStr'] != null) {
+    data.statusStr = json['statusStr'].toString();
   }
   return data;
 }
@@ -632,6 +719,7 @@ Map<String, dynamic> orderInfoItemsCouponsToJson(OrderInfoItemsCoupons entity) {
   data['status'] = entity.status;
   data['code'] = entity.code;
   data['userCode'] = entity.userCode;
+  data['userNickname'] = entity.userNickname;
   data['eventCode'] = entity.eventCode;
   data['productCode'] = entity.productCode;
   data['storeCode'] = entity.storeCode;
@@ -647,11 +735,148 @@ Map<String, dynamic> orderInfoItemsCouponsToJson(OrderInfoItemsCoupons entity) {
   data['typeCount'] = entity.typeCount;
   data['skuProperties'] = entity.skuProperties;
   data['onshelfCode'] = entity.onshelfCode;
+  data['batchCode'] = entity.batchCode;
+  data['cartCode'] = entity.cartCode;
+  data['type'] = entity.type;
   data['typeCodeName'] = entity.typeCodeName;
   data['typeCodeEnum'] = entity.typeCodeEnum;
   data['operationEnum'] = entity.operationEnum;
-  data['statusStr'] = entity.statusStr;
   data['valueYuan'] = entity.valueYuan;
+  data['statusStr'] = entity.statusStr;
+  return data;
+}
+
+orderInfoItemsAfterSaleFromJson(
+    OrderInfoItemsAfterSale data, Map<String, dynamic> json) {
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['replys'] != null) {
+    data.replys =
+        (json['replys'] as List).map((v) => v).toList().cast<dynamic>();
+  }
+  if (json['createdTime'] != null) {
+    data.createdTime = json['createdTime'] is String
+        ? int.tryParse(json['createdTime'])
+        : json['createdTime'].toInt();
+  }
+  if (json['title'] != null) {
+    data.title = json['title'].toString();
+  }
+  if (json['status'] != null) {
+    data.status = json['status'] is String
+        ? int.tryParse(json['status'])
+        : json['status'].toInt();
+  }
+  if (json['typeCode'] != null) {
+    data.typeCode = json['typeCode'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsAfterSaleToJson(
+    OrderInfoItemsAfterSale entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['code'] = entity.code;
+  data['replys'] = entity.replys;
+  data['createdTime'] = entity.createdTime;
+  data['title'] = entity.title;
+  data['status'] = entity.status;
+  data['typeCode'] = entity.typeCode;
+  return data;
+}
+
+orderInfoItemsOrderAfterFromJson(
+    OrderInfoItemsOrderAfter data, Map<String, dynamic> json) {
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  if (json['orderCode'] != null) {
+    data.orderCode = json['orderCode'].toString();
+  }
+  if (json['isOfflinePay'] != null) {
+    data.isOfflinePay = json['isOfflinePay'] is String
+        ? int.tryParse(json['isOfflinePay'])
+        : json['isOfflinePay'].toInt();
+  }
+  if (json['retailPrice'] != null) {
+    data.retailPrice = json['retailPrice'] is String
+        ? int.tryParse(json['retailPrice'])
+        : json['retailPrice'].toInt();
+  }
+  if (json['sharePartnerBonus'] != null) {
+    data.sharePartnerBonus = json['sharePartnerBonus'] is String
+        ? int.tryParse(json['sharePartnerBonus'])
+        : json['sharePartnerBonus'].toInt();
+  }
+  if (json['causePartnerBonus'] != null) {
+    data.causePartnerBonus = json['causePartnerBonus'] is String
+        ? int.tryParse(json['causePartnerBonus'])
+        : json['causePartnerBonus'].toInt();
+  }
+  if (json['channelProductPrice'] != null) {
+    data.channelProductPrice = json['channelProductPrice'] is String
+        ? int.tryParse(json['channelProductPrice'])
+        : json['channelProductPrice'].toInt();
+  }
+  if (json['shareholderBonusPrice'] != null) {
+    data.shareholderBonusPrice = json['shareholderBonusPrice'] is String
+        ? int.tryParse(json['shareholderBonusPrice'])
+        : json['shareholderBonusPrice'].toInt();
+  }
+  if (json['consignorBonusPrice'] != null) {
+    data.consignorBonusPrice = json['consignorBonusPrice'] is String
+        ? int.tryParse(json['consignorBonusPrice'])
+        : json['consignorBonusPrice'].toInt();
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsOrderAfterToJson(
+    OrderInfoItemsOrderAfter entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['id'] = entity.id;
+  data['orderCode'] = entity.orderCode;
+  data['isOfflinePay'] = entity.isOfflinePay;
+  data['retailPrice'] = entity.retailPrice;
+  data['sharePartnerBonus'] = entity.sharePartnerBonus;
+  data['causePartnerBonus'] = entity.causePartnerBonus;
+  data['channelProductPrice'] = entity.channelProductPrice;
+  data['shareholderBonusPrice'] = entity.shareholderBonusPrice;
+  data['consignorBonusPrice'] = entity.consignorBonusPrice;
+  return data;
+}
+
+orderInfoItemsLogisticsInfoFromJson(
+    OrderInfoItemsLogisticsInfo data, Map<String, dynamic> json) {
+  if (json['isArrival'] != null) {
+    data.isArrival = json['isArrival'].toString();
+  }
+  if (json['carriagePrice'] != null) {
+    data.carriagePrice = json['carriagePrice'] is String
+        ? int.tryParse(json['carriagePrice'])
+        : json['carriagePrice'].toInt();
+  }
+  if (json['tag'] != null) {
+    data.tag = json['tag'].toString();
+  }
+  if (json['type'] != null) {
+    data.type = json['type'].toString();
+  }
+  if (json['tips'] != null) {
+    data.tips = json['tips'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsLogisticsInfoToJson(
+    OrderInfoItemsLogisticsInfo entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['isArrival'] = entity.isArrival;
+  data['carriagePrice'] = entity.carriagePrice;
+  data['tag'] = entity.tag;
+  data['type'] = entity.type;
+  data['tips'] = entity.tips;
   return data;
 }
 
@@ -686,6 +911,9 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
   if (json['name'] != null) {
     data.name = json['name'].toString();
   }
+  if (json['description'] != null) {
+    data.description = json['description'].toString();
+  }
   if (json['url'] != null) {
     data.url = json['url'].toString();
   }
@@ -696,6 +924,9 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
     data.price = json['price'] is String
         ? int.tryParse(json['price'])
         : json['price'].toInt();
+  }
+  if (json['unit'] != null) {
+    data.unit = json['unit'];
   }
   if (json['stock'] != null) {
     data.stock = json['stock'] is String
@@ -724,6 +955,12 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
     data.autoDrawback = json['autoDrawback'] is String
         ? int.tryParse(json['autoDrawback'])
         : json['autoDrawback'].toInt();
+  }
+  if (json['skuProperties'] != null) {
+    data.skuProperties = json['skuProperties'];
+  }
+  if (json['skuName'] != null) {
+    data.skuName = json['skuName'];
   }
   if (json['delayHours'] != null) {
     data.delayHours = json['delayHours'] is String
@@ -763,11 +1000,15 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
         ? int.tryParse(json['isDraftReaded'])
         : json['isDraftReaded'].toInt();
   }
+  if (json['variables'] != null) {
+    data.variables =
+        (json['variables'] as List).map((v) => v).toList().cast<dynamic>();
+  }
   if (json['tagCode'] != null) {
     data.tagCode = json['tagCode'].toString();
   }
   if (json['tagName'] != null) {
-    data.tagName = json['tagName'].toString();
+    data.tagName = json['tagName'];
   }
   if (json['autoAgent'] != null) {
     data.autoAgent = json['autoAgent'] is String
@@ -787,10 +1028,23 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
   if (json['agented'] != null) {
     data.agented = json['agented'];
   }
+  if (json['currentAuditProductSub'] != null) {
+    data.currentAuditProductSub = json['currentAuditProductSub'];
+  }
+  if (json['logistictempCode'] != null) {
+    data.logistictempCode = json['logistictempCode'];
+  }
+  if (json['orderLogisticsTemple'] != null) {
+    data.orderLogisticsTemple = json['orderLogisticsTemple'];
+  }
   if (json['agentUnreaded'] != null) {
     data.agentUnreaded = json['agentUnreaded'] is String
         ? int.tryParse(json['agentUnreaded'])
         : json['agentUnreaded'].toInt();
+  }
+  if (json['categoryCodes'] != null) {
+    data.categoryCodes =
+        (json['categoryCodes'] as List).map((v) => v).toList().cast<dynamic>();
   }
   if (json['introduce'] != null) {
     data.introduce = json['introduce'].toString();
@@ -810,15 +1064,50 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
         ? int.tryParse(json['createdUserId'])
         : json['createdUserId'].toInt();
   }
+  if (json['createdUserName'] != null) {
+    data.createdUserName = json['createdUserName'];
+  }
   if (json['sellOut'] != null) {
     data.sellOut = json['sellOut'] is String
         ? int.tryParse(json['sellOut'])
         : json['sellOut'].toInt();
   }
+  if (json['travelEventType'] != null) {
+    data.travelEventType = json['travelEventType'];
+  }
   if (json['houseEventCount'] != null) {
     data.houseEventCount = json['houseEventCount'] is String
         ? int.tryParse(json['houseEventCount'])
         : json['houseEventCount'].toInt();
+  }
+  if (json['estateProductInfo'] != null) {
+    data.estateProductInfo = json['estateProductInfo'];
+  }
+  if (json['autoPushEventParam'] != null) {
+    data.autoPushEventParam = json['autoPushEventParam'];
+  }
+  if (json['attach'] != null) {
+    data.attach = json['attach'];
+  }
+  if (json['extendInfo'] != null) {
+    data.extendInfo = json['extendInfo'];
+  }
+  if (json['sort'] != null) {
+    data.sort = json['sort'] is String
+        ? int.tryParse(json['sort'])
+        : json['sort'].toInt();
+  }
+  if (json['sourceAgentList'] != null) {
+    data.sourceAgentList = json['sourceAgentList'];
+  }
+  if (json['attachSpec'] != null) {
+    data.attachSpec = json['attachSpec'];
+  }
+  if (json['attachSpecList'] != null) {
+    data.attachSpecList = json['attachSpecList'];
+  }
+  if (json['sourceTypeName'] != null) {
+    data.sourceTypeName = json['sourceTypeName'].toString();
   }
   if (json['sourceTypeEnum'] != null) {
     data.sourceTypeEnum = json['sourceTypeEnum'].toString();
@@ -832,23 +1121,20 @@ orderInfoProductFromJson(OrderInfoProduct data, Map<String, dynamic> json) {
   if (json['autoAgentEnum'] != null) {
     data.autoAgentEnum = json['autoAgentEnum'].toString();
   }
-  if (json['typeCodeEnum'] != null) {
-    data.typeCodeEnum = json['typeCodeEnum'].toString();
-  }
-  if (json['sourceTypeName'] != null) {
-    data.sourceTypeName = json['sourceTypeName'].toString();
-  }
   if (json['statusName'] != null) {
     data.statusName = json['statusName'].toString();
   }
-  if (json['fileJsonObj'] != null) {
-    data.fileJsonObj =
-        OrderInfoProductFileJsonObj().fromJson(json['fileJsonObj']);
+  if (json['typeCodeEnum'] != null) {
+    data.typeCodeEnum = json['typeCodeEnum'].toString();
   }
   if (json['priceYuan'] != null) {
     data.priceYuan = json['priceYuan'] is String
         ? int.tryParse(json['priceYuan'])
         : json['priceYuan'].toInt();
+  }
+  if (json['fileJsonObj'] != null) {
+    data.fileJsonObj =
+        OrderInfoProductFileJsonObj().fromJson(json['fileJsonObj']);
   }
   return data;
 }
@@ -863,15 +1149,19 @@ Map<String, dynamic> orderInfoProductToJson(OrderInfoProduct entity) {
   data['storeCode'] = entity.storeCode;
   data['store'] = entity.store?.toJson();
   data['name'] = entity.name;
+  data['description'] = entity.description;
   data['url'] = entity.url;
   data['fileJson'] = entity.fileJson;
   data['price'] = entity.price;
+  data['unit'] = entity.unit;
   data['stock'] = entity.stock;
   data['numPerUser'] = entity.numPerUser;
   data['typeCode'] = entity.typeCode;
   data['autoFinishTime'] = entity.autoFinishTime;
   data['returnAble'] = entity.returnAble;
   data['autoDrawback'] = entity.autoDrawback;
+  data['skuProperties'] = entity.skuProperties;
+  data['skuName'] = entity.skuName;
   data['delayHours'] = entity.delayHours;
   data['skus'] = entity.skus?.map((v) => v.toJson())?.toList();
   data['startTime'] = entity.startTime;
@@ -880,28 +1170,43 @@ Map<String, dynamic> orderInfoProductToJson(OrderInfoProduct entity) {
   data['hidden'] = entity.hidden;
   data['draft'] = entity.draft;
   data['isDraftReaded'] = entity.isDraftReaded;
+  data['variables'] = entity.variables;
   data['tagCode'] = entity.tagCode;
   data['tagName'] = entity.tagName;
   data['autoAgent'] = entity.autoAgent;
   data['agentNum'] = entity.agentNum;
   data['onshelfNum'] = entity.onshelfNum;
   data['agented'] = entity.agented;
+  data['currentAuditProductSub'] = entity.currentAuditProductSub;
+  data['logistictempCode'] = entity.logistictempCode;
+  data['orderLogisticsTemple'] = entity.orderLogisticsTemple;
   data['agentUnreaded'] = entity.agentUnreaded;
+  data['categoryCodes'] = entity.categoryCodes;
   data['introduce'] = entity.introduce;
   data['isLockSku'] = entity.isLockSku;
   data['isLockInrewardBonus'] = entity.isLockInrewardBonus;
   data['createdUserId'] = entity.createdUserId;
+  data['createdUserName'] = entity.createdUserName;
   data['sellOut'] = entity.sellOut;
+  data['travelEventType'] = entity.travelEventType;
   data['houseEventCount'] = entity.houseEventCount;
+  data['estateProductInfo'] = entity.estateProductInfo;
+  data['autoPushEventParam'] = entity.autoPushEventParam;
+  data['attach'] = entity.attach;
+  data['extendInfo'] = entity.extendInfo;
+  data['sort'] = entity.sort;
+  data['sourceAgentList'] = entity.sourceAgentList;
+  data['attachSpec'] = entity.attachSpec;
+  data['attachSpecList'] = entity.attachSpecList;
+  data['sourceTypeName'] = entity.sourceTypeName;
   data['sourceTypeEnum'] = entity.sourceTypeEnum;
   data['returnAbleEnum'] = entity.returnAbleEnum;
   data['autoDrawbackEnum'] = entity.autoDrawbackEnum;
   data['autoAgentEnum'] = entity.autoAgentEnum;
-  data['typeCodeEnum'] = entity.typeCodeEnum;
-  data['sourceTypeName'] = entity.sourceTypeName;
   data['statusName'] = entity.statusName;
-  data['fileJsonObj'] = entity.fileJsonObj?.toJson();
+  data['typeCodeEnum'] = entity.typeCodeEnum;
   data['priceYuan'] = entity.priceYuan;
+  data['fileJsonObj'] = entity.fileJsonObj?.toJson();
   return data;
 }
 
@@ -949,20 +1254,39 @@ orderInfoProductStoreFromJson(
         ? int.tryParse(json['checkInET'])
         : json['checkInET'].toInt();
   }
+  if (json['channelType'] != null) {
+    data.channelType = json['channelType'];
+  }
+  if (json['reason'] != null) {
+    data.reason = json['reason'];
+  }
+  if (json['reasonUrl'] != null) {
+    data.reasonUrl = json['reasonUrl'];
+  }
   if (json['merchantType'] != null) {
     data.merchantType = json['merchantType'].toString();
+  }
+  if (json['merchantTypeAudit'] != null) {
+    data.merchantTypeAudit = json['merchantTypeAudit'];
+  }
+  if (json['merchantTypeAuditTime'] != null) {
+    data.merchantTypeAuditTime = json['merchantTypeAuditTime'];
   }
   if (json['promoterId'] != null) {
     data.promoterId = json['promoterId'].toString();
   }
   if (json['promoterCT'] != null) {
-    data.promoterCT = json['promoterCT'] is String
-        ? int.tryParse(json['promoterCT'])
-        : json['promoterCT'].toInt();
+    data.promoterCT = json['promoterCT'];
   }
   if (json['merchantCity'] != null) {
     data.merchantCity =
         OrderInfoProductStoreMerchantCity().fromJson(json['merchantCity']);
+  }
+  if (json['merchantProvince'] != null) {
+    data.merchantProvince = json['merchantProvince'];
+  }
+  if (json['merchantArea'] != null) {
+    data.merchantArea = json['merchantArea'];
   }
   if (json['merchantCityId'] != null) {
     data.merchantCityId = json['merchantCityId'].toString();
@@ -993,6 +1317,9 @@ orderInfoProductStoreFromJson(
         .toList()
         .cast<String>();
   }
+  if (json['openingTime'] != null) {
+    data.openingTime = json['openingTime'];
+  }
   if (json['lng'] != null) {
     data.lng = json['lng'] is String
         ? double.tryParse(json['lng'])
@@ -1004,7 +1331,7 @@ orderInfoProductStoreFromJson(
         : json['lat'].toDouble();
   }
   if (json['intro'] != null) {
-    data.intro = json['intro'].toString();
+    data.intro = json['intro'];
   }
   if (json['userName'] != null) {
     data.userName = json['userName'].toString();
@@ -1084,6 +1411,9 @@ orderInfoProductStoreFromJson(
         ? int.tryParse(json['isFavorites'])
         : json['isFavorites'].toInt();
   }
+  if (json['favoritesUserId'] != null) {
+    data.favoritesUserId = json['favoritesUserId'];
+  }
   if (json['nature'] != null) {
     data.nature = json['nature'] is String
         ? int.tryParse(json['nature'])
@@ -1098,10 +1428,22 @@ orderInfoProductStoreFromJson(
   if (json['headimg'] != null) {
     data.headimg = json['headimg'].toString();
   }
+  if (json['docs'] != null) {
+    data.docs = json['docs'];
+  }
+  if (json['albumBg'] != null) {
+    data.albumBg = json['albumBg'];
+  }
   if (json['certified'] != null) {
     data.certified = json['certified'] is String
         ? int.tryParse(json['certified'])
         : json['certified'].toInt();
+  }
+  if (json['template'] != null) {
+    data.template = json['template'];
+  }
+  if (json['templates'] != null) {
+    data.templates = json['templates'];
   }
   if (json['offlinePayment'] != null) {
     data.offlinePayment = json['offlinePayment'] is String
@@ -1112,6 +1454,9 @@ orderInfoProductStoreFromJson(
     data.trial = json['trial'] is String
         ? int.tryParse(json['trial'])
         : json['trial'].toInt();
+  }
+  if (json['trialET'] != null) {
+    data.trialET = json['trialET'];
   }
   if (json['trialMerchant'] != null) {
     data.trialMerchant = json['trialMerchant'] is String
@@ -1138,19 +1483,37 @@ orderInfoProductStoreFromJson(
         ? int.tryParse(json['trialDemotionChannel'])
         : json['trialDemotionChannel'].toInt();
   }
+  if (json['isLive'] != null) {
+    data.isLive = json['isLive'];
+  }
+  if (json['recordingUrl'] != null) {
+    data.recordingUrl = json['recordingUrl'];
+  }
+  if (json['liveDesc'] != null) {
+    data.liveDesc = json['liveDesc'].toString();
+  }
   if (json['cardNum'] != null) {
     data.cardNum = json['cardNum'] is String
         ? int.tryParse(json['cardNum'])
         : json['cardNum'].toInt();
   }
+  if (json['amapGeo'] != null) {
+    data.amapGeo = json['amapGeo'];
+  }
   if (json['eventNews'] != null) {
     data.eventNews = json['eventNews'];
   }
-  if (json['natureName'] != null) {
-    data.natureName = json['natureName'].toString();
+  if (json['vr'] != null) {
+    data.vr = json['vr'];
+  }
+  if (json['userCode'] != null) {
+    data.userCode = json['userCode'];
   }
   if (json['statusName'] != null) {
     data.statusName = json['statusName'].toString();
+  }
+  if (json['natureName'] != null) {
+    data.natureName = json['natureName'].toString();
   }
   if (json['hiddenPhoneSrc'] != null) {
     data.hiddenPhoneSrc = json['hiddenPhoneSrc'].toString();
@@ -1200,10 +1563,17 @@ Map<String, dynamic> orderInfoProductStoreToJson(OrderInfoProductStore entity) {
   data['checkInFee'] = entity.checkInFee;
   data['checkInST'] = entity.checkInST;
   data['checkInET'] = entity.checkInET;
+  data['channelType'] = entity.channelType;
+  data['reason'] = entity.reason;
+  data['reasonUrl'] = entity.reasonUrl;
   data['merchantType'] = entity.merchantType;
+  data['merchantTypeAudit'] = entity.merchantTypeAudit;
+  data['merchantTypeAuditTime'] = entity.merchantTypeAuditTime;
   data['promoterId'] = entity.promoterId;
   data['promoterCT'] = entity.promoterCT;
   data['merchantCity'] = entity.merchantCity?.toJson();
+  data['merchantProvince'] = entity.merchantProvince;
+  data['merchantArea'] = entity.merchantArea;
   data['merchantCityId'] = entity.merchantCityId;
   data['name'] = entity.name;
   data['shortName'] = entity.shortName;
@@ -1212,6 +1582,7 @@ Map<String, dynamic> orderInfoProductStoreToJson(OrderInfoProductStore entity) {
   data['addr'] = entity.addr;
   data['bg'] = entity.bg;
   data['bgUrls'] = entity.bgUrls;
+  data['openingTime'] = entity.openingTime;
   data['lng'] = entity.lng;
   data['lat'] = entity.lat;
   data['intro'] = entity.intro;
@@ -1234,22 +1605,34 @@ Map<String, dynamic> orderInfoProductStoreToJson(OrderInfoProductStore entity) {
   data['tagCodeBig'] = entity.tagCodeBig;
   data['lookEachOther'] = entity.lookEachOther;
   data['isFavorites'] = entity.isFavorites;
+  data['favoritesUserId'] = entity.favoritesUserId;
   data['nature'] = entity.nature;
   data['incharge'] = entity.incharge;
   data['inchargePhone'] = entity.inchargePhone;
   data['headimg'] = entity.headimg;
+  data['docs'] = entity.docs;
+  data['albumBg'] = entity.albumBg;
   data['certified'] = entity.certified;
+  data['template'] = entity.template;
+  data['templates'] = entity.templates;
   data['offlinePayment'] = entity.offlinePayment;
   data['trial'] = entity.trial;
+  data['trialET'] = entity.trialET;
   data['trialMerchant'] = entity.trialMerchant;
   data['trialChannel'] = entity.trialChannel;
   data['trialUltimate'] = entity.trialUltimate;
   data['trialDemotionMerchant'] = entity.trialDemotionMerchant;
   data['trialDemotionChannel'] = entity.trialDemotionChannel;
+  data['isLive'] = entity.isLive;
+  data['recordingUrl'] = entity.recordingUrl;
+  data['liveDesc'] = entity.liveDesc;
   data['cardNum'] = entity.cardNum;
+  data['amapGeo'] = entity.amapGeo;
   data['eventNews'] = entity.eventNews;
-  data['natureName'] = entity.natureName;
+  data['vr'] = entity.vr;
+  data['userCode'] = entity.userCode;
   data['statusName'] = entity.statusName;
+  data['natureName'] = entity.natureName;
   data['hiddenPhoneSrc'] = entity.hiddenPhoneSrc;
   data['official'] = entity.official;
   data['ultimate'] = entity.ultimate;
@@ -1267,6 +1650,9 @@ orderInfoProductStoreMerchantCityFromJson(
   }
   if (json['code'] != null) {
     data.code = json['code'].toString();
+  }
+  if (json['pcode'] != null) {
+    data.pcode = json['pcode'];
   }
   if (json['name'] != null) {
     data.name = json['name'].toString();
@@ -1315,6 +1701,7 @@ Map<String, dynamic> orderInfoProductStoreMerchantCityToJson(
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['id'] = entity.id;
   data['code'] = entity.code;
+  data['pcode'] = entity.pcode;
   data['name'] = entity.name;
   data['cityCode'] = entity.cityCode;
   data['agentUserId'] = entity.agentUserId;
@@ -1383,10 +1770,22 @@ orderInfoProductSkusFromJson(
   if (json['properties'] != null) {
     data.properties = json['properties'].toString();
   }
+  if (json['productSpecs'] != null) {
+    data.productSpecs = json['productSpecs'];
+  }
   if (json['weight'] != null) {
     data.weight = json['weight'] is String
         ? int.tryParse(json['weight'])
         : json['weight'].toInt();
+  }
+  if (json['newsInfo'] != null) {
+    data.newsInfo = json['newsInfo'];
+  }
+  if (json['storeCode'] != null) {
+    data.storeCode = json['storeCode'];
+  }
+  if (json['newsId'] != null) {
+    data.newsId = json['newsId'];
   }
   if (json['sharePartnerBonus'] != null) {
     data.sharePartnerBonus = json['sharePartnerBonus'] is String
@@ -1398,14 +1797,31 @@ orderInfoProductSkusFromJson(
         ? int.tryParse(json['causePartnerBonus'])
         : json['causePartnerBonus'].toInt();
   }
-  if (json['priceYuan'] != null) {
-    data.priceYuan = json['priceYuan'].toString();
+  if (json['retailPrice'] != null) {
+    data.retailPrice = json['retailPrice'] is String
+        ? int.tryParse(json['retailPrice'])
+        : json['retailPrice'].toInt();
+  }
+  if (json['model'] != null) {
+    data.model = json['model'];
+  }
+  if (json['unit'] != null) {
+    data.unit = json['unit'];
+  }
+  if (json['material'] != null) {
+    data.material = json['material'];
+  }
+  if (json['otherJson'] != null) {
+    data.otherJson = json['otherJson'];
   }
   if (json['suggestedPriceYuan'] != null) {
     data.suggestedPriceYuan = json['suggestedPriceYuan'].toString();
   }
   if (json['damagePriceYuan'] != null) {
     data.damagePriceYuan = json['damagePriceYuan'].toString();
+  }
+  if (json['priceYuan'] != null) {
+    data.priceYuan = json['priceYuan'].toString();
   }
   return data;
 }
@@ -1425,12 +1841,21 @@ Map<String, dynamic> orderInfoProductSkusToJson(OrderInfoProductSkus entity) {
   data['stock'] = entity.stock;
   data['url'] = entity.url;
   data['properties'] = entity.properties;
+  data['productSpecs'] = entity.productSpecs;
   data['weight'] = entity.weight;
+  data['newsInfo'] = entity.newsInfo;
+  data['storeCode'] = entity.storeCode;
+  data['newsId'] = entity.newsId;
   data['sharePartnerBonus'] = entity.sharePartnerBonus;
   data['causePartnerBonus'] = entity.causePartnerBonus;
-  data['priceYuan'] = entity.priceYuan;
+  data['retailPrice'] = entity.retailPrice;
+  data['model'] = entity.model;
+  data['unit'] = entity.unit;
+  data['material'] = entity.material;
+  data['otherJson'] = entity.otherJson;
   data['suggestedPriceYuan'] = entity.suggestedPriceYuan;
   data['damagePriceYuan'] = entity.damagePriceYuan;
+  data['priceYuan'] = entity.priceYuan;
   return data;
 }
 

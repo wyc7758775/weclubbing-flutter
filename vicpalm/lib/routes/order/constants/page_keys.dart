@@ -29,4 +29,7 @@ class OrderPageKeys {
 
   /// 用户售后订单列表
   static const String orderAfter = '/orderAfter';
+
+  /// 用户发起售后
+  static const String orderAfterAction = '/orderAfterAction';
 }
