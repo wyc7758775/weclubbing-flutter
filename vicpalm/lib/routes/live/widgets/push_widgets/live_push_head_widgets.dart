@@ -155,49 +155,4 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
       ),
     );
   }
-
-  void _onPress(String text) {
-    switch (text) {
-      case '推流链接':
-        break;
-      case '镜头':
-        break;
-      case '录像':
-        break;
-      case '更多功能':
-        print('更多功能');
-        showMaterialModalBottomSheet<dynamic>(
-            context: context,
-            backgroundColor: DSColors.black.withOpacity(0.3),
-            builder: (BuildContext context) {
-              return Container();
-            });
-        break;
-      case '禁言':
-        break;
-      case '商品':
-        break;
-      case '开始直播':
-        break;
-      case '聊天室':
-        break;
-      case '视频':
-        break;
-      case '录播管理':
-        break;
-      case '权限管理':
-        break;
-      case '美颜':
-        break;
-      case '横竖屏':
-        break;
-      case '账户':
-        break;
-      case '清晰度':
-        break;
-      case '设置':
-        break;
-    }
-    // Navigator.pop(context);
-  }
 }
