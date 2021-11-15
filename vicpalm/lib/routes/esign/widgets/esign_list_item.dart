@@ -81,7 +81,7 @@ class EsignListItem extends StatelessWidget {
                               child: Text(
                                 signDateStr,
                                 style: const TextStyle(
-                                    color: Color(0xff858C96), fontSize: 11),
+                                    color: Color(0xff858C96), fontSize: 12),
                               ),
                             ),
                           ],
@@ -92,13 +92,13 @@ class EsignListItem extends StatelessWidget {
               ),
             ),
             const SizedBox(
-              width: 12,
+              width: 24,
             ),
             Text(
               "${item.tip}",
               style: const TextStyle(
                 color: Color(0xff2e6dff),
-                fontSize: 11,
+                fontSize: 13,
               ),
             ),
           ],
