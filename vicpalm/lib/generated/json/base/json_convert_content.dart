@@ -159,6 +159,8 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchant
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_selected_merchants_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/post_Create_Chatroom_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
@@ -992,6 +994,9 @@ class JsonConvert<T> {
             data as GetImSelectedMerchantsEntity, json) as T;
       case GetSelfImInfoData:
         return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
+      case PostCreateChatroomEntity:
+        return postCreateChatroomEntityFromJson(
+            data as PostCreateChatroomEntity, json) as T;
       case BalanceRecordListEntity:
         return balanceRecordListEntityFromJson(
             data as BalanceRecordListEntity, json) as T;
@@ -2411,6 +2416,8 @@ class JsonConvert<T> {
             data as GetImSelectedMerchantsEntity);
       case GetSelfImInfoData:
         return getSelfImInfoDataToJson(data as GetSelfImInfoData);
+      case PostCreateChatroomEntity:
+        return postCreateChatroomEntityToJson(data as PostCreateChatroomEntity);
       case BalanceRecordListEntity:
         return balanceRecordListEntityToJson(data as BalanceRecordListEntity);
       case BalanceRecordListList:
@@ -3824,6 +3831,9 @@ class JsonConvert<T> {
     }
     if (type == (GetSelfImInfoData).toString()) {
       return GetSelfImInfoData().fromJson(json);
+    }
+    if (type == (PostCreateChatroomEntity).toString()) {
+      return PostCreateChatroomEntity().fromJson(json);
     }
     if (type == (BalanceRecordListEntity).toString()) {
       return BalanceRecordListEntity().fromJson(json);
@@ -5992,6 +6002,12 @@ class JsonConvert<T> {
     if (<GetSelfImInfoData>[] is M) {
       return data
           .map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e))
+          .toList() as M;
+    }
+    if (<PostCreateChatroomEntity>[] is M) {
+      return data
+          .map<PostCreateChatroomEntity>(
+              (e) => PostCreateChatroomEntity().fromJson(e))
           .toList() as M;
     }
     if (<BalanceRecordListEntity>[] is M) {
