@@ -212,4 +212,23 @@ mixin FreightService {
     }
     return FerightEbtityList();
   }
+
+  /// 根据商品物流模板ID，获取物流模板详情
+  Future<FerightEbtityList> getFreightProDetailsService(
+      String productCode, String provinceCodes) async {
+    try {
+      final result = await ApiClient().getResult<FerightEbtityList>(
+          path: FreightApi.logisticsProTempleInfo,
+          query: <String, String>{
+            "productCode": productCode,
+            "provinceCodes": provinceCodes
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getFreightDetails", error: e);
+    }
+    return FerightEbtityList();
+  }
 }

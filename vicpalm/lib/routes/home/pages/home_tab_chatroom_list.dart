@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.d
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart' show OssHelper;
 
 /// 直播列表
 class HomeTabChatroomList extends StatefulWidget {
@@ -69,30 +68,10 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
   }
 
   Widget _placeholderBuilder(GetChatroomListResponseData item, int index) {
-    return LiveGoodsView(
-      liveTitle: item.description ?? "",
-      name: item.name ?? "",
-      bg: item.bgUrl ?? "",
-      live: item.status ?? 0,
-      isPrivate: item.isPrivate ?? 0,
-      hot: item.affiliationsCount ?? 0,
-    );
+    return LiveGoodsView(item: item);
   }
 
   Widget _itemBuilder(GetChatroomListResponseData item, int index) {
-    return LiveGoodsView(
-      liveTitle: item.description ?? "",
-      name: item.name ?? "",
-      headImg: OssHelper.resizeImage(item.userHeadimg ?? ""),
-      bg: OssHelper.resizeImage(
-        item.bgUrl ?? "",
-        width: 500,
-        height: 500,
-      ),
-      live: item.status ?? 0,
-      isPrivate: item.isPrivate ?? 0,
-      hot: item.affiliationsCount ?? 0,
-      ps: item.password,
-    );
+    return LiveGoodsView(item: item);
   }
 }

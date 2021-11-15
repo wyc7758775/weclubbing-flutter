@@ -24,11 +24,14 @@ class OrderDetailAddress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (orderDetailEntity.items!.isEmpty) {
+      return const SizedBox();
+    }
     // todo: 等待封装,或者转化思路
     final String currentTypeCode =
-        Util.getGoodsTypeText(orderDetailEntity.items[0].typeCode);
+        Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     bool isShowUserInfo = orderDetailEntity.addressType == 'merchant' &&
-            orderDetailEntity.status > 1 ||
+            orderDetailEntity.status! > 1 ||
         currentTypeCode == 'VirtualProduct';
 
     final double height = isShowUserInfo ? 0 : 15;
@@ -45,8 +48,8 @@ class OrderDetailAddress extends StatelessWidget {
 
   Widget _buildAddress() {
     String currentType =
-        Util.getGoodsTypeText(orderDetailEntity.items[0].typeCode);
-    bool isOnline = orderDetailEntity.items[0].typeCode == 'logistics' &&
+        Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
+    bool isOnline = orderDetailEntity.items![0].typeCode == 'logistics' &&
         orderDetailEntity.addressType == 'user';
     if (currentType == 'VirtualProduct' || !isOnline) {
       return _buildSeriveAddress();
@@ -155,7 +158,7 @@ class OrderDetailAddress extends StatelessWidget {
         _orderController.getAddressByVirtualLogistics();
 
     String currentGoodsType =
-        Util.getGoodsTypeText(orderDetailEntity.items[0].typeCode);
+        Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     Map<String, String> currentData =
         currentGoodsType == 'VirtualProduct' ? virtualAddress : entityData;
     String finalName = currentGoodsType == 'VirtualProduct' ? '活动地址' : '核销地址';

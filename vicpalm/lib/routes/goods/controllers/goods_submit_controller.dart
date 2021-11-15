@@ -358,17 +358,25 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
     params['onshelfCode'] = data.onshelfCode;
     params['skuProperties'] = specMap['properties'];
 
+    bool useBalance = false;
+    if (data.currentUserIsEventStoreVip != null &&
+        data.allowCoupon != null &&
+        data.currentUserIsEventStoreVip == "1" &&
+        data.allowCoupon != "0") {
+      useBalance = true;
+    }
+
     if (data.typeCode == 'universalRebate') {
       /// 全民赚佣
       Future.delayed(Duration.zero, () async {
         final oderCode = await rebateEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, true);
+        checkVipBalance(oderCode, data, vipCoupons, useBalance);
       });
     } else if (data.typeCode == 'original') {
       /// 原价商品
       Future.delayed(Duration.zero, () async {
         final oderCode = await originalEventNewSkuOrder(params);
-        checkVipBalance(oderCode, data, vipCoupons, true);
+        checkVipBalance(oderCode, data, vipCoupons, useBalance);
       });
     } else if (data.typeCode == 'inreward') {
       /// 名片商城
@@ -379,7 +387,7 @@ class GoodsSubmitController extends GetxController with GoodsSubmitService {
       }
       Future.delayed(Duration.zero, () async {
         final oderCode = await internalRewardSkuOrderNew(params);
-        checkVipBalance(oderCode, data, vipCoupons, true);
+        checkVipBalance(oderCode, data, vipCoupons, useBalance);
       });
     } else {
       DSToast.show(text: '该商品类型不支持购买');

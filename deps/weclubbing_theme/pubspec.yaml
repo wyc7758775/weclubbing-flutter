@@ -12,26 +12,24 @@ environment:
   sdk: '>=2.12.0 <3.0.0'
 flutter:
   fonts:
-    - family: HarmonyOS_Sans
+    - family: HarmonyOS_Sans_SC_Thin
       fonts:
-        - asset: assets/fonts/HarmonyOS_Sans_Light.ttf
-          weight: 100
-        - asset: assets/fonts/HarmonyOS_Sans_Light.ttf
-          weight: 200
-        - asset: assets/fonts/HarmonyOS_Sans_Light.ttf
-          weight: 300
-        - asset: assets/fonts/HarmonyOS_Sans_Regular.ttf
-          weight: 400
-        - asset: assets/fonts/HarmonyOS_Sans_Medium.ttf
-          weight: 500
-        - asset: assets/fonts/HarmonyOS_Sans_Bold.ttf
-          weight: 600
-        - asset: assets/fonts/HarmonyOS_Sans_Black.ttf
-          weight: 700
-        - asset: assets/fonts/HarmonyOS_Sans_Black.ttf
-          weight: 800
-        - asset: assets/fonts/HarmonyOS_Sans_Black.ttf
-          weight: 900
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Thin.ttf
+    - family: HarmonyOS_Sans_SC_Light
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Light.ttf
+    - family: HarmonyOS_Sans_SC_Regular
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Regular.ttf
+    - family: HarmonyOS_Sans_SC_Medium
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Medium.ttf
+    - family: HarmonyOS_Sans_SC_Bold
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Bold.ttf
+    - family: HarmonyOS_Sans_SC_Black
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Black.ttf
 homepage: null
 name: weclubbing_theme
 version: 0.0.1

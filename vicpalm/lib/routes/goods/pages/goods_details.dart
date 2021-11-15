@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
@@ -177,24 +179,59 @@ class _GoodsDetailsState extends State<GoodsDetails> {
       specData(temp.goodsSpecList);
       setChooseSpec();
 
+      /// 获取商品运费模板
       if (goodsInfo.value.product?.typeCode == "logistics") {
-        /// 获取商品运费模板
-        Get.find<FreightController>()
-            .getFreightDetails(
-                code: goodsInfo.value.product?.logistictempCode ?? "")
-            .then((value) {
-          freightInfo(value);
-        });
-
         _addressController.init().then((value) {
           final provinceCode =
               _addressController.customerChooseAddress.provinceCode ?? "";
-          if (provinceCode.isNotEmpty) {
-            _goodsController.calculationPostage(provinceCode, chooseSpec,
-                postage, logistic, buyNum.value, postageModel);
-          }
+          Get.find<FreightController>()
+              .getFreightProDetails(goodsInfo.value.productCode ?? "",
+                  const JsonEncoder().convert([provinceCode]))
+              .then((value) {
+            freightInfo(value);
+
+            if (provinceCode.isNotEmpty) {
+              _goodsController.calculationPostage(provinceCode, chooseSpec,
+                  postage, logistic, buyNum.value, freightInfo.value);
+            }
+          });
+        });
+
+        ///监听地址每次变化
+        ever<CustomerAddress>(_addressController.customerAddressObs, (value) {
+          final provinceCode = value.provinceCode ?? "";
+          Get.find<FreightController>()
+              .getFreightProDetails(goodsInfo.value.productCode ?? "",
+                  const JsonEncoder().convert([provinceCode]))
+              .then((value) {
+            freightInfo(value);
+
+            if (provinceCode.isNotEmpty) {
+              _goodsController.calculationPostage(provinceCode, chooseSpec,
+                  postage, logistic, buyNum.value, freightInfo.value);
+            }
+          });
         });
       }
+
+      // if (goodsInfo.value.product?.typeCode == "logistics") {
+      //   /// 获取商品运费模板
+      //   Get.find<FreightController>()
+      //       .getFreightDetails(
+      //           code: goodsInfo.value.product?.logistictempCode ?? "")
+      //       .then((value) {
+      //     freightInfo(value);
+      //   });
+      //
+      //   _addressController.init().then((value) {
+      //     final provinceCode =
+      //         _addressController.customerChooseAddress.provinceCode ?? "";
+      //     if (provinceCode.isNotEmpty) {
+      //       _goodsController.calculationPostage(provinceCode, chooseSpec,
+      //           postage, logistic, buyNum.value, freightInfo.value);
+      //     }
+      //   });
+      // }
       // getCoupons();
     }
   }
@@ -224,9 +261,9 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                     SliverToBoxAdapter(
                       child: DSTouchable(
                           onPress: () {
-                            ShareUtil().initFluWx().then((value) {
-                              ShareUtil().share();
-                            });
+                            // ShareUtil().initFluWx().then((value) {
+                            //   ShareUtil().share();
+                            // });
                           },
                           child: getGoodsMessage()),
                     ),
@@ -395,7 +432,6 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                       ),
                       const SizedBox(height: 8),
                       SizedBox(
-                        height: 32,
                         child: Row(
                           children: [
                             Flexible(
@@ -684,7 +720,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                             postage,
                             logistic,
                             buyNum.value,
-                            postageModel);
+                            freightInfo.value);
                       },
                     ),
                   ),
@@ -724,12 +760,14 @@ class _GoodsDetailsState extends State<GoodsDetails> {
     final String provinceCode =
         _addressController.customerChooseAddress.provinceCode ?? "";
 
-    _goodsController
-        .getPostage(goodsInfo.value.productCode!, provinceCode, postageModel)
-        .then((value) {
-      _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
-          logistic, buyNum.value, postageModel);
-    });
+    if (goodsInfo.value.product?.typeCode == "logistics") {
+      if (freightInfo.value.code != null) {
+        if (provinceCode.isNotEmpty) {
+          _goodsController.calculationPostage(provinceCode, chooseSpec, postage,
+              logistic, buyNum.value, freightInfo.value);
+        }
+      }
+    }
   }
 
   ///获取优惠券，普通优惠券和vip前后关联，先后关系
@@ -1400,7 +1438,7 @@ class _GoodsDetailsState extends State<GoodsDetails> {
                                       postage,
                                       logistic,
                                       buyNum.value,
-                                      postageModel);
+                                      freightInfo.value);
                                 },
                               ),
                             ),

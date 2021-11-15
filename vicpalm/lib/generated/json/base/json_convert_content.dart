@@ -109,8 +109,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/un_examine_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/un_examine_info_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/cart_logistics_temple_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/delegate_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
@@ -165,6 +163,8 @@ import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/custo
 import 'package:com_weclubbing_vicpalm/generated/json/customer_source_array_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_merchant_list_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_service_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/check_in_service_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
@@ -311,6 +311,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_exp
 import 'package:com_weclubbing_vicpalm/generated/json/get_expire_mine_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_apply_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_apply_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/check_in_fee_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_merchant_tag_model_entity.dart';
@@ -329,8 +331,6 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/generated/json/company_goods_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/bankcard_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_team_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_member_clerk_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_tag_list_response_entity.dart';
@@ -353,8 +353,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_tag_c
 import 'package:com_weclubbing_vicpalm/generated/json/get_tag_code_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchants_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_selected_merchants_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/params_entity.dart';
@@ -661,10 +659,6 @@ class JsonConvert<T> {
 				return unExamineInfoFromJson(data as UnExamineInfo, json) as T;
 			case UnExamineInfoList:
 				return unExamineInfoListFromJson(data as UnExamineInfoList, json) as T;
-			case CartLogisticsTempleEntity:
-				return cartLogisticsTempleEntityFromJson(data as CartLogisticsTempleEntity, json) as T;
-			case CartLogisticsTempleLogisticsTemple:
-				return cartLogisticsTempleLogisticsTempleFromJson(data as CartLogisticsTempleLogisticsTemple, json) as T;
 			case DelegateResponse:
 				return delegateResponseFromJson(data as DelegateResponse, json) as T;
 			case DelegateResponseList:
@@ -831,6 +825,8 @@ class JsonConvert<T> {
 				return customerMerchantListModelEntityFromJson(data as CustomerMerchantListModelEntity, json) as T;
 			case CustomerMerchantListModelList:
 				return customerMerchantListModelListFromJson(data as CustomerMerchantListModelList, json) as T;
+			case CheckInServiceListEntity:
+				return checkInServiceListEntityFromJson(data as CheckInServiceListEntity, json) as T;
 			case PersonalAcEntity:
 				return personalAcEntityFromJson(data as PersonalAcEntity, json) as T;
 			case AgentListModelEntity:
@@ -1247,6 +1243,8 @@ class JsonConvert<T> {
 				return getExpireMineResponseDataListFromJson(data as GetExpireMineResponseDataList, json) as T;
 			case GetApplyListResponseData:
 				return getApplyListResponseDataFromJson(data as GetApplyListResponseData, json) as T;
+			case CheckInFeeListEntity:
+				return checkInFeeListEntityFromJson(data as CheckInFeeListEntity, json) as T;
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataFromJson(data as GetRecommendMerchantListResponseData, json) as T;
 			case DynamicNewsMerchantTagModelEntity:
@@ -1275,8 +1273,6 @@ class JsonConvert<T> {
 				return companyGoodsListMerchantFromJson(data as CompanyGoodsListMerchant, json) as T;
 			case BankcardEntity:
 				return bankcardEntityFromJson(data as BankcardEntity, json) as T;
-			case GetUserLowerTeamListResponseData:
-				return getUserLowerTeamListResponseDataFromJson(data as GetUserLowerTeamListResponseData, json) as T;
 			case GetImMemberClerkInfoEntityData:
 				return getImMemberClerkInfoEntityDataFromJson(data as GetImMemberClerkInfoEntityData, json) as T;
 			case GetImMemberClerkInfoEntityDataList:
@@ -1325,8 +1321,6 @@ class JsonConvert<T> {
 				return getTagCodeResponseDataFromJson(data as GetTagCodeResponseData, json) as T;
 			case GetSelfImInfoData:
 				return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
-			case OrderDeleteEntity:
-				return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
 			case GetImSelectedMerchantsEntity:
 				return getImSelectedMerchantsEntityFromJson(data as GetImSelectedMerchantsEntity, json) as T;
 			case ParamsEntity:
@@ -1658,10 +1652,6 @@ class JsonConvert<T> {
 				return unExamineInfoToJson(data as UnExamineInfo);
 			case UnExamineInfoList:
 				return unExamineInfoListToJson(data as UnExamineInfoList);
-			case CartLogisticsTempleEntity:
-				return cartLogisticsTempleEntityToJson(data as CartLogisticsTempleEntity);
-			case CartLogisticsTempleLogisticsTemple:
-				return cartLogisticsTempleLogisticsTempleToJson(data as CartLogisticsTempleLogisticsTemple);
 			case DelegateResponse:
 				return delegateResponseToJson(data as DelegateResponse);
 			case DelegateResponseList:
@@ -1828,6 +1818,8 @@ class JsonConvert<T> {
 				return customerMerchantListModelEntityToJson(data as CustomerMerchantListModelEntity);
 			case CustomerMerchantListModelList:
 				return customerMerchantListModelListToJson(data as CustomerMerchantListModelList);
+			case CheckInServiceListEntity:
+				return checkInServiceListEntityToJson(data as CheckInServiceListEntity);
 			case PersonalAcEntity:
 				return personalAcEntityToJson(data as PersonalAcEntity);
 			case AgentListModelEntity:
@@ -2244,6 +2236,8 @@ class JsonConvert<T> {
 				return getExpireMineResponseDataListToJson(data as GetExpireMineResponseDataList);
 			case GetApplyListResponseData:
 				return getApplyListResponseDataToJson(data as GetApplyListResponseData);
+			case CheckInFeeListEntity:
+				return checkInFeeListEntityToJson(data as CheckInFeeListEntity);
 			case GetRecommendMerchantListResponseData:
 				return getRecommendMerchantListResponseDataToJson(data as GetRecommendMerchantListResponseData);
 			case DynamicNewsMerchantTagModelEntity:
@@ -2272,8 +2266,6 @@ class JsonConvert<T> {
 				return companyGoodsListMerchantToJson(data as CompanyGoodsListMerchant);
 			case BankcardEntity:
 				return bankcardEntityToJson(data as BankcardEntity);
-			case GetUserLowerTeamListResponseData:
-				return getUserLowerTeamListResponseDataToJson(data as GetUserLowerTeamListResponseData);
 			case GetImMemberClerkInfoEntityData:
 				return getImMemberClerkInfoEntityDataToJson(data as GetImMemberClerkInfoEntityData);
 			case GetImMemberClerkInfoEntityDataList:
@@ -2322,8 +2314,6 @@ class JsonConvert<T> {
 				return getTagCodeResponseDataToJson(data as GetTagCodeResponseData);
 			case GetSelfImInfoData:
 				return getSelfImInfoDataToJson(data as GetSelfImInfoData);
-			case OrderDeleteEntity:
-				return orderDeleteEntityToJson(data as OrderDeleteEntity);
 			case GetImSelectedMerchantsEntity:
 				return getImSelectedMerchantsEntityToJson(data as GetImSelectedMerchantsEntity);
 			case ParamsEntity:
@@ -2794,12 +2784,6 @@ class JsonConvert<T> {
 		if(type == (UnExamineInfoList).toString()){
 			return UnExamineInfoList().fromJson(json);
 		}
-		if(type == (CartLogisticsTempleEntity).toString()){
-			return CartLogisticsTempleEntity().fromJson(json);
-		}
-		if(type == (CartLogisticsTempleLogisticsTemple).toString()){
-			return CartLogisticsTempleLogisticsTemple().fromJson(json);
-		}
 		if(type == (DelegateResponse).toString()){
 			return DelegateResponse().fromJson(json);
 		}
@@ -3048,6 +3032,9 @@ class JsonConvert<T> {
 		}
 		if(type == (CustomerMerchantListModelList).toString()){
 			return CustomerMerchantListModelList().fromJson(json);
+		}
+		if(type == (CheckInServiceListEntity).toString()){
+			return CheckInServiceListEntity().fromJson(json);
 		}
 		if(type == (PersonalAcEntity).toString()){
 			return PersonalAcEntity().fromJson(json);
@@ -3673,6 +3660,9 @@ class JsonConvert<T> {
 		if(type == (GetApplyListResponseData).toString()){
 			return GetApplyListResponseData().fromJson(json);
 		}
+		if(type == (CheckInFeeListEntity).toString()){
+			return CheckInFeeListEntity().fromJson(json);
+		}
 		if(type == (GetRecommendMerchantListResponseData).toString()){
 			return GetRecommendMerchantListResponseData().fromJson(json);
 		}
@@ -3714,9 +3704,6 @@ class JsonConvert<T> {
 		}
 		if(type == (BankcardEntity).toString()){
 			return BankcardEntity().fromJson(json);
-		}
-		if(type == (GetUserLowerTeamListResponseData).toString()){
-			return GetUserLowerTeamListResponseData().fromJson(json);
 		}
 		if(type == (GetImMemberClerkInfoEntityData).toString()){
 			return GetImMemberClerkInfoEntityData().fromJson(json);
@@ -3789,9 +3776,6 @@ class JsonConvert<T> {
 		}
 		if(type == (GetSelfImInfoData).toString()){
 			return GetSelfImInfoData().fromJson(json);
-		}
-		if(type == (OrderDeleteEntity).toString()){
-			return OrderDeleteEntity().fromJson(json);
 		}
 		if(type == (GetImSelectedMerchantsEntity).toString()){
 			return GetImSelectedMerchantsEntity().fromJson(json);
@@ -4288,12 +4272,6 @@ class JsonConvert<T> {
 		if(<UnExamineInfoList>[] is M){
 			return data.map<UnExamineInfoList>((e) => UnExamineInfoList().fromJson(e)).toList() as M;
 		}
-		if(<CartLogisticsTempleEntity>[] is M){
-			return data.map<CartLogisticsTempleEntity>((e) => CartLogisticsTempleEntity().fromJson(e)).toList() as M;
-		}
-		if(<CartLogisticsTempleLogisticsTemple>[] is M){
-			return data.map<CartLogisticsTempleLogisticsTemple>((e) => CartLogisticsTempleLogisticsTemple().fromJson(e)).toList() as M;
-		}
 		if(<DelegateResponse>[] is M){
 			return data.map<DelegateResponse>((e) => DelegateResponse().fromJson(e)).toList() as M;
 		}
@@ -4542,6 +4520,9 @@ class JsonConvert<T> {
 		}
 		if(<CustomerMerchantListModelList>[] is M){
 			return data.map<CustomerMerchantListModelList>((e) => CustomerMerchantListModelList().fromJson(e)).toList() as M;
+		}
+		if(<CheckInServiceListEntity>[] is M){
+			return data.map<CheckInServiceListEntity>((e) => CheckInServiceListEntity().fromJson(e)).toList() as M;
 		}
 		if(<PersonalAcEntity>[] is M){
 			return data.map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e)).toList() as M;
@@ -5167,6 +5148,9 @@ class JsonConvert<T> {
 		if(<GetApplyListResponseData>[] is M){
 			return data.map<GetApplyListResponseData>((e) => GetApplyListResponseData().fromJson(e)).toList() as M;
 		}
+		if(<CheckInFeeListEntity>[] is M){
+			return data.map<CheckInFeeListEntity>((e) => CheckInFeeListEntity().fromJson(e)).toList() as M;
+		}
 		if(<GetRecommendMerchantListResponseData>[] is M){
 			return data.map<GetRecommendMerchantListResponseData>((e) => GetRecommendMerchantListResponseData().fromJson(e)).toList() as M;
 		}
@@ -5208,9 +5192,6 @@ class JsonConvert<T> {
 		}
 		if(<BankcardEntity>[] is M){
 			return data.map<BankcardEntity>((e) => BankcardEntity().fromJson(e)).toList() as M;
-		}
-		if(<GetUserLowerTeamListResponseData>[] is M){
-			return data.map<GetUserLowerTeamListResponseData>((e) => GetUserLowerTeamListResponseData().fromJson(e)).toList() as M;
 		}
 		if(<GetImMemberClerkInfoEntityData>[] is M){
 			return data.map<GetImMemberClerkInfoEntityData>((e) => GetImMemberClerkInfoEntityData().fromJson(e)).toList() as M;
@@ -5283,9 +5264,6 @@ class JsonConvert<T> {
 		}
 		if(<GetSelfImInfoData>[] is M){
 			return data.map<GetSelfImInfoData>((e) => GetSelfImInfoData().fromJson(e)).toList() as M;
-		}
-		if(<OrderDeleteEntity>[] is M){
-			return data.map<OrderDeleteEntity>((e) => OrderDeleteEntity().fromJson(e)).toList() as M;
 		}
 		if(<GetImSelectedMerchantsEntity>[] is M){
 			return data.map<GetImSelectedMerchantsEntity>((e) => GetImSelectedMerchantsEntity().fromJson(e)).toList() as M;

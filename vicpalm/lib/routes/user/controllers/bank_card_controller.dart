@@ -151,7 +151,7 @@ class BankCardController extends GetxController with ProfitService {
 
      */
 
-    late bool result;
+    ApiClientResult? result;
     if (cardId == null) {
       /// 添加
       result = await addBankCard(
@@ -171,10 +171,16 @@ class BankCardController extends GetxController with ProfitService {
           isDefault: isDefault ? 1 : 0);
     }
 
-    if (result) {
-      DSToast.show(text: "操作成功");
+    if (result == null) {
+      DSToast.show(text: "数据返回错误，请联系管理员");
+      return false;
     }
-    return result;
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+    } else {
+      DSToast.show(text: result.message ?? "操作失败");
+    }
+    return result.result;
   }
 
   /// 编辑对公银行卡
