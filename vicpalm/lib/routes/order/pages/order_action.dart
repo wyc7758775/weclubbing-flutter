@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_status_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -31,7 +32,8 @@ class OrderAction extends StatelessWidget {
       {Key? key,
       required this.order,
       required this.listController,
-      required this.orderBelongTo})
+      required this.orderBelongTo,
+      this.isShowAfterAfter})
       : super(key: key);
 
   /// orderItem 控制器
@@ -45,6 +47,13 @@ class OrderAction extends StatelessWidget {
 
   /// 合并订单模块
   final _orderPayController = Get.find<OrderBatchPayController>();
+
+  /// 订单详情 售后控制器
+  /// todo:这个是一个功能的业务组件，在这里调用的话，会拿不到订单的数据
+  // final _orderDetailAfter = Get.find<OrderDetailAfterController>();
+
+  ///
+  final bool? isShowAfterAfter;
 
   /// 当前按钮
   List<dynamic>? _options;
@@ -203,6 +212,19 @@ class OrderAction extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '上传售后凭证'),
+      OrderButtonInMerchant.agreeAfter: DSButton(
+          onPress: () {
+            _orderController.agreeAfter(order);
+          },
+          size: DSButtonSize.medium,
+          type: DSButtonType.primary,
+          text: '同意'),
+      OrderButtonInMerchant.rejectAfter: DSButton(
+          onPress: () {
+            _orderController.rejectAfter(order);
+          },
+          size: DSButtonSize.medium,
+          text: '拒绝'),
       OrderButtonInMerchant.imUser: DSButton(
           onPress: () {
             _orderController.routeChat(order, OrderImTargetType.user);
@@ -236,7 +258,9 @@ class OrderAction extends StatelessWidget {
         merchantCode: _userController.userInfo.merchantCode ??
             order.storeCode ??
             '', // 暂时用这个code,应该是要用代理权限那个界面传过来的code
-        afterSale: orderItems.afterSale);
+        afterSale: orderItems.afterSale,
+        isShowAfterAfter:
+            isShowAfterAfter != null ? isShowAfterAfter as bool : false);
     List<Widget> tempList = []; // 占位符
     if (orderBelongTo == OrderBelongToType.user) {
       final extraButtons = [

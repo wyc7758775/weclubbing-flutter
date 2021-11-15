@@ -93,6 +93,15 @@ enum OrderButtonInMerchant {
   /// 上传寄回凭证
   upAfter,
 
+  /// 同意售后
+  agreeAfter,
+
+  /// 拒绝售后
+  rejectAfter,
+
+  /// 确认受到退货
+  confirmGet,
+
   /// 联系买家
   imUser,
 

@@ -35,4 +35,11 @@ class OrderApi {
 
   /// 用户发起售后
   static const String complainOrder = '/order/customerorder/complain';
+
+  /// 用户取消售后
+  static const String cancelComplainOrder =
+      '/order/customerorder/cancelComplain';
+
+  /// 回复售后
+  static const String afterSaleReply = '/order/aftersalereply/reply';
 }

@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
@@ -31,6 +32,9 @@ class OrderDetailProduct extends StatelessWidget {
 
   ///
   final _orderController = Get.find<OrderController>();
+
+  /// 订单详情 售后控制器
+  final _orderDetailAfter = Get.find<OrderDetailAfterController>();
 
   ///
   final OrderBelongToType orderBelongTo;
@@ -219,7 +223,9 @@ class OrderDetailProduct extends StatelessWidget {
       );
     } else if (tempButton == OrderDetailProductButton.cancle) {
       return DSButton(
-        onPress: () {},
+        onPress: () {
+          _orderDetailAfter.cancelAfter();
+        },
         type: DSButtonType.primary,
         text: '取消申请',
       );

@@ -171,6 +171,7 @@ class OrderInfoItemsAfterSale with JsonConvert<OrderInfoItemsAfterSale> {
   String? title;
   int? status;
   String? typeCode;
+  String? description;
 }
 
 class OrderInfoItemsOrderAfter with JsonConvert<OrderInfoItemsOrderAfter> {

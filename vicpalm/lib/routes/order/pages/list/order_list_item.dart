@@ -87,6 +87,8 @@ class OrderItem extends StatelessWidget {
     final String orderStatusText = _orderItemController
         .getOrderStatusText(
             status: order.status ?? 0,
+            afterSaleStatus: order.items?.first.afterSale?.status ?? 0,
+            afterSale: order.items?.first.afterSale,
             addressType: order.addressType ?? '',
             endPayTime: order.endPayTime,
             isSigned: order.isSigned,
@@ -95,7 +97,8 @@ class OrderItem extends StatelessWidget {
             merchantCode: _userController.userInfo.merchantCode,
             storeCode: order.storeCode,
             trackingNumberExist: order.trackingNumberExist,
-            typeCode: orderItems.typeCode ?? '')['tagText']
+            typeCode: orderItems.typeCode ?? '',
+            orderType: orderBelongTo as OrderBelongToType)['tagText']
         .toString();
 
     return SizedBox(

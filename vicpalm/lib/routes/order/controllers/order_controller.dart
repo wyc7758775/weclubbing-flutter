@@ -22,6 +22,7 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'order_detail_after_controller.dart';
 import 'order_status_controller.dart';
 
 /// 控制器
@@ -30,7 +31,7 @@ class OrderController extends GetxController with OrderMakeService {
   OrderController();
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.put(UserController());
 
   /// orderitem 控制器
   final _orderItemController = Get.put(OrderItemController());
@@ -345,7 +346,6 @@ class OrderController extends GetxController with OrderMakeService {
     if (orderItem.afterSale != null) {
       afterSale = orderItem.afterSale;
     }
-    print('售后的数据列表：${orderItem.afterSale}');
 
     if (status == 2) {
       tempButton = isShowAfterButton(returnAble, afterSale);
@@ -360,14 +360,15 @@ class OrderController extends GetxController with OrderMakeService {
       int returnAble, dynamic afterSale) {
     bool isAfterStatus = true;
     dynamic afterStatus = afterSale?.status ?? 0;
-    if (afterSale != null ||
-        afterStatus == 1 ||
-        afterStatus == 2 ||
-        afterStatus == 4 ||
-        afterStatus == 5) {
+    if (afterSale != null &&
+        (afterStatus == 1 ||
+            afterStatus == 2 ||
+            afterStatus == 4 ||
+            afterStatus == 5)) {
       isAfterStatus = false;
     }
 
+    print(isAfterStatus);
     if (isAfterStatus && returnAble == 1) {
       return OrderDetailProductButton.after;
     }
@@ -687,5 +688,63 @@ class OrderController extends GetxController with OrderMakeService {
         ),
       );
     }
+  }
+
+  /// 同意买家退货
+  void agreeAfter(OrderInfoEntity order) {
+    if (order.items?.first.afterSale?.typeCode == 'return_order') {
+      agreeAfterInReturnOrder();
+    } else {
+      agreeAfterInRefundOrder(order);
+    }
+  }
+
+  /// 同意买家 仅退款
+  void agreeAfterInRefundOrder(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '提示',
+        messageText: '确认是否同意退款申请（仅退款）',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_agree');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+          }
+        });
+  }
+
+  ///  同意买家 退货退款
+  void agreeAfterInReturnOrder() {}
+
+  /// 商家拒绝售后
+  void rejectAfter(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '提示',
+        messageText: '确认是否拒绝售后申请',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_refuse');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+          }
+        });
   }
 }

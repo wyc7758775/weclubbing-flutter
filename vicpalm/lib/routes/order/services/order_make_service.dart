@@ -11,11 +11,13 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_action_after_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_cancel_coomplain_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_reply_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -238,7 +240,7 @@ mixin OrderMakeService {
     }
   }
 
-  /// 获取订单详情
+  /// 获取订单详情 211115144451
   Future<OrderInfoEntity> getOrderInfoByCode(String code) async {
     late OrderInfoEntity orderInfoEntity;
     try {
@@ -407,6 +409,46 @@ mixin OrderMakeService {
             "title": title,
             "description": description ?? '',
             "url": url ?? ''
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// /customerorder/cancelComplain
+  /// 用户取消售后申请
+  Future<OrderCancelCoomplainEntity?> cancelComplainOrder(
+      {required String afterSaleCode}) async {
+    try {
+      final result = await ApiClient().postResult<OrderCancelCoomplainEntity>(
+          path: OrderApi.cancelComplainOrder,
+          query: <String, String>{'afterSaleCode': afterSaleCode},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 同意/拒绝 售后
+  Future<OrderReplyEntity?> afterSaleReplyOrder(
+      {required String afterSaleCode, required String typeCode}) async {
+    try {
+      final result = await ApiClient().postResult<OrderReplyEntity>(
+          path: OrderApi.afterSaleReply,
+          query: <String, String>{
+            'afterSaleCode': afterSaleCode,
+            'typeCode': typeCode, //'store_agree',
+            'userCode': _userController.userInfo.code.toString(),
+            'content': '{}',
           },
           showLoading: true);
 

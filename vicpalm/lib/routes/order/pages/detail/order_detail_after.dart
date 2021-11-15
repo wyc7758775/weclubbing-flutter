@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 订单详情 - 售后模块
 class OrderDetailAfter extends StatelessWidget {
@@ -98,7 +99,7 @@ class OrderDetailAfter extends StatelessWidget {
               ),
             DSCell(
               title: '申请时间',
-              value: Util.getEndTimeText(_orderDetailAfter.createTime),
+              value: _orderDetailAfter.createTime,
             ),
             DSCell(
               title: _orderDetailAfter.reasonTitle,

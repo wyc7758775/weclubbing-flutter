@@ -1,3 +1,5 @@
+import 'order_info_entity.dart';
+
 /// 订单item上面按钮出现的时机
 class OrderButtonsEntity {
   /// 订单的状态
@@ -31,7 +33,10 @@ class OrderButtonsEntity {
   String merchantCode;
 
   /// 售后
-  dynamic afterSale;
+  OrderInfoItemsAfterSale? afterSale;
+
+  /// 是否展示订单详情中的售后按钮
+  bool isShowAfterAfter;
 
   ///
   OrderButtonsEntity(
@@ -45,5 +50,6 @@ class OrderButtonsEntity {
       this.onshelfStoreCode = '',
       this.storeCode = '',
       this.merchantCode = '',
-      this.afterSale]);
+      this.afterSale,
+      this.isShowAfterAfter = false]);
 }
