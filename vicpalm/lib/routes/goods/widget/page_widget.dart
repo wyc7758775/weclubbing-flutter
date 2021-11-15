@@ -131,7 +131,7 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onPanDown: (isTouchHideInput ?? true)
+          onVerticalDragUpdate: (isTouchHideInput ?? true)
               ? (details) {
                   FocusScope.of(context).requestFocus(FocusNode());
                 }

@@ -178,18 +178,15 @@ mixin ProfitService {
   }
 
   /// 解除绑定
-  Future<bool> delBandCard(String id) async {
-    var tag = false;
+  Future<ApiClientResult?> delBandCard(String id) async {
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
           path: ApiProfit.bankCardDel, query: <String, String>{"id": id});
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 获取未审核金额
@@ -426,7 +423,7 @@ mixin ProfitService {
     String? endTime,
   }) async {
     // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款 6红包
 
     final data = {
       "index": index ?? 1,
@@ -517,6 +514,28 @@ mixin ProfitService {
               endTime ?? DateTime.now().toString().substring(0, 19);
         }
         break;
+      case 6:
+        {
+          data["relationType"] = "relation_type_group";
+          switch (secondTypeIndex) {
+            case 0:
+              {
+                data["type"] = "['type_pay','type_income']";
+              }
+              break;
+            case 1:
+              {
+                data["type"] = "['type_income']";
+              }
+              break;
+            case 2:
+              {
+                data["type"] = "['type_pay']";
+              }
+              break;
+          }
+        }
+        break;
     }
 
     data.removeWhere((key, value) => value == "" || value == null);
@@ -547,7 +566,7 @@ mixin ProfitService {
       "endTime": endTime,
     };
     // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款 6红包
     switch (typeIndex) {
       case 0:
         {
@@ -629,6 +648,28 @@ mixin ProfitService {
           data["statuses"] = "['1','2','3','4']";
         }
         break;
+      case 6:
+        {
+          data["relationType"] = "relation_type_group";
+          switch (secondTypeIndex) {
+            case 0:
+              {
+                data["type"] = "['type_pay','type_income']";
+              }
+              break;
+            case 1:
+              {
+                data["type"] = "['type_income']";
+              }
+              break;
+            case 2:
+              {
+                data["type"] = "['type_pay']";
+              }
+              break;
+          }
+        }
+        break;
     }
 
     // if (data["startTime"]!.isEmpty) {
@@ -661,6 +702,7 @@ mixin ProfitService {
     try {
       final result = await ApiClient().postResult<IdCardInfo>(
           path: ApiProfit.scanIdCard,
+          showLoading: true,
           query: <String, String>{
             "imageUrl": url,
             "configure": configure == 0 ? "face" : "back"

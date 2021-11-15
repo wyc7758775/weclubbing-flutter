@@ -109,7 +109,16 @@ class BankCardController extends GetxController with ProfitService {
     // }
 
     final result = await delBandCard(bankCard.id ?? "");
-    return result;
+    if (result == null) {
+      DSToast.show(text: "数据返回错误，请联系管理员");
+      return false;
+    }
+    if (result.result) {
+      DSToast.show(text: "操作成功");
+    } else {
+      DSToast.show(text: result.message ?? "操作失败");
+    }
+    return result.result;
   }
 
   /// 编辑银行卡

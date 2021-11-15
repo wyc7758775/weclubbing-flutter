@@ -602,7 +602,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
               : widget.fileType == FileType.video
                   ? RequestType.video
                   : RequestType.all,
-      specialPickerType: widget.fileType == FileType.image
+      specialPickerType: widget.fileType != FileType.image
           ? SpecialPickerType.wechatMoment
           : SpecialPickerType.noPreview,
     );
