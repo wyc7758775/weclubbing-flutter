@@ -8,4 +8,7 @@ class LivePageKeys {
 
   /// 直播-主播端-直播界面
   static const String livePush = '/livePush';
+
+  /// 直播-主播端-预播管理
+  static const String livePushPrepare = '/livePushPrepare';
 }

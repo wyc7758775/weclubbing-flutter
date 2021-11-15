@@ -67,14 +67,9 @@ class _DesignPreviewState extends State<DesignPreview> {
     final _systemTextStyle = TextStyle(
       fontSize: _fs,
       fontWeight: _fw,
-      backgroundColor: Colors.blue,
     );
     final _adaptTextStyle = context.typography.size1
-        .copyWith(
-          fontSize: _fs.adaptFontSize,
-          // fontWeight: _fw,
-          backgroundColor: Colors.blue,
-        )
+        .copyWith(fontSize: _fs.adaptFontSize)
         .setFW(_fw);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -94,14 +89,34 @@ class _DesignPreviewState extends State<DesignPreview> {
             ..._renderTextWidgets(),
             const Text('通过滚轮调整字体：'),
             const Text('系统：'),
-            Text(
-              '字号 size (${_systemTextStyle.fontSize}) 粗细 weight (${_systemTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
-              style: _systemTextStyle,
+            Container(
+              color: Colors.blue,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '字号 size (${_systemTextStyle.fontSize!.toStringAsFixed(2)}) 粗细 weight (${_systemTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
+                      style: _systemTextStyle,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
             ),
             const Text('适配：'),
-            Text(
-              '字号 size (${_adaptTextStyle.fontSize}) 粗细 weight (${_adaptTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
-              style: _adaptTextStyle,
+            Container(
+              color: Colors.blue,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '字号 size (${_adaptTextStyle.fontSize!.toStringAsFixed(2)}) 粗细 weight (${_adaptTextStyle.fontWeight.toString().replaceAll('FontWeight.w', '')})',
+                      style: _adaptTextStyle,
+                      maxLines: 1,
+                    ),
+                  ),
+                ],
+              ),
             ),
             TextField(
               decoration: const InputDecoration(
@@ -116,11 +131,11 @@ class _DesignPreviewState extends State<DesignPreview> {
                 children: [
                   Expanded(
                     child: CupertinoPicker.builder(
-                      childCount: 72,
+                      childCount: 161,
                       itemExtent: 40,
                       onSelectedItemChanged: (index) {
                         setState(() {
-                          _fs = 8 + (index * 0.5);
+                          _fs = 8 + (index * 0.2);
                         });
                       },
                       itemBuilder: (context, index) {
@@ -128,7 +143,7 @@ class _DesignPreviewState extends State<DesignPreview> {
                           height: 40,
                           alignment: Alignment.center,
                           child: Text(
-                            (8 + (index * 0.5)).toString(),
+                            (8 + (index * 0.2)).toStringAsFixed(2).toString(),
                           ),
                         );
                       },
@@ -222,10 +237,22 @@ class _DesignPreviewState extends State<DesignPreview> {
     };
     final _widgets = <Widget>[];
     _textStyles.forEach((key, style) {
-      _widgets.add(Text(
-        '名称($key) 字号(${style.fontSize}) 粗细(${style.fontWeight.toString().replaceAll('FontWeight.w', '')})',
-        style: style.copyWith(backgroundColor: Colors.blue),
-      ));
+      _widgets.add(
+        Container(
+          color: Colors.blue,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '名称($key) 字号(${style.fontSize}) 粗细(${style.fontWeight.toString().replaceAll('FontWeight.w', '')})',
+                  style: style,
+                  maxLines: 1,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
       _widgets.add(const SizedBox(height: 8));
     });
     return _widgets;

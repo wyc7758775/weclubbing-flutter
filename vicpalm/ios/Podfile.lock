@@ -101,7 +101,11 @@ PODS:
   - tx_lite_av_sdk (0.0.1):
     - Flutter
     - TXLiteAVSDK_Professional
+<<<<<<< HEAD
+  - TXLiteAVSDK_Professional (9.3.10763)
+=======
   - TXLiteAVSDK_Professional (8.9.10361)
+>>>>>>> 3a78234c646d56e7a9125b753257bc24200f5a9d
   - url_launcher (0.0.1):
     - Flutter
   - video_compress (0.3.0):
@@ -286,7 +290,11 @@ SPEC CHECKSUMS:
   shared_preferences: 5033afbb22d372e15aff8ff766df9021b845f273
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   tx_lite_av_sdk: 9fa7020b957954c7a0574570ff79c1f339b28a63
+<<<<<<< HEAD
+  TXLiteAVSDK_Professional: ffce98ab1e0e202e9795712318220d77739f11d0
+=======
   TXLiteAVSDK_Professional: 91a6b31cb567596b2f1e8a212b2d40560c91f983
+>>>>>>> 3a78234c646d56e7a9125b753257bc24200f5a9d
   url_launcher: b6e016d912f04be9f5bf6e8e82dc599b7ba59649
   video_compress: fce97e4fb1dfd88175aa07d2ffc8a2f297f87fbe
   video_player: ecd305f42e9044793efd34846e1ce64c31ea6fcb
@@ -297,4 +305,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2
