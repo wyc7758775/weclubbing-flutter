@@ -11,7 +11,7 @@ class DSPhotoView extends Dialog {
   final int index;
 
   ///
-  final control = PageController();
+  PageController? control;
 
   ///
   DSPhotoView({Key? key, required this.images, required this.index})
@@ -21,30 +21,27 @@ class DSPhotoView extends Dialog {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
+    control ??= PageController(initialPage: index);
+
     return GestureDetector(
       child: Material(
         //创建透明层
         type: MaterialType.transparency, //透明类型
         child: Center(
-          child: Container(
+          child: SizedBox(
             width: size.width - 20,
-            constraints: BoxConstraints(maxHeight: size.height - 140),
+            height: size.height - 140,
             child: PageView.builder(
+              controller: control,
               itemBuilder: (BuildContext context, int index) {
                 String temp = images[index];
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    GestureDetector(
-                      child: Container(
-                          child: temp.startsWith("http")
-                              ? Image.network(temp,
-                                  width: size.width - 20, fit: BoxFit.contain)
-                              : Image.file(File(temp),
-                                  width: size.width - 20, fit: BoxFit.contain)),
-                      onTap: () {},
-                    )
-                  ],
+                return GestureDetector(
+                  child: Container(
+                    child: temp.startsWith("http")
+                        ? Image.network(temp, fit: BoxFit.contain)
+                        : Image.file(File(temp), fit: BoxFit.contain),
+                  ),
+                  onTap: () {},
                 );
               },
               itemCount: images.length,

@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_bindin
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -37,7 +38,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   TabController? tabController;
 
   ///  图片、视频列表
-  final uploaderList = <Map<String, Object>>[];
+  // final uploaderList = <Map<String, Object>>[];
+
+  final uploaderList = <String>[];
 
   ///  3D
   late var threeD = <String, Object>{};
@@ -222,20 +225,52 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         const SizedBox(
           height: 24,
         ),
-        DSText(
-          data: "照片或视频",
+        Text(
+          "照片或视频",
           style: TextStyle(color: DSColors.black, fontSize: 14),
         ),
         const SizedBox(
           height: 8,
         ),
-        DSText(
-          data: "最多上传9张图片或1个视频",
+        Text(
+          "最多上传9张图片或1个视频",
           style: TextStyle(fontSize: 12, color: DSColors.black9),
         ),
-        const SizedBox(
-          height: 12,
+        const SizedBox(height: 12),
+        DSFilePicker(
+          column: 3,
+          max: 9,
+          fileType: FileType.media,
+          fileList: uploaderList,
+          callBack: (list) {
+            for (final temp in list) {
+              if (temp.state == 0 && temp.url != null) {
+                uploaderList.add(temp.url!);
+              }
+            }
+          },
+          addBuilder: (BuildContext context, Size size, Function action) {
+            return DSTouchable(
+              onPress: () {
+                action();
+              },
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.image,
+                    size: 25,
+                    color: DSColors.color_E5,
+                  ),
+                  const SizedBox(height: 6),
+                  Text("图片/视频",
+                      style: TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                ],
+              ),
+            );
+          },
         ),
+        /*
         AliyunOssUploader(
           controller: aliYunController,
           props: DSUploaderProps(
@@ -305,6 +340,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             }
           },
         )
+        */
       ],
     );
   }
@@ -585,6 +621,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         typeName = list.typeName!;
       }
     }
+    /*
     _controller.publishNews(
       type: type,
       typeName: typeName,
@@ -594,6 +631,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
       clerk: isShowCard.value ? 1 : 0,
       syncToBranch: isShowShop.value.toString(),
     );
+
+     */
   }
 
   void typeEdit() {

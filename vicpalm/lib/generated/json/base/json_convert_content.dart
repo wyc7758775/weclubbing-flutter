@@ -161,6 +161,8 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/post_Create_Chatroom_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/chatroom_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
@@ -373,6 +375,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_team_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/qualification_and_identity_certification_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/radar_merchant_main_store_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/recommend_list_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
@@ -383,6 +387,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/tag_tree_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_info_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/user_merchant_function_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/user_statistics_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/bvideo_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/bvideo_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
@@ -997,6 +1005,8 @@ class JsonConvert<T> {
       case PostCreateChatroomEntity:
         return postCreateChatroomEntityFromJson(
             data as PostCreateChatroomEntity, json) as T;
+      case ChatroomInfo:
+        return chatroomInfoFromJson(data as ChatroomInfo, json) as T;
       case BalanceRecordListEntity:
         return balanceRecordListEntityFromJson(
             data as BalanceRecordListEntity, json) as T;
@@ -1801,6 +1811,9 @@ class JsonConvert<T> {
       case GetPersonalCertResponseData:
         return getPersonalCertResponseDataFromJson(
             data as GetPersonalCertResponseData, json) as T;
+      case RadarMerchantMainStoreEntity:
+        return radarMerchantMainStoreEntityFromJson(
+            data as RadarMerchantMainStoreEntity, json) as T;
       case RecommendList:
         return recommendListFromJson(data as RecommendList, json) as T;
       case RecommendListList:
@@ -1865,6 +1878,15 @@ class JsonConvert<T> {
       case UserInfoResponseDataMerchants:
         return userInfoResponseDataMerchantsFromJson(
             data as UserInfoResponseDataMerchants, json) as T;
+      case UserMerchantFunctionEntity:
+        return userMerchantFunctionEntityFromJson(
+            data as UserMerchantFunctionEntity, json) as T;
+      case PermissionsListItem:
+        return permissionsListItemFromJson(data as PermissionsListItem, json)
+            as T;
+      case UserStatisticsEntity:
+        return userStatisticsEntityFromJson(data as UserStatisticsEntity, json)
+            as T;
       case BvideoListEntity:
         return bvideoListEntityFromJson(data as BvideoListEntity, json) as T;
       case BvideoListList:
@@ -2418,6 +2440,8 @@ class JsonConvert<T> {
         return getSelfImInfoDataToJson(data as GetSelfImInfoData);
       case PostCreateChatroomEntity:
         return postCreateChatroomEntityToJson(data as PostCreateChatroomEntity);
+      case ChatroomInfo:
+        return chatroomInfoToJson(data as ChatroomInfo);
       case BalanceRecordListEntity:
         return balanceRecordListEntityToJson(data as BalanceRecordListEntity);
       case BalanceRecordListList:
@@ -3123,6 +3147,9 @@ class JsonConvert<T> {
       case GetPersonalCertResponseData:
         return getPersonalCertResponseDataToJson(
             data as GetPersonalCertResponseData);
+      case RadarMerchantMainStoreEntity:
+        return radarMerchantMainStoreEntityToJson(
+            data as RadarMerchantMainStoreEntity);
       case RecommendList:
         return recommendListToJson(data as RecommendList);
       case RecommendListList:
@@ -3182,6 +3209,13 @@ class JsonConvert<T> {
       case UserInfoResponseDataMerchants:
         return userInfoResponseDataMerchantsToJson(
             data as UserInfoResponseDataMerchants);
+      case UserMerchantFunctionEntity:
+        return userMerchantFunctionEntityToJson(
+            data as UserMerchantFunctionEntity);
+      case PermissionsListItem:
+        return permissionsListItemToJson(data as PermissionsListItem);
+      case UserStatisticsEntity:
+        return userStatisticsEntityToJson(data as UserStatisticsEntity);
       case BvideoListEntity:
         return bvideoListEntityToJson(data as BvideoListEntity);
       case BvideoListList:
@@ -3834,6 +3868,9 @@ class JsonConvert<T> {
     }
     if (type == (PostCreateChatroomEntity).toString()) {
       return PostCreateChatroomEntity().fromJson(json);
+    }
+    if (type == (ChatroomInfo).toString()) {
+      return ChatroomInfo().fromJson(json);
     }
     if (type == (BalanceRecordListEntity).toString()) {
       return BalanceRecordListEntity().fromJson(json);
@@ -4737,6 +4774,9 @@ class JsonConvert<T> {
     if (type == (GetPersonalCertResponseData).toString()) {
       return GetPersonalCertResponseData().fromJson(json);
     }
+    if (type == (RadarMerchantMainStoreEntity).toString()) {
+      return RadarMerchantMainStoreEntity().fromJson(json);
+    }
     if (type == (RecommendList).toString()) {
       return RecommendList().fromJson(json);
     }
@@ -4808,6 +4848,15 @@ class JsonConvert<T> {
     }
     if (type == (UserInfoResponseDataMerchants).toString()) {
       return UserInfoResponseDataMerchants().fromJson(json);
+    }
+    if (type == (UserMerchantFunctionEntity).toString()) {
+      return UserMerchantFunctionEntity().fromJson(json);
+    }
+    if (type == (PermissionsListItem).toString()) {
+      return PermissionsListItem().fromJson(json);
+    }
+    if (type == (UserStatisticsEntity).toString()) {
+      return UserStatisticsEntity().fromJson(json);
     }
     if (type == (BvideoListEntity).toString()) {
       return BvideoListEntity().fromJson(json);
@@ -6009,6 +6058,10 @@ class JsonConvert<T> {
           .map<PostCreateChatroomEntity>(
               (e) => PostCreateChatroomEntity().fromJson(e))
           .toList() as M;
+    }
+    if (<ChatroomInfo>[] is M) {
+      return data.map<ChatroomInfo>((e) => ChatroomInfo().fromJson(e)).toList()
+          as M;
     }
     if (<BalanceRecordListEntity>[] is M) {
       return data
@@ -7604,6 +7657,12 @@ class JsonConvert<T> {
               (e) => GetPersonalCertResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<RadarMerchantMainStoreEntity>[] is M) {
+      return data
+          .map<RadarMerchantMainStoreEntity>(
+              (e) => RadarMerchantMainStoreEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<RecommendList>[] is M) {
       return data
           .map<RecommendList>((e) => RecommendList().fromJson(e))
@@ -7735,6 +7794,22 @@ class JsonConvert<T> {
       return data
           .map<UserInfoResponseDataMerchants>(
               (e) => UserInfoResponseDataMerchants().fromJson(e))
+          .toList() as M;
+    }
+    if (<UserMerchantFunctionEntity>[] is M) {
+      return data
+          .map<UserMerchantFunctionEntity>(
+              (e) => UserMerchantFunctionEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PermissionsListItem>[] is M) {
+      return data
+          .map<PermissionsListItem>((e) => PermissionsListItem().fromJson(e))
+          .toList() as M;
+    }
+    if (<UserStatisticsEntity>[] is M) {
+      return data
+          .map<UserStatisticsEntity>((e) => UserStatisticsEntity().fromJson(e))
           .toList() as M;
     }
     if (<BvideoListEntity>[] is M) {

@@ -183,7 +183,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             front(url);
-                            submitIdFront(0);
+                            submitIdFront(1);
                           }
                         },
                         addBuilder:
@@ -221,7 +221,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
                             back(url);
-                            submitIdFront(1);
+                            submitIdFront(0);
                           }
                         },
                         addBuilder:
@@ -455,7 +455,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   void submitIdFront(int type) {
     /// 0人像，1国徽
     controller
-        .getIdMsgByImage(type == 0 ? back.value : front.value, type)
+        .getIdMsgByImage(type == 1 ? front.value : back.value, type)
         .then((value) {
       if (value != null) {
         if (type == 0) {
@@ -546,7 +546,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
         ed == controller.userIdState.value.validET &&
         name.text == controller.userIdState.value.name &&
         idNo.text == controller.userIdState.value.url &&
-        !isMatch) {
+        isMatch) {
       DSToast.show(text: "您当前没有做任何修改");
       return;
     }

@@ -106,27 +106,27 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
             height: 64,
             width: 64,
             decoration: BoxDecoration(
-              // image: DecorationImage(
-              //   image: NetworkImage(
-              //     headImg,
-              //   ),
-              //   fit: BoxFit.cover,
-              // ),
+              image: DecorationImage(
+                image: NetworkImage(
+                  headImg,
+                ),
+                fit: BoxFit.cover,
+              ),
               border: Border.all(
                 color: color,
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: DSImage.network(
-                headImg,
-                // width: 50,
-                // height: 50,
-                fit: BoxFit.cover,
-              ),
-            ),
+            // child: ClipRRect(
+            //   borderRadius: BorderRadius.circular(8),
+            //   child: DSImage.network(
+            //     headImg,
+            //     // width: 50,
+            //     // height: 50,
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
           ),
           Positioned(
             top: 2,

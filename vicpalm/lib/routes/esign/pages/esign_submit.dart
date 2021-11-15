@@ -88,8 +88,8 @@ class EsignSubmit extends StatelessWidget {
             child: Text(
               "您正在提交和《${protocolData.fileName}》相关协议的资料",
               style: TextStyle(
-                  color: DSColors.black3,
-                  fontSize: 16),
+                  color: DSColors.main_color_blue,
+                  fontSize: 13),
             ),
           ),
           if (protocolData.signStatus == 2 && protocolData.auditMemo != null && protocolData.auditMemo!.isNotEmpty && protocolData.signIde == signIde)
@@ -122,11 +122,14 @@ class EsignSubmit extends StatelessWidget {
                 type: DSButtonType.primary,
                 size: DSButtonSize.large,
                 onPress: () async {
-                  // Get.offNamedUntil<dynamic>(EsignPageKeys.underreview,
-                  //     (route) {
-                  //   return Get.currentRoute == EsignPageKeys.protocolDetail;
-                  // });
-                  controller.submitData(signIde, protocolData);
+                  Get.offNamedUntil<dynamic>(EsignPageKeys.underreview,
+                      (route) {
+                        print(Get.currentRoute);
+                        print(EsignPageKeys.protocolDetail);
+                    print(Get.currentRoute == EsignPageKeys.protocolDetail);
+                    return Get.currentRoute == EsignPageKeys.protocolDetail;
+                  });
+                  // controller.submitData(signIde, protocolData);
                 },
               )
           ),

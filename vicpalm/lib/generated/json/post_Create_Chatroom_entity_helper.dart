@@ -36,10 +36,10 @@ postCreateChatroomEntityFromJson(
   if (json['mute'] != null) {
     data.mute = json['mute'];
   }
-  if (json['affiliations_count'] != null) {
-    data.affiliationsCount = json['affiliations_count'] is String
-        ? int.tryParse(json['affiliations_count'])
-        : json['affiliations_count'].toInt();
+  if (json['affiliationsCount'] != null) {
+    data.affiliationsCount = json['affiliationsCount'] is String
+        ? int.tryParse(json['affiliationsCount'])
+        : json['affiliationsCount'].toInt();
   }
   if (json['affiliations'] != null) {
     data.affiliations =
@@ -112,7 +112,7 @@ Map<String, dynamic> postCreateChatroomEntityToJson(
   data['created'] = entity.created;
   data['custom'] = entity.custom;
   data['mute'] = entity.mute;
-  data['affiliations_count'] = entity.affiliationsCount;
+  data['affiliationsCount'] = entity.affiliationsCount;
   data['affiliations'] = entity.affiliations;
   data['public'] = entity.public;
   data['status'] = entity.status;
