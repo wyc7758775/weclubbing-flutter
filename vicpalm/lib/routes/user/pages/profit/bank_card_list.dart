@@ -217,9 +217,9 @@ class _BankCardListState extends State<BankCardList> {
   void toCardDetails(int index) {
     controller.bankCard = controller.dataList[index];
     Get.toNamed<dynamic>(UserPageKeys.bankCardDetails)!.then((dynamic value) {
-      if (value != null) {
-        controller.listController.callRefresh();
-      }
+      // if (value != null) {
+      controller.listController.callRefresh();
+      // }
     });
   }
 

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_member_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_controller.dart';
 
 /// 绑定类
@@ -10,6 +11,6 @@ class IMChatSettingBinding implements Bindings {
     Get.lazyPut<IMChatSettingController>(() {
       return IMChatSettingController();
     });
-    // Get.lazyPut<IMChatGrouosListController>(() => IMChatGrouosListController());
+    Get.lazyPut<IMChatMemberController>(() => IMChatMemberController());
   }
 }

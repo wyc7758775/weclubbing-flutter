@@ -786,7 +786,7 @@ class GetGoodsInfoResponseDataProduct
   // dynamic? currentAuditProductSub;
 
   ///
-  // dynamic? logistictempCode;
+  String? logistictempCode;
 
   ///
   // dynamic? createdUserName;

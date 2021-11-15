@@ -5,35 +5,46 @@
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 Widget buildSomeWidget() {
-    final _theme = context.theme;
+    // final _theme = context.theme;
+    final _theme = context.wbTheme;
 }
 ```
 
 ## 文字
 ```dart
 /// 文字样式分类
+/// 字体统一使用 HarmonyOS_Sans_SC 鸿蒙黑体
 /// color颜色统一为Color(0xFF27292B)
-/// fontWeight文字粗细统一为FontWeight.w500
+/// fontWeight文字粗细统一为FontWeight.w400
 /// t前缀代表textStyle/typography
 /// 后缀数字如28，代表字体大小
 /// 已做自适应适配，无需再次适配
 /// 无需调用adaptFontSize适配
 /// t28 t26 t24 t22 
 /// t18 t17 t16 t15 t14 t13 t12 t11
+///
+/// 使用方式
+/// context.t16 直接使用
+/// context.t16.fw600 改变字体粗细
+/// context.t16.setFW(FontWeight.w800) 自定义字体粗细
+/// context.t16.black(context) 改变字体颜色
+/// context.t16.setColor(context.black) 自定义字体颜色
+/// context.adaptTextStyle(36) 自定义适配字体大小
+///
 Widget buildSomeWidget() {
+    // final _typography = context.typography;
+    final _typography = context.wbTypography;
     return Row(
         children: [
-            // 直接使用
             Text('文字1', style: context.t16),
-            // 改变字体粗细
             Text('文字1', style: context.t16.fw600),
-            // 自定义适配
+            Text(
+                '文字1',
+                style: context.t16.black(context),
+            ),
             Text(
                 '文字2',
                 style: context.adaptTextStyle(36),
-                // style: context.t16.copyWith(
-                //     fontSize: 36.adaptFontSize,
-                // ),
             ),
         ],
     );
@@ -82,6 +93,8 @@ Widget buildSomeWidget() {
 /// color_ff6300_14 主题辅助色透明度14%
 /// color_orange_14 主题辅助色透明度14%
 Widget buildSomeWidget() {
+    // final _colorScheme = context.colorScheme;
+    final _colorScheme = context.wbColorScheme;
     return Container(
         color: context.black,
     );
@@ -117,9 +130,11 @@ Widget buildSomeWidget() {
 /// iconSize44 图标尺寸 44
 /// iconSize48 图标尺寸 48
 Widget buildSomeWidget() {
+    // final _size = context.size;
+    final _size = context.wbSize;
     return Row(
         children: [
-            const SizedBox(height: context.size.s2),
+            const SizedBox(height: context.wbSize.s2),
             /// ... 略
         ],
     );

@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/controllers/chat_setting_contro
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_groups_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
@@ -21,44 +22,43 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
   ///
   IMChatDeleteMemberList({Key? key}) : super(key: key);
 
-  final _grouosListController = Get.find<IMChatGrouosListController>();
+  // final _grouosListController = Get.find<IMChatGrouosListController>();
+
+  /// 表单控制器
+  final _settingController = Get.put(IMChatSettingController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
         titleText: '删除群成员',
-        showLeading: false,
       ),
       body: _getContent(context),
     );
   }
 
   Widget _getContent(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: DSList<GetImGroupsListEntityData>.list(
-            // listController: controller.listController,
-            // scrollController: controller.scrollController,
-            // reverse: false,
-            refreshable: true,
-            // cacheable: false,
-            frameRenderingPlaceholderBuilder: _placeholderBuilder,
-            itemBuilder: _itemBuilder,
-            requestNetworkData: _grouosListController.requestMessages,
-          ),
-        ),
-        // const IMChatSendWidget(),
-      ],
+    return Container(
+      child: ListView.separated(
+        itemBuilder: (BuildContext context, int index) {
+          if (_settingController.members.isNotEmpty) {
+            return _itemBuilder(index);
+          } else {
+            return Container(
+              height: 0,
+            );
+          }
+        },
+        separatorBuilder: (BuildContext context, int index) {
+          return Divider();
+        },
+        itemCount: _settingController.members.length,
+      ),
     );
   }
 
-  Widget _placeholderBuilder(GetImGroupsListEntityData item, int index) {
-    return const SizedBox.shrink();
-  }
-
-  Widget _itemBuilder(GetImGroupsListEntityData item, int index) {
+  Widget _itemBuilder(int index) {
+    EMUserInfo item = _settingController.members.value[index];
     return Column(
       children: <Widget>[
         DSCell(
@@ -73,10 +73,8 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
     );
   }
 
-  Widget _imageLeft(GetImGroupsListEntityData item) {
+  Widget _imageLeft(EMUserInfo item) {
     return Container(
-      width: 48,
-      height: 48,
       decoration: BoxDecoration(
         color: CustomTheme.gray_3,
         borderRadius: BorderRadius.circular(
@@ -89,10 +87,15 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
         children: [
           Row(
             children: [
-              DSImage.network(
-                item.headimg ?? '',
-                width: 48,
-                height: 48,
+              //   DSImage.network(
+              //     item.avatarUrl ?? '',
+              //     width: 48,
+              //     height: 48,
+              //   ),
+              DSImage.asset(
+                'assets/images/home/zc_recommended.png',
+                width: 50,
+                height: 50,
               ),
             ],
           ),
@@ -101,7 +104,7 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
     );
   }
 
-  Widget _selectBox(GetImGroupsListEntityData item) {
+  Widget _selectBox(EMUserInfo item) {
     var imageAsset = 'assets/images/im/im_selector_default.png';
     if (item.selected) {
       imageAsset = 'assets/images/im/im_selector.png';
@@ -124,7 +127,7 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
     );
   }
 
-  Widget _titleContent(GetImGroupsListEntityData item) {
+  Widget _titleContent(EMUserInfo item) {
     return Padding(
       padding: const EdgeInsets.only(left: 0),
       child: Column(
@@ -143,26 +146,23 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
     );
   }
 
-  Widget _getTitle(GetImGroupsListEntityData item) {
+  Widget _getTitle(EMUserInfo item) {
     return Expanded(
       child: DSText(
         type: DSTextType.title3,
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.name ?? '',
+        data: item.userId.toString(),
       ),
     );
   }
 
-  void _handlePress(GetImGroupsListEntityData item, int index) {
-    if (item.id != null) {
-      item.selected != item.selected;
-      // setState(() {
-      //
-      // });
-      // Get.toNamed<void>(IMPageKeys.imChatDetail,
-      //     arguments: IMChatDetailPageProps(id: item.id!));
-    }
+  void _handlePress(EMUserInfo item, int index) {
+    // if (item.userId != null) {
+    //   item.selected = !item.selected;
+    //   _settingController.members.value[index] = item;
+    //   _settingController.members.refresh();
+    // }
   }
 }

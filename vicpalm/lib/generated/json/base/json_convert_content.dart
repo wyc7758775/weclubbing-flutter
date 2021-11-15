@@ -285,6 +285,8 @@ import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_inf
 import 'package:com_weclubbing_vicpalm/generated/json/real_source_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -1499,6 +1501,11 @@ class JsonConvert<T> {
             data as RealSourceInfoListFileJsonObj, json) as T;
       case PersonalAcEntity:
         return personalAcEntityFromJson(data as PersonalAcEntity, json) as T;
+      case FeeItem:
+        return feeItemFromJson(data as FeeItem, json) as T;
+      case FeeItemDefaultSelect:
+        return feeItemDefaultSelectFromJson(data as FeeItemDefaultSelect, json)
+            as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
             data as GetWechatOpenIdResponseData, json) as T;
@@ -2835,6 +2842,10 @@ class JsonConvert<T> {
             data as RealSourceInfoListFileJsonObj);
       case PersonalAcEntity:
         return personalAcEntityToJson(data as PersonalAcEntity);
+      case FeeItem:
+        return feeItemToJson(data as FeeItem);
+      case FeeItemDefaultSelect:
+        return feeItemDefaultSelectToJson(data as FeeItemDefaultSelect);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -4389,6 +4400,12 @@ class JsonConvert<T> {
     }
     if (type == (PersonalAcEntity).toString()) {
       return PersonalAcEntity().fromJson(json);
+    }
+    if (type == (FeeItem).toString()) {
+      return FeeItem().fromJson(json);
+    }
+    if (type == (FeeItemDefaultSelect).toString()) {
+      return FeeItemDefaultSelect().fromJson(json);
     }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
@@ -6980,6 +6997,14 @@ class JsonConvert<T> {
     if (<PersonalAcEntity>[] is M) {
       return data
           .map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeeItem>[] is M) {
+      return data.map<FeeItem>((e) => FeeItem().fromJson(e)).toList() as M;
+    }
+    if (<FeeItemDefaultSelect>[] is M) {
+      return data
+          .map<FeeItemDefaultSelect>((e) => FeeItemDefaultSelect().fromJson(e))
           .toList() as M;
     }
     if (<GetWechatOpenIdResponseData>[] is M) {

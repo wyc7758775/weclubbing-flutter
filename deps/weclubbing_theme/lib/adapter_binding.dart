@@ -39,7 +39,7 @@ class WBAdapterBinding extends WidgetsFlutterBinding {
 
   final Queue<PointerEvent> _pendingPointerEvents = Queue<PointerEvent>();
 
-  void _handlePointerDataPacket(ui.PointerDataPacket packet) {
+  void _handlePointerDataPacket(PointerDataPacket packet) {
     _pendingPointerEvents.addAll(
       PointerEventConverter.expand(
         packet.data,

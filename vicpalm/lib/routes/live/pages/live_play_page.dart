@@ -1,20 +1,17 @@
-import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 界面
+/// 直播-用户端-播放界面
 @GetXRouteGetPage(name: LivePageKeys.livePlay, binding: LivePlayBinding)
 class LivePlayPage extends StatefulWidget {
   ///
@@ -25,64 +22,89 @@ class LivePlayPage extends StatefulWidget {
 }
 
 class _LivePlayPageState extends State<LivePlayPage> {
-  AliPlayerController? _controller;
+  ///
+  AliPlayerController? aliPlayerController;
+
+  final controller = Get.find<LivePlayController>();
+
+  ///  直播间id
+  final roomId = Get.parameters["id"] == null ? "" : Get.parameters["id"]!;
 
   @override
   void initState() {
-    initializePlayer();
+    controller.url =
+        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
+    if (controller.url == "") {
+      controller
+          .getUrl(chatroomId: roomId)
+          .then((value) => controller.url = value);
+    }
     super.initState();
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
+    aliPlayerController?.dispose();
     super.dispose();
-  }
-
-  Future<void> initializePlayer() async {
-    _controller = AliPlayerController(
-      // url:
-      //     'https://alivc-demo-vod.aliyuncs.com/6b357371ef3c45f4a06e2536fd534380/53733986bce75cfc367d7554a47638c0-fd.mp4',
-      // url:
-      //     'https://assets.mixkit.co/videos/preview/mixkit-daytime-city-traffic-aerial-view-56-large.mp4',
-      url:
-          'https://oss.vicpalm.com/upload/merchant/event/2019/07/16/15/32/56/9996_dFBZ5L.mp4',
-      // url: 'rtmp://txnsd.vicpalm.com/live/tx_107774588551169',
-      autoPlay: true,
-      looping: true,
-    );
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final _snapshot = OssHelper.snapshotVideo(_controller!.url);
-    return OrientationBuilder(
-      builder: (BuildContext context, Orientation orientation) {
-        return Scaffold(
-          body: Column(
-            children: [
-              if (_controller != null)
-                Container(
-                  color: Colors.black,
-                  // width: width,
-                  // height: height,
-                  child: AliPlayer(
-                    controller: _controller!,
-                    deviceOrientationsOnEnterFullScreen: const [
-                      DeviceOrientation.landscapeLeft,
-                      DeviceOrientation.landscapeRight,
-                    ],
-                    deviceOrientationsAfterFullScreen: const [
-                      DeviceOrientation.portraitUp,
-                    ],
-                    firstFrameImage: _snapshot,
-                  ),
-                ),
-            ],
-          ),
+    return Obx(() {
+      if (controller.url != "") {
+        aliPlayerController = AliPlayerController(
+          url: controller.url,
+          autoPlay: true,
+          looping: true,
         );
-      },
+        final _snapshot = OssHelper.snapshotVideo(aliPlayerController!.url);
+        return OrientationBuilder(
+          builder: (BuildContext context, Orientation orientation) {
+            return Scaffold(
+              resizeToAvoidBottomInset: false,
+              body: Column(
+                children: [
+                  if (aliPlayerController != null)
+                    Container(
+                      color: Colors.black,
+                      // width: width,
+                      // height: height,
+                      child: AliPlayer(
+                        controller: aliPlayerController!,
+                        // showControls: false,
+                        deviceOrientationsOnEnterFullScreen: const [
+                          DeviceOrientation.landscapeLeft,
+                          DeviceOrientation.landscapeRight,
+                        ],
+                        deviceOrientationsAfterFullScreen: const [
+                          DeviceOrientation.portraitUp,
+                        ],
+                        firstFrameImage: _snapshot,
+                        overlay: Expanded(child: getStack()),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        );
+      }
+      return Container();
+    });
+  }
+
+  ///  遮罩层
+  Widget getStack() {
+    return Stack(
+      children: [
+        Positioned(
+            top: 12 + MediaQuery.of(context).padding.top,
+            left: 12,
+            child: Container(
+              height: 40,
+              color: Colors.black.withOpacity(0.5),
+            ))
+      ],
     );
   }
 }

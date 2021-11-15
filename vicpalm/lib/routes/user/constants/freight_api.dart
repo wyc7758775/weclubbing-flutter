@@ -14,4 +14,11 @@ class FreightApi {
 
   ///  查询物流模板相关商品
   static const String storePage = "/order/product/storePage";
+
+  /// 根据商品物流模板ID获取物流模板详情
+  static const String logisticsTempleInfo = "/order/logisticstemple/info";
+
+  /// 根据商品物流模板ID获取物流模板详情
+  static const String logisticsProTempleInfo =
+      "/order/logisticstemple/getProLogisticsInfo";
 }

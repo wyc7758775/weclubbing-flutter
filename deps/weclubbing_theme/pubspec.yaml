@@ -10,6 +10,26 @@ dev_dependencies:
 environment:
   flutter: '>=1.17.0'
   sdk: '>=2.12.0 <3.0.0'
+flutter:
+  fonts:
+    - family: HarmonyOS_Sans_SC_Thin
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Thin.ttf
+    - family: HarmonyOS_Sans_SC_Light
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Light.ttf
+    - family: HarmonyOS_Sans_SC_Regular
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Regular.ttf
+    - family: HarmonyOS_Sans_SC_Medium
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Medium.ttf
+    - family: HarmonyOS_Sans_SC_Bold
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Bold.ttf
+    - family: HarmonyOS_Sans_SC_Black
+      fonts:
+        - asset: assets/fonts/HarmonyOS_Sans_SC_Black.ttf
 homepage: null
 name: weclubbing_theme
 version: 0.0.1

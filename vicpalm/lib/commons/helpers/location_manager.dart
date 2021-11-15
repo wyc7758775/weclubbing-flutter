@@ -28,6 +28,8 @@ class LocationManager {
 
   /// 初始化
   Future<void> init() async {
+    _locationPlugin.allow();
+
     AMapFlutterLocation.setApiKey(
         AppConfig.aMapKey.androidKey!, AppConfig.aMapKey.iosKey!);
 

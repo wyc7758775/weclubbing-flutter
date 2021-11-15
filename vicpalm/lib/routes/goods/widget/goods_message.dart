@@ -153,7 +153,8 @@ class GoodsMessage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(12),
+          padding:
+              const EdgeInsets.only(left: 12, right: 12, top: 6, bottom: 12),
           color: DSColors.white,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,7 +205,7 @@ class GoodsMessage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              // const SizedBox(height: 8),
               if (_bonus.isNotEmpty)
                 Container(
                   decoration: BoxDecoration(
@@ -216,7 +217,7 @@ class GoodsMessage extends StatelessWidget {
                     color: DSColors.color_FF6300.withOpacity(0.1),
                   ),
                 ),
-              if (_bonus.isNotEmpty) const SizedBox(height: 12),
+              if (_bonus.isNotEmpty) const SizedBox(height: 8),
               Row(
                 children: [
                   Expanded(
@@ -229,7 +230,7 @@ class GoodsMessage extends StatelessWidget {
                   ))
                 ],
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   Expanded(
@@ -242,7 +243,7 @@ class GoodsMessage extends StatelessWidget {
                   ))
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -326,7 +327,7 @@ class GoodsMessage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               if (_share.isNotEmpty)
                 DSTouchable(
                   onPress: shareAction,
@@ -364,7 +365,7 @@ class GoodsMessage extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (_share.isNotEmpty) const SizedBox(height: 12),
+              if (_share.isNotEmpty) const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -384,13 +385,20 @@ class GoodsMessage extends StatelessWidget {
                       _totalNum,
                       style: TextStyle(color: DSColors.black3, fontSize: 12),
                     ),
-                  if (_penalty.isNotEmpty)
-                    Text(
-                      _penalty,
-                      style: TextStyle(color: DSColors.black3, fontSize: 12),
-                    ),
                 ],
               ),
+              if (_share.isNotEmpty) const SizedBox(height: 8),
+              if (_penalty.isNotEmpty)
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        _penalty,
+                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
               if (finishTime.isNotEmpty) const SizedBox(height: 8),
               if (finishTime.isNotEmpty)
                 Row(
@@ -411,6 +419,7 @@ class GoodsMessage extends StatelessWidget {
             ],
           ),
         ),
+        /*
         Container(
           height: 12,
         ),
@@ -489,7 +498,7 @@ class GoodsMessage extends StatelessWidget {
               ),
             ],
           ),
-        )
+        )*/
       ],
     );
   }

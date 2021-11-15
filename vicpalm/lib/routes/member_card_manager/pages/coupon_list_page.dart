@@ -398,29 +398,40 @@ class CouponListPage extends GetView<dynamic> with UserService {
   int pageIndex = 1;
 
   void getDataFromService() {
-
     if (dic["select"] != null && dic["select"] == "true") {
       _couponListController.selectedModelID(dic["id"] as String);
     }
     print(userInfo.id);
     dic["select"] != null && dic["select"] == "true"
         ? dic["sku"] != null && dic["sku"] == "true"
-        ? _couponListController.getcheckPreChangeReturnCouponListSKUAction(
-      userCode: userInfo.code.toString(),
-      storeCode: dic["storeCode"]!=null?(dic["storeCode"] as String):"",
-      eventCode: dic["eventCode"]!=null?(dic["eventCode"] as String):"",
-      onshelfCode: dic["onshelfCode"]!=null?(dic["onshelfCode"] as String):"",
-      properties: dic["properties"]!=null?(dic["properties"] as String):"",
-      provinceCode: dic["provinceCode"]!=null?(dic["provinceCode"] as String):"",
-      number: dic["number"]!=null?(dic["number"] as String):"",
-      productCode: dic["productCode"]!=null?(dic["productCode"] as String):"",
-    ) : _couponListController.getcheckPreChangeReturnCouponListAction(
-            userCode: userInfo.code.toString(),
-            storeCode: (dic["storeCode"] as String),
-            price: (dic["price"] as String),
-          )
-        :
-        print(userInfo.id);
+            ? _couponListController.getcheckPreChangeReturnCouponListSKUAction(
+                userCode: userInfo.code.toString(),
+                storeCode: dic["storeCode"] != null
+                    ? (dic["storeCode"] as String)
+                    : "",
+                eventCode: dic["eventCode"] != null
+                    ? (dic["eventCode"] as String)
+                    : "",
+                onshelfCode: dic["onshelfCode"] != null
+                    ? (dic["onshelfCode"] as String)
+                    : "",
+                properties: dic["properties"] != null
+                    ? (dic["properties"] as String)
+                    : "",
+                provinceCode: dic["provinceCode"] != null
+                    ? (dic["provinceCode"] as String)
+                    : "",
+                number: dic["number"] != null ? (dic["number"] as String) : "",
+                productCode: dic["productCode"] != null
+                    ? (dic["productCode"] as String)
+                    : "",
+              )
+            : _couponListController.getcheckPreChangeReturnCouponListAction(
+                userCode: userInfo.code.toString(),
+                storeCode: (dic["storeCode"] as String),
+                price: (dic["price"] as String),
+              )
+        : print(userInfo.id);
     // _couponListController.getCouponListAction(
     //         userCode: userInfo.code.toString(),
     //         //userInfo.code.toString(),
@@ -464,28 +475,26 @@ class CouponListPage extends GetView<dynamic> with UserService {
                     return this.tabIndex.value == 0
                         ? SizedBox()
                         : GestureDetector(
-                      onTap: () {
-                        DSDialog.show(
-                            titleText: "预充值说明",
-                            labelText:
-                            "是否全部删除已使用/已失效记录？",
-                            confirmText: "确认删除");
-                      },
+                            onTap: () {
+                              DSDialog.show(
+                                  titleText: "预充值说明",
+                                  labelText: "是否全部删除已使用/已失效记录？",
+                                  confirmText: "确认删除");
+                            },
                             child: Container(
-                              alignment: Alignment.center,
+                                alignment: Alignment.center,
                                 width: 40,
                                 height: 40,
-                              child:
-                              Image.asset(
-                                'assets/images/membercard/icon_delete.png',
-                                width: 16,
-                                height: 16,
-                              )
-                              // Icon(
-                              //   Icons.delete,
-                              //   color: Colors.black,
-                              // ),
-                            ),
+                                child: Image.asset(
+                                  'assets/images/membercard/icon_delete.png',
+                                  width: 16,
+                                  height: 16,
+                                )
+                                // Icon(
+                                //   Icons.delete,
+                                //   color: Colors.black,
+                                // ),
+                                ),
                           );
                   }),
                   const SizedBox(
