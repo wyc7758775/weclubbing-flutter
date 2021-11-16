@@ -1,5 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 /// 企业和用户头像
@@ -27,19 +29,21 @@ class ProfileImage extends StatelessWidget {
       onPress: () {
         // Get.to<ShoppingCart>(ShoppingCart());
       },
-      style: TextButton.styleFrom(primary: Colors.green),
-      clipBehavior: Clip.hardEdge,
       child: Container(
-        width: width,
-        height: height,
-        decoration: ShapeDecoration(
-          color: Colors.grey,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(DSCommonStyles.spacingMd)),
+        height: width,
+        width: height,
+        decoration: BoxDecoration(
           image: DecorationImage(
+            image: NetworkImage(
+              src!,
+            ),
             fit: BoxFit.cover,
-            image: NetworkImage(src!),
           ),
+          border: Border.all(
+            color: DSColors.white,
+            width: 1,
+          ),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
     );

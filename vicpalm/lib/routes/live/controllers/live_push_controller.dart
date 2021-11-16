@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:tx_lite_av_sdk/tx_lite_av_sdk.dart';
 
+import 'live_start_controller.dart';
+
 /// 控制器
 class LivePushController extends GetxController {
   /// 初始化
@@ -18,6 +20,9 @@ class LivePushController extends GetxController {
   /// 初始化控制器
   Future<void> init() async {
     pushListener.addListener(_listener);
+
+    /// 直播间推流链接
+    print(_controller.pushUrl);
   }
 
   /// 视图 id
@@ -31,6 +36,8 @@ class LivePushController extends GetxController {
 
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
+
+  final _controller = Get.find<LiveStartController>();
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {

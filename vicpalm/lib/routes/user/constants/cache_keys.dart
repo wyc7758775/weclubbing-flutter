@@ -11,4 +11,7 @@ class UserCacheKeys {
 
   /// 收益缓存字段
   static const String userSettlementEntity = 'USER_SETTLEMENT_ENTITY_KEY';
+
+  /// 用户信息统计缓存字段
+  static const String userStatisticsCacheKey = 'USER_STATISTICS_CACHE_KEY';
 }

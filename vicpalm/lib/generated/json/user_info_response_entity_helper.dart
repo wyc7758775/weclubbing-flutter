@@ -342,6 +342,9 @@ userInfoResponseDataMySquareFromJson(UserInfoResponseDataMySquare data, Map<Stri
 	if (json['staffing'] != null) {
 		data.staffing = json['staffing'];
 	}
+	if (json['recommend'] != null) {
+		data.recommend = json['recommend'];
+	}
 	return data;
 }
 
@@ -349,6 +352,7 @@ Map<String, dynamic> userInfoResponseDataMySquareToJson(UserInfoResponseDataMySq
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['product'] = entity.product;
 	data['staffing'] = entity.staffing;
+	data['recommend'] = entity.recommend;
 	return data;
 }
 
@@ -408,6 +412,9 @@ userInfoResponseDataMyMerchantFromJson(UserInfoResponseDataMyMerchant data, Map<
 	if (json['order'] != null) {
 		data.order = json['order'];
 	}
+	if (json['upgradeAble'] != null) {
+		data.upgradeAble = json['upgradeAble'];
+	}
 	return data;
 }
 
@@ -423,6 +430,7 @@ Map<String, dynamic> userInfoResponseDataMyMerchantToJson(UserInfoResponseDataMy
 	data['live'] = entity.live;
 	data['info'] = entity.info;
 	data['order'] = entity.order;
+	data['upgradeAble'] = entity.upgradeAble;
 	return data;
 }
 

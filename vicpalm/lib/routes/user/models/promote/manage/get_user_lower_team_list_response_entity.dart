@@ -10,11 +10,11 @@ class GetUserLowerTeamListResponseData
   String? sex;
   String? phone;
   String? headimg;
-  dynamic? email;
+  // dynamic email;
   int? birthday;
   String? username;
   String? credentials;
-  dynamic? creatorId;
+  // dynamic creatorId;
   String? sno;
   String? nickname;
   int? promoter;
