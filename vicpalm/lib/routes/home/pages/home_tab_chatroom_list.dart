@@ -47,14 +47,14 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
     final _safe = MediaQuery.of(context).padding.bottom;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: DSList<GetChatroomListResponseData>.grid(
+      child: DSList<GetChatroomListResponseData>.waterfallFlow(
         listController: _listController,
         primary: true,
         refreshable: false,
         frameRendering: true,
-        gridCrossAxisCount: 2,
-        gridCrossAxisSpacing: 6,
-        gridMainAxisSpacing: 10,
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowCrossAxisSpacing: 6,
+        waterfallFlowMainAxisSpacing: 6,
         dataToJson: (item) => item.toJson(),
         dataFromJson: (item) => GetChatroomListResponseData().fromJson(item),
         requestNetworkData: _controller.getChatroomListByPageIndex,

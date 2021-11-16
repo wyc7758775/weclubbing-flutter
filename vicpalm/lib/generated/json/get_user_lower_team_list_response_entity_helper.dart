@@ -32,9 +32,6 @@ getUserLowerTeamListResponseDataFromJson(
   if (json['headimg'] != null) {
     data.headimg = json['headimg'].toString();
   }
-  if (json['email'] != null) {
-    data.email = json['email'];
-  }
   if (json['birthday'] != null) {
     data.birthday = json['birthday'] is String
         ? int.tryParse(json['birthday'])
@@ -45,9 +42,6 @@ getUserLowerTeamListResponseDataFromJson(
   }
   if (json['credentials'] != null) {
     data.credentials = json['credentials'].toString();
-  }
-  if (json['creatorId'] != null) {
-    data.creatorId = json['creatorId'];
   }
   if (json['sno'] != null) {
     data.sno = json['sno'].toString();
@@ -261,11 +255,9 @@ Map<String, dynamic> getUserLowerTeamListResponseDataToJson(
   data['sex'] = entity.sex;
   data['phone'] = entity.phone;
   data['headimg'] = entity.headimg;
-  data['email'] = entity.email;
   data['birthday'] = entity.birthday;
   data['username'] = entity.username;
   data['credentials'] = entity.credentials;
-  data['creatorId'] = entity.creatorId;
   data['sno'] = entity.sno;
   data['nickname'] = entity.nickname;
   data['promoter'] = entity.promoter;
