@@ -38,6 +38,8 @@ dependencies:
   #  flutter_code_push_next:
   #    path: ../../chimera_flutter_code_push/flutter_code_push_next
   flutter_easyrefresh: ^2.2.1
+  flutter_esign:
+    path: ../deps/flutter_esign
   flutter_hooks: ^0.18.0
   flutter_plugin_record: ^1.0.1
   flutter_sound_lite: ^8.4.2
