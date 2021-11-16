@@ -316,7 +316,10 @@ class _DSFilePickerState extends State<DSFilePicker> {
       }
 
       if (fileList.length < widget.max) {
-        list.add(getAddView());
+        if (fileList.isNotEmpty && fileList[0].type == "video") {
+        } else {
+          list.add(getAddView());
+        }
       }
 
       return Wrap(
@@ -602,9 +605,9 @@ class _DSFilePickerState extends State<DSFilePicker> {
               : widget.fileType == FileType.video
                   ? RequestType.video
                   : RequestType.all,
-      specialPickerType: widget.fileType == FileType.image
-          ? SpecialPickerType.wechatMoment
-          : SpecialPickerType.noPreview,
+      // specialPickerType: widget.fileType != FileType.image
+      //     ? SpecialPickerType.wechatMoment
+      //     : SpecialPickerType.noPreview,
     );
 
     uploadFile(assets ?? <AssetEntity>[]);
@@ -619,6 +622,11 @@ class _DSFilePickerState extends State<DSFilePicker> {
             checkVideo(file.path) ||
             element.type == AssetType.video) {
           info.thumbnailImage = await getThumbnail(file.path);
+          info.type = "video";
+        } else if ((element.mimeType ?? "").startsWith("image") ||
+            checkImage(file.path) ||
+            element.type == AssetType.image) {
+          info.type = "image";
         }
         if (widget.type == WidgetType.net) {
           upload(info, file.path);
@@ -712,6 +720,24 @@ class _DSFilePickerState extends State<DSFilePicker> {
     }
     return result;
   }
+
+  bool checkImage(String path) {
+    String temp = path.split(".")[path.split(".").length - 1];
+    bool result = false;
+    if (temp == "png" ||
+        temp == "PNG" ||
+        temp == "jpg" ||
+        temp == "JPG" ||
+        temp == "jpeg" ||
+        temp == "JPEG" ||
+        temp == "bmp" ||
+        temp == "BMP" ||
+        temp == "gif" ||
+        temp == "GIF") {
+      result = true;
+    }
+    return result;
+  }
 }
 
 /// 文件模型
@@ -733,6 +759,9 @@ class FileInfo {
 
   /// 上传ID
   String? uploadId;
+
+  /// 文件类型 video,image
+  String? type;
 
   ///
   FileInfo({

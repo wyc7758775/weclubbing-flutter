@@ -2,11 +2,16 @@ import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
 import 'package:flutter/widgets.dart';
 
 import '../services/user_service.dart';
@@ -27,12 +32,15 @@ class UserController extends GetxController with UserService {
       if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
         _currentMercChantInfo(userInfo.merchants!.first);
       }
-      // getCheckInSt(
-      //     checkInET: userInfo.merchants?[0].checkInET,
-      //     CheckInSt: userInfo.merchants?[0].checkInST);
+      getCheckInSt();
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
+      getUserInfoService();
+      getMerchantInfo();
+      getUserStatistics();
+      getMainStoreRadarData();
+      getUserMerchantFunction();
     }
   }
 
@@ -153,6 +161,9 @@ class UserController extends GetxController with UserService {
       _currentMercChantInfo(userInfo.merchants?[0]);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
+      getUserStatistics();
+      getUserInfoService();
+      getMerchantInfo();
     }
     return true;
   }
@@ -233,9 +244,10 @@ class UserController extends GetxController with UserService {
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
     _currentMercChantInfo(item);
-    getCheckInSt(checkInET: item!.checkInET, CheckInSt: item.checkInST);
+    getCheckInSt();
     getOverviewByMerchantCodeInUser();
     getManagementSasByMerchantCodeInUser();
+    getUserMerchantFunction();
   }
 
   /// 入驻时间或者到期 时间
@@ -250,16 +262,20 @@ class UserController extends GetxController with UserService {
   }
 
   /// 过滤出入驻时间或者到期时间
-  void getCheckInSt({int? checkInET, int? CheckInSt}) {
-    ///
-    final String timerTypeText = checkInET != null ? '到期时间：' : '入驻时间：';
+  void getCheckInSt() {
+    if (currentMerchantInfo.checkInET != null || currentMerchantInfo.checkInST != null) {
+      int? checkInET = currentMerchantInfo.checkInET;
+      int? checkInST = currentMerchantInfo.checkInST;
 
-    String finalText = '${timerTypeText}xxx年x月x日';
-    final int? noEmptyTime = checkInET ?? CheckInSt;
-    // final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-    // finalText =
-    //     '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}'}';
-    _checkInETTime(finalText);
+      final String timerTypeText = checkInET != null ? '到期时间：' : '入驻时间：';
+
+      String finalText = '${timerTypeText}xxx年x月x日';
+      final int? noEmptyTime = checkInET ?? checkInST;
+      final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+      finalText =
+      '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
+      _checkInETTime(finalText);
+    }
   }
 
   ///
@@ -338,4 +354,113 @@ class UserController extends GetxController with UserService {
 
   /// 用户 id
   String? get userId => userInfo.id;
+
+  /// 用户信息统计实体
+  final _userStatisticsEntity = (const ApiClientResult<UserStatisticsEntity>()
+      .dataFromCache(cacheKey: UserCacheKeys.userStatisticsCacheKey) ??
+      UserStatisticsEntity())
+      .obs;
+  /// 用户信息统计实体
+  UserStatisticsEntity get userStatisticsEntity => _userStatisticsEntity.value;
+
+  /// 用户信息统计实体
+  set userStatisticsEntity(UserStatisticsEntity value) {
+    _userStatisticsEntity(value);
+  }
+
+  /// 获取用户信息统计
+  Future<void> getUserStatistics() async {
+    final _result = await getUserStatisticsReq();
+    if (_result != null) {
+      userStatisticsEntity = _result;
+    }
+  }
+
+  /// 个人企业功能实体
+  final _userMerchantFunctionEntity = UserMerchantFunctionEntity().obs;
+  /// 个人企业功能实体
+  UserMerchantFunctionEntity get userMerchantFunctionEntity => _userMerchantFunctionEntity.value;
+  /// 个人企业功能实体
+  set userMerchantFunctionEntity(UserMerchantFunctionEntity value) {
+    _userMerchantFunctionEntity(value);
+  }
+  /// 获取个人企业功能
+  Future<void> getUserMerchantFunction() async {
+    if (_signController.isSignIn && userInfo.id != null) {
+      final _result = await getUserMerchantFunctionReq(userId: userInfo.id!, merchantCode: currentMerchantInfo.code);
+      if (_result != null) {
+        userMerchantFunctionEntity = _result;
+      }
+    }
+  }
+
+  /// 商家雷达-总店详情概况
+  final _mainStoreRadarDataEntity = RadarMerchantMainStoreEntity().obs;
+  /// 商家雷达-总店详情概况
+  RadarMerchantMainStoreEntity get mainStoreRadarDataEntity => _mainStoreRadarDataEntity.value;
+  /// 商家雷达-总店详情概况
+  set mainStoreRadarDataEntity(RadarMerchantMainStoreEntity value) {
+    _mainStoreRadarDataEntity(value);
+  }
+  /// 获取总店商家雷达数据详情
+  Future<void> getMainStoreRadarData() async {
+    String? merchantCode;
+    if (_signController.isSignIn && userInfo.merchantCode != null) {
+      merchantCode = userInfo.merchantCode;
+    }else if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
+      ///没有用户merchantCode的取merchants第一个
+      merchantCode = userInfo.merchants!.first.code;
+    }
+    if (merchantCode != null) {
+      final _result = await getMainStoreRadarDataReq(merchantCode: merchantCode);
+      if (_result != null) {
+        mainStoreRadarDataEntity = _result;
+      }
+    }
+  }
+
+  /// 工作台tab页判断是否是自己管理的企业
+  bool isMine() {
+    return currentMerchantInfo.role == 'merchant_owner';
+  }
+
+  /// 工作台tab页是否显示二维码
+  bool isShowUserTabQrCode() {
+    return isMine() && currentMerchantInfo.status != 2 && _signController.isSignIn && userInfo.merchantType != '365';
+  }
+
+  /// 工作台tab页是否显示企业类别和入住时间
+  bool isShowUserTabMerchantType() {
+    return isMine() && currentMerchantInfo.status != 2;
+  }
+
+  /// 工作台tab页是否显示分管权限入口
+  bool isShowUserTabPermission() {
+    if (userMerchantFunctionEntity.permissions == null) {
+      return false;
+    }
+    List<PermissionsListItem> permissions = userMerchantFunctionEntity.permissions!;
+
+    //权限列表里是否有权限
+    bool hasPermission = false;
+    for (int i = 0; i < permissions.length; i++) {
+      PermissionsListItem item = permissions[i];
+      if(item.status != null && item.status! > 0) {
+        hasPermission = true;
+        break;
+      }
+    }
+
+    return hasPermission;
+  }
+
+  /// 工作台tab页是否显示客户数据
+  bool isShowUserTabClientData() {
+    return userMerchantFunctionEntity.merchantData != null && userMerchantFunctionEntity.merchantData == true;
+  }
+
+  /// 工作台tab页是否显示企业升级入口
+  bool isShowUserTabMerchantUpgrade() {
+    return isMine() && _signController.isSignIn && userInfo.myMerchant != null && userInfo.myMerchant!.upgradeAble == true;
+  }
 }

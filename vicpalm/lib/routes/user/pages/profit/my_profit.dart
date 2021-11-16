@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
@@ -15,8 +16,15 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.myProfit, binding: ProfitBinding)
+@GetXRouteGetPage(
+  name: UserPageKeys.myProfit,
+  binding: ProfitBinding,
+  middlewares: [
+    MustSignIn,
+  ],
+)
 
 /// 我的收益
 class MyProfit extends StatefulWidget {
@@ -29,6 +37,9 @@ class MyProfit extends StatefulWidget {
 
 class _MyProfitState extends State<MyProfit> {
   final controller = Get.find<ProfitController>();
+
+  final temp = false.obs;
+  final opacity = 1.0.obs;
 
   /// 刷新
   Future<bool> refresh() async {

@@ -16,6 +16,9 @@ class AddressBookController extends GetxController
   /// 刷新控制器
   EasyRefreshController easyRefreshController = EasyRefreshController();
 
+  /// 浏览名片
+  final clerkBookController = DSListController<GetClerkBookResponseData>();
+
   /// 初始化
   @override
   void onInit() {
@@ -77,20 +80,6 @@ class AddressBookController extends GetxController
     }
   ].obs;
 
-  /// 页码
-  int pageIndex = 1;
-
-  /// 收藏列表
-  final _collectionList = <GetClerkBookResponseData>[].obs;
-
-  /// 获取收藏列表
-  List<GetClerkBookResponseData> get collectionList => _collectionList;
-
-  /// 设置收藏列表
-  set collectionList(List<GetClerkBookResponseData> value) {
-    _collectionList(value);
-  }
-
   /// 处理筛选条件
   void handleFilterListIndex(int current, int sort) {
     filterList[current]["index"] = sort;
@@ -113,23 +102,28 @@ class AddressBookController extends GetxController
       DSToast.show(text: "用户id为空");
     }
     getTagCodeList(userId: userInfo.id!).then((value) {
-      _tagCodeList.clear();
-      _tagCodeList.addAll(value);
-      getClerkBookLists();
+      if (value != null) {
+        _tagCodeList.clear();
+        _tagCodeList.addAll(value);
+      }
     });
   }
 
   /// 获取我的名片收藏列表
-  Future<void> getClerkBookLists({int? index}) async {
+  Future<DSListRequestNetworkResult<GetClerkBookResponseData>>
+      getClerkBookListNew(int page) async {
     final tagCode =
         tagCodeList.isNotEmpty ? tagCodeList[tabIndex].code : "other";
 
     if (tagCode == null) {
-      return;
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
     }
 
-    getClerkBookList(
-      index: pageIndex.toString(),
+    final _result = await getClerkBookList(
+      index: page.toString(),
       limit: "20",
       orderBy: (filterList[currentFilterIndex]["index"] as int) == 0
           ? "desc"
@@ -139,15 +133,18 @@ class AddressBookController extends GetxController
         index: currentFilterIndex,
       ),
       tagCode: tagCode,
-    ).then((value) {
-      if (pageIndex == 1) {
-        _collectionList.clear();
-        easyRefreshController.finishLoad(noMore: false);
-      }
-      _collectionList.addAll(value);
-      if (value.isEmpty) {
-        easyRefreshController.finishLoad(noMore: true);
-      }
-    });
+    );
+
+    if (_result != null) {
+      return DSListRequestNetworkResult(
+        noMore: _result.isEmpty,
+        data: _result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 }
