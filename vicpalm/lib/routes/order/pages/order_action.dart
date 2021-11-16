@@ -159,13 +159,24 @@ class OrderAction extends StatelessWidget {
           onPress: () => {
                 Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
                     arguments: {
-                      'key': OrderConsignmentPageType.consignment,
+                      'key': OrderConsignmentPageType.afterConsignment,
                       'orderInfo': order
                     })
               },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '上传凭证'),
+      OrderButtonInUser.updateEvidence: DSButton(
+          onPress: () => {
+                Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                    arguments: {
+                      'key': OrderConsignmentPageType.afterConsignment,
+                      'orderInfo': order
+                    })
+              },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '修改物流单号'),
       OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
       OrderButtonInUser.payment: const Expanded(
         child: Text(

@@ -60,6 +60,9 @@ enum OrderButtonInUser {
   /// 上传凭证
   evidence,
 
+  /// 修改物流单号
+  updateEvidence,
+
   /// 退款被扣除违约金
   damage,
 
@@ -118,7 +121,10 @@ enum OrderConsignmentPageType {
   consignment,
 
   /// 收入输入核销码
-  checkQr
+  checkQr,
+
+  /// 售后退货填写物流地址
+  afterConsignment
 }
 
 /// 订单联系人的对象

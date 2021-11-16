@@ -741,8 +741,6 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 同意收货选择地址
   void _navAddressCallback(CustomerAddress content) {
-    print(content);
-
     DSDialog.show(
         titleText: '确认退货地址',
         messageText: '将此地址设为此次退货收货地址，买家会把退货寄送到该地址）',
@@ -760,7 +758,7 @@ class OrderController extends GetxController with OrderMakeService {
                 afterSaleCode:
                     _orderInfoEntity.value.items?.first.afterSale?.code ?? '',
                 typeCode: 'store_agree',
-                content: content);
+                content: contentObj);
           } catch (error, stackTrace) {
             Logger().debug(
               'signOrder',

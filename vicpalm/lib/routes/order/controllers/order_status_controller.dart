@@ -761,6 +761,12 @@ class OrderItemController extends GetxController {
           afterSale.typeCode == 'return_order') {
         if (conditionMap.typeCode == "logistics" &&
             conditionMap.addressType == "user") {
+          if (hasAfterReplys(conditionMap.afterSale!)) {
+            return [
+              OrderButtonInUser.updateEvidence,
+              OrderButtonInUser.imMerchant
+            ];
+          }
           return [OrderButtonInUser.evidence, OrderButtonInUser.imMerchant];
         }
       }

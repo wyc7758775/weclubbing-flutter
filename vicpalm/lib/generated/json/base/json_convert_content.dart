@@ -299,6 +299,10 @@ import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.
 import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_services_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -1659,6 +1663,19 @@ class JsonConvert<T> {
         return feeItemFromJson(data as FeeItem, json) as T;
       case FeeItemDefaultSelect:
         return feeItemDefaultSelectFromJson(data as FeeItemDefaultSelect, json)
+            as T;
+      case FeePayInfoEntity:
+        return feePayInfoEntityFromJson(data as FeePayInfoEntity, json) as T;
+      case FeePayInfoPayDetail:
+        return feePayInfoPayDetailFromJson(data as FeePayInfoPayDetail, json)
+            as T;
+      case FeePayInfoServices:
+        return feePayInfoServicesFromJson(data as FeePayInfoServices, json)
+            as T;
+      case FeePayInfoList:
+        return feePayInfoListFromJson(data as FeePayInfoList, json) as T;
+      case FeePayServicesEntity:
+        return feePayServicesEntityFromJson(data as FeePayServicesEntity, json)
             as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
@@ -3136,6 +3153,16 @@ class JsonConvert<T> {
         return feeItemToJson(data as FeeItem);
       case FeeItemDefaultSelect:
         return feeItemDefaultSelectToJson(data as FeeItemDefaultSelect);
+      case FeePayInfoEntity:
+        return feePayInfoEntityToJson(data as FeePayInfoEntity);
+      case FeePayInfoPayDetail:
+        return feePayInfoPayDetailToJson(data as FeePayInfoPayDetail);
+      case FeePayInfoServices:
+        return feePayInfoServicesToJson(data as FeePayInfoServices);
+      case FeePayInfoList:
+        return feePayInfoListToJson(data as FeePayInfoList);
+      case FeePayServicesEntity:
+        return feePayServicesEntityToJson(data as FeePayServicesEntity);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -4844,6 +4871,21 @@ class JsonConvert<T> {
     }
     if (type == (FeeItemDefaultSelect).toString()) {
       return FeeItemDefaultSelect().fromJson(json);
+    }
+    if (type == (FeePayInfoEntity).toString()) {
+      return FeePayInfoEntity().fromJson(json);
+    }
+    if (type == (FeePayInfoPayDetail).toString()) {
+      return FeePayInfoPayDetail().fromJson(json);
+    }
+    if (type == (FeePayInfoServices).toString()) {
+      return FeePayInfoServices().fromJson(json);
+    }
+    if (type == (FeePayInfoList).toString()) {
+      return FeePayInfoList().fromJson(json);
+    }
+    if (type == (FeePayServicesEntity).toString()) {
+      return FeePayServicesEntity().fromJson(json);
     }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
@@ -7726,6 +7768,31 @@ class JsonConvert<T> {
     if (<FeeItemDefaultSelect>[] is M) {
       return data
           .map<FeeItemDefaultSelect>((e) => FeeItemDefaultSelect().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoEntity>[] is M) {
+      return data
+          .map<FeePayInfoEntity>((e) => FeePayInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoPayDetail>[] is M) {
+      return data
+          .map<FeePayInfoPayDetail>((e) => FeePayInfoPayDetail().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoServices>[] is M) {
+      return data
+          .map<FeePayInfoServices>((e) => FeePayInfoServices().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoList>[] is M) {
+      return data
+          .map<FeePayInfoList>((e) => FeePayInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayServicesEntity>[] is M) {
+      return data
+          .map<FeePayServicesEntity>((e) => FeePayServicesEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetWechatOpenIdResponseData>[] is M) {

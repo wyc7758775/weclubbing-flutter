@@ -442,6 +442,7 @@ mixin OrderMakeService {
   Future<OrderReplyEntity?> afterSaleReplyOrder(
       {required String afterSaleCode,
       required String typeCode,
+      String? url,
       dynamic content}) async {
     try {
       String? contentJson = json.encode(content);
@@ -452,6 +453,7 @@ mixin OrderMakeService {
             'typeCode': typeCode, //'store_agree',
             'userCode': _userController.userInfo.code.toString(),
             'content': contentJson,
+            'url': url ?? '[]'
           },
           showLoading: true);
 

@@ -244,9 +244,15 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
         if (element.typeCode == 'store_agree') {
           Map<String, dynamic> contentObj =
               json.decode(element.content ?? '') as Map<String, dynamic>;
-          _name(contentObj['name'] as String);
-          _phone(contentObj['phone'] as String);
-          _address(contentObj['address'] as String);
+          if (contentObj['name'] != null) {
+            _name(contentObj['name'] as String);
+          }
+          if (contentObj['phone'] != null) {
+            _phone(contentObj['phone'] as String);
+          }
+          if (contentObj['address'] != null) {
+            _address(contentObj['address'] as String);
+          }
           break;
         }
       }
