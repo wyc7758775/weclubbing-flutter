@@ -41,13 +41,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
 
   @override
   void initState() {
-    controller.url =
-        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
-    if (controller.url == "") {
-      controller
-          .getUrl(chatroomId: roomId)
-          .then((value) => controller.url = value);
-    }
     controller.initChatroomInfo(
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     controller.initMerchantInfo(
@@ -63,6 +56,13 @@ class _LivePlayPageState extends State<LivePlayPage> {
         )..aliPlayer.setScalingMode(0);
       }
     });
+    controller.url =
+        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
+    if (controller.url == "") {
+      controller
+          .getUrl(chatroomId: roomId)
+          .then((value) => controller.url = value);
+    }
   }
 
   @override
@@ -152,13 +152,14 @@ class _LivePlayPageState extends State<LivePlayPage> {
                       : Container())),
               Container(
                 padding: const EdgeInsets.only(left: 8, right: 24),
-                width: 100,
+                width: 140,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Obx(() => Text(
-                          controller.chatroomInfo.name ?? "",
-                          overflow: TextOverflow.clip,
+                          controller.chatroomInfo.description ?? "",
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
                           style: context.t14.color_white(context).fw600,
                         )),
                     Obx(() => Text(
@@ -171,36 +172,47 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ),
               ),
               DSTouchable(
+                  onPress: () {
+                    controller.merchantInfo.merchant?.isFavorites == 0
+                        ? controller.collect()
+                        : null;
+                  },
                   child: Container(
-                width: 48,
-                height: 24,
-                padding: const EdgeInsets.fromLTRB(12, 4, 0, 3),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.0),
-                  color: DSColors.main_color_blue,
-                ),
-                child: Obx(() => Text(
-                      controller.merchantInfo.merchant?.isFavorites == 0
-                          ? "收藏"
-                          : "已收藏",
-                      style: context.t12.color_white(context),
-                    )),
-              )),
+                    width: 48,
+                    height: 24,
+                    padding: const EdgeInsets.only(top: 4, bottom: 3),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.0),
+                      color: DSColors.main_color_blue,
+                    ),
+                    alignment: Alignment.center,
+                    child: Obx(() => Text(
+                          controller.merchantInfo.merchant?.isFavorites == 0
+                              ? "收藏"
+                              : "店铺",
+                          style: context.t12.color_white(context),
+                        )),
+                  )),
             ],
           ),
         ),
         Expanded(child: Container()),
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Colors.black.withOpacity(0.5)),
-          padding: const EdgeInsets.all(6),
-          child: DSImage.asset(
-            "assets/images/im/iconReflash@3x.png",
-            width: 20,
-            height: 20,
+        DSTouchable(
+          onPress: () {
+            setState(() {});
+          },
+          child: Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                color: Colors.black.withOpacity(0.5)),
+            padding: const EdgeInsets.all(6),
+            child: DSImage.asset(
+              "assets/images/im/iconReflash@3x.png",
+              width: 20,
+              height: 20,
+            ),
           ),
         ),
       ],
