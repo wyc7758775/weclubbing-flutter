@@ -40,8 +40,8 @@ android {
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
     }
-	
-	signingConfigs {
+
+    signingConfigs {
         release {
             storeFile file("../release.keystore")
             storePassword MYAPP_RELEASE_STORE_PASSWORD
@@ -55,8 +55,14 @@ android {
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.release
         }
-		debug {
+        debug {
             signingConfig signingConfigs.release
+        }
+    }
+
+    configurations.all {
+        resolutionStrategy {
+            force 'com.squareup.okhttp3:okhttp:3.10.0'
         }
     }
 }
@@ -67,7 +73,6 @@ flutter {
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
-
 
     implementation('com.amap.api:3dmap:latest.integration')
     implementation('com.amap.api:location:latest.integration')

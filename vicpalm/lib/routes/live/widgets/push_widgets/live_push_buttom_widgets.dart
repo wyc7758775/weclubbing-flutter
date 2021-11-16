@@ -1,11 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
 ///
 class LivePushButtomWidgets extends StatefulWidget {
@@ -19,29 +22,36 @@ class LivePushButtomWidgets extends StatefulWidget {
 }
 
 class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
+  /// 开始控制器
+  final _startController = Get.find<LiveStartController>();
+
+  /// 推流控制器
+  final _pushController = Get.find<LivePushController>();
+
+  final List<Map<String, String>> _controlsArr = [
+    {'text': '预播管理', 'image': 'assets/images/live/live_icon_prebroadcast.png'},
+    {'text': '商品', 'image': 'assets/images/live/live_icon_goods.png'},
+    {'text': '开始直播', 'image': 'assets/images/live/live_buttom_player.png'},
+    {'text': '聊天室', 'image': 'assets/images/live/live_buttom_chat.png'},
+    {'text': '资料库', 'image': 'assets/images/live/live_buttom_portrait.png'}
+  ].obs;
+
   ///
   @override
   Widget build(BuildContext context) {
-    return _buildBottomBar();
+    return Obx(() {
+      return _buildBottomBar();
+    });
   }
 
   Widget _buildBottomBar() {
     /// live_buttom_pause
-    final List<Map<String, String>> _controlsArr = [
-      {
-        'text': '预播管理',
-        'image': 'assets/images/live/live_icon_prebroadcast.png'
-      },
-      {'text': '商品', 'image': 'assets/images/live/live_icon_goods.png'},
-      {'text': '开始直播', 'image': 'assets/images/live/live_buttom_player.png'},
-      {'text': '聊天室', 'image': 'assets/images/live/live_buttom_chat.png'},
-      {'text': '资料库', 'image': 'assets/images/live/live_buttom_portrait.png'}
-    ];
+
     final _slivers = <Widget>[];
     for (var i = 0; i < _controlsArr.length; i++) {
       if (i == 2) {
         _slivers.add(DSTouchable(
-          onPress: () => _onPress(_controlsArr[i]['text'] ?? ''),
+          onPress: () => _onPress(_controlsArr[i], i),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -65,7 +75,9 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
                     color: const Color(0xFF2F95FB),
                   ),
                   child: DSImage.asset(
-                    _controlsArr[i]['image'] ?? '',
+                    _pushController.isPushValue == true
+                        ? 'assets/images/live/live_buttom_pause.png'
+                        : 'assets/images/live/live_buttom_player.png',
                     width: 36,
                     height: 36,
                   ),
@@ -76,7 +88,7 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
         ));
       } else {
         _slivers.add(DSTouchable(
-          onPress: () => _onPress(_controlsArr[i]['text'] ?? ''),
+          onPress: () => _onPress(_controlsArr[i], i),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -121,18 +133,42 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
     );
   }
 
-  void _onPress(String text) {
-    switch (text) {
+  void _onPress(Map<String, String> item, int index) {
+    _controlsArr[index] = item;
+    switch (item['text']) {
       case '预播管理':
         Get.toNamed<dynamic>(LivePageKeys.livePushPrepare);
         break;
       case '商品':
         break;
       case '开始直播':
+        if (_startController.pushUrl != '') {
+          /// 首先判断是否已经开始推流
+          if (_pushController.isStartPushValue == true) {
+            /// 判断当前是暂停还是直播中
+            if (_pushController.isPushValue == true) {
+              /// 暂停推流
+              _pushController.pausePush();
+              item['image'] = 'assets/images/live/live_buttom_player.png';
+              _pushController.isPushValue = false;
+            } else {
+              /// 恢复推流
+              _pushController.resumePush();
+              item['image'] = 'assets/images/live/live_buttom_pause.png';
+              _pushController.isPushValue = true;
+            }
+          } else {
+            /// 开始直播
+            _pushController.startPush(_startController.pushUrl);
+            item['image'] = 'assets/images/live/live_buttom_pause.png';
+            _pushController.isPushValue = true;
+            _pushController.isStartPushValue = true;
+          }
+        }
         break;
       case '聊天室':
         break;
-      case '视频':
+      case '资料库':
         break;
     }
     // Navigator.pop(context);

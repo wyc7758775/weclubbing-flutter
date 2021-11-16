@@ -4,8 +4,8 @@ import 'package:com_weclubbing_vicpalm/routes/esign/constants/constants_keys.dar
 import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_esign/flutter_esign.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -14,16 +14,14 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:weclubbing_design/widgets/loader/loader.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
-
 ///协议详情
+@GetXRouteGetPage(name: EsignPageKeys.protocolDetail)
 class EsignProtocolDetails extends StatelessWidget {
   /// 协议数据
   late AgreementListItem protocolData;
@@ -32,7 +30,7 @@ class EsignProtocolDetails extends StatelessWidget {
   final controller = Get.find<EsignController>();
 
   /// 签约链接
-  late String signUrl;
+  String? signUrl;
 
   ///
   EsignProtocolDetails({Key? key}) : super(key: key) {
@@ -80,7 +78,7 @@ class EsignProtocolDetails extends StatelessWidget {
   }
 
   /// 按钮点击
-  void btnOnPress(BuildContext context) {
+  Future<void> btnOnPress(BuildContext context) async {
     if (protocolData.signStatus == 0 ||
         protocolData.signStatus == 3 ||
         protocolData.signStatus == 5) {
@@ -98,12 +96,17 @@ class EsignProtocolDetails extends StatelessWidget {
     } else if (protocolData.signStatus == 7) {
       //可签约
       //跳转第三方签约
-      if (signUrl.isNotEmpty) {
+      if (signUrl != null && signUrl!.isNotEmpty) {
         final Map<String, String> params = <String, String>{};
-        params['signUrl'] = signUrl;
-        Get.toNamed<dynamic>(EsignPageKeys.htmlContent, arguments: params);
-      }else {
-        DSToast.show(text:'签署链接获取中');
+        params['signUrl'] = signUrl!;
+        await FlutterEsign.init(
+          '0e6e77f52bb90be2f39b09c6e2db8f48',
+          'SZycFqWG5Db7BuqB6llRnYHhatc4HBVdPoeeUodYZCD12JbpHSInIASVoQmsF72Ya3AV8SIx3utld/mn0Jw+npsKT+o6ee1IvRKJlCAbzL8auJs8oQozxSFGE+9EslddXRl2B7s+6XddD18jlAME8BGU1H1viPQHLH6c/Rjc7KAH07NkkczzufbZdmhqLN/TaJeby3b84SyDJXnqZt89x/f7/FTwhFoCfwx0ed0yvP4hQRDWmibWDfgu7aaGSFj99aAe7BXAIkPnoU15ymKm3BLU49m5cOI1y0y/U3ivR7paCjs7Izu4+eUzvTu5AUleCt/MbAZB4TXssyb8Sau77knESjWmwMSYTej6SRKg42qlwU4iV1iEom4T4sVp57hydX3Ww3b958dnHIgkxTluol201rnoXJZIAcOAFQKkPEEMwkRka8KOR2mMC7+GcpgqFP7eplgFghrtU8ibTlI8KsL5BW48BTfjEt0gfsVrWdr26N7u5ESTsgvkDS/5Wjnrutk1CgOHUYNrXW6zFJORkVTxvFpihtxQLnGCB6YRYkfcvHiABZFCHcxRzkhCm/bFHejUCbkWDeqNyUX0LWQkry8g2yhSuXt3j/DdVd41FFRaDTZXiITItppv8iXmZD2XBbGWhYFOLLPev3zhyrtcBvtgGOBb59Ma1VquK2HscfUQjqlqe/HOrJx0XO2Sel+wiHH3iNMHOj/F528Xhkoi9+3o7zvttDa+fYv/QIv8a5kdg+EMq74etstgOwO1YUut',
+        );
+        await FlutterEsign.startH5(signUrl!);
+        // Get.toNamed<dynamic>(EsignPageKeys.htmlContent, arguments: params);
+      } else {
+        DSToast.show(text: '签署链接获取中');
       }
     }
   }
@@ -174,12 +177,13 @@ class EsignProtocolDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(title: Text("协议详情",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily //设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("协议详情",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       body: Stack(children: [
         Column(children: [
           Expanded(
