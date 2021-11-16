@@ -226,9 +226,7 @@ class _BankCardListState extends State<BankCardList> {
   /// 跳转新增卡
   void toAddBankCard() {
     Get.toNamed<dynamic>(UserPageKeys.editBankCard)!.then((dynamic value) {
-      if (value != null) {
-        controller.listController.callRefresh();
-      }
+      controller.listController.callRefresh();
     });
   }
 }
@@ -385,8 +383,11 @@ class BankCardItem extends StatelessWidget {
                                             fontSize: 14),
                                       ),
                                       DSText(
-                                        data:
-                                            item.isDefault == 1 ? "默认银行卡" : "",
+                                        data: item.isDefault == 1
+                                            ? "默认银行卡"
+                                            : item.isCompanyAccount == 1
+                                                ? "对公账户"
+                                                : "",
                                         style: TextStyle(
                                             fontSize: 11,
                                             color: DSColors.white),

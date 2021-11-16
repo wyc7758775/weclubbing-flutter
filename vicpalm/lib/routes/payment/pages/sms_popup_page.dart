@@ -28,12 +28,13 @@ class SmsPopup {
       getSmsTap: getSmsTap,
     );
     showMaterialModalBottomSheet<dynamic>(
-        context: context,
-        enableDrag: false,
-        backgroundColor: DSColors.black.withOpacity(0.3),
-        builder: (BuildContext context) {
-          return res;
-        });
+      context: context,
+      enableDrag: false,
+      backgroundColor: DSColors.black.withOpacity(0.3),
+      builder: (BuildContext context) {
+        return res;
+      },
+    );
   }
 }
 

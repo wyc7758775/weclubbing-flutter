@@ -349,13 +349,13 @@ class UnExamineUnArrivalItem extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          DSText(
-                            data: time,
+                          Text(
+                            time,
                             style:
-                                TextStyle(color: DSColors.black9, fontSize: 10),
+                                TextStyle(color: DSColors.black9, fontSize: 12),
                           ),
-                          DSText(
-                            data: statusString,
+                          Text(
+                            statusString,
                             style:
                                 TextStyle(color: DSColors.blue, fontSize: 12),
                           ),
@@ -371,7 +371,7 @@ class UnExamineUnArrivalItem extends StatelessWidget {
         Container(
           width: MediaQuery.of(context).size.width - 24,
           height: 0.5,
-          color: DSColors.black9,
+          color: DSColors.borderColor,
         ),
       ],
     );

@@ -7,6 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/theme/theme_2.dart';
 
+export 'package:extended_image/extended_image.dart';
+
 part 'image_theme.dart';
 
 /// 图片

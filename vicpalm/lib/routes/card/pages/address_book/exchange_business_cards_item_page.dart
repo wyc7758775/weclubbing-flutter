@@ -12,7 +12,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
   ExchangeBusinessCardsItemPage({
     this.isShowBorder = true,
     this.item,
-    this.onItem,
+    this.onTap,
+    this.onAgree,
     Key? key,
   }) : super(key: key);
 
@@ -23,26 +24,54 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
   GetApplyListResponseData? item;
 
   /// 点击回调
-  Function(GetApplyListResponseData? item)? onItem;
+  Function(GetApplyListResponseData? item)? onTap;
+
+  /// 同意回调
+  Function(GetApplyListResponseData? item)? onAgree;
 
   /// 按钮
   Widget buttonView() {
+    const textByStatus = ['异常', '同意', '已添加', "已过期"];
+    const textByLabel = {
+      'ongoing': '进行中',
+      'added': '已添加',
+      'expired': '已过期',
+    };
+
+    final status = int.parse(item?.status ?? "1");
+
+    var currentText = textByStatus[status - 1];
+
+    if (status != 2) {
+      if (item?.recordLabel != null) {
+        currentText = textByLabel[item?.recordLabel] ?? "已添加";
+      }
+    }
+
+    Color bgColor = status == 2 ? DSColors.primaryColor : DSColors.borderColor;
+
+    Color textColor = status == 2 ? DSColors.white : DSColors.color_DADEE2;
+
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        if (onAgree != null) {
+          onAgree!(item);
+        }
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: 15,
           vertical: 2,
         ),
         decoration: BoxDecoration(
-          color: Colors.blue,
+          color: bgColor,
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
-          "同意",
+          currentText,
           style: TextStyle(
             fontSize: 12,
-            color: DSColors.white,
+            color: textColor,
           ),
         ),
       ),
@@ -149,8 +178,8 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return DSTouchable(
       onPress: () {
-        if (onItem != null) {
-          onItem!(item);
+        if (onTap != null) {
+          onTap!(item);
         }
       },
       child: Container(
@@ -162,7 +191,7 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
             color: Colors.white,
             border: Border(
               bottom: isShowBorder
-                  ? BorderSide(color: DSColors.color_E5)
+                  ? BorderSide(color: DSColors.borderColor)
                   : BorderSide.none,
             ),
           ),
@@ -171,12 +200,15 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
               Expanded(
                 child: Row(
                   children: [
-                    DSImage.network(
-                      item?.headimg ?? "",
-                      width: 40,
-                      height: 40,
-                      // fit: BoxFit.cover,
-                      borderRadius: BorderRadius.circular(100),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: DSImage.network(
+                        item?.headimg ?? "",
+                        width: 40,
+                        height: 40,
+                        // fit: BoxFit.cover,
+                        borderRadius: BorderRadius.circular(100),
+                      ),
                     ),
                     Flexible(
                       child: Padding(
@@ -185,6 +217,9 @@ class ExchangeBusinessCardsItemPage extends StatelessWidget {
                           item?.name ?? "",
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
+                          style: TextStyle(
+                            color: DSColors.black,
+                          ),
                         ),
                       ),
                     ),

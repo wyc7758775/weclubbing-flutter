@@ -14,9 +14,12 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
@@ -40,11 +43,16 @@ mixin UserService {
       .obs;
 
   /// 获取登录用户信息
-  Future<void> getUserInfoService() async {
+  Future<UserInfoResponseData?> getUserInfoService() async {
     if (userInfo.id != null) {
       // 从服务器获取最新登录用户信息
-      getUserInfoByIdService(userInfo.id!);
+      DC<UserInfoResponseData> _result;
+      _result = await getUserInfoByIdService(userInfo.id!);
+      if (_result.result != null && _result.result!.data != null) {
+        return _result.result!.data;
+      }
     }
+    return null;
   }
 
   /// 获取登录用户信息
@@ -59,8 +67,6 @@ mixin UserService {
         _userInfo(_result.data);
         // 缓存
         _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
-        // 获取企业数据
-        getMerchantInfo();
         return DC.data(
           data: _result.data!,
           code: _result.resultCode,
@@ -445,5 +451,91 @@ mixin UserService {
       Logger().debug("上传认证信息 saveCert", error: e);
     }
     return result;
+  }
+
+  /// 用户信息统计 获取用户的购物车/收藏夹/浏览记录/会员卡统计
+  ///
+  /// 参数：无
+  ///
+  /// 结果：
+  ///
+  /// * [UserStatisticsEntity] - 如果为null则返回空的实体
+  ///
+  Future<UserStatisticsEntity?> getUserStatisticsReq() async {
+    try {
+      final _result = await ApiClient().getResult<UserStatisticsEntity>(
+        path: ApiProfit.getStatistics,
+      );
+      // 缓存
+      _result.toCache(cacheKey: UserCacheKeys.userStatisticsCacheKey);
+      return _result.data;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserStatisticsReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  ///个人企业功能
+  /// 参数：
+  ///
+  /// * [userId] 类型: [String], 必填 用户id
+  /// * [merchantCode] 类型: [String], 当前选择的商家code
+  ///
+  /// 结果：
+  ///
+  /// * [UserMerchantFunctionEntity] - 如果为null则返回空的实体
+  Future<UserMerchantFunctionEntity?> getUserMerchantFunctionReq({
+    required String userId,
+    String? merchantCode,
+  }) async {
+    try {
+      final Map<String, String> params = <String, String>{"userId":userId};
+      if (merchantCode != null ) params["merchantCode"] = merchantCode;
+      final _result = await ApiClient().getResult<UserMerchantFunctionEntity>(
+        path: ApiProfit.personalMerchantFunction,
+        query:params,
+      );
+      return _result.data;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getUserMerchantFunctionReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  ///获取总店商家雷达数据详情
+  /// 参数：
+  ///
+  /// * [merchantCode] 类型: [String], 必填 用户merchantCode或者默认merchantCode
+  ///
+  /// 结果：
+  ///
+  /// * [RadarMerchantMainStoreEntity] - 如果为null则返回空的实体
+  Future<RadarMerchantMainStoreEntity?> getMainStoreRadarDataReq({
+    required String merchantCode,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<RadarMerchantMainStoreEntity>(
+        path: ApiProfit.merchantRadarMainStoreSas,
+        query: <String, String>{
+          "merchantCode": merchantCode,
+        },
+      );
+      return _result.data;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMainStoreRadarDataReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
   }
 }

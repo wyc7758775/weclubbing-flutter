@@ -158,7 +158,7 @@ class ProfitController extends GetxController with UserService, ProfitService {
     String? startTime,
     String? endTime,
   }) async {
-    return getIncomeAndPay(
+    return await getIncomeAndPay(
         index: pageIndex,
         typeIndex: type,
         secondTypeIndex: second,

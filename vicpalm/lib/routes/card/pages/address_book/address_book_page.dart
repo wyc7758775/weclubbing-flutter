@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_ke
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/address_book_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_page.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
@@ -38,7 +40,11 @@ class AddressBookPage extends StatefulWidget {
   State<AddressBookPage> createState() => _AddressBookPageState();
 }
 
-class _AddressBookPageState extends State<AddressBookPage> {
+class _AddressBookPageState extends State<AddressBookPage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 名片-通讯录控制器
   // final _addressBookController = Get.find<AddressBookController>();
   final _addressBookController = Get.put(AddressBookController());
@@ -78,26 +84,7 @@ class _AddressBookPageState extends State<AddressBookPage> {
       type(Get.arguments["type"]!.toString());
     }
 
-    Future.delayed(Duration.zero, () {
-      _addressBookController.getTagCodeLists();
-      _loadData(isRefresh: true);
-    });
-  }
-
-  Future<bool> _refresh() async {
-    await _loadData(isRefresh: true);
-    return true;
-  }
-
-  Future<void> _loadData({
-    bool isRefresh = false,
-  }) async {
-    if (isRefresh) {
-      _addressBookController.pageIndex = 1;
-    } else {
-      _addressBookController.pageIndex++;
-    }
-    await _addressBookController.getClerkBookLists();
+    _addressBookController.getTagCodeLists();
   }
 
   /// 交换名片
@@ -176,7 +163,8 @@ class _AddressBookPageState extends State<AddressBookPage> {
               }
 
               _addressBookController.currentFilterIndex = index;
-              await _loadData(isRefresh: true);
+              _addressBookController.clerkBookController.refresh();
+              // await _loadData(isRefresh: true);
             },
             child: Obx(
               () => Row(
@@ -218,44 +206,71 @@ class _AddressBookPageState extends State<AddressBookPage> {
 
   /// 右边视图
   Widget rightView() {
-    return Obx(() {
-      return EasyRefresh(
-        /// 下拉刷新
-        onRefresh: _refresh,
-
-        /// 上拉加载
-        onLoad: _loadData,
-        controller: _addressBookController.easyRefreshController,
-        child: ListView.builder(
-          itemCount: _addressBookController.collectionList.length,
-          // itemCount: 20,
-          itemBuilder: (BuildContext context, int index) {
-            final item = _addressBookController.collectionList[index];
-            return Padding(
-              padding: const EdgeInsets.only(
-                left: 8,
-                top: 12,
-                right: 8,
-              ),
-              child: SideNavigationItemPage(
-                item: item,
-                onTap: (value) {
-                  if (value?.clerkId != null) {
-                    final cardInfoResponseData = CardInfoResponseData();
-                    cardInfoResponseData.id = value?.clerkId;
-                    cardInfoResponseData.styleType = value?.styleType;
-                    _myCardController.jumpCardDetails(
-                      item: cardInfoResponseData,
-                      type: CardJumpType.addressBook,
-                    );
-                  }
-                },
-              ),
-            );
-          },
-        ),
-      );
-    });
+    return DSList<GetClerkBookResponseData>.list(
+      listController: _addressBookController.clerkBookController,
+      requestNetworkData: _addressBookController.getClerkBookListNew,
+      itemBuilder: (GetClerkBookResponseData item, int index) {
+        return Padding(
+          padding: const EdgeInsets.only(
+            left: 8,
+            top: 12,
+            right: 8,
+          ),
+          child: SideNavigationItemPage(
+            item: item,
+            onTap: (value) {
+              if (value?.clerkId != null) {
+                final cardInfoResponseData = CardInfoResponseData();
+                cardInfoResponseData.id = value?.clerkId;
+                cardInfoResponseData.styleType = value?.styleType;
+                _myCardController.jumpCardDetails(
+                  item: cardInfoResponseData,
+                  type: CardJumpType.addressBook,
+                );
+              }
+            },
+          ),
+        );
+      },
+    );
+    // return Obx(() {
+    //   return EasyRefresh(
+    //     /// 下拉刷新
+    //     onRefresh: _refresh,
+    //
+    //     /// 上拉加载
+    //     onLoad: _loadData,
+    //     controller: _addressBookController.easyRefreshController,
+    //     child: ListView.builder(
+    //       itemCount: _addressBookController.collectionList.length,
+    //       // itemCount: 20,
+    //       itemBuilder: (BuildContext context, int index) {
+    //         final item = _addressBookController.collectionList[index];
+    //         return Padding(
+    //           padding: const EdgeInsets.only(
+    //             left: 8,
+    //             top: 12,
+    //             right: 8,
+    //           ),
+    //           child: SideNavigationItemPage(
+    //             item: item,
+    //             onTap: (value) {
+    //               if (value?.clerkId != null) {
+    //                 final cardInfoResponseData = CardInfoResponseData();
+    //                 cardInfoResponseData.id = value?.clerkId;
+    //                 cardInfoResponseData.styleType = value?.styleType;
+    //                 _myCardController.jumpCardDetails(
+    //                   item: cardInfoResponseData,
+    //                   type: CardJumpType.addressBook,
+    //                 );
+    //               }
+    //             },
+    //           ),
+    //         );
+    //       },
+    //     ),
+    //   );
+    // });
   }
 
   @override
@@ -289,7 +304,11 @@ class _AddressBookPageState extends State<AddressBookPage> {
               ],
             )
           : null,
-      body: SafeArea(
+      body: Container(
+        padding: EdgeInsets.only(
+          top: MediaQuery.of(context).padding.top,
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
         child: Column(
           children: [
             const SizedBox(
@@ -315,95 +334,6 @@ class _AddressBookPageState extends State<AddressBookPage> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // SingleChildScrollView(
-                      //   child: Container(
-                      //     width: 100,
-                      //     color: Colors.white,
-                      //     alignment: Alignment.topCenter,
-                      //     child: ListView.builder(
-                      //       itemExtent: 40,
-                      //       itemCount: 10,
-                      //       reverse: true,
-                      //       shrinkWrap: true,
-                      //       itemBuilder: (BuildContext context, int index) {
-                      //         return DSTouchable(
-                      //           onPress: () {},
-                      //           child: Container(
-                      //             // padding: const EdgeInsets.only(left: 10),
-                      //             color: DSColors.color_E5,
-                      //             child: Row(
-                      //               mainAxisAlignment: MainAxisAlignment.center,
-                      //               children: [
-                      //                 Container(
-                      //                   width: 2,
-                      //                   height: 30,
-                      //                   color: index == 2
-                      //                       ? Colors.orange
-                      //                       : Colors.white,
-                      //                 ),
-                      //                 Expanded(
-                      //                   child: Container(
-                      //                     padding: const EdgeInsets.symmetric(
-                      //                       vertical: 10,
-                      //                       horizontal: 5,
-                      //                     ),
-                      //                     color: index == 2
-                      //                         ? DSColors.color_E5
-                      //                         : Colors.white,
-                      //                     alignment: Alignment.center,
-                      //                     child: DSText(
-                      //                       data: "第$index项啦",
-                      //                       overflow: TextOverflow.ellipsis,
-                      //                     ),
-                      //                   ),
-                      //                 ),
-                      //               ],
-                      //             ),
-                      //           ),
-                      //         );
-                      //       },
-                      //     ),
-                      //     // Column(
-                      //     //     // children: List.generate(20, (index) {
-                      //     //     //   return DSTouchable(
-                      //     //     //     onPress: () {},
-                      //     //     //     child: Container(
-                      //     //     //       // padding: const EdgeInsets.only(left: 10),
-                      //     //     //       color: DSColors.color_E5,
-                      //     //     //       child: Row(
-                      //     //     //         mainAxisAlignment: MainAxisAlignment.center,
-                      //     //     //         children: [
-                      //     //     //           Container(
-                      //     //     //             width: 2,
-                      //     //     //             height: 30,
-                      //     //     //             color: index == 2
-                      //     //     //                 ? Colors.orange
-                      //     //     //                 : Colors.white,
-                      //     //     //           ),
-                      //     //     //           Expanded(
-                      //     //     //             child: Container(
-                      //     //     //               padding: const EdgeInsets.symmetric(
-                      //     //     //                 vertical: 10,
-                      //     //     //                 horizontal: 5,
-                      //     //     //               ),
-                      //     //     //               color: index == 2
-                      //     //     //                   ? DSColors.color_E5
-                      //     //     //                   : Colors.white,
-                      //     //     //               alignment: Alignment.center,
-                      //     //     //               child: DSText(
-                      //     //     //                 data: "第$index项啦",
-                      //     //     //                 overflow: TextOverflow.ellipsis,
-                      //     //     //               ),
-                      //     //     //             ),
-                      //     //     //           ),
-                      //     //     //         ],
-                      //     //     //       ),
-                      //     //     //     ),
-                      //     //     //   );
-                      //     //     // }),
-                      //     //     ),
-                      //   ),
-                      // ),
                       Padding(
                         padding: const EdgeInsets.only(top: 12),
                         child: SizedBox(
@@ -418,7 +348,8 @@ class _AddressBookPageState extends State<AddressBookPage> {
                                 return DSTouchable(
                                   onPress: () {
                                     _addressBookController.tabIndex = index;
-                                    _loadData(isRefresh: true);
+                                    _addressBookController.clerkBookController
+                                        .refresh();
                                   },
                                   child: Obx(() {
                                     return Container(
@@ -471,7 +402,6 @@ class _AddressBookPageState extends State<AddressBookPage> {
                           }),
                         ),
                       ),
-
                       Expanded(
                         child: rightView(),
                       ),

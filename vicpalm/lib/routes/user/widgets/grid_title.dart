@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 有标题的再简单封装Grid
 class GridHasTitle extends StatefulWidget {
@@ -55,7 +56,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// 获取外层容器的圆角
   BorderRadius getBorderRadius() {
     if (widget.isShowBottomBorder! && widget.isShowTopBorder!) {
-      return BorderRadius.circular(DSCommonStyles.borderMd);
+      return BorderRadius.circular(16);
     } else if (widget.isShowTopBorder!) {
       return const BorderRadius.vertical(top: Radius.circular(16));
     } else if (widget.isShowBottomBorder!) {
@@ -66,19 +67,20 @@ class _GridHasTitleState extends State<GridHasTitle> {
   }
 
   /// 获取外层容器向上的距离
-  EdgeInsets getMarginTop() {
+  EdgeInsets getMarginTop(BuildContext context) {
     return widget.isShowMarginTop!
-        ? EdgeInsets.only(top: DSCommonStyles.spacingMd)
+        ? EdgeInsets.only(top: context.wbSize.s12)
         : const EdgeInsets.only();
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: getMarginTop(),
-      padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
+      margin: getMarginTop(context),
+      padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
       child: Container(
           decoration: BoxDecoration(
+            color: context.color_white,
             borderRadius: getBorderRadius(),
           ),
           clipBehavior: Clip.hardEdge,
@@ -105,10 +107,10 @@ class _GridHasTitleState extends State<GridHasTitle> {
   /// grid标题
   Widget titleWidget(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(DSCommonStyles.spacingMd),
-      child: DSText(
-        data: widget.title,
-        style: const TextStyle(fontWeight: FontWeight.w500),
+      padding: EdgeInsets.fromLTRB(context.wbSize.s16, context.wbSize.s16, context.wbSize.s16, 0),
+      child: Text(
+        widget.title ?? "",
+        style: context.t15.fw600.color_27292b(context),
       ),
     );
   }
@@ -120,19 +122,16 @@ class _GridHasTitleState extends State<GridHasTitle> {
     }
     return DSTouchable(
         onPress: handlePress,
-        style: ButtonStyle(
-          overlayColor: MaterialStateProperty.all(DSColors.black26),
-        ),
         child: Container(
-          padding: EdgeInsets.all(DSCommonStyles.spacingMd),
+          padding: EdgeInsets.fromLTRB(context.wbSize.s16, context.wbSize.s16, context.wbSize.s16, 0),
           child: Row(
             children: [
-              DSText(
-                data: widget.subName,
-                style: const TextStyle(color: Color(0xff858C96)),
+              Text(
+                widget.subName!,
+                style: context.t15.color_858c96(context),
               ),
-              const Icon(Icons.arrow_forward_ios,
-                  size: 14, color: Color(0xff858C96)),
+              Icon(Icons.arrow_forward_ios,
+                  size: context.wbSize.iconSize12, color: context.color_858c96),
             ],
           ),
         ));
@@ -146,7 +145,7 @@ class _GridHasTitleState extends State<GridHasTitle> {
       } else {
         return Container(
           color: Colors.white,
-          padding: EdgeInsets.only(bottom: DSCommonStyles.spacingMd),
+          padding: EdgeInsets.only(bottom: context.wbSize.s16),
           child: widget.customChildren,
         );
       }

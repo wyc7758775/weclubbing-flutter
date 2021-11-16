@@ -234,11 +234,17 @@ class DSList<ItemType> extends StatefulWidget {
   /// 宫格列数 [SliverGridDelegateWithFixedCrossAxisCount.crossAxisCount]
   final int gridCrossAxisCount;
 
-  /// 宫格主轴间隔 [DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount.mainAxisSpacing]
+  /// 宫格主轴间隔 [SliverGridDelegateWithFixedCrossAxisCount.mainAxisSpacing]
   final double gridMainAxisSpacing;
 
-  /// 宫格副轴间隔 [DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount.crossAxisSpacing]
+  /// 宫格副轴间隔 [SliverGridDelegateWithFixedCrossAxisCount.crossAxisSpacing]
   final double gridCrossAxisSpacing;
+
+  ///
+  final double gridChildAspectRatio;
+
+  ///
+  final double gridMainAxisExtent;
 
   /// 瀑布流列数 [DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount.crossAxisCount]
   final int waterfallFlowCrossAxisCount;
@@ -408,6 +414,8 @@ class DSList<ItemType> extends StatefulWidget {
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
         gridCrossAxisSpacing = 0.0,
+        gridChildAspectRatio = 1.0,
+        gridMainAxisExtent = 0,
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
@@ -463,6 +471,8 @@ class DSList<ItemType> extends StatefulWidget {
     required this.gridCrossAxisCount,
     this.gridMainAxisSpacing = 0.0,
     this.gridCrossAxisSpacing = 0.0,
+    this.gridChildAspectRatio = 1.0,
+    this.gridMainAxisExtent = 0,
 
     /// ------
 
@@ -591,6 +601,8 @@ class DSList<ItemType> extends StatefulWidget {
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
         gridCrossAxisSpacing = 0.0,
+        gridChildAspectRatio = 1.0,
+        gridMainAxisExtent = 0,
         customBuilder = null,
         super(key: key);
 
@@ -677,6 +689,8 @@ class DSList<ItemType> extends StatefulWidget {
         gridCrossAxisCount = 1,
         gridMainAxisSpacing = 0.0,
         gridCrossAxisSpacing = 0.0,
+        gridChildAspectRatio = 1.0,
+        gridMainAxisExtent = 0,
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
@@ -923,6 +937,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           crossAxisCount: widget.gridCrossAxisCount,
           mainAxisSpacing: widget.gridMainAxisSpacing,
           crossAxisSpacing: widget.gridCrossAxisSpacing,
+          childAspectRatio: widget.gridChildAspectRatio,
+          mainAxisExtent: widget.gridMainAxisExtent,
         );
         _listWidget = DSGridView.builder(
           scrollDirection: widget.scrollDirection,

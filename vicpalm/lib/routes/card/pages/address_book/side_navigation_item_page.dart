@@ -41,11 +41,12 @@ class SideNavigationItemPage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                child: DSText(
-                  data: item?.name,
+                child: Text(
+                  item?.name ?? "",
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
+                    color: DSColors.black,
                   ),
                 ),
               ),
@@ -58,8 +59,8 @@ class SideNavigationItemPage extends StatelessWidget {
                   color: DSColors.color_5ABDFF,
                   borderRadius: BorderRadius.circular(4),
                 ),
-                child: DSText(
-                  data: textByStatus[int.parse(item?.status ?? "0") - 1],
+                child: Text(
+                  textByStatus[int.parse(item?.status ?? "0") - 1],
                   style: TextStyle(
                     fontSize: 11,
                     color: DSColors.white,
@@ -68,8 +69,8 @@ class SideNavigationItemPage extends StatelessWidget {
               ),
             ],
           ),
-          DSText(
-            data: item?.tagName,
+          Text(
+            item?.tagName ?? "",
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 14,
@@ -132,8 +133,8 @@ class SideNavigationItemPage extends StatelessWidget {
                       color: DSColors.color_5ABDFF.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: DSText(
-                      data: roleNames[int.parse(item?.role ?? "0")],
+                    child: Text(
+                      roleNames[int.parse(item?.role ?? "0")],
                       style: TextStyle(
                         fontSize: 12,
                         color: DSColors.color_5ABDFF,
@@ -152,8 +153,8 @@ class SideNavigationItemPage extends StatelessWidget {
                         color: DSColors.color_FF6300.withOpacity(0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: DSText(
-                        data: "团队人数: ${item?.memberCount ?? 0}",
+                      child: Text(
+                        "团队人数: ${item?.memberCount ?? 0}",
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 12,
@@ -170,8 +171,8 @@ class SideNavigationItemPage extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: DSText(
-                      data: "已收藏对方名片，赶紧去跟他交换名片吧",
+                    child: Text(
+                      "已收藏对方名片，赶紧去跟他交换名片吧",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 10,
