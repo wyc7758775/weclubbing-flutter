@@ -88,7 +88,9 @@ class LiveGoodsView extends StatelessWidget {
                                               parameters: {
                                                 "id":
                                                     item.chatroomId.toString(),
-                                                "url": item.recordingUrl ?? ""
+                                                "url": item.recordingUrl ?? "",
+                                                "userId": item.userId ?? "",
+                                                "code": item.code ?? ""
                                               });
                                         } else {
                                           DSToast.show(text: '密码错误');
@@ -104,7 +106,9 @@ class LiveGoodsView extends StatelessWidget {
                 })
             : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
                 "id": item.chatroomId ?? "",
-                "url": item.recordingUrl ?? ""
+                "url": item.recordingUrl ?? "",
+                "userId": item.userId ?? "",
+                "code": item.code ?? ""
               });
       },
       child: ClipRRect(

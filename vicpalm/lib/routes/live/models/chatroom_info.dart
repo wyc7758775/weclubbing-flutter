@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
+///  聊天室详情
 class ChatroomInfo with JsonConvert<ChatroomInfo> {
   String? id;
   String? name;
