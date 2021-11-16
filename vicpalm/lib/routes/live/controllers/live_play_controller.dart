@@ -73,7 +73,7 @@ class LivePlayController extends GetxController with CService {
     chatroomInfo = await getChatroomInfo(id: id);
   }
 
-  ///  获取商家信息
+  /// 获取商家信息
   /// wzj 2021/11/15 16:38
   ///
   /// 参数：
@@ -100,11 +100,16 @@ class LivePlayController extends GetxController with CService {
   void collect() async {
     var temp = MerchantInfo();
     temp = merchantInfo;
-    temp.merchant!.isFavorites = 1;
-    merchantInfo = temp;
     bool tag = await addCollection(
         merchantInfo.merchant?.code ?? "", CollectionType.company);
-    tag ? DSToast.show(text: "收藏成功") : null;
+    if (tag) {
+      DSToast.show(text: "收藏成功");
+      temp.merchant!.isFavorites = 1;
+    } else {
+      DSToast.show(text: "收藏失败");
+      temp.merchant!.isFavorites = 0;
+    }
+    merchantInfo = temp;
   }
 
   /// 获取拉流地址 就是直播地址
