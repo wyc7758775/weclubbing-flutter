@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/password_verification.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -115,6 +116,17 @@ class PaymentPasswordView extends GetView<BankCardController> {
                     const SizedBox(
                       height: 20,
                     ),
+                    PasswordVerification(
+                      maxLength: 6,
+                      value: password,
+                      change: (value) {
+                        password = value;
+                        if (password.length == 6) {
+                          checkPassword();
+                        }
+                      },
+                    ),
+                    /*
                     DSField.password(
                       maxLength: 6,
                       value: password,
@@ -126,6 +138,7 @@ class PaymentPasswordView extends GetView<BankCardController> {
                         }
                       },
                     ),
+                    */
                     const SizedBox(
                       height: 20,
                     ),

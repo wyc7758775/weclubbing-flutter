@@ -3,9 +3,6 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 订单item控制器
 class OrderItemController extends GetxController {
@@ -19,19 +16,26 @@ class OrderItemController extends GetxController {
   }
 
   /// 0.1. 是否是代理商
-  bool isAgentStore(
-      {required String onshelfStoreCode, required String merchantCode}) {
+  bool isAgentStore({
+    required String onshelfStoreCode,
+    required String merchantCode,
+  }) {
     return onshelfStoreCode == merchantCode;
   }
 
   /// 0.2. 是否有代理商
-  bool hasAgentStore(
-      {required String onshelfStoreCode, required String storeCode}) {
+  bool hasAgentStore({
+    required String onshelfStoreCode,
+    required String storeCode,
+  }) {
     return onshelfStoreCode != storeCode;
   }
 
   /// 0.3. 是否渠道商
-  bool isChannel({required String storeCode, required String merchantCode}) {
+  bool isChannel({
+    required String storeCode,
+    required String merchantCode,
+  }) {
     return storeCode == merchantCode;
   }
 
@@ -127,6 +131,10 @@ class OrderItemController extends GetxController {
     if (afterSale.replys != null) {
       for (int i = 0; i < afterSale.replys!.length; i++) {
         // todo: 售后是否有物流信息
+        if (afterSale.replys![i].typeCode == 'upload_return_info' &&
+            afterSale.replys![i].content != null) {
+          hasValue = true;
+        }
       }
     }
     return hasValue;
@@ -887,15 +895,16 @@ class OrderItemController extends GetxController {
       return merchantButtonStatus5InDetail();
     }
     if (conditionMap.afterSale != null) {
-      if (conditionMap.afterSale?.status == 2 ||
-          conditionMap.afterSale?.status == 4 &&
-              conditionMap.afterSale?.typeCode == 'return_order' &&
-              isMineAfterSale(
-                addressType: conditionMap.addressType,
-                onshelfStoreCode: conditionMap.onshelfStoreCode,
-                storeCode: conditionMap.storeCode,
-                merchantCode: conditionMap.merchantCode,
-              )) {
+      if ((conditionMap.afterSale?.status == 2 ||
+              conditionMap.afterSale?.status == 4) &&
+          conditionMap.afterSale?.typeCode == 'return_order' &&
+          isMineAfterSale(
+            addressType: conditionMap.addressType,
+            onshelfStoreCode: conditionMap.onshelfStoreCode,
+            storeCode: conditionMap.storeCode,
+            merchantCode: conditionMap.merchantCode,
+          ) &&
+          hasAfterReplys(conditionMap.afterSale!)) {
         return [OrderButtonInMerchant.upAfter];
       }
     }
@@ -917,10 +926,11 @@ class OrderItemController extends GetxController {
             conditionMap.afterSale?.status == 4) &&
         conditionMap.afterSale?.typeCode == 'return_order') {
       if (isMineAfterSale(
-          storeCode: conditionMap.storeCode,
-          merchantCode: conditionMap.merchantCode,
-          onshelfStoreCode: conditionMap.onshelfStoreCode,
-          addressType: conditionMap.addressType)) {
+              storeCode: conditionMap.storeCode,
+              merchantCode: conditionMap.merchantCode,
+              onshelfStoreCode: conditionMap.onshelfStoreCode,
+              addressType: conditionMap.addressType) &&
+          hasAfterReplys(conditionMap.afterSale!)) {
         return [OrderButtonInMerchant.upAfter];
       } else if ([2, 3, 4].contains(conditionMap.afterSale!.status) &&
           conditionMap.afterSale?.typeCode == 'return_order' &&

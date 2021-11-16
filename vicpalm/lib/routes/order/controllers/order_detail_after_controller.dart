@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
@@ -8,7 +11,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import 'order_controller.dart';
 
-/// 订单合并支付
+/// 订单详情售后控制器
 class OrderDetailAfterController extends GetxController with OrderMakeService {
   /// 初始化
   OrderDetailAfterController();
@@ -93,17 +96,91 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     _describe(value);
   }
 
+  /// 退货地址姓名
+  final _name = ''.obs;
+
+  ///
+  String get name => _name.value;
+
+  ///
+  set name(String value) {
+    _name(value);
+  }
+
+  /// 退货电话
+  final _phone = ''.obs;
+
+  ///
+  String get phone => _phone.value;
+
+  ///
+  set phone(String value) {
+    _phone(value);
+  }
+
+  /// 售后地址
+  final _address = ''.obs;
+
+  ///
+  String get address => _address.value;
+
+  ///
+  set address(String value) {
+    _address(value);
+  }
+
+  /// 物流信息第一页
+  final _detail = '暂无物流信息'.obs;
+
+  ///
+  String get detail => _detail.value;
+
+  ///
+  set detail(String value) {
+    _detail(value);
+  }
+
+  ///
+  final _time = ''.obs;
+
+  ///
+  String get time => _time.value;
+
+  ///
+  set time(String value) {
+    _time(value);
+  }
+
+  /// 物流信息
+  final _expressList = LogisticsEntity().obs;
+
+  ///
+  LogisticsEntity get expressList => _expressList.value;
+
+  ///
+  set expressList(LogisticsEntity value) {
+    _expressList(value);
+  }
+
+  ///
+  final _hasLogistics = false.obs;
+
+  ///
+  bool get hasLogistics => _hasLogistics.value;
+
+  ///
+  set hasLogistics(bool value) {
+    _hasLogistics(value);
+  }
+
+  ///
   OrderInfoItemsAfterSale? afterSale;
 
   /// 初始化数据
   @override
   void onInit() {
     super.onInit();
-    afterSale = _orderController.orderInfoEntity.items?.first.afterSale;
-    if (afterSale != null) {
-      getTitle();
-      getBaseInfo();
-    }
+    initData();
   }
 
   /// 初始化数据
@@ -112,6 +189,7 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     if (afterSale != null) {
       getTitle();
       getBaseInfo();
+      getAddressInfo();
     }
   }
 
@@ -135,7 +213,7 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     // _createTime(afterSale?.createdTime);
     DateTime tempCreateTime =
         DateTime.fromMillisecondsSinceEpoch(afterSale?.createdTime ?? 0);
-    _createTime(tempCreateTime.format(format: "yyyy-MM-dd – HH:mm").toString());
+    _createTime(tempCreateTime.format(format: "yyyy-MM-dd HH:mm").toString());
     if (orderItems?.typeCode == 'deposit') {
       _damagePrice(orderItems?.damagePrice);
       _finalPrice(
@@ -155,6 +233,55 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
   /// 获取皮脸订单字符串
   String getAfterCode() {
     return afterSale?.code ?? '';
+  }
+
+  /// 获取当前退货地址信息
+  void getAddressInfo() {
+    if (afterSale?.replys == null && afterSale!.replys!.isEmpty) return;
+
+    try {
+      for (var element in afterSale!.replys!) {
+        if (element.typeCode == 'store_agree') {
+          Map<String, dynamic> contentObj =
+              json.decode(element.content ?? '') as Map<String, dynamic>;
+          _name(contentObj['name'] as String);
+          _phone(contentObj['phone'] as String);
+          _address(contentObj['address'] as String);
+          break;
+        }
+      }
+      for (var element in afterSale!.replys!) {
+        if (element.typeCode == 'upload_return_info') {
+          Map<String, dynamic> contentObj =
+              json.decode(element.content ?? '') as Map<String, dynamic>;
+          getAfterExpress(contentObj['content'] as String);
+          break;
+        }
+      }
+    } catch (error) {
+      Logger().debug(
+        'afterOrder',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取售后的数据
+  Future<LogisticsEntity?> getAfterExpress(String code) async {
+    try {
+      LogisticsEntity _result = await getLogisticsInformation(code);
+      if (_result.xList.isNotEmpty) {
+        _detail(_result.xList.first.description);
+        _time(_result.xList.first.time);
+        _hasLogistics(true);
+      }
+      _expressList(_result);
+    } catch (error) {
+      Logger().debug(
+        'afterOrder',
+        error: error,
+      );
+    }
   }
 
   /// 用户取消申请售后

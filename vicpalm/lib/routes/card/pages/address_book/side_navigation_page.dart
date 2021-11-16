@@ -37,11 +37,11 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
     bool isRefresh = false,
   }) async {
     if (isRefresh) {
-      _addressBookController.pageIndex = 1;
+      // _addressBookController.pageIndex = 1;
     } else {
-      _addressBookController.pageIndex++;
+      // _addressBookController.pageIndex++;
     }
-    await _addressBookController.getClerkBookLists(index: tabIndex);
+    // await _addressBookController.getClerkBookLists(index: tabIndex);
   }
 
   /// 处理分类
@@ -77,7 +77,7 @@ class _SideNavigationPageState extends State<SideNavigationPage> {
       onLoad: _loadData,
       controller: _addressBookController.easyRefreshController,
       child: ListView.builder(
-        itemCount: _addressBookController.collectionList.length,
+        // itemCount: _addressBookController.collectionList.length,
         itemBuilder: (BuildContext context, int index) {
           return SideNavigationItemPage();
         },

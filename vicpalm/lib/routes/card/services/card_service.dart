@@ -19,7 +19,7 @@ mixin CardService {
   ///
   /// * [userId] 类型: [String], 必填, 用户id
   /// * [loading] 类型: [bool], 选填, 是否显示loading
-  Future<List<GetClerkTagCodeListResponseData>> getClerkTagCodeList({
+  Future<List<GetClerkTagCodeListResponseData>?> getClerkTagCodeList({
     required String userId,
     bool? loading,
   }) async {
@@ -51,7 +51,7 @@ mixin CardService {
     if (_result != null) {
       return _result;
     }
-    return [];
+    return null;
   }
 
   /// 获取名片直播列表
@@ -63,7 +63,7 @@ mixin CardService {
   ///
   /// * 结果
   ///
-  Future<List<GetCardLiveResponseData>> getCardLive({
+  Future<List<GetCardLiveResponseData>?> getCardLive({
     required String userId,
     bool? loading,
   }) async {
@@ -105,7 +105,7 @@ mixin CardService {
       return _result;
     }
 
-    return [];
+    return null;
   }
 
   /// 获取名片列表
@@ -123,7 +123,7 @@ mixin CardService {
   /// * [level] 类型: [String], 选填, 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
   /// * [app] 类型: [String], 选填, 根据商家平台类型获取对应的数据，例如travel、education等不同的行业
   /// * [loading] 类型: [bool], 选填, 是否显示loading
-  Future<List<CardInfoResponseData>> getMyCardList({
+  Future<List<CardInfoResponseData>?> getMyCardList({
     String? tagCode,
     String? orderBy,
     String? styleType,
@@ -206,7 +206,7 @@ mixin CardService {
       return _result;
     }
 
-    return [];
+    return null;
   }
 
   /// 获取其他名片详情

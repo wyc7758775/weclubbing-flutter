@@ -51,6 +51,13 @@ class _ShoppingCartState extends State<ShoppingCart> {
       TextStyle(fontSize: 18, color: DSColors.color_FF6300);
 
   @override
+  void dispose() {
+    // TODO: implement dispose
+    _shoppingCartController.price = 0;
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PageWidget(
       backgroundColor: DSColors.black26,
@@ -134,7 +141,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
         return Column(
           children: [
             Container(
-              margin: const EdgeInsets.fromLTRB(15, 10, 15, 0),
+              margin: const EdgeInsets.fromLTRB(15, 12, 15, 4),
               decoration: BoxDecoration(
                   color: DSColors.white,
                   borderRadius: BorderRadius.circular(10.0)),
@@ -317,18 +324,21 @@ class _ShoppingCartState extends State<ShoppingCart> {
     if (_shoppingCartController.status == '编辑') {
       return Row(
         children: [
-          Text(
-            '合计：',
-            style: TextStyle(fontSize: 14, color: DSColors.color_27292B),
-          ),
-          Obx(
-            () => DSText(
-              data:
-                  '¥ ${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
-              style: TextStyle(
-                color: DSColors.blue,
+          Text('合计：', style: context.t14.fw600),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '¥',
+                style: context.t14.color_2e6dff(context),
+                textAlign: TextAlign.end,
               ),
-            ),
+              Obx(
+                () => Text(
+                    '${_shoppingCartController.price == 0 ? "0" : _shoppingCartController.price}',
+                    style: context.t18.color_2e6dff(context)),
+              ),
+            ],
           ),
           const SizedBox(width: 5),
           DSButton(
@@ -487,11 +497,15 @@ class _ShoppingCartState extends State<ShoppingCart> {
                         Row(
                           children: [
                             const SizedBox(width: 12),
-                            getTag(_shoppingCartController
-                                .cartList[index].items[i].productTypeCodeName!),
+                            getTag(
+                                _shoppingCartController.cartList[index].items[i]
+                                    .productTypeCodeName!,
+                                context),
                             const SizedBox(width: 4),
-                            getTag(_shoppingCartController
-                                .cartList[index].items[i].typeName!),
+                            getTag(
+                                _shoppingCartController
+                                    .cartList[index].items[i].typeName!,
+                                context),
                           ],
                         ),
                         const SizedBox(height: 6),
@@ -499,12 +513,21 @@ class _ShoppingCartState extends State<ShoppingCart> {
                           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const SizedBox(width: 10),
-                            Text('¥',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: DSColors.color_FF6300)),
-                            Text(price.toString(), style: _priceText),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Column(
+                                  children: [
+                                    Text('¥',
+                                        textAlign: TextAlign.center,
+                                        style:
+                                            context.t12.color_ff6300(context)),
+                                    const SizedBox(height: 2),
+                                  ],
+                                ),
+                                Text(price.toString(), style: _priceText),
+                              ],
+                            ),
                             const Expanded(child: SizedBox()),
                             DSStepper(
                               disable: _shoppingCartController.cartList[index]
@@ -598,80 +621,51 @@ class _ShoppingCartState extends State<ShoppingCart> {
 }
 
 ///获取标签
-Widget getTag(String type) {
+Widget getTag(String type, BuildContext context) {
   switch (type) {
     case '到店服务':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '到店商品',
-          style: TextStyle(fontSize: 11, color: DSColors.blue),
-        ),
-      );
+      return blueTag(context, "到店服务");
     case '原价':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: const Color.fromARGB(255, 255, 99, 0),
-            borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '原价商品',
-          style: TextStyle(fontSize: 11, color: DSColors.color_FF6300),
-        ),
-      );
+      return redTag(context, "原价商品");
     case '物流商品':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '物流商品',
-          style: TextStyle(fontSize: 11, color: DSColors.main_color_blue),
-        ),
-      );
+      return blueTag(context, "物流商品");
     case '名片商城':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '名片商城',
-          style: TextStyle(fontSize: 11, color: DSColors.red),
-        ),
-      );
+      return redTag(context, "名片商城");
     case '订金':
-      return Container(
-        height: 18,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: Text(
-          '订金商品',
-          style: TextStyle(fontSize: 11, color: DSColors.yellow_600),
-        ),
-      );
+      return blueTag(context, "订金自提");
+    case '全民赚佣':
+      return redTag(context, "全民赚佣");
+    case '虚拟商品':
+      return blueTag(context, "虚拟商品");
     default:
-      return Container(
-        height: 18,
-        padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-            color: DSColors.black26, borderRadius: BorderRadius.circular(9.0)),
-        child: DSText(
-          data: type,
-          style: TextStyle(fontSize: 11, color: DSColors.red),
-        ),
-      );
+      return redTag(context, type);
   }
+}
+
+///  标签
+Widget blueTag(BuildContext context, String str) {
+  return Container(
+    height: 18,
+    width: 56,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
+    decoration: BoxDecoration(
+        color: const Color(0xFF2E6DFF).withOpacity(0.14),
+        borderRadius: BorderRadius.circular(9.0)),
+    child: Text(str, style: context.t11.color_2e6dff(context)),
+  );
+}
+
+///  标签
+Widget redTag(BuildContext context, String str) {
+  return Container(
+    height: 18,
+    width: 56,
+    alignment: Alignment.center,
+    padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
+    decoration: BoxDecoration(
+        color: const Color(0xffFF6300).withOpacity(0.14),
+        borderRadius: BorderRadius.circular(9.0)),
+    child: Text(str, style: context.t11.color_ff6300(context)),
+  );
 }

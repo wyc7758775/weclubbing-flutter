@@ -22,7 +22,8 @@ class ApiProfit {
   static const String bankCardAdd = "/remote/bankcard/save";
 
   /// 绑定对公银行卡
-  static const String companyBankCardAdd = "remote/";
+  static const String companyBankCardAdd =
+      "/remote/bankcard/saveCompanyBankCard";
 
   /// 获取未审核金额列表 收支记录列表
   static const String userSettlements =
@@ -87,4 +88,14 @@ class ApiProfit {
 
   /// 获取打赏信息
   static const String giftHistory = "/remote/gift/history";
+
+  /// 用户信息统计 获取用户的购物车/收藏夹/浏览记录/会员卡统计
+  static const String getStatistics = "/order/statistics/getStatistics";
+
+  /// 获取个人企业功能
+  static const String personalMerchantFunction = '/remote/personal/info/detail/merchant';
+
+  /// 商家雷达-总店详情概况
+  static const String merchantRadarMainStoreSas = '/remote/radar/merchant/mainStoreSas';
+
 }

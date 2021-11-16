@@ -1,23 +1,8 @@
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
 
 businessTeamProductListEntityFromJson(BusinessTeamProductListEntity data, Map<String, dynamic> json) {
-	if (json['orderKey'] != null) {
-		data.orderKey = json['orderKey'];
-	}
-	if (json['orderSort'] != null) {
-		data.orderSort = json['orderSort'];
-	}
 	if (json['condition'] != null) {
 		data.condition = json['condition'].toString();
-	}
-	if (json['filterKey'] != null) {
-		data.filterKey = json['filterKey'];
-	}
-	if (json['filter'] != null) {
-		data.filter = json['filter'];
-	}
-	if (json['extend'] != null) {
-		data.extend = json['extend'];
 	}
 	if (json['count'] != null) {
 		data.count = json['count'] is String
@@ -60,20 +45,12 @@ businessTeamProductListEntityFromJson(BusinessTeamProductListEntity data, Map<St
 	if (json['lastDisable'] != null) {
 		data.lastDisable = json['lastDisable'];
 	}
-	if (json['searchValue'] != null) {
-		data.searchValue = json['searchValue'];
-	}
 	return data;
 }
 
 Map<String, dynamic> businessTeamProductListEntityToJson(BusinessTeamProductListEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['orderKey'] = entity.orderKey;
-	data['orderSort'] = entity.orderSort;
 	data['condition'] = entity.condition;
-	data['filterKey'] = entity.filterKey;
-	data['filter'] = entity.filter;
-	data['extend'] = entity.extend;
 	data['count'] = entity.count;
 	data['list'] =  entity.xList?.map((v) => v.toJson())?.toList();
 	data['index'] = entity.index;
@@ -85,7 +62,6 @@ Map<String, dynamic> businessTeamProductListEntityToJson(BusinessTeamProductList
 	data['prevDisable'] = entity.prevDisable;
 	data['nextDisable'] = entity.nextDisable;
 	data['lastDisable'] = entity.lastDisable;
-	data['searchValue'] = entity.searchValue;
 	return data;
 }
 

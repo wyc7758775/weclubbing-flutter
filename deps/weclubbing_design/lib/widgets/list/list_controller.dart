@@ -24,6 +24,26 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
   /// 状态
   _DSListState<ItemType>? listState;
 
+  /// 触发刷新
+  @override
+  void callRefresh({Duration duration = const Duration(milliseconds: 300)}) {
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
+      return;
+    }
+    super.callRefresh(duration: duration);
+  }
+
+  /// 触发加载
+  @override
+  void callLoad({Duration duration = const Duration(milliseconds: 300)}) {
+    if (loaderController != null && !loaderController!.isDone) {
+      loaderController!.loading();
+      return;
+    }
+    super.callLoad(duration: duration);
+  }
+
   /// 静默刷新
   Future<void> silentRefresh() async {
     if (loaderController != null && !loaderController!.isDone) {

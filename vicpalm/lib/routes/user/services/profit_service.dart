@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/bankcard_entity.dart';
@@ -41,8 +42,8 @@ mixin ProfitService {
   Future<bool> personalHavePin() async {
     var tag = false;
     try {
-      final result =
-          await ApiClient().postResult<bool>(path: ApiProfit.havePin);
+      final result = await ApiClient()
+          .postResult<bool>(path: ApiProfit.havePin, showLoading: true);
       if (result.data != null) {
         tag = result.data!;
       }
@@ -58,7 +59,9 @@ mixin ProfitService {
 
     try {
       final result = await ApiClient().postResult<bool>(
-          path: ApiProfit.checkPin, query: <String, String>{"pin": pin});
+          path: ApiProfit.checkPin,
+          query: <String, String>{"pin": pin},
+          showLoading: true);
       if (result.data != null) {
         tag = result.data!;
       }
@@ -102,7 +105,7 @@ mixin ProfitService {
 
    */
   /// 添加银行卡
-  Future<bool> addBankCard({
+  Future<ApiClientResult?> addBankCard({
     required String name,
     required String idCard,
     required String bankCard,
@@ -123,36 +126,38 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    bool tag = false;
-
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
         path: ApiProfit.bankCardAdd,
         query: data,
+        showLoading: true,
       );
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 添加对公银行卡
-  Future<bool> addMerchantBankCardService({
+  Future<ApiClientResult?> addMerchantBankCardService({
     required String merchantName,
     required String bankCard,
+    required String bankName,
     required String phone,
     required String bankCode,
+    required int isDefault,
     String? id,
   }) async {
     final data = {
       "merchantCode": userInfo.merchantCode!,
       "name": merchantName,
       "bankCard": bankCard,
+      "bankName": bankName,
       "phone": phone,
       "bankCode": bankCode,
+      "isDefault": isDefault,
+      "isCompany": 1,
     };
     if (id != null) {
       data["id"] = id;
@@ -161,32 +166,27 @@ mixin ProfitService {
     bool tag = false;
 
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
         path: ApiProfit.companyBankCardAdd,
         query: data,
       );
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 解除绑定
-  Future<bool> delBandCard(String id) async {
-    var tag = false;
+  Future<ApiClientResult?> delBandCard(String id) async {
     try {
-      final result = await ApiClient().postResult<bool>(
+      final result = await ApiClient().postResult<ApiClientResult>(
           path: ApiProfit.bankCardDel, query: <String, String>{"id": id});
-      if (result.data != null) {
-        tag = result.data!;
-      }
+      return result;
     } catch (e) {
       Logger().debug(e);
     }
-    return tag;
+    return null;
   }
 
   /// 获取未审核金额
@@ -423,7 +423,7 @@ mixin ProfitService {
     String? endTime,
   }) async {
     // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款 6红包
 
     final data = {
       "index": index ?? 1,
@@ -514,6 +514,28 @@ mixin ProfitService {
               endTime ?? DateTime.now().toString().substring(0, 19);
         }
         break;
+      case 6:
+        {
+          data["relationType"] = "relation_type_group";
+          switch (secondTypeIndex) {
+            case 0:
+              {
+                data["type"] = "['type_pay','type_income']";
+              }
+              break;
+            case 1:
+              {
+                data["type"] = "['type_income']";
+              }
+              break;
+            case 2:
+              {
+                data["type"] = "['type_pay']";
+              }
+              break;
+          }
+        }
+        break;
     }
 
     data.removeWhere((key, value) => value == "" || value == null);
@@ -544,7 +566,7 @@ mixin ProfitService {
       "endTime": endTime,
     };
     // 0全部 1打赏（0全部 1收到的 2给ta的） 2商品购买 3商品售卖
-    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款
+    // 4提成分润（0all 1全民赚佣 2合伙人提成 3推广收益） 5售后退款 6红包
     switch (typeIndex) {
       case 0:
         {
@@ -626,6 +648,28 @@ mixin ProfitService {
           data["statuses"] = "['1','2','3','4']";
         }
         break;
+      case 6:
+        {
+          data["relationType"] = "relation_type_group";
+          switch (secondTypeIndex) {
+            case 0:
+              {
+                data["type"] = "['type_pay','type_income']";
+              }
+              break;
+            case 1:
+              {
+                data["type"] = "['type_income']";
+              }
+              break;
+            case 2:
+              {
+                data["type"] = "['type_pay']";
+              }
+              break;
+          }
+        }
+        break;
     }
 
     // if (data["startTime"]!.isEmpty) {
@@ -658,6 +702,7 @@ mixin ProfitService {
     try {
       final result = await ApiClient().postResult<IdCardInfo>(
           path: ApiProfit.scanIdCard,
+          showLoading: true,
           query: <String, String>{
             "imageUrl": url,
             "configure": configure == 0 ? "face" : "back"

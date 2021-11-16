@@ -440,15 +440,18 @@ mixin OrderMakeService {
 
   /// 同意/拒绝 售后
   Future<OrderReplyEntity?> afterSaleReplyOrder(
-      {required String afterSaleCode, required String typeCode}) async {
+      {required String afterSaleCode,
+      required String typeCode,
+      dynamic content}) async {
     try {
+      String? contentJson = json.encode(content);
       final result = await ApiClient().postResult<OrderReplyEntity>(
           path: OrderApi.afterSaleReply,
           query: <String, String>{
             'afterSaleCode': afterSaleCode,
             'typeCode': typeCode, //'store_agree',
             'userCode': _userController.userInfo.code.toString(),
-            'content': '{}',
+            'content': contentJson,
           },
           showLoading: true);
 

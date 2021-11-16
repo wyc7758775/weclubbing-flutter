@@ -21,4 +21,8 @@ class SettlementEntity with JsonConvert<SettlementEntity> {
   int? incomeWait = 0;
   @JSONField(name: "merchant_pending")
   int? merchantPending = 0;
+  @JSONField(name: "merchant_withdraw")
+  int? merchantWithdraw = 0;
+  @JSONField(name: "merchant_incomeWait")
+  int? merchantIncomeWait = 0;
 }

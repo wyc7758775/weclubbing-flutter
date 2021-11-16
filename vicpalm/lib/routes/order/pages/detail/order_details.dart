@@ -24,6 +24,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'order_detail_after_address.dart';
 import 'order_detail_product.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -88,49 +89,51 @@ class OrderDetails extends GetView<dynamic> {
 
   Widget _buildContainer() {
     return SafeArea(
-      child: Column(
+        child: Obx(
+      () => Column(
         children: [
           Expanded(
             child: RefreshIndicator(
-              onRefresh: _refresh,
+              // onRefresh: _refresh,
+              onRefresh: _orderController.refresh,
               child: SingleChildScrollView(
-                child: Obx(() => Column(
-                      children: [
-                        getOrderState(),
-                        OrderDetailUserInfo(
-                          orderDetailEntity: _orderController.orderInfoEntity,
-                          orderBelongTo: _props.orderBelongType,
-                        ), // 用户信息
-                        OrderDetailAddress(
-                          orderDetailEntity: _orderController.orderInfoEntity,
-                          orderBelongTo: _props.orderBelongType,
-                        ), // 地址 - 核销地址 / 用户地址
-                        OrderDetailExpress(
-                            orderDetailEntity:
-                                _orderController.orderInfoEntity),
-                        _buildCouponCode(), // 消费券码
-                        _buildVirtualCode(), // 虚拟串号
-                        _buildOrderUser(),
-                        _buildAfter(),
-                        OrderDetailProduct(
-                          orderDetailEntity: _orderController.orderInfoEntity,
-                          orderBelongTo: _props.orderBelongType,
-                        ), // 商品信息
-                        OrderDetailMemo(
-                            orderDetailEntity:
-                                _orderController.orderInfoEntity), // 备注
-                        OrderDetailOrderMessage(
-                            orderDetailEntity:
-                                _orderController.orderInfoEntity) // 订单信息
-                      ],
-                    )),
+                child: Column(
+                  children: [
+                    getOrderState(),
+                    OrderDetailUserInfo(
+                      orderDetailEntity: _orderController.orderInfoEntity,
+                      orderBelongTo: _props.orderBelongType,
+                    ), // 用户信息
+                    OrderDetailAddress(
+                      orderDetailEntity: _orderController.orderInfoEntity,
+                      orderBelongTo: _props.orderBelongType,
+                    ), // 地址 - 核销地址 / 用户地址
+                    OrderDetailExpress(
+                        orderDetailEntity: _orderController.orderInfoEntity),
+                    _buildCouponCode(), // 消费券码
+                    _buildVirtualCode(), // 虚拟串号
+                    _buildOrderUser(),
+                    OrderDetailAfterAddress(),
+                    _buildAfter(),
+                    OrderDetailProduct(
+                      orderDetailEntity: _orderController.orderInfoEntity,
+                      orderBelongTo: _props.orderBelongType,
+                    ), // 商品信息
+                    OrderDetailMemo(
+                        orderDetailEntity:
+                            _orderController.orderInfoEntity), // 备注
+                    OrderDetailOrderMessage(
+                        orderDetailEntity:
+                            _orderController.orderInfoEntity) // 订单信息
+                  ],
+                ),
               ),
             ),
           ),
           getAction(),
         ],
       ),
-    );
+    ));
   }
 
   Future<void> _refresh() async {

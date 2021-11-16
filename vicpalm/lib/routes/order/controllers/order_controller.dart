@@ -5,6 +5,9 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/receiving_address_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
@@ -13,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_e
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -22,7 +26,6 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'order_detail_after_controller.dart';
 import 'order_status_controller.dart';
 
 /// 控制器
@@ -182,6 +185,14 @@ class OrderController extends GetxController with OrderMakeService {
       'merchantIcon': merchantIcons[orderBelongTo] as String,
       'merchantName': merchantNames[orderBelongTo] as String
     };
+  }
+
+  /// 下拉刷新订单详情
+  Future<void> refresh() async {
+    // ignore: avoid_print
+    print('下拉刷新');
+    final _props = Get.arguments as OrderDetailProps;
+    await getOrderInfo(_props.code.toString());
   }
 
   /// 获取商品总价
@@ -368,7 +379,6 @@ class OrderController extends GetxController with OrderMakeService {
       isAfterStatus = false;
     }
 
-    print(isAfterStatus);
     if (isAfterStatus && returnAble == 1) {
       return OrderDetailProductButton.after;
     }
@@ -522,6 +532,7 @@ class OrderController extends GetxController with OrderMakeService {
           ) as List<T>;
         } else if (orderStatus == OrderStatusType.all) {
           result = await getOrderListByMerchant(
+            keyword: keyword,
             statuses: json.encode([1, 2, 3, 4, 5]),
             pageIndex: index.toString(),
           ) as List<T>;
@@ -723,7 +734,46 @@ class OrderController extends GetxController with OrderMakeService {
   }
 
   ///  同意买家 退货退款
-  void agreeAfterInReturnOrder() {}
+  void agreeAfterInReturnOrder() {
+    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
+        arguments: ReceivingAddressPageProps(callback: _navAddressCallback));
+  }
+
+  /// 同意收货选择地址
+  void _navAddressCallback(CustomerAddress content) {
+    print(content);
+
+    DSDialog.show(
+        titleText: '确认退货地址',
+        messageText: '将此地址设为此次退货收货地址，买家会把退货寄送到该地址）',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          Map<String, String> contentObj = {
+            'address':
+                '${content.provinceName}${content.cityName}${content.areaName}${content.address ?? ''}',
+            'name': content.linkman ?? '',
+            'phone': content.phone ?? '',
+            'content': '',
+          };
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode:
+                    _orderInfoEntity.value.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_agree',
+                content: content);
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            Get.back<dynamic>();
+            refresh();
+          }
+        });
+  }
 
   /// 商家拒绝售后
   void rejectAfter(OrderInfoEntity order) {
@@ -737,6 +787,55 @@ class OrderController extends GetxController with OrderMakeService {
                 afterSaleCode: order.items?.first.afterSale?.code ?? '',
                 typeCode: 'store_refuse');
           } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+          }
+        });
+  }
+
+  ///  是否显示售后物流地址
+  bool isShowAfterAddress() {
+    OrderInfoItems? orderItem = _orderInfoEntity.value.items?.first;
+    bool isShow = false;
+
+    if (orderItem == null) return isShow;
+    if (orderItem.productTypeCode == 'logistics' &&
+        _orderInfoEntity.value.status == 5) {
+      if (orderItem.afterSale != null &&
+          orderItem.afterSale!.replys != null &&
+          orderItem.afterSale!.replys!.isNotEmpty) {
+        for (int i = 0; i < orderItem.afterSale!.replys!.length; i++) {
+          if (orderItem.afterSale!.replys?[i].typeCode == 'store_agree') {
+            isShow = true;
+            break;
+          }
+        }
+      }
+    }
+
+    return isShow;
+  }
+
+  /// 确认收到退货 单词写错了，唉😮‍💨
+  void comfirmGet(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '确认收到退货',
+        messageText: '是否确认收到退货',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                content: {"content": '确认收货'},
+                typeCode: 'store_receive');
+            DSToast.show(text: '确认收货成功');
+          } catch (error, stackTrace) {
+            DSToast.show(text: '出现异常');
             Logger().debug(
               'signOrder',
               error: error,

@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/browsing_records/get_min_brows_load_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -7,10 +8,22 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 浏览记录-浏览-item
 class BrowseItemPage extends StatelessWidget {
   /// 构造
-  const BrowseItemPage({Key? key}) : super(key: key);
+  BrowseItemPage({
+    this.item,
+    Key? key,
+  }) : super(key: key);
+
+  /// 数据item
+  GetMinBrowsLoadResponseData? item;
 
   @override
   Widget build(BuildContext context) {
+    final headImg = item?.headimg;
+    final position = item?.position;
+    final name = item?.name;
+    final phone = item?.phone;
+    final merchantName = item?.merchantName;
+
     return DSTouchable(
       onPress: () {},
       child: Container(
@@ -26,8 +39,8 @@ class BrowseItemPage extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                CardCommon.imgUrlOne,
+              child: DSImage.network(
+                headImg ?? "",
                 width: 66,
                 height: 66,
                 fit: BoxFit.cover,
@@ -45,9 +58,9 @@ class BrowseItemPage extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Flexible(
+                        Flexible(
                           child: DSText(
-                            data: "诸葛亮诸葛亮诸葛亮诸葛亮诸葛亮诸葛亮",
+                            data: name ?? "",
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -63,26 +76,25 @@ class BrowseItemPage extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: DSText(
-                            data: "事业合伙人",
+                            data: position ?? "",
                             style: TextStyle(
                               fontSize: 11,
-                              color: DSColors.blue,
+                              color: DSColors.primaryColor,
                             ),
                           ),
                         ),
                       ],
                     ),
-                    DSText(
-                      data:
-                          "1989898997823198989899782319898989978231989898997823",
+                    Text(
+                      phone ?? "",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 13,
                         color: DSColors.color_858C96,
                       ),
                     ),
-                    DSText(
-                      data: "广西掌胜科技有限公司广西掌胜科技有限公司广西掌胜科技有限公司广西掌胜科技有限公司",
+                    Text(
+                      merchantName ?? "",
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12,

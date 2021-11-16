@@ -100,6 +100,7 @@ class UserInfoResponseDataMySquare
     with JsonConvert<UserInfoResponseDataMySquare> {
   bool? product;
   bool? staffing;
+  bool? recommend;
 }
 
 class UserInfoResponseDataMyHelp with JsonConvert<UserInfoResponseDataMyHelp> {
@@ -121,6 +122,7 @@ class UserInfoResponseDataMyMerchant
   bool? live;
   bool? info;
   bool? order;
+  bool? upgradeAble;
 }
 
 class UserInfoResponseDataMerchants

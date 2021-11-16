@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -9,41 +10,13 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
   ///
-  const LiveGoodsView(
-      {Key? key,
-      required this.live,
-      required this.isPrivate,
-      required this.hot,
-      required this.liveTitle,
-      required this.name,
-      this.headImg,
-      this.ps,
-      required this.bg})
-      : super(key: key);
+  const LiveGoodsView({
+    Key? key,
+    required this.item,
+  }) : super(key: key);
 
-  /// 是否直播
-  final int live;
-
-  /// 是否私密
-  final int isPrivate;
-
-  /// 人气
-  final int hot;
-
-  /// 直播间标题
-  final String liveTitle;
-
-  /// 头像
-  final String? headImg;
-
-  /// 企业名称
-  final String name;
-
-  /// 直播间背景
-  final String bg;
-
-  /// 直播间密碼
-  final String? ps;
+  ///
+  final GetChatroomListResponseData item;
 
   @override
   Widget build(BuildContext context) {
@@ -52,8 +25,7 @@ class LiveGoodsView extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Get.toNamed<void>(LivePageKeys.livePlay);
-
-        isPrivate == 1
+        item.isPrivate == 1
             ? showDialog<dynamic>(
                 context: Get.context!,
                 builder: (BuildContext context) {
@@ -109,14 +81,17 @@ class LiveGoodsView extends StatelessWidget {
                                       child: const Text("忽略")),
                                   DSTouchable(
                                       onPress: () {
-                                        if (passWord == ps) {
+                                        if (passWord == item.password) {
                                           Get.back<dynamic>();
-                                          Future.delayed(
-                                              const Duration(milliseconds: 500),
-                                              () {
-                                            Get.toNamed<void>(
-                                                LivePageKeys.livePlay);
-                                          });
+                                          Get.toNamed<void>(
+                                              LivePageKeys.livePlay,
+                                              parameters: {
+                                                "id":
+                                                    item.chatroomId.toString(),
+                                                "url": item.recordingUrl ?? "",
+                                                "userId": item.userId ?? "",
+                                                "code": item.code ?? ""
+                                              });
                                         } else {
                                           DSToast.show(text: '密码错误');
                                         }
@@ -129,7 +104,12 @@ class LiveGoodsView extends StatelessWidget {
                         ),
                       ));
                 })
-            : Get.toNamed<void>(LivePageKeys.livePlay);
+            : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+                "id": item.chatroomId ?? "",
+                "url": item.recordingUrl ?? "",
+                "userId": item.userId ?? "",
+                "code": item.code ?? ""
+              });
       },
       child: ClipRRect(
         borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -140,9 +120,9 @@ class LiveGoodsView extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: bg.isNotEmpty
+                    child: item.bgUrl != null
                         ? DSImage.network(
-                            bg,
+                            item.bgUrl!,
                             width: 200,
                             fit: BoxFit.cover,
                           )
@@ -202,7 +182,7 @@ class LiveGoodsView extends StatelessWidget {
                                     size: 10,
                                   ),
                                   Text(
-                                    hot.toString(),
+                                    item.hot.toString(),
                                     style: TextStyle(
                                         color: DSColors.white, fontSize: 10),
                                   )
@@ -219,7 +199,7 @@ class LiveGoodsView extends StatelessWidget {
                               borderRadius:
                                   const BorderRadius.all(Radius.circular(20)),
                               color: DSColors.color_FFB74D),
-                          child: isPrivate == 1
+                          child: item.isPrivate == 1
                               ? Row(
                                   children: [
                                     Container(
@@ -256,7 +236,7 @@ class LiveGoodsView extends StatelessWidget {
                       children: [
                         Expanded(
                             child: DSText(
-                          data: liveTitle,
+                          data: item.description,
                           style: TextStyle(fontSize: 12, color: DSColors.white),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -278,12 +258,13 @@ class LiveGoodsView extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius:
                               const BorderRadius.all(Radius.circular(8)),
-                          child: headImg != null && headImg!.isNotEmpty
-                              ? DSImage.network(
-                                  headImg!,
-                                  fit: BoxFit.cover,
-                                )
-                              : const SizedBox.shrink(),
+                          child:
+                              item.headimg != null && item.headimg!.isNotEmpty
+                                  ? DSImage.network(
+                                      item.headimg!,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : const SizedBox.shrink(),
                         ),
                       ),
                       const SizedBox(
@@ -291,7 +272,7 @@ class LiveGoodsView extends StatelessWidget {
                       ),
                       Expanded(
                           child: DSText(
-                        data: name,
+                        data: item.name,
                         style: TextStyle(fontSize: 12, color: DSColors.white),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

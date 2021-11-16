@@ -16,6 +16,14 @@ class CardPageKeys {
   /// 说明: 临时名片
   static const String temporaryCard = '/temporaryCard';
 
+  /// create by 韦斌 on 2021/11/11 20:26
+  /// 说明: 临时名片详情
+  static const String temporaryCardDetails = "/temporaryCardDetails";
+
+  /// create by 韦斌 on 2021/11/12 15:03
+  /// 说明: 编辑临时名片
+  static const String editTemporaryCard = "/editTemporaryCard";
+
   /// 浏览记录
   static const String browsingRecords = '/browsingRecords';
 

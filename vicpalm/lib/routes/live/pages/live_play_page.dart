@@ -1,16 +1,27 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_aliplayer/flutter_aliplayer.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 /// 直播-用户端-播放界面
-@GetXRouteGetPage(name: LivePageKeys.livePlay, binding: LivePlayBinding)
+@GetXRouteGetPage(
+    name: LivePageKeys.livePlay,
+    binding: LivePlayBinding,
+    middlewares: [MustSignIn])
 class LivePlayPage extends StatefulWidget {
   ///
   const LivePlayPage({Key? key}) : super(key: key);
@@ -20,71 +31,377 @@ class LivePlayPage extends StatefulWidget {
 }
 
 class _LivePlayPageState extends State<LivePlayPage> {
-  AliPlayerController? _controller;
+  ///
+  AliPlayerController? aliPlayerController;
+
+  final controller = Get.find<LivePlayController>();
+
+  ///  直播间id
+  final roomId = Get.parameters["id"] == null ? "" : Get.parameters["id"]!;
 
   @override
   void initState() {
-    initializePlayer();
+    controller.url =
+        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
+    if (controller.url == "") {
+      controller
+          .getUrl(chatroomId: roomId)
+          .then((value) => controller.url = value);
+    }
+    controller.initChatroomInfo(
+        id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
+    controller.initMerchantInfo(
+        code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
+    FlutterAliplayer.enableConsoleLog(false);
     super.initState();
+    ever<String>(controller.urlValue, (v) {
+      if (v != "") {
+        aliPlayerController ??= AliPlayerController(
+          url: controller.url,
+          autoPlay: true,
+          looping: true,
+        )..aliPlayer.setScalingMode(0);
+      }
+    });
   }
 
   @override
   void dispose() {
-    _controller?.dispose();
+    aliPlayerController?.dispose();
     super.dispose();
-  }
-
-  Future<void> initializePlayer() async {
-    _controller = AliPlayerController(
-      // url:
-      //     'https://alivc-demo-vod.aliyuncs.com/6b357371ef3c45f4a06e2536fd534380/53733986bce75cfc367d7554a47638c0-fd.mp4',
-      // url:
-      //     'https://assets.mixkit.co/videos/preview/mixkit-daytime-city-traffic-aerial-view-56-large.mp4',
-      url:
-          'https://oss.vicpalm.com/upload/merchant/event/2019/07/16/15/32/56/9996_dFBZ5L.mp4',
-      // url: 'rtmp://txnsd.vicpalm.com/live/tx_107774588551169',
-      autoPlay: true,
-      looping: true,
-    );
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final _snapshot = OssHelper.snapshotVideo(_controller!.url);
-    return OrientationBuilder(
-      builder: (BuildContext context, Orientation orientation) {
-        return Scaffold(
-          resizeToAvoidBottomInset: false,
-          body: Column(
-            children: [
-              if (_controller != null)
-                Container(
-                  color: Colors.black,
-                  // width: width,
-                  // height: height,
-                  child: AliPlayer(
-                    controller: _controller!,
-                    // showControls: false,
-                    overlay: Container(
-                      width: 100,
-                      height: 100,
-                      color: Colors.red,
+    return Obx(() {
+      if (controller.url != "" && aliPlayerController != null) {
+        final _snapshot = OssHelper.snapshotVideo(aliPlayerController!.url);
+        return OrientationBuilder(
+          builder: (BuildContext context, Orientation orientation) {
+            return Scaffold(
+              resizeToAvoidBottomInset: false,
+              body: Column(
+                children: [
+                  if (aliPlayerController != null)
+                    Container(
+                      color: Colors.black,
+                      child: AliPlayer(
+                        controller: aliPlayerController!,
+                        // showControls: false,
+                        isLive: true,
+                        deviceOrientationsOnEnterFullScreen: const [
+                          DeviceOrientation.landscapeLeft,
+                          DeviceOrientation.landscapeRight,
+                        ],
+                        deviceOrientationsAfterFullScreen: const [
+                          DeviceOrientation.portraitUp,
+                        ],
+                        firstFrameImage: _snapshot,
+                        controls: Container(child: getStack()),
+                      ),
                     ),
-                    deviceOrientationsOnEnterFullScreen: const [
-                      DeviceOrientation.landscapeLeft,
-                      DeviceOrientation.landscapeRight,
-                    ],
-                    deviceOrientationsAfterFullScreen: const [
-                      DeviceOrientation.portraitUp,
-                    ],
-                    firstFrameImage: _snapshot,
-                  ),
+                ],
+              ),
+            );
+          },
+        );
+      }
+      return Container();
+    });
+  }
+
+  ///  遮罩层
+  Widget getStack() {
+    return Stack(
+      children: [
+        //头部
+        Positioned(
+          top: 12 + MediaQuery.of(context).padding.top,
+          left: 12,
+          right: 12,
+          child: head(),
+        ),
+        //  展示商品
+        Positioned(
+          left: 12,
+          bottom: 388,
+          child: showGoods("", "", ""),
+        ),
+        //  底部
+        Positioned(bottom: 0, left: 0, child: bottom()),
+      ],
+    );
+  }
+
+  ///  头部
+  Widget head() {
+    return Row(
+      children: [
+        Container(
+          height: 40,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20.0),
+              color: Colors.black.withOpacity(0.5)),
+          padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+          child: Row(
+            children: [
+              ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Obx(() => controller.chatroomInfo.bgUrl != null
+                      ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                      : Container())),
+              Container(
+                padding: const EdgeInsets.only(left: 8, right: 24),
+                width: 100,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Obx(() => Text(
+                          controller.chatroomInfo.name ?? "",
+                          overflow: TextOverflow.clip,
+                          style: context.t14.color_white(context).fw600,
+                        )),
+                    Obx(() => Text(
+                          "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
+                          maxLines: 1,
+                          overflow: TextOverflow.clip,
+                          style: context.t11.color_white(context),
+                        )),
+                  ],
                 ),
+              ),
+              DSTouchable(
+                  child: Container(
+                width: 48,
+                height: 24,
+                padding: const EdgeInsets.fromLTRB(12, 4, 0, 3),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.0),
+                  color: DSColors.main_color_blue,
+                ),
+                child: Obx(() => Text(
+                      controller.merchantInfo.merchant?.isFavorites == 0
+                          ? "收藏"
+                          : "已收藏",
+                      style: context.t12.color_white(context),
+                    )),
+              )),
             ],
           ),
-        );
-      },
+        ),
+        Expanded(child: Container()),
+        Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: Colors.black.withOpacity(0.5)),
+          padding: const EdgeInsets.all(6),
+          child: DSImage.asset(
+            "assets/images/im/iconReflash@3x.png",
+            width: 20,
+            height: 20,
+          ),
+        ),
+      ],
+    );
+  }
+
+  ///  展示商品
+  Widget showGoods(String img, String title, String price) {
+    return Container(
+      height: 160,
+      width: 100,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8.0),
+        color: DSColors.white,
+      ),
+      child: Column(
+        children: [
+          DSImage.asset(
+            "assets/images/im/iconReflash@3x.png",
+            width: 98,
+            height: 98,
+          ),
+          const Text(
+            "title",
+            overflow: TextOverflow.clip,
+          ),
+          Container(
+            decoration: BoxDecoration(color: DSColors.color_FF3B30),
+            child: Row(
+              children: [
+                const SizedBox(width: 5),
+                Text(
+                  "¥",
+                  style: context.t12.color_white(context),
+                ),
+                Text(
+                  "399",
+                  style: context.t12.color_white(context),
+                ),
+                Expanded(child: Container()),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(12, 2, 6, 2),
+                  child: Text(
+                    "抢",
+                    style: context.t12.color_white(context),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  ///  底部区域
+  Widget bottom() {
+    return Container(
+      width: MediaQuery.of(context).size.width - 12,
+      margin: const EdgeInsets.only(left: 12, bottom: 30),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              chatroom(),
+              Expanded(child: Container()),
+              Column(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    padding: const EdgeInsets.all(6),
+                    margin: const EdgeInsets.only(bottom: 2),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18.0),
+                        color: Colors.black.withOpacity(0.5)),
+                    child: DSImage.asset(
+                      "assets/images/im/icon_database.png",
+                    ),
+                  ),
+                  Text('资料库', style: context.t12.color_white(context)),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    padding: const EdgeInsets.all(7),
+                    margin: const EdgeInsets.only(top: 12, bottom: 2),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18.0),
+                      color: Colors.black.withOpacity(0.5),
+                    ),
+                    child: DSImage.asset(
+                      "assets/images/im/icon_manager.png",
+                    ),
+                  ),
+                  Text('成为合伙人', style: context.t12.color_white(context)),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    padding: const EdgeInsets.all(6),
+                    margin: const EdgeInsets.only(top: 12, bottom: 2),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18.0),
+                        color: Colors.black.withOpacity(0.5)),
+                    child: DSImage.asset("assets/images/im/icon_videotape.png"),
+                  ),
+                  Text('分享', style: context.t12.color_white(context)),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    padding: const EdgeInsets.all(6),
+                    margin: const EdgeInsets.only(top: 12, bottom: 2),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(18.0),
+                        color: Colors.black.withOpacity(0.5)),
+                    child: DSImage.asset("assets/images/im/icon_more.png"),
+                  ),
+                  Text('更多', style: context.t12.color_white(context)),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              DSImage.asset(
+                "assets/images/im/icon_goods.png",
+                width: 38,
+                height: 38,
+              ),
+              Container(
+                width: 129,
+                height: 30,
+                padding: const EdgeInsets.fromLTRB(8, 5, 0, 5),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  "聊点啥吧..",
+                  style: context.t14.color_white(context),
+                ),
+              ),
+              Expanded(child: Container()),
+              Container(
+                width: 32,
+                height: 32,
+                padding: const EdgeInsets.all(4),
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: DSImage.asset("assets/images/im/icon_chat_room.png"),
+              ),
+              Container(
+                width: 32,
+                height: 32,
+                padding: const EdgeInsets.all(5),
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: DSImage.asset("assets/images/im/iconRedbag.png"),
+              ),
+              Container(
+                width: 32,
+                height: 32,
+                padding: const EdgeInsets.fromLTRB(6, 6, 4, 4),
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: DSImage.asset("assets/images/im/icon_danmaku_on.png"),
+              ),
+              Container(
+                width: 32,
+                height: 32,
+                padding: const EdgeInsets.all(5),
+                margin: const EdgeInsets.only(right: 12),
+                decoration: BoxDecoration(
+                  color: DSColors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: DSImage.asset("assets/images/im/icon_scan.png"),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  ///  聊天室
+  Widget chatroom() {
+    return Container(
+      height: 258,
+      width: 208,
+      color: DSColors.white.withOpacity(0.5),
     );
   }
 }

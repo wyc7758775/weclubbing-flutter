@@ -24,6 +24,7 @@ class BankCardDetails extends GetView<BankCardController> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+      titleLabel: "我的银行卡",
       body: Column(
         children: [
           Obx(() {
@@ -110,8 +111,10 @@ class BankCardDetails extends GetView<BankCardController> {
         message: "解绑银行卡",
         result: (bool result, String pin) {
           controller.unBindBankCard().then((value) {
-            DSToast.show(text: "操作成功");
-            Get.back<dynamic>(result: true);
+            if (value) {
+              DSToast.show(text: "操作成功");
+              Get.back<dynamic>(result: true);
+            }
           });
         });
   }

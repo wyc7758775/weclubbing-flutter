@@ -147,7 +147,6 @@ class MyCardController extends GetxController with CardService, UserService {
       filterLists.assignAll(filterLists.toList());
     } else {
       filterList[index]["index"] = sort;
-      handleRefreshList();
     }
   }
 
@@ -157,11 +156,6 @@ class MyCardController extends GetxController with CardService, UserService {
       filterLists[i]["index"] = -1;
       filterLists.assignAll(filterLists.toList());
     }
-  }
-
-  /// 刷新列表
-  void handleRefreshList() {
-    getMyCardDsListController.refresh();
   }
 
   /// 跳转到数据分析
@@ -297,12 +291,14 @@ class MyCardController extends GetxController with CardService, UserService {
       level: level,
       loading: false,
     );
-    if (pageIndex == 1) {
-      _cardDataList.clear();
-    }
-    _cardDataList.addAll(result);
-    if (result.isEmpty) {
-      easyRefreshController.finishLoad(noMore: true);
+    if (result != null) {
+      if (pageIndex == 1) {
+        _cardDataList.clear();
+      }
+      _cardDataList.addAll(result);
+      if (result.isEmpty) {
+        easyRefreshController.finishLoad(noMore: true);
+      }
     }
 
     // await getMyCardsByFilter(
@@ -324,30 +320,90 @@ class MyCardController extends GetxController with CardService, UserService {
     // });
   }
 
+  /// 获取名片列表
+  Future<DSListRequestNetworkResult<CardInfoResponseData>> getMyCardNew(
+    int page,
+  ) async {
+    const int limit = 20;
+    final int skip = (page - 1) * limit;
+
+    if (page == 1) {
+      getCardLives();
+    }
+
+    /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序
+    final String orderBy = handleExtractParameters(
+      list: filterList,
+      index: 0,
+    );
+
+    /// 行业分类
+    final String tagCode = handleExtractParameters(
+      list: filterList,
+      index: 1,
+    );
+
+    /// 名片模板
+    final String styleType = handleExtractParameters(
+      list: filterLists,
+      index: 0,
+    );
+
+    /// 名片角色
+    final String role = handleExtractParameters(
+      list: filterLists,
+      index: 1,
+    );
+
+    /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰
+    final String level = handleExtractParameters(
+      list: filterLists,
+      index: 2,
+    );
+
+    final result = await getMyCardList(
+      tagCode: tagCode,
+      orderBy: orderBy,
+      styleType: styleType,
+      role: role,
+      skip: skip.toString(),
+      limit: limit.toString(),
+      level: level,
+      loading: false,
+    );
+
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.isEmpty,
+        data: result,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
+  }
+
   /// 获取名片直播列表
   Future<void> getCardLives() async {
     if (userInfo.id == null) {
       DSToast.show(text: "用户id为空!");
       return;
     }
-    try {
-      final result = await getCardLive(
-        userId: userInfo.id!,
-        loading: false,
-      );
 
-      if (pageIndex == 1) {
-        _cardLiveList.clear();
+    getCardLive(
+      userId: userInfo.id!,
+      loading: false,
+    ).then((value) {
+      if (value != null) {
+        if (pageIndex == 1) {
+          _cardLiveList.clear();
+        }
+
+        _cardLiveList.addAll(value);
       }
-
-      _cardLiveList.addAll(result);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardLives',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
+    });
   }
 
   /// 获取我的名片的行业分类
@@ -356,25 +412,26 @@ class MyCardController extends GetxController with CardService, UserService {
       DSToast.show(text: "用户id为空!");
       return;
     }
-    final _result = await getClerkTagCodeList(
+
+    getClerkTagCodeList(
       userId: userInfo.id!,
       loading: false,
-    );
+    ).then((value) {
+      if (value != null) {
+        final temp = <Map<String, String>>[];
+        value.asMap().keys.map((index) {
+          temp.add({
+            "value": value[index].name ?? "",
+            "params": value[index].code ?? "",
+          });
+        }).toList();
 
-    if (_result.isNotEmpty) {
-      final temp = <Map<String, String>>[];
-      _result.asMap().keys.map((index) {
-        temp.add({
-          "value": _result[index].name ?? "",
-          "params": _result[index].code ?? ""
-        });
-      }).toList();
+        temp.insert(0, filterList[1]['dataList']![0]! as Map<String, String>);
 
-      temp.insert(0, filterList[1]['dataList']![0]! as Map<String, String>);
+        filterList[1]['dataList'] = temp;
 
-      filterList[1]['dataList'] = temp;
-
-      filterList.assignAll(filterList.toList());
-    }
+        filterList.assignAll(filterList.toList());
+      }
+    });
   }
 }

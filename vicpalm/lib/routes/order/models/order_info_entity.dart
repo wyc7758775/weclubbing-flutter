@@ -166,12 +166,94 @@ class OrderInfoItemsCoupons with JsonConvert<OrderInfoItemsCoupons> {
 
 class OrderInfoItemsAfterSale with JsonConvert<OrderInfoItemsAfterSale> {
   String? code;
-  List<dynamic>? replys;
+  List<OrderInfoItemsAfterSaleEntity>? replys;
   int? createdTime;
   String? title;
   int? status;
   String? typeCode;
   String? description;
+}
+
+class OrderInfoItemsAfterSaleEntity
+    with JsonConvert<OrderInfoItemsAfterSaleEntity> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? afterSaleCode;
+  String? typeCode;
+  String? userCode;
+  OrderInfoItemsAfterSaleUser? user;
+  String? content;
+  dynamic url;
+  String? typeCodeEnum;
+  String? typeCodeName;
+  List<String>? urls;
+  List<OrderInfoItemsAfterSaleContentVars>? contentVars;
+}
+
+class OrderInfoItemsAfterSaleUser
+    with JsonConvert<OrderInfoItemsAfterSaleUser> {
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? name;
+  String? sex;
+  String? phone;
+  String? headimg;
+  dynamic email;
+  int? birthday;
+  String? username;
+  String? credentials;
+  dynamic creatorId;
+  String? sno;
+  String? nickname;
+  String? code;
+  int? cityId;
+  dynamic cityName;
+  String? vip;
+  String? creditD;
+  String? creditS;
+  String? lvD;
+  String? lvS;
+  int? ratio;
+  int? sort;
+  String? inviteCode;
+  String? intro;
+  String? locationName;
+  String? locationAddr;
+  double? lng;
+  double? lat;
+  int? dis;
+  dynamic certList;
+  dynamic bgUrl;
+  dynamic bgFileUrls;
+  int? score;
+  dynamic commentTags;
+  String? unionid;
+  String? wxmlOpenId;
+  String? appOpenId;
+  String? jsapiOpenId;
+  String? merchantType;
+  int? smsRemind;
+  int? promoter;
+  String? promoterCode;
+  String? principalId;
+  String? nameWithNicknameWithPhone;
+  String? nameWithPhone;
+  String? mobile;
+  String? nameWithNickname;
+  String? principal;
+  bool? disable;
+  bool? enable;
+  bool? locked;
+}
+
+class OrderInfoItemsAfterSaleContentVars
+    with JsonConvert<OrderInfoItemsAfterSaleContentVars> {
+  String? name;
+  String? value;
+  String? key;
 }
 
 class OrderInfoItemsOrderAfter with JsonConvert<OrderInfoItemsOrderAfter> {

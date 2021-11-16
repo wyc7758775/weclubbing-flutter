@@ -1,21 +1,21 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_history_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_search_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/services/home_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 控制器
 class HomeSearchController extends GetxController
     with HomeService, HomeSearchService {
   /// 构造
   HomeSearchController();
-
-  /// 搜索框控制器
-  final _searchController = Get.put(SearchController());
 
   /// 初始化
   @override
@@ -25,9 +25,7 @@ class HomeSearchController extends GetxController
   }
 
   /// 初始化
-  Future<void> init() async {
-    getMerchantLists();
-  }
+  Future<void> init() async {}
 
   /// 商品列表刷新控制器
   final goodsController = DSListController<HomeProductModel>();
@@ -44,6 +42,28 @@ class HomeSearchController extends GetxController
   /// 设置筛选下标
   set filterIndex(int value) {
     _filterIndex(value);
+  }
+
+  /// 热门搜索
+  final _hotSearchList = <GetHistoryResponseData>[].obs;
+
+  /// 获取热门搜索
+  List<GetHistoryResponseData> get hotSearchList => _hotSearchList;
+
+  /// 设置热门搜索
+  set hotSearchList(List<GetHistoryResponseData> value) {
+    _hotSearchList(value);
+  }
+
+  /// 当前城市
+  final _city = "".obs;
+
+  ///
+  String get city => _city.value;
+
+  ///
+  set city(String value) {
+    _city(value);
   }
 
   /// 搜索内容
@@ -90,12 +110,56 @@ class HomeSearchController extends GetxController
     _newsList(value);
   }
 
+  /// 历史记录
+  List<String> historyList = <String>[].obs;
+
+  /// 添加历史记录
+  void addHistory() {
+    if (historyList.contains(keyword)) {
+      historyList.remove(keyword);
+    }
+    historyList.insert(0, keyword);
+  }
+
+  /// 保存历史记录
+  void saveHistory() {
+    MMKVStorage().setString("searchKeywordList", historyList.toString());
+  }
+
+  /// 获取历史记录
+  void getHistory() {
+    final String str = MMKVStorage().getString("searchKeywordList") ?? "";
+    if (str.isNotEmpty) {
+      historyList = json.decode(str) as List<String>;
+    }
+  }
+
+  /// 清空历史记录
+  void clearHistory() {
+    MMKVStorage().removeValue("searchKeywordList");
+    historyList.clear();
+  }
+
+  /// 搜索
+  void search() {
+    addHistory();
+  }
+
+  /// 获取搜索关键字
+  Future<void> getHistoryLists() async {
+    getHistoryList().then((value) {
+      if (value != null) {
+        hotSearchList = value;
+      }
+    });
+  }
+
   /// 获取企业列表
   Future<void> getMerchantLists() async {
     getMerchantList(
       skip: 0,
       limit: 5,
-      filter: _searchController.keyword.value,
+      filter: keyword,
       type: "country",
       tagCode: IndustryConstant.ROOT_TAG,
     ).then((value) {
@@ -113,7 +177,7 @@ class HomeSearchController extends GetxController
     final result = await getGoodsList(
       pageIndex: page.toString(),
       pageLimit: '20',
-      keyword: _searchController.keyword.value,
+      keyword: keyword,
       sortType: "weight",
       sortOrder: "desc",
     );
@@ -144,7 +208,7 @@ class HomeSearchController extends GetxController
     final result = await getMerchantNewsPage(
       pageIndex: page.toString(),
       pageLimit: limit.toString(),
-      searchValue: _searchController.keyword.value,
+      searchValue: keyword,
       setMerchant: true,
       hidden: 1,
     );

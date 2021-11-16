@@ -155,8 +155,17 @@ class OrderAction extends StatelessWidget {
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '确认收货'),
-      OrderButtonInUser.evidence: const DSButton(
-          type: DSButtonType.primary, size: DSButtonSize.medium, text: '上传凭证'),
+      OrderButtonInUser.evidence: DSButton(
+          onPress: () => {
+                Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                    arguments: {
+                      'key': OrderConsignmentPageType.consignment,
+                      'orderInfo': order
+                    })
+              },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '上传凭证'),
       OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
       OrderButtonInUser.payment: const Expanded(
         child: Text(
@@ -225,6 +234,13 @@ class OrderAction extends StatelessWidget {
           },
           size: DSButtonSize.medium,
           text: '拒绝'),
+      OrderButtonInMerchant.confirmGet: DSButton(
+          onPress: () {
+            _orderController.comfirmGet(order);
+          },
+          size: DSButtonSize.medium,
+          type: DSButtonType.primary,
+          text: '确认收到退货'),
       OrderButtonInMerchant.imUser: DSButton(
           onPress: () {
             _orderController.routeChat(order, OrderImTargetType.user);

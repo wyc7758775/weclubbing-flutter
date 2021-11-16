@@ -15,8 +15,8 @@ import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 工作台图标常量
 class UserGripController {
@@ -163,7 +163,7 @@ class UserGripController {
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;
       case '开始直播':
-        Get.toNamed<dynamic>(LivePageKeys.livePush);
+        Get.toNamed<dynamic>(LivePageKeys.liveStart);
         break;
       default:
     }
@@ -183,107 +183,145 @@ class UserGripController {
     return listIndexMap[name.toString()];
   }
 
-  /// 我的店铺
-  List<DSGridItem> _iconInMyStore() {
-    return [
-      DSGridItem(
-        text: "开始直播",
-        icon: Iconfont.iconWallet,
-        onPress: () {
-          _navRoutersPress('开始直播');
-        },
-      ),
-      DSGridItem(
-        text: "商品管理",
-        icon: DSIcons.photoO,
-        badge: "99",
-        onPress: () {
-          _navRoutersPress('商品管理');
-        },
-      ),
-      DSGridItem(
-        text: "订单管理",
-        badge: "9",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('订单管理');
-        },
-      ),
-      DSGridItem(
-        text: "货源管理",
-        badge: "93",
-        icon: DSIcons.photoO,
-        onPress: () {
-          // ignore: avoid_print
-          // print('开始直播');
-          _navRoutersPress('货源管理');
-        },
-      ),
-    ];
-  }
-
   /// 过滤后的我的店铺
   List<DSGridItem> getIconInMyStore() {
     final List<DSGridItem> tempArray = [];
-    const firstRow = [true, true, true, true];
-    for (int i = 0; i < 4; i++) {
-      if (firstRow[i]) {
-        tempArray.add(_iconInMyStore()[i]);
+    final List<bool> firstRow = [];
+    if (_userBaseController.userInfo.myMerchant != null) {
+      if (_userBaseController.userInfo.myMerchant!.live == true) {
+        tempArray.add(getDSGridItem(
+          text: '视频直播',
+          image: 'assets/images/user/user_tab_page/icon_video.png',
+          onPressFunc: () {
+            _navRoutersPress('视频直播');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.goods == true) {
+        tempArray.add(getDSGridItem(
+          text: '商品管理',
+          image: 'assets/images/user/user_tab_page/icon_business.png',
+          onPressFunc: () {
+            _navRoutersPress('商品管理');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.order == true) {
+        tempArray.add(getDSGridItem(
+          text: '订单管理',
+          image: 'assets/images/user/user_tab_page/icon_bankcard.png',
+          onPressFunc: () {
+            _navRoutersPress('订单管理');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.product == true) {
+        tempArray.add(getDSGridItem(
+          text: '货源管理',
+          image: 'assets/images/user/user_tab_page/icon_fabu.png',
+          onPressFunc: () {
+            _navRoutersPress('货源管理');
+          },
+        ));
       }
     }
-
     return tempArray;
+  }
+
+  ///
+  DSGridItem getDSGridItem({
+    required String text,
+    required String image,
+    required void Function() onPressFunc,
+    String? badge
+  }) {
+    return DSGridItem(
+      text: text,
+      iconWidget: DSImage.asset(image,
+          width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+      onPress: onPressFunc,
+      badge: badge,
+    );
   }
 
   /// 当前自己企业的其他管理
   List<DSGridItem> iconInMerchantManage() {
-    return [
-      DSGridItem(
-        text: "代理管理",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('代理管理');
-        },
-      ),
-      DSGridItem(
-        text: "业务团队",
-        icon: DSIcons.photoO,
-        onPress: () => _navRoutersPress("业务团队"),
-      ),
-      DSGridItem(
-        text: "资料库",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-        text: "企业展示",
-        icon: DSIcons.photoO,
-        onPress: () => _navRoutersPress("企业展示"),
-      ),
-      DSGridItem(
-        text: "发布动态",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('发布动态');
-        },
-      ),
-      DSGridItem(
-        text: "企业信息",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-          text: "运费模版",
-          icon: DSIcons.photoO,
-          onPress: () {
-            _navRoutersPress('运费模板');
-          }),
-      DSGridItem(
-        text: "订单核销",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-    ];
+    final List<DSGridItem> tempArray = [];
+    if (_userBaseController.userInfo.myMerchant != null) {
+      if (_userBaseController.userInfo.myMerchant!.agent == true) {
+        tempArray.add(getDSGridItem(
+          text: '代理管理',
+          image: 'assets/images/user/user_tab_page/icon_agent_management.png',
+          onPressFunc: () {
+            _navRoutersPress('代理管理');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.clerk == true) {
+        tempArray.add(getDSGridItem(
+          text: '业务团队',
+          image: 'assets/images/user/user_tab_page/icon_business_team.png',
+          onPressFunc: () {
+            _navRoutersPress('业务团队');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.file == true) {
+        tempArray.add(getDSGridItem(
+          text: '资料库',
+          image: 'assets/images/user/user_tab_page/icon_files.png',
+          onPressFunc: () {
+            _navRoutersPress('资料库');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.news == true) {
+        tempArray.add(getDSGridItem(
+          text: '企业展示',
+          image: 'assets/images/user/user_tab_page/icon_enterprise_exhibition.png',
+          onPressFunc: () {
+            _navRoutersPress('企业展示');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.news == true) {
+        tempArray.add(getDSGridItem(
+          text: '发布动态',
+          image: 'assets/images/user/user_tab_page/icon_bankcard.png',
+          onPressFunc: () {
+            _navRoutersPress('发布动态');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.info == true) {
+        tempArray.add(getDSGridItem(
+          text: '企业信息',
+          image: 'assets/images/user/user_tab_page/icon_enterprise_information.png',
+          onPressFunc: () {
+            _navRoutersPress('企业信息');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.template == true) {
+        tempArray.add(getDSGridItem(
+          text: '运费模版',
+          image: 'assets/images/user/user_tab_page/icon_freight_template.png',
+          onPressFunc: () {
+            _navRoutersPress('运费模版');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myMerchant!.order == true) {
+        tempArray.add(getDSGridItem(
+          text: '订单核销',
+          image: 'assets/images/user/user_tab_page/icon_qr.png',
+          onPressFunc: () {
+            _navRoutersPress('订单核销');
+          },
+        ));
+      }
+    }
+    return tempArray;
   }
 
   /// 我的订单
@@ -291,40 +329,40 @@ class UserGripController {
     return [
       DSGridItem(
         text: "待支付",
-        icon: DSIcons.photoO,
-        badge: "9",
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daifukuan.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待支付', {'index': '0'});
         },
       ),
       DSGridItem(
         text: "待核销",
-        icon: DSIcons.photoO,
-        badge: "919",
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daihexiao.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待核销');
         },
       ),
       DSGridItem(
         text: "待发货",
-        badge: "9",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daifahuo.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待发货');
         },
       ),
       DSGridItem(
         text: "待收获",
-        badge: "93",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daishouhuo.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
-          _navRoutersPress('待收获');
+          _navRoutersPress('待收货');
         },
       ),
       DSGridItem(
         text: "售后",
-        badge: "3",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_after_sales.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('售后');
         },
@@ -337,23 +375,25 @@ class UserGripController {
     return [
       DSGridItem(
         text: "推广收益",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_video_tuiguangshouyi.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('推广收益');
         },
       ),
       DSGridItem(
         text: "推广管理",
-        icon: DSIcons.photoO,
-        dot: true,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        // dot: true,
         onPress: () {
           _navRoutersPress('推广管理');
         },
       ),
       DSGridItem(
         text: "邀请名片",
-        icon: DSIcons.photoO,
-        dot: true,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('邀请名片');
         },
@@ -363,84 +403,121 @@ class UserGripController {
 
   /// 帮助中心
   List<DSGridItem> iconInHelp() {
-    return [
-      DSGridItem(
-        text: "企业续费",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('沙雕');
-        },
-      ),
-      DSGridItem(
-        text: "增值服务",
-        icon: DSIcons.photoO,
-        badge: "增值",
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-        text: "企业搜索",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-        text: "合同协议",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-    ];
+    final List<DSGridItem> tempArray = [];
+    if (_userBaseController.userInfo.myHelp != null) {
+      if (_userBaseController.userInfo.myHelp!.renew == true) {
+        tempArray.add(getDSGridItem(
+          text: '企业续费',
+          image: 'assets/images/user/user_tab_page/icon_xufei.png',
+          onPressFunc: () {
+            _navRoutersPress('企业续费');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myHelp!.service == true) {
+        tempArray.add(getDSGridItem(
+          text: '增值服务',
+          image: 'assets/images/user/user_tab_page/icon_zhengzhi.png',
+          onPressFunc: () {
+            _navRoutersPress('增值服务');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myHelp!.search == true) {
+        tempArray.add(getDSGridItem(
+          text: '企业搜索',
+          image: 'assets/images/user/user_tab_page/icon_search.png',
+          onPressFunc: () {
+            _navRoutersPress('企业搜索');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.myHelp!.protocal == true) {
+        tempArray.add(getDSGridItem(
+          text: '合同协议',
+          image: 'assets/images/user/user_tab_page/hetong.png',
+          onPressFunc: () {
+            _navRoutersPress('合同协议');
+          },
+        ));
+      }
+    }
+    return tempArray;
   }
 
   /// 资讯广场
   List<DSGridItem> iconInMarket() {
-    return [
-      DSGridItem(
-        text: "货源广场",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('货源广场');
-        },
-      ),
-      DSGridItem(
-        text: "企业照片",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-        text: "掌创推荐",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-    ];
+    final List<DSGridItem> tempArray = [];
+    if (_userBaseController.userInfo.mySquare != null) {
+      if (_userBaseController.userInfo.mySquare!.product == true) {
+        tempArray.add(getDSGridItem(
+          text: '货源广场',
+          image: 'assets/images/user/user_tab_page/icon_version.png',
+          onPressFunc: () {
+            _navRoutersPress('货源广场');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.mySquare!.staffing == true) {
+        tempArray.add(getDSGridItem(
+          text: '企业招聘',
+          image: 'assets/images/user/user_tab_page/icon_search_recruit.png',
+          onPressFunc: () {
+            _navRoutersPress('企业招聘');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.mySquare!.recommend == true) {
+        tempArray.add(getDSGridItem(
+          text: '掌创推荐',
+          image: 'assets/images/user/user_tab_page/icon_zan.png',
+          onPressFunc: () {
+            _navRoutersPress('掌创推荐');
+          },
+        ));
+      }
+    }
+    return tempArray;
   }
 
   /// 解决方案
   List<DSGridItem> iconInSolution() {
-    return [
-      DSGridItem(
-        text: "学习园地",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress('沙雕');
-        },
-      ),
-      DSGridItem(
-        text: "企业标杆",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-      DSGridItem(
-        text: "企业排名",
-        icon: DSIcons.photoO,
-        onPress: () {
-          _navRoutersPress("企业排名");
-        },
-      ),
-      DSGridItem(
-        text: "版本更新",
-        icon: DSIcons.photoO,
-        onPress: _navRoutersPress,
-      ),
-    ];
+    final List<DSGridItem> tempArray = [];
+    if (_userBaseController.userInfo.mySolution != null) {
+      if (_userBaseController.userInfo.mySolution!.learn == true) {
+        tempArray.add(getDSGridItem(
+          text: '学习园地',
+          image: 'assets/images/user/user_tab_page/icon_xuexiyuandi.png',
+          onPressFunc: () {
+            _navRoutersPress('学习园地');
+          },
+        ));
+      }
+      if (_userBaseController.userInfo.mySolution!.benchmarking == true) {
+        tempArray.add(getDSGridItem(
+          text: '掌创推荐',
+          image: 'assets/images/user/user_tab_page/icon_zan.png',
+          onPressFunc: () {
+            _navRoutersPress('掌创推荐');
+          },
+        ));
+      }
+    }
+    tempArray.add(getDSGridItem(
+      text: '企业排名',
+      image: 'assets/images/user/user_tab_page/qiyepaiming.png',
+      onPressFunc: () {
+        _navRoutersPress('企业排名');
+      },
+    ));
+    tempArray.add(getDSGridItem(
+      text: '版本更新',
+      image: 'assets/images/user/user_tab_page/icon_update.png',
+      onPressFunc: () {
+        _navRoutersPress('版本更新');
+      },
+    ));
+    return tempArray;
   }
 
   /// 辅助功能
@@ -448,42 +525,48 @@ class UserGripController {
     return [
       DSGridItem(
         text: "收货地址",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_position.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('收货地址');
         },
       ),
       DSGridItem(
         text: "版本更新",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_update.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('版本更新');
         },
       ),
       DSGridItem(
         text: "分享app",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_spread.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('分享app');
         },
       ),
       DSGridItem(
         text: "学习园地",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_xuexiyuandi.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('学习园地');
         },
       ),
       DSGridItem(
         text: "协议管理",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/hetong.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('协议管理');
         },
       ),
       DSGridItem(
         text: "优惠券",
-        icon: DSIcons.photoO,
+        iconWidget: DSImage.asset('assets/images/user/user_tab_page/yoiuhuiquan.png',
+            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('优惠券');
         },

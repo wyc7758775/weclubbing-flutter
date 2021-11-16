@@ -752,8 +752,9 @@ orderInfoItemsAfterSaleFromJson(
     data.code = json['code'].toString();
   }
   if (json['replys'] != null) {
-    data.replys =
-        (json['replys'] as List).map((v) => v).toList().cast<dynamic>();
+    data.replys = (json['replys'] as List)
+        .map((v) => OrderInfoItemsAfterSaleEntity().fromJson(v))
+        .toList();
   }
   if (json['createdTime'] != null) {
     data.createdTime = json['createdTime'] is String
@@ -781,12 +782,358 @@ Map<String, dynamic> orderInfoItemsAfterSaleToJson(
     OrderInfoItemsAfterSale entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['code'] = entity.code;
-  data['replys'] = entity.replys;
+  data['replys'] = entity.replys?.map((v) => v.toJson())?.toList();
   data['createdTime'] = entity.createdTime;
   data['title'] = entity.title;
   data['status'] = entity.status;
   data['typeCode'] = entity.typeCode;
   data['description'] = entity.description;
+  return data;
+}
+
+orderInfoItemsAfterSaleEntityFromJson(
+    OrderInfoItemsAfterSaleEntity data, Map<String, dynamic> json) {
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  if (json['createdTime'] != null) {
+    data.createdTime = json['createdTime'] is String
+        ? int.tryParse(json['createdTime'])
+        : json['createdTime'].toInt();
+  }
+  if (json['modifiedTime'] != null) {
+    data.modifiedTime = json['modifiedTime'] is String
+        ? int.tryParse(json['modifiedTime'])
+        : json['modifiedTime'].toInt();
+  }
+  if (json['afterSaleCode'] != null) {
+    data.afterSaleCode = json['afterSaleCode'].toString();
+  }
+  if (json['typeCode'] != null) {
+    data.typeCode = json['typeCode'].toString();
+  }
+  if (json['userCode'] != null) {
+    data.userCode = json['userCode'].toString();
+  }
+  if (json['user'] != null) {
+    data.user = OrderInfoItemsAfterSaleUser().fromJson(json['user']);
+  }
+  if (json['content'] != null) {
+    data.content = json['content'].toString();
+  }
+  if (json['url'] != null) {
+    data.url = json['url'];
+  }
+  if (json['typeCodeEnum'] != null) {
+    data.typeCodeEnum = json['typeCodeEnum'].toString();
+  }
+  if (json['typeCodeName'] != null) {
+    data.typeCodeName = json['typeCodeName'].toString();
+  }
+  if (json['urls'] != null) {
+    data.urls =
+        (json['urls'] as List).map((v) => v.toString()).toList().cast<String>();
+  }
+  if (json['contentVars'] != null) {
+    data.contentVars = (json['contentVars'] as List)
+        .map((v) => OrderInfoItemsAfterSaleContentVars().fromJson(v))
+        .toList();
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsAfterSaleEntityToJson(
+    OrderInfoItemsAfterSaleEntity entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['id'] = entity.id;
+  data['createdTime'] = entity.createdTime;
+  data['modifiedTime'] = entity.modifiedTime;
+  data['afterSaleCode'] = entity.afterSaleCode;
+  data['typeCode'] = entity.typeCode;
+  data['userCode'] = entity.userCode;
+  data['user'] = entity.user?.toJson();
+  data['content'] = entity.content;
+  data['url'] = entity.url;
+  data['typeCodeEnum'] = entity.typeCodeEnum;
+  data['typeCodeName'] = entity.typeCodeName;
+  data['urls'] = entity.urls;
+  data['contentVars'] = entity.contentVars?.map((v) => v.toJson())?.toList();
+  return data;
+}
+
+orderInfoItemsAfterSaleUserFromJson(
+    OrderInfoItemsAfterSaleUser data, Map<String, dynamic> json) {
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  if (json['createdTime'] != null) {
+    data.createdTime = json['createdTime'] is String
+        ? int.tryParse(json['createdTime'])
+        : json['createdTime'].toInt();
+  }
+  if (json['modifiedTime'] != null) {
+    data.modifiedTime = json['modifiedTime'] is String
+        ? int.tryParse(json['modifiedTime'])
+        : json['modifiedTime'].toInt();
+  }
+  if (json['status'] != null) {
+    data.status = json['status'] is String
+        ? int.tryParse(json['status'])
+        : json['status'].toInt();
+  }
+  if (json['name'] != null) {
+    data.name = json['name'].toString();
+  }
+  if (json['sex'] != null) {
+    data.sex = json['sex'].toString();
+  }
+  if (json['phone'] != null) {
+    data.phone = json['phone'].toString();
+  }
+  if (json['headimg'] != null) {
+    data.headimg = json['headimg'].toString();
+  }
+  if (json['email'] != null) {
+    data.email = json['email'];
+  }
+  if (json['birthday'] != null) {
+    data.birthday = json['birthday'] is String
+        ? int.tryParse(json['birthday'])
+        : json['birthday'].toInt();
+  }
+  if (json['username'] != null) {
+    data.username = json['username'].toString();
+  }
+  if (json['credentials'] != null) {
+    data.credentials = json['credentials'].toString();
+  }
+  if (json['creatorId'] != null) {
+    data.creatorId = json['creatorId'];
+  }
+  if (json['sno'] != null) {
+    data.sno = json['sno'].toString();
+  }
+  if (json['nickname'] != null) {
+    data.nickname = json['nickname'].toString();
+  }
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['cityId'] != null) {
+    data.cityId = json['cityId'] is String
+        ? int.tryParse(json['cityId'])
+        : json['cityId'].toInt();
+  }
+  if (json['cityName'] != null) {
+    data.cityName = json['cityName'];
+  }
+  if (json['vip'] != null) {
+    data.vip = json['vip'].toString();
+  }
+  if (json['creditD'] != null) {
+    data.creditD = json['creditD'].toString();
+  }
+  if (json['creditS'] != null) {
+    data.creditS = json['creditS'].toString();
+  }
+  if (json['lvD'] != null) {
+    data.lvD = json['lvD'].toString();
+  }
+  if (json['lvS'] != null) {
+    data.lvS = json['lvS'].toString();
+  }
+  if (json['ratio'] != null) {
+    data.ratio = json['ratio'] is String
+        ? int.tryParse(json['ratio'])
+        : json['ratio'].toInt();
+  }
+  if (json['sort'] != null) {
+    data.sort = json['sort'] is String
+        ? int.tryParse(json['sort'])
+        : json['sort'].toInt();
+  }
+  if (json['inviteCode'] != null) {
+    data.inviteCode = json['inviteCode'].toString();
+  }
+  if (json['intro'] != null) {
+    data.intro = json['intro'].toString();
+  }
+  if (json['locationName'] != null) {
+    data.locationName = json['locationName'].toString();
+  }
+  if (json['locationAddr'] != null) {
+    data.locationAddr = json['locationAddr'].toString();
+  }
+  if (json['lng'] != null) {
+    data.lng = json['lng'] is String
+        ? double.tryParse(json['lng'])
+        : json['lng'].toDouble();
+  }
+  if (json['lat'] != null) {
+    data.lat = json['lat'] is String
+        ? double.tryParse(json['lat'])
+        : json['lat'].toDouble();
+  }
+  if (json['dis'] != null) {
+    data.dis =
+        json['dis'] is String ? int.tryParse(json['dis']) : json['dis'].toInt();
+  }
+  if (json['certList'] != null) {
+    data.certList = json['certList'];
+  }
+  if (json['bgUrl'] != null) {
+    data.bgUrl = json['bgUrl'];
+  }
+  if (json['bgFileUrls'] != null) {
+    data.bgFileUrls = json['bgFileUrls'];
+  }
+  if (json['score'] != null) {
+    data.score = json['score'] is String
+        ? int.tryParse(json['score'])
+        : json['score'].toInt();
+  }
+  if (json['commentTags'] != null) {
+    data.commentTags = json['commentTags'];
+  }
+  if (json['unionid'] != null) {
+    data.unionid = json['unionid'].toString();
+  }
+  if (json['wxmlOpenId'] != null) {
+    data.wxmlOpenId = json['wxmlOpenId'].toString();
+  }
+  if (json['appOpenId'] != null) {
+    data.appOpenId = json['appOpenId'].toString();
+  }
+  if (json['jsapiOpenId'] != null) {
+    data.jsapiOpenId = json['jsapiOpenId'].toString();
+  }
+  if (json['merchantType'] != null) {
+    data.merchantType = json['merchantType'].toString();
+  }
+  if (json['smsRemind'] != null) {
+    data.smsRemind = json['smsRemind'] is String
+        ? int.tryParse(json['smsRemind'])
+        : json['smsRemind'].toInt();
+  }
+  if (json['promoter'] != null) {
+    data.promoter = json['promoter'] is String
+        ? int.tryParse(json['promoter'])
+        : json['promoter'].toInt();
+  }
+  if (json['promoterCode'] != null) {
+    data.promoterCode = json['promoterCode'].toString();
+  }
+  if (json['principalId'] != null) {
+    data.principalId = json['principalId'].toString();
+  }
+  if (json['nameWithNicknameWithPhone'] != null) {
+    data.nameWithNicknameWithPhone =
+        json['nameWithNicknameWithPhone'].toString();
+  }
+  if (json['nameWithPhone'] != null) {
+    data.nameWithPhone = json['nameWithPhone'].toString();
+  }
+  if (json['mobile'] != null) {
+    data.mobile = json['mobile'].toString();
+  }
+  if (json['nameWithNickname'] != null) {
+    data.nameWithNickname = json['nameWithNickname'].toString();
+  }
+  if (json['principal'] != null) {
+    data.principal = json['principal'].toString();
+  }
+  if (json['disable'] != null) {
+    data.disable = json['disable'];
+  }
+  if (json['enable'] != null) {
+    data.enable = json['enable'];
+  }
+  if (json['locked'] != null) {
+    data.locked = json['locked'];
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsAfterSaleUserToJson(
+    OrderInfoItemsAfterSaleUser entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['id'] = entity.id;
+  data['createdTime'] = entity.createdTime;
+  data['modifiedTime'] = entity.modifiedTime;
+  data['status'] = entity.status;
+  data['name'] = entity.name;
+  data['sex'] = entity.sex;
+  data['phone'] = entity.phone;
+  data['headimg'] = entity.headimg;
+  data['email'] = entity.email;
+  data['birthday'] = entity.birthday;
+  data['username'] = entity.username;
+  data['credentials'] = entity.credentials;
+  data['creatorId'] = entity.creatorId;
+  data['sno'] = entity.sno;
+  data['nickname'] = entity.nickname;
+  data['code'] = entity.code;
+  data['cityId'] = entity.cityId;
+  data['cityName'] = entity.cityName;
+  data['vip'] = entity.vip;
+  data['creditD'] = entity.creditD;
+  data['creditS'] = entity.creditS;
+  data['lvD'] = entity.lvD;
+  data['lvS'] = entity.lvS;
+  data['ratio'] = entity.ratio;
+  data['sort'] = entity.sort;
+  data['inviteCode'] = entity.inviteCode;
+  data['intro'] = entity.intro;
+  data['locationName'] = entity.locationName;
+  data['locationAddr'] = entity.locationAddr;
+  data['lng'] = entity.lng;
+  data['lat'] = entity.lat;
+  data['dis'] = entity.dis;
+  data['certList'] = entity.certList;
+  data['bgUrl'] = entity.bgUrl;
+  data['bgFileUrls'] = entity.bgFileUrls;
+  data['score'] = entity.score;
+  data['commentTags'] = entity.commentTags;
+  data['unionid'] = entity.unionid;
+  data['wxmlOpenId'] = entity.wxmlOpenId;
+  data['appOpenId'] = entity.appOpenId;
+  data['jsapiOpenId'] = entity.jsapiOpenId;
+  data['merchantType'] = entity.merchantType;
+  data['smsRemind'] = entity.smsRemind;
+  data['promoter'] = entity.promoter;
+  data['promoterCode'] = entity.promoterCode;
+  data['principalId'] = entity.principalId;
+  data['nameWithNicknameWithPhone'] = entity.nameWithNicknameWithPhone;
+  data['nameWithPhone'] = entity.nameWithPhone;
+  data['mobile'] = entity.mobile;
+  data['nameWithNickname'] = entity.nameWithNickname;
+  data['principal'] = entity.principal;
+  data['disable'] = entity.disable;
+  data['enable'] = entity.enable;
+  data['locked'] = entity.locked;
+  return data;
+}
+
+orderInfoItemsAfterSaleContentVarsFromJson(
+    OrderInfoItemsAfterSaleContentVars data, Map<String, dynamic> json) {
+  if (json['name'] != null) {
+    data.name = json['name'].toString();
+  }
+  if (json['value'] != null) {
+    data.value = json['value'].toString();
+  }
+  if (json['key'] != null) {
+    data.key = json['key'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> orderInfoItemsAfterSaleContentVarsToJson(
+    OrderInfoItemsAfterSaleContentVars entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['name'] = entity.name;
+  data['value'] = entity.value;
+  data['key'] = entity.key;
   return data;
 }
 

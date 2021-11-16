@@ -25,9 +25,6 @@ class OrderDetailAfter extends StatelessWidget {
   ///
   final OrderBelongToType orderBelongTo;
 
-  ///
-  final _orderController = Get.find<OrderController>();
-
   /// 订单详情 售后控制器
   final _orderDetailAfter = Get.find<OrderDetailAfterController>();
 
@@ -88,28 +85,40 @@ class OrderDetailAfter extends StatelessWidget {
           children: [
             DSCell(
               title: '退款金额',
-              value:
-                  '¥${Util.getPriceInFen2yuan(_orderDetailAfter.finalPrice.toString())}',
+              valueWidget: valueText(
+                  '¥${Util.getPriceInFen2yuan(_orderDetailAfter.finalPrice.toString())}'),
+              // value:
+              //     '¥${Util.getPriceInFen2yuan(_orderDetailAfter.finalPrice.toString())}',
             ),
             if (_orderDetailAfter.damagePrice != 0)
               DSCell(
-                title: '违约金',
-                value:
-                    '¥${Util.getPriceInFen2yuan(_orderDetailAfter.damagePrice.toString())}',
-              ),
+                  title: '违约金',
+                  valueWidget: valueText(
+                      '¥${Util.getPriceInFen2yuan(_orderDetailAfter.damagePrice.toString())}')),
             DSCell(
-              title: '申请时间',
-              value: _orderDetailAfter.createTime,
-            ),
+                title: '申请时间',
+                valueWidget: valueText(_orderDetailAfter.createTime)),
             DSCell(
-              title: _orderDetailAfter.reasonTitle,
-              value: _orderDetailAfter.reason,
-            ),
+                title: _orderDetailAfter.reasonTitle,
+                valueWidget: valueText(_orderDetailAfter.reason)),
             DSCell(
               title: '退款说明',
-              value: _orderDetailAfter.describe,
+              labelWidget:
+                  valueText(_orderDetailAfter.describe, TextAlign.left),
             ),
+            const DSCell(
+              title: '退款凭证',
+            )
           ],
         ));
+  }
+
+  ///
+  Widget valueText(String value, [TextAlign dog = TextAlign.right]) {
+    return Text(
+      value,
+      textAlign: dog,
+      style: TextStyle(color: DSColors.black6),
+    );
   }
 }

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/exchange_business_cards_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/exchange_business_cards_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_apply_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/exchange_business_cards_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
@@ -35,51 +36,31 @@ class _ExchangeBusinessCardsPageState extends State<ExchangeBusinessCardsPage> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(Duration.zero, () {
-      _loadData(isRefresh: true);
-    });
-  }
-
-  Future<bool> _refresh() async {
-    await _loadData(isRefresh: true);
-    return true;
-  }
-
-  Future<void> _loadData({bool isRefresh = false}) async {
-    if (isRefresh) {
-      _exchangeBusinessCardsController.pageIndex = 1;
-    } else {
-      _exchangeBusinessCardsController.pageIndex++;
-    }
-    await _exchangeBusinessCardsController.getApplyLists();
   }
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "名片交换记录",
-      body: SafeArea(
-        child: Obx(() {
-          return EasyRefresh(
-            /// 下拉刷新
-            onRefresh: _refresh,
-
-            /// 上拉加载
-            onLoad: _loadData,
-            controller: _exchangeBusinessCardsController.easyRefreshController,
-            child: ListView.builder(
-              itemCount: _exchangeBusinessCardsController.dataList.length,
-              itemBuilder: (BuildContext context, int index) {
-                return ExchangeBusinessCardsItemPage(
-                  item: _exchangeBusinessCardsController.dataList[index],
-                  isShowBorder:
-                      _exchangeBusinessCardsController.dataList.length - 1 !=
-                          index,
+      body: Container(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+        child: DSList<GetApplyListResponseData>.list(
+          listController: _exchangeBusinessCardsController.applyController,
+          requestNetworkData: _exchangeBusinessCardsController.getApplyLists,
+          itemBuilder: (GetApplyListResponseData item, int index) {
+            return ExchangeBusinessCardsItemPage(
+              item: item,
+              isShowBorder: true,
+              onAgree: (value) {
+                _exchangeBusinessCardsController.handleExchangeClerks(
+                  item: item,
                 );
               },
-            ),
-          );
-        }),
+            );
+          },
+        ),
       ),
     );
   }
