@@ -14,6 +14,7 @@ class LiveStartController extends GetxController with LiveService {
   PostCreateChatroomEntity get chatroomData => _chatroomData.value;
   final _chatroomData = PostCreateChatroomEntity().obs;
 
+  /// 推流链接
   final _pushUrl = ''.obs;
   String get pushUrl => _pushUrl.value;
 
@@ -28,14 +29,20 @@ class LiveStartController extends GetxController with LiveService {
   Future<void> init() async {
     if (_userController.userInfo.name != null &&
         _userController.userInfo.code != null) {
+      /// 创建直播间
       final roomData = await getCreateChatroom(
           _userController.userInfo.name.toString(),
           '未设置',
           5000,
           _userController.userInfo.merchantCode.toString());
       _chatroomData(roomData);
+
+      /// 获取推流链接
       if (roomData != null && roomData.id != null) {
-        getPushUrl(roomData.id.toString());
+        final pushUrlStr = await getRequestPushUrl(roomData.id.toString());
+        if (pushUrlStr != null) {
+          _pushUrl(pushUrlStr);
+        }
       }
     }
   }
@@ -47,12 +54,5 @@ class LiveStartController extends GetxController with LiveService {
     String merchantCode,
   ) async {
     return postRequestCreateChatroom(name, description, maxusers, merchantCode);
-  }
-
-  Future<void> getPushUrl(
-    String chatroomId,
-  ) async {
-    final pushUrlData = await getRequestPushUrl(chatroomId);
-    _pushUrl(pushUrlData);
   }
 }

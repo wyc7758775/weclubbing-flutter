@@ -160,7 +160,7 @@ class UserGripController {
       case '业务团队':
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;
-      case '开始直播':
+      case '视频直播':
         Get.toNamed<dynamic>(LivePageKeys.liveStart);
         break;
       default:
@@ -227,12 +227,11 @@ class UserGripController {
   }
 
   ///
-  DSGridItem getDSGridItem({
-    required String text,
-    required String image,
-    required void Function() onPressFunc,
-    String? badge
-  }) {
+  DSGridItem getDSGridItem(
+      {required String text,
+      required String image,
+      required void Function() onPressFunc,
+      String? badge}) {
     return DSGridItem(
       text: text,
       iconWidget: DSImage.asset(image,
@@ -276,7 +275,8 @@ class UserGripController {
       if (_userBaseController.userInfo.myMerchant!.news == true) {
         tempArray.add(getDSGridItem(
           text: '企业展示',
-          image: 'assets/images/user/user_tab_page/icon_enterprise_exhibition.png',
+          image:
+              'assets/images/user/user_tab_page/icon_enterprise_exhibition.png',
           onPressFunc: () {
             _navRoutersPress('企业展示');
           },
@@ -294,7 +294,8 @@ class UserGripController {
       if (_userBaseController.userInfo.myMerchant!.info == true) {
         tempArray.add(getDSGridItem(
           text: '企业信息',
-          image: 'assets/images/user/user_tab_page/icon_enterprise_information.png',
+          image:
+              'assets/images/user/user_tab_page/icon_enterprise_information.png',
           onPressFunc: () {
             _navRoutersPress('企业信息');
           },
@@ -327,40 +328,50 @@ class UserGripController {
     return [
       DSGridItem(
         text: "待支付",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daifukuan.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_daifukuan.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待支付', {'index': '0'});
         },
       ),
       DSGridItem(
         text: "待核销",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daihexiao.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_daihexiao.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待核销');
         },
       ),
       DSGridItem(
         text: "待发货",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daifahuo.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_daifahuo.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待发货');
         },
       ),
       DSGridItem(
         text: "待收获",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_daishouhuo.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_daishouhuo.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('待收货');
         },
       ),
       DSGridItem(
         text: "售后",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_after_sales.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_after_sales.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('售后');
         },
@@ -373,16 +384,20 @@ class UserGripController {
     return [
       DSGridItem(
         text: "推广收益",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_video_tuiguangshouyi.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_video_tuiguangshouyi.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('推广收益');
         },
       ),
       DSGridItem(
         text: "推广管理",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_tuiguangguanli.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         // dot: true,
         onPress: () {
           _navRoutersPress('推广管理');
@@ -390,8 +405,10 @@ class UserGripController {
       ),
       DSGridItem(
         text: "邀请名片",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_tuiguangguanli.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_tuiguangguanli.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('邀请名片');
         },
@@ -523,32 +540,40 @@ class UserGripController {
     return [
       DSGridItem(
         text: "收货地址",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_position.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_position.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('收货地址');
         },
       ),
       DSGridItem(
         text: "版本更新",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_update.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_update.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('版本更新');
         },
       ),
       DSGridItem(
         text: "分享app",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_spread.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_spread.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('分享app');
         },
       ),
       DSGridItem(
         text: "学习园地",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/icon_xuexiyuandi.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/icon_xuexiyuandi.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('学习园地');
         },
@@ -563,8 +588,10 @@ class UserGripController {
       ),
       DSGridItem(
         text: "优惠券",
-        iconWidget: DSImage.asset('assets/images/user/user_tab_page/yoiuhuiquan.png',
-            width: Get.context!.wbSize.s24, height: Get.context!.wbSize.s24),
+        iconWidget: DSImage.asset(
+            'assets/images/user/user_tab_page/yoiuhuiquan.png',
+            width: Get.context!.wbSize.s24,
+            height: Get.context!.wbSize.s24),
         onPress: () {
           _navRoutersPress('优惠券');
         },
