@@ -64,20 +64,21 @@ class SettleIn extends StatelessWidget {
                       ],
                     ),
                     DSTouchable(
-                        onPress: (){DSToast.show(text: "公共事务入驻");},
-
+                        onPress: () {
+                          DSToast.show(text: "公共事务");
+                        },
                         child: Row(
-                      children: [
-                        Text(
-                          '公共事务',
-                          style:
-                          context.t12.copyWith(color: context.color_white),
-                        ),
-                        Icon(Icons.arrow_forward_ios,
-                            color: context.color_white, size: 12),
-                        const SizedBox(width: 12),
-                      ],
-                    )),
+                          children: [
+                            Text(
+                              '公共事务',
+                              style: context.t12
+                                  .copyWith(color: context.color_white),
+                            ),
+                            Icon(Icons.arrow_forward_ios,
+                                color: context.color_white, size: 12),
+                            const SizedBox(width: 12),
+                          ],
+                        )),
                   ],
                 ),
               ),
@@ -95,7 +96,9 @@ class SettleIn extends StatelessWidget {
             ),
             DSTouchable(
                 onPress: () {
-                  DSToast.show(text: '去入驻');
+                  //DSToast.show(text: '去入驻');
+                  Get.toNamed<dynamic>(SettlePageKeys.settleInSubmit,
+                      parameters: {});
                 },
                 child: Container(
                     height: 70,

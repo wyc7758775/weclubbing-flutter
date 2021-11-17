@@ -5,22 +5,28 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/receiving_address_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/string_value.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'order_item_controller.dart';
+import 'order_status_controller.dart';
 
 /// 控制器
 class OrderController extends GetxController with OrderMakeService {
@@ -28,7 +34,7 @@ class OrderController extends GetxController with OrderMakeService {
   OrderController();
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.put(UserController());
 
   /// orderitem 控制器
   final _orderItemController = Get.put(OrderItemController());
@@ -164,20 +170,29 @@ class OrderController extends GetxController with OrderMakeService {
    *  订单信息
    */
 
-  /// 1.获取商家信息: 商家名字和商家图片
-  Map<String, String> getMerchantInfo() {
-    Map<String, String> merchantIcons = {
-      'merchant': _orderInfoEntity.value.user?.headimg ?? '',
-      'customer': _orderInfoEntity.value.onshelfStore?.bgUrls![0] ?? ''
+  /// 1.获取商家信息: 商家名字和商家图片 - 用户名字或者商家信息
+  Map<String, String> getMerchantInfo(OrderBelongToType orderBelongTo) {
+    Map<OrderBelongToType, String> merchantIcons = {
+      OrderBelongToType.business: _orderInfoEntity.value.user?.headimg ?? '',
+      OrderBelongToType.user:
+          _orderInfoEntity.value.onshelfStore?.bgUrls![0] ?? ''
     };
-    Map<String, String> merchantNames = {
-      'merchant': _orderInfoEntity.value.user?.nickname ?? '',
-      'customer': _orderInfoEntity.value.onshelfStore?.name ?? ''
+    Map<OrderBelongToType, String> merchantNames = {
+      OrderBelongToType.business: _orderInfoEntity.value.user?.nickname ?? '',
+      OrderBelongToType.user: _orderInfoEntity.value.onshelfStore?.name ?? ''
     };
     return {
-      'merchantIcon': merchantIcons[_currentOrderType.value]!,
-      'merchantName': merchantNames[_currentOrderType.value]!
+      'merchantIcon': merchantIcons[orderBelongTo] as String,
+      'merchantName': merchantNames[orderBelongTo] as String
     };
+  }
+
+  /// 下拉刷新订单详情
+  Future<void> refresh() async {
+    // ignore: avoid_print
+    print('下拉刷新');
+    final _props = Get.arguments as OrderDetailProps;
+    await getOrderInfo(_props.code.toString());
   }
 
   /// 获取商品总价
@@ -222,15 +237,16 @@ class OrderController extends GetxController with OrderMakeService {
   /// 获取使用券
   String getVipCoupons() {
     int tempVipCoupons = 0;
-    for (var element in _orderInfoEntity.value.items!) {
-      if (element.coupons!.isNotEmpty) {
-        for (var coupon in element.coupons!) {
-          if (coupon.typeCode == 'vip_pay') {
-            tempVipCoupons += coupon.value ?? 0;
+    _orderInfoEntity.value.items?.forEach((orderItem) {
+      if (orderItem.coupons != null && orderItem.coupons!.isNotEmpty) {
+        for (int i = 0; i < orderItem.coupons!.length; i++) {
+          if (orderItem.coupons != null &&
+              orderItem.coupons![i].typeCode == 'vip_pay') {
+            tempVipCoupons += orderItem.coupons![i].value ?? 0;
           }
         }
       }
-    }
+    });
     return Util.getPriceInFen2yuan(tempVipCoupons.toString());
   }
 
@@ -328,6 +344,62 @@ class OrderController extends GetxController with OrderMakeService {
     return isShow;
   }
 
+  /// 获取订单详情item中的action button
+  OrderDetailProductButton getDetailProductButton(OrderInfoEntity order,
+      OrderInfoItems orderItem, OrderBelongToType orderBelongTo) {
+    OrderDetailProductButton tempButton = OrderDetailProductButton.none;
+
+    if (orderBelongTo == OrderBelongToType.business) return tempButton;
+
+    int status = order.status ?? 0;
+    int returnAble = orderItem.returnAble ?? 0;
+    dynamic afterSale;
+    if (orderItem.afterSale != null) {
+      afterSale = orderItem.afterSale;
+    }
+
+    if (status == 2) {
+      tempButton = isShowAfterButton(returnAble, afterSale);
+    } else if (status == 5) {
+      tempButton = isShowCancelAfterButton(afterSale);
+    }
+    return tempButton;
+  }
+
+  /// 是否显示售后按钮
+  OrderDetailProductButton isShowAfterButton(
+      int returnAble, dynamic afterSale) {
+    bool isAfterStatus = true;
+    dynamic afterStatus = afterSale?.status ?? 0;
+    if (afterSale != null &&
+        (afterStatus == 1 ||
+            afterStatus == 2 ||
+            afterStatus == 4 ||
+            afterStatus == 5)) {
+      isAfterStatus = false;
+    }
+
+    if (isAfterStatus && returnAble == 1) {
+      return OrderDetailProductButton.after;
+    }
+
+    return OrderDetailProductButton.none;
+  }
+
+  /// 是否显示取消售后
+  OrderDetailProductButton isShowCancelAfterButton(dynamic afterSale) {
+    if (afterSale != null) {
+      bool isAfterStatus = afterSale.status == 1 ||
+          afterSale.status == 2 ||
+          afterSale.status == 3 ||
+          afterSale.status == 4;
+      if (isAfterStatus) {
+        return OrderDetailProductButton.cancle;
+      }
+    }
+    return OrderDetailProductButton.none;
+  }
+
   /// 获取串号
   String getExpressCode() {
     String expressCode = '';
@@ -377,13 +449,26 @@ class OrderController extends GetxController with OrderMakeService {
     return {'merchantName': merchantName, 'phone': phone};
   }
 
+  /// 获取商家视角的用户数据
+  Map<String, String> getLinkManInUser(OrderInfoEntity order) {
+    String merchantName = order.user?.nickname ?? '异常';
+    String phone = order.user?.phone ?? '***********';
+    if (order.addressType == 'merchant' &&
+        order.items![0].typeCode == 'logistics') {
+      merchantName = order.linkman ?? '';
+      phone = order.phone ?? '';
+    }
+
+    return {'merchantName': merchantName, 'phone': phone};
+  }
+
   /// 搜索列表
   void getSearchListByKeywork() {
     searchListController.refresh();
   }
 
   /// 获取订单列表数据 - 只有在搜索的地方用到这个了
-  /// todo: 统一调用下面的getOrderList
+  /// todo: 统一调用下面的getList
   Future<DSListRequestNetworkResult<OrderInfoEntity>> getOrderList(
       int index) async {
     try {
@@ -414,12 +499,21 @@ class OrderController extends GetxController with OrderMakeService {
     List<T>? result;
     try {
       if (orderBelongToType == OrderBelongToType.user) {
-        // String statuses = '[1]';
-        // String? status;
-        // String? statusCode;
-        // result =
-        //     await getAllOrderList("$index", '', statuses, status, statusCode)
-        //         as List<T>;
+        if (orderStatus == OrderStatusType.all) {
+          result = await getAllOrderList("$index", keyword, '[1, 2, 3, 4, 5]')
+              as List<T>;
+        } else if (orderStatus == OrderStatusType.pay) {
+          result = await getAllOrderList("$index", '', '[1]') as List<T>;
+        } else if (orderStatus == OrderStatusType.after) {
+          result = await getAllOrderList("$index", '', '[4, 5]', null, null, 0)
+              as List<T>;
+        } else if (orderStatus == OrderStatusType.tracking) {
+          result = await getAllOrderList("$index", '', null, '2', 'tracking')
+              as List<T>;
+        } else if (orderStatus == OrderStatusType.receiving) {
+          result = await getAllOrderList("$index", '', null, '2', 'receiving')
+              as List<T>;
+        }
       } else if (orderBelongToType == OrderBelongToType.business) {
         if (orderStatus == OrderStatusType.receiving) {
           result = await getOrderListByMerchant(
@@ -436,9 +530,24 @@ class OrderController extends GetxController with OrderMakeService {
             statuses: json.encode([4, 5]),
             pageIndex: index.toString(),
           ) as List<T>;
+        } else if (orderStatus == OrderStatusType.all) {
+          result = await getOrderListByMerchant(
+            keyword: keyword,
+            statuses: json.encode([1, 2, 3, 4, 5]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        } else if (orderStatus == OrderStatusType.pay) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([1]),
+            pageIndex: index.toString(),
+          ) as List<T>;
+        } else if (orderStatus == OrderStatusType.finish) {
+          result = await getOrderListByMerchant(
+            statuses: json.encode([3]),
+            pageIndex: index.toString(),
+          ) as List<T>;
         }
       }
-      // return DSListRequestNetworkResult<T>(data: result);
     } catch (error, stackTrace) {
       Logger().debug(
         'getOrderList',
@@ -460,6 +569,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -473,6 +584,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -557,7 +670,7 @@ class OrderController extends GetxController with OrderMakeService {
         onConfirm: () async {
           final loadingFn = DSToast.show(type: DSToastType.loading);
           try {
-            await signOrder(orderCode: '');
+            await signOrder(orderCode: order.code ?? '');
           } catch (error, stackTrace) {
             Logger().debug(
               'signOrder',
@@ -567,12 +680,176 @@ class OrderController extends GetxController with OrderMakeService {
           } finally {
             listController?.refresh();
             await loadingFn();
+            refresh();
           }
         });
   }
 
-  /// 跳转IM
-  void routeChat(OrderInfoEntity order, String type) {
-    Get.toNamed<dynamic>(IMPageKeys.imChat);
+  /// 跳转IM 买家 - 商家 - 厂家
+  void routeChat(OrderInfoEntity order, OrderImTargetType type) {
+    String? id;
+    if (type == OrderImTargetType.user) {
+      id = order.user?.id.toString() ?? '';
+    } else if (type == OrderImTargetType.agent) {
+      id = order.onshelfStore?.userId.toString() ?? '';
+    } else if (type == OrderImTargetType.store) {
+      id = order.store?.userId.toString() ?? '';
+    }
+    if (id != null) {
+      Get.toNamed<void>(
+        IMPageKeys.imChatDetail,
+        arguments: IMChatDetailPageProps(
+          id: id,
+          type: EMConversationType.Chat,
+        ),
+      );
+    }
+  }
+
+  /// 同意买家退货
+  void agreeAfter(OrderInfoEntity order) {
+    if (order.items?.first.afterSale?.typeCode == 'return_order') {
+      agreeAfterInReturnOrder();
+    } else {
+      agreeAfterInRefundOrder(order);
+    }
+  }
+
+  /// 同意买家 仅退款
+  void agreeAfterInRefundOrder(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '提示',
+        messageText: '确认是否同意退款申请（仅退款）',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_agree');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            refresh();
+          }
+        });
+  }
+
+  ///  同意买家 退货退款
+  void agreeAfterInReturnOrder() {
+    Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
+        arguments: ReceivingAddressPageProps(callback: _navAddressCallback));
+  }
+
+  /// 同意收货选择地址
+  void _navAddressCallback(CustomerAddress content) {
+    DSDialog.show(
+        titleText: '确认退货地址',
+        messageText: '将此地址设为此次退货收货地址，买家会把退货寄送到该地址）',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          Map<String, String> contentObj = {
+            'address':
+                '${content.provinceName}${content.cityName}${content.areaName}${content.address ?? ''}',
+            'name': content.linkman ?? '',
+            'phone': content.phone ?? '',
+            'content': '',
+          };
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode:
+                    _orderInfoEntity.value.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_agree',
+                content: contentObj);
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            Get.back<dynamic>();
+            refresh();
+          }
+        });
+  }
+
+  /// 商家拒绝售后
+  void rejectAfter(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '提示',
+        messageText: '确认是否拒绝售后申请',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                typeCode: 'store_refuse');
+          } catch (error, stackTrace) {
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            refresh();
+          }
+        });
+  }
+
+  ///  是否显示售后物流地址
+  bool isShowAfterAddress() {
+    OrderInfoItems? orderItem = _orderInfoEntity.value.items?.first;
+    bool isShow = false;
+
+    if (orderItem == null) return isShow;
+    if (orderItem.productTypeCode == 'logistics' &&
+        _orderInfoEntity.value.status == 5) {
+      if (orderItem.afterSale != null &&
+          orderItem.afterSale!.replys != null &&
+          orderItem.afterSale!.replys!.isNotEmpty) {
+        for (int i = 0; i < orderItem.afterSale!.replys!.length; i++) {
+          if (orderItem.afterSale!.replys?[i].typeCode == 'store_agree') {
+            isShow = true;
+            break;
+          }
+        }
+      }
+    }
+
+    return isShow;
+  }
+
+  /// 确认收到退货 单词写错了，唉😮‍💨
+  void confirmGetAfterGoods(OrderInfoEntity order) {
+    DSDialog.show(
+        titleText: '确认收到退货',
+        messageText: '是否确认收到退货',
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await afterSaleReplyOrder(
+                afterSaleCode: order.items?.first.afterSale?.code ?? '',
+                content: {"content": '确认收货'},
+                typeCode: 'store_receive');
+            DSToast.show(text: '确认收货成功');
+          } catch (error, stackTrace) {
+            DSToast.show(text: '出现异常');
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            refresh();
+          }
+        });
   }
 }

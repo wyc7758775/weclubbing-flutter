@@ -2,6 +2,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class LivePlayController extends GetxController with CService {
@@ -31,6 +33,7 @@ class LivePlayController extends GetxController with CService {
   ///
   set chatroomInfo(ChatroomInfo val) {
     _chatroomInfo(val);
+    _chatroomInfo.refresh();
   }
 
   ///  商家信息
@@ -42,6 +45,7 @@ class LivePlayController extends GetxController with CService {
   ///
   set merchantInfo(MerchantInfo val) {
     _merchantInfo(val);
+    _merchantInfo.refresh();
   }
 
   /// 初始化
@@ -69,7 +73,7 @@ class LivePlayController extends GetxController with CService {
     chatroomInfo = await getChatroomInfo(id: id);
   }
 
-  ///  获取聊天室信息
+  /// 获取商家信息
   /// wzj 2021/11/15 16:38
   ///
   /// 参数：
@@ -84,7 +88,31 @@ class LivePlayController extends GetxController with CService {
     merchantInfo = await getMerchantInfo(code: code);
   }
 
-  /// 初始化控制器
+  /// 收藏
+  /// wzj 2021/11/16 10:17
+  ///
+  /// 参数：
+  ///
+  ///
+  /// 结果：
+  ///
+  ///
+  void collect() async {
+    var temp = MerchantInfo();
+    temp = merchantInfo;
+    bool tag = await addCollection(
+        merchantInfo.merchant?.code ?? "", CollectionType.company);
+    if (tag) {
+      DSToast.show(text: "收藏成功");
+      temp.merchant!.isFavorites = 1;
+    } else {
+      DSToast.show(text: "收藏失败");
+      temp.merchant!.isFavorites = 0;
+    }
+    merchantInfo = temp;
+  }
+
+  /// 获取拉流地址 就是直播地址
   Future<String> getUrl({required String chatroomId, String? isTra}) async {
     return getPullUrl(
         chatroomId: chatroomId, urlType: "HTTP_FLV", isTra: isTra);

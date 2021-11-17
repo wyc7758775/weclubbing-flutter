@@ -80,7 +80,10 @@ class _OrderListAllState extends State<OrderListAll>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            arguments: {'code': item.code, 'callback': allGoodsListController});
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: allGoodsListController));
       },
       child: OrderItem(
           order: item,

@@ -23,8 +23,6 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_take_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 
-import 'package:weclubbing_theme/weclubbing_theme.dart';
-
 @GetXRouteGetPage(name: OrderPageKeys.orderMake, binding: OrderTakeBinding)
 
 /// 下单 订单支付
