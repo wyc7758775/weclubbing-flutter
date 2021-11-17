@@ -64,7 +64,10 @@ class _MyProfitState extends State<MyProfit> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的收益",
-      body: DSLoader(
+      body: DSLoader.withRefresher(
+        onRefresh: () async {
+          await refresh();
+        },
         request: () async {
           await refresh();
           return const DSLoaderEvent.done();
@@ -348,14 +351,14 @@ class _MyProfitState extends State<MyProfit> {
                       child: Obx(() {
                         return Text(
                           controller.userIdState.value.status == null
-                              ? "无状态"
+                              ? "未认证"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
-                                          : "无状态",
+                                          : "未认证",
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         );

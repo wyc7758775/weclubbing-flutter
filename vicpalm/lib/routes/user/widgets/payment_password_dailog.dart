@@ -118,6 +118,7 @@ class PaymentPasswordView extends GetView<BankCardController> {
                     ),
                     PasswordVerification(
                       maxLength: 6,
+                      showPassword: true,
                       value: password,
                       change: (value) {
                         password = value;

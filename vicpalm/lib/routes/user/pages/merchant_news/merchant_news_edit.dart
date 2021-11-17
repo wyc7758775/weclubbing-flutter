@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -7,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_con
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -69,12 +72,6 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
     // TODO: implement initState
     super.initState();
     getTabList();
-    aliYunController = AliyunOssUploaderController(
-      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
-        requestType: RequestType.image,
-        specialPickerType: SpecialPickerType.wechatMoment,
-      ),
-    );
   }
 
   Future<void> getTabList() async {
@@ -98,31 +95,34 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             color: DSColors.black,
           ))
         ],
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        getType(),
-                        getArea(),
-                        getPictureVideo(),
-                        get3DPanorama(),
-                        getGoods(),
-                        getBusinessCardState(),
-                        getShopState(),
-                      ],
-                    ),
+        body: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      getType(),
+                      getArea(),
+                      getPictureVideo(),
+                      get3DPanorama(),
+                      getGoods(),
+                      getBusinessCardState(),
+                      getShopState(),
+                    ],
                   ),
                 ),
               ),
-              getAction(),
-            ],
-          ),
+            ),
+            getAction(),
+            Container(
+              height: (MediaQueryData.fromWindow(window).padding.bottom == 0
+                  ? 12
+                  : MediaQueryData.fromWindow(window).padding.bottom),
+            )
+          ],
         ));
   }
 
@@ -245,6 +245,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           fileType: FileType.media,
           fileList: showList,
           callBack: (list) async {
+            showList.clear();
             for (final temp in list) {
               if (temp.state == 0 && temp.url != null) {
                 showList.add(temp.url!);
@@ -409,10 +410,13 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                     child: Row(
                       children: [
                         const SizedBox(width: 10),
-                        Image.network(
-                          Commons.getGoodsImg(e.fileJson!)[0].toString(),
-                          width: 50,
-                          height: 50,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: Image.network(
+                            Commons.getGoodsImg(e.fileJson!)[0].toString(),
+                            width: 50,
+                            height: 50,
+                          ),
                         ),
                         const SizedBox(width: 5),
                         Column(
@@ -493,8 +497,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             const SizedBox(
               width: 6,
             ),
-            Switch(
+            CupertinoSwitch(
                 value: isShowCard.value,
+                activeColor: DSColors.primaryColor,
                 onChanged: (value) {
                   isShowCard(value);
                 }),
@@ -528,8 +533,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             const SizedBox(
               width: 6,
             ),
-            Switch(
+            CupertinoSwitch(
                 value: isShowShop.value,
+                activeColor: DSColors.primaryColor,
                 onChanged: (value) {
                   isShowShop(value);
                 }),

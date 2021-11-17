@@ -1,5 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_coupons_entity.dart';
 
 shoppingCartEntityFromJson(ShoppingCartEntity data, Map<String, dynamic> json) {
   if (json['storeCode'] != null) {

@@ -283,7 +283,7 @@ class _CertificationPageState extends State<CertificationPage> {
                   }
                   // _editCardController.videoUrl = value[0];
                 },
-                delBack: ({required int index, required String path}) {
+                delBack: (index, path) {
                   _certificationController.license = "";
                 },
               ),
@@ -385,10 +385,10 @@ class _CertificationPageState extends State<CertificationPage> {
                                   );
                                 }
                               },
-                              delBack: ({
-                                required int index,
-                                required String path,
-                              }) {
+                              delBack: (
+                                index,
+                                String path,
+                              ) {
                                 _certificationController.idCardFront = "";
                                 _certificationController.validST = "";
                                 _certificationController.validET = "";
@@ -446,10 +446,10 @@ class _CertificationPageState extends State<CertificationPage> {
                                   );
                                 }
                               },
-                              delBack: ({
-                                required int index,
-                                required String path,
-                              }) {
+                              delBack: (
+                                int index,
+                                String path,
+                              ) {
                                 _certificationController.idCardBack = "";
                                 _certificationController.operatorsInfo[0].text =
                                     "";
@@ -939,10 +939,10 @@ class _CertificationPageState extends State<CertificationPage> {
                       }
                       // _editCardController.videoUrl = value[0];
                     },
-                    delBack: ({
-                      required int index,
-                      required String path,
-                    }) {
+                    delBack: (
+                      int index,
+                      String path,
+                    ) {
                       _certificationController.authorization = "";
                     },
                   );

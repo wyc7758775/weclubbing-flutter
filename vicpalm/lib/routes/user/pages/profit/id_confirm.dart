@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -47,6 +48,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   /// 证件有效期结束
   final validET = "".obs;
 
+  /// 是否长期有效
+  final isLong = false.obs;
+
   final controller = Get.find<ProfitController>();
 
   final frontController = AliyunOssUploaderController();
@@ -55,9 +59,6 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
   @override
   void initState() {
     super.initState();
-    // Future.delayed(Duration.zero, () {
-    //   controller.getUserIDState();
-    // });
   }
 
   @override
@@ -125,9 +126,13 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 Icon(
                   Icons.error_outline,
                   size: 20,
-                  color: controller.userIdState.value.status == 2
-                      ? DSColors.black9
-                      : DSColors.color_FF6300,
+                  color: controller.userIdState.value.status == 0
+                      ? DSColors.color_FF6300
+                      : controller.userIdState.value.status == 1
+                          ? DSColors.color_FF6300
+                          : controller.userIdState.value.status == 2
+                              ? DSColors.primaryColor
+                              : DSColors.black6,
                 ),
                 const SizedBox(width: 4),
                 Text(
@@ -140,9 +145,13 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                               : "未认证",
                   style: TextStyle(
                       fontSize: 14,
-                      color: controller.userIdState.value.status == 2
-                          ? DSColors.black9
-                          : DSColors.color_FF6300),
+                      color: controller.userIdState.value.status == 0
+                          ? DSColors.color_FF6300
+                          : controller.userIdState.value.status == 1
+                              ? DSColors.color_FF6300
+                              : controller.userIdState.value.status == 2
+                                  ? DSColors.primaryColor
+                                  : DSColors.black6),
                 ),
               ],
             ),
@@ -178,13 +187,17 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                       DSFilePicker(
                         column: 1,
                         cellRatio: 92 / 149,
-                        fileList: frontList,
+                        fileList: backList,
                         callBack: (value) {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
-                            front(url);
-                            submitIdFront(1);
+                            back(url);
+                            submitIdFront(0);
                           }
+                        },
+                        delBack: (index, url) {
+                          backList.clear();
+                          back("");
                         },
                         addBuilder:
                             (BuildContext context, Size size, Function action) {
@@ -197,7 +210,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                               height: size.height,
                               color: DSColors.white,
                               child: Image.asset(
-                                "assets/images/my_profit/icon_my_profit_national emblem.png",
+                                "assets/images/my_profit/icon_my_profit_portrait.png",
                                 fit: BoxFit.fill,
                               ),
                             ),
@@ -216,13 +229,17 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                       DSFilePicker(
                         column: 1,
                         cellRatio: 92 / 149,
-                        fileList: backList,
+                        fileList: frontList,
                         callBack: (value) {
                           if (value.isNotEmpty && value[0].url != null) {
                             String url = value[0].url!;
-                            back(url);
-                            submitIdFront(0);
+                            front(url);
+                            submitIdFront(1);
                           }
+                        },
+                        delBack: (index, url) {
+                          frontList.clear();
+                          front("");
                         },
                         addBuilder:
                             (BuildContext context, Size size, Function action) {
@@ -337,80 +354,175 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
               type: TextInputType.number,
             ),
           ),
-          DSTouchable(
-            onPress: () {
-              DSDatetimePicker.show(
-                  type: DSDatetimePickerType.date,
-                  maxDate: DateTime.now().add(const Duration(
-                    hours: 23,
-                  )),
-                  defaultDate: validST.value.isEmpty
-                      ? DateTime.now().add(const Duration(
-                          days: -2,
-                        ))
-                      : DateTime.parse(validST.value.replaceAll(".", "-")),
-                  onConfirm: (value) {
-                    final start = value.format(format: "yyyy.MM.dd");
-
-                    DSDatetimePicker.show(
-                        type: DSDatetimePickerType.date,
-                        minDate:
-                            DateTime.parse(validET.value.replaceAll(".", "-")),
-                        defaultDate: validST.value.isEmpty
-                            ? DateTime.now().add(const Duration(
-                                days: -1,
-                              ))
-                            : DateTime.parse(validET.value.replaceAll(".", "-"))
-                                .add(const Duration(
-                                hours: 23,
-                              )),
-                        onConfirm: (value) {
-                          final end = value.format(format: "yyyy.MM.dd");
-
-                          validST(start);
-                          validET(end);
-                        });
-                  });
-            },
-            child: Container(
-                height: 45,
-                padding: const EdgeInsets.only(right: 12),
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom:
-                          BorderSide(width: 0.5, color: DSColors.borderColor)),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "证件有效期",
-                      style: TextStyle(
-                        color: DSColors.black3,
-                        fontSize: 15,
-                      ),
+          Container(
+              height: 45,
+              padding: const EdgeInsets.only(right: 12),
+              decoration: BoxDecoration(
+                border: Border(
+                    bottom:
+                        BorderSide(width: 0.5, color: DSColors.borderColor)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "证件有效期",
+                    style: TextStyle(
+                      color: DSColors.black3,
+                      fontSize: 15,
                     ),
-                    Expanded(
-                      child: Obx(() {
-                        final effectiveDate = validST.value.isEmpty
-                            ? ""
-                            : "${validST.value}-${validET.value}";
-                        return Text(
-                          effectiveDate,
+                  ),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            DSTouchable(
+                              onPress: () {
+                                final max = DateTime.now()
+                                    .copyWith(hour: 23, minute: 59, second: 59)
+                                    .add(const Duration(days: 365 * 20 + 4));
+                                final min = DateTime.now()
+                                    .copyWith(hour: 0, minute: 0, second: 0)
+                                    .add(const Duration(days: -(365 * 20 + 4)));
+                                final defaultDate = validST.value.isEmpty
+                                    ? DateTime.now()
+                                    : DateTime.parse(
+                                        validST.value.replaceAll(".", "-"));
+                                DSDatetimePicker.show(
+                                    type: DSDatetimePickerType.date,
+                                    maxDate: max,
+                                    minDate: min,
+                                    defaultDate: defaultDate,
+                                    onConfirm: (value) {
+                                      final start =
+                                          value.format(format: "yyyy.MM.dd");
+                                      validST(start);
+                                    });
+                              },
+                              child: SizedBox(
+                                width: 80,
+                                child: Obx(() {
+                                  return Text(
+                                    validST.value,
+                                    style: TextStyle(
+                                        color: DSColors.black6, fontSize: 15),
+                                    textAlign: TextAlign.end,
+                                  );
+                                }),
+                              ),
+                            ),
+                            Icon(
+                              Icons.keyboard_arrow_right,
+                              size: 20,
+                              color: DSColors.black6,
+                            )
+                          ],
+                        ),
+                        Text(
+                          "-",
                           style:
                               TextStyle(color: DSColors.black6, fontSize: 15),
-                          textAlign: TextAlign.end,
-                        );
-                      }),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            DSTouchable(
+                              onPress: () {
+                                if (validST.value.isEmpty) {
+                                  DSToast.show(text: "请先选择开始时间");
+                                  return;
+                                }
+                                if (isLong.value) {
+                                  DSToast.show(text: "已锁定长期有效，若要选择，请关闭长期有效");
+                                  return;
+                                }
+                                final max = DateTime.now()
+                                    .copyWith(hour: 23, minute: 59, second: 59)
+                                    .add(const Duration(days: 365 * 20 + 4));
+                                final min = DateTime.parse(
+                                    validST.value.replaceAll(".", "-"));
+                                late DateTime defaultDate;
+                                if (validET.value == "长期") {
+                                  defaultDate = validST.value.isEmpty
+                                      ? DateTime.now().copyWith(
+                                          hour: 23, second: 59, minute: 59)
+                                      : DateTime.parse(validST.value
+                                              .replaceAll(".", "-"))
+                                          .copyWith(
+                                              hour: 23, second: 59, minute: 59);
+                                } else {
+                                  defaultDate = validET.value.isEmpty
+                                      ? DateTime.now().copyWith(
+                                          hour: 23, second: 59, minute: 59)
+                                      : DateTime.parse(validET.value
+                                              .replaceAll(".", "-"))
+                                          .copyWith(
+                                              hour: 23, second: 59, minute: 59);
+                                }
+                                DSDatetimePicker.show(
+                                    type: DSDatetimePickerType.date,
+                                    minDate: min,
+                                    defaultDate: defaultDate,
+                                    maxDate: max,
+                                    onConfirm: (value) {
+                                      final end =
+                                          value.format(format: "yyyy.MM.dd");
+                                      validET(end);
+                                    });
+                              },
+                              child: SizedBox(
+                                width: 80,
+                                child: Obx(() {
+                                  return Text(
+                                    validET.value,
+                                    style: TextStyle(
+                                        color: DSColors.black6, fontSize: 15),
+                                    textAlign: TextAlign.end,
+                                  );
+                                }),
+                              ),
+                            ),
+                            Icon(
+                              Icons.keyboard_arrow_right,
+                              size: 20,
+                              color: DSColors.black6,
+                            )
+                          ],
+                        ),
+                      ],
                     ),
-                    Icon(
-                      Icons.keyboard_arrow_right,
-                      size: 20,
-                      color: DSColors.black6,
-                    )
-                  ],
-                )),
-          ),
+                  ),
+                ],
+              )),
+          Container(
+            height: 45,
+            padding: const EdgeInsets.only(right: 12),
+            decoration: BoxDecoration(
+              border: Border(
+                  bottom: BorderSide(width: 0.5, color: DSColors.borderColor)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  "长期有效",
+                  style: TextStyle(color: DSColors.primaryColor, fontSize: 15),
+                ),
+                Obx(() {
+                  return CupertinoSwitch(
+                      value: isLong.value,
+                      activeColor: DSColors.primaryColor,
+                      onChanged: (value) {
+                        isLong(value);
+                        validET("长期");
+                      });
+                })
+              ],
+            ),
+          )
         ],
       ),
     );
@@ -469,8 +581,13 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
           if (value.startDate != null) {
             validST(
                 DateTime.parse(value.startDate!).format(format: "yyyy.MM.dd"));
-            validET(
-                DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+            if (value.endDate == "长期") {
+              validET("长期");
+              isLong(true);
+            } else {
+              validET(
+                  DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
+            }
           } else {
             DSToast.show(text: "抱歉，无法识别当前图片，请重新上传");
           }
@@ -493,7 +610,9 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                 color: DSColors.primaryColor),
             child: Center(
               child: Text(
-                "提交审核",
+                controller.userIdState.value.createdTime != null
+                    ? "重新提交审核"
+                    : "提交审核",
                 style: TextStyle(color: DSColors.white, fontSize: 15),
               ),
             ),
@@ -528,8 +647,10 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
 
     final sd = DateTime.parse(validST.value.replaceAll(".", "-"))
         .millisecondsSinceEpoch;
-    final ed = DateTime.parse(validET.value.replaceAll(".", "-"))
-        .millisecondsSinceEpoch;
+    final ed = validET.value == "长期"
+        ? validET.value
+        : DateTime.parse(validET.value.replaceAll(".", "-"))
+            .millisecondsSinceEpoch;
     bool isMatch = true;
     if ((controller.userIdState.value.urls ?? "").isNotEmpty) {
       final temp = controller.userIdState.value.urls ?? "";
@@ -555,8 +676,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             name: name.text,
             url: idNo.text,
             urls: [front.value, back.value],
-            validST: "2021-01-01",
-            validET: "2021-01-02")
+            validST: validST.value,
+            validET: validET.value)
         .then((value) {
       if (value) {
         Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);
