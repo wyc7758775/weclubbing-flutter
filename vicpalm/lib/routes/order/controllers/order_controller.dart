@@ -569,6 +569,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -582,6 +584,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -676,6 +680,7 @@ class OrderController extends GetxController with OrderMakeService {
           } finally {
             listController?.refresh();
             await loadingFn();
+            refresh();
           }
         });
   }
@@ -729,6 +734,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            refresh();
           }
         });
   }
@@ -792,6 +798,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            refresh();
           }
         });
   }
@@ -820,7 +827,7 @@ class OrderController extends GetxController with OrderMakeService {
   }
 
   /// 确认收到退货 单词写错了，唉😮‍💨
-  void comfirmGet(OrderInfoEntity order) {
+  void confirmGetAfterGoods(OrderInfoEntity order) {
     DSDialog.show(
         titleText: '确认收到退货',
         messageText: '是否确认收到退货',
@@ -841,6 +848,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            refresh();
           }
         });
   }

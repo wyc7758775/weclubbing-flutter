@@ -4,7 +4,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 
-/// 订单item控制器
+/// 订单item控制器 - 订单状态
+/// todo: 命名和文件夹不对应且不贴切
 class OrderItemController extends GetxController {
   ///
   OrderItemController();
@@ -918,6 +919,8 @@ class OrderItemController extends GetxController {
   }
 
   /// 商家按钮- 状态5 在详情中的显示
+  /// todo: 1. 这样子写很难看得懂啊。自己维护都难，思路应该转化成每个按钮出现的时机，而不是跟着用户订单数据来进行判断应该出现什么按钮；
+  /// todo: 2. 更改逻辑之后，结果会更加的舒服和耐看
   List<OrderButtonInMerchant> merchantButtonStatus5InDetail() {
     if (conditionMap.afterSale == null) return [];
     if (isChannel(
@@ -926,7 +929,7 @@ class OrderItemController extends GetxController {
         conditionMap.afterSale?.status == 1) {
       return [
         OrderButtonInMerchant.agreeAfter,
-        OrderButtonInMerchant.rejectAfter
+        OrderButtonInMerchant.rejectAfter,
       ];
     } else if ((conditionMap.afterSale?.status == 2 ||
             conditionMap.afterSale?.status == 4) &&

@@ -58,7 +58,7 @@ class OrderAction extends StatelessWidget {
   /// 当前按钮
   List<dynamic>? _options;
 
-  ///
+  /// 获取当前的操作
   List<Widget> getOptions<T>() {
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<OrderButtonInUser, Widget> userButtons = {
@@ -247,7 +247,7 @@ class OrderAction extends StatelessWidget {
           text: '拒绝'),
       OrderButtonInMerchant.confirmGet: DSButton(
           onPress: () {
-            _orderController.comfirmGet(order);
+            _orderController.confirmGetAfterGoods(order);
           },
           size: DSButtonSize.medium,
           type: DSButtonType.primary,
@@ -272,6 +272,7 @@ class OrderAction extends StatelessWidget {
           text: '联系厂家'),
     };
     final OrderInfoItems orderItems = order.items![0];
+
     List<T> target = _orderItemController.getUserButtons<T>(orderBelongTo,
         status: order.status ?? 0,
         typeCode: orderItems.typeCode ?? '',
@@ -324,7 +325,6 @@ class OrderAction extends StatelessWidget {
         height: 50,
         child: Row(
           children: [
-            // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
             _buildDeadline(),
             Expanded(
                 child: Row(
