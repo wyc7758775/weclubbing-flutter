@@ -112,9 +112,6 @@ class OrderDetailAfter extends StatelessWidget {
               labelWidget:
                   valueText(_orderDetailAfter.describe, TextAlign.left),
             ),
-            const DSCell(
-              title: '退款凭证',
-            )
           ],
         ));
   }
@@ -142,14 +139,24 @@ class OrderDetailAfter extends StatelessWidget {
             )),
       );
     }
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      width: MediaQuery.of(context).size.width,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: imagesWidget,
-      ),
+    if (imagesWidget.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      children: [
+        const DSCell(
+          title: '退款凭证',
+        ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          width: MediaQuery.of(context).size.width,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: imagesWidget,
+          ),
+        )
+      ],
     );
   }
 

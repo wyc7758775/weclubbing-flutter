@@ -81,40 +81,5 @@ class _SimplePhotoViewDemoState extends State<SimplePhotoViewDemo> {
         },
       ),
     );
-    return Scaffold(
-      // backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        // title: const Text('ExtendedImageGesturePageView'),
-      ),
-      body: ExtendedImageSlidePage(
-        child: ExtendedImageGesturePageView.builder(
-          controller: ExtendedPageController(
-            initialPage: 0,
-            pageSpacing: 50,
-          ),
-          itemCount: _props.images.length,
-          itemBuilder: (BuildContext context, int index) {
-            return ExtendedImage.network(
-              _props.images[index],
-              fit: BoxFit.contain,
-              mode: ExtendedImageMode.gesture,
-              enableSlideOutPage: true,
-              initGestureConfigHandler: (ExtendedImageState state) {
-                return GestureConfig(
-                  //you must set inPageView true if you want to use ExtendedImageGesturePageView
-                  inPageView: true,
-                  initialScale: 1.0,
-                  maxScale: 5.0,
-                  animationMaxScale: 6.0,
-                  initialAlignment: InitialAlignment.center,
-                );
-              },
-            );
-          },
-        ),
-        onSlidingPage: (state) {},
-      ),
-    );
   }
 }
