@@ -11,10 +11,18 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 商品动态信息
 class OrderProductItem extends StatelessWidget {
   ///
-  OrderProductItem({Key? key, required this.orderInstance}) : super(key: key);
+  const OrderProductItem(
+      {Key? key, required this.orderInstance, this.isMerge, this.index})
+      : super(key: key);
 
   ///
   final OrderInfoEntity orderInstance;
+
+  /// 是否是合并订单商品
+  final bool? isMerge;
+
+  /// 不是合并订单商品的的索引值
+  final int? index;
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +30,13 @@ class OrderProductItem extends StatelessWidget {
     if (orderInstance.items!.isEmpty) {
       return const SizedBox();
     }
-    for (int i = 0; i < orderInstance.items!.length; i++) {
-      currentProduct.add(_buildItems(context, i, orderInstance.items!.length));
+    if (isMerge != null && isMerge == false) {
+      currentProduct.add(_buildItems(context, 0, orderInstance.items!.length));
+    } else {
+      for (int i = 0; i < orderInstance.items!.length; i++) {
+        currentProduct
+            .add(_buildItems(context, i, orderInstance.items!.length));
+      }
     }
 
     return Column(children: currentProduct);

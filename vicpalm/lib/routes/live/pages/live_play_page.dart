@@ -39,6 +39,12 @@ class _LivePlayPageState extends State<LivePlayPage> {
   ///  直播间id
   final roomId = Get.parameters["id"] == null ? "" : Get.parameters["id"]!;
 
+  ///  展示商家推出来的东西
+  final showMsg = false.obs;
+
+  ///  专注模式
+  final focusModel = false.obs;
+
   @override
   void initState() {
     controller.initChatroomInfo(
@@ -97,7 +103,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                           DeviceOrientation.portraitUp,
                         ],
                         firstFrameImage: _snapshot,
-                        controls: Container(child: getStack()),
+                        controls: getStack(),
                       ),
                     ),
                 ],
@@ -112,110 +118,125 @@ class _LivePlayPageState extends State<LivePlayPage> {
 
   ///  遮罩层
   Widget getStack() {
-    return Stack(
-      children: [
-        //头部
-        Positioned(
-          top: 12 + MediaQuery.of(context).padding.top,
-          left: 12,
-          right: 12,
-          child: head(),
-        ),
-        //  展示商品
-        Positioned(
-          left: 12,
-          bottom: 388,
-          child: showGoods("", "", ""),
-        ),
-        //  底部
-        Positioned(bottom: 0, left: 0, child: bottom()),
-      ],
-    );
+    return Obx(() => focusModel.value
+        ? Container()
+        : Stack(
+            children: [
+              // gestrue
+              GestureDetector(
+                onVerticalDragStart: (v) => print('onVerticalDragStart'),
+                onVerticalDragDown: (v) => print('onVerticalDragDown'),
+                onVerticalDragUpdate: (v) => print('onVerticalDragUpdate'),
+                onVerticalDragCancel: () => print('onVerticalDragCancel'),
+                onVerticalDragEnd: (v) => print('onVerticalDragEnd'),
+              ),
+              //头部
+              Positioned(
+                top: 12 + MediaQuery.of(context).padding.top,
+                left: 12,
+                right: 12,
+                child: head(),
+              ),
+              //  展示商品
+              Positioned(
+                left: 12,
+                bottom: 388,
+                child: showMsg.value ? showGoods("", "", "") : Container(),
+              ),
+              //  底部
+              Positioned(bottom: 0, left: 0, child: bottom()),
+            ],
+          ));
   }
 
   ///  头部
   Widget head() {
-    return Row(
-      children: [
-        Container(
-          height: 40,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20.0),
-              color: Colors.black.withOpacity(0.5)),
-          padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-          child: Row(
-            children: [
-              ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Obx(() => controller.chatroomInfo.bgUrl != null
-                      ? DSImage.network(controller.chatroomInfo.bgUrl!)
-                      : Container())),
-              Container(
-                padding: const EdgeInsets.only(left: 8, right: 24),
-                width: 140,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Obx(() => Text(
-                          controller.chatroomInfo.description ?? "",
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: context.t14.color_white(context).fw600,
-                        )),
-                    Obx(() => Text(
-                          "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
-                          maxLines: 1,
-                          overflow: TextOverflow.clip,
-                          style: context.t11.color_white(context),
-                        )),
-                  ],
-                ),
-              ),
-              DSTouchable(
-                  onPress: () {
-                    controller.merchantInfo.merchant?.isFavorites == 0
-                        ? controller.collect()
-                        : null;
-                  },
-                  child: Container(
-                    width: 48,
-                    height: 24,
-                    padding: const EdgeInsets.only(top: 4, bottom: 3),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.0),
-                      color: DSColors.main_color_blue,
-                    ),
-                    alignment: Alignment.center,
-                    child: Obx(() => Text(
-                          controller.merchantInfo.merchant?.isFavorites == 0
-                              ? "收藏"
-                              : "店铺",
-                          style: context.t12.color_white(context),
-                        )),
-                  )),
-            ],
-          ),
-        ),
-        Expanded(child: Container()),
-        DSTouchable(
-          onPress: () {
-            setState(() {});
-          },
-          child: Container(
-            width: 32,
-            height: 32,
+    return DSTouchable(
+      onPress: () {
+        DSToast.show(text: "去直播详情");
+      },
+      child: Row(
+        children: [
+          Container(
+            height: 40,
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(20.0),
                 color: Colors.black.withOpacity(0.5)),
-            padding: const EdgeInsets.all(6),
-            child: DSImage.asset(
-              "assets/images/im/iconReflash@3x.png",
-              width: 20,
-              height: 20,
+            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            child: Row(
+              children: [
+                ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Obx(() => controller.chatroomInfo.bgUrl != null
+                        ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                        : Container())),
+                Container(
+                  padding: const EdgeInsets.only(left: 8, right: 24),
+                  width: 140,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Obx(() => Text(
+                            controller.chatroomInfo.description ?? "",
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style: context.t14.color_white(context).fw600,
+                          )),
+                      Obx(() => Text(
+                            "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
+                            maxLines: 1,
+                            overflow: TextOverflow.clip,
+                            style: context.t11.color_white(context),
+                          )),
+                    ],
+                  ),
+                ),
+                DSTouchable(
+                    onPress: () {
+                      controller.merchantInfo.merchant?.isFavorites == 0
+                          ? controller.collect()
+                          : DSToast.show(text: "去直播详情");
+                    },
+                    child: Container(
+                      width: 48,
+                      height: 24,
+                      padding: const EdgeInsets.only(top: 4, bottom: 3),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12.0),
+                        color: DSColors.main_color_blue,
+                      ),
+                      alignment: Alignment.center,
+                      child: Obx(() => Text(
+                            controller.merchantInfo.merchant?.isFavorites == 0
+                                ? "收藏"
+                                : "店铺",
+                            style: context.t12.color_white(context),
+                          )),
+                    )),
+              ],
             ),
           ),
-        ),
-      ],
+          Expanded(child: Container()),
+          DSTouchable(
+            onPress: () {
+              setState(() {});
+            },
+            child: Container(
+              width: 32,
+              height: 32,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: Colors.black.withOpacity(0.5)),
+              padding: const EdgeInsets.all(6),
+              child: DSImage.asset(
+                "assets/images/im/iconReflash@3x.png",
+                width: 20,
+                height: 20,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -337,10 +358,22 @@ class _LivePlayPageState extends State<LivePlayPage> {
           const SizedBox(height: 16),
           Row(
             children: [
-              DSImage.asset(
-                "assets/images/im/icon_goods.png",
-                width: 38,
-                height: 38,
+              DSTouchable(
+                onPress: () {
+                  showDialog<dynamic>(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return Container(
+                          height: MediaQuery.of(context).size.height * 0.7,
+                          color: Colors.red,
+                        );
+                      });
+                },
+                child: DSImage.asset(
+                  "assets/images/im/icon_goods.png",
+                  width: 38,
+                  height: 38,
+                ),
               ),
               Container(
                 width: 129,
@@ -379,16 +412,21 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ),
                 child: DSImage.asset("assets/images/im/iconRedbag.png"),
               ),
-              Container(
-                width: 32,
-                height: 32,
-                padding: const EdgeInsets.fromLTRB(6, 6, 4, 4),
-                margin: const EdgeInsets.only(right: 8),
-                decoration: BoxDecoration(
-                  color: DSColors.black.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(15),
+              DSTouchable(
+                onPress: () {
+                  // focusModel(true);
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  padding: const EdgeInsets.fromLTRB(6, 6, 4, 4),
+                  margin: const EdgeInsets.only(right: 8),
+                  decoration: BoxDecoration(
+                    color: DSColors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: DSImage.asset("assets/images/im/icon_danmaku_on.png"),
                 ),
-                child: DSImage.asset("assets/images/im/icon_danmaku_on.png"),
               ),
               Container(
                 width: 32,
