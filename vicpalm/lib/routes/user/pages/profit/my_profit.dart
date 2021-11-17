@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/share/share.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -174,7 +175,7 @@ class _MyProfitState extends State<MyProfit> {
                       children: [
                         Obx(() => Text(
                               Util.getPriceInFen2yuan(controller
-                                  .settlementEntity.waiting
+                                  .settlementEntity.orderWaiting
                                   .toString()),
                               style: TextStyle(
                                 color: DSColors.white,
@@ -432,7 +433,8 @@ class _MyProfitState extends State<MyProfit> {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 1) {
-      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+      Share.show();
+      // Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
     } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }
