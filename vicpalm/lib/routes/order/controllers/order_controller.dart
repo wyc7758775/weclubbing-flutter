@@ -54,6 +54,18 @@ class OrderController extends GetxController with OrderMakeService {
   ///
   final allGoodsListController = DSListController<OrderInfoEntity>();
 
+  /// 当前的订单列表
+  final _currentListController = DSListController<OrderInfoEntity>().obs;
+
+  ///
+  DSListController<OrderInfoEntity> get currentListController =>
+      _currentListController.value;
+
+  ///
+  set currentListController(DSListController<OrderInfoEntity> value) {
+    _currentListController(value);
+  }
+
   /// 当前界面的Tab
   final _orderPages = <Widget>[].obs;
 
@@ -189,8 +201,6 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 下拉刷新订单详情
   Future<void> refresh() async {
-    // ignore: avoid_print
-    print('下拉刷新');
     final _props = Get.arguments as OrderDetailProps;
     await getOrderInfo(_props.code.toString());
   }
@@ -612,6 +622,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      _currentListController.value.refresh();
     }
   }
 
@@ -734,6 +746,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
             refresh();
           }
         });
@@ -773,6 +786,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
             Get.back<dynamic>();
             refresh();
           }
@@ -798,6 +812,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
             refresh();
           }
         });
@@ -848,6 +863,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
             refresh();
           }
         });
