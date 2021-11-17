@@ -118,13 +118,18 @@ class LivePlayController extends GetxController with CService {
         storeCode: code, userId: _userController.userId ?? "");
     // 自己的店排在最前面
     final temp = <MerchantClerk>[];
-    temp.addAll(merchantList);
     for (var list in merchantList) {
       (_userController.userId == list.merchant?.userId)
           ? temp.insert(0, list)
           : temp.add(list);
     }
-    print(temp);
+    merchantList = temp;
+    //  选择默认的店 要有商品
+    int i = 0;
+    for (var list in merchantList) {
+      list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
+    }
+    print(selectMerchant);
     print(merchantList);
   }
 
