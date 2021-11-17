@@ -66,8 +66,8 @@ class SettleInController extends GetxController with SettleInService {
   void getFeeInfo(String promoterCode, String ticketCode,
       List<FeePayInfoServices> services) async {
     final merchantType = chooseItem.merchantType ?? "";
-    final pCode = promoterCode ?? "";
-    final tCode = ticketCode ?? "";
+    final pCode = promoterCode; // ?? "";
+    final tCode = ticketCode; // ?? "";
 
     final result = getFeePayInfo(merchantType, pCode, tCode, services);
     _feedPayInfo(await result);

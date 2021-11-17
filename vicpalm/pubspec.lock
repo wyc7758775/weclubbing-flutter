@@ -434,7 +434,14 @@ packages:
       name: dio
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "4.0.1"
+    version: "4.0.3"
+  dio_http:
+    dependency: transitive
+    description:
+      name: dio_http
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "5.0.4"
   drift:
     dependency: transitive
     description:

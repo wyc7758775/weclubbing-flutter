@@ -221,15 +221,17 @@ class _HomeTabPageState extends State<HomeTabPage>
                   height: 4,
                 ),
               ),
-              children: _homeController.advertList.asMap().keys.map((index) {
-                final String? url = _homeController.advertList[index].url;
-                return DSImage.network(
-                  url ?? "",
-                  height: _swipeHeight,
-                  fit: BoxFit.cover,
-                  scale: 1 - index / 10,
-                );
-              }).toList(),
+              children: _homeController.advertList.isEmpty
+                  ? []
+                  : _homeController.advertList.asMap().keys.map((index) {
+                      final String? url = _homeController.advertList[index].url;
+                      return DSImage.network(
+                        url ?? "",
+                        height: _swipeHeight,
+                        fit: BoxFit.cover,
+                        scale: 1 - index / 10,
+                      );
+                    }).toList(),
             );
           }),
         ),
