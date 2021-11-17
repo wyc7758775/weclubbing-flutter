@@ -87,10 +87,11 @@ class _OrderListServiceState extends State<OrderListService>
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-          'code': item.code,
-          'callback': serviceGoodsListController
-        });
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: serviceGoodsListController));
       },
       child: OrderItem(
           order: item,

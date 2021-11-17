@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/material.dart';
@@ -13,11 +14,15 @@ import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 /// 订单详情 - 地址
 class OrderDetailAddress extends StatelessWidget {
   ///
-  OrderDetailAddress({Key? key, required this.orderDetailEntity})
+  OrderDetailAddress(
+      {Key? key, required this.orderDetailEntity, required this.orderBelongTo})
       : super(key: key);
 
   ///
   final OrderInfoEntity orderDetailEntity;
+
+  ///
+  final OrderBelongToType orderBelongTo;
 
   ///
   final _orderController = Get.find<OrderController>();
@@ -32,7 +37,8 @@ class OrderDetailAddress extends StatelessWidget {
         Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     bool isShowUserInfo = orderDetailEntity.addressType == 'merchant' &&
             orderDetailEntity.status! > 1 ||
-        currentTypeCode == 'VirtualProduct';
+        currentTypeCode == 'VirtualProduct' ||
+        orderBelongTo == OrderBelongToType.business;
 
     final double height = isShowUserInfo ? 0 : 15;
     return Stack(

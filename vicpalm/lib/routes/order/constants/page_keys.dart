@@ -23,4 +23,13 @@ class OrderPageKeys {
 
   /// 订单发货 - 收入输入核销
   static const String orderConsignment = '/orderConsignment';
+
+  /// 商家已经完成的订单列表
+  static const String orderFinish = '/orderFinish';
+
+  /// 用户售后订单列表
+  static const String orderAfter = '/orderAfter';
+
+  /// 用户发起售后
+  static const String orderAfterAction = '/orderAfterAction';
 }

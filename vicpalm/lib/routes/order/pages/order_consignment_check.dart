@@ -2,8 +2,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_consignment_check_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -13,6 +15,18 @@ import 'package:weclubbing_design/widgets/button/button.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+
+/// 发货 - 核销 的路由参数限制
+class OrderConsignmentProps {
+  ///
+  OrderConsignmentProps({required this.key, required this.orderInfo});
+
+  /// 发货还是核销
+  final OrderConsignmentPageType key;
+
+  ///
+  final OrderInfoEntity orderInfo;
+}
 
 @GetXRouteGetPage(
     name: OrderPageKeys.orderConsignment, binding: OrderListBinding)
@@ -69,7 +83,9 @@ class _OrderConsignmentState extends State<OrderConsignment> {
       child: TextField(
         maxLines: 3,
         minLines: 1,
-        onChanged: (String text) {},
+        onChanged: (String text) {
+          _orderConsignmentCheckController.inputNumber = text;
+        },
       ),
     );
   }
@@ -82,7 +98,9 @@ class _OrderConsignmentState extends State<OrderConsignment> {
         text: _orderConsignmentCheckController.buttonText,
         mainAxisSize: MainAxisSize.max,
         type: DSButtonType.primary,
-        onPress: () {},
+        onPress: () {
+          _orderConsignmentCheckController.handleActive();
+        },
       ),
     );
   }

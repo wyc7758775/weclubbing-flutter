@@ -33,8 +33,10 @@ class OrderDetailExpress extends StatelessWidget {
     }
 
     String detail = '暂无物流信息';
+    bool isNavLogistics = false;
     if (_orderController.orerLogisticsEntity.xList.isNotEmpty) {
       detail = _orderController.orerLogisticsEntity.xList[0].description ?? '';
+      isNavLogistics = true;
     }
     return Container(
         height: 55,
@@ -46,7 +48,9 @@ class OrderDetailExpress extends StatelessWidget {
         ),
         child: DSTouchable(
           onPress: () {
-            Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
+            if (isNavLogistics) {
+              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
+            }
           },
           child: Row(
             children: [

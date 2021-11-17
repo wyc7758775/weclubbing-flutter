@@ -8,15 +8,14 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/services/service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:keframe/frame_separate_widget.dart';
-import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
@@ -46,41 +45,12 @@ class _OrderListPayState extends State<OrderListPay>
   /// 订单支付模块
   final _orderBatchPayController = Get.put(OrderBatchPayController());
 
+  ///
+  final _orderController = Get.find<OrderController>();
   @override
   void dispose() {
     _orderBatchPayController.initData();
     super.dispose();
-  }
-
-  /// 获取订单列表数据
-  Future<DSListRequestNetworkResult<T>> getLists<T>(int index) async {
-    List<T>? result;
-    try {
-      if (widget.orderBelongToType == OrderBelongToType.user) {
-        String statuses = '[1]';
-        String? status;
-        String? statusCode;
-        result =
-            await getAllOrderList("$index", '', statuses, status, statusCode)
-                as List<T>;
-      } else if (widget.orderBelongToType == OrderBelongToType.business) {
-        result = await getOrderListByMerchant(
-          pageIndex: index.toString(),
-          // startTime: '',
-          // endTime: '',
-          statuses: json.encode([1]),
-        ) as List<T>;
-      }
-      // return DSListRequestNetworkResult<T>(data: result);
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getOrderList',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return DSListRequestNetworkResult<T>(
-        data: result, noMore: result == null || result.isEmpty);
   }
 
   @override
@@ -96,8 +66,8 @@ class _OrderListPayState extends State<OrderListPay>
             vertical: DSCommonStyles.spacingSm,
           ),
           frameRendering: true,
-          requestNetworkData: (int index) async =>
-              getLists<OrderInfoEntity>(index),
+          requestNetworkData: (int index) async => _orderController.getList(
+              index, widget.orderBelongToType, OrderStatusType.pay),
           itemBuilder: _itemBuilder,
           frameRenderingPlaceholderBuilder: _placeholderBuilder,
         )),
@@ -114,7 +84,10 @@ class _OrderListPayState extends State<OrderListPay>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            arguments: {'code': item.code, 'callback': payGoodSListController});
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: payGoodSListController));
       },
       child: OrderItem(
           order: item,

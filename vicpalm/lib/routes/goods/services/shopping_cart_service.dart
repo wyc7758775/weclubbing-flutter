@@ -89,8 +89,8 @@ mixin ShoppingCartService {
   Future<String> getCount() async {
     try {
       final _result =
-          await ApiClient().getResult<String>(path: GoodsApi.shoppingCartCount);
-      return _result.data ?? '';
+          await ApiClient().getResult<int>(path: GoodsApi.shoppingCartCount);
+      return (_result.data ?? '').toString();
     } on Exception catch (e) {
       Logger().debug('getCount', error: e);
     }

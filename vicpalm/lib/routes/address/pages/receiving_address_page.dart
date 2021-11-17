@@ -12,6 +12,15 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 
+/// 路由参数
+class ReceivingAddressPageProps<T> {
+  ///
+  ReceivingAddressPageProps({this.callback});
+
+  /// 回屌
+  T? callback;
+}
+
 /// 收货地址页
 @GetXRouteGetPage(
     name: AddressPageKeys.receivingAddressPage, binding: AddressBinding)
@@ -56,6 +65,7 @@ class ReceivingAddressPage extends StatelessWidget {
   }
 
   ///body 内容
+  /// todo: @jiejiejie: items少下划线
   Widget getContent(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 13, 18, 13),
@@ -72,7 +82,14 @@ class ReceivingAddressPage extends StatelessWidget {
                   Flexible(
                     child: DSTouchable(
                         onPress: () {
-                          _addressController.chooseAdder(index);
+                          if (Get.arguments != null) {
+                            ReceivingAddressPageProps _props =
+                                Get.arguments as ReceivingAddressPageProps;
+                            _props.callback(
+                                _addressController.customerAddressList[index]);
+                          } else {
+                            _addressController.chooseAdder(index);
+                          }
                         },
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

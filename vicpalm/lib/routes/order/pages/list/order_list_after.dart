@@ -69,7 +69,10 @@ class _OrderListTrackingState extends State<OrderListAfter>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            parameters: {'code': item.code ?? ''});
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: trackingGoodsListController));
       },
       child: OrderItem(
           order: item,
