@@ -368,7 +368,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             child: DSTouchable(
                               onPress: () {},
                               child: SizedBox(
-                                height:tatu
+                                height:
                                     MediaQuery.of(context).size.height * 0.6,
                                 child: Obx(() => LiveProductsView(
                                       merchantList: controller.merchantList,
