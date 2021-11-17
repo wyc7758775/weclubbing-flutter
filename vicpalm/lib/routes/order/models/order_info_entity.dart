@@ -172,6 +172,7 @@ class OrderInfoItemsAfterSale with JsonConvert<OrderInfoItemsAfterSale> {
   int? status;
   String? typeCode;
   String? description;
+  String? url; // json List<String>
 }
 
 class OrderInfoItemsAfterSaleEntity
