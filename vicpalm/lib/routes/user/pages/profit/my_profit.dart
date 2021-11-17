@@ -359,8 +359,15 @@ class _MyProfitState extends State<MyProfit> {
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
                                           : "未认证",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 10),
+                          style: TextStyle(
+                              color: controller.userIdState.value.status == 0
+                                  ? DSColors.color_FF6300
+                                  : controller.userIdState.value.status == 1
+                                      ? DSColors.color_FF6300
+                                      : controller.userIdState.value.status == 2
+                                          ? DSColors.primaryColor
+                                          : DSColors.black6,
+                              fontSize: 10),
                         );
                       }),
                     ),

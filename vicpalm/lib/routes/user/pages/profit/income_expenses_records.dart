@@ -573,7 +573,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    DateTime.fromMicrosecondsSinceEpoch(
+                                    DateTime.fromMillisecondsSinceEpoch(
                                             item.createdTime ?? 0)
                                         .format(format: "yyyy-MM-dd HH:mm:ss"),
                                     style: TextStyle(

@@ -497,6 +497,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                   ),
                 ],
               )),
+          /*
           Container(
             height: 45,
             padding: const EdgeInsets.only(right: 12),
@@ -523,6 +524,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
               ],
             ),
           )
+
+           */
         ],
       ),
     );
@@ -676,8 +679,8 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
             name: name.text,
             url: idNo.text,
             urls: [front.value, back.value],
-            validST: validST.value,
-            validET: validET.value)
+            validST: validST.value.replaceAll(".", "-"),
+            validET: validET.value.replaceAll(".", "-"))
         .then((value) {
       if (value) {
         Get.toNamed<dynamic>(UserPageKeys.idConfirmResult);
