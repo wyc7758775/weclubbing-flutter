@@ -15,4 +15,8 @@ class LiveApiKeys {
 
   /// 推流地址
   static const String getPushUrl = "/im/chatroom/getPushUrl";
+
+  /// 关联企业名片列表
+  static const String merchantClerkList =
+      "/order/product/agent/relationMerchantClerkList";
 }
