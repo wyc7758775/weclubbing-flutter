@@ -58,8 +58,9 @@ class OrderAction extends StatelessWidget {
   /// 当前按钮
   List<dynamic>? _options;
 
-  ///
+  /// 获取当前的操作
   List<Widget> getOptions<T>() {
+    _orderController.currentListController = listController;
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<OrderButtonInUser, Widget> userButtons = {
       OrderButtonInUser.emptyView: const SizedBox(
@@ -133,6 +134,7 @@ class OrderAction extends StatelessWidget {
           text: '出示券码'),
       OrderButtonInUser.affirmReceipt: DSButton(
           onPress: () async {
+            // todo: 写在这里有点多余
             DSDialog.show(
                 titleText: '确认收货',
                 messageText: '确认收货后将会自动完成订单',
@@ -159,13 +161,24 @@ class OrderAction extends StatelessWidget {
           onPress: () => {
                 Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
                     arguments: {
-                      'key': OrderConsignmentPageType.consignment,
+                      'key': OrderConsignmentPageType.afterConsignment,
                       'orderInfo': order
                     })
               },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '上传凭证'),
+      OrderButtonInUser.updateEvidence: DSButton(
+          onPress: () => {
+                Get.toNamed<dynamic>(OrderPageKeys.orderConsignment,
+                    arguments: {
+                      'key': OrderConsignmentPageType.afterConsignment,
+                      'orderInfo': order
+                    })
+              },
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '修改物流单号'),
       OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
       OrderButtonInUser.payment: const Expanded(
         child: Text(
@@ -236,7 +249,7 @@ class OrderAction extends StatelessWidget {
           text: '拒绝'),
       OrderButtonInMerchant.confirmGet: DSButton(
           onPress: () {
-            _orderController.comfirmGet(order);
+            _orderController.confirmGetAfterGoods(order);
           },
           size: DSButtonSize.medium,
           type: DSButtonType.primary,
@@ -261,6 +274,7 @@ class OrderAction extends StatelessWidget {
           text: '联系厂家'),
     };
     final OrderInfoItems orderItems = order.items![0];
+
     List<T> target = _orderItemController.getUserButtons<T>(orderBelongTo,
         status: order.status ?? 0,
         typeCode: orderItems.typeCode ?? '',
@@ -313,7 +327,6 @@ class OrderAction extends StatelessWidget {
         height: 50,
         child: Row(
           children: [
-            // Expanded(child: Text(Util.getEndTimeText(order.endPayTime))),
             _buildDeadline(),
             Expanded(
                 child: Row(

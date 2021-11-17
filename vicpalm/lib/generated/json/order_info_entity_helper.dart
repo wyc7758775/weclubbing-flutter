@@ -775,6 +775,9 @@ orderInfoItemsAfterSaleFromJson(
   if (json['description'] != null) {
     data.description = json['description'].toString();
   }
+  if (json['url'] != null) {
+    data.url = json['url'].toString();
+  }
   return data;
 }
 
@@ -788,6 +791,7 @@ Map<String, dynamic> orderInfoItemsAfterSaleToJson(
   data['status'] = entity.status;
   data['typeCode'] = entity.typeCode;
   data['description'] = entity.description;
+  data['url'] = entity.url;
   return data;
 }
 

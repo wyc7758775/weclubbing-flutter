@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
@@ -181,5 +182,36 @@ mixin CService {
       Logger().debug("getChatroomInfo", error: e);
     }
     return LiveDetailEntity();
+  }
+
+  /// 关联企业名片列表
+  /// wzj 2021/11/17 11:21
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [List] - 如果为null则返回空的实体
+  ///
+  Future<List<MerchantClerk>> getMerchantClerkList(
+      {required String storeCode, required String userId}) async {
+    try {
+      final queryParameters = <String, dynamic>{
+        'userId': userId,
+        'storeCode': storeCode
+      };
+      final _result = await ApiClient().getResult<List<MerchantClerk>>(
+          path: LiveApiKeys.merchantClerkList, query: queryParameters);
+      return _result.data == null ? [] : _result.data!;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMerchantClerkList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return [];
   }
 }

@@ -54,6 +54,18 @@ class OrderController extends GetxController with OrderMakeService {
   ///
   final allGoodsListController = DSListController<OrderInfoEntity>();
 
+  /// 当前的订单列表
+  final _currentListController = DSListController<OrderInfoEntity>().obs;
+
+  ///
+  DSListController<OrderInfoEntity> get currentListController =>
+      _currentListController.value;
+
+  ///
+  set currentListController(DSListController<OrderInfoEntity> value) {
+    _currentListController(value);
+  }
+
   /// 当前界面的Tab
   final _orderPages = <Widget>[].obs;
 
@@ -189,8 +201,6 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 下拉刷新订单详情
   Future<void> refresh() async {
-    // ignore: avoid_print
-    print('下拉刷新');
     final _props = Get.arguments as OrderDetailProps;
     await getOrderInfo(_props.code.toString());
   }
@@ -569,6 +579,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -582,6 +594,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      refresh();
     }
   }
 
@@ -608,6 +622,8 @@ class OrderController extends GetxController with OrderMakeService {
         error: error,
         stackTrace: stackTrace,
       );
+    } finally {
+      _currentListController.value.refresh();
     }
   }
 
@@ -676,6 +692,7 @@ class OrderController extends GetxController with OrderMakeService {
           } finally {
             listController?.refresh();
             await loadingFn();
+            refresh();
           }
         });
   }
@@ -729,6 +746,8 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
+            refresh();
           }
         });
   }
@@ -741,8 +760,6 @@ class OrderController extends GetxController with OrderMakeService {
 
   /// 同意收货选择地址
   void _navAddressCallback(CustomerAddress content) {
-    print(content);
-
     DSDialog.show(
         titleText: '确认退货地址',
         messageText: '将此地址设为此次退货收货地址，买家会把退货寄送到该地址）',
@@ -760,7 +777,7 @@ class OrderController extends GetxController with OrderMakeService {
                 afterSaleCode:
                     _orderInfoEntity.value.items?.first.afterSale?.code ?? '',
                 typeCode: 'store_agree',
-                content: content);
+                content: contentObj);
           } catch (error, stackTrace) {
             Logger().debug(
               'signOrder',
@@ -769,6 +786,7 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
             Get.back<dynamic>();
             refresh();
           }
@@ -794,6 +812,8 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
+            refresh();
           }
         });
   }
@@ -822,7 +842,7 @@ class OrderController extends GetxController with OrderMakeService {
   }
 
   /// 确认收到退货 单词写错了，唉😮‍💨
-  void comfirmGet(OrderInfoEntity order) {
+  void confirmGetAfterGoods(OrderInfoEntity order) {
     DSDialog.show(
         titleText: '确认收到退货',
         messageText: '是否确认收到退货',
@@ -843,6 +863,8 @@ class OrderController extends GetxController with OrderMakeService {
             );
           } finally {
             await loadingFn();
+            _currentListController.value.refresh();
+            refresh();
           }
         });
   }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
@@ -71,6 +73,11 @@ class OrderConsignmentCheck extends GetxController with OrderMakeService {
       _title('券码');
       _labelTitle('核销券码');
       _buttonText('提交确认');
+    } else if (Get.arguments['key'] ==
+        OrderConsignmentPageType.afterConsignment) {
+      _title('上传寄回凭证');
+      _labelTitle('退货物流单号');
+      _buttonText('完成上传');
     }
   }
 
@@ -92,6 +99,9 @@ class OrderConsignmentCheck extends GetxController with OrderMakeService {
       updateTrackingStatus();
     } else if (Get.arguments['key'] == OrderConsignmentPageType.checkQr) {
       updateServiceStatus();
+    } else if (Get.arguments['key'] ==
+        OrderConsignmentPageType.afterConsignment) {
+      updateAfterReply();
     }
   }
 
@@ -140,6 +150,30 @@ class OrderConsignmentCheck extends GetxController with OrderMakeService {
         stackTrace: stackTrace,
       );
       rethrow;
+    }
+  }
+
+  /// after reply
+  void updateAfterReply() async {
+    if (_inputNumber.value.trim() == '') {
+      throw '不能为空或者全部为空格';
+    }
+    OrderInfoEntity orders = Get.arguments['orderInfo'] as OrderInfoEntity;
+    Map<String, String> contentObj = {'content': _inputNumber.value};
+    try {
+      await afterSaleReplyOrder(
+          afterSaleCode: orders.items?.first.afterSale?.code ?? '',
+          typeCode: 'upload_return_info',
+          content: contentObj);
+      DSToast.show(text: '发货成功');
+      Get.back<dynamic>();
+    } catch (error, stackTrace) {
+      DSToast.show(text: '提交物流单号失败');
+      Logger().debug(
+        'signOrder',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 }

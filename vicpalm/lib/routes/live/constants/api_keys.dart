@@ -18,4 +18,8 @@ class LiveApiKeys {
 
   /// 获取直播详情
   static const String getDetails = "/im/recording/history/page";
+
+  /// 关联企业名片列表
+  static const String merchantClerkList =
+      "/order/product/agent/relationMerchantClerkList";
 }

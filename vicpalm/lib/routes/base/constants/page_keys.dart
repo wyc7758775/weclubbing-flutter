@@ -5,4 +5,7 @@ class BasePageKeys {
 
   /// 简单播放器
   static const String simpleVideo = '/simpleVideo';
+
+  /// 简单的数组预览图
+  static const String simpleImagesPreview = '/simpleImagesPreview';
 }

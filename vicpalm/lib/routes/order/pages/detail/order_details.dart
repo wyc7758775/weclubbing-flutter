@@ -401,7 +401,6 @@ class OrderDetails extends GetView<dynamic> {
 
   /// 获取操作
   Widget getAction() {
-    var order = _orderController.orderInfoEntity;
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         color: DSColors.white,
@@ -409,11 +408,11 @@ class OrderDetails extends GetView<dynamic> {
         child: Column(
           children: [
             const DSDivider(),
-            OrderAction(
-                order: order,
+            Obx(() => OrderAction(
+                order: _orderController.orderInfoEntity,
                 listController: _props.listController,
                 orderBelongTo: _props.orderBelongType,
-                isShowAfterAfter: true)
+                isShowAfterAfter: true))
           ],
         ));
   }
