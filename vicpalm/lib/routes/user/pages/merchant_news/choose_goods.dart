@@ -8,8 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -55,30 +53,27 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
               onPress: () {
                 Get.back<dynamic>();
               },
-              child: DSText(
-                data: '确定',
+              child: Text(
+                '确定',
                 style: TextStyle(color: DSColors.blue),
               ))
         ],
-        body: Obx(() {
-          return EasyRefresh(
-            onRefresh: () async {
-              getData(isRefresh: true);
+        body: DSList<GoodsManageReponseList>.waterfallFlow(
+            waterfallFlowCrossAxisCount: 2,
+            waterfallFlowMainAxisSpacing: 10,
+            waterfallFlowCrossAxisSpacing: 10,
+            requestNetworkData: (page) async {
+              final temp = await controller.getGoodsList(index: page);
+
+              return DSListRequestNetworkResult<GoodsManageReponseList>(
+                noMore: temp.page == page,
+                data: temp.xList,
+              );
             },
-            onLoad: () async {
-              getData();
-            },
-            firstRefresh: true,
-            enableControlFinishLoad: controller.loadingDisable,
-            child: DSGrid(
-              columnNum: 2,
-              children: controller.goodsList
-                  .map((e) => goodsItem(e,
-                      width: MediaQuery.of(context).size.width / 2 - 20))
-                  .toList(),
-            ),
-          );
-        }));
+            itemBuilder: (GoodsManageReponseList item, int index) {
+              return goodsItem(item,
+                  width: MediaQuery.of(context).size.width / 2 - 20);
+            }));
   }
 
   ///  wzj 2021/9/17 17:37
@@ -164,9 +159,7 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                             children: [
                               const DSIcon(icon: DSIcons.phone, size: 10),
                               const SizedBox(width: 5),
-                              DSText(
-                                  data: data.total.toString(),
-                                  style: _peopleStyle),
+                              Text(data.total.toString(), style: _peopleStyle),
                             ],
                           ),
                         ],
@@ -234,8 +227,7 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                 width: 15,
                 alignment: Alignment.center,
                 color: DSColors.color_FF6300,
-                child: DSText(
-                    data: '邮',
+                child: Text('邮',
                     style: TextStyle(color: DSColors.white, fontSize: 12))),
             Container(
                 width: 50,

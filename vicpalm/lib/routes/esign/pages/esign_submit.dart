@@ -24,17 +24,17 @@ export 'package:com_weclubbing_vicpalm/routes/esign/bindings/submit_bindings.dar
 
 /// 统一信用码
 const String gCredOrgUscc = 'CRED_ORG_USCC';
+
 /// 工商注册号
 const String gCredOrgRegcode = 'CRED_ORG_REGCODE';
 
 @GetXRouteGetPage(
-    name: EsignPageKeys.agreementSubmit,
-    binding: SubmitBinding,
+  name: EsignPageKeys.agreementSubmit,
+  binding: SubmitBinding,
 )
 
 ///协议资料提交页面
 class EsignSubmit extends StatelessWidget {
-
   /// 协议数据
   late AgreementListItem protocolData;
 
@@ -50,7 +50,8 @@ class EsignSubmit extends StatelessWidget {
   ///构造
   EsignSubmit({Key? key}) : super(key: key) {
     final dynamic protocolDataParams = Get.arguments['protocolData'];
-    final dynamic signIdeParams = Get.arguments['signIde'] ?? EsignConstantsKeys.person;
+    final dynamic signIdeParams =
+        Get.arguments['signIde'] ?? EsignConstantsKeys.person;
     protocolData = protocolDataParams as AgreementListItem;
     signIde = signIdeParams as int;
   }
@@ -58,16 +59,18 @@ class EsignSubmit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(title: Text("身份认证",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily //设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("身份认证",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       body: DSLoader(
         request: () async {
           if (protocolData.fileId != null) {
-            await controller.getSignInfo(fileId: protocolData.fileId!, signIde:signIde);
+            await controller.getSignInfo(
+                fileId: protocolData.fileId!, signIde: signIde);
           }
           return const DSLoaderEvent.done();
         },
@@ -87,19 +90,18 @@ class EsignSubmit extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
             child: Text(
               "您正在提交和《${protocolData.fileName}》相关协议的资料",
-              style: TextStyle(
-                  color: DSColors.main_color_blue,
-                  fontSize: 13),
+              style: TextStyle(color: DSColors.main_color_blue, fontSize: 13),
             ),
           ),
-          if (protocolData.signStatus == 2 && protocolData.auditMemo != null && protocolData.auditMemo!.isNotEmpty && protocolData.signIde == signIde)
+          if (protocolData.signStatus == 2 &&
+              protocolData.auditMemo != null &&
+              protocolData.auditMemo!.isNotEmpty &&
+              protocolData.signIde == signIde)
             Container(
               margin: const EdgeInsets.only(bottom: 12),
               child: Text(
                 "审核不通过：${protocolData.auditMemo}",
-                style: TextStyle(
-                    color: DSColors.red2,
-                    fontSize: 16),
+                style: TextStyle(color: DSColors.red2, fontSize: 16),
               ),
             ),
           //个人信息/企业信息填写
@@ -109,8 +111,7 @@ class EsignSubmit extends StatelessWidget {
             getStoreInfoContent(context),
 
           //区县代理银行卡信息填写
-          if (protocolData.type == 'region')
-            getRegionBankContent(context),
+          if (protocolData.type == 'region') getRegionBankContent(context),
           //身份证/营业执照上传
           getIdCardContent(context),
           //确定上传按钮
@@ -124,15 +125,14 @@ class EsignSubmit extends StatelessWidget {
                 onPress: () async {
                   Get.offNamedUntil<dynamic>(EsignPageKeys.underreview,
                       (route) {
-                        print(Get.currentRoute);
-                        print(EsignPageKeys.protocolDetail);
+                    print(Get.currentRoute);
+                    print(EsignPageKeys.protocolDetail);
                     print(Get.currentRoute == EsignPageKeys.protocolDetail);
                     return Get.currentRoute == EsignPageKeys.protocolDetail;
                   });
                   // controller.submitData(signIde, protocolData);
                 },
-              )
-          ),
+              )),
           const SizedBox(
             height: 8,
           ),
@@ -144,7 +144,7 @@ class EsignSubmit extends StatelessWidget {
   ///下划线
   Widget getDivider(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(left:12),
+      margin: const EdgeInsets.only(left: 12),
       color: const Color(0xFFF1F2F5),
       width: 363,
       height: 1,
@@ -154,7 +154,7 @@ class EsignSubmit extends StatelessWidget {
   ///区县正式银行卡
   Widget getRegionBankContent(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(top:12),
+      margin: const EdgeInsets.only(top: 12),
       width: MediaQuery.of(context).size.width,
       color: DSColors.white,
       child: Column(
@@ -211,7 +211,7 @@ class EsignSubmit extends StatelessWidget {
           SizedBox(
             height: 48,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal:12),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
                   SizedBox(
@@ -220,16 +220,17 @@ class EsignSubmit extends StatelessWidget {
                         "邀请码",
                         style: TextStyle(color: DSColors.black3, fontSize: 15),
                       )),
-                  if (protocolData.inviteCode != null && protocolData.inviteCode!.isNotEmpty)
+                  if (protocolData.inviteCode != null &&
+                      protocolData.inviteCode!.isNotEmpty)
                     Expanded(
                         child: Text(
-                          protocolData.inviteCode!,
-                          style: TextStyle(color: DSColors.black3, fontSize: 15),
-                        ))
+                      protocolData.inviteCode!,
+                      style: TextStyle(color: DSColors.black3, fontSize: 15),
+                    ))
                   else
                     Expanded(
                       child: TextField(
-                        controller:controller.inviteCodeController,
+                        controller: controller.inviteCodeController,
                         style: TextStyle(
                           fontSize: 15,
                           color: DSColors.black3,
@@ -307,25 +308,27 @@ class EsignSubmit extends StatelessWidget {
     bool isNecessary = true,
   }) {
     return SizedBox(
-      height:48,
+      height: 48,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal:12),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Row(
           children: [
             SizedBox(
                 width: 88,
                 child: RichText(
-                  text: TextSpan(
-                      children: [
-                        if (isNecessary == true)
-                          TextSpan(text: '*', style: TextStyle(color: DSColors.red1, fontSize: 15)),
-                        TextSpan(text: text, style: TextStyle(color: DSColors.black3, fontSize: 15)),
-                      ]),
-                )
-            ),
+                  text: TextSpan(children: [
+                    if (isNecessary == true)
+                      TextSpan(
+                          text: '*',
+                          style: TextStyle(color: DSColors.red1, fontSize: 15)),
+                    TextSpan(
+                        text: text,
+                        style: TextStyle(color: DSColors.black3, fontSize: 15)),
+                  ]),
+                )),
             Expanded(
               child: TextField(
-                controller:controller,
+                controller: controller,
                 style: TextStyle(
                   fontSize: 15,
                   color: DSColors.black3,
@@ -473,8 +476,7 @@ class EsignSubmit extends StatelessWidget {
                             minLines: 1,
                             //最少多少行
                             decoration: InputDecoration(
-                              hintText:
-                                  "请输入",
+                              hintText: "请输入",
                               hintStyle: const TextStyle(
                                 fontSize: 15,
                               ),
@@ -596,7 +598,7 @@ class EsignSubmit extends StatelessWidget {
   }
 
   /// 身份证选择
-  Widget idCardFilePicker (BuildContext context, bool bFront) {
+  Widget idCardFilePicker(BuildContext context, bool bFront) {
     String assetStr = bFront
         ? "assets/images/my_profit/icon_my_profit_national emblem.png"
         : "assets/images/my_profit/icon_my_profit_portrait.png";
@@ -618,7 +620,7 @@ class EsignSubmit extends StatelessWidget {
               column: 1,
               cellRatio: 92 / 149,
               fileList: file.isEmpty ? [] : [file],
-              delBack: ({required int index, required String path}) {
+              delBack: (index, path) {
                 if (bFront) {
                   controller.front = "";
                 } else {
@@ -667,7 +669,7 @@ class EsignSubmit extends StatelessWidget {
   }
 
   /// 营业执照选择
-  Widget licenseFilePicker (BuildContext context) {
+  Widget licenseFilePicker(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -678,15 +680,13 @@ class EsignSubmit extends StatelessWidget {
               cellWidth: 221,
               column: 1,
               cellRatio: 92 / 149,
-              fileList: controller.license.isEmpty
-                  ? []
-                  : [controller.license],
+              fileList: controller.license.isEmpty ? [] : [controller.license],
               callBack: (value) {
                 if (value.isNotEmpty && value[0].url != null) {
                   controller.license = value[0].url!;
                 }
               },
-              delBack: ({required int index, required String path}) {
+              delBack: (index, path) {
                 controller.license = "";
               },
               addBuilder: (BuildContext context, Size size, Function action) {
@@ -761,7 +761,8 @@ class EsignSubmit extends StatelessWidget {
                       ),
                       DSTouchable(
                         onPress: () {
-                          DSDialog.show(titleText: "企业上传附件示例",
+                          DSDialog.show(
+                            titleText: "企业上传附件示例",
                             contentWidget: DSImage.asset(
                               'assets/images/e_sign/license_example.png',
                               width: 283,
@@ -770,10 +771,11 @@ class EsignSubmit extends StatelessWidget {
                           );
                         },
                         child: Padding(
-                          padding: const EdgeInsets.only(left:8, right:8),
+                          padding: const EdgeInsets.only(left: 8, right: 8),
                           child: Text(
                             "示例",
-                            style: TextStyle(color: DSColors.main_color_blue, fontSize: 14),
+                            style: TextStyle(
+                                color: DSColors.main_color_blue, fontSize: 14),
                           ),
                         ),
                       ),

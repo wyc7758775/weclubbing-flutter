@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
@@ -190,5 +191,36 @@ mixin CService {
       );
     }
     return [];
+  }
+
+  ///  获取商家上架商品分类列表
+  ///  wzj 2021/9/29 10:07
+  ///
+  ///  参数：
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
+  ///
+  Future<EventTypesEntity> getEventTypes({required String code}) async {
+    try {
+      final queryParameters = <String, dynamic>{
+        r'storeCode': code,
+        r'countEvent': '1',
+        r'excludeEmpty': '1',
+        r'statuses': '[1]',
+        r'typeCodes': "['original', 'universalRebate', 'inreward']"
+      };
+      final _result = await ApiClient().getResult<EventTypesEntity>(
+          path: LiveApiKeys.eventTypes, query: queryParameters);
+      return _result.data != null ? _result.data! : EventTypesEntity();
+    } on Exception catch (e) {
+      Logger().debug(
+        'getEventTypes',
+        error: e,
+      );
+    }
+    return EventTypesEntity();
   }
 }
