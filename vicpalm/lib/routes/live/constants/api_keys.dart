@@ -15,4 +15,7 @@ class LiveApiKeys {
 
   /// 推流地址
   static const String getPushUrl = "/im/chatroom/getPushUrl";
+
+  /// 获取直播详情
+  static const String getDetails = "/im/recording/history/page";
 }
