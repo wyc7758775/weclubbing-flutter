@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
@@ -76,6 +77,17 @@ class LivePlayController extends GetxController with CService {
     _selectMerchant(value);
   }
 
+  ///  分类
+  final _type = EventTypesEntity().obs;
+
+  ///  分类
+  EventTypesEntity get type => _type.value;
+
+  ///  分类
+  set type(EventTypesEntity value) {
+    _type(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -114,8 +126,9 @@ class LivePlayController extends GetxController with CService {
   ///
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
-    merchantList = await getMerchantClerkList(
+    final _result = await getMerchantClerkList(
         storeCode: code, userId: _userController.userId ?? "");
+    _merchantList.addAll(_result);
     // 自己的店排在最前面
     final temp = <MerchantClerk>[];
     for (var list in merchantList) {
@@ -124,11 +137,15 @@ class LivePlayController extends GetxController with CService {
           : temp.add(list);
     }
     merchantList = temp;
+
     //  选择默认的店 要有商品
     int i = 0;
     for (var list in merchantList) {
       list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
     }
+    type = await getEventTypes(
+        code: merchantList[selectMerchant].merchant?.code ?? "");
+
     print(selectMerchant);
     print(merchantList);
   }
@@ -138,9 +155,7 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 参数：
   ///
-  ///
   /// 结果：
-  ///
   ///
   void collect() async {
     var temp = MerchantInfo();
