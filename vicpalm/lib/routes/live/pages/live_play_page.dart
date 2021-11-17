@@ -363,9 +363,22 @@ class _LivePlayPageState extends State<LivePlayPage> {
                   showDialog<dynamic>(
                       context: context,
                       builder: (BuildContext context) {
-                        return Container(
-                          height: MediaQuery.of(context).size.height * 0.7,
-                          color: Colors.red,
+                        return DSTouchable(
+                          onPress: () {
+                            Navigator.pop(context);
+                          },
+                          child: Container(
+                            alignment: Alignment.bottomCenter,
+                            color: Colors.transparent,
+                            child: DSTouchable(
+                              onPress: () {},
+                              child: Container(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.6,
+                                color: Colors.red,
+                              ),
+                            ),
+                          ),
                         );
                       });
                 },

@@ -84,6 +84,7 @@ dependencies:
   video_thumbnail: ^0.4.3
   wakelock: ^0.5.2
   webview_flutter: ^2.0.4
+  web_socket_channel: ^2.1.0
   wechat_assets_picker: ^6.0.3
   wechat_camera_picker: ^2.3.0
   weclubbing_design:
@@ -133,6 +134,7 @@ flutter:
     - assets/images/home/
     - assets/images/mainhome/
     - assets/images/sign/
+    - assets/images/settlein/
     - assets/images/wallet/
     - assets/images/wallet/bankCard/
     - assets/images/wallet/bankCard/icon/

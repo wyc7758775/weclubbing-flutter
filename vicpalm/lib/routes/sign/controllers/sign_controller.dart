@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/utils/mixin.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tooltip/models/tooltip_controller.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:flutter/foundation.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -29,6 +30,9 @@ class SignController extends GetxController with SignService, SignMixinUtil {
 
   /// 微信 union id
   String _wechatUnionId = '';
+
+  /// 是否登录监听器
+  final signInNotifier = ValueNotifier<bool>(false);
 
   /// 登录数据
   SignInResponseData get signInData => _signInData.value;
@@ -109,6 +113,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
         _signInWechatEvent(res);
       }
     });
+    signInNotifier.value = isSignIn;
   }
 
   /// 初始化
@@ -350,6 +355,8 @@ class SignController extends GetxController with SignService, SignMixinUtil {
 
     // 初始化im
     Get.find<IMController>().init();
+
+    signInNotifier.value = true;
   }
 
   /// 退出登录调用，用于清理临时数据
@@ -357,8 +364,10 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     // 退出im
     Get.find<IMController>().signOutEaseMod();
 
-    // 退出登录强制重新加载所有控制器
-    Get.reloadAll(force: true);
+    // 退出登录重新加载所有控制器
+    // Get.reloadAll(); // force: true
+
+    signInNotifier.value = false;
   }
 
   /// 返回到登录页的上一页
