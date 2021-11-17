@@ -48,6 +48,29 @@ class ShareDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const shareData = {
+      ShareTypes.post: {
+        "title": "海报",
+        "icon": "assets/images/share/sharePoster@3x.png"
+      },
+      ShareTypes.wechat: {
+        "title": "微信",
+        "icon": "assets/images/share/share_chat@3x.png"
+      },
+      ShareTypes.moments: {
+        "title": "微信",
+        "icon": "assets/images/share/pengyouquan@3x.png"
+      },
+      ShareTypes.link: {
+        "title": "微信",
+        "icon": "assets/images/share/share_link@3x.png"
+      },
+      ShareTypes.team: {
+        "title": "微信",
+        "icon": "assets/images/share/share_link@3x.png"
+      },
+    };
+
     List<Widget> list = [];
     List<Widget> item = [];
     const count = 4;
