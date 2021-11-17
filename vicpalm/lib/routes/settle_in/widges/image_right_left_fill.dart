@@ -17,7 +17,7 @@ class ImageRightLeftFill extends StatelessWidget {
   const ImageRightLeftFill(
       {Key? key,
       this.imagePath,
-      this.rightText,
+      this.rightText = "",
       this.leftText,
       this.height = 50,
       this.imageSize = 20,

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dar
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/settle_in_service.dart';
+import 'package:flutter/cupertino.dart';
 
 /// 入驻控制器
 class SettleInController extends GetxController with SettleInService {
@@ -44,6 +45,52 @@ class SettleInController extends GetxController with SettleInService {
     _chooseItem.refresh();
   }
 
+  //////////////////////////////
+  ///姓名控制器
+  final nickNameController = TextEditingController();
+
+  ///姓名控制器
+  final phoneController = TextEditingController();
+
+  ///微信控制器
+  final wechatController = TextEditingController();
+
+  ///公司名控制器
+  final companyController = TextEditingController();
+
+  ///职位名控制器
+  final positionController = TextEditingController();
+
+  ///企业名称
+  final merchantName = "".obs;
+
+  ///企业短名称
+  final merchantShortName = "".obs;
+
+  ///企业分类
+  final tagList = <String>[].obs;
+
+  ///入驻烈性
+  final checkInType = "".obs;
+
+  ///推广人code
+  final promoterCode = "".obs;
+
+  ///优惠券
+  final ticketCode = "".obs;
+
+  ///
+  final incharge = "".obs;
+
+  ///
+  final inchargePhone = "".obs;
+
+  ///增值服务
+  final services = <FeePayInfoServices>[].obs;
+
+  ///头像
+  final headImg = "".obs;
+
   ///  初始化
   @override
   void onInit() {
@@ -63,13 +110,13 @@ class SettleInController extends GetxController with SettleInService {
   }
 
   ///获取资费,把页面传值传进来
-  void getFeeInfo(String promoterCode, String ticketCode,
-      List<FeePayInfoServices> services) async {
+  void getFeeInfo(String? promoterCode, String? ticketCode,
+      List<FeePayInfoServices>? services) async {
     final merchantType = chooseItem.merchantType ?? "";
-    final pCode = promoterCode; // ?? "";
-    final tCode = ticketCode; // ?? "";
-
-    final result = getFeePayInfo(merchantType, pCode, tCode, services);
+    final pCode = promoterCode ?? "";
+    final tCode = ticketCode ?? "";
+    final service = services ?? <FeePayInfoServices>[];
+    final result = getFeePayInfo(merchantType, pCode, tCode, service);
     _feedPayInfo(await result);
   }
 
