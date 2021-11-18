@@ -131,6 +131,7 @@ class LivePlayController extends GetxController with CService {
     _merchantList.addAll(_result);
     // 自己的店排在最前面
     final temp = <MerchantClerk>[];
+
     for (var list in merchantList) {
       (_userController.userId == list.merchant?.userId)
           ? temp.insert(0, list)

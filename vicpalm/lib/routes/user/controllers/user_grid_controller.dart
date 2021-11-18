@@ -110,7 +110,7 @@ class UserGripController {
       case '待支付':
       case '待核销':
       case '待发货':
-      case '待收获':
+      case '待收货':
         Get.toNamed<dynamic>(OrderPageKeys.orderList, arguments: {
           'index': getOrderListIndex(e.toString()),
           'orderType': OrderBelongToType.user
@@ -176,7 +176,7 @@ class UserGripController {
       '待支付': 1,
       '待核销': 2,
       '待发货': 3,
-      '待收获': 4,
+      '待收货': 4,
       '售后': 5,
     };
 
@@ -359,7 +359,7 @@ class UserGripController {
         },
       ),
       DSGridItem(
-        text: "待收获",
+        text: "待收货",
         iconWidget: DSImage.asset(
             'assets/images/user/user_tab_page/icon_daishouhuo.png',
             width: Get.context!.wbSize.s24,

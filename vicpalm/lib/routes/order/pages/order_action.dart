@@ -56,7 +56,7 @@ class OrderAction extends StatelessWidget {
   final bool? isShowAfterAfter;
 
   /// 当前按钮
-  List<dynamic>? _options;
+  List<Widget>? _options;
 
   /// 获取当前的操作
   List<Widget> getOptions<T>() {

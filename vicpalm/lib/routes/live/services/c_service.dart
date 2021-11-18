@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -160,6 +161,28 @@ mixin CService {
       );
     }
     return result;
+  }
+
+  /// 获取直播详情数据
+  Future<LiveDetailEntity> getDetails(
+      {required String chatroomId,
+      required String index,
+      required String limit}) async {
+    try {
+      final _result = await ApiClient().getResult<LiveDetailEntity>(
+          path: LiveApiKeys.getDetails,
+          query: <String, String>{
+            "chatroomId": chatroomId,
+            "index": index,
+            "limit": limit,
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getChatroomInfo", error: e);
+    }
+    return LiveDetailEntity();
   }
 
   /// 关联企业名片列表
