@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -72,12 +71,25 @@ class WBStorageController extends GetxController {
 
   /// 连接 socket
   Future<void> connectSocket() async {
-    if (_socket == null) {
+    if (_socket == null && _signController.isSignIn) {
       debugPrint('connect socket');
-      _socket = socket_io.io('http://test.vicpalm.com:9090');
-      register();
+      _socket = socket_io.io(
+          'http://test.vicpalm.com:9090',
+          socket_io.OptionBuilder()
+              .setTransports(['websocket'])
+              .disableAutoConnect()
+              // .setPath("/realtime")
+              // .setAuth({'token': "$token"})
+              // .setExtraHeaders({
+              //   'authentication': token,
+              //   'Connection': 'upgrade',
+              //   'Upgrade': 'websocket'
+              // })
+              .build());
+      _socket!.open();
       _socket!.onopen((dynamic _) {
         debugPrint('socket open');
+        register();
       });
       _socket!.onConnect((dynamic _) {
         debugPrint('socket connect');
@@ -149,8 +161,8 @@ class WBStorageController extends GetxController {
         "platform": Platform.operatingSystem.toLowerCase(),
         "userId": _signController.userId
       };
+      debugPrint('socket register: $_data');
       try {
-        debugPrint('socket register: $_data');
         final _json = json.encode(_data);
         final _hex = helper.UtilHelper.stringToBytes(_json);
         _socket!.emit(
