@@ -137,11 +137,12 @@ class OrderAfterController extends GetxController with OrderMakeService {
 
   /// 保存上传oss的回调url
   void saveImagesByOss(List<FileInfo>? value) {
-    if (value != null && value.isNotEmpty) {
-      for (var element in value) {
-        if (element.url != null && element.url != '') {
-          uploadAlbumUrlList.add(element.url ?? '');
-        }
+    if (value == null || value.isEmpty) return;
+    for (var element in value) {
+      if (element.url != null &&
+          element.url != '' &&
+          !uploadAlbumUrlList.contains(element.url)) {
+        uploadAlbumUrlList.add(element.url ?? '');
       }
     }
   }
@@ -157,10 +158,9 @@ class OrderAfterController extends GetxController with OrderMakeService {
       tipString = '请选择退货的理由';
       isPass = false;
     }
-    if (isPass != false) {
+    if (isPass == false) {
       DSToast.show(text: tipString);
     }
-    DSToast.show(text: tipString);
     return isPass;
   }
 

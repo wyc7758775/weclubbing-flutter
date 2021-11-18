@@ -65,11 +65,17 @@ class OrderDetailAfter extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.local_shipping_outlined,
-                color: DSColors.primaryColor,
-                size: 20,
-              ),
+              Obx(() => _orderDetailAfter.title == '退货退款'
+                  ? DSImage.asset(
+                      'assets/images/order/backGood.png',
+                      height: 20,
+                      fit: BoxFit.cover,
+                    )
+                  : DSImage.asset(
+                      'assets/images/order/backMoney.png',
+                      height: 20,
+                      fit: BoxFit.cover,
+                    )),
               const SizedBox(width: 8),
               Obx(() => Text(
                     _orderDetailAfter.title,
