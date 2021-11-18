@@ -226,14 +226,16 @@ mixin CService {
   ///
   /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
   ///
-  Future<EventTypesEntity> getEventTypes({required String code}) async {
+  Future<EventTypesEntity> getEventTypes(
+      {required String code, String? typeCode}) async {
     try {
       final queryParameters = <String, dynamic>{
-        r'storeCode': code,
-        r'countEvent': '1',
-        r'excludeEmpty': '1',
-        r'statuses': '[1]',
-        r'typeCodes': "['original', 'universalRebate', 'inreward']"
+        'storeCode': code,
+        'countEvent': '0',
+        'excludeEmpty': '1',
+        'statuses': '[1]',
+        "productStatuses": "[1]",
+        'typeCodes': typeCode
       };
       final _result = await ApiClient().getResult<EventTypesEntity>(
           path: LiveApiKeys.eventTypes, query: queryParameters);

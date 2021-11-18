@@ -1,12 +1,20 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:tx_lite_av_sdk/tx_lite_av_sdk.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+// json
+import 'dart:convert';
 
 import 'live_start_controller.dart';
 
 /// 控制器
-class LivePushController extends GetxController {
+class LivePushController extends GetxController with LiveService {
   /// 初始化
   LivePushController();
 
@@ -24,6 +32,10 @@ class LivePushController extends GetxController {
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
+
+    final _companyResult = await getCompanyGoodsTypeList(
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    print(_companyResult);
   }
 
   /// 视图 id
@@ -39,6 +51,9 @@ class LivePushController extends GetxController {
   final pushListener = TxLiteAvSdkListener();
 
   final _controller = Get.find<LiveStartController>();
+
+  /// 用户信息控制器
+  final _userController = Get.find<UserController>();
 
   /// 是否已经开始推流
   final _isStartPush = false.obs;
@@ -129,5 +144,56 @@ class LivePushController extends GetxController {
       return;
     }
     pushController.resumePush();
+  }
+
+  /// 请求预播列表
+  Future<DSListRequestNetworkResult<LivePushPrepareEntity>>
+      getRequestRecordingPrecast(
+    int _pageIndex,
+  ) async {
+    final result = await getRecordingPrecast(
+      _pageIndex,
+      20,
+      _controller.chatroomData.id ?? '',
+    );
+    final _arr = <LivePushPrepareEntity>[];
+    if (result != null && result['list'] != null) {
+      for (final e in (result['list'] ?? <dynamic>[]) as List) {
+        _arr.add(LivePushPrepareEntity().fromJson(e as Map<String, dynamic>));
+      }
+    }
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: _arr.isEmpty,
+        data: _arr,
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
+  }
+
+  Future<DSListRequestNetworkResult<LivePushProductsList>>
+      getRequestInrewardPage(
+    int _pageIndex,
+  ) async {
+    final result = await getInrewardPage(
+      pageIndex: _pageIndex,
+      pageLimit: 20,
+      storeCode: _userController.userInfo.merchantCode ?? '',
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 }

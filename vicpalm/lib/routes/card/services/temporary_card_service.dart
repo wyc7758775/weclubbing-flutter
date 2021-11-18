@@ -142,7 +142,8 @@ mixin TemporaryCardService {
   /// * [wx] 类型: [String], 选填, 微信
   ///
   /// * [loading] 类型: [bool], 选填, 是否显示loading
-  Future<void> addTemporaryClerk({
+  Future<ApiClientResult<GetTemporaryClerkResponseDataList>?>
+      addTemporaryClerk({
     required String operatorUserId,
     required String operatorClerkMerchantCode,
     String type = "shooting",
@@ -157,7 +158,8 @@ mixin TemporaryCardService {
     bool? loading,
   }) async {
     try {
-      final _result = await ApiClient().postResult<Map>(
+      final _result =
+          await ApiClient().postResult<GetTemporaryClerkResponseDataList>(
         path: AddressBookApi.addTemporaryClerkUrl,
         showLoading: loading ?? false,
         query: <String, dynamic>{
@@ -175,9 +177,11 @@ mixin TemporaryCardService {
         },
       );
 
-      if (_result.isDataValid) {
-        // return _result.data!;
-      }
+      return _result;
+
+      // if (_result.isDataValid) {
+      //   // return _result.data!;
+      // }
     } catch (error, stackTrace) {
       Logger().debug(
         'addTemporaryClerk',

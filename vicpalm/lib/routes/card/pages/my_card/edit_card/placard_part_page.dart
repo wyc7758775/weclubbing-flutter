@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_part_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/basic_input_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -150,24 +152,13 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           TitleView(text: "私人定制"),
-          Obx(() => DSFieldTheme(
-                data: DSFieldThemeData(
-                  // areaColor: Colors.orangeAccent,
-                  // areaPadding: 0,
-                  paddingHorizontal: 0,
-                  // paddingVertical: 0,
-                ),
-                child: DSField(
-                  hint: "请输入个性签名...",
-                  type: DSFieldType.area,
-                  maxLength: 40,
-                  showMax: true,
-                  value: _editCardController.blessing,
-                  change: (value) {
-                    _editCardController.blessing = value;
-                  },
-                ),
-              )),
+          BasicInputPage(
+            hintText: "请输入个性签名...",
+            controller: _editCardController.blessingInput,
+          ),
+          SizedBox(
+            height: DSCommonStyles.spacingSm,
+          ),
         ],
       ),
     );

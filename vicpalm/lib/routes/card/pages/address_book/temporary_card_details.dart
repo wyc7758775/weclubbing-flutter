@@ -32,6 +32,20 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
   /// 控制器
   final _detailsController = Get.find<TemporaryCardDetailsController>();
 
+  /// 路由参数
+  final info = (Get.arguments as Map<String, dynamic>).obs;
+
+  @override
+  void initState() {
+    super.initState();
+    if (info.isNotEmpty) {
+      if (info["item"] != null) {
+        _detailsController.detailsInfo =
+            info["item"] as GetTemporaryClerkResponseDataList;
+      }
+    }
+  }
+
   /// item
   Widget itemView() {
     final headImg = _detailsController.detailsInfo.headimg ?? "";
@@ -213,21 +227,7 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
           btnItemView(
             img: "assets/images/card/tempCard/iconShare.png",
             title: "分享名片",
-            onTap: () {
-              Get.toNamed<dynamic>(
-                CardPageKeys.editTemporaryCard,
-                arguments: {
-                  // "item": _detailsController.detailsInfo,
-                  "type": "add",
-                },
-              )!
-                  .then((dynamic value) {
-                if (value != null) {
-                  _detailsController.detailsInfo =
-                      value as GetTemporaryClerkResponseDataList;
-                }
-              });
-            },
+            onTap: () {},
           ),
         ],
       ),
