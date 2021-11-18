@@ -50,9 +50,7 @@ class UserInfoPage extends GetView<dynamic>
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-      body:
-
-          GestureDetector(
+      body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus!.unfocus();
         },

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
@@ -45,13 +46,12 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
       backgroundColor: DSColors.white,
       body: DSLoader(
         request: () async {
-          // if (type == "1") {
-          //   final info = await controller.getCustomerOrderInfo(
-          //       orderCode: orderCode ?? "");
-          //
-          //   orderInfo(info);
-          // }
+          if (type == "1") {
+            final info = await controller.getCustomerOrderInfo(
+                orderCode: orderCode ?? "");
 
+            orderInfo(info);
+          }
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
@@ -84,6 +84,18 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
             money = "￥${Get.parameters["goodsPrice"] ?? ""}";
             createTime = "创建日期：${Get.parameters["createTime"] ?? ""}";
             image = Get.parameters["goodsImage"] ?? "";
+            // if (!image.startsWith("http")) {
+            //   image = Commons.getGoodsPoster(image);
+            // }
+
+            if (image.contains("illustration")) {
+              image = Commons.getGoodsPoster(image);
+            } else if (image.startsWith("/")) {
+              final count = Env().data.apiBaseUrl.lastIndexOf("/");
+              final url = Env().data.apiBaseUrl.substring(0, count);
+
+              image = url + image;
+            }
           }
 
           return Column(
@@ -114,8 +126,11 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
-                            child: Image.network(image,
-                                width: 80, height: 80, fit: BoxFit.cover),
+                            child: image.startsWith("http")
+                                ? Image.network(image,
+                                    width: 80, height: 80, fit: BoxFit.cover)
+                                : Image.asset(image,
+                                    width: 80, height: 80, fit: BoxFit.cover),
                           ),
                           const SizedBox(width: 12),
                           Expanded(

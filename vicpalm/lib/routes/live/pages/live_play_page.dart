@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -123,13 +124,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-              GestureDetector(
-                onVerticalDragStart: (v) => print('onVerticalDragStart'),
-                onVerticalDragDown: (v) => print('onVerticalDragDown'),
-                onVerticalDragUpdate: (v) => print('onVerticalDragUpdate'),
-                onVerticalDragCancel: () => print('onVerticalDragCancel'),
-                onVerticalDragEnd: (v) => print('onVerticalDragEnd'),
-              ),
+
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -372,10 +367,13 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             color: Colors.transparent,
                             child: DSTouchable(
                               onPress: () {},
-                              child: Container(
+                              child: SizedBox(
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                color: Colors.red,
+                                child: Obx(() => LiveProductsView(
+                                      merchantList: controller.merchantList,
+                                      type: controller.type,
+                                    )),
                               ),
                             ),
                           ),

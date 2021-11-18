@@ -637,28 +637,56 @@ class OrderController extends GetxController with OrderMakeService {
         ));
   }
 
+  /// 串码
+  String trackingNumber = '';
+
   /// 商家 输入串码
   void inputCode(OrderInfoEntity order) {
     DSDialog.show(
-      titleText: '输入串码',
-      cancelText: null,
-      contentWidget: Material(
-        child: TextField(
-          maxLines: 3,
-          minLines: 1,
-          decoration: InputDecoration(
-              // isDense: true,
-              border: InputBorder.none,
-              hintText: OrderString.victualCode,
-              hintStyle: TextStyle(
-                  color: DSColors.color_CC, fontSize: CustomTheme.fontSize14),
-              contentPadding: EdgeInsets.zero),
-          onChanged: (String text) {
-            // print('获取当前输入的内容：$text');
-          },
+        titleText: '输入串码',
+        cancelText: null,
+        contentWidget: Material(
+          child: SizedBox(
+            width: 200,
+            height: 50,
+            child: TextField(
+              // maxLines: 3,
+              // minLines: 1,
+              decoration: InputDecoration(
+                  // isDense: true,
+                  border: InputBorder.none,
+                  hintText: OrderString.victualCode,
+                  hintStyle: TextStyle(
+                      color: DSColors.color_CC,
+                      fontSize: CustomTheme.fontSize14),
+                  contentPadding: EdgeInsets.zero),
+              onChanged: (String text) {
+                print('获取当前输入的内容：$text');
+                trackingNumber = text;
+              },
+            ),
+          ),
         ),
-      ),
-    );
+        onConfirm: () async {
+          final loadingFn = DSToast.show(type: DSToastType.loading);
+          try {
+            await submitTrackingNumber(
+                orderCode: order.items?.first.code ?? '',
+                trackingNumber: trackingNumber);
+            DSToast.show(text: '确认收货成功');
+          } catch (error, stackTrace) {
+            DSToast.show(text: '出现异常');
+            Logger().debug(
+              'signOrder',
+              error: error,
+              stackTrace: stackTrace,
+            );
+          } finally {
+            await loadingFn();
+            _currentListController.value.refresh();
+            refresh();
+          }
+        });
   }
 
   /// 收益的交易详情获取订单数据

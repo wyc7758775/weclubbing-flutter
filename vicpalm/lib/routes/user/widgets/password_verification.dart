@@ -21,7 +21,8 @@ typedef CodeClick = bool Function();
 /// 输入框
 class PasswordVerification extends StatefulWidget {
   ///
-  PasswordVerification({
+  const PasswordVerification({
+    Key? key,
     this.value,
     this.codeClick,
     this.change,
@@ -29,7 +30,7 @@ class PasswordVerification extends StatefulWidget {
     this.isBorder,
     this.showPassword,
     this.maxLength = 6,
-  });
+  }) : super(key: key);
 
   /// 密码/验证码长度
   final int? maxLength;
