@@ -374,12 +374,18 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             color: Colors.transparent,
                             child: DSTouchable(
                               onPress: () {},
-                              child: SizedBox(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(12),
+                                        topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
                                 child: Obx(() => LiveProductsView(
                                       merchantList: controller.merchantList,
                                       type: controller.type,
+                                      index: controller.selectMerchant,
                                     )),
                               ),
                             ),
@@ -387,11 +393,8 @@ class _LivePlayPageState extends State<LivePlayPage> {
                         );
                       });
                 },
-                child: DSImage.asset(
-                  "assets/images/im/icon_goods.png",
-                  width: 38,
-                  height: 38,
-                ),
+                child: DSImage.asset("assets/images/im/icon_goods.png",
+                    width: 38, height: 38),
               ),
               Container(
                 width: 129,
