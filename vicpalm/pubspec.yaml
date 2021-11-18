@@ -55,7 +55,7 @@ dependencies:
     path: ../deps/im_flutter_sdk
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
-  keframe: ^2.0.1
+  keframe: ^2.0.3
   logger: ^1.0.0
   meta: ^1.2.4
   modal_bottom_sheet: ^2.0.0
@@ -74,6 +74,7 @@ dependencies:
   sentry_flutter: ^5.0.0
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  socket_io_client: ^1.0.1
   tx_lite_av_sdk:
     path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3

@@ -365,7 +365,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     Get.find<IMController>().signOutEaseMod();
 
     // 退出登录重新加载所有控制器
-    // Get.reloadAll(); // force: true
+    Get.reloadAll(); // force: true
 
     signInNotifier.value = false;
   }
