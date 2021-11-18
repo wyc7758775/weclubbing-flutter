@@ -40,7 +40,8 @@ class LiveDetailPage extends StatelessWidget {
           Container(
             //color: Colors.black.withOpacity(0.5),
             color: const Color.fromRGBO(50, 107, 204, 1),
-            height: 160,
+            width: size.width,
+            height: size.height * 208 / 812,
             child: SafeArea(
               top: true,
               child: Column(
@@ -71,7 +72,7 @@ class LiveDetailPage extends StatelessWidget {
                         width: 250,
                         child: Center(
                             child: Text(
-                          "ss",
+                          "直播详情",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 20,
@@ -87,12 +88,12 @@ class LiveDetailPage extends StatelessWidget {
           ),
           Container(),
           Positioned(
-            top: 100,
+            top: 131,
             child: HeaderShow(size, parameters),
           ),
           Positioned(
             top: 230,
-            child: LiveList(size),
+            child: Container(),
           ),
         ],
       ),
@@ -190,12 +191,12 @@ Widget LiveList(Size size) {
 
 Widget HeaderShow(Size size, Map<String, String?> parameters) {
   return Container(
-    margin: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+    margin: const EdgeInsets.fromLTRB(12, 0, 12, 0),
     decoration: const BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(8.0)),
         color: Colors.white),
-    height: 115,
-    width: size.width - 40,
+    height: size.height * 151 / 812,
+    width: size.width * 351 / 375,
     child: Column(
       children: [
         Container(
@@ -207,6 +208,7 @@ Widget HeaderShow(Size size, Map<String, String?> parameters) {
                 width: 45,
                 height: 45,
                 color: Colors.amberAccent,
+                child: Image.network("${parameters["bgUrl"]}"),
               ),
               Column(
                 children: [
@@ -222,27 +224,19 @@ Widget HeaderShow(Size size, Map<String, String?> parameters) {
                               child: DSText(
                                 overflow: TextOverflow.ellipsis,
                                 softWrap: true,
-                                data: parameters["type"],
+                                data: parameters["name"],
                                 style: TextStyle(fontSize: 16),
                               ),
                             ),
-                            Container(
-                              margin: const EdgeInsets.fromLTRB(3, 0, 0, 0),
-                              decoration: const BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(4.0)),
-                                  color: Color.fromRGBO(245, 207, 93, 1)),
-                              //height: 14,
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(3, 0, 3, 0),
-                                child: Text(
-                                  "智控",
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.black,
-                                  ),
-                                ),
+                            ClipRRect(
+                              borderRadius: BorderRadius.only(
+                                  topRight: Radius.circular(8),
+                                  bottomLeft: Radius.circular(8)),
+                              child: Container(
+                                height: 14,
+                                width: 40,
+                                child: Image.network(
+                                    "https://oss.vicpalm.com/static/weclubbing/checkin/img/${parameters["merchantType"]}/icon.png"),
                               ),
                             ),
                           ],
@@ -256,7 +250,7 @@ Widget HeaderShow(Size size, Map<String, String?> parameters) {
                     child: Row(
                       children: [
                         DSText(
-                          data: "手机数码",
+                          data: parameters["type"],
                           style: TextStyle(color: Colors.black26),
                         )
                       ],
@@ -266,11 +260,6 @@ Widget HeaderShow(Size size, Map<String, String?> parameters) {
               )
             ],
           ),
-        ),
-        Container(
-          height: 1,
-          color: Colors.black12,
-          margin: EdgeInsets.only(right: 10, left: 10, top: 10),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
