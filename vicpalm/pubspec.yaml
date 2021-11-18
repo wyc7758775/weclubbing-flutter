@@ -152,6 +152,7 @@ flutter:
     - assets/images/membercard/
     - assets/images/live/
     - assets/images/share/
+    - assets/images/order/
   fonts:
     - family: Iconfont
       fonts:

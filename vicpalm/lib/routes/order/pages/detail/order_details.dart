@@ -82,12 +82,12 @@ class OrderDetails extends GetView<dynamic> {
         await _orderController.getOrderInfo(_props.code);
         return const DSLoaderEvent.done();
       }, builder: (BuildContext context) {
-        return _buildContainer();
+        return _buildContainer(context);
       }),
     );
   }
 
-  Widget _buildContainer() {
+  Widget _buildContainer(BuildContext context) {
     return SafeArea(
         child: Obx(
       () => Column(
@@ -97,34 +97,40 @@ class OrderDetails extends GetView<dynamic> {
               // onRefresh: _refresh,
               onRefresh: _orderController.refresh,
               child: SingleChildScrollView(
-                child: Column(
+                child: Stack(
                   children: [
-                    getOrderState(),
-                    OrderDetailUserInfo(
-                      orderDetailEntity: _orderController.orderInfoEntity,
-                      orderBelongTo: _props.orderBelongType,
-                    ), // 用户信息
-                    OrderDetailAddress(
-                      orderDetailEntity: _orderController.orderInfoEntity,
-                      orderBelongTo: _props.orderBelongType,
-                    ), // 地址 - 核销地址 / 用户地址
-                    OrderDetailExpress(
-                        orderDetailEntity: _orderController.orderInfoEntity),
-                    _buildCouponCode(), // 消费券码
-                    _buildVirtualCode(), // 虚拟串号
-                    _buildOrderUser(),
-                    OrderDetailAfterAddress(),
-                    _buildAfter(),
-                    OrderDetailProduct(
-                      orderDetailEntity: _orderController.orderInfoEntity,
-                      orderBelongTo: _props.orderBelongType,
-                    ), // 商品信息
-                    OrderDetailMemo(
-                        orderDetailEntity:
-                            _orderController.orderInfoEntity), // 备注
-                    OrderDetailOrderMessage(
-                        orderDetailEntity:
-                            _orderController.orderInfoEntity) // 订单信息
+                    getOrderState(context),
+                    Column(
+                      children: [
+                        const SizedBox(height: 100),
+                        OrderDetailUserInfo(
+                          orderDetailEntity: _orderController.orderInfoEntity,
+                          orderBelongTo: _props.orderBelongType,
+                        ), // 用户信息
+                        OrderDetailAddress(
+                          orderDetailEntity: _orderController.orderInfoEntity,
+                          orderBelongTo: _props.orderBelongType,
+                        ), // 地址 - 核销地址 / 用户地址
+                        OrderDetailExpress(
+                            orderDetailEntity:
+                                _orderController.orderInfoEntity),
+                        _buildCouponCode(), // 消费券码
+                        _buildVirtualCode(), // 虚拟串号
+                        _buildOrderUser(),
+                        OrderDetailAfterAddress(),
+                        _buildAfter(),
+                        OrderDetailProduct(
+                          orderDetailEntity: _orderController.orderInfoEntity,
+                          orderBelongTo: _props.orderBelongType,
+                        ), // 商品信息
+                        OrderDetailMemo(
+                            orderDetailEntity:
+                                _orderController.orderInfoEntity), // 备注
+                        OrderDetailOrderMessage(
+                            orderDetailEntity:
+                                _orderController.orderInfoEntity) // 订单信息
+                      ],
+                    )
                   ],
                 ),
               ),
@@ -338,7 +344,7 @@ class OrderDetails extends GetView<dynamic> {
   }
 
   /// 订单状态
-  Widget getOrderState() {
+  Widget getOrderState(BuildContext context) {
     var order = _orderController.orderInfoEntity;
     if (order.items!.isEmpty) {
       return const SizedBox();
@@ -363,39 +369,43 @@ class OrderDetails extends GetView<dynamic> {
     final String tagText = orderStatusText['tagText'].toString();
     final String replenishText = orderStatusText['replenishText'].toString();
 
-    return Container(
-      height: 100,
-      padding: const EdgeInsets.only(left: 30),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            DSColors.primaryColor,
-            DSColors.primaryColor,
-          ],
+    return Stack(
+      children: [
+        DSImage.asset(
+          'assets/images/order/statusBg.png',
+          height: 120,
+          width: MediaQuery.of(context).size.width,
+          fit: BoxFit.cover,
         ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Row(
+        Container(
+          height: 120,
+          padding: const EdgeInsets.only(left: 30),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              DSText(
-                data: tagText,
-                style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: DSColors.white),
-              )
+              Row(
+                children: [
+                  DSText(
+                    data: tagText,
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: DSColors.white),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: DSCommonStyles.spacingXs,
+              ),
+              Row(
+                children: [
+                  _buildReplenishText(replenishText, order.endPayTime!)
+                ],
+              ),
             ],
           ),
-          SizedBox(
-            height: DSCommonStyles.spacingXs,
-          ),
-          Row(
-            children: [_buildReplenishText(replenishText, order.endPayTime!)],
-          ),
-        ],
-      ),
+        )
+      ],
     );
   }
 

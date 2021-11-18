@@ -409,10 +409,10 @@ class OrderItemController extends GetxController {
           .toString();
     } else {
       // 自卖
-      if (orderType == 'customer') {
+      if (orderType == OrderBelongToType.user) {
         final String tempTime = Util.getEndTimeText(dueTime!);
         replenishText = '自动核销截止倒计时：$tempTime';
-      } else if (orderType == 'merchant') {
+      } else if (orderType == OrderBelongToType.business) {
         replenishText = '买家还未到店进行核销，请尽快联系买家到店进行核销！';
       }
     }
@@ -736,7 +736,7 @@ class OrderItemController extends GetxController {
   /// status2: virtualProduce
   List<OrderButtonInUser> userButtonsByStatus2InVirtualProduct() {
     List<OrderButtonInUser> tempList = [];
-    if (conditionMap.returnAble == 1 && conditionMap.damagePrice != null) {
+    if (conditionMap.returnAble == 1) {
       tempList.add(OrderButtonInUser.damage);
     } else if (conditionMap.returnAble == 0) {
       tempList.add(OrderButtonInUser.payment);
