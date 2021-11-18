@@ -396,4 +396,12 @@ class _GoodsHeaderState extends State<GoodsHeader> {
       );
     });
   }
+
+  @override
+  void dispose() {
+    if (_controller != null) {
+      _controller!.dispose();
+    }
+    super.dispose();
+  }
 }

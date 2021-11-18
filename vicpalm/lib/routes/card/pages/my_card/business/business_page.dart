@@ -4,8 +4,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/temporary_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +57,9 @@ class _BusinessPageState extends State<BusinessPage> {
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
+  /// 控制器
+  final _detailsController = Get.put(TemporaryCardDetailsController());
+
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
@@ -89,7 +94,26 @@ class _BusinessPageState extends State<BusinessPage> {
               DSPopoverAction(
                 icon: Icons.qr_code,
                 text: '二维码',
-                onPress: () {},
+                onPress: () {
+                  Get.toNamed<dynamic>(
+                    CardPageKeys.editTemporaryCard,
+                    arguments: {
+                      // "item": _detailsController.detailsInfo,
+                      "type": "add",
+                    },
+                  )!
+                      .then((dynamic value) {
+                    if (value != null) {
+                      final item = value as GetTemporaryClerkResponseDataList;
+                      Get.toNamed<dynamic>(
+                        CardPageKeys.temporaryCardDetails,
+                        arguments: {
+                          "item": item,
+                        },
+                      );
+                    }
+                  });
+                },
               ),
               DSPopoverAction(
                 icon: Icons.star_border,

@@ -33,7 +33,7 @@ class CardHomeTabPage extends StatefulWidget {
 }
 
 class _CardHomeTabPageState extends State<CardHomeTabPage>
-    with AutomaticKeepAliveClientMixin {
+    with AutomaticKeepAliveClientMixin, SingleTickerProviderStateMixin {
   @override
   bool get wantKeepAlive => true;
 
@@ -43,7 +43,17 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
   /// 名片控制器
   final _homeTabController = Get.put(HomeTabController());
 
-  late TabController _tabController;
+  /// 切换控制器
+  TabController? _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+    )..addListener(() {});
+  }
 
   final List<Tab> _appBarList = <Tab>[
     const Tab(
@@ -75,12 +85,12 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
               DSPopoverAction(
                 // icon: .add,
                 text: '成为合伙人',
-                onPress: () => _homeTabController.jumpApplyCard(),
+                onPress: _homeTabController.jumpPartner,
               ),
               DSPopoverAction(
                 // icon: Icons.add,
-                text: '申请名片',
-                onPress: () => _homeTabController.jumpApplyCard(),
+                text: '关联企业',
+                onPress: _homeTabController.jumpAssociate,
               ),
               DSPopoverAction(
                 // icon: Icons.qr_code_scanner,
@@ -142,6 +152,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                       // color: Colors.red,
                       child: TabBar(
                         tabs: _appBarList,
+                        controller: _tabController,
                         isScrollable: true,
                         labelColor: DSColors.color_5ABDFF,
                         indicatorColor: DSColors.color_5ABDFF,
@@ -157,7 +168,9 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                     child: Row(
                       children: [
                         GestureDetector(
-                          onTap: () => _homeTabController.jumpSearch(),
+                          onTap: () => _homeTabController.jumpCardSearch(
+                            index: _tabController?.index ?? 0,
+                          ),
                           child: Icon(
                             Icons.search,
                             color: DSColors.black,
@@ -176,12 +189,18 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
           ),
         ),
         body: TabBarView(
-          children: [
+          controller: _tabController,
+          children: const [
             MyCartPage(),
             AddressBookPage(),
           ],
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 }

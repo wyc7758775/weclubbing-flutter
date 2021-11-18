@@ -17,15 +17,37 @@ class OtherCardDetailsController extends GetxController with CardService {
   /// 路由参数
   final info = (Get.arguments as Map<String, dynamic>).obs;
 
-  /// 其他名片详情
-  final _otherCardDetails = CardDetailsResponseEntity().obs;
+  // /// 其他名片详情
+  // final _otherCardDetails = CardDetailsResponseEntity().obs;
+  //
+  // /// 外界获取其他名片详情
+  // CardDetailsResponseEntity get otherCardDetails => _otherCardDetails.value;
+  //
+  // /// 外界设置其他名片详情
+  // set otherCardDetails(CardDetailsResponseEntity value) {
+  //   _otherCardDetails(value);
+  // }
 
-  /// 外界获取其他名片详情
-  CardDetailsResponseEntity get otherCardDetails => _otherCardDetails.value;
+  /// 名片详情
+  final _cardDetails = CardInfoResponseData().obs;
 
-  /// 外界设置其他名片详情
-  set otherCardDetails(CardDetailsResponseEntity value) {
-    _otherCardDetails(value);
+  /// 获取名片详情
+  CardInfoResponseData get cardDetails => _cardDetails.value;
+
+  /// 设置名片详情
+  set cardDetails(CardInfoResponseData value) {
+    _cardDetails(value);
+  }
+
+  /// 获取前10名浏览数据
+  final _browseRecord = <GetBrowseByClerkIdResponseData>[].obs;
+
+  /// 获取获取前10名浏览数据
+  List<GetBrowseByClerkIdResponseData> get browseRecord => _browseRecord;
+
+  /// 设置获取前10名浏览数据
+  set browseRecord(List<GetBrowseByClerkIdResponseData> value) {
+    _browseRecord(value);
   }
 
   /// 是否显示我的名片
@@ -63,35 +85,61 @@ class OtherCardDetailsController extends GetxController with CardService {
   }
 
   /// 获取名片详情
-  Future<CardDetailsResponseEntity?> getCardDetails() async {
+  Future<CardInfoResponseData?> getCardDetails() async {
     if (info["params"].id == null) {
       return null;
     }
 
-    try {
-      final result = await getOtherCardInfo(id: info["params"].id.toString());
-
-      if (info["params"].merchantCode != null) {
-        /// 临时注释
-        // await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
-        //   storeCode: info["params"].merchantCode.toString(),
-        // );
-        Get.put(ShoppingPanelController()).getCardMallGoodsLists(
-          storeCode: info["params"].merchantCode.toString(),
-        );
+    getCardInfo(
+      id: info["params"].id.toString(),
+    ).then((value) {
+      if (value != null) {
+        _cardDetails(value);
+        return value;
       }
+    });
 
-      if (result != null) {
-        _otherCardDetails(result);
-        return result;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardDetails',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    // try {
+    //   final result = await getOtherCardInfo(id: info["params"].id.toString());
+    //
+    //   if (info["params"].merchantCode != null) {
+    //     /// 临时注释
+    //     // await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
+    //     //   storeCode: info["params"].merchantCode.toString(),
+    //     // );
+    //     Get.put(ShoppingPanelController()).getCardMallGoodsLists(
+    //       storeCode: info["params"].merchantCode.toString(),
+    //     );
+    //   }
+    //
+    //   if (result != null) {
+    //     _otherCardDetails(result);
+    //     return result;
+    //   }
+    // } catch (error, stackTrace) {
+    //   Logger().debug(
+    //     'getCardDetails',
+    //     error: error,
+    //     stackTrace: stackTrace,
+    //   );
+    // }
+  }
+
+  /// 获取前十名浏览人数
+  Future<List<GetBrowseByClerkIdResponseData>?> getBrowseByClerkIds() async {
+    if (info["params"].id == null) {
+      return null;
     }
+
+    getBrowseByClerkId(
+      id: info["params"].id.toString(),
+      loading: false,
+    ).then((value) {
+      if (value != null) {
+        _browseRecord(value);
+        return value;
+      }
+    });
   }
 
   /// 获取名片商城商品
@@ -112,7 +160,7 @@ class OtherCardDetailsController extends GetxController with CardService {
     try {
       final result = await getCardMallGoodsList(
         storeCode: itemData.merchantCode!,
-        page: index.toString(),
+        index: index,
       );
 
       return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(

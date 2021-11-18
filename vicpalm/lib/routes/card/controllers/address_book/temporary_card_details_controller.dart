@@ -28,11 +28,5 @@ class TemporaryCardDetailsController extends GetxController {
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    if (info.isNotEmpty) {
-      if (info["item"] != null) {
-        _detailsInfo(info["item"] as GetTemporaryClerkResponseDataList);
-      }
-    }
-  }
+  Future<void> init() async {}
 }
