@@ -148,7 +148,14 @@ class _LivePlayPageState extends State<LivePlayPage> {
   Widget head() {
     return DSTouchable(
       onPress: () {
-        DSToast.show(text: "去直播详情");
+        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage, parameters: {
+          "code": controller.merchantInfo.merchant!.code.toString(),
+          "name": controller.merchantInfo.merchant!.name.toString(),
+          "type": controller.merchantInfo.merchant!.tagName.toString(),
+          "merchantType":
+              controller.merchantInfo.merchant!.merchantType.toString(),
+          "bgUrl": controller.merchantInfo.merchant!.bgUrls![0].toString(),
+        });
       },
       child: Row(
         children: [
@@ -367,12 +374,18 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             color: Colors.transparent,
                             child: DSTouchable(
                               onPress: () {},
-                              child: SizedBox(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(12),
+                                        topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
                                 child: Obx(() => LiveProductsView(
                                       merchantList: controller.merchantList,
                                       type: controller.type,
+                                      index: controller.selectMerchant,
                                     )),
                               ),
                             ),
@@ -380,11 +393,8 @@ class _LivePlayPageState extends State<LivePlayPage> {
                         );
                       });
                 },
-                child: DSImage.asset(
-                  "assets/images/im/icon_goods.png",
-                  width: 38,
-                  height: 38,
-                ),
+                child: DSImage.asset("assets/images/im/icon_goods.png",
+                    width: 38, height: 38),
               ),
               Container(
                 width: 129,

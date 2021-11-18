@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
@@ -131,6 +133,7 @@ class LivePlayController extends GetxController with CService {
     _merchantList.addAll(_result);
     // 自己的店排在最前面
     final temp = <MerchantClerk>[];
+
     for (var list in merchantList) {
       (_userController.userId == list.merchant?.userId)
           ? temp.insert(0, list)
@@ -144,10 +147,13 @@ class LivePlayController extends GetxController with CService {
       list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
     }
     type = await getEventTypes(
-        code: merchantList[selectMerchant].merchant?.code ?? "");
-
-    print(selectMerchant);
-    print(merchantList);
+        code: merchantList[selectMerchant].merchant?.code ?? "",
+        typeCode: json.encode(["inreward"]));
+    type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
+    type.typeList.add(EventTypesTypeList()
+      ..name = "其他"
+      ..code = "0");
+    print(type);
   }
 
   /// 收藏
