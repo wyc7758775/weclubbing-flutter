@@ -16,6 +16,19 @@ class LiveApiKeys {
   /// 推流地址
   static const String getPushUrl = "/im/chatroom/getPushUrl";
 
+  /// 主播端预播管理
+  static const String getRecordingPrecast = "/im/recording/precast/page";
+
+  /// 主播端修改标题与图片
+  static const String postUpdateChatroomInfo =
+      "/im/chatroom/updateChatroomInfo";
+
+  /// 商家已发布商品类型
+  static const String getEventTypeList = '/order/eventType/getEventTypes';
+
+  /// 直播间商品
+  static const String getInrewardPage = "/order/fastevent/inrewardPage";
+
   /// 获取直播详情
   static const String getDetails = "/im/recording/history/page";
 

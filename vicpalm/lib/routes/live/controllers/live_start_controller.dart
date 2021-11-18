@@ -18,6 +18,34 @@ class LiveStartController extends GetxController with LiveService {
   final _pushUrl = ''.obs;
   String get pushUrl => _pushUrl.value;
 
+  /// 直播间标题
+  final _liveText = ''.obs;
+  String get liveText => _liveText.value;
+  set liveText(String value) {
+    _liveText(value);
+  }
+
+  /// 直播间图片
+  final _liveImage = ''.obs;
+  String get liveImage => _liveImage.value;
+  set liveImage(String value) {
+    _liveImage(value);
+  }
+
+  /// 直播间被拒时的图片
+  final _auditUrl = ''.obs;
+  String get auditUrl => _auditUrl.value;
+  set auditUrl(String value) {
+    _auditUrl(value);
+  }
+
+  /// 监听标题或者图片是否改变
+  final _textOrImgChange = false.obs;
+  bool get textOrImgChange => _textOrImgChange.value;
+  set textOrImgChange(bool value) {
+    _textOrImgChange(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -27,15 +55,31 @@ class LiveStartController extends GetxController with LiveService {
 
   /// 初始化控制器
   Future<void> init() async {
+    print(_userController.userInfo.headimg);
     if (_userController.userInfo.name != null &&
         _userController.userInfo.code != null) {
       /// 创建直播间
       final roomData = await getCreateChatroom(
           _userController.userInfo.name.toString(),
-          '未设置',
+          '',
           5000,
           _userController.userInfo.merchantCode.toString());
       _chatroomData(roomData);
+
+      /// 直播间昵称
+      if (roomData != null && roomData.description != '') {
+        _liveText(roomData.description);
+      }
+
+      /// 直播间图片
+      if (roomData != null && roomData.bgUrl != '') {
+        _liveImage(roomData.bgUrl);
+      }
+
+      /// 直播间被拒绝时的图片
+      if (roomData != null && roomData.auditUrl != '') {
+        _auditUrl(roomData.auditUrl);
+      }
 
       /// 获取推流链接
       if (roomData != null && roomData.id != null) {
@@ -54,5 +98,15 @@ class LiveStartController extends GetxController with LiveService {
     String merchantCode,
   ) async {
     return postRequestCreateChatroom(name, description, maxusers, merchantCode);
+  }
+
+  void requestUpdateChatroomInfo() {
+    String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
+    final str = postUpdateChatroomInfo(
+      liveText,
+      liveBgUrl,
+      chatroomData.id.toString(),
+    );
+    print(str);
   }
 }
