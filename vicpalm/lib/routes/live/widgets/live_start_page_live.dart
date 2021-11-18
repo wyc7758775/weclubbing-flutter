@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/start_widgets/live_start_head_widgest.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -20,6 +22,8 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
 
   bool _isSecret = false;
 
+  final _controller = Get.find<LiveStartController>();
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -29,6 +33,7 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           Row(),
+          const LiveStartHeadWidgets(),
           Container(
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
             clipBehavior: Clip.hardEdge,
@@ -119,6 +124,9 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
   }
 
   void _gotoLivePush() {
+    if (_controller.textOrImgChange) {
+      _controller.requestUpdateChatroomInfo();
+    }
     Get.toNamed<void>(LivePageKeys.livePush);
   }
 }

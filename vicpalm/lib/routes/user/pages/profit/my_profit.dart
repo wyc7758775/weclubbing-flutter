@@ -2,9 +2,11 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/share/share.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -15,8 +17,15 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.myProfit, binding: ProfitBinding)
+@GetXRouteGetPage(
+  name: UserPageKeys.myProfit,
+  binding: ProfitBinding,
+  middlewares: [
+    MustSignIn,
+  ],
+)
 
 /// 我的收益
 class MyProfit extends StatefulWidget {
@@ -29,6 +38,9 @@ class MyProfit extends StatefulWidget {
 
 class _MyProfitState extends State<MyProfit> {
   final controller = Get.find<ProfitController>();
+
+  final temp = false.obs;
+  final opacity = 1.0.obs;
 
   /// 刷新
   Future<bool> refresh() async {
@@ -53,7 +65,10 @@ class _MyProfitState extends State<MyProfit> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的收益",
-      body: DSLoader(
+      body: DSLoader.withRefresher(
+        onRefresh: () async {
+          await refresh();
+        },
         request: () async {
           await refresh();
           return const DSLoaderEvent.done();
@@ -160,7 +175,7 @@ class _MyProfitState extends State<MyProfit> {
                       children: [
                         Obx(() => Text(
                               Util.getPriceInFen2yuan(controller
-                                  .settlementEntity.waiting
+                                  .settlementEntity.orderWaiting
                                   .toString()),
                               style: TextStyle(
                                 color: DSColors.white,
@@ -337,16 +352,23 @@ class _MyProfitState extends State<MyProfit> {
                       child: Obx(() {
                         return Text(
                           controller.userIdState.value.status == null
-                              ? "无状态"
+                              ? "未认证"
                               : controller.userIdState.value.status == 0
                                   ? "审核不通过"
                                   : controller.userIdState.value.status == 1
                                       ? "审核中"
                                       : controller.userIdState.value.status == 2
                                           ? "已认证"
-                                          : "无状态",
-                          style:
-                              TextStyle(color: DSColors.black9, fontSize: 10),
+                                          : "未认证",
+                          style: TextStyle(
+                              color: controller.userIdState.value.status == 0
+                                  ? DSColors.color_FF6300
+                                  : controller.userIdState.value.status == 1
+                                      ? DSColors.color_FF6300
+                                      : controller.userIdState.value.status == 2
+                                          ? DSColors.primaryColor
+                                          : DSColors.black6,
+                              fontSize: 10),
                         );
                       }),
                     ),
@@ -411,6 +433,7 @@ class _MyProfitState extends State<MyProfit> {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 1) {
+      Share.show();
       Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
     } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);

@@ -190,6 +190,7 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                   onPress: () {
                     Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrivalDetails,
                         parameters: {
+                          "type": "1",
                           "relationCode": item.relationCode ?? "",
                           "subTitle": item.memo ?? "",
                           "money":
@@ -207,67 +208,6 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                 );
               },
             ),
-      /*
-      child: Obx(() {
-        return EasyRefresh(
-          controller: easyRefreshController,
-          onRefresh: refresh,
-          onLoad: getData,
-          child: ListView.builder(
-            itemCount:
-                type == 1 ? unArrivalInfo.length : unExamineInfoList.length,
-            itemBuilder: (BuildContext context, int index) {
-              String image = "";
-              String title = "";
-              String money = "";
-              String time = "";
-              String statusString = "";
-              if (type == 1) {
-                final item = unArrivalInfo[index];
-                image = item.productUrl;
-                title = item.summary;
-                money = Util.getPriceInFen2yuan(
-                    unArrivalInfo[index].amount.toString());
-                time = DateTime.fromMillisecondsSinceEpoch(
-                        item.createdTime.toInt())
-                    .format(format: "yyyy年MM月dd日");
-                statusString = item.memo;
-              } else {
-                final item = unExamineInfoList[index];
-
-                if (item.picture.startsWith("http")) {
-                  image = item.picture.toString();
-                } else if (item.picture.contains("illustration")) {
-                  final images = Commons.getGoodsImg(item.picture);
-                  if (images.isNotEmpty) {
-                    image = images[0].toString();
-                  }
-                } else if (item.picture.startsWith("/")) {
-                  final count = Env().data.apiBaseUrl.lastIndexOf("/");
-                  final url = Env().data.apiBaseUrl.substring(0, count);
-
-                  image = url + item.picture.toString();
-                }
-                title = item.summary;
-                money = item.amountYuan;
-                time = DateTime.fromMillisecondsSinceEpoch(item.createdTime)
-                    .format(format: "yyyy年MM月dd日");
-                statusString = item.statusName;
-              }
-
-              return UnExamineUnArrivalItem(
-                image: image,
-                title: title,
-                money: money,
-                time: time,
-                statusString: statusString,
-              );
-            },
-          ),
-        );
-      }),
-
-       */
     );
   }
 }
@@ -349,13 +289,13 @@ class UnExamineUnArrivalItem extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          DSText(
-                            data: time,
+                          Text(
+                            time,
                             style:
-                                TextStyle(color: DSColors.black9, fontSize: 10),
+                                TextStyle(color: DSColors.black9, fontSize: 12),
                           ),
-                          DSText(
-                            data: statusString,
+                          Text(
+                            statusString,
                             style:
                                 TextStyle(color: DSColors.blue, fontSize: 12),
                           ),
@@ -371,7 +311,7 @@ class UnExamineUnArrivalItem extends StatelessWidget {
         Container(
           width: MediaQuery.of(context).size.width - 24,
           height: 0.5,
-          color: DSColors.black9,
+          color: DSColors.borderColor,
         ),
       ],
     );

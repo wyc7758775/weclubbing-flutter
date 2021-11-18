@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/models/agreement_management_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/esign/widgets/esign_list_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -30,6 +29,9 @@ class EsingAgreementManagement extends StatelessWidget {
 
   /// 控制器
   final _controller = Get.put(EsignController());
+
+  /// 构造函数
+  EsingAgreementManagement({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -76,12 +78,12 @@ class EsingAgreementManagement extends StatelessWidget {
     }
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-      padding: const EdgeInsets.only(left:12, right:12),
       decoration: const BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(12)),
         color: Colors.white,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: childrenList,
       ),
     );

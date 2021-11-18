@@ -4,8 +4,8 @@
 import 'run.dart';
 
 ///
-Future<void> main() async {
-  await run();
+void main() {
+  run();
   // if (!kReleaseMode) {
   //   run();
   // } else {

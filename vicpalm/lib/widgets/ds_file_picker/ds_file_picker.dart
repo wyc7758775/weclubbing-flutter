@@ -126,7 +126,7 @@ class DSFilePicker extends StatefulWidget {
   final Function(int index, FileInfo info)? itemClick;
 
   /// 删除回调
-  final Function({required int index, required String path})? delBack;
+  final Function(int index, String path)? delBack;
 
   @override
   _DSFilePickerState createState() => _DSFilePickerState();
@@ -283,8 +283,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                   child: DSTouchable(
                     onPress: () {
                       if (widget.delBack != null) {
-                        widget.delBack!(
-                            index: i, path: item.url ?? item.path ?? "");
+                        widget.delBack!(i, item.url ?? item.path ?? "");
                       }
                       fileList.remove(item);
                       if (item.uploadId != null) {
@@ -316,7 +315,10 @@ class _DSFilePickerState extends State<DSFilePicker> {
       }
 
       if (fileList.length < widget.max) {
-        list.add(getAddView());
+        if (fileList.isNotEmpty && fileList[0].type == "video") {
+        } else {
+          list.add(getAddView());
+        }
       }
 
       return Wrap(
@@ -329,7 +331,8 @@ class _DSFilePickerState extends State<DSFilePicker> {
 
   Widget getFileView(int index, FileInfo item) {
     if (widget.fileType == FileType.image ||
-        widget.fileType == FileType.video) {
+        widget.fileType == FileType.video ||
+        widget.fileType == FileType.media) {
       return DSTouchable(
         onPress: () {
           if (widget.itemClick != null) {
@@ -592,19 +595,25 @@ class _DSFilePickerState extends State<DSFilePicker> {
   ///
   void _pickerGallery() async {
     Navigator.pop(context);
+    var type = RequestType.all;
+    if (widget.fileType == FileType.media) {
+      for (final temp in fileList) {
+        if (temp.type == "image") {
+          type = RequestType.image;
+        }
+      }
+    } else if (widget.fileType == FileType.image) {
+      type = RequestType.image;
+    } else if (widget.fileType == FileType.video) {
+      type = RequestType.video;
+    }
     final List<AssetEntity>? assets = await AssetPicker.pickAssets(
       context,
       maxAssets: widget.max - fileList.length,
-      requestType: widget.fileType == FileType.image
-          ? RequestType.image
-          : widget.fileType == FileType.video
-              ? RequestType.video
-              : widget.fileType == FileType.video
-                  ? RequestType.video
-                  : RequestType.all,
-      specialPickerType: widget.fileType == FileType.image
-          ? SpecialPickerType.wechatMoment
-          : SpecialPickerType.noPreview,
+      requestType: type,
+      // specialPickerType: widget.fileType != FileType.image
+      //     ? SpecialPickerType.wechatMoment
+      //     : SpecialPickerType.noPreview,
     );
 
     uploadFile(assets ?? <AssetEntity>[]);
@@ -619,6 +628,11 @@ class _DSFilePickerState extends State<DSFilePicker> {
             checkVideo(file.path) ||
             element.type == AssetType.video) {
           info.thumbnailImage = await getThumbnail(file.path);
+          info.type = "video";
+        } else if ((element.mimeType ?? "").startsWith("image") ||
+            checkImage(file.path) ||
+            element.type == AssetType.image) {
+          info.type = "image";
         }
         if (widget.type == WidgetType.net) {
           upload(info, file.path);
@@ -712,6 +726,24 @@ class _DSFilePickerState extends State<DSFilePicker> {
     }
     return result;
   }
+
+  bool checkImage(String path) {
+    String temp = path.split(".")[path.split(".").length - 1];
+    bool result = false;
+    if (temp == "png" ||
+        temp == "PNG" ||
+        temp == "jpg" ||
+        temp == "JPG" ||
+        temp == "jpeg" ||
+        temp == "JPEG" ||
+        temp == "bmp" ||
+        temp == "BMP" ||
+        temp == "gif" ||
+        temp == "GIF") {
+      result = true;
+    }
+    return result;
+  }
 }
 
 /// 文件模型
@@ -733,6 +765,9 @@ class FileInfo {
 
   /// 上传ID
   String? uploadId;
+
+  /// 文件类型 video,image
+  String? type;
 
   ///
   FileInfo({

@@ -43,7 +43,7 @@ class _OrderListReceivingState extends State<OrderListReceiving>
         vertical: DSCommonStyles.spacingSm,
       ),
       requestNetworkData: (int index) async => _orderController.getList(
-          index, OrderBelongToType.business, OrderStatusType.receiving),
+          index, widget.orderBelongToType, OrderStatusType.receiving),
       firstRefresh: true,
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,
@@ -57,10 +57,11 @@ class _OrderListReceivingState extends State<OrderListReceiving>
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-          'code': item.code,
-          'callback': receivingGoodsListController
-        });
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: receivingGoodsListController));
       },
       child: OrderItem(
           order: item,

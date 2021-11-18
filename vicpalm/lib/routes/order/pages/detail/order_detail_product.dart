@@ -4,8 +4,12 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
@@ -19,7 +23,8 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 /// 订单详情 - 商品详情
 class OrderDetailProduct extends StatelessWidget {
   ///
-  OrderDetailProduct({Key? key, required this.orderDetailEntity})
+  OrderDetailProduct(
+      {Key? key, required this.orderDetailEntity, required this.orderBelongTo})
       : super(key: key);
 
   ///
@@ -27,6 +32,12 @@ class OrderDetailProduct extends StatelessWidget {
 
   ///
   final _orderController = Get.find<OrderController>();
+
+  /// 订单详情 售后控制器
+  final _orderDetailAfter = Get.find<OrderDetailAfterController>();
+
+  ///
+  final OrderBelongToType orderBelongTo;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +61,16 @@ class OrderDetailProduct extends StatelessWidget {
 
   /// 商家管理
   Widget _buildMerchantInfo() {
-    Map<String, String> merchantInfo = _orderController.getMerchantInfo();
+    Map<String, String> merchantInfo =
+        _orderController.getMerchantInfo(orderBelongTo);
+    if (merchantInfo['merchantIcon'] == '') {
+      return const SizedBox(
+        height: 32,
+        child: Center(
+          child: Text('数据异常'),
+        ),
+      );
+    }
     return SizedBox(
       height: 50,
       child: Row(
@@ -84,8 +104,9 @@ class OrderDetailProduct extends StatelessWidget {
     if (_orderController.orderInfoEntity.items!.isEmpty) {
       return const SizedBox();
     }
-    for (var element in _orderController.orderInfoEntity.items!) {
-      tempBaseInfo.add(_buildOrderBaseInfo(element));
+    for (int i = 0; i < _orderController.orderInfoEntity.items!.length; i++) {
+      tempBaseInfo.add(
+          _buildOrderBaseInfo(_orderController.orderInfoEntity.items![i], i));
     }
     return Column(
       children: tempBaseInfo,
@@ -93,7 +114,7 @@ class OrderDetailProduct extends StatelessWidget {
   }
 
   /// 商品基本信息
-  Widget _buildOrderBaseInfo(OrderInfoItems orderItem) {
+  Widget _buildOrderBaseInfo(OrderInfoItems orderItem, int index) {
     final String fileJson = orderItem.eventFileUrls![0];
     final Map<String, dynamic> file =
         json.decode(fileJson) as Map<String, dynamic>;
@@ -172,11 +193,18 @@ class OrderDetailProduct extends StatelessWidget {
                         ),
                       ],
                     ),
-                    TagTypeGoods(
-                      typeCode: orderDetailEntity.items![0].typeCode,
-                      addressType: orderDetailEntity.addressType,
-                      goodsPay: orderDetailEntity.items![0].eventTypeCode,
-                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        TagTypeGoods(
+                          typeCode: orderDetailEntity.items?.first.typeCode,
+                          addressType: orderDetailEntity.addressType,
+                          goodsPay:
+                              orderDetailEntity.items?.first.eventTypeCode,
+                        ),
+                        _buildProductButton(orderItem, index),
+                      ],
+                    )
                   ],
                 ),
               ))
@@ -185,6 +213,32 @@ class OrderDetailProduct extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  ///  商品按钮
+  Widget _buildProductButton(OrderInfoItems orderItem, int index) {
+    OrderDetailProductButton tempButton = _orderController
+        .getDetailProductButton(orderDetailEntity, orderItem, orderBelongTo);
+    if (tempButton == OrderDetailProductButton.after) {
+      return DSButton(
+        onPress: () {
+          Get.toNamed<dynamic>(OrderPageKeys.orderAfterAction,
+              arguments: OrderAfterActiveProps(
+                  orderInfo: orderDetailEntity, index: index));
+        },
+        type: DSButtonType.primary,
+        text: '发起售后',
+      );
+    } else if (tempButton == OrderDetailProductButton.cancle) {
+      return DSButton(
+        onPress: () {
+          _orderDetailAfter.cancelAfter();
+        },
+        type: DSButtonType.primary,
+        text: '取消申请',
+      );
+    }
+    return const SizedBox();
   }
 
   /// 订单的价格数据

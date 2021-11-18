@@ -2,12 +2,16 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/services/shopping_cart_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 ///购物车控制器
 class ShoppingCartController extends GetxController with ShoppingCartService {
   ///构造
   ShoppingCartController();
+
+  ///
+  final signController = SignController();
 
   ///购物车信息
   final _cartList = <ShoppingCartEntity>[].obs;
@@ -79,11 +83,13 @@ class ShoppingCartController extends GetxController with ShoppingCartService {
 
   /// 初始化
   Future<void> init() async {
-    Future.delayed(Duration.zero, () {
-      getCount().then((value) {
-        _count(value);
-      });
-    });
+    signController.isSignIn
+        ? Future.delayed(Duration.zero, () {
+            getCount().then((value) {
+              _count(value);
+            });
+          })
+        : null;
   }
 
   ///刷新购物车列表

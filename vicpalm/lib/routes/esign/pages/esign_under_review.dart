@@ -12,12 +12,9 @@ export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
 ///
 class UnderReview extends StatelessWidget {
-  ///
-
-  UnderReview({Key? key}) : super(key: key);
 
   ///
-  // const CorporateRanKings({Key? key}) : super(key: key);
+  const UnderReview({Key? key}) : super(key: key);
 
   ///
   void initState() {}

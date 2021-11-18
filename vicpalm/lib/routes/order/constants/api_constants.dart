@@ -29,4 +29,21 @@ class OrderApi {
 
   /// 签收
   static const String signOrder = '/order/customerorder/signOrder';
+
+  /// 核销券码
+  static const String finishService = '/order/batchOrder/finish';
+
+  /// 用户发起售后
+  static const String complainOrder = '/order/customerorder/complain';
+
+  /// 用户取消售后
+  static const String cancelComplainOrder =
+      '/order/customerorder/cancelComplain';
+
+  /// 回复售后
+  static const String afterSaleReply = '/order/aftersalereply/reply';
+
+  /// 输入串码
+  static const String submitTrackingNumber =
+      '/order/customerorder/submitTrackingNumber';
 }

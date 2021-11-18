@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_control
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_buttom_widgets.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_head_widgets.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_right_widgets.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_start_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -66,7 +67,7 @@ class _LivePushPageState extends State<LivePushPage>
       body: Stack(
         children: [
           _buildPusher(),
-          _buildPushMask(),
+          const LivePushStartWidgets(),
           const LivePushHeadWidgets(),
           _buildClose(),
           const LivePushButtomWidgets(),
@@ -85,43 +86,6 @@ class _LivePushPageState extends State<LivePushPage>
     );
   }
 
-  /// 开始直播遮罩
-  Widget _buildPushMask() {
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 13.0, sigmaY: -29.0),
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          alignment: Alignment.center,
-          // decoration: BoxDecoration(
-          // boxShadow: [BoxShadow(color: Colors.white.withOpacity(0.4))],
-          // gradient: LinearGradient(
-          //   begin: Alignment.topLeft,
-          //   end: Alignment.bottomRight,
-          //   colors: [
-          //     Colors.white.withOpacity(0.1),
-          //     Colors.white.withOpacity(0.2),
-          //     Colors.white.withOpacity(0.3),
-          //     Colors.white.withOpacity(0.4),
-          //     Colors.white.withOpacity(0.5),
-          //     Colors.white.withOpacity(0.4),
-          //     Colors.white.withOpacity(0.3),
-          //     Colors.white.withOpacity(0.2),
-          //     Colors.white.withOpacity(0.1),
-          //   ],
-          // ),
-          // ),
-          child: const Icon(
-            Icons.play_arrow_rounded,
-            size: 100,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget _buildClose() {
     return Positioned(
       top: 0,
@@ -135,6 +99,8 @@ class _LivePushPageState extends State<LivePushPage>
           margin: const EdgeInsets.only(top: 15, right: 20),
           child: DSTouchable(
             onPress: () {
+              _controller.stopPreview();
+              _controller.stopPush();
               Get.back<dynamic>();
             },
             child: const Icon(

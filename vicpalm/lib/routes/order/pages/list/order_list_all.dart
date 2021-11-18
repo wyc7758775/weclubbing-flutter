@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/list/order_list_item.dart';
@@ -80,7 +80,10 @@ class _OrderListAllState extends State<OrderListAll>
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            arguments: {'code': item.code, 'callback': allGoodsListController});
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                orderBelongType: widget.orderBelongToType,
+                listController: allGoodsListController));
       },
       child: OrderItem(
           order: item,

@@ -3,11 +3,9 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_buttons_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
-/// 订单item控制器
+/// 订单item控制器 - 订单状态
+/// todo: 命名和文件夹不对应且不贴切
 class OrderItemController extends GetxController {
   ///
   OrderItemController();
@@ -19,19 +17,26 @@ class OrderItemController extends GetxController {
   }
 
   /// 0.1. 是否是代理商
-  bool isAgentStore(
-      {required String onshelfStoreCode, required String merchantCode}) {
+  bool isAgentStore({
+    required String onshelfStoreCode,
+    required String merchantCode,
+  }) {
     return onshelfStoreCode == merchantCode;
   }
 
   /// 0.2. 是否有代理商
-  bool hasAgentStore(
-      {required String onshelfStoreCode, required String storeCode}) {
+  bool hasAgentStore({
+    required String onshelfStoreCode,
+    required String storeCode,
+  }) {
     return onshelfStoreCode != storeCode;
   }
 
   /// 0.3. 是否渠道商
-  bool isChannel({required String storeCode, required String merchantCode}) {
+  bool isChannel({
+    required String storeCode,
+    required String merchantCode,
+  }) {
     return storeCode == merchantCode;
   }
 
@@ -105,10 +110,42 @@ class OrderItemController extends GetxController {
     return isShow;
   }
 
+  /// 1.0 商家 - 是否是自己的发起售后？啥意思 !原代码的注释
+  bool isMineAfterSale(
+      {required String addressType,
+      required String merchantCode,
+      required String onshelfStoreCode,
+      required String storeCode}) {
+    bool isShow = false;
+    if (addressType == 'merchant' &&
+        isAgentStore(
+            onshelfStoreCode: onshelfStoreCode, merchantCode: merchantCode) &&
+        isChannel(storeCode: storeCode, merchantCode: merchantCode)) {
+      isShow = true;
+    }
+    return isShow;
+  }
+
+  /// 1.1 商家 - 是否已经有物流信息
+  bool hasAfterReplys(OrderInfoItemsAfterSale afterSale) {
+    bool hasValue = false;
+    if (afterSale.replys != null) {
+      for (int i = 0; i < afterSale.replys!.length; i++) {
+        // todo: 售后是否有物流信息
+        if (afterSale.replys![i].typeCode == 'upload_return_info' &&
+            afterSale.replys![i].content != null) {
+          hasValue = true;
+        }
+      }
+    }
+    return hasValue;
+  }
+
   /**
    * 一、获取订单状态描述
    */
   /// @params{status: 订单状态, aftersaleStatus: 售后的状态, endPayTime: 订单截止时间, orderType：当前查看的是商家或者用户角度}
+  /// 这里写得太垃圾了， 起码也应该给一个class来规定传进来得参数
   Map<String, Object> getOrderStatusText(
       {int status = 0,
       String addressType = 'user',
@@ -116,12 +153,12 @@ class OrderItemController extends GetxController {
       int? endPayTime,
       int? dueTime,
       int? endTime,
-      String orderType = 'customer',
+      OrderBelongToType orderType = OrderBelongToType.user,
       String? onshelfStoreCode,
       String? merchantCode,
       String? storeCode,
       bool? trackingNumberExist,
-      dynamic? afterSale,
+      OrderInfoItemsAfterSale? afterSale,
       int? isSigned,
       String typeCode = ''}) {
     final Map<int, String> statusMap = {
@@ -151,14 +188,14 @@ class OrderItemController extends GetxController {
   }
 
   /// 订单状态策略模式
-  Map<String, dynamic> orderStatusStategise(
-      int? afterSaleStatus, String? orderType, int? dueTime, int? endTime,
+  Map<String, dynamic> orderStatusStategise(int? afterSaleStatus,
+      OrderBelongToType? orderType, int? dueTime, int? endTime,
       {required String addressType,
       String? onshelfStoreCode,
       String? merchantCode,
       String? storeCode,
       bool? trackingNumberExist,
-      dynamic? afterSale,
+      OrderInfoItemsAfterSale? afterSale,
       int? isSigned,
       String typeCode = 'logistics'}) {
     return <String, dynamic>{
@@ -186,12 +223,17 @@ class OrderItemController extends GetxController {
         return {0: '订单已完成', 1: '超出付款时间/已取消待付款订单'};
       },
       'status4': () {
-        return {0: '订单已取消', 1: '超出付款时间/已取消待付款订单'};
+        String tempText = '超出付款时间/已取消待付款订单';
+        if (afterSale != null) {
+          if (afterSale.status == 5) {
+            tempText = '售后已完成';
+          }
+        }
+        return {0: '订单已取消', 1: tempText};
       },
       'status5': () {
-        final Map<int, String> orderAfterStatusMap = orderAdterStateus(
-            afterSaleStatus, 'return_order',
-            dueTime: dueTime);
+        final Map<int, String> orderAfterStatusMap =
+            orderAfterStatus(afterSaleStatus, 'return_order', dueTime: dueTime);
         return {
           0: orderAfterStatusMap[0].toString(),
           1: orderAfterStatusMap[1].toString(),
@@ -201,8 +243,8 @@ class OrderItemController extends GetxController {
   }
 
   /// 订单售后判断 (get)
-  Map<int, String> orderAdterStateus(int? afterSaleStatus, String? typeCode,
-      {String orderType = 'customer',
+  Map<int, String> orderAfterStatus(int? afterSaleStatus, String? typeCode,
+      {OrderBelongToType orderType = OrderBelongToType.user,
       String addressType = 'user',
       int? dueTime}) {
     if (afterSaleStatus == null || typeCode == null) {
@@ -219,7 +261,7 @@ class OrderItemController extends GetxController {
 
     final Map<int, dynamic> afterStatusMap = <int, dynamic>{
       1: <int, String>{
-        0: orderType == 'customer' ? '售后申请中' : '买家申请$saleTexts',
+        0: orderType == OrderBelongToType.user ? '售后申请中' : '买家申请$saleTexts',
         1: '等待商家处理'
       },
       2: <int, String>{0: '$saleTexts申请已通过', 1: '卖家受理通过'},
@@ -238,10 +280,10 @@ class OrderItemController extends GetxController {
   /// 订单状态2
   Map<int, String> orderStatus2(
       {bool trackingNumberExist = false,
-      String? orderType,
+      OrderBelongToType? orderType,
       int? dueTime,
       int? endTime,
-      dynamic? afterSale = true,
+      OrderInfoItemsAfterSale? afterSale,
       required String typeCode,
       required String addressType,
       required String onshelfStoreCode,
@@ -249,7 +291,7 @@ class OrderItemController extends GetxController {
       required String merchantCode,
       int? isSigned}) {
     // 0. 测试，以后删除
-    afterSale = false;
+    // afterSale = false;
     // 1.是否已发货 trackingNumberExist
     final bool isExpress = trackingNumberExist;
     // 2. 订单中 的售后情况
@@ -301,7 +343,7 @@ class OrderItemController extends GetxController {
       String? merchantCode,
       int? dueTime,
       int? endTime,
-      String? orderType,
+      OrderBelongToType? orderType,
       bool? isExpress,
       int? isSigned]) {
     final Map<String, dynamic> stategise = <String, dynamic>{
@@ -333,7 +375,7 @@ class OrderItemController extends GetxController {
       String? storeCode,
       String? merchantCode,
       String? typeCode = 'logistics',
-      String? orderType,
+      OrderBelongToType? orderType,
       int? dueTime,
       String? addressType,
       bool? isExpress,
@@ -353,7 +395,7 @@ class OrderItemController extends GetxController {
       };
       tagText = agentStatusText['merchant_$typeCode'](
               isExpress: isExpress,
-              orderType: orderType ?? '',
+              orderType: orderType,
               onshelfStoreCode: onshelfStoreCode,
               merchantCode: merchantCode,
               storeCode: storeCode,
@@ -361,16 +403,16 @@ class OrderItemController extends GetxController {
               addressType: addressType)[0]
           .toString();
       replenishText = agentStatusText['merchant_$typeCode'](
-              orderType: orderType ?? '',
+              orderType: orderType,
               addressType: addressType ?? '',
               dueTime: dueTime ?? 0)[1]
           .toString();
     } else {
       // 自卖
-      if (orderType == 'customer') {
+      if (orderType == OrderBelongToType.user) {
         final String tempTime = Util.getEndTimeText(dueTime!);
         replenishText = '自动核销截止倒计时：$tempTime';
-      } else if (orderType == 'merchant') {
+      } else if (orderType == OrderBelongToType.business) {
         replenishText = '买家还未到店进行核销，请尽快联系买家到店进行核销！';
       }
     }
@@ -379,7 +421,7 @@ class OrderItemController extends GetxController {
 
   /// 订单状态2 - 实体商品类型 - 到店货源 被 代理商 发布成 物流商品
   Map<int, String> orderStatus2OfEntityProductMerchantLogistice(
-      {required String orderType,
+      {required OrderBelongToType orderType,
       required String addressType,
       bool isExpress = false,
       String merchantCode = '',
@@ -396,7 +438,7 @@ class OrderItemController extends GetxController {
         merchantCode: merchantCode, onshelfStoreCode: onshelfStoreCode);
 
     if (!isExpress) {
-      if (orderType == 'customer') {
+      if (orderType == OrderBelongToType.user) {
         tagText = '备货中';
         replenishText = '您已成功支付，卖家正在备货中！';
       } else {
@@ -411,9 +453,9 @@ class OrderItemController extends GetxController {
     } else {
       if (isSigned == 1) {
         tagText = '待核销';
-        if (orderType == 'customer') {
+        if (orderType == OrderBelongToType.user) {
           replenishText = "您还未到店进行核销，请尽快到店进行核销！";
-        } else if (orderType == 'merchant') {
+        } else if (orderType == OrderBelongToType.business) {
           if (!isGetChannel && isGetAgentStore) {
             replenishText = "买家还未到店进行核销，请尽快联系买家到店进行核销！";
           } else if (isGetChannel && !isGetAgentStore) {
@@ -421,10 +463,10 @@ class OrderItemController extends GetxController {
           }
         }
       } else {
-        if (orderType == 'customer') {
+        if (orderType == OrderBelongToType.user) {
           tagText = "备货中2";
           replenishText = "您已成功支付，卖家正在备货中";
-        } else if (orderType == 'merchant') {
+        } else if (orderType == OrderBelongToType.business) {
           if (!isGetChannel && isGetAgentStore) {
             tagText = "已发货";
             replenishText = "厂家已发货，请确定收货！";
@@ -441,7 +483,7 @@ class OrderItemController extends GetxController {
 
   /// 订单状态2 - 实体商品类型 - 到店货源 被 代理商 发布成 到店商品
   Map<int, String> orderStatus2OfEntityProductMerchantService(
-      {required String orderType,
+      {required OrderBelongToType orderType,
       required String addressType,
       bool isExpress = false,
       String merchantCode = '',
@@ -450,11 +492,11 @@ class OrderItemController extends GetxController {
       int? dueTime,
       String? storeCode}) {
     String replenishText = '';
-    if (orderType == 'customer') {
+    if (orderType == OrderBelongToType.user) {
       final String tempTime = Util.getEndTimeText(dueTime ?? 0);
       // final String tempTime = '1';
       replenishText = '自动核销截止倒计时：$tempTime';
-    } else if (orderType == 'merchant') {
+    } else if (orderType == OrderBelongToType.business) {
       replenishText = '买家还未到店进行核销，请尽快联系买家到店进行核销！';
     }
 
@@ -467,7 +509,7 @@ class OrderItemController extends GetxController {
       String? storeCode,
       String? merchantCode,
       String? typeCode = 'logistics',
-      String? orderType,
+      OrderBelongToType? orderType,
       int? dueTime,
       String? addressType,
       bool? isExpress,
@@ -476,10 +518,10 @@ class OrderItemController extends GetxController {
     String tagText = '';
     String replenishText = '';
 
-    if (orderType == 'customer') {
+    if (orderType == OrderBelongToType.user) {
       tagText = isExpress ? '卖家已发货' : '已付款成功';
       replenishText = isExpress ? '卖家已发货，请确定收货！' : '您已付款成功，商家正在抓紧备货发货中！';
-    } else if (orderType == 'merchant') {
+    } else if (orderType == OrderBelongToType.business) {
       final bool isGetChannel = isChannel(
           storeCode: storeCode ?? '', merchantCode: merchantCode ?? '');
       final bool isGetAgentStore = isAgentStore(
@@ -515,7 +557,7 @@ class OrderItemController extends GetxController {
       String? merchantCode,
       int? dueTime,
       int? endTime,
-      String? orderType,
+      OrderBelongToType? orderType,
       bool? isExpress,
       int? isSigned]) {
     final Map<String, dynamic> virtualOrderMap = <String, dynamic>{
@@ -548,7 +590,7 @@ class OrderItemController extends GetxController {
     String? typeCode,
     int? dueTime,
     int? endTime,
-    String? orderType,
+    OrderBelongToType? orderType,
     String? onshelfStoreCode,
     String? storeCode,
     String? merchantCode,
@@ -560,7 +602,7 @@ class OrderItemController extends GetxController {
 
   /// 3.2 订单状态2 - 虚拟商品类型 - 虚拟
   Map<int, String> virtualOfShelf({
-    String? orderType,
+    OrderBelongToType? orderType,
     String? onshelfStoreCode,
     String? storeCode,
     String? merchantCode,
@@ -569,9 +611,9 @@ class OrderItemController extends GetxController {
     int? endTime,
   }) {
     String replenishText = '';
-    if (orderType == 'customer') {
+    if (orderType == OrderBelongToType.user) {
       replenishText = '您已付款成功，商家正在备货发货中！';
-    } else if (orderType == 'merchant') {
+    } else if (orderType == OrderBelongToType.business) {
       final bool isGetChannel = isChannel(
           storeCode: storeCode ?? '', merchantCode: merchantCode ?? '');
       final bool isGetAgentStore = isAgentStore(
@@ -588,7 +630,7 @@ class OrderItemController extends GetxController {
   }
 
   /**
-   * 二、功能按键 
+   * 二、功能按键
    * ! 吸取教训，上面使用的策略模式一塌糊涂，写得相当糟糕，还不如if else 清晰明了;
    * ! dart 在使用map的时候，预编译阶段就会判断所有的传参类型
    */
@@ -607,7 +649,9 @@ class OrderItemController extends GetxController {
       required int damagePrice,
       required String onshelfStoreCode,
       required String storeCode,
-      required String merchantCode}) {
+      required String merchantCode,
+      OrderInfoItemsAfterSale? afterSale,
+      bool isShowAfterAfter = false}) {
     conditionMap = OrderButtonsEntity(
         status,
         typeCode,
@@ -618,7 +662,9 @@ class OrderItemController extends GetxController {
         damagePrice,
         onshelfStoreCode,
         storeCode,
-        merchantCode);
+        merchantCode,
+        afterSale,
+        isShowAfterAfter);
 
     /// 用户默认的按钮
     List<T> target = []; // 目标数组
@@ -690,7 +736,7 @@ class OrderItemController extends GetxController {
   /// status2: virtualProduce
   List<OrderButtonInUser> userButtonsByStatus2InVirtualProduct() {
     List<OrderButtonInUser> tempList = [];
-    if (conditionMap.returnAble == 1 && conditionMap.damagePrice != null) {
+    if (conditionMap.returnAble == 1) {
       tempList.add(OrderButtonInUser.damage);
     } else if (conditionMap.returnAble == 0) {
       tempList.add(OrderButtonInUser.payment);
@@ -710,7 +756,23 @@ class OrderItemController extends GetxController {
 
   /// status5: sale after
   List<OrderButtonInUser> userButtonByStatus5() {
-    return [OrderButtonInUser.evidence, OrderButtonInUser.imMerchant];
+    OrderInfoItemsAfterSale? afterSale = conditionMap.afterSale;
+    if (afterSale != null) {
+      if ((afterSale.status == 2 || afterSale.status == 4) &&
+          afterSale.typeCode == 'return_order') {
+        if (conditionMap.typeCode == "logistics" &&
+            conditionMap.addressType == "user") {
+          if (hasAfterReplys(conditionMap.afterSale!)) {
+            return [
+              OrderButtonInUser.updateEvidence,
+              OrderButtonInUser.imMerchant
+            ];
+          }
+          return [OrderButtonInUser.evidence, OrderButtonInUser.imMerchant];
+        }
+      }
+    }
+    return [OrderButtonInUser.imMerchant];
   }
 
   /// 根据条件返回商家订单的按钮
@@ -771,7 +833,9 @@ class OrderItemController extends GetxController {
 
   /// 商家按钮 - 状态2 实体商品
   List<OrderButtonInMerchant> merchantButtonStatus2OfEntity() {
-    List<OrderButtonInMerchant> tempList = [OrderButtonInMerchant.imUser];
+    List<OrderButtonInMerchant> tempList = [
+      OrderButtonInMerchant.imUser,
+    ];
     bool isChannelBool = isChannel(
         storeCode: conditionMap.storeCode,
         merchantCode: conditionMap.merchantCode);
@@ -814,8 +878,9 @@ class OrderItemController extends GetxController {
   List<OrderButtonInMerchant> merchantButtonStatus2OfVirtual() {
     List<OrderButtonInMerchant> tempList = [OrderButtonInMerchant.imUser];
     if (isChannel(
-        storeCode: conditionMap.storeCode,
-        merchantCode: conditionMap.merchantCode)) {
+            storeCode: conditionMap.storeCode,
+            merchantCode: conditionMap.merchantCode) &&
+        conditionMap.typeCode == 'virtual') {
       tempList.add(OrderButtonInMerchant.inputCode);
     }
     return tempList;
@@ -833,6 +898,60 @@ class OrderItemController extends GetxController {
 
   /// 商店按钮 - 状态5
   List<OrderButtonInMerchant> merchantButtonStatus5() {
-    return [OrderButtonInMerchant.upAfter];
+    if (conditionMap.isShowAfterAfter) {
+      return merchantButtonStatus5InDetail();
+    }
+    if (conditionMap.afterSale != null) {
+      if ((conditionMap.afterSale?.status == 2 ||
+              conditionMap.afterSale?.status == 4) &&
+          conditionMap.afterSale?.typeCode == 'return_order' &&
+          isMineAfterSale(
+            addressType: conditionMap.addressType,
+            onshelfStoreCode: conditionMap.onshelfStoreCode,
+            storeCode: conditionMap.storeCode,
+            merchantCode: conditionMap.merchantCode,
+          ) &&
+          hasAfterReplys(conditionMap.afterSale!)) {
+        return [OrderButtonInMerchant.upAfter];
+      }
+    }
+    return [];
+  }
+
+  /// 商家按钮- 状态5 在详情中的显示
+  /// todo: 1. 这样子写很难看得懂啊。自己维护都难，思路应该转化成每个按钮出现的时机，而不是跟着用户订单数据来进行判断应该出现什么按钮；
+  /// todo: 2. 更改逻辑之后，结果会更加的舒服和耐看
+  List<OrderButtonInMerchant> merchantButtonStatus5InDetail() {
+    if (conditionMap.afterSale == null) return [];
+    if (isChannel(
+            storeCode: conditionMap.storeCode,
+            merchantCode: conditionMap.merchantCode) &&
+        conditionMap.afterSale?.status == 1) {
+      return [
+        OrderButtonInMerchant.agreeAfter,
+        OrderButtonInMerchant.rejectAfter,
+      ];
+    } else if ((conditionMap.afterSale?.status == 2 ||
+            conditionMap.afterSale?.status == 4) &&
+        conditionMap.afterSale?.typeCode == 'return_order') {
+      if (isMineAfterSale(
+              storeCode: conditionMap.storeCode,
+              merchantCode: conditionMap.merchantCode,
+              onshelfStoreCode: conditionMap.onshelfStoreCode,
+              addressType: conditionMap.addressType) &&
+          hasAfterReplys(conditionMap.afterSale!)) {
+        return [OrderButtonInMerchant.upAfter];
+      } else if ([2, 3, 4].contains(conditionMap.afterSale!.status) &&
+          conditionMap.afterSale?.typeCode == 'return_order' &&
+          isChannel(
+              storeCode: conditionMap.storeCode,
+              merchantCode: conditionMap.merchantCode)) {
+        if (conditionMap.afterSale != null &&
+            hasAfterReplys(conditionMap.afterSale!)) {
+          return [OrderButtonInMerchant.confirmGet];
+        }
+      }
+    }
+    return [];
   }
 }

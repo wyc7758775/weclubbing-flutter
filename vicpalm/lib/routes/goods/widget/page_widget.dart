@@ -121,7 +121,7 @@ class PageWidget extends StatelessWidget {
     mContext = context;
 
     return WillPopScope(
-      onWillPop: willPop,
+      onWillPop: (onWillPop == null) ? null : willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,
@@ -130,7 +130,7 @@ class PageWidget extends StatelessWidget {
           onTap: () {
             FocusScope.of(context).requestFocus(FocusNode());
           },
-          onPanDown: (isTouchHideInput ?? true)
+          onVerticalDragUpdate: (isTouchHideInput ?? true)
               ? (details) {
                   FocusScope.of(context).requestFocus(FocusNode());
                 }

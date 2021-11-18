@@ -38,54 +38,8 @@ class WithdrawalRecords extends GetView<ProfitController> {
   /// 列表控制器
   final listController = DSListController<BillOutsResponseList>();
 
-  /*
-  /// 页码
-  int pageIndex = 1;
-
-  /// 刷新
-  Future<bool> refresh() async {
-    await getData(isRefresh: true);
-    return true;
-  }
-
-  /// 获取数据
-  Future<void> getData({bool isRefresh = false}) async {
-    if (isRefresh) {
-      pageIndex = 1;
-      controller.getWithdrawalSum();
-    } else {
-      pageIndex++;
-    }
-    controller
-        .getWithdrawalRecords(
-            startTime: startTime.value.isEmpty ? null : startTime.value,
-            endTime: endTime.value.isEmpty ? null : endTime.value,
-            pageIndex: pageIndex)
-        .then((value) {
-      if (pageIndex == 1) {
-        dataList.clear();
-        easyRefreshController.finishLoad(noMore: false);
-      }
-      dataList.addAll(value.xList ?? []);
-
-      if (value.count == dataList.length) {
-        easyRefreshController.finishLoad(noMore: true);
-      }
-    });
-  }
-
-   */
-
   @override
   Widget build(BuildContext context) {
-    /*
-    if (dataList.isEmpty) {
-      Future.delayed(Duration.zero, () {
-        getData(isRefresh: true);
-      });
-    }
-
-     */
     return PageWidget(
       titleLabel: "提现记录",
       body: Column(
@@ -130,7 +84,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
                         {"key": "交易类型", "value": "提现"},
                         {
                           "key": "提现日期",
-                          "value": DateTime.fromMicrosecondsSinceEpoch(
+                          "value": DateTime.fromMillisecondsSinceEpoch(
                                   item.createdTime ?? 0)
                               .format(format: "yyyy-MM-dd HH:mm:ss")
                         },
@@ -141,7 +95,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
                     toDetails(data);
                   },
                   child: WithdrawalItem(
-                    date: DateTime.fromMicrosecondsSinceEpoch(
+                    date: DateTime.fromMillisecondsSinceEpoch(
                             item.createdTime ?? 0)
                         .format(format: "yyyy-MM-dd HH:mm:ss"),
                     image: item.bankName ?? "",
@@ -154,36 +108,6 @@ class WithdrawalRecords extends GetView<ProfitController> {
                 );
               },
             ),
-            /*
-            child: Obx(() {
-              return EasyRefresh(
-                onRefresh: refresh,
-                onLoad: getData,
-                controller: easyRefreshController,
-                child: ListView.builder(
-                  itemCount: dataList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = dataList[index];
-                    return DSTouchable(
-                      onPress: () {
-                        toDetails(index);
-                      },
-                      child: WithdrawalItem(
-                        date: DateTime.fromMicrosecondsSinceEpoch(
-                                item.createdTime ?? 0)
-                            .format(format: "yyyy-MM-dd HH:mm:ss"),
-                        image: item.bankName ?? "",
-                        title: item.bank ?? "",
-                        money:
-                            Util.getPriceInFen2yuan(item.realAmount.toString()),
-                      ),
-                    );
-                  },
-                ),
-              );
-            }),
-
-             */
           )
         ],
       ),
@@ -208,13 +132,11 @@ class WithdrawalRecords extends GetView<ProfitController> {
                 onPress: () {
                   DSDatetimePicker.show(
                       type: DSDatetimePickerType.date,
-                      maxDate: DateTime.now().add(const Duration(
-                        hours: 23,
-                      )),
+                      minDate: DateTime.parse("2018-01-01"),
+                      maxDate: DateTime.now()
+                          .copyWith(hour: 23, minute: 59, second: 59),
                       defaultDate: startTime.value.isEmpty
-                          ? DateTime.now().add(const Duration(
-                              days: -1,
-                            ))
+                          ? DateTime.now()
                           : DateTime.parse(startTime.value),
                       onConfirm: (value) {
                         final start = value.format(format: "yyyy-MM-dd");
@@ -222,14 +144,13 @@ class WithdrawalRecords extends GetView<ProfitController> {
                         DSDatetimePicker.show(
                             type: DSDatetimePickerType.date,
                             minDate: DateTime.parse(start),
-                            defaultDate: DateTime.parse(start)
-                                .add(const Duration(days: 1)),
+                            // defaultDate: DateTime.parse(start)/,
+                            maxDate: DateTime.now()
+                                .copyWith(hour: 23, minute: 59, second: 59),
                             onConfirm: (value) {
                               final end = value.format(format: "yyyy-MM-dd");
-
                               startTime(start);
                               endTime(end);
-
                               listController.callRefresh();
                             });
                       });
@@ -268,68 +189,6 @@ class WithdrawalRecords extends GetView<ProfitController> {
         ],
       ),
     );
-  }
-
-  /// 弹窗选日期
-  void showDatePicker() {
-    DSDatetimePicker.show(
-        type: DSDatetimePickerType.date,
-        maxDate: DateTime.now().add(const Duration(
-          hours: 23,
-        )),
-        defaultDate: startTime.value.isEmpty
-            ? DateTime.now().add(const Duration(
-                days: -1,
-              ))
-            : DateTime.parse(startTime.value),
-        onConfirm: (value) {
-          final start = value.format(format: "yyyy-MM-dd");
-
-          DSDatetimePicker.show(
-              type: DSDatetimePickerType.date,
-              minDate: DateTime.parse(start),
-              defaultDate: DateTime.parse(start).add(const Duration(days: 1)),
-              onConfirm: (value) {
-                final end = value.format(format: "yyyy-MM-dd");
-
-                startTime(start);
-                endTime(end);
-
-                listController.callRefresh();
-              });
-        });
-
-    /*
-    final DateTime? maxDate =
-        endTime.value.isEmpty ? null : DateTime.parse(endTime.value);
-    final DateTime? minDate =
-        startTime.value.isEmpty ? null : DateTime.parse(startTime.value);
-
-    DSDatetimePicker.show(
-        type: DSDatetimePickerType.date,
-        maxDate: type == 0 ? maxDate : null,
-        minDate: type == 1 ? minDate : null,
-        defaultDate: type == 0
-            ? (startTime.value.isEmpty
-                ? DateTime.now().add(const Duration(
-                    days: -2,
-                  ))
-                : DateTime.parse(startTime.value))
-            : (endTime.value.isEmpty
-                ? DateTime.now().add(const Duration(
-                    days: -1,
-                  ))
-                : DateTime.parse(endTime.value)),
-        onConfirm: (value) {
-          if (type == 0) {
-            startTime(value.format(format: "yyyy-MM-dd"));
-          } else {
-            endTime(value.format(format: "yyyy-MM-dd"));
-          }
-          // getData(isRefresh: true);
-          listController.callRefresh();
-        });
-    */
   }
 
   /// 详情

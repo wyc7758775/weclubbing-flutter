@@ -57,6 +57,10 @@ class IMChatSettingController extends GetxController with IMService {
   /// 选择一个企业添加群成员
   final imSelectedMerchants = <GetImSelectedMerchantsEntity>[].obs;
 
+  ///
+  EMGroup get group => _group.value;
+  final _group = const EMGroup().obs;
+
   /// 初始化
   Future<void> init() async {
     /// 20个群成员
@@ -70,7 +74,10 @@ class IMChatSettingController extends GetxController with IMService {
     }
 
     /// 群详情信息
-    final _group = await getGroupInfo(_props.groupId);
+    final _g = await getGroupInfo(_props.groupId);
+    if (_g != null) {
+      _group(_g);
+    }
   }
 
   /// 初始化
