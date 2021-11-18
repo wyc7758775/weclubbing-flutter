@@ -52,7 +52,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    FlutterAliplayer.enableConsoleLog(false);
+    FlutterAliplayer.enableConsoleLog(true);
     super.initState();
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
@@ -386,6 +386,12 @@ class _LivePlayPageState extends State<LivePlayPage> {
                                       merchantList: controller.merchantList,
                                       type: controller.type,
                                       index: controller.selectMerchant,
+                                      onChangedTab: (int index) {
+                                        controller.selectType = index;
+                                      },
+                                      onChangedMerchant: (int index) {
+                                        controller.selectMerchant = index;
+                                      },
                                     )),
                               ),
                             ),
