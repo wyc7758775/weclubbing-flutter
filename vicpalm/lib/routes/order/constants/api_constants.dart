@@ -42,4 +42,8 @@ class OrderApi {
 
   /// 回复售后
   static const String afterSaleReply = '/order/aftersalereply/reply';
+
+  /// 输入串码
+  static const String submitTrackingNumber =
+      '/order/customerorder/submitTrackingNumber';
 }

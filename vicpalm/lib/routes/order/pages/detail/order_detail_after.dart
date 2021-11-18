@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images_preview.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
@@ -79,7 +78,7 @@ class OrderDetailAfter extends StatelessWidget {
                   )),
             ],
           ),
-          const Text('商家已发货')
+          Obx(() => Text(_orderDetailAfter.afterStatusText))
         ],
       ),
     );
@@ -128,7 +127,7 @@ class OrderDetailAfter extends StatelessWidget {
                   context: context,
                   builder: (_) => SimplePhotoViewDemo(
                         props: SimplePhotoViewDemoProps(
-                            images: _orderDetailAfter.images),
+                            images: _orderDetailAfter.images, index: i),
                       ));
             },
             child: DSImage.network(

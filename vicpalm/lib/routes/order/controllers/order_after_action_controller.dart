@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 
@@ -14,6 +15,9 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 class OrderAfterController extends GetxController with OrderMakeService {
   ///
   OrderAfterController();
+
+  /// 订单控制器
+  final _orderController = Get.find<OrderController>();
 
   /// 订单code
   String orderCode = '';
@@ -171,12 +175,13 @@ class OrderAfterController extends GetxController with OrderMakeService {
           description: description,
           url: json.encode(uploadAlbumUrlList));
       DSToast.show(text: '提交售后成功');
-
-      /// todo: 没有刷新列表熟悉和订单详情数据
       Get.back<dynamic>();
     } catch (error) {
       DSToast.show(text: '提交失败');
       Logger().debug(error);
+    } finally {
+      _orderController.refresh();
+      _orderController.currentListController.refresh();
     }
   }
 }

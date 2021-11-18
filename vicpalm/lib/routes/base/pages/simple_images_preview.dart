@@ -13,10 +13,13 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 /// 图片数组预览
 class SimplePhotoViewDemoProps {
   ///
-  const SimplePhotoViewDemoProps({required this.images});
+  const SimplePhotoViewDemoProps({required this.images, this.index});
 
   /// 图片数组
   final List<String> images;
+
+  /// 当前点击图片数组的索引值
+  final int? index;
 }
 
 // @GetXRouteGetPage(name: BasePageKeys.simpleImagesPreview, transition: 'fade')
@@ -57,7 +60,7 @@ class _SimplePhotoViewDemoState extends State<SimplePhotoViewDemo> {
       slidePageBackgroundHandler: slideBackgroundHandle,
       child: ExtendedImageGesturePageView.builder(
         controller: ExtendedPageController(
-          initialPage: 0,
+          initialPage: _props.index ?? 0,
           pageSpacing: 50,
         ),
         itemCount: _props.images.length,
