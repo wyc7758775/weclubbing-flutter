@@ -3,9 +3,11 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -140,6 +142,12 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
         Get.toNamed<dynamic>(LivePageKeys.livePushPrepare);
         break;
       case '商品':
+        showMaterialModalBottomSheet<dynamic>(
+            context: context,
+            backgroundColor: DSColors.black.withOpacity(0.3),
+            builder: (BuildContext context) {
+              return const LivePushProductsPage();
+            });
         break;
       case '开始直播':
         if (_startController.pushUrl != '') {

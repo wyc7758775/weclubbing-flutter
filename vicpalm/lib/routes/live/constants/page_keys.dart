@@ -11,4 +11,7 @@ class LivePageKeys {
 
   /// 直播-主播端-预播管理
   static const String livePushPrepare = '/livePushPrepare';
+
+  /// 直播-主播端-商品页
+  static const String livePushProducts = '/livePushProducts';
 }
