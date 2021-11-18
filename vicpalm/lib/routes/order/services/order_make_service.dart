@@ -10,10 +10,14 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_action_after_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_cancel_coomplain_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_reply_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/repositories/repositories.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -171,23 +175,15 @@ mixin OrderMakeService {
   }
 
   /// 获取所有订单列表 - 旧版
-  Future<List<OrderInfoEntity>> getAllOrderList(
-    String page,
-    String keyword, [
-    String? statuses,
-    String? status,
-    String? statusCode,
-  ]) async {
+  Future<List<OrderInfoEntity>> getAllOrderList(String page, String keyword,
+      [String? statuses,
+      String? status,
+      String? statusCode,
+      int? mergeOrder]) async {
     late ApiClientResult<OrderListResponseEntity> _result;
     try {
       _result = await _orderRepository.getOrderList(
-        page,
-        '10',
-        statuses,
-        status,
-        statusCode,
-        keyword,
-      );
+          page, '10', statuses, status, statusCode, keyword, mergeOrder);
     } catch (e) {
       Logger().error(e);
     }
@@ -244,7 +240,7 @@ mixin OrderMakeService {
     }
   }
 
-  /// 获取订单详情
+  /// 获取订单详情 211115144451
   Future<OrderInfoEntity> getOrderInfoByCode(String code) async {
     late OrderInfoEntity orderInfoEntity;
     try {
@@ -306,9 +302,9 @@ mixin OrderMakeService {
       {required String orderCode}) async {
     try {
       final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
-          path: OrderApi.customerOrderInfo,
-          query: <String, String>{"orderCode": orderCode},
-          showLoading: true);
+        path: OrderApi.customerOrderInfo,
+        query: <String, String>{"orderCode": orderCode},
+      );
 
       if (result.data != null) {
         return result.data!;
@@ -321,9 +317,9 @@ mixin OrderMakeService {
   }
 
   /// 查询物流单号是否正常
-  Future<dynamic> getHasTrack({required String num}) async {
+  Future<OrderGetTrackingEntity?> getHasTrack({required String num}) async {
     try {
-      final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
+      final result = await ApiClient().getResult<OrderGetTrackingEntity>(
           path: OrderApi.hasTrack,
           query: <String, String>{"num": num},
           showLoading: true);
@@ -337,11 +333,11 @@ mixin OrderMakeService {
   }
 
   /// 物流单号和订单进行绑定 - 发货
-  Future<dynamic> submitTrackNumber(
+  Future<OrderGetTrackingEntity?> submitTrackNumber(
       {required String orderCodes, required String trackingNumber}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
-          path: OrderApi.hasTrack,
+      final result = await ApiClient().getResult<OrderGetTrackingEntity>(
+          path: OrderApi.submitTrackNumber,
           query: <String, String>{
             "orderCodes": orderCodes,
             'trackingNumber': trackingNumber
@@ -356,10 +352,10 @@ mixin OrderMakeService {
     }
   }
 
-  /// 签收
-  Future<dynamic> signOrder({required String orderCode}) async {
+  /// 签收 🐶
+  Future<OrderDeleteEntity?> signOrder({required String orderCode}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
+      final result = await ApiClient().postResult<OrderDeleteEntity>(
           path: OrderApi.signOrder,
           query: <String, String>{
             "orderCode": orderCode,
@@ -375,12 +371,112 @@ mixin OrderMakeService {
   }
 
   /// 核销
-  /// @code：核销码 @mergeOrder:不懂是啥，是否是合并订单？0 否 1 是?
-  Future<dynamic> checkQrOrder({required int code}) async {
+  /// @orderCodes：核销码 @mergeOrder:不懂是啥，是否是合并订单？0 否 1 是?
+  Future<OrderGetTrackingEntity?> checkQrOrder(
+      {required String orderCodes}) async {
     try {
-      final result = await ApiClient().getResult<dynamic>(
-          path: OrderApi.signOrder,
-          query: <String, int>{"code": code, "mergeOrder": 0},
+      final result = await ApiClient().postResult<OrderGetTrackingEntity>(
+          path: OrderApi.finishService,
+          query: <String, String>{"orderCodes": orderCodes},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 投诉订单
+  /// @orderCode: 订单号
+  /// @typeCode: 投诉类型，return_order/refund_order 申请退货退款/申请仅退款
+  /// @title：选择的理由
+  /// @description: 描述
+  /// @url
+  Future<OrderActionAfterEntity?> complainOrder(
+      {required String orderCode,
+      required String typeCode,
+      required String title,
+      String? description,
+      String? url}) async {
+    try {
+      final result = await ApiClient().postResult<OrderActionAfterEntity>(
+          path: OrderApi.complainOrder,
+          query: <String, String>{
+            "orderCode": orderCode,
+            "typeCode": typeCode,
+            "title": title,
+            "description": description ?? '',
+            "url": url ?? ''
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// /customerorder/cancelComplain
+  /// 用户取消售后申请
+  Future<OrderCancelCoomplainEntity?> cancelComplainOrder(
+      {required String afterSaleCode}) async {
+    try {
+      final result = await ApiClient().postResult<OrderCancelCoomplainEntity>(
+          path: OrderApi.cancelComplainOrder,
+          query: <String, String>{'afterSaleCode': afterSaleCode},
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 同意/拒绝 售后
+  Future<OrderReplyEntity?> afterSaleReplyOrder(
+      {required String afterSaleCode,
+      required String typeCode,
+      String? url,
+      dynamic content}) async {
+    try {
+      String? contentJson = json.encode(content);
+      final result = await ApiClient().postResult<OrderReplyEntity>(
+          path: OrderApi.afterSaleReply,
+          query: <String, String>{
+            'afterSaleCode': afterSaleCode,
+            'typeCode': typeCode, //'store_agree',
+            'userCode': _userController.userInfo.code.toString(),
+            'content': contentJson,
+            'url': url ?? '[]'
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 商家输入串码
+  Future<OrderGetTrackingEntity?> submitTrackingNumber({
+    required String orderCode,
+    required String trackingNumber,
+  }) async {
+    try {
+      final result = await ApiClient().postResult<OrderGetTrackingEntity>(
+          path: OrderApi.submitTrackingNumber,
+          query: <String, String>{
+            'orderCode': orderCode,
+            'trackingNumber': trackingNumber, //'store_agree',
+          },
           showLoading: true);
 
       if (result.data != null) {

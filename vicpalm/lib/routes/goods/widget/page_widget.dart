@@ -121,7 +121,7 @@ class PageWidget extends StatelessWidget {
     mContext = context;
 
     return WillPopScope(
-      onWillPop: willPop,
+      onWillPop: (onWillPop == null) ? null : willPop,
       child: Scaffold(
         backgroundColor: backgroundColor ?? DSColors.color_F8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,

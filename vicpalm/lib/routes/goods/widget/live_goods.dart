@@ -22,7 +22,7 @@ class LiveGoodsView extends StatelessWidget {
   Widget build(BuildContext context) {
     String passWord = "";
 
-    return Container(
+    return SizedBox(
       width: 172,
       height: 264,
       child: GestureDetector(
@@ -120,26 +120,23 @@ class LiveGoodsView extends StatelessWidget {
           borderRadius: const BorderRadius.all(Radius.circular(8)),
           child: Stack(
             children: [
-              Container(
-                color: Colors.blue,
-                child: Column(
-                  children: [
-                    Expanded(
-                      child: item.bgUrl != null
-                          ? DSImage.network(
-                              item.bgUrl!,
-                              height: 264,
-                              width: 172,
-                              fit: BoxFit.cover,
-                            )
-                          : const SizedBox.shrink(),
-                    )
-                  ],
-                ),
+              Column(
+                children: [
+                  Expanded(
+                    child: item.bgUrl != null
+                        ? DSImage.network(
+                            item.bgUrl!,
+                            height: 264,
+                            width: 172,
+                            fit: BoxFit.cover,
+                          )
+                        : const SizedBox.shrink(),
+                  )
+                ],
               ),
               Container(
-                padding:
-                    const EdgeInsets.only(left: 6, bottom: 6, top: 8, right: 6),
+                padding: const EdgeInsets.only(
+                    left: 6, bottom: 12, top: 4, right: 4),
                 child: Column(
                   children: [
                     Row(
@@ -153,29 +150,29 @@ class LiveGoodsView extends StatelessWidget {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              // if (live == 1)
-                              //   Container(
-                              //     padding: const EdgeInsets.symmetric(
-                              //         vertical: 2, horizontal: 5),
-                              //     decoration: BoxDecoration(
-                              //       borderRadius: const BorderRadius.all(
-                              //           Radius.circular(20)),
-                              //       color: DSColors.red,
-                              //     ),
-                              //     child: Row(
-                              //       children: [
-                              //         const Icon(
-                              //           Icons.camera,
-                              //           size: 10,
-                              //         ),
-                              //         DSText(
-                              //           data: "直播中",
-                              //           style: TextStyle(
-                              //               color: DSColors.white, fontSize: 10),
-                              //         )
-                              //       ],
-                              //     ),
-                              //   ),
+                              if (item.recordingUrl == null)
+                                Container(
+                                    padding: EdgeInsets.zero,
+                                    decoration: const BoxDecoration(
+                                        borderRadius: BorderRadius.all(
+                                            Radius.circular(20))),
+                                    child: Stack(
+                                      children: [
+                                        DSImage.asset(
+                                          "assets/images/live/img_zhibozhong_bg.png",
+                                          width: 54,
+                                          height: 18,
+                                        ),
+                                        Row(
+                                          children: [
+                                            const Icon(Icons.camera, size: 10),
+                                            Text("直播中",
+                                                style: context.t12
+                                                    .color_white(context)),
+                                          ],
+                                        ),
+                                      ],
+                                    )),
                               Container(
                                 // color: context.color_black_90,
                                 padding: const EdgeInsets.symmetric(
@@ -187,70 +184,42 @@ class LiveGoodsView extends StatelessWidget {
                                       color: context.color_white,
                                       size: 10,
                                     ),
-                                    Text(
-                                      item.hot.toString(),
-                                      style: TextStyle(
-                                          color: DSColors.white, fontSize: 10),
-                                    )
+                                    if (item.affiliationsCount != null)
+                                      Text(
+                                        item.affiliationsCount! < 10000
+                                            ? "${item.affiliationsCount}人"
+                                            : "${item.affiliationsCount! / 10000}万人",
+                                        style: context.t12.color_white(context),
+                                      )
                                   ],
                                 ),
                               )
                             ],
                           ),
                         ),
-                        Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 2, vertical: 1),
-                            decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(20)),
-                                color: DSColors.color_FFB74D),
-                            child: item.isPrivate == 1
-                                ? Row(
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(20)),
-                                            border: Border.all(
-                                              color: DSColors.white,
-                                            )),
-                                        child: Icon(
-                                          Icons.shopping_bag,
-                                          color: DSColors.color_F8CA93,
-                                          size: 10,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 2,
-                                      ),
-                                      DSText(
-                                        data: "私密",
-                                        style: TextStyle(
-                                            fontSize: 10,
-                                            color: DSColors.white),
-                                      ),
-                                    ],
-                                  )
-                                : Container())
+                        item.isPrivate == 1
+                            ? DSImage.asset(
+                                "assets/images/live/icon_private.png",
+                                height: 18,
+                                width: 43)
+                            : Container()
                       ],
                     ),
                     Expanded(child: Container()),
                     Container(
-                      margin: const EdgeInsets.only(bottom: 10),
+                      margin: const EdgeInsets.only(bottom: 4, right: 12),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Expanded(
-                              child: DSText(
-                            data: item.description,
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.white),
+                              child: Text(
+                            item.description ?? "",
+                            style: context.t14.color_white(context).fw600,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           )),
-                          const Icon(Icons.whatshot),
+                          DSImage.asset("assets/images/live/icon_praise.png",
+                              width: 20, height: 20),
                         ],
                       ),
                     ),
@@ -282,7 +251,7 @@ class LiveGoodsView extends StatelessWidget {
                         Expanded(
                             child: DSText(
                           data: item.name,
-                          style: TextStyle(fontSize: 12, color: DSColors.white),
+                          style: context.t12.color_white(context),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         )),

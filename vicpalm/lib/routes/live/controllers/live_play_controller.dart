@@ -1,8 +1,13 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -10,16 +15,19 @@ class LivePlayController extends GetxController with CService {
   /// 初始化
   LivePlayController();
 
+  ///  获取用户信息
+  final _userController = UserController();
+
   ///  地址
   final _url = "".obs;
 
-  ///
+  ///  地址
   Rx<String> get urlValue => _url;
 
-  ///
+  ///   地址
   String get url => _url.value;
 
-  ///
+  ///   地址
   set url(String val) {
     _url(val);
   }
@@ -27,10 +35,10 @@ class LivePlayController extends GetxController with CService {
   ///  直播间详情
   final _chatroomInfo = ChatroomInfo().obs;
 
-  ///
+  ///  直播间详情
   ChatroomInfo get chatroomInfo => _chatroomInfo.value;
 
-  ///
+  ///  直播间详情
   set chatroomInfo(ChatroomInfo val) {
     _chatroomInfo(val);
     _chatroomInfo.refresh();
@@ -39,13 +47,47 @@ class LivePlayController extends GetxController with CService {
   ///  商家信息
   final _merchantInfo = MerchantInfo().obs;
 
-  ///
+  ///  商家信息
   MerchantInfo get merchantInfo => _merchantInfo.value;
 
-  ///
+  ///  商家信息
   set merchantInfo(MerchantInfo val) {
     _merchantInfo(val);
     _merchantInfo.refresh();
+  }
+
+  ///  关联企业列表
+  final _merchantList = <MerchantClerk>[].obs;
+
+  ///  关联企业列表
+  List<MerchantClerk> get merchantList => _merchantList;
+
+  ///  关联企业列表
+  set merchantList(List<MerchantClerk> value) {
+    _merchantList.clear();
+    _merchantList.addAll(value);
+  }
+
+  ///  选中的商家下标
+  final _selectMerchant = 0.obs;
+
+  ///  选中的商家下标
+  int get selectMerchant => _selectMerchant.value;
+
+  ///  选中的商家下标
+  set selectMerchant(int value) {
+    _selectMerchant(value);
+  }
+
+  ///  分类
+  final _type = EventTypesEntity().obs;
+
+  ///  分类
+  EventTypesEntity get type => _type.value;
+
+  ///  分类
+  set type(EventTypesEntity value) {
+    _type(value);
   }
 
   /// 初始化
@@ -73,7 +115,7 @@ class LivePlayController extends GetxController with CService {
     chatroomInfo = await getChatroomInfo(id: id);
   }
 
-  ///  获取商家信息
+  /// 获取商家信息
   /// wzj 2021/11/15 16:38
   ///
   /// 参数：
@@ -86,6 +128,32 @@ class LivePlayController extends GetxController with CService {
   ///
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
+    final _result = await getMerchantClerkList(
+        storeCode: code, userId: _userController.userId ?? "");
+    _merchantList.addAll(_result);
+    // 自己的店排在最前面
+    final temp = <MerchantClerk>[];
+
+    for (var list in merchantList) {
+      (_userController.userId == list.merchant?.userId)
+          ? temp.insert(0, list)
+          : temp.add(list);
+    }
+    merchantList = temp;
+
+    //  选择默认的店 要有商品
+    int i = 0;
+    for (var list in merchantList) {
+      list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
+    }
+    type = await getEventTypes(
+        code: merchantList[selectMerchant].merchant?.code ?? "",
+        typeCode: json.encode(["inreward"]));
+    type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
+    type.typeList.add(EventTypesTypeList()
+      ..name = "其他"
+      ..code = "0");
+    print(type);
   }
 
   /// 收藏
@@ -93,18 +161,21 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 参数：
   ///
-  ///
   /// 结果：
-  ///
   ///
   void collect() async {
     var temp = MerchantInfo();
     temp = merchantInfo;
-    temp.merchant!.isFavorites = 1;
-    merchantInfo = temp;
     bool tag = await addCollection(
         merchantInfo.merchant?.code ?? "", CollectionType.company);
-    tag ? DSToast.show(text: "收藏成功") : null;
+    if (tag) {
+      DSToast.show(text: "收藏成功");
+      temp.merchant!.isFavorites = 1;
+    } else {
+      DSToast.show(text: "收藏失败");
+      temp.merchant!.isFavorites = 0;
+    }
+    merchantInfo = temp;
   }
 
   /// 获取拉流地址 就是直播地址

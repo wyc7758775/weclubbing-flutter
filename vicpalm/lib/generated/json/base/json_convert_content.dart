@@ -163,10 +163,14 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_ent
 import 'package:com_weclubbing_vicpalm/generated/json/post_Create_Chatroom_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/chatroom_info_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_detail_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/live_Push_Prepare_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_prepare_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_products_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_clerk_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/bank_entity.dart';
@@ -215,14 +219,22 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_e
 import 'package:com_weclubbing_vicpalm/generated/json/customer_order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/logistics_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_action_after_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_action_after_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_cancel_coomplain_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_cancel_coomplain_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_delete_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_profit_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_info_profit_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_reply_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_reply_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_submit_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/partner_details/models/career_partner_details_model_entity.dart';
@@ -295,6 +307,10 @@ import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.
 import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_services_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -1011,6 +1027,10 @@ class JsonConvert<T> {
             data as PostCreateChatroomEntity, json) as T;
       case ChatroomInfo:
         return chatroomInfoFromJson(data as ChatroomInfo, json) as T;
+      case LiveDetailEntity:
+        return liveDetailEntityFromJson(data as LiveDetailEntity, json) as T;
+      case LiveDetailList:
+        return liveDetailListFromJson(data as LiveDetailList, json) as T;
       case LivePushPrepareEntity:
         return livePushPrepareEntityFromJson(
             data as LivePushPrepareEntity, json) as T;
@@ -1029,6 +1049,20 @@ class JsonConvert<T> {
       case LivePushProductsListInRewardEventProduct:
         return livePushProductsListInRewardEventProductFromJson(
             data as LivePushProductsListInRewardEventProduct, json) as T;
+      case MerchantClerk:
+        return merchantClerkFromJson(data as MerchantClerk, json) as T;
+      case MerchantClerkMerchant:
+        return merchantClerkMerchantFromJson(
+            data as MerchantClerkMerchant, json) as T;
+      case MerchantClerkMerchantMerchantCity:
+        return merchantClerkMerchantMerchantCityFromJson(
+            data as MerchantClerkMerchantMerchantCity, json) as T;
+      case MerchantClerkMerchantMerchantProvince:
+        return merchantClerkMerchantMerchantProvinceFromJson(
+            data as MerchantClerkMerchantMerchantProvince, json) as T;
+      case MerchantClerkClerk:
+        return merchantClerkClerkFromJson(data as MerchantClerkClerk, json)
+            as T;
       case BalanceRecordListEntity:
         return balanceRecordListEntityFromJson(
             data as BalanceRecordListEntity, json) as T;
@@ -1194,8 +1228,119 @@ class JsonConvert<T> {
         return logisticsEntityFromJson(data as LogisticsEntity, json) as T;
       case LogisticsList:
         return logisticsListFromJson(data as LogisticsList, json) as T;
+      case OrderActionAfterEntity:
+        return orderActionAfterEntityFromJson(
+            data as OrderActionAfterEntity, json) as T;
+      case OrderActionAfterStore:
+        return orderActionAfterStoreFromJson(
+            data as OrderActionAfterStore, json) as T;
+      case OrderActionAfterStoreMerchantCity:
+        return orderActionAfterStoreMerchantCityFromJson(
+            data as OrderActionAfterStoreMerchantCity, json) as T;
+      case OrderActionAfterOnshelfStore:
+        return orderActionAfterOnshelfStoreFromJson(
+            data as OrderActionAfterOnshelfStore, json) as T;
+      case OrderActionAfterOnshelfStoreMerchantCity:
+        return orderActionAfterOnshelfStoreMerchantCityFromJson(
+            data as OrderActionAfterOnshelfStoreMerchantCity, json) as T;
+      case OrderActionAfterUser:
+        return orderActionAfterUserFromJson(data as OrderActionAfterUser, json)
+            as T;
+      case OrderActionAfterCoupons:
+        return orderActionAfterCouponsFromJson(
+            data as OrderActionAfterCoupons, json) as T;
+      case OrderActionAfterVariables:
+        return orderActionAfterVariablesFromJson(
+            data as OrderActionAfterVariables, json) as T;
+      case OrderActionAfterLogs:
+        return orderActionAfterLogsFromJson(data as OrderActionAfterLogs, json)
+            as T;
+      case OrderActionAfterProduct:
+        return orderActionAfterProductFromJson(
+            data as OrderActionAfterProduct, json) as T;
+      case OrderActionAfterProductStore:
+        return orderActionAfterProductStoreFromJson(
+            data as OrderActionAfterProductStore, json) as T;
+      case OrderActionAfterProductStoreMerchantCity:
+        return orderActionAfterProductStoreMerchantCityFromJson(
+            data as OrderActionAfterProductStoreMerchantCity, json) as T;
+      case OrderActionAfterProductSkus:
+        return orderActionAfterProductSkusFromJson(
+            data as OrderActionAfterProductSkus, json) as T;
+      case OrderActionAfterProductFileJsonObj:
+        return orderActionAfterProductFileJsonObjFromJson(
+            data as OrderActionAfterProductFileJsonObj, json) as T;
+      case OrderActionAfterSettlements:
+        return orderActionAfterSettlementsFromJson(
+            data as OrderActionAfterSettlements, json) as T;
+      case OrderActionAfterSettlementsUser:
+        return orderActionAfterSettlementsUserFromJson(
+            data as OrderActionAfterSettlementsUser, json) as T;
+      case OrderActionAfterOrderAfter:
+        return orderActionAfterOrderAfterFromJson(
+            data as OrderActionAfterOrderAfter, json) as T;
+      case OrderCancelCoomplainEntity:
+        return orderCancelCoomplainEntityFromJson(
+            data as OrderCancelCoomplainEntity, json) as T;
+      case OrderCancelCoomplainStore:
+        return orderCancelCoomplainStoreFromJson(
+            data as OrderCancelCoomplainStore, json) as T;
+      case OrderCancelCoomplainStoreMerchantCity:
+        return orderCancelCoomplainStoreMerchantCityFromJson(
+            data as OrderCancelCoomplainStoreMerchantCity, json) as T;
+      case OrderCancelCoomplainOnshelfStore:
+        return orderCancelCoomplainOnshelfStoreFromJson(
+            data as OrderCancelCoomplainOnshelfStore, json) as T;
+      case OrderCancelCoomplainOnshelfStoreMerchantCity:
+        return orderCancelCoomplainOnshelfStoreMerchantCityFromJson(
+            data as OrderCancelCoomplainOnshelfStoreMerchantCity, json) as T;
+      case OrderCancelCoomplainUser:
+        return orderCancelCoomplainUserFromJson(
+            data as OrderCancelCoomplainUser, json) as T;
+      case OrderCancelCoomplainCoupons:
+        return orderCancelCoomplainCouponsFromJson(
+            data as OrderCancelCoomplainCoupons, json) as T;
+      case OrderCancelCoomplainVariables:
+        return orderCancelCoomplainVariablesFromJson(
+            data as OrderCancelCoomplainVariables, json) as T;
+      case OrderCancelCoomplainLogs:
+        return orderCancelCoomplainLogsFromJson(
+            data as OrderCancelCoomplainLogs, json) as T;
+      case OrderCancelCoomplainProduct:
+        return orderCancelCoomplainProductFromJson(
+            data as OrderCancelCoomplainProduct, json) as T;
+      case OrderCancelCoomplainProductStore:
+        return orderCancelCoomplainProductStoreFromJson(
+            data as OrderCancelCoomplainProductStore, json) as T;
+      case OrderCancelCoomplainProductStoreMerchantCity:
+        return orderCancelCoomplainProductStoreMerchantCityFromJson(
+            data as OrderCancelCoomplainProductStoreMerchantCity, json) as T;
+      case OrderCancelCoomplainProductSkus:
+        return orderCancelCoomplainProductSkusFromJson(
+            data as OrderCancelCoomplainProductSkus, json) as T;
+      case OrderCancelCoomplainProductFileJsonObj:
+        return orderCancelCoomplainProductFileJsonObjFromJson(
+            data as OrderCancelCoomplainProductFileJsonObj, json) as T;
+      case OrderCancelCoomplainAfterSale:
+        return orderCancelCoomplainAfterSaleFromJson(
+            data as OrderCancelCoomplainAfterSale, json) as T;
+      case OrderCancelCoomplainSettlements:
+        return orderCancelCoomplainSettlementsFromJson(
+            data as OrderCancelCoomplainSettlements, json) as T;
+      case OrderCancelCoomplainSettlementsUser:
+        return orderCancelCoomplainSettlementsUserFromJson(
+            data as OrderCancelCoomplainSettlementsUser, json) as T;
+      case OrderCancelCoomplainAfterSales:
+        return orderCancelCoomplainAfterSalesFromJson(
+            data as OrderCancelCoomplainAfterSales, json) as T;
+      case OrderCancelCoomplainOrderAfter:
+        return orderCancelCoomplainOrderAfterFromJson(
+            data as OrderCancelCoomplainOrderAfter, json) as T;
       case OrderDeleteEntity:
         return orderDeleteEntityFromJson(data as OrderDeleteEntity, json) as T;
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityFromJson(
+            data as OrderGetTrackingEntity, json) as T;
       case OrderInfoEntity:
         return orderInfoEntityFromJson(data as OrderInfoEntity, json) as T;
       case OrderInfoStore:
@@ -1213,6 +1358,24 @@ class JsonConvert<T> {
       case OrderInfoItemsCoupons:
         return orderInfoItemsCouponsFromJson(
             data as OrderInfoItemsCoupons, json) as T;
+      case OrderInfoItemsAfterSale:
+        return orderInfoItemsAfterSaleFromJson(
+            data as OrderInfoItemsAfterSale, json) as T;
+      case OrderInfoItemsAfterSaleEntity:
+        return orderInfoItemsAfterSaleEntityFromJson(
+            data as OrderInfoItemsAfterSaleEntity, json) as T;
+      case OrderInfoItemsAfterSaleUser:
+        return orderInfoItemsAfterSaleUserFromJson(
+            data as OrderInfoItemsAfterSaleUser, json) as T;
+      case OrderInfoItemsAfterSaleContentVars:
+        return orderInfoItemsAfterSaleContentVarsFromJson(
+            data as OrderInfoItemsAfterSaleContentVars, json) as T;
+      case OrderInfoItemsOrderAfter:
+        return orderInfoItemsOrderAfterFromJson(
+            data as OrderInfoItemsOrderAfter, json) as T;
+      case OrderInfoItemsLogisticsInfo:
+        return orderInfoItemsLogisticsInfoFromJson(
+            data as OrderInfoItemsLogisticsInfo, json) as T;
       case OrderInfoProduct:
         return orderInfoProductFromJson(data as OrderInfoProduct, json) as T;
       case OrderInfoProductStore:
@@ -1242,6 +1405,8 @@ class JsonConvert<T> {
       case OrderListResponseEntity:
         return orderListResponseEntityFromJson(
             data as OrderListResponseEntity, json) as T;
+      case OrderReplyEntity:
+        return orderReplyEntityFromJson(data as OrderReplyEntity, json) as T;
       case ShoppingCartSubmitResponseEntity:
         return shoppingCartSubmitResponseEntityFromJson(
             data as ShoppingCartSubmitResponseEntity, json) as T;
@@ -1542,6 +1707,19 @@ class JsonConvert<T> {
         return feeItemFromJson(data as FeeItem, json) as T;
       case FeeItemDefaultSelect:
         return feeItemDefaultSelectFromJson(data as FeeItemDefaultSelect, json)
+            as T;
+      case FeePayInfoEntity:
+        return feePayInfoEntityFromJson(data as FeePayInfoEntity, json) as T;
+      case FeePayInfoPayDetail:
+        return feePayInfoPayDetailFromJson(data as FeePayInfoPayDetail, json)
+            as T;
+      case FeePayInfoServices:
+        return feePayInfoServicesFromJson(data as FeePayInfoServices, json)
+            as T;
+      case FeePayInfoList:
+        return feePayInfoListFromJson(data as FeePayInfoList, json) as T;
+      case FeePayServicesEntity:
+        return feePayServicesEntityFromJson(data as FeePayServicesEntity, json)
             as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
@@ -2464,6 +2642,10 @@ class JsonConvert<T> {
         return postCreateChatroomEntityToJson(data as PostCreateChatroomEntity);
       case ChatroomInfo:
         return chatroomInfoToJson(data as ChatroomInfo);
+      case LiveDetailEntity:
+        return liveDetailEntityToJson(data as LiveDetailEntity);
+      case LiveDetailList:
+        return liveDetailListToJson(data as LiveDetailList);
       case LivePushPrepareEntity:
         return livePushPrepareEntityToJson(data as LivePushPrepareEntity);
       case LivePushProductsEntity:
@@ -2479,6 +2661,18 @@ class JsonConvert<T> {
       case LivePushProductsListInRewardEventProduct:
         return livePushProductsListInRewardEventProductToJson(
             data as LivePushProductsListInRewardEventProduct);
+      case MerchantClerk:
+        return merchantClerkToJson(data as MerchantClerk);
+      case MerchantClerkMerchant:
+        return merchantClerkMerchantToJson(data as MerchantClerkMerchant);
+      case MerchantClerkMerchantMerchantCity:
+        return merchantClerkMerchantMerchantCityToJson(
+            data as MerchantClerkMerchantMerchantCity);
+      case MerchantClerkMerchantMerchantProvince:
+        return merchantClerkMerchantMerchantProvinceToJson(
+            data as MerchantClerkMerchantMerchantProvince);
+      case MerchantClerkClerk:
+        return merchantClerkClerkToJson(data as MerchantClerkClerk);
       case BalanceRecordListEntity:
         return balanceRecordListEntityToJson(data as BalanceRecordListEntity);
       case BalanceRecordListList:
@@ -2622,8 +2816,110 @@ class JsonConvert<T> {
         return logisticsEntityToJson(data as LogisticsEntity);
       case LogisticsList:
         return logisticsListToJson(data as LogisticsList);
+      case OrderActionAfterEntity:
+        return orderActionAfterEntityToJson(data as OrderActionAfterEntity);
+      case OrderActionAfterStore:
+        return orderActionAfterStoreToJson(data as OrderActionAfterStore);
+      case OrderActionAfterStoreMerchantCity:
+        return orderActionAfterStoreMerchantCityToJson(
+            data as OrderActionAfterStoreMerchantCity);
+      case OrderActionAfterOnshelfStore:
+        return orderActionAfterOnshelfStoreToJson(
+            data as OrderActionAfterOnshelfStore);
+      case OrderActionAfterOnshelfStoreMerchantCity:
+        return orderActionAfterOnshelfStoreMerchantCityToJson(
+            data as OrderActionAfterOnshelfStoreMerchantCity);
+      case OrderActionAfterUser:
+        return orderActionAfterUserToJson(data as OrderActionAfterUser);
+      case OrderActionAfterCoupons:
+        return orderActionAfterCouponsToJson(data as OrderActionAfterCoupons);
+      case OrderActionAfterVariables:
+        return orderActionAfterVariablesToJson(
+            data as OrderActionAfterVariables);
+      case OrderActionAfterLogs:
+        return orderActionAfterLogsToJson(data as OrderActionAfterLogs);
+      case OrderActionAfterProduct:
+        return orderActionAfterProductToJson(data as OrderActionAfterProduct);
+      case OrderActionAfterProductStore:
+        return orderActionAfterProductStoreToJson(
+            data as OrderActionAfterProductStore);
+      case OrderActionAfterProductStoreMerchantCity:
+        return orderActionAfterProductStoreMerchantCityToJson(
+            data as OrderActionAfterProductStoreMerchantCity);
+      case OrderActionAfterProductSkus:
+        return orderActionAfterProductSkusToJson(
+            data as OrderActionAfterProductSkus);
+      case OrderActionAfterProductFileJsonObj:
+        return orderActionAfterProductFileJsonObjToJson(
+            data as OrderActionAfterProductFileJsonObj);
+      case OrderActionAfterSettlements:
+        return orderActionAfterSettlementsToJson(
+            data as OrderActionAfterSettlements);
+      case OrderActionAfterSettlementsUser:
+        return orderActionAfterSettlementsUserToJson(
+            data as OrderActionAfterSettlementsUser);
+      case OrderActionAfterOrderAfter:
+        return orderActionAfterOrderAfterToJson(
+            data as OrderActionAfterOrderAfter);
+      case OrderCancelCoomplainEntity:
+        return orderCancelCoomplainEntityToJson(
+            data as OrderCancelCoomplainEntity);
+      case OrderCancelCoomplainStore:
+        return orderCancelCoomplainStoreToJson(
+            data as OrderCancelCoomplainStore);
+      case OrderCancelCoomplainStoreMerchantCity:
+        return orderCancelCoomplainStoreMerchantCityToJson(
+            data as OrderCancelCoomplainStoreMerchantCity);
+      case OrderCancelCoomplainOnshelfStore:
+        return orderCancelCoomplainOnshelfStoreToJson(
+            data as OrderCancelCoomplainOnshelfStore);
+      case OrderCancelCoomplainOnshelfStoreMerchantCity:
+        return orderCancelCoomplainOnshelfStoreMerchantCityToJson(
+            data as OrderCancelCoomplainOnshelfStoreMerchantCity);
+      case OrderCancelCoomplainUser:
+        return orderCancelCoomplainUserToJson(data as OrderCancelCoomplainUser);
+      case OrderCancelCoomplainCoupons:
+        return orderCancelCoomplainCouponsToJson(
+            data as OrderCancelCoomplainCoupons);
+      case OrderCancelCoomplainVariables:
+        return orderCancelCoomplainVariablesToJson(
+            data as OrderCancelCoomplainVariables);
+      case OrderCancelCoomplainLogs:
+        return orderCancelCoomplainLogsToJson(data as OrderCancelCoomplainLogs);
+      case OrderCancelCoomplainProduct:
+        return orderCancelCoomplainProductToJson(
+            data as OrderCancelCoomplainProduct);
+      case OrderCancelCoomplainProductStore:
+        return orderCancelCoomplainProductStoreToJson(
+            data as OrderCancelCoomplainProductStore);
+      case OrderCancelCoomplainProductStoreMerchantCity:
+        return orderCancelCoomplainProductStoreMerchantCityToJson(
+            data as OrderCancelCoomplainProductStoreMerchantCity);
+      case OrderCancelCoomplainProductSkus:
+        return orderCancelCoomplainProductSkusToJson(
+            data as OrderCancelCoomplainProductSkus);
+      case OrderCancelCoomplainProductFileJsonObj:
+        return orderCancelCoomplainProductFileJsonObjToJson(
+            data as OrderCancelCoomplainProductFileJsonObj);
+      case OrderCancelCoomplainAfterSale:
+        return orderCancelCoomplainAfterSaleToJson(
+            data as OrderCancelCoomplainAfterSale);
+      case OrderCancelCoomplainSettlements:
+        return orderCancelCoomplainSettlementsToJson(
+            data as OrderCancelCoomplainSettlements);
+      case OrderCancelCoomplainSettlementsUser:
+        return orderCancelCoomplainSettlementsUserToJson(
+            data as OrderCancelCoomplainSettlementsUser);
+      case OrderCancelCoomplainAfterSales:
+        return orderCancelCoomplainAfterSalesToJson(
+            data as OrderCancelCoomplainAfterSales);
+      case OrderCancelCoomplainOrderAfter:
+        return orderCancelCoomplainOrderAfterToJson(
+            data as OrderCancelCoomplainOrderAfter);
       case OrderDeleteEntity:
         return orderDeleteEntityToJson(data as OrderDeleteEntity);
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case OrderInfoEntity:
         return orderInfoEntityToJson(data as OrderInfoEntity);
       case OrderInfoStore:
@@ -2638,6 +2934,22 @@ class JsonConvert<T> {
         return orderInfoItemsToJson(data as OrderInfoItems);
       case OrderInfoItemsCoupons:
         return orderInfoItemsCouponsToJson(data as OrderInfoItemsCoupons);
+      case OrderInfoItemsAfterSale:
+        return orderInfoItemsAfterSaleToJson(data as OrderInfoItemsAfterSale);
+      case OrderInfoItemsAfterSaleEntity:
+        return orderInfoItemsAfterSaleEntityToJson(
+            data as OrderInfoItemsAfterSaleEntity);
+      case OrderInfoItemsAfterSaleUser:
+        return orderInfoItemsAfterSaleUserToJson(
+            data as OrderInfoItemsAfterSaleUser);
+      case OrderInfoItemsAfterSaleContentVars:
+        return orderInfoItemsAfterSaleContentVarsToJson(
+            data as OrderInfoItemsAfterSaleContentVars);
+      case OrderInfoItemsOrderAfter:
+        return orderInfoItemsOrderAfterToJson(data as OrderInfoItemsOrderAfter);
+      case OrderInfoItemsLogisticsInfo:
+        return orderInfoItemsLogisticsInfoToJson(
+            data as OrderInfoItemsLogisticsInfo);
       case OrderInfoProduct:
         return orderInfoProductToJson(data as OrderInfoProduct);
       case OrderInfoProductStore:
@@ -2661,6 +2973,8 @@ class JsonConvert<T> {
         return orderInfoProfitUserToJson(data as OrderInfoProfitUser);
       case OrderListResponseEntity:
         return orderListResponseEntityToJson(data as OrderListResponseEntity);
+      case OrderReplyEntity:
+        return orderReplyEntityToJson(data as OrderReplyEntity);
       case ShoppingCartSubmitResponseEntity:
         return shoppingCartSubmitResponseEntityToJson(
             data as ShoppingCartSubmitResponseEntity);
@@ -2914,6 +3228,16 @@ class JsonConvert<T> {
         return feeItemToJson(data as FeeItem);
       case FeeItemDefaultSelect:
         return feeItemDefaultSelectToJson(data as FeeItemDefaultSelect);
+      case FeePayInfoEntity:
+        return feePayInfoEntityToJson(data as FeePayInfoEntity);
+      case FeePayInfoPayDetail:
+        return feePayInfoPayDetailToJson(data as FeePayInfoPayDetail);
+      case FeePayInfoServices:
+        return feePayInfoServicesToJson(data as FeePayInfoServices);
+      case FeePayInfoList:
+        return feePayInfoListToJson(data as FeePayInfoList);
+      case FeePayServicesEntity:
+        return feePayServicesEntityToJson(data as FeePayServicesEntity);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -3909,6 +4233,12 @@ class JsonConvert<T> {
     if (type == (ChatroomInfo).toString()) {
       return ChatroomInfo().fromJson(json);
     }
+    if (type == (LiveDetailEntity).toString()) {
+      return LiveDetailEntity().fromJson(json);
+    }
+    if (type == (LiveDetailList).toString()) {
+      return LiveDetailList().fromJson(json);
+    }
     if (type == (LivePushPrepareEntity).toString()) {
       return LivePushPrepareEntity().fromJson(json);
     }
@@ -3926,6 +4256,21 @@ class JsonConvert<T> {
     }
     if (type == (LivePushProductsListInRewardEventProduct).toString()) {
       return LivePushProductsListInRewardEventProduct().fromJson(json);
+    }
+    if (type == (MerchantClerk).toString()) {
+      return MerchantClerk().fromJson(json);
+    }
+    if (type == (MerchantClerkMerchant).toString()) {
+      return MerchantClerkMerchant().fromJson(json);
+    }
+    if (type == (MerchantClerkMerchantMerchantCity).toString()) {
+      return MerchantClerkMerchantMerchantCity().fromJson(json);
+    }
+    if (type == (MerchantClerkMerchantMerchantProvince).toString()) {
+      return MerchantClerkMerchantMerchantProvince().fromJson(json);
+    }
+    if (type == (MerchantClerkClerk).toString()) {
+      return MerchantClerkClerk().fromJson(json);
     }
     if (type == (BalanceRecordListEntity).toString()) {
       return BalanceRecordListEntity().fromJson(json);
@@ -4113,8 +4458,119 @@ class JsonConvert<T> {
     if (type == (LogisticsList).toString()) {
       return LogisticsList().fromJson(json);
     }
+    if (type == (OrderActionAfterEntity).toString()) {
+      return OrderActionAfterEntity().fromJson(json);
+    }
+    if (type == (OrderActionAfterStore).toString()) {
+      return OrderActionAfterStore().fromJson(json);
+    }
+    if (type == (OrderActionAfterStoreMerchantCity).toString()) {
+      return OrderActionAfterStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderActionAfterOnshelfStore).toString()) {
+      return OrderActionAfterOnshelfStore().fromJson(json);
+    }
+    if (type == (OrderActionAfterOnshelfStoreMerchantCity).toString()) {
+      return OrderActionAfterOnshelfStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderActionAfterUser).toString()) {
+      return OrderActionAfterUser().fromJson(json);
+    }
+    if (type == (OrderActionAfterCoupons).toString()) {
+      return OrderActionAfterCoupons().fromJson(json);
+    }
+    if (type == (OrderActionAfterVariables).toString()) {
+      return OrderActionAfterVariables().fromJson(json);
+    }
+    if (type == (OrderActionAfterLogs).toString()) {
+      return OrderActionAfterLogs().fromJson(json);
+    }
+    if (type == (OrderActionAfterProduct).toString()) {
+      return OrderActionAfterProduct().fromJson(json);
+    }
+    if (type == (OrderActionAfterProductStore).toString()) {
+      return OrderActionAfterProductStore().fromJson(json);
+    }
+    if (type == (OrderActionAfterProductStoreMerchantCity).toString()) {
+      return OrderActionAfterProductStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderActionAfterProductSkus).toString()) {
+      return OrderActionAfterProductSkus().fromJson(json);
+    }
+    if (type == (OrderActionAfterProductFileJsonObj).toString()) {
+      return OrderActionAfterProductFileJsonObj().fromJson(json);
+    }
+    if (type == (OrderActionAfterSettlements).toString()) {
+      return OrderActionAfterSettlements().fromJson(json);
+    }
+    if (type == (OrderActionAfterSettlementsUser).toString()) {
+      return OrderActionAfterSettlementsUser().fromJson(json);
+    }
+    if (type == (OrderActionAfterOrderAfter).toString()) {
+      return OrderActionAfterOrderAfter().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainEntity).toString()) {
+      return OrderCancelCoomplainEntity().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainStore).toString()) {
+      return OrderCancelCoomplainStore().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainStoreMerchantCity).toString()) {
+      return OrderCancelCoomplainStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainOnshelfStore).toString()) {
+      return OrderCancelCoomplainOnshelfStore().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainOnshelfStoreMerchantCity).toString()) {
+      return OrderCancelCoomplainOnshelfStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainUser).toString()) {
+      return OrderCancelCoomplainUser().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainCoupons).toString()) {
+      return OrderCancelCoomplainCoupons().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainVariables).toString()) {
+      return OrderCancelCoomplainVariables().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainLogs).toString()) {
+      return OrderCancelCoomplainLogs().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainProduct).toString()) {
+      return OrderCancelCoomplainProduct().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainProductStore).toString()) {
+      return OrderCancelCoomplainProductStore().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainProductStoreMerchantCity).toString()) {
+      return OrderCancelCoomplainProductStoreMerchantCity().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainProductSkus).toString()) {
+      return OrderCancelCoomplainProductSkus().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainProductFileJsonObj).toString()) {
+      return OrderCancelCoomplainProductFileJsonObj().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainAfterSale).toString()) {
+      return OrderCancelCoomplainAfterSale().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainSettlements).toString()) {
+      return OrderCancelCoomplainSettlements().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainSettlementsUser).toString()) {
+      return OrderCancelCoomplainSettlementsUser().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainAfterSales).toString()) {
+      return OrderCancelCoomplainAfterSales().fromJson(json);
+    }
+    if (type == (OrderCancelCoomplainOrderAfter).toString()) {
+      return OrderCancelCoomplainOrderAfter().fromJson(json);
+    }
     if (type == (OrderDeleteEntity).toString()) {
       return OrderDeleteEntity().fromJson(json);
+    }
+    if (type == (OrderGetTrackingEntity).toString()) {
+      return OrderGetTrackingEntity().fromJson(json);
     }
     if (type == (OrderInfoEntity).toString()) {
       return OrderInfoEntity().fromJson(json);
@@ -4136,6 +4592,24 @@ class JsonConvert<T> {
     }
     if (type == (OrderInfoItemsCoupons).toString()) {
       return OrderInfoItemsCoupons().fromJson(json);
+    }
+    if (type == (OrderInfoItemsAfterSale).toString()) {
+      return OrderInfoItemsAfterSale().fromJson(json);
+    }
+    if (type == (OrderInfoItemsAfterSaleEntity).toString()) {
+      return OrderInfoItemsAfterSaleEntity().fromJson(json);
+    }
+    if (type == (OrderInfoItemsAfterSaleUser).toString()) {
+      return OrderInfoItemsAfterSaleUser().fromJson(json);
+    }
+    if (type == (OrderInfoItemsAfterSaleContentVars).toString()) {
+      return OrderInfoItemsAfterSaleContentVars().fromJson(json);
+    }
+    if (type == (OrderInfoItemsOrderAfter).toString()) {
+      return OrderInfoItemsOrderAfter().fromJson(json);
+    }
+    if (type == (OrderInfoItemsLogisticsInfo).toString()) {
+      return OrderInfoItemsLogisticsInfo().fromJson(json);
     }
     if (type == (OrderInfoProduct).toString()) {
       return OrderInfoProduct().fromJson(json);
@@ -4166,6 +4640,9 @@ class JsonConvert<T> {
     }
     if (type == (OrderListResponseEntity).toString()) {
       return OrderListResponseEntity().fromJson(json);
+    }
+    if (type == (OrderReplyEntity).toString()) {
+      return OrderReplyEntity().fromJson(json);
     }
     if (type == (ShoppingCartSubmitResponseEntity).toString()) {
       return ShoppingCartSubmitResponseEntity().fromJson(json);
@@ -4508,6 +4985,21 @@ class JsonConvert<T> {
     }
     if (type == (FeeItemDefaultSelect).toString()) {
       return FeeItemDefaultSelect().fromJson(json);
+    }
+    if (type == (FeePayInfoEntity).toString()) {
+      return FeePayInfoEntity().fromJson(json);
+    }
+    if (type == (FeePayInfoPayDetail).toString()) {
+      return FeePayInfoPayDetail().fromJson(json);
+    }
+    if (type == (FeePayInfoServices).toString()) {
+      return FeePayInfoServices().fromJson(json);
+    }
+    if (type == (FeePayInfoList).toString()) {
+      return FeePayInfoList().fromJson(json);
+    }
+    if (type == (FeePayServicesEntity).toString()) {
+      return FeePayServicesEntity().fromJson(json);
     }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
@@ -6118,6 +6610,16 @@ class JsonConvert<T> {
       return data.map<ChatroomInfo>((e) => ChatroomInfo().fromJson(e)).toList()
           as M;
     }
+    if (<LiveDetailEntity>[] is M) {
+      return data
+          .map<LiveDetailEntity>((e) => LiveDetailEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LiveDetailList>[] is M) {
+      return data
+          .map<LiveDetailList>((e) => LiveDetailList().fromJson(e))
+          .toList() as M;
+    }
     if (<LivePushPrepareEntity>[] is M) {
       return data
           .map<LivePushPrepareEntity>(
@@ -6151,6 +6653,34 @@ class JsonConvert<T> {
       return data
           .map<LivePushProductsListInRewardEventProduct>(
               (e) => LivePushProductsListInRewardEventProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantClerk>[] is M) {
+      return data
+          .map<MerchantClerk>((e) => MerchantClerk().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantClerkMerchant>[] is M) {
+      return data
+          .map<MerchantClerkMerchant>(
+              (e) => MerchantClerkMerchant().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantClerkMerchantMerchantCity>[] is M) {
+      return data
+          .map<MerchantClerkMerchantMerchantCity>(
+              (e) => MerchantClerkMerchantMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantClerkMerchantMerchantProvince>[] is M) {
+      return data
+          .map<MerchantClerkMerchantMerchantProvince>(
+              (e) => MerchantClerkMerchantMerchantProvince().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantClerkClerk>[] is M) {
+      return data
+          .map<MerchantClerkClerk>((e) => MerchantClerkClerk().fromJson(e))
           .toList() as M;
     }
     if (<BalanceRecordListEntity>[] is M) {
@@ -6486,9 +7016,229 @@ class JsonConvert<T> {
           .map<LogisticsList>((e) => LogisticsList().fromJson(e))
           .toList() as M;
     }
+    if (<OrderActionAfterEntity>[] is M) {
+      return data
+          .map<OrderActionAfterEntity>(
+              (e) => OrderActionAfterEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterStore>[] is M) {
+      return data
+          .map<OrderActionAfterStore>(
+              (e) => OrderActionAfterStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderActionAfterStoreMerchantCity>(
+              (e) => OrderActionAfterStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterOnshelfStore>[] is M) {
+      return data
+          .map<OrderActionAfterOnshelfStore>(
+              (e) => OrderActionAfterOnshelfStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterOnshelfStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderActionAfterOnshelfStoreMerchantCity>(
+              (e) => OrderActionAfterOnshelfStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterUser>[] is M) {
+      return data
+          .map<OrderActionAfterUser>((e) => OrderActionAfterUser().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterCoupons>[] is M) {
+      return data
+          .map<OrderActionAfterCoupons>(
+              (e) => OrderActionAfterCoupons().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterVariables>[] is M) {
+      return data
+          .map<OrderActionAfterVariables>(
+              (e) => OrderActionAfterVariables().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterLogs>[] is M) {
+      return data
+          .map<OrderActionAfterLogs>((e) => OrderActionAfterLogs().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterProduct>[] is M) {
+      return data
+          .map<OrderActionAfterProduct>(
+              (e) => OrderActionAfterProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterProductStore>[] is M) {
+      return data
+          .map<OrderActionAfterProductStore>(
+              (e) => OrderActionAfterProductStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterProductStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderActionAfterProductStoreMerchantCity>(
+              (e) => OrderActionAfterProductStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterProductSkus>[] is M) {
+      return data
+          .map<OrderActionAfterProductSkus>(
+              (e) => OrderActionAfterProductSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterProductFileJsonObj>[] is M) {
+      return data
+          .map<OrderActionAfterProductFileJsonObj>(
+              (e) => OrderActionAfterProductFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterSettlements>[] is M) {
+      return data
+          .map<OrderActionAfterSettlements>(
+              (e) => OrderActionAfterSettlements().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterSettlementsUser>[] is M) {
+      return data
+          .map<OrderActionAfterSettlementsUser>(
+              (e) => OrderActionAfterSettlementsUser().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderActionAfterOrderAfter>[] is M) {
+      return data
+          .map<OrderActionAfterOrderAfter>(
+              (e) => OrderActionAfterOrderAfter().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainEntity>[] is M) {
+      return data
+          .map<OrderCancelCoomplainEntity>(
+              (e) => OrderCancelCoomplainEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainStore>[] is M) {
+      return data
+          .map<OrderCancelCoomplainStore>(
+              (e) => OrderCancelCoomplainStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderCancelCoomplainStoreMerchantCity>(
+              (e) => OrderCancelCoomplainStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainOnshelfStore>[] is M) {
+      return data
+          .map<OrderCancelCoomplainOnshelfStore>(
+              (e) => OrderCancelCoomplainOnshelfStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainOnshelfStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderCancelCoomplainOnshelfStoreMerchantCity>(
+              (e) => OrderCancelCoomplainOnshelfStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainUser>[] is M) {
+      return data
+          .map<OrderCancelCoomplainUser>(
+              (e) => OrderCancelCoomplainUser().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainCoupons>[] is M) {
+      return data
+          .map<OrderCancelCoomplainCoupons>(
+              (e) => OrderCancelCoomplainCoupons().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainVariables>[] is M) {
+      return data
+          .map<OrderCancelCoomplainVariables>(
+              (e) => OrderCancelCoomplainVariables().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainLogs>[] is M) {
+      return data
+          .map<OrderCancelCoomplainLogs>(
+              (e) => OrderCancelCoomplainLogs().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainProduct>[] is M) {
+      return data
+          .map<OrderCancelCoomplainProduct>(
+              (e) => OrderCancelCoomplainProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainProductStore>[] is M) {
+      return data
+          .map<OrderCancelCoomplainProductStore>(
+              (e) => OrderCancelCoomplainProductStore().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainProductStoreMerchantCity>[] is M) {
+      return data
+          .map<OrderCancelCoomplainProductStoreMerchantCity>(
+              (e) => OrderCancelCoomplainProductStoreMerchantCity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainProductSkus>[] is M) {
+      return data
+          .map<OrderCancelCoomplainProductSkus>(
+              (e) => OrderCancelCoomplainProductSkus().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainProductFileJsonObj>[] is M) {
+      return data
+          .map<OrderCancelCoomplainProductFileJsonObj>(
+              (e) => OrderCancelCoomplainProductFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainAfterSale>[] is M) {
+      return data
+          .map<OrderCancelCoomplainAfterSale>(
+              (e) => OrderCancelCoomplainAfterSale().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainSettlements>[] is M) {
+      return data
+          .map<OrderCancelCoomplainSettlements>(
+              (e) => OrderCancelCoomplainSettlements().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainSettlementsUser>[] is M) {
+      return data
+          .map<OrderCancelCoomplainSettlementsUser>(
+              (e) => OrderCancelCoomplainSettlementsUser().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainAfterSales>[] is M) {
+      return data
+          .map<OrderCancelCoomplainAfterSales>(
+              (e) => OrderCancelCoomplainAfterSales().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderCancelCoomplainOrderAfter>[] is M) {
+      return data
+          .map<OrderCancelCoomplainOrderAfter>(
+              (e) => OrderCancelCoomplainOrderAfter().fromJson(e))
+          .toList() as M;
+    }
     if (<OrderDeleteEntity>[] is M) {
       return data
           .map<OrderDeleteEntity>((e) => OrderDeleteEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderGetTrackingEntity>[] is M) {
+      return data
+          .map<OrderGetTrackingEntity>(
+              (e) => OrderGetTrackingEntity().fromJson(e))
           .toList() as M;
     }
     if (<OrderInfoEntity>[] is M) {
@@ -6526,6 +7276,42 @@ class JsonConvert<T> {
       return data
           .map<OrderInfoItemsCoupons>(
               (e) => OrderInfoItemsCoupons().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsAfterSale>[] is M) {
+      return data
+          .map<OrderInfoItemsAfterSale>(
+              (e) => OrderInfoItemsAfterSale().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsAfterSaleEntity>[] is M) {
+      return data
+          .map<OrderInfoItemsAfterSaleEntity>(
+              (e) => OrderInfoItemsAfterSaleEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsAfterSaleUser>[] is M) {
+      return data
+          .map<OrderInfoItemsAfterSaleUser>(
+              (e) => OrderInfoItemsAfterSaleUser().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsAfterSaleContentVars>[] is M) {
+      return data
+          .map<OrderInfoItemsAfterSaleContentVars>(
+              (e) => OrderInfoItemsAfterSaleContentVars().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsOrderAfter>[] is M) {
+      return data
+          .map<OrderInfoItemsOrderAfter>(
+              (e) => OrderInfoItemsOrderAfter().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderInfoItemsLogisticsInfo>[] is M) {
+      return data
+          .map<OrderInfoItemsLogisticsInfo>(
+              (e) => OrderInfoItemsLogisticsInfo().fromJson(e))
           .toList() as M;
     }
     if (<OrderInfoProduct>[] is M) {
@@ -6582,6 +7368,11 @@ class JsonConvert<T> {
       return data
           .map<OrderListResponseEntity>(
               (e) => OrderListResponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderReplyEntity>[] is M) {
+      return data
+          .map<OrderReplyEntity>((e) => OrderReplyEntity().fromJson(e))
           .toList() as M;
     }
     if (<ShoppingCartSubmitResponseEntity>[] is M) {
@@ -7164,6 +7955,31 @@ class JsonConvert<T> {
     if (<FeeItemDefaultSelect>[] is M) {
       return data
           .map<FeeItemDefaultSelect>((e) => FeeItemDefaultSelect().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoEntity>[] is M) {
+      return data
+          .map<FeePayInfoEntity>((e) => FeePayInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoPayDetail>[] is M) {
+      return data
+          .map<FeePayInfoPayDetail>((e) => FeePayInfoPayDetail().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoServices>[] is M) {
+      return data
+          .map<FeePayInfoServices>((e) => FeePayInfoServices().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayInfoList>[] is M) {
+      return data
+          .map<FeePayInfoList>((e) => FeePayInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayServicesEntity>[] is M) {
+      return data
+          .map<FeePayServicesEntity>((e) => FeePayServicesEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetWechatOpenIdResponseData>[] is M) {

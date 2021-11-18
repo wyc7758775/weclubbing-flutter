@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/merchant_news_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_image.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
@@ -22,8 +24,12 @@ mixin MerchantNewService {
   Future<String> getTagCode() async {
     try {
       if (_userInfo.userInfo.merchantCode != null) {
-        final _result = await _merchantNewsRepository.getTagCode(
-            merchantCode: _userInfo.userInfo.merchantCode!);
+        final _result = await ApiClient().getResult<List<TagResponse>>(
+            // showLoading: true,
+            path: MerchantNewsCreateApi.merchantTagList,
+            query: <String, String>{
+              "merchantCode": _userInfo.userInfo.merchantCode!,
+            });
         if (_result.result && _result.data != null) {
           return _result.data![0].tagCode ?? "";
         }
@@ -38,15 +44,20 @@ mixin MerchantNewService {
   Future<List<TagResponse>> getMerchantNewTypeList() async {
     try {
       if (_userInfo.userInfo.merchantCode != null) {
-        final _result = await _merchantNewsRepository.getMerchantNewTypeList(
-            merchantCode: _userInfo.userInfo.merchantCode!,
-            tagCode: await getTagCode());
+        final _result = await ApiClient().getResult<List<TagResponse>>(
+            showLoading: true,
+            path: MerchantNewsCreateApi.merchantNewsTypeList,
+            query: <String, String>{
+              "merchantCode": _userInfo.userInfo.merchantCode!,
+              "tagCode": await getTagCode(),
+            });
+
         if (_result.result && _result.data != null) {
           return _result.data!;
         }
       }
     } catch (e) {
-      Logger().debug("message", error: e);
+      Logger().debug("getMerchantNewTypeList", error: e);
     }
     return [];
   }

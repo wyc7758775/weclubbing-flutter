@@ -1,14 +1,28 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/settle_in_service.dart';
+import 'package:flutter/cupertino.dart';
 
-/// 控制器
+/// 入驻控制器
 class SettleInController extends GetxController with SettleInService {
   /// 初始化
   SettleInController();
 
   /// 数据列表
   final _data = <FeeItem>[].obs;
+
+  ///资费详情
+  final _feedPayInfo = FeePayInfoEntity().obs;
+
+  /// get
+  FeePayInfoEntity get feedPayInfo => _feedPayInfo.value;
+
+  final _settleTitle = "企业入驻".obs;
+
+  /// 入驻标题
+  String get settleTitle => _settleTitle.value;
 
   /// get
   List<FeeItem> get data => _data;
@@ -31,6 +45,52 @@ class SettleInController extends GetxController with SettleInService {
     _chooseItem.refresh();
   }
 
+  //////////////////////////////
+  ///姓名控制器
+  final nickNameController = TextEditingController();
+
+  ///姓名控制器
+  final phoneController = TextEditingController();
+
+  ///微信控制器
+  final wechatController = TextEditingController();
+
+  ///公司名控制器
+  final companyController = TextEditingController();
+
+  ///职位名控制器
+  final positionController = TextEditingController();
+
+  ///企业名称
+  final merchantName = "".obs;
+
+  ///企业短名称
+  final merchantShortName = "".obs;
+
+  ///企业分类
+  final tagList = <String>[].obs;
+
+  ///入驻烈性
+  final checkInType = "".obs;
+
+  ///推广人code
+  final promoterCode = "".obs;
+
+  ///优惠券
+  final ticketCode = "".obs;
+
+  ///
+  final incharge = "".obs;
+
+  ///
+  final inchargePhone = "".obs;
+
+  ///增值服务
+  final services = <FeePayInfoServices>[].obs;
+
+  ///头像
+  final headImg = "".obs;
+
   ///  初始化
   @override
   void onInit() {
@@ -42,5 +102,35 @@ class SettleInController extends GetxController with SettleInService {
   ///  初始化
   void init() async {
     data = await getFeeList();
+
+    ///赋值第一个
+    if (data.isNotEmpty) {
+      _chooseItem(data[0]);
+    }
+  }
+
+  ///获取资费,把页面传值传进来
+  void getFeeInfo(String? promoterCode, String? ticketCode,
+      List<FeePayInfoServices>? services) async {
+    final merchantType = chooseItem.merchantType ?? "";
+    final pCode = promoterCode ?? "";
+    final tCode = ticketCode ?? "";
+    final service = services ?? <FeePayInfoServices>[];
+    final result = getFeePayInfo(merchantType, pCode, tCode, service);
+    _feedPayInfo(await result);
+  }
+
+  ///标题
+  void setSettleTitle() {
+    String title = "企业入驻";
+    final type = chooseItem.merchantType ?? "";
+    if (type == SettleTypeKeys.channel || type == SettleTypeKeys.channelPro) {
+      title = "品牌入驻";
+    } else if (type == SettleTypeKeys.official) {
+      title = '公共事务入驻';
+    } else if (type == SettleTypeKeys.ultimate) {
+      title = '旗舰入驻';
+    }
+    _settleTitle(title);
   }
 }

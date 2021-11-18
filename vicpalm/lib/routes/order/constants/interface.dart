@@ -25,7 +25,10 @@ enum OrderStatusType {
   receiving,
 
   /// 售后
-  after
+  after,
+
+  /// 已经完成的订单
+  finish
 }
 
 /// 用户订单的按钮编号
@@ -56,6 +59,9 @@ enum OrderButtonInUser {
 
   /// 上传凭证
   evidence,
+
+  /// 修改物流单号
+  updateEvidence,
 
   /// 退款被扣除违约金
   damage,
@@ -90,6 +96,15 @@ enum OrderButtonInMerchant {
   /// 上传寄回凭证
   upAfter,
 
+  /// 同意售后
+  agreeAfter,
+
+  /// 拒绝售后
+  rejectAfter,
+
+  /// 确认受到退货
+  confirmGet,
+
   /// 联系买家
   imUser,
 
@@ -106,5 +121,32 @@ enum OrderConsignmentPageType {
   consignment,
 
   /// 收入输入核销码
-  checkQr
+  checkQr,
+
+  /// 售后退货填写物流地址
+  afterConsignment
+}
+
+/// 订单联系人的对象
+enum OrderImTargetType {
+  /// 个人
+  user,
+
+  /// 厂家
+  store,
+
+  /// 代理k
+  agent
+}
+
+/// 订单详情中商品旁白的按钮
+enum OrderDetailProductButton {
+  ///
+  none,
+
+  /// 发起售后
+  after,
+
+  /// 取消售后申请
+  cancle,
 }

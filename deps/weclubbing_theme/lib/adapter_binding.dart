@@ -10,7 +10,7 @@ void runWBAdapterApp(Widget app) {
 
 ///
 class WBAdapterBinding extends WidgetsFlutterBinding {
-  ///
+  /// 构造
   static WidgetsBinding ensureInitialized() {
     if (WidgetsBinding.instance == null) WBAdapterBinding();
     return WidgetsBinding.instance!;
@@ -18,16 +18,18 @@ class WBAdapterBinding extends WidgetsFlutterBinding {
 
   @override
   ViewConfiguration createViewConfiguration() {
+    // 适配
     return ViewConfiguration(
       size: WBAdapter().adaptScreenSize,
       devicePixelRatio: WBAdapter().adaptScreenDevicePixelRatio,
     );
   }
 
-  /// 因为修改了 devicePixelRatio ，得适配点击事件  GestureBinding
   @override
   void initInstances() {
     super.initInstances();
+    _instance = this;
+    // 适配点击事件
     window.onPointerDataPacket = _handlePointerDataPacket;
   }
 
@@ -37,19 +39,27 @@ class WBAdapterBinding extends WidgetsFlutterBinding {
     _flushPointerEventQueue();
   }
 
+  /// The singleton instance of this object.
+  static GestureBinding? get instance => _instance;
+  static GestureBinding? _instance;
+
   final Queue<PointerEvent> _pendingPointerEvents = Queue<PointerEvent>();
 
   void _handlePointerDataPacket(PointerDataPacket packet) {
-    _pendingPointerEvents.addAll(
-      PointerEventConverter.expand(
-        packet.data,
-        // 适配事件的转换比率
-        WBAdapter().adaptScreenDevicePixelRatio,
-      ),
-    );
+    // We convert pointer data to logical pixels so that e.g. the touch slop can be
+    // defined in a device-independent manner.
+    _pendingPointerEvents.addAll(PointerEventConverter.expand(
+      packet.data,
+      // 适配像素比例
+      WBAdapter().adaptScreenDevicePixelRatio,
+    ));
     if (!locked) _flushPointerEventQueue();
   }
 
+  /// Dispatch a [PointerCancelEvent] for the given pointer soon.
+  ///
+  /// The pointer event will be dispatched before the next pointer event and
+  /// before the end of the microtask but not within this function call.
   @override
   void cancelPointer(int pointer) {
     if (_pendingPointerEvents.isEmpty && !locked) {
@@ -60,32 +70,68 @@ class WBAdapterBinding extends WidgetsFlutterBinding {
 
   void _flushPointerEventQueue() {
     assert(!locked);
+
     while (_pendingPointerEvents.isNotEmpty) {
-      _handlePointerEvent(_pendingPointerEvents.removeFirst());
+      handlePointerEvent(_pendingPointerEvents.removeFirst());
     }
   }
 
-  final Map<int, HitTestResult> _hitTests = <int, HitTestResult>{};
+  // @override
+  // void unlocked() {
+  //   super.unlocked();
+  //   _flushPointerEventQueue();
+  // }
 
-  void _handlePointerEvent(PointerEvent event) {
-    assert(!locked);
-    HitTestResult result;
-    if (event is PointerDownEvent) {
-      assert(!_hitTests.containsKey(event.pointer));
-      result = HitTestResult();
-      hitTest(result, event.position);
-      _hitTests[event.pointer] = result;
-      assert(() {
-        if (debugPrintHitTestResults) debugPrint('$event: $result');
-        return true;
-      }());
-    } else if (event is PointerUpEvent || event is PointerCancelEvent) {
-      result = _hitTests.remove(event.pointer)!;
-    } else if (event.down) {
-      result = _hitTests[event.pointer]!;
-    } else {
-      return; // We currently ignore add, remove, and hover move events.
-    }
-    dispatchEvent(event, result);
-  }
+  // final Queue<PointerEvent> _pendingPointerEvents = Queue<PointerEvent>();
+
+  // void _handlePointerDataPacket(PointerDataPacket packet) {
+  //   _pendingPointerEvents.addAll(
+  //     PointerEventConverter.expand(
+  //       packet.data,
+  //       // 适配事件的转换比率
+  //       WBAdapter().adaptScreenDevicePixelRatio,
+  //     ),
+  //   );
+  //   if (!locked) _flushPointerEventQueue();
+  // }
+
+  // @override
+  // void cancelPointer(int pointer) {
+  //   if (_pendingPointerEvents.isEmpty && !locked) {
+  //     scheduleMicrotask(_flushPointerEventQueue);
+  //   }
+  //   _pendingPointerEvents.addFirst(PointerCancelEvent(pointer: pointer));
+  // }
+
+  // void _flushPointerEventQueue() {
+  //   assert(!locked);
+  //   while (_pendingPointerEvents.isNotEmpty) {
+  //     _handlePointerEvent(_pendingPointerEvents.removeFirst());
+  //   }
+  // }
+
+  // // final Map<int, HitTestResult> _hitTests = <int, HitTestResult>{};
+
+  // void _handlePointerEvent(PointerEvent event) {
+  //   super.handlePointerEvent(event);
+  //   // assert(!locked);
+  //   // HitTestResult? result;
+  //   // if (event is PointerDownEvent) {
+  //   //   assert(!_hitTests.containsKey(event.pointer));
+  //   //   result = HitTestResult();
+  //   //   hitTest(result, event.position);
+  //   //   _hitTests[event.pointer] = result;
+  //   //   assert(() {
+  //   //     if (debugPrintHitTestResults) debugPrint('$event: $result');
+  //   //     return true;
+  //   //   }());
+  //   // } else if (event is PointerUpEvent || event is PointerCancelEvent) {
+  //   //   result = _hitTests.remove(event.pointer)!;
+  //   // } else if (event.down) {
+  //   //   result = _hitTests[event.pointer];
+  //   // } else {
+  //   //   return; // We currently ignore add, remove, and hover move events.
+  //   // }
+  //   // dispatchEvent(event, result);
+  // }
 }

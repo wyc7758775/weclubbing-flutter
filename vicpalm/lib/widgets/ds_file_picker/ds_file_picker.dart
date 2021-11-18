@@ -126,7 +126,7 @@ class DSFilePicker extends StatefulWidget {
   final Function(int index, FileInfo info)? itemClick;
 
   /// 删除回调
-  final Function({required int index, required String path})? delBack;
+  final Function(int index, String path)? delBack;
 
   @override
   _DSFilePickerState createState() => _DSFilePickerState();
@@ -283,8 +283,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
                   child: DSTouchable(
                     onPress: () {
                       if (widget.delBack != null) {
-                        widget.delBack!(
-                            index: i, path: item.url ?? item.path ?? "");
+                        widget.delBack!(i, item.url ?? item.path ?? "");
                       }
                       fileList.remove(item);
                       if (item.uploadId != null) {
@@ -332,7 +331,8 @@ class _DSFilePickerState extends State<DSFilePicker> {
 
   Widget getFileView(int index, FileInfo item) {
     if (widget.fileType == FileType.image ||
-        widget.fileType == FileType.video) {
+        widget.fileType == FileType.video ||
+        widget.fileType == FileType.media) {
       return DSTouchable(
         onPress: () {
           if (widget.itemClick != null) {
@@ -595,16 +595,22 @@ class _DSFilePickerState extends State<DSFilePicker> {
   ///
   void _pickerGallery() async {
     Navigator.pop(context);
+    var type = RequestType.all;
+    if (widget.fileType == FileType.media) {
+      for (final temp in fileList) {
+        if (temp.type == "image") {
+          type = RequestType.image;
+        }
+      }
+    } else if (widget.fileType == FileType.image) {
+      type = RequestType.image;
+    } else if (widget.fileType == FileType.video) {
+      type = RequestType.video;
+    }
     final List<AssetEntity>? assets = await AssetPicker.pickAssets(
       context,
       maxAssets: widget.max - fileList.length,
-      requestType: widget.fileType == FileType.image
-          ? RequestType.image
-          : widget.fileType == FileType.video
-              ? RequestType.video
-              : widget.fileType == FileType.video
-                  ? RequestType.video
-                  : RequestType.all,
+      requestType: type,
       // specialPickerType: widget.fileType != FileType.image
       //     ? SpecialPickerType.wechatMoment
       //     : SpecialPickerType.noPreview,

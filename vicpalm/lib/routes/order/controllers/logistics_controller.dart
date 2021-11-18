@@ -29,7 +29,12 @@ class LogisticsController extends GetxController with OrderService {
   @override
   Future<void> onInit() async {
     super.onInit();
-    _dataList(_orderController.orerLogisticsEntity);
+    if (Get.arguments != null &&
+        Get.arguments['orderLogisticsEntity'] != null) {
+      _dataList(Get.arguments['orderLogisticsEntity'] as LogisticsEntity);
+    } else {
+      _dataList(_orderController.orerLogisticsEntity);
+    }
     // code = Get.arguments.toString();
     // await getDate();
   }

@@ -1,7 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
@@ -158,5 +161,91 @@ mixin CService {
       );
     }
     return result;
+  }
+
+  /// 获取直播详情数据
+  Future<LiveDetailEntity> getDetails(
+      {required String chatroomId,
+      required String index,
+      required String limit}) async {
+    try {
+      final _result = await ApiClient().getResult<LiveDetailEntity>(
+          path: LiveApiKeys.getDetails,
+          query: <String, String>{
+            "chatroomId": chatroomId,
+            "index": index,
+            "limit": limit,
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getChatroomInfo", error: e);
+    }
+    return LiveDetailEntity();
+  }
+
+  /// 关联企业名片列表
+  /// wzj 2021/11/17 11:21
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [List] - 如果为null则返回空的实体
+  ///
+  Future<List<MerchantClerk>> getMerchantClerkList(
+      {required String storeCode, required String userId}) async {
+    try {
+      final queryParameters = <String, dynamic>{
+        'userId': userId,
+        'storeCode': storeCode
+      };
+      final _result = await ApiClient().getResult<List<MerchantClerk>>(
+          path: LiveApiKeys.merchantClerkList, query: queryParameters);
+      return _result.data == null ? [] : _result.data!;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMerchantClerkList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return [];
+  }
+
+  ///  获取商家上架商品分类列表
+  ///  wzj 2021/9/29 10:07
+  ///
+  ///  参数：
+  /// * [storeCode] 类型: [String], 必填 商家code
+  ///
+  /// 结果：
+  ///
+  /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
+  ///
+  Future<EventTypesEntity> getEventTypes(
+      {required String code, String? typeCode}) async {
+    try {
+      final queryParameters = <String, dynamic>{
+        'storeCode': code,
+        'countEvent': '0',
+        'excludeEmpty': '1',
+        'statuses': '[1]',
+        "productStatuses": "[1]",
+        'typeCodes': typeCode
+      };
+      final _result = await ApiClient().getResult<EventTypesEntity>(
+          path: LiveApiKeys.eventTypes, query: queryParameters);
+      return _result.data != null ? _result.data! : EventTypesEntity();
+    } on Exception catch (e) {
+      Logger().debug(
+        'getEventTypes',
+        error: e,
+      );
+    }
+    return EventTypesEntity();
   }
 }

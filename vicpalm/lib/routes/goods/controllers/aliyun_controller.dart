@@ -1,10 +1,12 @@
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
@@ -64,64 +66,60 @@ class AliyunController {
         statuses[Permission.storage] == PermissionStatus.granted) {
       if (fileType == FileType.file || fileType == FileType.sound) {
       } else {
-        showBottomSheet<dynamic>(
-            context: context,
-            builder: (BuildContext context) => Container(
-                  decoration: BoxDecoration(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(8)),
-                    color: DSColors.white,
-                  ),
-                  child: Column(
-                    children: [
-                      if (pickerType == PickerType.camera ||
-                          pickerType == PickerType.all)
-                        DSTouchable(
-                            onPress: () {
-                              _pickerCamera(context, listener, pickBack);
-                            },
-                            child: Container(
-                              height: 45,
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                          color: DSColors.color_E5))),
-                              child: Center(
-                                child: Text(
-                                  "拍摄",
-                                  style: TextStyle(color: DSColors.black3),
-                                ),
-                              ),
-                            )),
-                      if (pickerType == PickerType.gallery ||
-                          pickerType == PickerType.all)
-                        DSTouchable(
-                            onPress: () {
-                              _pickerGallery(
-                                  context, fileType, max, listener, pickBack);
-                            },
-                            child: Container(
-                              height: 45,
-                              decoration: BoxDecoration(
-                                  border: Border(
-                                      bottom: BorderSide(
-                                          color: DSColors.color_E5))),
-                              child: Center(
-                                child: Text("相册",
-                                    style: TextStyle(color: DSColors.black3)),
-                              ),
-                            )),
-                      DSTouchable(
-                          child: SizedBox(
-                        height: 45,
-                        child: Center(
-                          child: Text("取消",
-                              style: TextStyle(color: DSColors.black3)),
+        Get.bottomSheet<dynamic>(Container(
+          height: (pickerType == PickerType.all ? 45 * 3 : 45 * 2) +
+              MediaQueryData.fromWindow(window).padding.bottom,
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+            color: DSColors.white,
+          ),
+          child: Column(
+            children: [
+              if (pickerType == PickerType.camera ||
+                  pickerType == PickerType.all)
+                DSTouchable(
+                    onPress: () {
+                      _pickerCamera(context, listener, pickBack);
+                    },
+                    child: Container(
+                      height: 45,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              bottom: BorderSide(color: DSColors.color_E5))),
+                      child: Center(
+                        child: Text(
+                          "拍摄",
+                          style: TextStyle(color: DSColors.black3),
                         ),
-                      )),
-                    ],
-                  ),
-                ));
+                      ),
+                    )),
+              if (pickerType == PickerType.gallery ||
+                  pickerType == PickerType.all)
+                DSTouchable(
+                    onPress: () {
+                      _pickerGallery(
+                          context, fileType, max, listener, pickBack);
+                    },
+                    child: Container(
+                      height: 45,
+                      decoration: BoxDecoration(
+                          border: Border(
+                              bottom: BorderSide(color: DSColors.color_E5))),
+                      child: Center(
+                        child: Text("相册",
+                            style: TextStyle(color: DSColors.black3)),
+                      ),
+                    )),
+              DSTouchable(
+                  child: SizedBox(
+                height: 45,
+                child: Center(
+                  child: Text("取消", style: TextStyle(color: DSColors.black3)),
+                ),
+              )),
+            ],
+          ),
+        ));
       }
     }
   }
@@ -134,10 +132,19 @@ class AliyunController {
       final file = await entity.file;
       if (file != null) {
         if (listener != null) {
-          upload(file.path, listener);
-        }
-        if (pickBack != null) {
-          pickBack([file.path]);
+          upload(
+              file.path,
+              AliyunListener(
+                  onCreate: (String taskId) {},
+                  onProgress: (String uploadId, int done, int total) {},
+                  onSuccess: (String uploadId, String url, String objectKey) {
+                    if (url.isNotEmpty) {
+                      if (pickBack != null) {
+                        pickBack([url]);
+                      }
+                    }
+                  },
+                  onError: (String uploadId, String error) {}));
         }
       }
     }
@@ -162,14 +169,27 @@ class AliyunController {
       final file = await element.file;
       if (file != null) {
         pathList.add(file.path);
-        if (listener != null) {
-          upload(file.path, listener);
-        } else {}
+        upload(
+            file.path,
+            AliyunListener(
+                onCreate: (String taskId) {},
+                onProgress: (String uploadId, int done, int total) {},
+                onSuccess: (String uploadId, String url, String objectKey) {
+                  if (url.isNotEmpty) {
+                    if (pickBack != null) {
+                      pickBack([url]);
+                    }
+                  }
+                },
+                onError: (String uploadId, String error) {}));
+        // if (listener != null) {
+        //   upload(file.path, listener);
+        // } else {}
       }
     }
-    if (pickBack != null && pathList.isNotEmpty) {
-      pickBack(pathList);
-    }
+    // if (pickBack != null && pathList.isNotEmpty) {
+    //   pickBack(pathList);
+    // }
   }
 
   /*

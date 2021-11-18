@@ -1,5 +1,4 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
 import 'package:flutter/foundation.dart';
@@ -36,8 +35,8 @@ Future<void> run() async {
   }
 
   try {
-    await AliyunOssClient().enableLog();
-    await AliyunOssClient().init(
+    AliyunOssClient().enableLog();
+    AliyunOssClient().init(
       const AliyunOssInitRequest(
         serverUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
         endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
@@ -57,7 +56,7 @@ Future<void> run() async {
 
   // 初始化微信
   try {
-    await fluwx.registerWxApi(
+    fluwx.registerWxApi(
         appId: AppConfig.wxAppId, universalLink: AppConfig.wxUniversalLink);
   } catch (error, stackTrace) {
     Logger().debug(
@@ -68,7 +67,7 @@ Future<void> run() async {
   }
 
   /// 初始化GetX依赖
-  await GetX.init();
+  // await GetX.init();
 
   /// 崩溃反馈
   if (kReleaseMode) {

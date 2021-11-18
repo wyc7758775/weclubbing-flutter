@@ -31,7 +31,7 @@ class _OrderApis implements OrderApis {
   @override
   Future<ApiClientResult<OrderListResponseEntity>> getOrderList(
       pageIndex, pageLimit,
-      [statuses, status, statusCode, keyword]) async {
+      [statuses, status, statusCode, keyword, mergeOrder]) async {
     const _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'pageIndex': pageIndex,
@@ -39,7 +39,8 @@ class _OrderApis implements OrderApis {
       r'statuses': statuses,
       r'status': status,
       r'statusCode': statusCode,
-      r'keyword': keyword
+      r'keyword': keyword,
+      r'mergeOrder': mergeOrder,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};

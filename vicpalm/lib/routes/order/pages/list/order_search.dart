@@ -7,22 +7,27 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:keframe/frame_separate_widget.dart';
-import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 import '../detail/order_details.dart';
 import 'order_list_item.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+
+/// 订单搜索路由参数
+class OrderSearchProps {
+  /// 构造器
+  OrderSearchProps({required this.orderBelongTo});
+
+  /// 你猜啊
+  final OrderBelongToType orderBelongTo;
+}
 
 @GetXRouteGetPage(
     name: OrderPageKeys.orderSearchList, binding: OrderListBinding)
@@ -45,6 +50,8 @@ class _OrderSearchState extends State<OrderSearch> {
         action: [_buildActive()],
         body: _buildList(context));
   }
+
+  final _props = Get.arguments as OrderSearchProps;
 
   ///
   @override
@@ -85,8 +92,8 @@ class _OrderSearchState extends State<OrderSearch> {
           horizontal: DSCommonStyles.spacingSm,
           vertical: DSCommonStyles.spacingSm,
         ),
-        requestNetworkData: (int index) async =>
-            _orderController.getOrderList(index),
+        requestNetworkData: (int index) async => _orderController.getList(
+            index, _props.orderBelongTo, OrderStatusType.all),
         firstRefresh: true,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder);
@@ -99,15 +106,16 @@ class _OrderSearchState extends State<OrderSearch> {
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail, arguments: {
-          'code': item.code,
-          'callback': _orderController.searchListController
-        });
+        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
+            arguments: OrderDetailProps(
+                code: item.code.toString(),
+                listController: _orderController.searchListController,
+                orderBelongType: _props.orderBelongTo));
       },
       child: OrderItem(
           order: item,
           listController: _orderController.searchListController,
-          orderBelongTo: Get.arguments['orderType'] as OrderBelongToType),
+          orderBelongTo: _props.orderBelongTo),
     );
   }
 }
