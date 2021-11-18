@@ -135,10 +135,10 @@ class OrderDetails extends GetView<dynamic> {
       ),
     ));
   }
-
-  Future<void> _refresh() async {
-    await _orderController.getOrderInfo(_props.code.toString());
-  }
+  //
+  // Future<void> _refresh() async {
+  //   await _orderController.getOrderInfo(_props.code.toString());
+  // }
 
   /// 消费券码
   Widget _buildCouponCode() {
