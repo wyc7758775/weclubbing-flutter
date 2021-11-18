@@ -70,6 +70,10 @@ class _PasswordVerificationState extends State<PasswordVerification> {
       controllerList.add(TextEditingController());
       focusList.add(FocusNode());
     }
+
+    Future.delayed(const Duration(milliseconds: 100), () {
+      FocusScope.of(context).requestFocus(focusList[0]);
+    });
   }
 
   @override

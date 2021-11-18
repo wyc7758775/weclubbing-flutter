@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -72,7 +73,8 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                     : "");
             title = orderInfo.value.productName ?? "";
             attr = orderInfo.value.productDescription ?? "";
-            money = "￥${orderInfo.value.priceYuan}";
+            money =
+                "￥${Util.getPriceInFen2yuan(orderInfo.value.priceYuan.toString())}";
             totalMoney = "￥${orderInfo.value.totalPriceYuan}";
             count = "x${orderInfo.value.num ?? 0}";
             skuName = orderInfo.value.skuName ?? "";

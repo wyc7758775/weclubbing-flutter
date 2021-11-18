@@ -1,0 +1,319 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 分享
+enum ShareTypes {
+  /// 海报
+  post,
+
+  /// 微信
+  wechat,
+
+  /// 朋友圈
+  moments,
+
+  /// 链接
+  link,
+
+  /// 企业群
+  team,
+}
+
+/// 分享对话框
+class Share {
+  static void show({
+    List<ShareTypes>? types,
+    int action = 0,
+    String? code,
+  }) {
+    types ??= [
+      ShareTypes.post,
+      ShareTypes.wechat,
+      ShareTypes.moments,
+      ShareTypes.link,
+      ShareTypes.team
+    ];
+    Get.bottomSheet<dynamic>(ShareDialog(
+      types: types,
+      action: action,
+      code: code ?? "",
+    ));
+  }
+
+  /// 分享商品
+  static void shareGoods({required String goodsCode}) {
+    show(action: 0);
+  }
+
+  /// 分享企业
+  static void shareMerchant({required String merchantCode}) {
+    show(action: 1);
+  }
+
+  /// 分享名片
+  static void shareCard({required String cardCode}) {
+    show(action: 2);
+  }
+
+  /// 分享直播间
+  static void shareLive({required String liveCode}) {
+    show(action: 3);
+  }
+
+  /// 分享图片
+  static void shareImage() {}
+}
+
+///
+class ShareDialog extends StatelessWidget {
+  ///
+  const ShareDialog(
+      {Key? key, required this.action, required this.types, required this.code})
+      : super(key: key);
+
+  /// 分享类型对话框
+  final List<ShareTypes> types;
+
+  /// 分享内容 0,商品，1，企业，2直播间,3,名片
+  final int action;
+
+  /// 内容ID
+  final String code;
+
+  @override
+  Widget build(BuildContext context) {
+    const shareData = {
+      ShareTypes.post: {
+        "title": "海报",
+        "icon": "assets/images/share/sharePoster@3x.png"
+      },
+      ShareTypes.wechat: {
+        "title": "微信",
+        "icon": "assets/images/share/wfriend@3x.png"
+      },
+      ShareTypes.moments: {
+        "title": "朋友圈",
+        "icon": "assets/images/share/pengyouquan@3x.png"
+      },
+      ShareTypes.link: {
+        "title": "链接",
+        "icon": "assets/images/share/share_link@3x.png"
+      },
+      ShareTypes.team: {
+        "title": "企业群",
+        "icon": "assets/images/share/share_chat@3x.png"
+      },
+    };
+
+    List<Widget> item = [];
+    final count = types.length > 4 ? 4 : types.length;
+    final cellWidth = (MediaQuery.of(context).size.width - 24) / count;
+    for (int i = 0; i < types.length; i++) {
+      item.add(DSTouchable(
+        onPress: () {
+          click(types[i]);
+        },
+        child: Container(
+          width: cellWidth,
+          alignment: Alignment.center,
+          child: Column(
+            children: [
+              Image.asset(
+                shareData[types[i]]!["icon"].toString(),
+                width: 30,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                shareData[types[i]]!["title"].toString(),
+                style: TextStyle(color: DSColors.black3, fontSize: 12),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+      ));
+    }
+    return DSTouchable(
+      onPress: () {
+        Navigator.pop(context);
+      },
+      child: Container(
+        color: Colors.transparent,
+        alignment: Alignment.bottomCenter,
+        child: DSTouchable(
+          onPress: () {},
+          child: Container(
+            margin: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12), color: DSColors.white),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 8),
+                Text(
+                  "分享商品",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                ),
+                const SizedBox(height: 24),
+                Wrap(
+                  children: item,
+                ),
+                Container(
+                  height: 12,
+                  color: DSColors.borderColor,
+                ),
+                DSTouchable(
+                    onPress: () {
+                      Get.back<dynamic>();
+                    },
+                    child: Container(
+                      decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.only(
+                              bottomRight: Radius.circular(12),
+                              bottomLeft: Radius.circular(12))),
+                      height: 45,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "取消",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ))
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  ///
+  void click(ShareTypes types) {
+    switch (types) {
+      case ShareTypes.post:
+        if (action == 0) {
+          showGoodsPost();
+        } else if (action == 1) {
+          showMerchantPost();
+        } else if (action == 2) {
+          showLivePost();
+        } else if (action == 3) {
+          showCardPost();
+        }
+        break;
+      case ShareTypes.wechat:
+        if (action == 0) {
+          showGoodsWechat();
+        } else if (action == 1) {
+          showMerchantWechat();
+        } else if (action == 2) {
+          showLiveWechat();
+        } else if (action == 3) {
+          showCardWechat();
+        }
+        break;
+      case ShareTypes.moments:
+        if (action == 0) {
+          showGoodsMoments();
+        } else if (action == 1) {
+          showMerchantMoments();
+        } else if (action == 2) {
+          showLiveMoments();
+        } else if (action == 3) {
+          showCardLive();
+        }
+        break;
+      case ShareTypes.link:
+        if (action == 0) {
+          showGoodsLink();
+        } else if (action == 1) {
+          showMerchantLink();
+        } else if (action == 2) {
+          showLiveLink();
+        } else if (action == 3) {
+          showCardLink();
+        }
+        break;
+      case ShareTypes.team:
+        if (action == 0) {
+          showGoodsTeam();
+        } else if (action == 1) {
+          showMerchantTeam();
+        } else if (action == 2) {
+          showLiveTeam();
+        } else if (action == 2) {
+          showCardTeam();
+        }
+        break;
+    }
+  }
+
+  /// 商品海报
+  void showGoodsPost() {
+    Get.toNamed<dynamic>(SharePageKeys.sharePost, arguments: 0);
+  }
+
+  /// 企业海报
+  void showMerchantPost() {}
+
+  /// 直播海报
+  void showLivePost() {}
+
+  /// 名片海报
+  void showCardPost() {}
+
+  /// 商品对话
+  void showGoodsWechat() {}
+
+  /// 企业对话
+  void showMerchantWechat() {}
+
+  /// 直播对话
+  void showLiveWechat() {}
+
+  /// 名片对话
+  void showCardWechat() {}
+
+  /// 商品朋友圈
+  void showGoodsMoments() {}
+
+  /// 企业朋友圈
+  void showMerchantMoments() {}
+
+  /// 直播朋友圈
+  void showLiveMoments() {}
+
+  /// 名片朋友圈
+  void showCardLive() {}
+
+  /// 商品链接
+  void showGoodsLink() {}
+
+  /// 企业链接
+  void showMerchantLink() {}
+
+  /// 直播链接
+  void showLiveLink() {}
+
+  /// 名片链接
+  void showCardLink() {}
+
+  /// 商品企业群
+  void showGoodsTeam() {}
+
+  /// 企业企业群
+  void showMerchantTeam() {}
+
+  /// 直播企业群
+  void showLiveTeam() {}
+
+  /// 名片企业群
+  void showCardTeam() {}
+}

@@ -575,7 +575,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
       if (value != null) {
         if (type == 0) {
           if (value.name == null && value.num == null) {
-            DSToast.show(text: "抱歉，无法识别当前图片，请重新上传");
+            DSToast.show(text: "识别失败，请上传人像页");
             return;
           }
           name.text = value.name ?? "";
@@ -592,7 +592,7 @@ class _IdConfirmState extends State<IdConfirm> with AppService {
                   DateTime.parse(value.endDate!).format(format: "yyyy.MM.dd"));
             }
           } else {
-            DSToast.show(text: "抱歉，无法识别当前图片，请重新上传");
+            DSToast.show(text: "识别失败，请上传国徽页");
           }
         }
       }
