@@ -23,15 +23,15 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   List<GoodsManageReponseList> get chooseList => _chooseList;
 
   ///   是否可以加载
-  final _loadingDisable = true.obs;
+  // final _loadingDisable = true.obs;
 
   ///
-  set loadingDisable(bool val) {
-    _loadingDisable(val);
-  }
-
-  ///
-  bool get loadingDisable => _loadingDisable.value;
+  // set loadingDisable(bool val) {
+  //   _loadingDisable(val);
+  // }
+  //
+  // ///
+  // bool get loadingDisable => _loadingDisable.value;
 
   /// 初始化
   @override
@@ -64,7 +64,7 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   }
 
   ///  获取商品列表
-  Future<void> getGoodsList({int? index}) async {
+  Future<GoodsManageReponseData> getGoodsList({int? index}) async {
     if (index == 1) {
       _goodsList.clear();
     }
@@ -81,7 +81,8 @@ class MerchantNewsController extends GetxController with MerchantNewService {
       }
       _goodsList.addAll(temp);
     }
-    loadingDisable = _result.lastDisable!;
+    // loadingDisable = _result.lastDisable!;
+    return _result;
   }
 
   ///  发布动态

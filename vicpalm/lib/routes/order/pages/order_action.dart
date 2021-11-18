@@ -60,6 +60,7 @@ class OrderAction extends StatelessWidget {
 
   /// 获取当前的操作
   List<Widget> getOptions<T>() {
+    _orderController.currentListController = listController;
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<OrderButtonInUser, Widget> userButtons = {
       OrderButtonInUser.emptyView: const SizedBox(
@@ -133,6 +134,7 @@ class OrderAction extends StatelessWidget {
           text: '出示券码'),
       OrderButtonInUser.affirmReceipt: DSButton(
           onPress: () async {
+            // todo: 写在这里有点多余
             DSDialog.show(
                 titleText: '确认收货',
                 messageText: '确认收货后将会自动完成订单',

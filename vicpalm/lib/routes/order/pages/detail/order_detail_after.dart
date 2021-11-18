@@ -1,16 +1,17 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images_preview.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 订单详情 - 售后模块
 class OrderDetailAfter extends StatelessWidget {
@@ -46,7 +47,12 @@ class OrderDetailAfter extends StatelessWidget {
         color: Colors.white,
       ),
       child: Column(
-        children: [titleView(), const DSDivider(), afterInfoView()],
+        children: [
+          titleView(),
+          const DSDivider(),
+          afterInfoView(),
+          _buildImageList(context)
+        ],
       ),
     );
   }
@@ -111,6 +117,40 @@ class OrderDetailAfter extends StatelessWidget {
             )
           ],
         ));
+  }
+
+  Widget _buildImageList(BuildContext context) {
+    List<Widget> imagesWidget = [];
+    for (int i = 0; i < _orderDetailAfter.images.length; i++) {
+      imagesWidget.add(
+        DSTouchable(
+            onPress: () {
+              showMaterialModalBottomSheet<void>(
+                  backgroundColor: Colors.transparent,
+                  enableDrag: false,
+                  context: context,
+                  builder: (_) => SimplePhotoViewDemo(
+                        props: SimplePhotoViewDemoProps(
+                            images: _orderDetailAfter.images),
+                      ));
+            },
+            child: DSImage.network(
+              _orderDetailAfter.images[i],
+              width: 56,
+              height: 56,
+              fit: BoxFit.fill,
+            )),
+      );
+    }
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      width: MediaQuery.of(context).size.width,
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: imagesWidget,
+      ),
+    );
   }
 
   ///

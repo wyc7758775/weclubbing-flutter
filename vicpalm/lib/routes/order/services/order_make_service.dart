@@ -302,9 +302,9 @@ mixin OrderMakeService {
       {required String orderCode}) async {
     try {
       final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
-          path: OrderApi.customerOrderInfo,
-          query: <String, String>{"orderCode": orderCode},
-          showLoading: true);
+        path: OrderApi.customerOrderInfo,
+        query: <String, String>{"orderCode": orderCode},
+      );
 
       if (result.data != null) {
         return result.data!;

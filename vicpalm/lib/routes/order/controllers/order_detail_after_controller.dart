@@ -173,6 +173,17 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     _hasLogistics(value);
   }
 
+  /// 退货凭证缩放图
+  final _images = <String>[].obs;
+
+  ///
+  List<String> get images => _images;
+
+  ///
+  set images(List<String> value) {
+    _images(value);
+  }
+
   ///
   OrderInfoItemsAfterSale? afterSale;
 
@@ -190,6 +201,7 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
       getTitle();
       getBaseInfo();
       getAddressInfo();
+      getImages();
     }
   }
 
@@ -269,6 +281,23 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
         'afterOrder',
         error: error,
       );
+    }
+  }
+
+  /// 获取售后预览图
+  void getImages() {
+    if (afterSale?.url != null) {
+      try {
+        List<String> tempUrls =
+            (json.decode(afterSale!.url!) as List<dynamic>? ?? <dynamic>[])
+                .cast<String>();
+        _images(tempUrls);
+      } catch (error) {
+        Logger().debug(
+          'getImages',
+          error: error,
+        );
+      }
     }
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
@@ -68,7 +69,8 @@ class WithdrawalResult extends StatelessWidget {
                               width: 12,
                             ),
                             DSText(
-                              data: "2021年08月23日 10:36",
+                              data: DateTime.now()
+                                  .format(format: "yyyy年MM月dd日 HH:mm:ss"),
                               style: TextStyle(color: DSColors.black9),
                             )
                           ],
