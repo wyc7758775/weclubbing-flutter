@@ -63,6 +63,14 @@ class OrderDetailProduct extends StatelessWidget {
   Widget _buildMerchantInfo() {
     Map<String, String> merchantInfo =
         _orderController.getMerchantInfo(orderBelongTo);
+    if (merchantInfo['merchantIcon'] == '') {
+      return const SizedBox(
+        height: 32,
+        child: Center(
+          child: Text('数据异常'),
+        ),
+      );
+    }
     return SizedBox(
       height: 50,
       child: Row(

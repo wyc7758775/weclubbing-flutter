@@ -138,6 +138,7 @@ class OrderAfterController extends GetxController with OrderMakeService {
   /// 保存上传oss的回调url
   void saveImagesByOss(List<FileInfo>? value) {
     if (value == null || value.isEmpty) return;
+    // 这个回调是只要成功就返回一次，而且有时候不成功也会返回
     for (var element in value) {
       if (element.url != null &&
           element.url != '' &&

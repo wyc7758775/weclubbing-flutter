@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_status_controller.dart';
@@ -96,8 +96,12 @@ class OrderAction extends StatelessWidget {
           text: '删除'),
       OrderButtonInUser.pay: DSButton(
           onPress: () {
+            _orderPayController.initData(); // 有可能之前已经有多选了
             _orderPayController.handleChangeOrder(order);
-            Get.toNamed<dynamic>(OrderPageKeys.orderBatchPay);
+            Get.toNamed<void>(OrderPageKeys.orderBatchPay)?.then((_) {
+              _orderPayController.initData();
+              listController.refresh(); // 不刷新当前的页面的话，那个订单前面的选择没有办法清楚
+            });
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
