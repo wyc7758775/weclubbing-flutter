@@ -169,17 +169,10 @@ mixin LiveService {
   }
 
   /// 获取企业已发布商品类型
-  /// wzj 2021/10/25 16:39
-  ///
   /// 参数：
-  ///
   /// * [merchantCode] 类型: [String], 必填 商家code   hidden
   ///
-  /// 结果：
-  ///
-  /// * [ApiClientResult<List<CompanyInfoConfig>>] - 如果为null则返回空的实体
-  ///
-  Future<ApiClientResult<CompanyGoodsType>?> getCompanyGoodsTypeList(
+  Future<CompanyGoodsType?> getCompanyGoodsTypeList(
       {required String merchantCode}) async {
     var map = <String, dynamic>{
       'storeCode': merchantCode,
@@ -194,7 +187,7 @@ mixin LiveService {
           path: LiveApiKeys.getEventTypeList, query: map);
 
       if (_result.isDataValid) {
-        return _result;
+        return _result.data;
       }
     } on Exception catch (e) {
       Logger().debug('getEventTypeList', error: e);

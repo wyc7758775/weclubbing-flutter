@@ -1,7 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -33,9 +37,8 @@ class LivePushController extends GetxController with LiveService {
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
 
-    final _companyResult = await getCompanyGoodsTypeList(
-        merchantCode: _userController.userInfo.merchantCode ?? '');
-    print(_companyResult);
+    /// 获取直播间商品列表分类
+    requestCompanyGoodsTypeList();
   }
 
   /// 视图 id
@@ -55,6 +58,8 @@ class LivePushController extends GetxController with LiveService {
   /// 用户信息控制器
   final _userController = Get.find<UserController>();
 
+  List<CompanyGoodsTypeList> typeList = [];
+
   /// 是否已经开始推流
   final _isStartPush = false.obs;
   bool get isStartPushValue => _isStartPush.value;
@@ -67,6 +72,38 @@ class LivePushController extends GetxController with LiveService {
   bool get isPushValue => _isPush.value;
   set isPushValue(bool value) {
     _isPush(value);
+  }
+
+  /// 页码
+  final goodsListController = DSListController<LivePushProductsList>();
+
+  /// 直播间商品标签拦
+  final _tabBarList = <Widget>[].obs;
+  List<Widget> get tabBarList => _tabBarList;
+  set tabBarList(List<Widget> list) {
+    _tabBarList(list);
+  }
+
+  /// 直播间商品标签页
+  final _tabBarViewList = <Widget>[].obs;
+  List<Widget> get tabBarViewList => _tabBarViewList;
+  set tabBarViewList(List<Widget> list) {
+    _tabBarViewList(list);
+  }
+
+  /// 标签索引
+  final _tabIndex = 0.obs;
+  int get tabIndex => _tabIndex.value;
+  set tabIndex(int value) {
+    _tabIndex(value);
+    goodsListController.silentRefresh();
+  }
+
+  /// 直播间商品列表分类标签数组
+  final _tabList = <CompanyGoodsTypeList>[].obs;
+  List<CompanyGoodsTypeList> get tabList => _tabList;
+  set tabList(List<CompanyGoodsTypeList> val) {
+    _tabList(val);
   }
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
@@ -175,14 +212,17 @@ class LivePushController extends GetxController with LiveService {
     );
   }
 
+  /// 获取直播间商品列表
   Future<DSListRequestNetworkResult<LivePushProductsList>>
       getRequestInrewardPage(
     int _pageIndex,
+    String? typeCode,
   ) async {
     final result = await getInrewardPage(
       pageIndex: _pageIndex,
       pageLimit: 20,
       storeCode: _userController.userInfo.merchantCode ?? '',
+      categoryCode: typeCode,
     );
     if (result != null) {
       return DSListRequestNetworkResult(
@@ -195,5 +235,27 @@ class LivePushController extends GetxController with LiveService {
       noMore: true,
       data: [],
     );
+  }
+
+  /// 获取直播间分类标签数组
+  void requestCompanyGoodsTypeList() async {
+    CompanyGoodsType? companyGoodsType = await getCompanyGoodsTypeList(
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    if (companyGoodsType != null) {
+      final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+      int count = 0;
+      for (var temp in companyGoodsType.typeList) {
+        count += temp.count ?? 0;
+      }
+      all.name = "全部商品";
+      all.count = count;
+      companyGoodsType.typeList.insert(0, all);
+      _tabList(companyGoodsType.typeList);
+      for (var i = 0; i < companyGoodsType.typeList.length; i++) {
+        _tabBarList.add(DSTabBarTab(text: companyGoodsType.typeList[i].name));
+        _tabBarViewList.add(
+            LivePushProductsPage(typeCode: companyGoodsType.typeList[i].code));
+      }
+    }
   }
 }
