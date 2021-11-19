@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -51,7 +52,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    FlutterAliplayer.enableConsoleLog(false);
+    FlutterAliplayer.enableConsoleLog(true);
     super.initState();
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
@@ -123,13 +124,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-              GestureDetector(
-                onVerticalDragStart: (v) => print('onVerticalDragStart'),
-                onVerticalDragDown: (v) => print('onVerticalDragDown'),
-                onVerticalDragUpdate: (v) => print('onVerticalDragUpdate'),
-                onVerticalDragCancel: () => print('onVerticalDragCancel'),
-                onVerticalDragEnd: (v) => print('onVerticalDragEnd'),
-              ),
+
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -153,7 +148,14 @@ class _LivePlayPageState extends State<LivePlayPage> {
   Widget head() {
     return DSTouchable(
       onPress: () {
-        DSToast.show(text: "去直播详情");
+        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage, parameters: {
+          "code": controller.merchantInfo.merchant!.code.toString(),
+          "name": controller.merchantInfo.merchant!.name.toString(),
+          "type": controller.merchantInfo.merchant!.tagName.toString(),
+          "merchantType":
+              controller.merchantInfo.merchant!.merchantType.toString(),
+          "bgUrl": controller.merchantInfo.merchant!.bgUrls![0].toString(),
+        });
       },
       child: Row(
         children: [
@@ -373,20 +375,32 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             child: DSTouchable(
                               onPress: () {},
                               child: Container(
+                                decoration: BoxDecoration(
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(12),
+                                        topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                color: Colors.red,
+                                child: Obx(() => LiveProductsView(
+                                      merchantList: controller.merchantList,
+                                      type: controller.type,
+                                      index: controller.selectMerchant,
+                                      onChangedTab: (int index) {
+                                        controller.selectType = index;
+                                      },
+                                      onChangedMerchant: (int index) {
+                                        controller.selectMerchant = index;
+                                      },
+                                    )),
                               ),
                             ),
                           ),
                         );
                       });
                 },
-                child: DSImage.asset(
-                  "assets/images/im/icon_goods.png",
-                  width: 38,
-                  height: 38,
-                ),
+                child: DSImage.asset("assets/images/im/icon_goods.png",
+                    width: 38, height: 38),
               ),
               Container(
                 width: 129,

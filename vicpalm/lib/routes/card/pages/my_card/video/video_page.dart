@@ -13,11 +13,15 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -27,7 +31,7 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 @GetXRouteGetPage(name: CardPageKeys.video, binding: AllDetailsBinding)
 class VideoPage extends StatefulWidget {
   /// item 数据项
-  final CardDetailsResponseEntity? item;
+  final CardInfoResponseData? item;
 
   /// 编辑回调
   final Function? editCallBack;
@@ -54,6 +58,10 @@ class VideoPage extends StatefulWidget {
 class _VideoPageState extends State<VideoPage> {
   VideoPlayerController? _videoPlayerController;
 
+  AliPlayerController? _controller;
+
+  String? _snapshot;
+
   ///
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
@@ -62,16 +70,34 @@ class _VideoPageState extends State<VideoPage> {
   @override
   void initState() {
     super.initState();
-    _videoPlayerController = VideoPlayerController.network(
-        widget.item?.cardDetails?.videoUrl ?? ""
-        // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-        )
-      ..initialize().then((_) {
-        /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
-        setState(() {});
 
-        _videoPlayerController!.play();
-      });
+    Future.delayed(Duration.zero, () {
+      _otherCardDetailsController.getBrowseByClerkIds();
+    });
+
+    if ((widget.item?.videoUrl ?? "").isNotEmpty) {
+      _controller = AliPlayerController(
+        url: widget.item!.videoUrl!,
+        autoPlay: true,
+        looping: true,
+      );
+      _snapshot = OssHelper.snapshotVideo(_controller!.url);
+      setState(() {});
+    }
+
+    // Future.delayed(Duration.zero, () {
+    //   _otherCardDetailsController.getBrowseByClerkIds();
+    // });
+    // _videoPlayerController = VideoPlayerController.network(
+    //   widget.item?.videoUrl ??
+    //       ""
+    //           'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
+    // )..initialize().then((_) {
+    //     /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
+    //     setState(() {});
+    //
+    //     _videoPlayerController!.play();
+    //   });
     // Future.delayed(Duration.zero, () {
     //   _otherCardDetailsController.getCardDetails().then((value) {
     //     _videoPlayerController = VideoPlayerController.network(
@@ -90,6 +116,22 @@ class _VideoPageState extends State<VideoPage> {
     // });
   }
 
+  // @override
+  // void didUpdateWidget(VideoPage oldWidget) {
+  //   super.didUpdateWidget(oldWidget);
+  //   if ((widget.item?.videoUrl ?? "").isNotEmpty) {
+  //     if (widget.item?.videoUrl != oldWidget.item?.videoUrl) {
+  //       _controller = AliPlayerController(
+  //         url: widget.item!.videoUrl!,
+  //         autoPlay: true,
+  //         looping: true,
+  //       );
+  //       _snapshot = OssHelper.snapshotVideo(_controller!.url);
+  //       setState(() {});
+  //     }
+  //   }
+  // }
+
   /// 编辑/删除
   final editOrDeleteList = <DSActionSheetItem>[
     DSActionSheetItem(name: '编辑名片', color: DSColors.blue),
@@ -100,13 +142,13 @@ class _VideoPageState extends State<VideoPage> {
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return SafeArea(
       child: ShareCardPage(
-        headimg: widget.item?.cardDetails?.headimg,
-        name: widget.item?.cardDetails?.name,
-        position: widget.item?.cardDetails?.position,
-        phone: widget.item?.cardDetails?.phone,
-        wx: widget.item?.cardDetails?.wx,
-        merchantName: widget.item?.cardDetails?.merchantName,
-        merchantAddr: widget.item?.cardDetails?.merchantAddr,
+        headimg: widget.item?.headimg,
+        name: widget.item?.name,
+        position: widget.item?.position,
+        phone: widget.item?.phone,
+        wx: widget.item?.wx,
+        merchantName: widget.item?.merchantName,
+        merchantAddr: widget.item?.merchantAddr,
         onPhonePress: handlePhonePanel,
         onShareCard: () async {
           await cancel();
@@ -117,15 +159,15 @@ class _VideoPageState extends State<VideoPage> {
 
   ///
   Widget peopleView() {
-    if ((widget.item?.browseRecord ?? []).isNotEmpty) {
+    if ((_otherCardDetailsController.browseRecord).isNotEmpty) {
       return Container(
         height: 30,
         // color: Colors.red,
         child: Stack(
           children: List.generate(
-            widget.item!.browseRecord!.length >= 6
+            _otherCardDetailsController.browseRecord.length >= 6
                 ? 7
-                : widget.item?.browseRecord?.length ?? 1,
+                : _otherCardDetailsController.browseRecord.length,
             (index) {
               if (index == 6) {
                 return Container(
@@ -157,8 +199,8 @@ class _VideoPageState extends State<VideoPage> {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
-                  child: Image.network(
-                    widget.item?.browseRecord![index].headimg ??
+                  child: DSImage.network(
+                    _otherCardDetailsController.browseRecord[index].headimg ??
                         CardCommon.imgUrlTwo,
                     width: 26,
                     height: 26,
@@ -221,23 +263,24 @@ class _VideoPageState extends State<VideoPage> {
 
   /// 处理商品弹出
   void handleMallGoods() {
-    CustomizePopUpsPage.popUps(
-      builder: (DSOverlayFutureFunc cancel) {
-        return SafeArea(
-          bottom: false,
-          child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
-            ),
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height / 1.5,
-              child: const ShoppingPanelPage(),
-            ),
-          ),
-        );
-      },
-    );
+    CardMallPopup.show();
+    // CustomizePopUpsPage.popUps(
+    //   builder: (DSOverlayFutureFunc cancel) {
+    //     return SafeArea(
+    //       bottom: false,
+    //       child: ClipRRect(
+    //         borderRadius: const BorderRadius.only(
+    //           topLeft: Radius.circular(10),
+    //           topRight: Radius.circular(10),
+    //         ),
+    //         child: SizedBox(
+    //           height: MediaQuery.of(context).size.height / 1.5,
+    //           child: const ShoppingPanelPage(),
+    //         ),
+    //       ),
+    //     );
+    //   },
+    // );
   }
 
   /// 操作层
@@ -295,7 +338,9 @@ class _VideoPageState extends State<VideoPage> {
                       ),
                     ),
                   ),
-                  peopleView(),
+                  Obx(() {
+                    return peopleView();
+                  }),
                   Flexible(
                     child: Container(
                       height: 30,
@@ -314,7 +359,7 @@ class _VideoPageState extends State<VideoPage> {
                         children: [
                           Flexible(
                             child: Text(
-                              "已有${widget.item?.cardDetails?.hot ?? 0}人浏览",
+                              "已有${widget.item?.hot ?? 0}人浏览",
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
                               style: TextStyle(
@@ -343,7 +388,7 @@ class _VideoPageState extends State<VideoPage> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  widget.item?.cardDetails?.blessing ?? "",
+                  widget.item?.blessing ?? "",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -439,7 +484,7 @@ class _VideoPageState extends State<VideoPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${widget.item?.cardDetails?.phone}',
+          name: '呼叫 ${widget.item?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -450,10 +495,13 @@ class _VideoPageState extends State<VideoPage> {
 
   @override
   Widget build(BuildContext context) {
+    print('print 16:20: ${widget.item?.videoUrl}');
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
-      child: Scaffold(
+      child: PageWidget(
         backgroundColor: DSColors.black,
+        showAppBar: false,
         body: Stack(
           children: [
             DSTouchable(
@@ -465,17 +513,36 @@ class _VideoPageState extends State<VideoPage> {
                   setState(() {});
                 }
               },
-              child: _videoPlayerController == null
-                  ? Container()
-                  : Center(
-                      child: _videoPlayerController!.value.isInitialized
-                          ? AspectRatio(
-                              aspectRatio:
-                                  _videoPlayerController!.value.aspectRatio,
-                              child: VideoPlayer(_videoPlayerController!),
-                            )
-                          : Container(),
-                    ),
+              child: AliPlayer(
+                controller: _controller!,
+                allowFullScreen: false,
+                deviceOrientationsOnEnterFullScreen: const [
+                  DeviceOrientation.landscapeLeft,
+                  DeviceOrientation.landscapeRight,
+                ],
+                deviceOrientationsAfterFullScreen: const [
+                  DeviceOrientation.portraitUp,
+                ],
+                firstFrameImage: _snapshot,
+              ),
+              // child: _videoPlayerController == null
+              //     ? Container()
+              //     : Center(
+              //         child: _videoPlayerController!.value.isInitialized
+              //             ? AliPlayer(
+              //                 controller: _controller!,
+              //                 allowFullScreen: false,
+              //                 deviceOrientationsOnEnterFullScreen: const [
+              //                   DeviceOrientation.landscapeLeft,
+              //                   DeviceOrientation.landscapeRight,
+              //                 ],
+              //                 deviceOrientationsAfterFullScreen: const [
+              //                   DeviceOrientation.portraitUp,
+              //                 ],
+              //                 firstFrameImage: _snapshot,
+              //               )
+              //             : Container(),
+              //       ),
             ),
             operationLayer(),
             // Positioned(
@@ -514,6 +581,10 @@ class _VideoPageState extends State<VideoPage> {
   void dispose() {
     if (_videoPlayerController != null) {
       _videoPlayerController!.dispose();
+    }
+
+    if (_controller != null) {
+      _controller!.dispose();
     }
     super.dispose();
   }

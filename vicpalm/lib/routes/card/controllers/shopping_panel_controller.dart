@@ -1,20 +1,23 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class ShoppingPanelController extends GetxController with CardService {
   /// 初始化
   ShoppingPanelController();
 
-  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+  final _cardDetailsController = Get.find<OtherCardDetailsController>();
 
-  /// 刷新控制器
-  EasyRefreshController easyRefreshController = EasyRefreshController();
+  /// 列表控制器
+  final refreshController =
+      DSListController<GetCardMallGoodsListResponseDataList>();
 
   /// 名片商城列表
   final _cardMallGoodsList = <GetCardMallGoodsListResponseDataList>[].obs;
@@ -28,17 +31,6 @@ class ShoppingPanelController extends GetxController with CardService {
     _cardMallGoodsList(value);
   }
 
-  /// 页码
-  final _page = 1.obs;
-
-  /// 页码
-  int get page => _page.value;
-
-  /// 页码
-  set page(int value) {
-    _page(value);
-  }
-
   /// 初始化
   @override
   void onInit() {
@@ -47,57 +39,42 @@ class ShoppingPanelController extends GetxController with CardService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    getCardMallGoodsLists();
-  }
+  Future<void> init() async {}
 
-  /// 获取数据
-  Future<void> getData() async {
+  /// 获取我的名片收藏列表
+  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
+      getCardMallList(int page) async {
     CardInfoResponseData itemData = CardInfoResponseData();
-    if (_otherCardDetailsController.info["params"] != null) {
-      itemData =
-          _otherCardDetailsController.info["params"] as CardInfoResponseData;
+    if (_cardDetailsController.info["params"] != null) {
+      itemData = _cardDetailsController.info["params"] as CardInfoResponseData;
     }
-    if (itemData.merchantCode != null) {
-      await getCardMallGoodsLists(
-        storeCode: itemData.merchantCode,
-        index: page.toString(),
+
+    if ((itemData.merchantCode ?? "").isEmpty) {
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
       );
     }
-  }
 
-  /// 获取名片商城商品
-  Future<void> getCardMallGoodsLists({
-    String? storeCode,
-    String? index = "1",
-  }) async {
-    if (storeCode == null) {
-      return;
-    }
+    final _result = await getCardMallGoodsList(
+      storeCode: itemData.merchantCode!,
+      index: page,
+      loading: false,
+    );
 
-    try {
-      final result = await getCardMallGoodsList(
-        storeCode: storeCode,
-        page: index.toString(),
-        loading: false,
-      );
-      if (index == "1") {
-        _cardMallGoodsList.clear();
+    if (_result != null) {
+      if (page == 1) {
+        _cardMallGoodsList.addAll(_result.xList!);
       }
-
-      if (result != null && (result.xList ?? []).isNotEmpty) {
-        _cardMallGoodsList.addAll(result.xList!);
-      }
-
-      if (result?.count == _cardMallGoodsList.length) {
-        easyRefreshController.finishLoad(noMore: true);
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardMallGoodsLists',
-        error: error,
-        stackTrace: stackTrace,
+      return DSListRequestNetworkResult(
+        noMore: (_result.xList ?? []).isEmpty,
+        data: _result.xList,
       );
     }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 }

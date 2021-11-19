@@ -1,7 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/festival_part_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/basic_input_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 
@@ -37,24 +41,10 @@ class _FestivalPartPageState extends State<FestivalPartPage> {
           TitleView(
             text: "个性签名",
           ),
-          Obx(() => DSFieldTheme(
-                data: DSFieldThemeData(
-                  // areaColor: Colors.orangeAccent,
-                  // areaPadding: 0,
-                  paddingHorizontal: 0,
-                  // paddingVertical: 0,
-                ),
-                child: DSField(
-                  hint: "请输入个性签名...",
-                  type: DSFieldType.area,
-                  maxLength: 40,
-                  showMax: true,
-                  value: _editCardController.signature,
-                  change: (value) {
-                    _editCardController.signature = value;
-                  },
-                ),
-              )),
+          BasicInputPage(
+            hintText: "请输入个性签名...",
+            controller: _editCardController.signatureInput,
+          ),
         ],
       ),
     );
@@ -73,25 +63,12 @@ class _FestivalPartPageState extends State<FestivalPartPage> {
           TitleView(
             text: "贺卡祝福",
           ),
-          Obx(
-            () => DSFieldTheme(
-              data: DSFieldThemeData(
-                // areaColor: Colors.orangeAccent,
-                // areaPadding: 0,
-                paddingHorizontal: 0,
-                // paddingVertical: 0,
-              ),
-              child: DSField(
-                hint: "愿节日的喜悦,伴随您度过美好的时光.祝您节日快乐!",
-                type: DSFieldType.area,
-                maxLength: 40,
-                showMax: true,
-                value: _editCardController.blessing,
-                change: (value) {
-                  _editCardController.blessing = value;
-                },
-              ),
-            ),
+          BasicInputPage(
+            hintText: "愿节日的喜悦,伴随您度过美好的时光.祝您节日快乐!",
+            controller: _editCardController.blessingInput,
+          ),
+          SizedBox(
+            height: DSCommonStyles.spacingSm,
           ),
         ],
       ),

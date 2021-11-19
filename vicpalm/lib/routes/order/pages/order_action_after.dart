@@ -152,7 +152,8 @@ class OrderAfterActive extends GetView<dynamic> {
                   color: Colors.black)),
           SizedBox(height: DSCommonStyles.spacingXs),
           DSRadioGroup(
-              optionList: const ['申请仅退款 (仅退款，不寄回商品)', '退货退款 (寄回商品退款)'],
+              index: _orderAfterController.getOptionsList().length > 1 ? -1 : 0,
+              optionList: _orderAfterController.getOptionsList(),
               onChange: (index) {
                 _orderAfterController.getTypeCode(index ?? 0);
               }),
@@ -271,8 +272,9 @@ class OrderAfterActive extends GetView<dynamic> {
       children: [
         const DSCell(title: '上传凭证'),
         DSFilePicker(
-          fileType: FileType.video,
+          // fileType: FileType.all,
           cellWidth: 100,
+          max: 6,
           addBuilder: (BuildContext context, Size size, Function action) {
             return DSTouchable(
               onPress: () {
@@ -285,11 +287,11 @@ class OrderAfterActive extends GetView<dynamic> {
               ),
             );
           },
-          // fileList: _editCardController.videoUrl.isEmpty
-          //     ? []
-          //     : [_editCardController.videoUrl],
+          fileList: _orderAfterController.albumUrlList.isEmpty
+              ? []
+              : _orderAfterController.albumUrlList,
           callBack: (value) {
-            print(value);
+            _orderAfterController.saveImagesByOss(value);
           },
         )
       ],

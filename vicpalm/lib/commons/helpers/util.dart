@@ -57,12 +57,12 @@ class Util {
   /// fen2yuan
   static String getPriceInFen2yuan(String paramsPrice, {bool sample = false}) {
     final double tempPrice = double.parse(paramsPrice);
-    final double filtterYuan = tempPrice / 100;
-    final String finalyPrice = sample
-        ? filterRadixPoint(filtterYuan).toString()
-        : filterZeroPoint(filtterYuan);
+    final double filterYuan = tempPrice / 100;
+    final String finalPrice = sample
+        ? filterRadixPoint(filterYuan).toString()
+        : filterZeroPoint(filterYuan);
 
-    return finalyPrice;
+    return finalPrice;
   }
 
   /// 删除掉转化后的小数点

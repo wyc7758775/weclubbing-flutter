@@ -21,20 +21,6 @@ Future<void> run() async {
   ]);
 
   try {
-    String cryptKey = 'weclubbing_storage';
-    if (!kReleaseMode) {
-      cryptKey += '_debug';
-    }
-    await MMKVStorage(cryptKey: cryptKey).initInstance();
-  } catch (error, stackTrace) {
-    Logger().debug(
-      'init mmkv',
-      error: error,
-      stackTrace: stackTrace,
-    );
-  }
-
-  try {
     AliyunOssClient().enableLog();
     AliyunOssClient().init(
       const AliyunOssInitRequest(
@@ -66,9 +52,26 @@ Future<void> run() async {
     );
   }
 
-  /// 初始化GetX依赖
-  // await GetX.init();
+  // 初始化缓存，允许APP
+  try {
+    String cryptKey = 'weclubbing_storage';
+    if (!kReleaseMode) {
+      cryptKey += '_debug';
+    }
+    await MMKVStorage(cryptKey: cryptKey).initInstance();
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init mmkv',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
 
+  runApp();
+}
+
+///
+void runApp() {
   /// 崩溃反馈
   if (kReleaseMode) {
     SentryFlutter.init(

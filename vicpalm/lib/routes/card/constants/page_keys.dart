@@ -9,6 +9,18 @@ class CardPageKeys {
   /// 通讯录
   static const String addressBook = '/addressBook';
 
+  /// 名片搜索
+  static const String cardSearch = "/CardSearch";
+
+  /// 通讯录搜索
+  static const String addressBookSearch = "/AddressBookSearch";
+
+  /// 成为合伙人
+  static const String partnerSearch = "/PartnerSearch";
+
+  /// 关联企业
+  static const String associateSearch = "/AssociateSearch";
+
   /// 交换名片
   static const String exchangeBusinessCards = '/exchangeBusinessCards';
 

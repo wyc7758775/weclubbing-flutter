@@ -520,17 +520,17 @@ mixin ProfitService {
           switch (secondTypeIndex) {
             case 0:
               {
-                data["type"] = "['type_pay','type_income']";
+                data["types"] = "['type_pay','type_income']";
               }
               break;
             case 1:
               {
-                data["type"] = "['type_income']";
+                data["types"] = "['type_income']";
               }
               break;
             case 2:
               {
-                data["type"] = "['type_pay']";
+                data["types"] = "['type_pay']";
               }
               break;
           }

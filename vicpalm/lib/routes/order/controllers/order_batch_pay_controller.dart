@@ -67,7 +67,6 @@ class OrderBatchPayController extends GetxController {
   /// 当前是否显示批量支付入口
   /// 当前已经选择的订单
   void handleChangeOrder(OrderInfoEntity order) {
-    print('数据item：${order.code}');
     for (var i in _orders) {
       if (i.code == order.code) {
         _referenceOrders.remove(i);

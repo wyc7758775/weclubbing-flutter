@@ -1,8 +1,10 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/basic_input_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
@@ -11,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dar
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_plugin_record/const/response.dart';
 import 'package:flutter_plugin_record/flutter_plugin_record.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
@@ -397,25 +400,12 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
           TitleView(
             text: "个性签名",
           ),
-          Obx(
-            () => DSFieldTheme(
-              data: DSFieldThemeData(
-                // areaColor: Colors.orangeAccent,
-                // areaPadding: 0,
-                paddingHorizontal: 0,
-                // paddingVertical: 0,
-              ),
-              child: DSField(
-                hint: "请输入个性签名...",
-                type: DSFieldType.area,
-                maxLength: 40,
-                showMax: true,
-                value: _editCardController.signature,
-                change: (value) {
-                  _editCardController.signature = value;
-                },
-              ),
-            ),
+          BasicInputPage(
+            hintText: "请输入个性签名",
+            controller: _editCardController.signatureInput,
+          ),
+          SizedBox(
+            height: DSCommonStyles.spacingSm,
           ),
         ],
       ),
@@ -435,71 +425,6 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
             text: "视频介绍",
           ),
           const Text("视频长度不能小于5秒或者大于5分钟"),
-          // Padding(
-          //   padding: const EdgeInsets.symmetric(
-          //     vertical: 10,
-          //   ),
-          //   child: Obx(() {
-          //     return _editCardController.videoResourceList.isNotEmpty
-          //         ? imageOrVideoExhibitView(
-          //             type: "video",
-          //             entity: _editCardController.videoResourceList[0],
-          //             onDeletePress: () {
-          //               _editCardController.videoResourceList.removeAt(0);
-          //             },
-          //           )
-          //         : DSTouchable(
-          //             onPress: () async {
-          //               // Navigator.of(context).pop();
-          //               final List<AssetEntity>? assets =
-          //                   await AssetPicker.pickAssets(
-          //                 context,
-          //                 maxAssets: 1,
-          //                 requestType: RequestType.video,
-          //                 filterOptions: FilterOptionGroup(
-          //                   videoOption: const FilterOption(
-          //                     durationConstraint: DurationConstraint(
-          //                       min: Duration(seconds: 5),
-          //                       max: Duration(minutes: 5),
-          //                     ),
-          //                   ),
-          //                 ),
-          //               );
-          //               if (assets != null) {
-          //                 _editCardController.createOssStsUploadWithFile(
-          //                   assets,
-          //                   type: "video",
-          //                 );
-          //               }
-          //             },
-          //             child: imageOrVideoPlaceholderView(type: "video"),
-          //           );
-          //   }),
-          // ),
-          // AliyunOssUploader(
-          //   controller: _editCardController.controller[0],
-          //   props: DSUploaderProps(
-          //     // gutter: 0,
-          //     columnNum: 1,
-          //     showUploadWhenMaxCount: false,
-          //     value: [],
-          //     maxCount: 1,
-          //     uploadWidget: imageOrVideoPlaceholderView(type: "video"),
-          //     gridThemeData: const DSGridThemeData(
-          //       itemHeight: 100,
-          //       itemContentSpacer: 10,
-          //     ),
-          //   ),
-          //   onRemove: (value, item) {
-          //     _editCardController.videoUrl = "";
-          //   },
-          //   onChangeItem: (value, index) {
-          //     if (value.url != null) {
-          //       _editCardController.videoUrl = value.url!;
-          //       print('print 15:50: ${value.url}');
-          //     }
-          //   },
-          // ),
           Obx(() {
             return Padding(
               padding: const EdgeInsets.symmetric(
@@ -526,26 +451,13 @@ class _BusinessPartPageState extends State<BusinessPartPage> {
               ),
             );
           }),
-
-          Obx(
-            () => DSFieldTheme(
-              data: DSFieldThemeData(
-                // areaColor: Colors.orangeAccent,
-                // areaPadding: 0,
-                paddingHorizontal: 0,
-                // paddingVertical: 0,
-              ),
-              child: DSField(
-                hint: "视频介绍",
-                type: DSFieldType.area,
-                maxLength: 140,
-                showMax: true,
-                value: _editCardController.videoDesc,
-                change: (value) {
-                  _editCardController.videoDesc = value;
-                },
-              ),
-            ),
+          BasicInputPage(
+            hintText: "视频介绍",
+            maxLength: 140,
+            controller: _editCardController.videoDescInput,
+          ),
+          SizedBox(
+            height: DSCommonStyles.spacingSm,
           ),
         ],
       ),

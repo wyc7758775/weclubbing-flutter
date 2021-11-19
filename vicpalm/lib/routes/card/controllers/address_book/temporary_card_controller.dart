@@ -65,8 +65,8 @@ class TemporaryCardController extends GetxController
     },
     {
       "dataList": [
-        {"value": "收藏时间", "params": "time"},
-        {"value": "收藏时间", "params": "time"}
+        {"value": "收藏时间", "params": "createdTime"},
+        {"value": "收藏时间", "params": "createdTime"}
       ],
       "index": 0
     }
