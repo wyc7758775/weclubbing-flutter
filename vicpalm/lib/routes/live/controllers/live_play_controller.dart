@@ -211,7 +211,7 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 参数：
   ///
-  /// * [rootCode] 类型: [String], 必填 根节点编号
+  /// * [pageIndex] 类型: [String], 选传 分页
   ///
   /// 结果：
   ///
@@ -228,6 +228,7 @@ class LivePlayController extends GetxController with CService {
           ? ""
           : merchantInfo.merchant?.code,
       typeCode: type.typeList[selectType].code,
+      pageIndex: pageIndex,
     );
   }
 }

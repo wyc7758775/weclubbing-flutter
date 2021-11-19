@@ -277,8 +277,8 @@ mixin CService {
         'storeCode': storeCode,
         "productStoreCode": productStoreCode,
         'categoryCode': typeCode,
-        "pageIndex": pageIndex,
-        "pageLimit": pageLimit,
+        "pageIndex": pageIndex = "1",
+        "pageLimit": pageLimit = "10",
       };
 
       ///  ios屏蔽虚拟商品
@@ -290,7 +290,7 @@ mixin CService {
         //ios相关代码
       }
       final _result = await ApiClient().getResult<InreWardResponse>(
-          path: LiveApiKeys.eventTypes, query: queryParameters);
+          path: LiveApiKeys.eventList, query: queryParameters);
       return _result.data != null ? _result.data! : InreWardResponse();
     } on Exception catch (e) {
       Logger().debug(
