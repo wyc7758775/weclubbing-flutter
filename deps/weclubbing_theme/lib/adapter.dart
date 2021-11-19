@@ -183,7 +183,8 @@ class WBAdapter with Diagnosticable {
     if (design.devicePixelRatio > adaptScreenDevicePixelRatio &&
         adaptScreenDevicePixelRatio > _screenDevicePixelRatio) {
       // _value = _value * design.devicePixelRatio / _screenDevicePixelRatio;
-      _value = _value * adaptScreenDevicePixelRatio / _screenDevicePixelRatio;
+      // _value = _value * adaptScreenDevicePixelRatio / _screenDevicePixelRatio;
+      _value = _value * _screenDevicePixelRatio / adaptScreenDevicePixelRatio;
     }
     // 像素密度，设备>适配>设计
     if (_screenDevicePixelRatio > adaptScreenDevicePixelRatio &&
