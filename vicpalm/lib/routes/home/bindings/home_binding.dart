@@ -12,8 +12,8 @@ class HomeBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.put(UserController(), permanent: true);
     Get.put(SignController(), permanent: true);
+    Get.put(UserController(), permanent: true);
     Get.put(HomeController(), permanent: true);
     Get.put(IMController(), permanent: true);
     Get.put(ShoppingCartController(), permanent: true);
