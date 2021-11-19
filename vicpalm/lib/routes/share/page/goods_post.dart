@@ -396,7 +396,7 @@ class SharePost extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Obx(() {
-                                    return Image.network(
+                                    return DSImage.network(
                                       codeImageUrl.value,
                                       width: codeImage,
                                       height: codeImage,
