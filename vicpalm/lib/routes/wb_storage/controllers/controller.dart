@@ -27,12 +27,12 @@ bool _isPing(List<int> bytes) {
 
 /// 是否注册
 bool _isPush(List<int> bytes) {
-  return bytes.length > 5 && bytes[6] == _push;
+  return bytes.length > 5 && bytes[5] == _push;
 }
 
 /// 是否注册
 bool _isRegister(List<int> bytes) {
-  return bytes.length > 5 && bytes[6] == _register;
+  return bytes.length > 5 && bytes[5] == _register;
 }
 
 /// 控制器
