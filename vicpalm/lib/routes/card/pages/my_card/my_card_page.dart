@@ -46,60 +46,76 @@ class _MyCartPageState extends State<MyCartPage>
   }
 
   /// 获取直播列表
-  Widget _getLiveBroadcastList() {
+  Widget headerView() {
     return Column(
       children: [
-        Container(
-          // height: 105,
-          margin: EdgeInsets.only(
-            left: DSCommonStyles.spacingMd,
-            right: DSCommonStyles.spacingMd,
-            top: DSCommonStyles.spacingSm,
-          ),
-          padding: EdgeInsets.all(DSCommonStyles.spacingSm),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            // color: Colors.orange,
-            borderRadius: BorderRadius.circular(context.wbSize.radius12),
-          ),
-          child: LiveItemPage(
-            itemList: _myCardController.cardLiveList,
-          ),
-        ),
-        Container(
-          width: MediaQuery.of(context).size.width,
-          height: 56,
-          margin: EdgeInsets.only(
-            left: context.wbSize.s16,
-            right: context.wbSize.s16,
-            top: context.wbSize.s12,
-          ),
-          padding: EdgeInsets.only(
-            left: context.wbSize.s12,
-            right: context.wbSize.s12,
-          ),
-          decoration: BoxDecoration(
-            color: Colors.orange,
-            // color: Colors.orange,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              DSImage.asset(
-                "assets/images/card/icon_manege_blue.png",
-                width: 40,
-                height: 40,
-              ),
-              SizedBox(
-                width: context.wbSize.s12,
-              ),
-              const Expanded(
-                child: Text('您有名片待领取'),
-              ),
-              const Text(' 1 张'),
-            ],
-          ),
-        ),
+        Obx(() {
+          return _myCardController.cardLiveList.isEmpty
+              ? Container()
+              : Container(
+                  // height: 105,
+                  margin: EdgeInsets.only(
+                    left: DSCommonStyles.spacingMd,
+                    right: DSCommonStyles.spacingMd,
+                    top: DSCommonStyles.spacingSm,
+                  ),
+                  padding: EdgeInsets.all(DSCommonStyles.spacingSm),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    // color: Colors.orange,
+                    borderRadius:
+                        BorderRadius.circular(context.wbSize.radius12),
+                  ),
+                  child: LiveItemPage(
+                    itemList: _myCardController.cardLiveList,
+                  ),
+                );
+        }),
+        // DSTouchable(
+        //   onPress: () {
+        //     Get.toNamed<dynamic>(CardPageKeys.applyCard);
+        //   },
+        //   child: Container(
+        //     width: MediaQuery.of(context).size.width,
+        //     height: 56,
+        //     margin: EdgeInsets.only(
+        //       left: context.wbSize.s16,
+        //       right: context.wbSize.s16,
+        //       top: context.wbSize.s12,
+        //     ),
+        //     padding: EdgeInsets.only(
+        //       left: context.wbSize.s12,
+        //       right: context.wbSize.s12,
+        //     ),
+        //     decoration: BoxDecoration(
+        //       color: Colors.orange,
+        //       // color: Colors.orange,
+        //       borderRadius: BorderRadius.circular(12),
+        //     ),
+        //     child: Row(
+        //       children: [
+        //         DSImage.asset(
+        //           "assets/images/card/icon_manege_blue.png",
+        //           width: 40,
+        //           height: 40,
+        //         ),
+        //         SizedBox(
+        //           width: context.wbSize.s12,
+        //         ),
+        //         Expanded(
+        //           child: Text(
+        //             '您有名片待领取',
+        //             style: context.t14,
+        //           ),
+        //         ),
+        //         Text(
+        //           ' 1 张',
+        //           style: context.t14,
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }
@@ -483,48 +499,17 @@ class _MyCartPageState extends State<MyCartPage>
               child: DSList<CardInfoResponseData>.list(
                 listController: _myCardController.getMyCardDsListController,
                 requestNetworkData: _myCardController.getMyCardNew,
-                header: Obx(() {
-                  return _myCardController.cardLiveList.isEmpty
-                      ? Container()
-                      : _getLiveBroadcastList();
-                }),
+                // header: Obx(() {
+                //   return _myCardController.cardLiveList.isEmpty
+                //       ? Container()
+                //       : headerView();
+                // }),
+                header: headerView(),
                 itemBuilder: (CardInfoResponseData item, int index) {
                   return _itemBuilder(item);
                 },
               ),
             ),
-            // Expanded(
-            //   child: Obx(() {
-            //     return EasyRefresh(
-            //       /// 下拉刷新
-            //       onRefresh: _refresh,
-            //
-            //       /// 上拉加载
-            //       onLoad: _loadData,
-            //
-            //       /// 控制器
-            //       controller: _myCardController.easyRefreshController,
-            //       child: ListView.builder(
-            //         itemCount: _myCardController.cardDataList.length + 1,
-            //         itemBuilder: (BuildContext context, int index) {
-            //           if (index == 0) {
-            //             return _myCardController.cardLiveList.isEmpty
-            //                 ? Container()
-            //                 : _getLiveBroadcastList();
-            //           } else {
-            //             final item = _myCardController.cardDataList[index - 1];
-            //             return _itemBuilder(item);
-            //           }
-            //           // final item = _myCardController.cardDataList[index];
-            //           // return _itemBuilder(item, index);
-            //         },
-            //       ),
-            //     );
-            //   }),
-            // ),
-            // const SizedBox(
-            //   height: 100,
-            // ),
           ],
         ),
       ),
