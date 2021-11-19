@@ -1,4 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -24,10 +26,13 @@ enum ShareTypes {
 
 /// 分享对话框
 class Share {
+  ///
   static void show({
     List<ShareTypes>? types,
     int action = 0,
     String? code,
+    GetGoodsInfoResponseData? goodsData,
+    CompanyInfoMerchant? merchantData,
   }) {
     types ??= [
       ShareTypes.post,
@@ -39,18 +44,19 @@ class Share {
     Get.bottomSheet<dynamic>(ShareDialog(
       types: types,
       action: action,
-      code: code ?? "",
+      goodsData: goodsData,
+      merchantData: merchantData,
     ));
   }
 
   /// 分享商品
-  static void shareGoods({required String goodsCode}) {
-    show(action: 0);
+  static void shareGoods({required GetGoodsInfoResponseData data}) {
+    show(action: 0, goodsData: data);
   }
 
   /// 分享企业
-  static void shareMerchant({required String merchantCode}) {
-    show(action: 1);
+  static void shareMerchant({required CompanyInfoMerchant merchantData}) {
+    show(action: 1, merchantData: merchantData);
   }
 
   /// 分享名片
@@ -70,9 +76,13 @@ class Share {
 ///
 class ShareDialog extends StatelessWidget {
   ///
-  const ShareDialog(
-      {Key? key, required this.action, required this.types, required this.code})
-      : super(key: key);
+  const ShareDialog({
+    Key? key,
+    this.goodsData,
+    this.merchantData,
+    required this.action,
+    required this.types,
+  }) : super(key: key);
 
   /// 分享类型对话框
   final List<ShareTypes> types;
@@ -80,8 +90,11 @@ class ShareDialog extends StatelessWidget {
   /// 分享内容 0,商品，1，企业，2直播间,3,名片
   final int action;
 
-  /// 内容ID
-  final String code;
+  /// 商品数据
+  final GetGoodsInfoResponseData? goodsData;
+
+  /// 企业数据
+  final CompanyInfoMerchant? merchantData;
 
   @override
   Widget build(BuildContext context) {
@@ -257,11 +270,15 @@ class ShareDialog extends StatelessWidget {
 
   /// 商品海报
   void showGoodsPost() {
-    Get.toNamed<dynamic>(SharePageKeys.sharePost, arguments: 0);
+    Get.toNamed<dynamic>(SharePageKeys.sharePost,
+        arguments: {"action": 0, "data": goodsData});
   }
 
   /// 企业海报
-  void showMerchantPost() {}
+  void showMerchantPost() {
+    Get.toNamed<dynamic>(SharePageKeys.sharePost,
+        arguments: {"action": 1, "data": merchantData});
+  }
 
   /// 直播海报
   void showLivePost() {}

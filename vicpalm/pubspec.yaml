@@ -12,6 +12,7 @@ dependencies:
   back_to_desktop:
     path: ../deps/back_to_desktop
   cached_network_image: ^3.0.0
+  image_gallery_saver: ^1.7.1
   camera: ^0.8.1
   chewie: ^1.1.0
   collection: ^1.15.0

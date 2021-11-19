@@ -974,6 +974,9 @@ class JsonConvert<T> {
         return unExamineInfoFromJson(data as UnExamineInfo, json) as T;
       case UnExamineInfoList:
         return unExamineInfoListFromJson(data as UnExamineInfoList, json) as T;
+      case UnExamineInfoListRelation:
+        return unExamineInfoListRelationFromJson(
+            data as UnExamineInfoListRelation, json) as T;
       case GetClerkCustomerListData:
         return getClerkCustomerListDataFromJson(
             data as GetClerkCustomerListData, json) as T;
@@ -2584,6 +2587,9 @@ class JsonConvert<T> {
         return unExamineInfoToJson(data as UnExamineInfo);
       case UnExamineInfoList:
         return unExamineInfoListToJson(data as UnExamineInfoList);
+      case UnExamineInfoListRelation:
+        return unExamineInfoListRelationToJson(
+            data as UnExamineInfoListRelation);
       case GetClerkCustomerListData:
         return getClerkCustomerListDataToJson(data as GetClerkCustomerListData);
       case GetClerkCustomerListDataList:
@@ -4161,6 +4167,9 @@ class JsonConvert<T> {
     }
     if (type == (UnExamineInfoList).toString()) {
       return UnExamineInfoList().fromJson(json);
+    }
+    if (type == (UnExamineInfoListRelation).toString()) {
+      return UnExamineInfoListRelation().fromJson(json);
     }
     if (type == (GetClerkCustomerListData).toString()) {
       return GetClerkCustomerListData().fromJson(json);
@@ -6453,6 +6462,12 @@ class JsonConvert<T> {
     if (<UnExamineInfoList>[] is M) {
       return data
           .map<UnExamineInfoList>((e) => UnExamineInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<UnExamineInfoListRelation>[] is M) {
+      return data
+          .map<UnExamineInfoListRelation>(
+              (e) => UnExamineInfoListRelation().fromJson(e))
           .toList() as M;
     }
     if (<GetClerkCustomerListData>[] is M) {
