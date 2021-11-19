@@ -122,13 +122,17 @@ class LiveProductsView extends StatelessWidget {
                 Expanded(
                   child: DSList<InreWardResponseList>.list(
                       requestNetworkData: (int page) async {
-                    final result = await controller.getData();
+                    final result = await controller.getData(pageLimit: "$page");
                     return DSListRequestNetworkResult<InreWardResponseList>(
                       noMore: result.page == page,
                       data: result.xList ?? [],
                     );
                   }, itemBuilder: (InreWardResponseList item, int index) {
-                    return Container(height: 50);
+                    return Container(
+                      height: 50,
+                      margin: EdgeInsets.all(12),
+                      color: DSColors.yellow_600,
+                    );
                   }),
                 ),
               ],
@@ -297,61 +301,14 @@ class LiveProductsView extends StatelessWidget {
     return Container();
   }
 
-  ///  分类tab
-  Widget getGoods() {
-    if (type != null) {
-      List<Widget> list = type!.typeList.asMap().keys.map((index) {
-        return Obx(() {
-          return DSTagTheme(
-              data: DSTagThemeData(
-                color: classIndex.value == index
-                    ? DSColors.primaryColor
-                    : DSColors.black26,
-                titleStyle: TextStyle(
-                    color: classIndex.value == index
-                        ? DSColors.white
-                        : DSColors.black,
-                    fontSize: 12),
-              ),
-              child: DSTag(
-                click: () {
-                  classIndex(index);
-                  if (onChangedTab != null) {
-                    onChangedTab!(classIndex.value);
-                  }
-                },
-                title: type!.typeList[index].name ?? "",
-              ));
-        });
-      }).toList();
-      return Container(
-        height: 40,
-        padding: const EdgeInsets.only(bottom: 12, left: 12, right: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Wrap(
-                  spacing: 15,
-                  children: list,
-                ),
-              ),
-            ),
-            DSTouchable(
-              onPress: () {
-                print("a");
-              },
-              child: Icon(
-                Icons.view_quilt_outlined,
-                color: DSColors.black,
-                size: 20,
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    return Container();
+  ///  商品item
+  Widget getGoods(InreWardResponseList item) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 0),
+      decoration: BoxDecoration(
+          border:
+              Border(bottom: BorderSide(width: 1, color: DSColors.black12))),
+      // child: ,
+    );
   }
 }
