@@ -169,13 +169,30 @@ class LivePlayController extends GetxController with CService {
     for (var list in merchantList) {
       list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
     }
+    getType();
+  }
+
+  /// 刷新分类
+  /// wzj 2021/11/19 15:42
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> getType() async {
     type = await getEventTypes(
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
-    type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
-    type.typeList.add(EventTypesTypeList()
-      ..name = "其他"
-      ..code = "0");
+    if (type.typeList.isNotEmpty) {
+      type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList.add(EventTypesTypeList()
+        ..name = "其他"
+        ..code = "0");
+    }
   }
 
   /// 收藏
@@ -215,12 +232,9 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  /// * [InreWardResponse] - 如果为null则返回空的实体
   ///
-  Future<InreWardResponse> getData({
-    String? pageIndex,
-    String? pageLimit,
-  }) async {
+  Future<InreWardResponse> getData({String? pageIndex}) async {
     return await internalRewardEventPage(
       storeCode: merchantList[selectMerchant].merchant?.code ?? "",
       productStoreCode: merchantList[selectMerchant].merchant?.code ==
