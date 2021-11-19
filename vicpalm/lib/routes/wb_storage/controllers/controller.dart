@@ -66,7 +66,7 @@ class WBStorageController extends GetxController {
 
   bool get _hasSocketAndAuth => _hasSocket && _hasAuth;
 
-  bool get _enableLog => true;
+  bool get _enableLog => false;
 
   /// ping 任务定时器
   Timer? _timer;
@@ -221,7 +221,7 @@ class WBStorageController extends GetxController {
     if (_hasSocketAndAuth) {
       _debugPrint('socket push: $data');
       try {
-        final _bytes = _getBytesFromMap(data, _register);
+        final _bytes = _getBytesFromMap(data, _push);
         if (_bytes != null) {
           _socket!.sink.add(_bytes);
           return true;
@@ -269,9 +269,7 @@ class WBStorageController extends GetxController {
     try {
       final _json = json.encode(data);
       final _hex = helper.UtilHelper.stringToBytes(_json);
-      _socket!.sink.add(
-        Uint8List.fromList([0, _hex.length + 4, 0, 0, 0, type, ..._hex]),
-      );
+      return Uint8List.fromList([0, _hex.length + 4, 0, 0, 0, type, ..._hex]);
     } catch (error, stackTrace) {
       Logger().error(
         'socket getBytesFromMap error',
