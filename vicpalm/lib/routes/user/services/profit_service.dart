@@ -738,7 +738,7 @@ mixin ProfitService {
   Future<GiftHistoryEntity> getGiftHistoryService(
       {required String code}) async {
     try {
-      final result = await ApiClient().postResult<GiftHistoryEntity>(
+      final result = await ApiClient().getResult<GiftHistoryEntity>(
           path: ApiProfit.giftHistory, query: <String, String>{"code": code});
 
       if (result.data != null) {

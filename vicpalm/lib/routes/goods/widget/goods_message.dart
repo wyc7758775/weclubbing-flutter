@@ -30,7 +30,7 @@ class GoodsMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     checkShared();
 
-    getLocation();
+    // getLocation();
 
     /// 商品名称
     final _title = goods.title ?? "";
