@@ -239,7 +239,7 @@ class _GoodsManageListState extends State<GoodsManageList>
       }
 
       final childrenTab = <Widget>[];
-      if (tabList.isEmpty) {
+      if (tabList.length < 2) {
         return Container();
       } else {
         for (var i = 0; i < tabList.length; i++) {
@@ -475,7 +475,7 @@ class _GoodsManageListState extends State<GoodsManageList>
   /// 尾巴高度
   Widget _buildFooter(BuildContext context) {
     return Container(
-      height: 24+15,
+      height: 50,
     );
   }
 
