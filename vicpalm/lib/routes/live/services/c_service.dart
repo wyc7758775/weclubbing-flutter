@@ -1,8 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -162,6 +167,28 @@ mixin CService {
     return result;
   }
 
+  /// 获取直播详情数据
+  Future<LiveDetailEntity> getDetails(
+      {required String chatroomId,
+      required String index,
+      required String limit}) async {
+    try {
+      final _result = await ApiClient().getResult<LiveDetailEntity>(
+          path: LiveApiKeys.getDetails,
+          query: <String, String>{
+            "chatroomId": chatroomId,
+            "index": index,
+            "limit": limit,
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getChatroomInfo", error: e);
+    }
+    return LiveDetailEntity();
+  }
+
   /// 关联企业名片列表
   /// wzj 2021/11/17 11:21
   ///
@@ -203,14 +230,16 @@ mixin CService {
   ///
   /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
   ///
-  Future<EventTypesEntity> getEventTypes({required String code}) async {
+  Future<EventTypesEntity> getEventTypes(
+      {required String code, String? typeCode}) async {
     try {
       final queryParameters = <String, dynamic>{
-        r'storeCode': code,
-        r'countEvent': '1',
-        r'excludeEmpty': '1',
-        r'statuses': '[1]',
-        r'typeCodes': "['original', 'universalRebate', 'inreward']"
+        'storeCode': code,
+        'countEvent': '0',
+        'excludeEmpty': '1',
+        'statuses': '[1]',
+        "productStatuses": "[1]",
+        'typeCodes': typeCode
       };
       final _result = await ApiClient().getResult<EventTypesEntity>(
           path: LiveApiKeys.eventTypes, query: queryParameters);
@@ -222,5 +251,53 @@ mixin CService {
       );
     }
     return EventTypesEntity();
+  }
+
+  ///  名片商城
+  ///  wzj 2021年11月18日19:13:52
+  ///
+  ///  参数：
+  /// * [storeCode] 类型: [String], 必填 选择的商家code productStoreCode
+  /// * [productStoreCode] 类型: [String], 选填 直播间商家code
+  /// * [typeCode] 类型: [String], 选填 分类code
+  ///
+  /// 结果：
+  ///
+  /// * [EventTypesEntity] - null 时返回空的EventTypesEntity实体
+  ///
+  Future<InreWardResponse> internalRewardEventPage({
+    required String storeCode,
+    String? productStoreCode,
+    String? typeCode,
+    String? pageIndex,
+    String? pageLimit,
+  }) async {
+    try {
+      final queryParameters = <String, dynamic>{
+        'storeCode': storeCode,
+        "productStoreCode": productStoreCode,
+        'categoryCode': typeCode,
+        "pageIndex": pageIndex = "1",
+        "pageLimit": pageLimit = "10",
+      };
+
+      ///  ios屏蔽虚拟商品
+      if (Platform.isIOS) {
+        queryParameters.addAll(<String, dynamic>{
+          "excludedProductTypeCodes": json.encode(['virtual']),
+          "hidden": 0,
+        });
+        //ios相关代码
+      }
+      final _result = await ApiClient().getResult<InreWardResponse>(
+          path: LiveApiKeys.eventList, query: queryParameters);
+      return _result.data != null ? _result.data! : InreWardResponse();
+    } on Exception catch (e) {
+      Logger().debug(
+        'internalRewardEventPage',
+        error: e,
+      );
+    }
+    return InreWardResponse();
   }
 }

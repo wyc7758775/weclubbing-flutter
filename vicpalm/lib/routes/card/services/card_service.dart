@@ -259,12 +259,12 @@ mixin CardService {
 
     await Future.wait([
       HttpControl().get<CardInfoResponseData>(
-        MyCardApi.getOtherCardInfo,
+        MyCardApi.getOtherCardInfoUrl,
         data: {"id": id},
         loading: loading,
       ),
       HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
-        MyCardApi.getBrowseByClerkId,
+        MyCardApi.getBrowseByClerkIdUrl,
         data: {"clerkId": id},
         loading: loading,
       ),
@@ -313,11 +313,61 @@ mixin CardService {
     return _cardDetailsResponseEntity;
   }
 
+  /// 获取其他名片详情
+  ///
+  /// * 参数
+  ///
+  /// * [id] 类型: [String], 必填, 名片id
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  ///
+  Future<CardInfoResponseData?> getCardInfo({
+    required String id,
+    bool? loading,
+  }) async {
+    final _result = await HttpControl().get<CardInfoResponseData>(
+      MyCardApi.getOtherCardInfoUrl,
+      data: {"id": id},
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
+    }
+
+    return null;
+  }
+
+  /// 获取前10个浏览用户
+  ///
+  /// * 参数
+  ///
+  /// * [id] 类型: [String], 必填, 名片id
+  /// * [loading] 类型: [bool], 选填, 是否显示loading
+  ///
+  Future<List<GetBrowseByClerkIdResponseData>?> getBrowseByClerkId({
+    required String id,
+    bool? loading,
+  }) async {
+    final _result =
+        await HttpControl().get<List<GetBrowseByClerkIdResponseData>>(
+      MyCardApi.getBrowseByClerkIdUrl,
+      data: {"clerkId": id},
+      loading: loading,
+    );
+
+    if (_result != null) {
+      return _result;
+    }
+
+    return null;
+  }
+
   /// 获取名片商城商品列表
   ///
   /// * 参数
   ///
-  /// * [page] 类型: [String]. 必填, 页码
+  /// * [index] 类型: [int]. 选填, 第几页
+  /// * [limit] 类型: [int]. 选填, 每页多少条
   /// * [storeCode] 类型: [String], 必填, 店铺编号
   /// * [productStoreCode] 类型: [String], 选填, 品牌厂商编号
   /// * [excludedProductTypeCodes] 类型: [String], 选填, 排除货源类型码
@@ -333,15 +383,16 @@ mixin CardService {
   ///
   /// * [GetCardMallGoodsListResponseData]
   Future<GetCardMallGoodsListResponseData?> getCardMallGoodsList({
-    required String page,
+    int? index,
+    int limit = 20,
     required String storeCode,
     String? productStoreCode,
     String? excludedProductTypeCodes,
     String? statuses,
     String? categoryCode,
     String? hidden,
-    String? sortOrder,
-    String? sortType,
+    String? sortOrder = "asc",
+    String? sortType = "customize",
     String? keyword,
     bool? loading,
   }) async {
@@ -372,7 +423,8 @@ mixin CardService {
     final _result = await HttpControl().get<GetCardMallGoodsListResponseData>(
       MyCardApi.getFasteventInrewardPage,
       data: {
-        "page": page,
+        "index": index,
+        "limit": limit,
         "storeCode": storeCode,
         "productStoreCode": productStoreCode,
         "excludedProductTypeCodes": excludedProductTypeCodes,

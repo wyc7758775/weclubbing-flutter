@@ -55,7 +55,7 @@ dependencies:
     path: ../deps/im_flutter_sdk
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
-  keframe: ^2.0.1
+  keframe: ^2.0.3
   logger: ^1.0.0
   meta: ^1.2.4
   modal_bottom_sheet: ^2.0.0
@@ -153,6 +153,7 @@ flutter:
     - assets/images/membercard/
     - assets/images/live/
     - assets/images/share/
+    - assets/images/order/
   fonts:
     - family: Iconfont
       fonts:

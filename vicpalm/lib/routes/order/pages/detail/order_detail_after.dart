@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images_preview.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
@@ -66,11 +65,17 @@ class OrderDetailAfter extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(
-                Icons.local_shipping_outlined,
-                color: DSColors.primaryColor,
-                size: 20,
-              ),
+              Obx(() => _orderDetailAfter.title == '退货退款'
+                  ? DSImage.asset(
+                      'assets/images/order/backGood.png',
+                      height: 20,
+                      fit: BoxFit.cover,
+                    )
+                  : DSImage.asset(
+                      'assets/images/order/backMoney.png',
+                      height: 20,
+                      fit: BoxFit.cover,
+                    )),
               const SizedBox(width: 8),
               Obx(() => Text(
                     _orderDetailAfter.title,
@@ -79,7 +84,7 @@ class OrderDetailAfter extends StatelessWidget {
                   )),
             ],
           ),
-          const Text('商家已发货')
+          Obx(() => Text(_orderDetailAfter.afterStatusText))
         ],
       ),
     );
@@ -112,9 +117,6 @@ class OrderDetailAfter extends StatelessWidget {
               labelWidget:
                   valueText(_orderDetailAfter.describe, TextAlign.left),
             ),
-            const DSCell(
-              title: '退款凭证',
-            )
           ],
         ));
   }
@@ -131,7 +133,7 @@ class OrderDetailAfter extends StatelessWidget {
                   context: context,
                   builder: (_) => SimplePhotoViewDemo(
                         props: SimplePhotoViewDemoProps(
-                            images: _orderDetailAfter.images),
+                            images: _orderDetailAfter.images, index: i),
                       ));
             },
             child: DSImage.network(
@@ -142,14 +144,24 @@ class OrderDetailAfter extends StatelessWidget {
             )),
       );
     }
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      width: MediaQuery.of(context).size.width,
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: imagesWidget,
-      ),
+    if (imagesWidget.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      children: [
+        const DSCell(
+          title: '退款凭证',
+        ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          width: MediaQuery.of(context).size.width,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: imagesWidget,
+          ),
+        )
+      ],
     );
   }
 

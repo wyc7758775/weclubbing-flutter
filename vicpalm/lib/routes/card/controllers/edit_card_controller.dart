@@ -12,7 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
-import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/const/response.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -25,37 +25,8 @@ class EditCardController extends GetxController with CardService {
   /// 名片详情控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
-  final _businessPartController = Get.find<BusinessPartController>();
-
-  /// 阿里云控制器
-  late AliyunOssUploaderController _aliyunOssUploaderController;
-
   ///
   final info = (Get.arguments as Map).obs;
-
-  /// oss上传控制器
-  final List<AliyunOssUploaderController> controller =
-      List.generate(2, (index) {
-    if (index == 0) {
-      /// 视频介绍
-      return AliyunOssUploaderController(
-        pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
-          requestType: RequestType.video,
-        ),
-        pickFromCameraProps: const AliyunOssUploaderPickFromCameraProps(
-          enableRecording: true,
-          onlyEnableRecording: true,
-        ),
-      );
-    } else {
-      /// 图片介绍
-      return AliyunOssUploaderController(
-        pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
-          requestType: RequestType.image,
-        ),
-      );
-    }
-  });
 
   /// 初始化
   @override
@@ -66,28 +37,25 @@ class EditCardController extends GetxController with CardService {
 
   /// 初始化控制器 51644
   Future<void> init() async {
-    /// 姓名
-    name = _otherCardDetailsController.otherCardDetails.cardDetails?.name ?? "";
-
-    /// 职位
-    position =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.position ??
-            "";
-
-    /// 电话号码
-    phone =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.phone ?? "";
-
-    /// 微信
-    weChat = _otherCardDetailsController.otherCardDetails.cardDetails?.wx ?? "";
+    final cardDetails = _otherCardDetailsController.cardDetails;
 
     /// 头像
-    avatar =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.headimg ?? "";
+    avatar = cardDetails.headimg ?? "";
+
+    /// 姓名
+    basisInfo[0].text = cardDetails.name ?? "";
+
+    /// 职位
+    basisInfo[1].text = cardDetails.position ?? "";
+
+    /// 手机号码
+    basisInfo[2].text = cardDetails.phone ?? "";
+
+    /// 微信
+    basisInfo[3].text = cardDetails.wx ?? "";
 
     /// 图片相册
-    final albumUrlListTemp =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.albumUrlList;
+    final albumUrlListTemp = cardDetails.albumUrlList;
 
     if ((albumUrlListTemp ?? []).isNotEmpty) {
       try {
@@ -104,62 +72,23 @@ class EditCardController extends GetxController with CardService {
     }
 
     /// 语音介绍
-    voiceUrl =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.voiceUrl ??
-            "";
+    voiceUrl = cardDetails.voiceUrl ?? "";
 
     /// 语音时长
-    voiceLength =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.voiceLength ??
-            "";
+    voiceLength = cardDetails.voiceLength ?? "";
 
     /// 个性签名
-    signature =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.signature ??
-            "";
+    signatureInput.text = cardDetails.signature ?? "";
 
     /// 祝福语
-    blessing =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.blessing ??
-            "";
+    blessingInput.text = cardDetails.blessing ?? "";
 
     /// 视频链接
-    videoUrl =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.videoUrl ??
-            "";
-
-    // if (videoUrl.isNotEmpty) {
-    //   controller[0].assignAll([
-    //     AliyunOssUploaderItem(
-    //       url: videoUrl,
-    //       status: DSUploaderStatus.successed,
-    //       isImage: false,
-    //       isVideo: true,
-    //     )
-    //   ]);
-    // }
+    videoUrl = cardDetails.videoUrl ?? "";
 
     /// 视频介绍
-    videoDesc =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.videoDesc ??
-            "";
-    // initOssVoice();
+    videoDescInput.text = cardDetails.videoDesc ?? "";
   }
-
-  // /// 初始化音频链接
-  // Future<void> initOssVoice() async {
-  //   _aliyunOssUploaderController = AliyunOssUploaderController(
-  //     onAliyunUploadSuccess: (success) {
-  //       if (success.url != null) {
-  //         _voiceUrl(success.url);
-  //       }
-  //     },
-  //     onAliyunUploading: (value) {
-  //       // print('print 16:21: ${value.progress}');
-  //     },
-  //   );
-  //   AliyunOssUpload().addUploadListener(_aliyunOssUploaderController);
-  // }
 
   /// 后台返回的头像oss链接
   final _avatar = "".obs;
@@ -181,50 +110,6 @@ class EditCardController extends GetxController with CardService {
   /// 设置头像-临时上传列表
   set avatarUploadInfo(FileInfo value) {
     _avatarUploadInfo(value);
-  }
-
-  /// 名字
-  final _name = "".obs;
-
-  /// 外界获取名字
-  String get name => _name.value;
-
-  /// 外界设置名字
-  set name(String value) {
-    _name(value);
-  }
-
-  /// 职位
-  final _position = "".obs;
-
-  /// 外界获取职位
-  String get position => _position.value;
-
-  /// 外界设置职位
-  set position(String value) {
-    _position(value);
-  }
-
-  /// 手机号码
-  final _phone = "".obs;
-
-  /// 外界获取手机号码
-  String get phone => _phone.value;
-
-  /// 外界设置手机号码
-  set phone(String value) {
-    _phone(value);
-  }
-
-  /// 微信
-  final _weChat = "".obs;
-
-  /// 外界获取微信
-  String get weChat => _weChat.value;
-
-  /// 外界设置微信
-  set weChat(String value) {
-    _weChat(value);
   }
 
   /// ----------
@@ -254,37 +139,13 @@ class EditCardController extends GetxController with CardService {
   }
 
   /// 个性签名
-  final _signature = "".obs;
-
-  /// 外界获取个性签名
-  String get signature => _signature.value;
-
-  /// 外界设置个性签名
-  set signature(String value) {
-    _signature(value);
-  }
+  final signatureInput = TextEditingController();
 
   /// 祝福语
-  final _blessing = "".obs;
-
-  /// 获取祝福语
-  String get blessing => _blessing.value;
-
-  /// 设置祝福语
-  set blessing(String value) {
-    _blessing(value);
-  }
+  final blessingInput = TextEditingController();
 
   /// 视频介绍
-  final _videoDesc = "".obs;
-
-  /// 外界获取视频介绍
-  String get videoDesc => _videoDesc.value;
-
-  /// 外界设置视频介绍
-  set videoDesc(String value) {
-    _videoDesc(value);
-  }
+  final videoDescInput = TextEditingController();
 
   /// ---------
   /// 公用-开始
@@ -367,7 +228,10 @@ class EditCardController extends GetxController with CardService {
     _videoUploadList(value);
   }
 
-  /// 上传图片到ossgit commit -m
+  /// 基础信息
+  final basisInfo = List.generate(4, (index) => TextEditingController());
+
+  /// 上传图片到oss
   Future<void> createOssStsUploadWithFile(
     List<AssetEntity>? assets, {
     String? type,
@@ -517,29 +381,6 @@ class EditCardController extends GetxController with CardService {
     // await cancel();
   }
 
-  /// 处理音频上传
-  Future<void> handleOssVoiceUpload() async {
-    if (voiceResources.path != null) {
-      // _aliyunOssUploaderController.addAll([
-      //   AliyunOssUploaderItem(
-      //     objectKey: "merchant/audio",
-      //     path: voiceResources.path,
-      //   )
-      // ]);
-      // AliyunController().upload(
-      //   voiceResources.path!,
-      //   AliyunListener(
-      //     onError: (String uploadId, String error) {},
-      //     onProgress: (String uploadId, int done, int total) {},
-      //     onSuccess: (String uploadId, String url, String objectKey) {
-      //       _voiceUrl(url);
-      //     },
-      //     onCreate: (String uploadId) {},
-      //   ),
-      // );
-    }
-  }
-
   /// 提交数据(包括保存和预览)
   /// 保存: save
   /// 预览: preview
@@ -548,33 +389,30 @@ class EditCardController extends GetxController with CardService {
 
     final modelData = CardInfoResponseData();
 
-    modelData.merchantCode = _otherCardDetailsController
-            .otherCardDetails.cardDetails?.merchantCode ??
-        "";
+    modelData.merchantCode =
+        _otherCardDetailsController.cardDetails.merchantCode ?? "";
 
     /// id
-    modelData.id =
-        _otherCardDetailsController.otherCardDetails.cardDetails?.id ?? "";
+    modelData.id = _otherCardDetailsController.cardDetails.id ?? "";
 
     /// 头像
     modelData.headimg = avatar;
 
     /// 姓名
-    modelData.name = name;
+    modelData.name = basisInfo[0].text;
 
     /// 职位
-    modelData.position = position;
-
-    ///
-    modelData.merchantName = _otherCardDetailsController
-            .otherCardDetails.cardDetails?.merchantName ??
-        "";
+    modelData.position = basisInfo[1].text;
 
     /// 手机号码
-    modelData.phone = phone;
+    modelData.phone = basisInfo[2].text;
 
     /// 微信
-    modelData.wx = weChat;
+    modelData.wx = basisInfo[3].text;
+
+    ///
+    modelData.merchantName =
+        _otherCardDetailsController.cardDetails.merchantName ?? "";
 
     /// 语音介绍
     modelData.voiceUrl = voiceUrl;
@@ -583,16 +421,16 @@ class EditCardController extends GetxController with CardService {
     modelData.voiceLength = voiceLength;
 
     /// 个性签名
-    modelData.signature = signature;
+    modelData.signature = signatureInput.text;
 
     /// 祝福语
-    modelData.blessing = blessing;
+    modelData.blessing = blessingInput.text;
 
     /// 视频介绍oss链接
     modelData.videoUrl = videoUrl;
 
     /// 视频介绍
-    modelData.videoDesc = videoDesc;
+    modelData.videoDesc = videoDescInput.text;
 
     modelData.albumUrlList = [json.encode(albumUrlList)];
 
@@ -661,17 +499,17 @@ class EditCardController extends GetxController with CardService {
     }
 
     /// 判断名字是否为空
-    if (name.isEmpty) {
+    if (basisInfo[0].text.isEmpty) {
       DSToast.show(text: "请输入名字!");
       return false;
     }
 
     /// 判断电话是否为空
-    if (phone.isEmpty) {
+    if (basisInfo[2].text.isEmpty) {
       DSToast.show(text: "请输入手机号码!");
       return false;
     } else {
-      if (!Regular.isChinaPhoneLegal(phone)) {
+      if (!Regular.isChinaPhoneLegal(basisInfo[2].text)) {
         DSToast.show(text: "手机号码不合法");
         return false;
       }
@@ -736,7 +574,7 @@ class EditCardController extends GetxController with CardService {
         );
       }
     } else if (info["type"] == "festival") {
-      if (blessing.isEmpty) {
+      if (blessingInput.text.isEmpty) {
         DSToast.show(text: "请输入贺卡祝福");
         return false;
       }
@@ -777,7 +615,7 @@ class EditCardController extends GetxController with CardService {
         return false;
       }
 
-      if (blessing.isEmpty) {
+      if (blessingInput.text.isEmpty) {
         DSToast.show(text: "请输入私人定制");
         return false;
       }
@@ -811,7 +649,7 @@ class EditCardController extends GetxController with CardService {
         return false;
       }
 
-      if (blessing.isEmpty) {
+      if (blessingInput.text.isEmpty) {
         DSToast.show(text: "请输入私人定制!");
         return false;
       }
@@ -900,8 +738,6 @@ class EditCardController extends GetxController with CardService {
 
   @override
   void dispose() {
-    AliyunOssUpload().removeUploadListener(_aliyunOssUploaderController);
-    _aliyunOssUploaderController.dispose();
     super.dispose();
   }
 }

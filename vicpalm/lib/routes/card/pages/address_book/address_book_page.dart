@@ -306,7 +306,7 @@ class _AddressBookPageState extends State<AddressBookPage>
           : null,
       body: Container(
         padding: EdgeInsets.only(
-          top: MediaQuery.of(context).padding.top,
+          // top: MediaQuery.of(context).padding.top,
           bottom: MediaQuery.of(context).padding.bottom,
         ),
         child: Column(

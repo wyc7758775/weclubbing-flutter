@@ -13,14 +13,13 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:get/get.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -230,7 +229,9 @@ class _FestivalPageState extends State<FestivalPage>
           isPlayMusic(false);
           Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
               .then((dynamic value) {
-            isPlayMusic(true);
+            Future.delayed(const Duration(microseconds: 500), () {
+              isPlayMusic(true);
+            });
           });
         } else if (index == 1) {
           if (widget.delCallBack != null) {
@@ -707,12 +708,22 @@ class _FestivalPageState extends State<FestivalPage>
                               ),
                             ],
                           ),
-                          listItemView(title: "电话", text: widget.item?.phone),
-                          listItemView(title: "微信", text: widget.item?.wx),
                           listItemView(
-                              title: "地址", text: widget.item?.merchantAddr),
+                            title: "电话",
+                            text: widget.item?.phone,
+                          ),
                           listItemView(
-                              title: "签名", text: widget.item?.signature),
+                            title: "微信",
+                            text: widget.item?.wx,
+                          ),
+                          listItemView(
+                            title: "地址",
+                            text: widget.item?.merchantAddr,
+                          ),
+                          listItemView(
+                            title: "签名",
+                            text: widget.item?.signature,
+                          ),
                           pressFlipView(),
                         ],
                       ),
@@ -799,19 +810,22 @@ class _FestivalPageState extends State<FestivalPage>
               ],
             ),
           ),
+
           Positioned(
             top: MediaQuery.of(context).padding.top +
                 appBar.preferredSize.height,
             right: 20,
             child: widget.item?.bgmUrl != null
-                ? PlayMusicItemPage(
-                    isPlays: isPlayMusic.value,
-                    url: widget.item?.bgmUrl ?? "",
-                    callBack: (v) {
-                      // print('print 14:42: ${v}');
-                      isPlayMusic(v);
-                    },
-                  )
+                ? Obx(() {
+                    return PlayMusicItemPage(
+                      isPlays: isPlayMusic.value,
+                      url: widget.item?.bgmUrl ?? "",
+                      callBack: (v) {
+                        // print('print 14:42: ${v}');
+                        isPlayMusic(v);
+                      },
+                    );
+                  })
                 : Container(),
           ),
         ],

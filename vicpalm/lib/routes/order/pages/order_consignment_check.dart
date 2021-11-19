@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 
@@ -78,9 +79,16 @@ class _OrderConsignmentState extends State<OrderConsignment> {
   }
 
   Widget _inputBuild() {
+    TextInputType keyboardType;
+    if (Get.arguments['key'] == OrderConsignmentPageType.checkQr) {
+      keyboardType = TextInputType.number;
+    } else {
+      keyboardType = TextInputType.text;
+    }
     return Container(
       padding: EdgeInsets.all(DSCommonStyles.spcingLg),
       child: TextField(
+        keyboardType: keyboardType,
         maxLines: 3,
         minLines: 1,
         onChanged: (String text) {
