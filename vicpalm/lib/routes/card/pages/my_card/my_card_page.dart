@@ -8,8 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
-
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -17,6 +15,7 @@ import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/radio/radio_group.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -48,22 +47,60 @@ class _MyCartPageState extends State<MyCartPage>
 
   /// 获取直播列表
   Widget _getLiveBroadcastList() {
-    return Container(
-      // height: 105,
-      margin: EdgeInsets.only(
-        left: DSCommonStyles.spacingMd,
-        right: DSCommonStyles.spacingMd,
-        top: DSCommonStyles.spacingSm,
-      ),
-      padding: EdgeInsets.all(DSCommonStyles.spacingSm),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        // color: Colors.orange,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: LiveItemPage(
-        itemList: _myCardController.cardLiveList,
-      ),
+    return Column(
+      children: [
+        Container(
+          // height: 105,
+          margin: EdgeInsets.only(
+            left: DSCommonStyles.spacingMd,
+            right: DSCommonStyles.spacingMd,
+            top: DSCommonStyles.spacingSm,
+          ),
+          padding: EdgeInsets.all(DSCommonStyles.spacingSm),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            // color: Colors.orange,
+            borderRadius: BorderRadius.circular(context.wbSize.radius12),
+          ),
+          child: LiveItemPage(
+            itemList: _myCardController.cardLiveList,
+          ),
+        ),
+        Container(
+          width: MediaQuery.of(context).size.width,
+          height: 56,
+          margin: EdgeInsets.only(
+            left: context.wbSize.s16,
+            right: context.wbSize.s16,
+            top: context.wbSize.s12,
+          ),
+          padding: EdgeInsets.only(
+            left: context.wbSize.s12,
+            right: context.wbSize.s12,
+          ),
+          decoration: BoxDecoration(
+            color: Colors.orange,
+            // color: Colors.orange,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              DSImage.asset(
+                "assets/images/card/icon_manege_blue.png",
+                width: 40,
+                height: 40,
+              ),
+              SizedBox(
+                width: context.wbSize.s12,
+              ),
+              const Expanded(
+                child: Text('您有名片待领取'),
+              ),
+              const Text(' 1 张'),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
