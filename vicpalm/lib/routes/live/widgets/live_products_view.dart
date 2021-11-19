@@ -1,17 +1,26 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/tag/tag.dart';
+import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///  直播间商品视图
 class LiveProductsView extends StatelessWidget {
   ///
   LiveProductsView(
-      {Key? key, required this.merchantList, this.type, this.index = 0})
+      {Key? key,
+      required this.merchantList,
+      this.type,
+      this.index = 0,
+      this.onChangedMerchant,
+      this.onChangedTab})
       : super(key: key);
 
   ///  商家列表
@@ -23,11 +32,23 @@ class LiveProductsView extends StatelessWidget {
   ///  初始下标
   final int? index;
 
+  /// 企业改变
+  final Function(int)? onChangedMerchant;
+
+  /// tab改变
+  final Function(int)? onChangedTab;
+
   ///  切换企业/商品列表
   final changeStatus = false.obs;
 
-  ///  下标
+  ///  选择商家下标
   final _index = 0.obs;
+
+  /// 商品分类索引
+  final classIndex = 0.obs;
+
+  /// 商品分类索引
+  final controller = Get.find<LivePlayController>();
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +65,9 @@ class LiveProductsView extends StatelessWidget {
               children: [
                 merchantList.length > 1
                     ? Container(
-                        margin: const EdgeInsets.fromLTRB(12, 20, 0, 12),
-                        decoration: BoxDecoration(
-                            color: DSColors.white,
-                            borderRadius: const BorderRadius.only(
+                        margin: const EdgeInsets.fromLTRB(12, 20, 0, 0),
+                        decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.only(
                                 topLeft: Radius.circular(12),
                                 topRight: Radius.circular(12))),
                         child: Column(
@@ -98,12 +118,22 @@ class LiveProductsView extends StatelessWidget {
                 if (changeStatus.value)
                   //  选择企业
                   SingleChildScrollView(child: chooseCompany(context)),
-                // getTab(context),
-                SingleChildScrollView(
-                  //  展示商品
-                  child: Column(
-                    children: [],
-                  ),
+                if (!changeStatus.value) getTab(),
+                Expanded(
+                  child: DSList<InreWardResponseList>.list(
+                      requestNetworkData: (int page) async {
+                    final result = await controller.getData(pageLimit: "$page");
+                    return DSListRequestNetworkResult<InreWardResponseList>(
+                      noMore: result.page == page,
+                      data: result.xList ?? [],
+                    );
+                  }, itemBuilder: (InreWardResponseList item, int index) {
+                    return Container(
+                      height: 50,
+                      margin: EdgeInsets.all(12),
+                      color: DSColors.yellow_600,
+                    );
+                  }),
                 ),
               ],
             )));
@@ -119,6 +149,9 @@ class LiveProductsView extends StatelessWidget {
                   onPress: () {
                     _index(e.key);
                     changeStatus(false);
+                    if (onChangedMerchant != null) {
+                      onChangedMerchant!(_index.value);
+                    }
                   },
                   child: Obx(() {
                     e.key == _index.value ? BorderRadius.circular(8) : null;
@@ -211,15 +244,71 @@ class LiveProductsView extends StatelessWidget {
   }
 
   ///  分类tab
-  Widget getTab(BuildContext context) {
+  Widget getTab() {
     if (type != null) {
-      // final tabController =
-      //     TabController(length: type!.typeList.length, vsync: this);
-      return DSTabBar(
-        tabs: type!.typeList.map((e) => Container()).toList(),
-        // controller: tabController,
+      List<Widget> list = type!.typeList.asMap().keys.map((index) {
+        return Obx(() {
+          return DSTagTheme(
+              data: DSTagThemeData(
+                color: classIndex.value == index
+                    ? DSColors.primaryColor
+                    : DSColors.black26,
+                titleStyle: TextStyle(
+                    color: classIndex.value == index
+                        ? DSColors.white
+                        : DSColors.black,
+                    fontSize: 12),
+              ),
+              child: DSTag(
+                click: () {
+                  classIndex(index);
+                  if (onChangedTab != null) {
+                    onChangedTab!(classIndex.value);
+                  }
+                },
+                title: type!.typeList[index].name ?? "",
+              ));
+        });
+      }).toList();
+      return Container(
+        height: 40,
+        padding: const EdgeInsets.only(bottom: 12, left: 12, right: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Wrap(
+                  spacing: 15,
+                  children: list,
+                ),
+              ),
+            ),
+            DSTouchable(
+              onPress: () {
+                print("a");
+              },
+              child: Icon(
+                Icons.view_quilt_outlined,
+                color: DSColors.black,
+                size: 20,
+              ),
+            ),
+          ],
+        ),
       );
     }
     return Container();
+  }
+
+  ///  商品item
+  Widget getGoods(InreWardResponseList item) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12.0, 12.0, 12.0, 0),
+      decoration: BoxDecoration(
+          border:
+              Border(bottom: BorderSide(width: 1, color: DSColors.black12))),
+      // child: ,
+    );
   }
 }

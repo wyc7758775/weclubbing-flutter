@@ -21,19 +21,19 @@ PODS:
     - AliyunOSSiOS
     - Flutter
   - AliyunOSSiOS (2.10.10)
-  - AMap3DMap (8.0.1):
-    - AMapFoundation (~> 1.6.8)
+  - AMap3DMap (8.1.0):
+    - AMapFoundation (~> 1.6.9)
   - amap_flutter_location (0.0.1):
     - AMapLocation (~> 2.6.7)
     - Flutter
   - amap_flutter_map (0.0.1):
     - AMap3DMap
     - Flutter
-  - AMapFoundation (1.6.8)
+  - AMapFoundation (1.6.9)
   - AMapLocation (2.6.9):
     - AMapFoundation (~> 1.6.8)
-  - AMapSearch (7.9.0):
-    - AMapFoundation (~> 1.6.6)
+  - AMapSearch (8.1.0):
+    - AMapFoundation (~> 1.6.9)
   - back_to_desktop (0.0.1):
     - Flutter
   - camera (0.0.1):
@@ -77,6 +77,8 @@ PODS:
   - im_flutter_sdk (0.0.1):
     - Flutter
     - HyphenateChat (= 3.8.3.1)
+  - image_gallery_saver (1.5.0):
+    - Flutter
   - image_picker (0.0.1):
     - Flutter
   - integration_test (0.0.1):
@@ -92,7 +94,7 @@ PODS:
   - libwebp/webp (1.2.1)
   - Masonry (1.1.0)
   - MBProgressHUD (1.1.0)
-  - MJExtension (3.3.0)
+  - MJExtension (3.4.0)
   - MMKV (1.2.11):
     - MMKVCore (~> 1.2.11)
   - mmkv_plugin (1.2.12):
@@ -171,6 +173,7 @@ DEPENDENCIES:
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
+  - image_gallery_saver (from `.symlinks/plugins/image_gallery_saver/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
@@ -251,6 +254,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/gallery_saver/ios"
   im_flutter_sdk:
     :path: ".symlinks/plugins/im_flutter_sdk/ios"
+  image_gallery_saver:
+    :path: ".symlinks/plugins/image_gallery_saver/ios"
   image_picker:
     :path: ".symlinks/plugins/image_picker/ios"
   integration_test:
@@ -295,12 +300,12 @@ SPEC CHECKSUMS:
   AliPlayerSDK_iOS: adb99e9427d1ee5357053fe49b9c1dfe25af1ef8
   aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
   AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
-  AMap3DMap: d903e03e7bf1c51bb6448b66cdebb4a18608a29f
+  AMap3DMap: 135eaaf64a29aeb2f0bca07670db26fbf3271245
   amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
-  AMapFoundation: 32e9a0264ee62f5aa2aaf82bdafdda7985ce09c7
+  AMapFoundation: 8d8ecbb0b2e9ce5487995360d26c885d94642bfd
   AMapLocation: 3ec0e9bf53800b40cceb313cbd047743f75e2483
-  AMapSearch: 94cff5f6ab7233c1639111e486861ac2acea6d4b
+  AMapSearch: 5c1cc07429f04b9cc76438fcb2411c66fdbbb178
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: 3164201dc344383e62282964016528c4f5a9ad50
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
@@ -317,12 +322,13 @@ SPEC CHECKSUMS:
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
   HyphenateChat: dc9bedc84c610b9031c86a36b3231604d01026b4
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
+  image_gallery_saver: 259eab68fb271cfd57d599904f7acdc7832e7ef2
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
   integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
   libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MBProgressHUD: e7baa36a220447d8aeb12769bf0585582f3866d9
-  MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
+  MJExtension: 6c15c7b93398447252c0defdb8d69d02d218a41e
   MMKV: 217b643c181c3d2f71983206ca1972d0a6e99881
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: f9e4f56742fdebbd042f7a273e278927f182cee7
@@ -353,4 +359,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.10.2

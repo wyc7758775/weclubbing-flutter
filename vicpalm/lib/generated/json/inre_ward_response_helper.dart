@@ -1,7 +1,6 @@
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 
-livePushProductsEntityFromJson(
-    LivePushProductsEntity data, Map<String, dynamic> json) {
+inreWardResponseFromJson(InreWardResponse data, Map<String, dynamic> json) {
   if (json['orderKey'] != null) {
     data.orderKey = json['orderKey'];
   }
@@ -27,7 +26,7 @@ livePushProductsEntityFromJson(
   }
   if (json['list'] != null) {
     data.xList = (json['list'] as List)
-        .map((v) => LivePushProductsList().fromJson(v))
+        .map((v) => InreWardResponseList().fromJson(v))
         .toList();
   }
   if (json['index'] != null) {
@@ -45,9 +44,6 @@ livePushProductsEntityFromJson(
         ? int.tryParse(json['page'])
         : json['page'].toInt();
   }
-  if (json['jumpEnable'] != null) {
-    data.jumpEnable = json['jumpEnable'];
-  }
   if (json['jumpDisable'] != null) {
     data.jumpDisable = json['jumpDisable'];
   }
@@ -63,14 +59,16 @@ livePushProductsEntityFromJson(
   if (json['lastDisable'] != null) {
     data.lastDisable = json['lastDisable'];
   }
+  if (json['jumpEnable'] != null) {
+    data.jumpEnable = json['jumpEnable'];
+  }
   if (json['searchValue'] != null) {
     data.searchValue = json['searchValue'];
   }
   return data;
 }
 
-Map<String, dynamic> livePushProductsEntityToJson(
-    LivePushProductsEntity entity) {
+Map<String, dynamic> inreWardResponseToJson(InreWardResponse entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['orderKey'] = entity.orderKey;
   data['orderSort'] = entity.orderSort;
@@ -83,18 +81,18 @@ Map<String, dynamic> livePushProductsEntityToJson(
   data['index'] = entity.index;
   data['limit'] = entity.limit;
   data['page'] = entity.page;
-  data['jumpEnable'] = entity.jumpEnable;
   data['jumpDisable'] = entity.jumpDisable;
   data['firstDisable'] = entity.firstDisable;
   data['prevDisable'] = entity.prevDisable;
   data['nextDisable'] = entity.nextDisable;
   data['lastDisable'] = entity.lastDisable;
+  data['jumpEnable'] = entity.jumpEnable;
   data['searchValue'] = entity.searchValue;
   return data;
 }
 
-livePushProductsListFromJson(
-    LivePushProductsList data, Map<String, dynamic> json) {
+inreWardResponseListFromJson(
+    InreWardResponseList data, Map<String, dynamic> json) {
   if (json['id'] != null) {
     data.id =
         json['id'] is String ? int.tryParse(json['id']) : json['id'].toInt();
@@ -121,14 +119,12 @@ livePushProductsListFromJson(
     data.fileJson = json['fileJson'].toString();
   }
   if (json['lng'] != null) {
-    data.lng = json['lng'] is String
-        ? double.tryParse(json['lng'])
-        : json['lng'].toDouble();
+    data.lng =
+        json['lng'] is String ? int.tryParse(json['lng']) : json['lng'].toInt();
   }
   if (json['lat'] != null) {
-    data.lat = json['lat'] is String
-        ? double.tryParse(json['lat'])
-        : json['lat'].toDouble();
+    data.lat =
+        json['lat'] is String ? int.tryParse(json['lat']) : json['lat'].toInt();
   }
   if (json['maxPrice'] != null) {
     data.maxPrice = json['maxPrice'] is String
@@ -156,17 +152,17 @@ livePushProductsListFromJson(
         : json['sort'].toInt();
   }
   if (json['product'] != null) {
-    data.product = LivePushProductsListProduct().fromJson(json['product']);
+    data.product = InreWardResponseListProduct().fromJson(json['product']);
   }
   if (json['merchant'] != null) {
-    data.merchant = LivePushProductsListMerchant().fromJson(json['merchant']);
+    data.merchant = InreWardResponseListMerchant().fromJson(json['merchant']);
   }
   if (json['onshelf'] != null) {
     data.onshelf = json['onshelf'];
   }
   if (json['inRewardEventProduct'] != null) {
     data.inRewardEventProduct = (json['inRewardEventProduct'] as List)
-        .map((v) => LivePushProductsListInRewardEventProduct().fromJson(v))
+        .map((v) => InreWardResponseListInRewardEventProduct().fromJson(v))
         .toList();
   }
   if (json['activityInfo'] != null) {
@@ -175,16 +171,16 @@ livePushProductsListFromJson(
   if (json['typeCodeName'] != null) {
     data.typeCodeName = json['typeCodeName'].toString();
   }
-  if (json['maxPriceYuan'] != null) {
-    data.maxPriceYuan = json['maxPriceYuan'].toString();
-  }
   if (json['minPriceYuan'] != null) {
     data.minPriceYuan = json['minPriceYuan'].toString();
+  }
+  if (json['maxPriceYuan'] != null) {
+    data.maxPriceYuan = json['maxPriceYuan'].toString();
   }
   return data;
 }
 
-Map<String, dynamic> livePushProductsListToJson(LivePushProductsList entity) {
+Map<String, dynamic> inreWardResponseListToJson(InreWardResponseList entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['id'] = entity.id;
   data['code'] = entity.code;
@@ -208,13 +204,13 @@ Map<String, dynamic> livePushProductsListToJson(LivePushProductsList entity) {
       entity.inRewardEventProduct?.map((v) => v.toJson())?.toList();
   data['activityInfo'] = entity.activityInfo;
   data['typeCodeName'] = entity.typeCodeName;
-  data['maxPriceYuan'] = entity.maxPriceYuan;
   data['minPriceYuan'] = entity.minPriceYuan;
+  data['maxPriceYuan'] = entity.maxPriceYuan;
   return data;
 }
 
-livePushProductsListProductFromJson(
-    LivePushProductsListProduct data, Map<String, dynamic> json) {
+inreWardResponseListProductFromJson(
+    InreWardResponseListProduct data, Map<String, dynamic> json) {
   if (json['code'] != null) {
     data.code = json['code'].toString();
   }
@@ -228,8 +224,8 @@ livePushProductsListProductFromJson(
   return data;
 }
 
-Map<String, dynamic> livePushProductsListProductToJson(
-    LivePushProductsListProduct entity) {
+Map<String, dynamic> inreWardResponseListProductToJson(
+    InreWardResponseListProduct entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['code'] = entity.code;
   data['id'] = entity.id;
@@ -237,8 +233,8 @@ Map<String, dynamic> livePushProductsListProductToJson(
   return data;
 }
 
-livePushProductsListMerchantFromJson(
-    LivePushProductsListMerchant data, Map<String, dynamic> json) {
+inreWardResponseListMerchantFromJson(
+    InreWardResponseListMerchant data, Map<String, dynamic> json) {
   if (json['code'] != null) {
     data.code = json['code'].toString();
   }
@@ -273,8 +269,8 @@ livePushProductsListMerchantFromJson(
   return data;
 }
 
-Map<String, dynamic> livePushProductsListMerchantToJson(
-    LivePushProductsListMerchant entity) {
+Map<String, dynamic> inreWardResponseListMerchantToJson(
+    InreWardResponseListMerchant entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['code'] = entity.code;
   data['lng'] = entity.lng;
@@ -286,8 +282,8 @@ Map<String, dynamic> livePushProductsListMerchantToJson(
   return data;
 }
 
-livePushProductsListInRewardEventProductFromJson(
-    LivePushProductsListInRewardEventProduct data, Map<String, dynamic> json) {
+inreWardResponseListInRewardEventProductFromJson(
+    InreWardResponseListInRewardEventProduct data, Map<String, dynamic> json) {
   if (json['skuProperties'] != null) {
     data.skuProperties = json['skuProperties'].toString();
   }
@@ -309,8 +305,8 @@ livePushProductsListInRewardEventProductFromJson(
   return data;
 }
 
-Map<String, dynamic> livePushProductsListInRewardEventProductToJson(
-    LivePushProductsListInRewardEventProduct entity) {
+Map<String, dynamic> inreWardResponseListInRewardEventProductToJson(
+    InreWardResponseListInRewardEventProduct entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['skuProperties'] = entity.skuProperties;
   data['bonus'] = entity.bonus;
