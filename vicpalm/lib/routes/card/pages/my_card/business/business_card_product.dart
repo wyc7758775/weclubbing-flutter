@@ -19,7 +19,7 @@ class BusinessCardProduct extends StatelessWidget {
     return DSList<dynamic>.list(
       primary: true,
       refreshable: false,
-      header: _header(),
+      // header: _header(),
       padding: EdgeInsets.symmetric(
         horizontal: Get.context!.wbSize.s12,
         vertical: Get.context!.wbSize.s12,
