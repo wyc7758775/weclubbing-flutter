@@ -268,9 +268,8 @@ class _BusinessPageState extends State<BusinessPage>
           toolbarActiveTextColor: Colors.black87,
           toolbarInactiveIconColor: Colors.white,
           toolbarActiveIconColor: Colors.black87,
-          titleText: _cardDetailController
-                  .otherCardDetails.cardDetails?.merchantName ??
-              '',
+          titleText:
+              _cardDetailController.cardDetails.merchantName.toString() ?? '',
           actionsBuilder: (
             BuildContext context,
             double shrinkOffset,
@@ -294,7 +293,7 @@ class _BusinessPageState extends State<BusinessPage>
           width: MediaQuery.of(context).size.width,
           // height: 250,
           child: DSImage.network(
-            _cardDetailController.otherCardDetails.cardDetails?.bgskinUrl ?? '',
+            _cardDetailController.cardDetails.bgskinUrl ?? '',
             height: 250,
             fit: BoxFit.cover,
           ),
@@ -303,7 +302,7 @@ class _BusinessPageState extends State<BusinessPage>
 
   Widget _buildCardCover(BuildContext context) {
     return BusinessCardCover(
-      cardDetail: _cardDetailController.otherCardDetails.cardDetails,
+      cardDetail: _cardDetailController.cardDetails,
     );
   }
 
