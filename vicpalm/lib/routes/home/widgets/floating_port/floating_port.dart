@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 part 'floating_port_background.dart';
-
 part 'floating_port_notifier.dart';
 
 /// 主页模式切换按钮
@@ -136,13 +135,13 @@ class _HomeFloatingPortState extends State<HomeFloatingPort>
             children: [
               DSIcon(
                 icon: _isMerchantMode
-                    ? Iconfont.iconCompanyPage
-                    : Iconfont.iconBusiness,
+                    ? Iconfont.iconBusiness
+                    : Iconfont.iconCompanyPage,
                 color: CustomTheme.white,
                 size: 24,
               ),
               DSText(
-                data: _isMerchantMode ? '经营模式' : '购物模式',
+                data: _isMerchantMode ? '购物模式' : '经营模式',
                 style: CustomTheme.caption2.copyWith(
                   color: CustomTheme.white,
                 ),

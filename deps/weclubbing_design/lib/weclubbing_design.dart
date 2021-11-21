@@ -23,6 +23,7 @@ export 'widgets/nav_bar/nav_bar.dart';
 export 'widgets/overlay/overlay.dart';
 export 'widgets/picker/picker.dart';
 export 'widgets/popover/popover.dart';
+export 'widgets/popup/popup.dart';
 export 'widgets/refresher/refresher.dart';
 export 'widgets/slider/slider.dart';
 export 'widgets/switch/switch.dart';

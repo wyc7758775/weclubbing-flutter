@@ -1,38 +1,25 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:weclubbing_design/widgets/grid/grid.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
-import 'live_push_more_widgets.dart';
+import 'live_push_more_widget.dart';
+
+final List<Map<String, String>> _controlsArr = [
+  {'text': '刷新弹幕', 'image': 'assets/images/live/host_icon-refresh.png'},
+  {'text': '镜头', 'image': 'assets/images/live/live_switch_lens.png'},
+  {'text': '分享', 'image': 'assets/images/live/live_icon_share.png'},
+  {'text': '更多功能', 'image': 'assets/images/live/live_icon_more.png'}
+];
 
 ///
-class LivePushRightWidgets extends StatefulWidget {
+class LivePushRightWidget extends StatelessWidget {
   ///
-  const LivePushRightWidgets({
-    Key? key,
-  }) : super(key: key);
+  const LivePushRightWidget({Key? key}) : super(key: key);
 
-  @override
-  State<LivePushRightWidgets> createState() => _LivePushRightWidgetsState();
-}
-
-class _LivePushRightWidgetsState extends State<LivePushRightWidgets> {
   ///
   @override
   Widget build(BuildContext context) {
-    return _buildRightBar();
-  }
-
-  Widget _buildRightBar() {
-    final List<Map<String, String>> _controlsArr = [
-      {'text': '刷新弹幕', 'image': 'assets/images/live/host_icon-refresh.png'},
-      {'text': '镜头', 'image': 'assets/images/live/live_switch_lens.png'},
-      {'text': '分享', 'image': 'assets/images/live/live_icon_share.png'},
-      {'text': '更多功能', 'image': 'assets/images/live/live_icon_more.png'}
-    ];
     final _slivers = <Widget>[];
     for (var i = 0; i < _controlsArr.length; i++) {
       _slivers.add(Column(
@@ -104,13 +91,7 @@ class _LivePushRightWidgetsState extends State<LivePushRightWidgets> {
       case '分享':
         break;
       case '更多功能':
-        print('更多功能');
-        showMaterialModalBottomSheet<dynamic>(
-            context: context,
-            backgroundColor: DSColors.black.withOpacity(0.3),
-            builder: (BuildContext context) {
-              return const LivePushMoreWidgets();
-            });
+        LivePushMoreWidget.show();
         break;
     }
     // Navigator.pop(context);

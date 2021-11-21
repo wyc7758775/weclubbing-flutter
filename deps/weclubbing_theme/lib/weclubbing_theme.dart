@@ -9,9 +9,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
-part 'adapter_binding.dart';
-
 part 'adapter.dart';
+
+part 'adapter_binding.dart';
 
 part 'color_scheme.dart';
 
@@ -76,67 +76,82 @@ class WBTheme extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (_, __) {
-      return OrientationBuilder(
-        builder: (context, orientation) {
-          // 新的适配器
-          final _adapter = WBAdapter.init(
-            context,
-            orientation,
-            design: design,
-          );
-
-          // 适配器变化
-          if (_defaultAdapter != _adapter) {
-            _defaultAdapter = _adapter;
-            // 适配器回调
-            onAdapterChange?.call();
-            // 无主题时出现设置默认主题
-            if (data == null) {
-              setDefaultTheme(WBThemeData.light());
-            }
-          }
-
-          EdgeInsets viewInsets = MediaQuery.of(context).viewInsets;
-          EdgeInsets padding = MediaQuery.of(context).padding;
-          EdgeInsets viewPadding = MediaQuery.of(context).viewPadding;
-          final adapterTextScaleFactor =
-              autoTextSize ? MediaQuery.of(context).textScaleFactor : 1.0;
-          final adapterViewInsets = EdgeInsets.fromLTRB(
-            viewInsets.left,
-            _adapter.getRealSize(viewInsets.top),
-            viewInsets.right,
-            _adapter.getRealSize(viewInsets.bottom),
-          );
-          final adapterPadding = EdgeInsets.fromLTRB(
-            padding.left,
-            _adapter.getRealSize(padding.top),
-            padding.right,
-            _adapter.getRealSize(padding.bottom),
-          );
-          final adapterViewPadding = EdgeInsets.fromLTRB(
-            viewPadding.left,
-            _adapter.getRealSize(viewPadding.top),
-            viewPadding.right,
-            _adapter.getRealSize(viewPadding.bottom),
-          );
-          return MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              size: WBAdapter().adaptScreenSize,
-              devicePixelRatio: WBAdapter().adaptScreenDevicePixelRatio,
-              textScaleFactor: adapterTextScaleFactor,
-              viewInsets: adapterViewInsets,
-              padding: adapterPadding,
-              viewPadding: adapterViewPadding,
-            ),
-            child: _InheritedTheme(
-              theme: this,
-              child: child,
-            ),
-          );
-        },
+    final _mediaQueryData = MediaQuery.maybeOf(context);
+    if (_mediaQueryData != null) {
+      return MediaQuery(
+        data: _mediaQueryData,
+        child: _buildContent(),
       );
-    });
+    }
+    return MediaQuery.fromWindow(
+      child: _buildContent(),
+    );
+  }
+
+  Widget _buildContent() {
+    return LayoutBuilder(
+      builder: (_, __) {
+        return OrientationBuilder(
+          builder: (context, orientation) {
+            // 新的适配器
+            final _adapter = WBAdapter.init(
+              context,
+              orientation,
+              design: design,
+            );
+
+            // 适配器变化
+            if (_defaultAdapter != _adapter) {
+              _defaultAdapter = _adapter;
+              // 适配器回调
+              onAdapterChange?.call();
+              // 无主题时出现设置默认主题
+              if (data == null) {
+                setDefaultTheme(WBThemeData.light());
+              }
+            }
+
+            EdgeInsets viewInsets = MediaQuery.of(context).viewInsets;
+            EdgeInsets padding = MediaQuery.of(context).padding;
+            EdgeInsets viewPadding = MediaQuery.of(context).viewPadding;
+            final adapterTextScaleFactor =
+                autoTextSize ? MediaQuery.of(context).textScaleFactor : 1.0;
+            final adapterViewInsets = EdgeInsets.fromLTRB(
+              viewInsets.left,
+              _adapter.getRealSize(viewInsets.top),
+              viewInsets.right,
+              _adapter.getRealSize(viewInsets.bottom),
+            );
+            final adapterPadding = EdgeInsets.fromLTRB(
+              padding.left,
+              _adapter.getRealSize(padding.top),
+              padding.right,
+              _adapter.getRealSize(padding.bottom),
+            );
+            final adapterViewPadding = EdgeInsets.fromLTRB(
+              viewPadding.left,
+              _adapter.getRealSize(viewPadding.top),
+              viewPadding.right,
+              _adapter.getRealSize(viewPadding.bottom),
+            );
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                size: WBAdapter().adaptScreenSize,
+                devicePixelRatio: WBAdapter().adaptScreenDevicePixelRatio,
+                textScaleFactor: adapterTextScaleFactor,
+                viewInsets: adapterViewInsets,
+                padding: adapterPadding,
+                viewPadding: adapterViewPadding,
+              ),
+              child: _InheritedTheme(
+                theme: this,
+                child: child,
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   @override

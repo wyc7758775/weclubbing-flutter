@@ -16,6 +16,8 @@ dependencies:
     path: ../weclubbing_helper
   weclubbing_storage:
     path: ../weclubbing_storage
+  weclubbing_theme:
+    path: ../weclubbing_theme
 description: A new Flutter package project.
 dev_dependencies:
   flutter_test:

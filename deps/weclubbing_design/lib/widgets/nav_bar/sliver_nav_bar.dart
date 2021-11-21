@@ -263,16 +263,12 @@ class DSSliverNavBar extends StatelessWidget {
             final _actionsIconTheme = IconTheme.of(context)
                 .copyWith(color: _iconColor)
                 .merge(actionsIconTheme);
-            final _dsTextBodyStyles =
-                (DSTextTheme.of(context).body ?? const TextStyle())
-                    .copyWith(color: _textColor);
-            final dsTextThemeData = DSTextThemeData(body: _dsTextBodyStyles);
             final _textStyle = DefaultTextStyle.of(context)
                 .style
                 .copyWith(color: _textColor)
                 .merge(toolbarTextStyle);
-            return DSTextTheme.merge(
-              data: dsTextThemeData,
+            return DefaultTextStyle.merge(
+              style: _textStyle,
               child: DSNavBarTheme.merge(
                 data: _nextNavBarThemeData,
                 child: Container(
