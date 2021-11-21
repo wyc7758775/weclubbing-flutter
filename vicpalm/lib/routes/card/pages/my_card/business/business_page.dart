@@ -7,10 +7,18 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_copartner.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_cover.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_functions.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_product.dart';
+import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+import 'business_card_live.dart';
+import 'business_card_sign.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -51,26 +59,31 @@ class BusinessPage extends StatefulWidget {
   _BusinessPageState createState() => _BusinessPageState();
 }
 
-class _BusinessPageState extends State<BusinessPage> {
+class _BusinessPageState extends State<BusinessPage>
+    with SingleTickerProviderStateMixin {
   /// 控制器
-  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
+  final _cardDetailController = Get.find<OtherCardDetailsController>();
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
   /// 名片展示数据
-  final _cardDetails = CardInfoResponseData().obs;
+  // final _cardDetails = CardInfoResponseData().obs;
 
   /// 标题栏
   late AppBar appBar;
 
+  late TabController _tabController;
+
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: 2, vsync: this);
   }
 
   /// 弹出窗口
-  Widget buildDsPopoverButtonView() {
+  /// todo: 功能完成再加入透明度渐变的简单算法
+  Widget buildDsPopoverButtonView(double shrinkOffset) {
     return DSButtonTheme.merge(
       data: const DSButtonThemeData(
         buttonNormalTypeBackgroundColor: Colors.transparent,
@@ -79,7 +92,7 @@ class _BusinessPageState extends State<BusinessPage> {
       child: DSPopoverButton(
         popoverBoxShadow: const [
           BoxShadow(
-            color: Colors.black12,
+            color: Colors.black,
             blurRadius: 5.0,
           )
         ],
@@ -124,7 +137,7 @@ class _BusinessPageState extends State<BusinessPage> {
         },
         child: Icon(
           Icons.menu,
-          color: DSColors.white,
+          color: shrinkOffset > 10 ? Colors.black : DSColors.white,
         ),
       ),
     );
@@ -132,6 +145,7 @@ class _BusinessPageState extends State<BusinessPage> {
 
   /// 编辑和保存按钮
   Widget editAndSaveView() {
+    if (widget.type == CardJumpType.edit) return const SizedBox.shrink();
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: DSCommonStyles.spacingMd,
@@ -197,31 +211,114 @@ class _BusinessPageState extends State<BusinessPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("商务名片"),
-        actions: [
-          if (widget.type == CardJumpType.card)
-            buildDsPopoverButtonView()
-          else
-            const SizedBox(),
-        ],
+    return DSRefresher.builder(builder: _buildContainer);
+  }
+
+  Widget _buildContainer(BuildContext context, ScrollPhysics physics,
+      Widget? header, Widget? footer) {
+    return ExtendedNestedScrollViewWithBounce(
+        headerSliverBuilder: _headerSliverBuilder, body: _buildBody(context));
+  }
+
+  List<Widget> _headerSliverBuilder(
+      BuildContext context, bool innerBoxIsScrolled) {
+    final double windowWidth = MediaQuery.of(context).size.width;
+    return <Widget>[
+      _buildTitleBar(context),
+      const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      const SliverToBoxAdapter(child: BusinessCardCopartner()),
+      const SliverToBoxAdapter(child: BusinessCardLive()),
+      const SliverToBoxAdapter(child: BusinessCardSign()),
+      SliverPinnedToBoxAdapter(
+        child: _buildTabBar(),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [],
-                ),
-              ),
-            ),
-            if (widget.type == CardJumpType.edit) editAndSaveView(),
-          ],
-        ),
-      ),
+    ];
+  }
+
+  Widget _buildTitleBar(BuildContext context) {
+    return Obx(() => DSSliverNavBar(
+          transparencyFactor: 4,
+          showSafeArea: true,
+          toolbarInactiveTextColor: Colors.white,
+          toolbarActiveTextColor: Colors.black87,
+          toolbarInactiveIconColor: Colors.white,
+          toolbarActiveIconColor: Colors.black87,
+          titleText: _cardDetailController
+                  .otherCardDetails.cardDetails?.merchantName ??
+              '',
+          actionsBuilder: (
+            BuildContext context,
+            double shrinkOffset,
+            double? minExtent,
+            double maxExtent,
+            bool overlapsContent,
+          ) {
+            return [buildDsPopoverButtonView(shrinkOffset)];
+          },
+          background: Stack(
+            children: [
+              _buildBackgroundImageBar(context),
+              _buildCardCover(context)
+            ],
+          ),
+        ));
+  }
+
+  Widget _buildBackgroundImageBar(BuildContext context) {
+    return Obx(() => SizedBox(
+          width: MediaQuery.of(context).size.width,
+          // height: 250,
+          child: DSImage.network(
+            _cardDetailController.otherCardDetails.cardDetails?.bgskinUrl ?? '',
+            height: 250,
+            fit: BoxFit.cover,
+          ),
+        ));
+  }
+
+  Widget _buildCardCover(BuildContext context) {
+    return BusinessCardCover(
+      cardDetail: _cardDetailController.otherCardDetails.cardDetails,
     );
+  }
+
+  Widget _buildTabBar() {
+    return Container(
+        // margin: const EdgeInsets.only(bottom: 12),
+        color: Colors.white,
+        child: DSTabBar(
+          controller: _tabController,
+          labelPadding: EdgeInsets.zero,
+          indicator: DSTabBarBoxIndicator(
+            margin: const EdgeInsets.only(bottom: 4),
+            borderSide: const BorderSide(width: 5.0),
+            size: 25,
+            boxShadow: [
+              BoxShadow(
+                color: DSColors.color_7EA4FC.withOpacity(0.6),
+                offset: const Offset(0, 2),
+                blurRadius: 4,
+              ),
+            ],
+            gradient: LinearGradient(
+              colors: [
+                DSColors.color_5ABDFF,
+                DSColors.color_5ABDFF.withOpacity(0.4),
+              ],
+            ),
+          ),
+          tabs: const [
+            DSTabBarTab(text: '商品列表'),
+            DSTabBarTab(text: '企业动态'),
+          ],
+        ));
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return DSTabBarView(controller: _tabController, children: [
+      BusinessCardProduct(),
+      Container(width: 300, height: 600, color: Colors.pink)
+    ]);
   }
 
   @override
