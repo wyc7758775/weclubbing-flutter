@@ -18,6 +18,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'business_card_live.dart';
+import 'business_card_news.dart';
 import 'business_card_sign.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
@@ -315,9 +316,9 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildBody(BuildContext context) {
-    return DSTabBarView(controller: _tabController, children: [
+    return DSTabBarView(controller: _tabController, children: const [
       BusinessCardProduct(),
-      Container(width: 300, height: 600, color: Colors.pink)
+      BusinessCardNews(),
     ]);
   }
 
