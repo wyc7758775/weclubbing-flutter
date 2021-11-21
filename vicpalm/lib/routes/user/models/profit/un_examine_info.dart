@@ -48,4 +48,11 @@ class UnExamineInfoList with JsonConvert<UnExamineInfoList> {
   String? statusName;
   String? amountYuan;
   String? batchName;
+  UnExamineInfoListRelation? relation;
+}
+
+class UnExamineInfoListRelation with JsonConvert<UnExamineInfoListRelation> {
+  double? price;
+  int? num;
+  double? totalPrice;
 }

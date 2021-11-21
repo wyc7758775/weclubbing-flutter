@@ -26,11 +26,27 @@ class HomeTabController extends GetxController {
     Get.toNamed<dynamic>(CardPageKeys.browsingRecords);
   }
 
-  /// 跳转到搜索
-  void jumpSearch() {}
+  /// 跳转到名片搜索
+  void jumpCardSearch({
+    int index = 0,
+  }) {
+    // print('print 10:46: ${index}');
+    if (index == 0) {
+      Get.toNamed<dynamic>(CardPageKeys.cardSearch);
+    } else if (index == 1) {
+      Get.toNamed<dynamic>(CardPageKeys.addressBookSearch);
+    }
+  }
 
-  ///跳转到申请名片
-  void jumpApplyCard() {}
+  ///跳转到成为合伙人
+  void jumpPartner() {
+    Get.toNamed<dynamic>(CardPageKeys.partnerSearch);
+  }
+
+  ///跳转到关联企业
+  void jumpAssociate() {
+    Get.toNamed<dynamic>(CardPageKeys.associateSearch);
+  }
 
   ///跳转到扫一扫
   void jumpScan() {}

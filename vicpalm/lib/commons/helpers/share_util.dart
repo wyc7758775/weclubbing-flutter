@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
+import 'package:moor/moor.dart';
 
 ///[WXScene.SESSION]会话
 ///[WXScene.TIMELINE]朋友圈
@@ -75,11 +76,12 @@ class ShareUtil {
   void shareImage({
     String? image,
     String? imagePath,
+    Uint8List? source,
     String? title,
     String? description,
     WXScene scene = WXScene.SESSION,
   }) {
-    assert(imagePath != null || image != null);
+    assert(imagePath != null || image != null || source != null);
 
     late fluwx.WeChatImage thumbnail;
     if (image != null) {
@@ -88,6 +90,8 @@ class ShareUtil {
           : fluwx.WeChatImage.asset(image);
     } else if (imagePath != null) {
       thumbnail = fluwx.WeChatImage.file(File(imagePath));
+    } else if (source != null) {
+      thumbnail = fluwx.WeChatImage.binary(source);
     }
 
     final model = fluwx.WeChatShareImageModel(

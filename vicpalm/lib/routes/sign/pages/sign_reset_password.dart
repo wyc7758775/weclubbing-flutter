@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_reset_password_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -275,14 +274,14 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
   void _handlePassword2Change(String v) => controller.signResetPassword2 = v;
 
   void _getSignResetPasswordPhoneCode() {
-    DebounceHelper.debounce('getSignResetPasswordPhoneCode', () {
-      controller.getSignResetPasswordPhoneCode();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('getSignResetPasswordPhoneCode', () {
+    controller.getSignResetPasswordPhoneCode();
+    // }, wait: const Duration(seconds: 1));
   }
 
   void _commitSignResetPassword() {
-    DebounceHelper.debounce('commitSignResetPassword', () {
-      controller.commitSignResetPassword();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('commitSignResetPassword', () {
+    controller.commitSignResetPassword();
+    // }, wait: const Duration(seconds: 1));
   }
 }

@@ -1,13 +1,12 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_bind_phone_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_bind_phone_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_bind_phone_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -182,14 +181,14 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
   void _handlePhoneCodeChange(String v) => controller.signBindPhoneCode = v;
 
   void _getSignInWechatBindPhoneCode() {
-    DebounceHelper.debounce('getSignResetPasswordPhoneCode', () {
-      controller.getSignInWechatBindPhoneCode();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('getSignResetPasswordPhoneCode', () {
+    controller.getSignInWechatBindPhoneCode();
+    // }, wait: const Duration(seconds: 1));
   }
 
   void _validSignInWechatPhoneCaptcha() {
-    DebounceHelper.debounce('commitSignResetPassword', () {
-      controller.validSignInWechatPhoneCode();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('commitSignResetPassword', () {
+    controller.validSignInWechatPhoneCode();
+    // }, wait: const Duration(seconds: 1));
   }
 }

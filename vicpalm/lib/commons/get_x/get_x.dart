@@ -17,22 +17,22 @@ class GetX {
   /// 初始化依赖
   static Future<void> init() async {
     /// 环境依赖
-    get_x.Get.put(Env());
+    get_x.Get.put(Env(), permanent: true);
 
     /// 网络详情依赖
-    get_x.Get.put(Network());
+    get_x.Get.put(Network(), permanent: true);
 
     /// 设计稿适配
-    get_x.Get.put(ScreenController());
+    get_x.Get.put(ScreenController(), permanent: true);
 
     /// 国际化依赖
-    get_x.Get.put(L10nController());
-    get_x.Get.put(L10NTranslations());
+    get_x.Get.put(L10nController(), permanent: true);
+    get_x.Get.put(L10NTranslations(), permanent: true);
 
     /// 主题
-    get_x.Get.put(ThemeController());
+    get_x.Get.put(ThemeController(), permanent: true);
 
     /// app 控制器依赖
-    get_x.Get.put(AppController());
+    get_x.Get.put(AppController(), permanent: true);
   }
 }

@@ -6,12 +6,12 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+
 import './user_wrap_switch_merchant.dart';
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
@@ -28,10 +28,9 @@ class UserWrap extends StatefulWidget {
 }
 
 class _UserWrapState extends State<UserWrap> {
-  final _userController = Get.put(UserController());
+  final _userController = Get.find<UserController>();
 
   final _userGripController = Get.put(UserGripController());
-  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -424,7 +423,7 @@ class _UserWrapState extends State<UserWrap> {
       int incomeWait = _userController.settlementEntity.merchantIncomeWait ?? 0;
       int withdraw = _userController.settlementEntity.merchantWithdraw ?? 0;
 
-      if (_userInfo.userInfo.myPromoter == true ||
+      if (_userController.userInfo.myPromoter == true ||
           pending > 0 ||
           incomeWait > 0 ||
           withdraw > 0) {

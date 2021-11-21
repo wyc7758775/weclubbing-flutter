@@ -1,10 +1,12 @@
 part of 'loader.dart';
 
 /// 用于列表占用全部高度
-class _DSLoaderSliverWidget extends SingleChildRenderObjectWidget {
+class DSLoaderSliverFillRemaining extends SingleChildRenderObjectWidget {
   /// 构造
-  const _DSLoaderSliverWidget({Key? key, required Widget child})
-      : super(key: key, child: child);
+  const DSLoaderSliverFillRemaining({
+    Key? key,
+    required Widget child,
+  }) : super(key: key, child: child);
 
   @override
   RenderObject createRenderObject(BuildContext context) {
@@ -19,8 +21,10 @@ class _RenderSliverEmpty extends RenderSliverSingleBoxAdapter {
 
   @override
   void performLayout() {
-    final double remainingPaintExtent =
-        max(350, constraints.remainingPaintExtent);
+    final double remainingPaintExtent = max(
+      max(500, constraints.viewportMainAxisExtent),
+      constraints.remainingPaintExtent,
+    );
     final double childExtent = remainingPaintExtent;
     final double paintedChildSize =
         calculatePaintOffset(constraints, from: 0.0, to: childExtent);

@@ -12,12 +12,12 @@ class HomeBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.put(UserController());
-    Get.put(SignController());
-    Get.put(HomeController());
-    Get.put(WBStorageController());
-    Get.put(IMController());
-    Get.put(ShoppingCartController());
-    Get.put(VideoPlazaController());
+    Get.put(SignController(), permanent: true);
+    Get.put(UserController(), permanent: true);
+    Get.put(HomeController(), permanent: true);
+    Get.put(IMController(), permanent: true);
+    Get.put(ShoppingCartController(), permanent: true);
+    Get.put(VideoPlazaController(), permanent: true);
+    Get.put(WBStorageController(), permanent: true);
   }
 }

@@ -36,6 +36,9 @@ class LiveApiKeys {
   static const String merchantClerkList =
       "/order/product/agent/relationMerchantClerkList";
 
-  /// 获取掌创推荐商品分类列表
+  /// 获取商品分类列表
   static const String eventTypes = "/order/eventType/getEventTypes";
+
+  /// 获取名片商城
+  static const String eventList = "/order/fastevent/inrewardPage";
 }

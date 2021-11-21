@@ -1,18 +1,14 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/check_agreement.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
-import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -98,9 +94,9 @@ class SignInPage extends GetView<SignController> {
   }
 
   void _signInWechat() {
-    DebounceHelper.debounce('signInWechat', () {
-      controller.signInWechat();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('signInWechat', () {
+    controller.signInWechat();
+    // }, wait: const Duration(seconds: 1));
   }
 
   void _gotoSignInPhone() {

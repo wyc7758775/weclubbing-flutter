@@ -31,7 +31,7 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 @GetXRouteGetPage(name: CardPageKeys.placard, binding: AllDetailsBinding)
 class PlacardPage extends StatefulWidget {
   /// item 数据项
-  final CardDetailsResponseEntity? item;
+  final CardInfoResponseData? item;
 
   /// 编辑回调
   final Function? editCallBack;
@@ -73,6 +73,9 @@ class _PlacardPageState extends State<PlacardPage> {
   void initState() {
     super.initState();
 
+    Future.delayed(Duration.zero, () {
+      _placardController.getBrowseByClerkIds();
+    });
     // Future.delayed(Duration.zero, () {
     //   _placardController.getCardDetails();
     // });
@@ -80,15 +83,15 @@ class _PlacardPageState extends State<PlacardPage> {
 
   /// 浏览记录
   Widget peopleView() {
-    if ((widget.item?.browseRecord ?? []).isNotEmpty) {
+    if ((_placardController.browseRecord).isNotEmpty) {
       return SizedBox(
         height: 30,
         // color: Colors.red,
         child: Stack(
           children: List.generate(
-            widget.item!.browseRecord!.length >= 6
+            _placardController.browseRecord.length >= 6
                 ? 7
-                : widget.item!.browseRecord?.length ?? 1,
+                : _placardController.browseRecord.length,
             (index) {
               if (index == 6) {
                 return Container(
@@ -121,7 +124,7 @@ class _PlacardPageState extends State<PlacardPage> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(100),
                   child: DSImage.network(
-                    widget.item!.browseRecord![index].headimg ??
+                    _placardController.browseRecord[index].headimg ??
                         CardCommon.imgUrlTwo,
                     width: 26,
                     height: 26,
@@ -142,13 +145,13 @@ class _PlacardPageState extends State<PlacardPage> {
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return SafeArea(
       child: ShareCardPage(
-        headimg: widget.item?.cardDetails?.headimg,
-        name: widget.item?.cardDetails?.name,
-        position: widget.item?.cardDetails?.position,
-        phone: widget.item?.cardDetails?.phone,
-        wx: widget.item?.cardDetails?.wx,
-        merchantName: widget.item?.cardDetails?.merchantName,
-        merchantAddr: widget.item?.cardDetails?.merchantAddr,
+        headimg: widget.item?.headimg,
+        name: widget.item?.name,
+        position: widget.item?.position,
+        phone: widget.item?.phone,
+        wx: widget.item?.wx,
+        merchantName: widget.item?.merchantName,
+        merchantAddr: widget.item?.merchantAddr,
         onPhonePress: handlePhonePanel,
         onShareCard: () async {
           await cancel();
@@ -276,7 +279,9 @@ class _PlacardPageState extends State<PlacardPage> {
                             ),
                           ),
                         ),
-                        peopleView(),
+                        Obx(() {
+                          return peopleView();
+                        }),
                         Flexible(
                           child: Container(
                             height: 30,
@@ -295,7 +300,7 @@ class _PlacardPageState extends State<PlacardPage> {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    "已有${widget.item?.cardDetails?.hot ?? 0}人浏览",
+                                    "已有${widget.item?.hot ?? 0}人浏览",
                                     overflow: TextOverflow.ellipsis,
                                     maxLines: 1,
                                     style: TextStyle(
@@ -345,8 +350,7 @@ class _PlacardPageState extends State<PlacardPage> {
                           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             DSImage.network(
-                              widget.item?.cardDetails?.headimg ??
-                                  CardCommon.imgUrlTwo,
+                              widget.item?.headimg ?? CardCommon.imgUrlTwo,
                               width: 50,
                               height: 50,
                               fit: BoxFit.cover,
@@ -365,8 +369,7 @@ class _PlacardPageState extends State<PlacardPage> {
                                       children: [
                                         Flexible(
                                           child: Text(
-                                            widget.item?.cardDetails?.name ??
-                                                "",
+                                            widget.item?.name ?? "",
                                             overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
                                               fontSize: 16,
@@ -379,9 +382,7 @@ class _PlacardPageState extends State<PlacardPage> {
                                       children: [
                                         Flexible(
                                           child: Text(
-                                            widget.item?.cardDetails
-                                                    ?.position ??
-                                                "",
+                                            widget.item?.position ?? "",
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
@@ -438,7 +439,7 @@ class _PlacardPageState extends State<PlacardPage> {
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
-                  widget.item?.cardDetails?.blessing ?? "--",
+                  widget.item?.blessing ?? "--",
                   maxLines: 4,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -535,7 +536,7 @@ class _PlacardPageState extends State<PlacardPage> {
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
-          name: '呼叫 ${widget.item?.cardDetails?.phone}',
+          name: '呼叫 ${widget.item?.phone}',
           color: DSColors.blue,
         ),
       ],
@@ -547,9 +548,8 @@ class _PlacardPageState extends State<PlacardPage> {
   ///
   List<Widget> handleAlbumUrlList() {
     final List<Widget> viewList = [];
-    if ((widget.item?.cardDetails?.albumUrlList ?? []).isNotEmpty) {
-      final List temp =
-          json.decode(widget.item!.cardDetails!.albumUrlList![0]) as List;
+    if ((widget.item?.albumUrlList ?? []).isNotEmpty) {
+      final List temp = json.decode(widget.item!.albumUrlList![0]) as List;
 
       temp.map((dynamic value) {
         viewList.add(
