@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_plugin_record/flutter_plugin_record.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -67,6 +68,12 @@ class _FestivalPageState extends State<FestivalPage>
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
+  /// 音频录制
+  FlutterPluginRecord recordPlugin = FlutterPluginRecord();
+
+  /// 动画控制器
+  late AnimationController _animationController;
+
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
@@ -78,8 +85,6 @@ class _FestivalPageState extends State<FestivalPage>
 
   /// 是否是正面
   final _isBack = true.obs;
-
-  final isPlayMusic = true.obs;
 
   /// 编辑/删除
   final editOrDeleteList = <DSActionSheetItem>[
@@ -104,6 +109,29 @@ class _FestivalPageState extends State<FestivalPage>
     // } else {
     //   _cardDetails(Get.arguments["params"] as CardInfoResponseData);
     // }
+
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    )..repeat();
+
+    recordPlugin.initRecordMp3();
+
+    recordPlugin.responsePlayStateController.listen((data) {
+      if (data.playState == "complete") {
+        recordPlugin.playByPath(
+          widget.item!.bgmUrl!,
+          "url",
+        );
+      }
+    });
+
+    if (widget.item?.bgmUrl != null) {
+      recordPlugin.playByPath(
+        widget.item!.bgmUrl!,
+        "url",
+      );
+    }
   }
 
   /// icon点击处理栏
@@ -223,15 +251,18 @@ class _FestivalPageState extends State<FestivalPage>
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
-          if (widget.editCallBack != null) {
-            widget.editCallBack!();
-          }
-          isPlayMusic(false);
+          // if (widget.editCallBack != null) {
+          //   widget.editCallBack!();
+          // }
+          _animationController.stop();
+          recordPlugin.stopPlay();
           Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
               .then((dynamic value) {
-            Future.delayed(const Duration(microseconds: 500), () {
-              isPlayMusic(true);
-            });
+            recordPlugin.playByPath(
+              widget.item!.bgmUrl!,
+              "url",
+            );
+            _animationController.repeat();
           });
         } else if (index == 1) {
           if (widget.delCallBack != null) {
@@ -816,16 +847,34 @@ class _FestivalPageState extends State<FestivalPage>
                 appBar.preferredSize.height,
             right: 20,
             child: widget.item?.bgmUrl != null
-                ? Obx(() {
-                    return PlayMusicItemPage(
-                      isPlays: isPlayMusic.value,
-                      url: widget.item?.bgmUrl ?? "",
-                      callBack: (v) {
-                        // print('print 14:42: ${v}');
-                        isPlayMusic(v);
-                      },
-                    );
-                  })
+                ? DSTouchable(
+                    onPress: () {
+                      if (_animationController.isAnimating) {
+                        _animationController.stop();
+                      } else {
+                        _animationController.repeat();
+                      }
+                      recordPlugin.pausePlay();
+                    },
+                    child: RotationTransition(
+                      turns: _animationController,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: Colors.white,
+                            width: 1.5,
+                          ),
+                          borderRadius: BorderRadius.circular(100),
+                          color: Colors.deepOrangeAccent,
+                        ),
+                        child: const Icon(
+                          Icons.music_note,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  )
                 : Container(),
           ),
         ],
@@ -835,6 +884,9 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void dispose() {
+    recordPlugin.stopPlay();
+    recordPlugin.dispose();
+    _animationController.dispose();
     super.dispose();
   }
 }

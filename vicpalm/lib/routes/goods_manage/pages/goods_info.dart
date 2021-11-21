@@ -1,12 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'goods_manage_list_item.dart';
 
@@ -62,71 +62,63 @@ class GoodsInfoWidget extends StatelessWidget {
           width: 90,
           height: 90,
         ),
-        const SizedBox(width: CustomTheme.space8),
-        SizedBox(
-          height: 90,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width -
-                    147, // 减掉商品详情图片 + space middle
-                child: DSText(
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 2,
-                  softWrap: true,
-                  data: goodsTitle,
+        SizedBox(width: context.wbSize.s8),
+        Expanded(
+          child: SizedBox(
+            height: 90,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  child: Text(
+                    goodsTitle,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    softWrap: true,
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: CustomTheme.space4,
-              ),
-              _buildPriceText(),
-              Column(
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width - 147,
-                    child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildVaild(),
-                          _buildAgentTags(),
-                          if (goodsType == GoodsItemType.shelf)
-                            TagTypeGoods(
-                              typeCode: typeCode,
-                              addressType: addressType,
-                              goodsPay: goodsPay,
-                            )
-                        ]),
-                  )
-                ],
-              )
-            ],
+                SizedBox(
+                  height: context.wbSize.s4,
+                ),
+                _buildPriceText(context),
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _buildVaild(),
+                      _buildAgentTags(),
+                      if (goodsType == GoodsItemType.shelf)
+                        TagTypeGoods(
+                          typeCode: typeCode,
+                          addressType: addressType,
+                          goodsPay: goodsPay,
+                        )
+                    ]),
+              ],
+            ),
           ),
         )
       ],
     );
   }
 
-  Widget _buildPriceText() {
+  Widget _buildPriceText(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const SizedBox(
-          width: 4,
-        ),
         if (goodsType == GoodsItemType.agent)
-          const DSText(
-            data: '出厂价：',
+          const Text(
+            '出厂价：',
           ),
-        const SizedBox(
-          width: 4,
-        ),
-        DSText(data: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
-        DSText(
-          data: goodsPrice,
-          style: TextStyle(color: DSColors.red, fontSize: 13),
+        if (goodsType == GoodsItemType.agent)
+          const SizedBox(
+            width: 4,
+          ),
+        RichText(
+          text: TextSpan(
+              children: <InlineSpan>[
+                TextSpan(text: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
+                TextSpan(text: goodsPrice, style: TextStyle(color: DSColors.red, fontSize: 13)),
+              ]),
         )
       ],
     );
@@ -148,12 +140,12 @@ class GoodsInfoWidget extends StatelessWidget {
 
     final Map<String, String> contents = {'代理待发布': '待发布', '代理待审核': '待审核'};
     final String? currentContent =
-        contents[_goodsManageController.agentGoodsTyep.toString()];
+        contents[_goodsManageController.agentGoodsType.toString()];
 
-    final Color fontColor = _goodsManageController.agentGoodsTyep == '代理待发布'
+    final Color fontColor = _goodsManageController.agentGoodsType == '代理待发布'
         ? const Color(0xff2E6DFF)
         : const Color(0xffFF6300);
-    final Color bgColor = _goodsManageController.agentGoodsTyep == '代理待发布'
+    final Color bgColor = _goodsManageController.agentGoodsType == '代理待发布'
         ? const Color(0x112E6DFF)
         : const Color.fromARGB(30, 255, 111, 0);
 

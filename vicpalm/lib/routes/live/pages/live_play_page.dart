@@ -170,7 +170,11 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ClipRRect(
                     borderRadius: BorderRadius.circular(18),
                     child: Obx(() => controller.chatroomInfo.bgUrl != null
-                        ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                        ? DSImage.network(
+                            controller.chatroomInfo.bgUrl!,
+                            width: 36,
+                            height: 36,
+                          )
                         : Container())),
                 Container(
                   padding: const EdgeInsets.only(left: 8, right: 24),
@@ -382,17 +386,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                                         topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                child: Obx(() => LiveProductsView(
-                                      merchantList: controller.merchantList,
-                                      type: controller.type,
-                                      index: controller.selectMerchant,
-                                      onChangedTab: (int index) {
-                                        controller.selectType = index;
-                                      },
-                                      onChangedMerchant: (int index) {
-                                        controller.selectMerchant = index;
-                                      },
-                                    )),
+                                child: LiveProductsView(),
                               ),
                             ),
                           ),

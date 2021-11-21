@@ -136,18 +136,37 @@ class UnExamineUnArrival extends GetView<ProfitController> {
                     DateTime.fromMillisecondsSinceEpoch(item.createdTime ?? 0)
                         .format(format: "yyyy年MM月dd日");
                 statusString = item.statusName ?? "";
-
                 return DSTouchable(
                   onPress: () {
+                    String itemPrice = item.amountYuan ?? "";
+                    if (item.relation?.price != null) {
+                      itemPrice = Util.getPriceInFen2yuan(
+                          (item.relation!.price! * (item.relation?.num ?? 1))
+                              .toString());
+                    }
+                    String? coupons;
+                    if (item.relation?.price != null &&
+                        item.relation?.num != null &&
+                        item.relation?.totalPrice != null) {
+                      coupons = Util.getPriceInFen2yuan(
+                          (item.relation!.price! * item.relation!.num! -
+                                  item.relation!.totalPrice!)
+                              .toString());
+                    }
+                    String num = (item.relation?.num ?? 0).toString();
                     Get.toNamed<dynamic>(UserPageKeys.unExamineUnArrivalDetails,
                         parameters: {
                           "relationCode": item.relationCode ?? "",
+                          "relationType": item.relationType ?? "",
                           "subTitle": item.statusName ?? "",
-                          "money": item.amountYuan ?? "",
+                          "money": "￥${item.amountYuan ?? ""}",
+                          "num": num,
                           "title": "详情",
                           "goodsName": item.summary ?? "",
                           "goodsImage": item.picture ?? "",
                           "goodsPrice": item.amountYuan ?? "",
+                          "itemPrice": itemPrice,
+                          "coupons": coupons ?? "",
                           "createTime": DateTime.fromMillisecondsSinceEpoch(
                                   item.createdTime ?? 0)
                               .format(format: "yyyy年MM月dd日 HH:mm:ss"),

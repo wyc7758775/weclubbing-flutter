@@ -277,8 +277,8 @@ mixin CService {
         'storeCode': storeCode,
         "productStoreCode": productStoreCode,
         'categoryCode': typeCode,
-        "pageIndex": pageIndex = "1",
-        "pageLimit": pageLimit = "10",
+        "pageIndex": pageIndex ?? "1",
+        "pageLimit": pageLimit ?? "10",
       };
 
       ///  ios屏蔽虚拟商品

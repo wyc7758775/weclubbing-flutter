@@ -11,8 +11,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.
 
 /// 数据层服务
 mixin CardService {
-  final _myCardRepository = MyCardRepository();
-
   /// 获取我的名片的行业列表
   ///
   /// * 参数
