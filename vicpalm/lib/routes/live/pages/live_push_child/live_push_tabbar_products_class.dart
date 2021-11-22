@@ -1,23 +1,8 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-// json
-import 'dart:convert';
-
-import 'live_push_products_page.dart';
-
-export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
-export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
 /// 直播-主播端-预播管理
 class LivePushTabBarProductsclass extends StatefulWidget {
@@ -68,8 +53,7 @@ class _LivePushTabBarProductsclassState
         backgroundColor: Colors.white,
         body: Column(
           children: [
-            Container(
-              width: 375,
+            SizedBox(
               height: 50,
               child: Padding(
                 padding: const EdgeInsets.only(left: CustomTheme.space16),
