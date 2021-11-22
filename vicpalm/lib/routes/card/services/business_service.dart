@@ -36,7 +36,7 @@ mixin BusinessCardService {
       required String merchantCode,
       required String userId}) async {
     try {
-      final result = await ApiClient().getResult<bool>(
+      final result = await ApiClient().postResult<bool>(
         path: MyCardApi.addFollowStatus,
         query: <String, String>{
           'userId': userId,
@@ -61,7 +61,7 @@ mixin BusinessCardService {
   }) async {
     try {
       final clerkIds = json.encode([clerkId]);
-      final result = await ApiClient().getResult<bool>(
+      final result = await ApiClient().postResult<bool>(
         path: MyCardApi.deleteFollowStatus,
         query: <String, String>{
           'clerkIds': clerkIds,

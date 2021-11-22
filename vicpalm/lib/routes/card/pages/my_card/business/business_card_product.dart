@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_product_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -15,21 +16,35 @@ class BusinessCardProduct extends StatelessWidget {
   }
 
   ///
+  Future<DSListRequestNetworkResult<int>> test(int index) async {
+    return DSListRequestNetworkResult<int>(data: [1, 2, 3, 4, 5], noMore: true);
+  }
+
+  ///
   Widget _buildBody(BuildContext context) {
-    return DSList<dynamic>.list(
-      primary: true,
-      refreshable: false,
-      // header: _header(),
-      padding: EdgeInsets.symmetric(
-        horizontal: Get.context!.wbSize.s12,
-        vertical: Get.context!.wbSize.s12,
+    return Container(
+      // color: Colors.white,
+      // margin: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      child: DSList<dynamic>.waterfallFlow(
+        primary: true,
+        refreshable: false,
+        // header: _header(),
+        padding: EdgeInsets.symmetric(
+          horizontal: Get.context!.wbSize.s12,
+          vertical: Get.context!.wbSize.s12,
+        ),
+        requestNetworkData: (int index) async {
+          // return [1,2,4,3];
+          return test(index);
+          // return Future.delayed(const Duration(milliseconds: 400));
+        },
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 10,
+        firstRefresh: true,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder,
       ),
-      requestNetworkData: (int index) async {
-        return Future.delayed(const Duration(milliseconds: 400));
-      },
-      firstRefresh: true,
-      frameRenderingPlaceholderBuilder: _placeholderBuilder,
-      itemBuilder: _itemBuilder,
     );
   }
 
@@ -42,6 +57,6 @@ class BusinessCardProduct extends StatelessWidget {
   }
 
   Widget _itemBuilder(dynamic item, int index) {
-    return Container();
+    return BusinessCardProductItem();
   }
 }

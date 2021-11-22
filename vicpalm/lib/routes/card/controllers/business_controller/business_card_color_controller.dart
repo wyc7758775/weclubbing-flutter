@@ -51,7 +51,7 @@ class BusinessCardColorsController extends GetxController {
 
   /// 按钮文体
   final Map<String, Color> buttonFontColor = {
-    BusinessThemeKeys.c365: const Color(0xffFFFFFF),
+    BusinessThemeKeys.c365: const Color(0xff666666),
     BusinessThemeKeys.blue: const Color(0xffFFFFFF),
     BusinessThemeKeys.black: const Color(0xffFFFFFF),
     BusinessThemeKeys.yellow: const Color(0xff664630),
@@ -63,7 +63,7 @@ class BusinessCardColorsController extends GetxController {
 
   /// 按钮背景色
   final Map<String, Color> buttonBgColor = {
-    BusinessThemeKeys.c365: const Color(0xff3596F5),
+    BusinessThemeKeys.c365: const Color(0xffffffff),
     BusinessThemeKeys.blue: const Color(0xff3596F5),
     BusinessThemeKeys.black: const Color(0xff54595E),
     BusinessThemeKeys.yellow: const Color(0xffD3B881),
