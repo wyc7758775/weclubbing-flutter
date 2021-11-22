@@ -12,27 +12,13 @@ import 'constants/app_config.dart';
 
 /// app入口
 Future<void> run() async {
-  /// 初始化
+  // 初始化
   WBAdapterBinding.ensureInitialized();
 
-  /// 设备方向，强制竖屏
+  // 设备方向，强制竖屏
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
-
-  try {
-    String cryptKey = 'weclubbing_storage';
-    if (!kReleaseMode) {
-      cryptKey += '_debug';
-    }
-    await MMKVStorage(cryptKey: cryptKey).initInstance();
-  } catch (error, stackTrace) {
-    Logger().debug(
-      'init mmkv',
-      error: error,
-      stackTrace: stackTrace,
-    );
-  }
 
   try {
     AliyunOssClient().enableLog();
@@ -66,10 +52,28 @@ Future<void> run() async {
     );
   }
 
-  /// 初始化GetX依赖
-  // await GetX.init();
+  // 初始化缓存
+  try {
+    String cryptKey = 'weclubbing_storage';
+    if (!kReleaseMode) {
+      cryptKey += '_debug';
+    }
+    await MMKVStorage(cryptKey: cryptKey).initInstance();
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init mmkv',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
 
-  /// 崩溃反馈
+// 运行APP
+  runApp();
+}
+
+/// 运行APP
+void runApp() {
+  // 错误收集
   if (kReleaseMode) {
     SentryFlutter.init(
       (options) {

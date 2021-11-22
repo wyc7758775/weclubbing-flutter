@@ -18,7 +18,7 @@ class MyCardApi {
   static String editMyCardInfo = "/remote/biz/user/merchant/clerk/mine/info";
 
   /// 其他名片详情
-  static String getOtherCardInfo = "/remote/biz/user/merchant/clerk/info";
+  static String getOtherCardInfoUrl = "/remote/biz/user/merchant/clerk/info";
 
   /// 获取名片签名列表
   static String getCardSignatureList =
@@ -31,7 +31,7 @@ class MyCardApi {
   static String addCardSignature = "/remote/biz/user/clerk/template/add";
 
   /// 获取前10个浏览用户
-  static String getBrowseByClerkId =
+  static String getBrowseByClerkIdUrl =
       "/remote/biz/clerkbrowsingrel/getRecordsByClerkId";
 
   /// 获取用户分享信息

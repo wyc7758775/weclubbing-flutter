@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_ent
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
 import 'package:flutter/widgets.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import '../services/user_service.dart';
 
@@ -22,7 +23,7 @@ class UserController extends GetxController with UserService {
   UserController();
 
   /// 登录控制器
-  final _signController = Get.put(SignController());
+  final _signController = Get.find<SignController>();
 
   /// 初始化
   @override
@@ -41,7 +42,9 @@ class UserController extends GetxController with UserService {
       getUserStatistics();
       getMainStoreRadarData();
       getUserMerchantFunction();
+      return;
     }
+    isMerchantMode = false;
   }
 
   /// 是否免支付
@@ -64,10 +67,14 @@ class UserController extends GetxController with UserService {
 
   /// 环境（购物、经营模式）
   bool get isMerchantMode => _isMerchantMode.value;
-  final _isMerchantMode = false.obs;
+  final _isMerchantMode =
+      false.fromCache(UserCacheKeys.merchantModeCacheKey).obs;
 
   /// 设置是否企业
-  set isMerchantMode(bool value) => _isMerchantMode(value);
+  set isMerchantMode(bool value) {
+    _isMerchantMode(value);
+    value.toCache(UserCacheKeys.merchantModeCacheKey);
+  }
 
   /// 设置是否是企业监听器
   Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
@@ -263,7 +270,8 @@ class UserController extends GetxController with UserService {
 
   /// 过滤出入驻时间或者到期时间
   void getCheckInSt() {
-    if (currentMerchantInfo.checkInET != null || currentMerchantInfo.checkInST != null) {
+    if (currentMerchantInfo.checkInET != null ||
+        currentMerchantInfo.checkInST != null) {
       int? checkInET = currentMerchantInfo.checkInET;
       int? checkInST = currentMerchantInfo.checkInST;
 
@@ -271,9 +279,10 @@ class UserController extends GetxController with UserService {
 
       String finalText = '${timerTypeText}xxx年x月x日';
       final int? noEmptyTime = checkInET ?? checkInST;
-      final DateTime timeText = DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+      final DateTime timeText =
+          DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
       finalText =
-      '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
+          '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
       _checkInETTime(finalText);
     }
   }
@@ -357,9 +366,10 @@ class UserController extends GetxController with UserService {
 
   /// 用户信息统计实体
   final _userStatisticsEntity = (const ApiClientResult<UserStatisticsEntity>()
-      .dataFromCache(cacheKey: UserCacheKeys.userStatisticsCacheKey) ??
-      UserStatisticsEntity())
+              .dataFromCache(cacheKey: UserCacheKeys.userStatisticsCacheKey) ??
+          UserStatisticsEntity())
       .obs;
+
   /// 用户信息统计实体
   UserStatisticsEntity get userStatisticsEntity => _userStatisticsEntity.value;
 
@@ -378,16 +388,21 @@ class UserController extends GetxController with UserService {
 
   /// 个人企业功能实体
   final _userMerchantFunctionEntity = UserMerchantFunctionEntity().obs;
+
   /// 个人企业功能实体
-  UserMerchantFunctionEntity get userMerchantFunctionEntity => _userMerchantFunctionEntity.value;
+  UserMerchantFunctionEntity get userMerchantFunctionEntity =>
+      _userMerchantFunctionEntity.value;
+
   /// 个人企业功能实体
   set userMerchantFunctionEntity(UserMerchantFunctionEntity value) {
     _userMerchantFunctionEntity(value);
   }
+
   /// 获取个人企业功能
   Future<void> getUserMerchantFunction() async {
     if (_signController.isSignIn && userInfo.id != null) {
-      final _result = await getUserMerchantFunctionReq(userId: userInfo.id!, merchantCode: currentMerchantInfo.code);
+      final _result = await getUserMerchantFunctionReq(
+          userId: userInfo.id!, merchantCode: currentMerchantInfo.code);
       if (_result != null) {
         userMerchantFunctionEntity = _result;
       }
@@ -396,23 +411,28 @@ class UserController extends GetxController with UserService {
 
   /// 商家雷达-总店详情概况
   final _mainStoreRadarDataEntity = RadarMerchantMainStoreEntity().obs;
+
   /// 商家雷达-总店详情概况
-  RadarMerchantMainStoreEntity get mainStoreRadarDataEntity => _mainStoreRadarDataEntity.value;
+  RadarMerchantMainStoreEntity get mainStoreRadarDataEntity =>
+      _mainStoreRadarDataEntity.value;
+
   /// 商家雷达-总店详情概况
   set mainStoreRadarDataEntity(RadarMerchantMainStoreEntity value) {
     _mainStoreRadarDataEntity(value);
   }
+
   /// 获取总店商家雷达数据详情
   Future<void> getMainStoreRadarData() async {
     String? merchantCode;
     if (_signController.isSignIn && userInfo.merchantCode != null) {
       merchantCode = userInfo.merchantCode;
-    }else if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
+    } else if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
       ///没有用户merchantCode的取merchants第一个
       merchantCode = userInfo.merchants!.first.code;
     }
     if (merchantCode != null) {
-      final _result = await getMainStoreRadarDataReq(merchantCode: merchantCode);
+      final _result =
+          await getMainStoreRadarDataReq(merchantCode: merchantCode);
       if (_result != null) {
         mainStoreRadarDataEntity = _result;
       }
@@ -426,7 +446,10 @@ class UserController extends GetxController with UserService {
 
   /// 工作台tab页是否显示二维码
   bool isShowUserTabQrCode() {
-    return isMine() && currentMerchantInfo.status != 2 && _signController.isSignIn && userInfo.merchantType != '365';
+    return isMine() &&
+        currentMerchantInfo.status != 2 &&
+        _signController.isSignIn &&
+        userInfo.merchantType != '365';
   }
 
   /// 工作台tab页是否显示企业类别和入住时间
@@ -439,13 +462,14 @@ class UserController extends GetxController with UserService {
     if (userMerchantFunctionEntity.permissions == null) {
       return false;
     }
-    List<PermissionsListItem> permissions = userMerchantFunctionEntity.permissions!;
+    List<PermissionsListItem> permissions =
+        userMerchantFunctionEntity.permissions!;
 
     //权限列表里是否有权限
     bool hasPermission = false;
     for (int i = 0; i < permissions.length; i++) {
       PermissionsListItem item = permissions[i];
-      if(item.status != null && item.status! > 0) {
+      if (item.status != null && item.status! > 0) {
         hasPermission = true;
         break;
       }
@@ -456,11 +480,27 @@ class UserController extends GetxController with UserService {
 
   /// 工作台tab页是否显示客户数据
   bool isShowUserTabClientData() {
-    return userMerchantFunctionEntity.merchantData != null && userMerchantFunctionEntity.merchantData == true;
+    return userMerchantFunctionEntity.merchantData != null &&
+        userMerchantFunctionEntity.merchantData == true;
   }
 
   /// 工作台tab页是否显示企业升级入口
   bool isShowUserTabMerchantUpgrade() {
-    return isMine() && _signController.isSignIn && userInfo.myMerchant != null && userInfo.myMerchant!.upgradeAble == true;
+    return isMine() &&
+        _signController.isSignIn &&
+        userInfo.myMerchant != null &&
+        userInfo.myMerchant!.upgradeAble == true;
+  }
+
+  /// 登录时异步请求相关数据
+  Future<void> fetchWhenSignInSync() async {}
+
+  /// 退出登录时清除相关数据
+  Future<void> clearWhenSignOut() async {
+    isMerchantMode = false;
+    deleteCachedUserInfo();
+    deleteCachedMerchantInfo();
+    // _overviewData(OverviewUserResponseEntity());
+    // _overviewData(OverviewUserResponseEntity());
   }
 }

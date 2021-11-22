@@ -1,0 +1,39 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
+
+class GetMerchantListData with JsonConvert<GetMerchantListData> {
+  String? id;
+  String? code;
+  String? userId;
+  String? name;
+  String? shortName;
+  double? lng;
+  double? lat;
+  int? hot;
+  int? hotRankCountry;
+  int? hotRankProvince;
+  int? hotRankLocal;
+  String? tagCode;
+  String? tagName;
+  int? tagRankCountry;
+  int? tagRankProvince;
+  int? tagRankLocal;
+  dynamic? bg;
+  List<String>? bgUrls;
+  String? userNickname;
+  String? userName;
+  String? userHeadimg;
+  double? distance;
+  dynamic? chatroomId;
+  dynamic? t;
+  @JSONField(name: "event_time")
+  dynamic? eventTime;
+  dynamic? duration;
+  dynamic? base;
+  String? addr;
+  String? headimg;
+  int? certified;
+  String? merchantType;
+  int? merchantTypeStatus;
+  dynamic? merchantTypeAudit;
+}

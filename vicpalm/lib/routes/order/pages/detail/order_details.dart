@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_me
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_order_message.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_user.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/pages/order_agent.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -119,6 +120,18 @@ class OrderDetails extends GetView<dynamic> {
                         _buildOrderUser(),
                         OrderDetailAfterAddress(),
                         _buildAfter(),
+                        Container(
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 12, horizontal: 12),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: const BoxDecoration(
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
+                            color: Colors.white,
+                          ),
+                          child: OrderAgent(
+                              orderBelongTo: _props.orderBelongType,
+                              order: _orderController.orderInfoEntity),
+                        ), // 代销
                         OrderDetailProduct(
                           orderDetailEntity: _orderController.orderInfoEntity,
                           orderBelongTo: _props.orderBelongType,

@@ -4,8 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
@@ -19,13 +18,11 @@ export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: OrderPageKeys.orderBatchPay, binding: OrderListBinding)
 
+/// todo: 有bug
 /// 合并订单支付
 class OrderBatchPay extends GetView<dynamic> {
   ///
   OrderBatchPay({Key? key}) : super(key: key);
-
-  /// 订单处理总模块
-  final _orderController = Get.find<OrderController>();
 
   /// 合并订单模块
   final _orderPayController = Get.find<OrderBatchPayController>();

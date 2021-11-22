@@ -138,9 +138,9 @@ class _BankCardListState extends State<BankCardList> {
   void toCardDetails(int index) {
     controller.bankCard = controller.dataList[index];
     Get.toNamed<dynamic>(UserPageKeys.bankCardDetails)!.then((dynamic value) {
-      // if (value != null) {
-      controller.listController.callRefresh();
-      // }
+      if (value != null) {
+        controller.listController.callRefresh();
+      }
     });
   }
 
@@ -216,8 +216,12 @@ class BankCardItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final String cardNo = item.bankCard ?? "";
     final int count = cardNo.length ~/ 4;
-    final String last =
-        cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);
+    final String last = cardNo.substring(
+        cardNo.length -
+            (cardNo.length % 4 == 0
+                ? (cardNo.length > 4 ? 4 : cardNo.length)
+                : cardNo.length % 4),
+        cardNo.length);
 
     final Widget dian = Wrap(
       children: List.filled(count, 1).map((e) {

@@ -6,12 +6,12 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+
 import './user_wrap_switch_merchant.dart';
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
@@ -28,10 +28,9 @@ class UserWrap extends StatefulWidget {
 }
 
 class _UserWrapState extends State<UserWrap> {
-  final _userController = Get.put(UserController());
+  final _userController = Get.find<UserController>();
 
   final _userGripController = Get.put(UserGripController());
-  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -196,43 +195,49 @@ class _UserWrapState extends State<UserWrap> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Obx((){
+            Obx(() {
               bool isMerchantMode = Get.find<UserController>().isMerchantMode;
-              String? headImg = isMerchantMode ? _userController.merchantInfo.headimg : _userController.userInfo.headimg;
-              String? name = isMerchantMode ? _userController.merchantInfo.name : _userController.userInfo.nickname;
-              String? decoration = isMerchantMode ? _userController.merchantInfo.tagName : "Tel:${_userController.userInfo.phone}";
+              String? headImg = isMerchantMode
+                  ? _userController.merchantInfo.headimg
+                  : _userController.userInfo.headimg;
+              String? name = isMerchantMode
+                  ? _userController.merchantInfo.name
+                  : _userController.userInfo.nickname;
+              String? decoration = isMerchantMode
+                  ? _userController.merchantInfo.tagName
+                  : "Tel:${_userController.userInfo.phone}";
 
               return Expanded(
-                  child: Row(
-                    children: [
-                      ProfileImage(src: headImg),
-                      Expanded(
-                        child: Container(
-                          margin: const EdgeInsets.only(left: 8),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                name ?? '',
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.t18.fw600.color_white(context),
-                              ),
-                              if (decoration != null)
-                                Container(
-                                  margin: const EdgeInsets.only(top: 4),
-                                  child: Text(
-                                    decoration,
-                                    style: context.t12.color_white(context),
-                                  ),
+                child: Row(
+                  children: [
+                    ProfileImage(src: headImg),
+                    Expanded(
+                      child: Container(
+                        margin: const EdgeInsets.only(left: 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name ?? '',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: context.t18.fw600.color_white(context),
+                            ),
+                            if (decoration != null)
+                              Container(
+                                margin: const EdgeInsets.only(top: 4),
+                                child: Text(
+                                  decoration,
+                                  style: context.t12.color_white(context),
                                 ),
-                            ],
-                          ),
+                              ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                );
+                    ),
+                  ],
+                ),
+              );
             }),
             DSTouchable(
                 onPress: () {
@@ -241,10 +246,12 @@ class _UserWrapState extends State<UserWrap> {
                 child: Container(
                   padding: EdgeInsets.all(context.wbSize.s8),
                   alignment: Alignment.center,
-                  child: DSImage.asset('assets/images/user/user_tab_page/icon_service.png',
-                      width: context.wbSize.iconSize20, height: context.wbSize.iconSize20, color:context.color_white),
-                )
-            ),
+                  child: DSImage.asset(
+                      'assets/images/user/user_tab_page/icon_service.png',
+                      width: context.wbSize.iconSize20,
+                      height: context.wbSize.iconSize20,
+                      color: context.color_white),
+                )),
             DSTouchable(
                 onPress: () {
                   _userGripController.handlePress('设置');
@@ -252,10 +259,12 @@ class _UserWrapState extends State<UserWrap> {
                 child: Container(
                   padding: EdgeInsets.all(context.wbSize.s8),
                   alignment: Alignment.center,
-                  child: DSImage.asset('assets/images/user/user_tab_page/icon_setting.png',
-                      width: context.wbSize.iconSize20, height: context.wbSize.iconSize20, color:context.color_white),
-                )
-            ),
+                  child: DSImage.asset(
+                      'assets/images/user/user_tab_page/icon_setting.png',
+                      width: context.wbSize.iconSize20,
+                      height: context.wbSize.iconSize20,
+                      color: context.color_white),
+                )),
           ],
         ));
   }
@@ -279,21 +288,34 @@ class _UserWrapState extends State<UserWrap> {
                 },
                 child: Column(
                   children: [
-                    Obx((){
-                          String count = "";
-                          if (index == 0 && _userController.userStatisticsEntity.favoritesCount != null) {
-                            count = "${_userController.userStatisticsEntity.favoritesCount}";
-                          }else if (index == 1 && _userController.userStatisticsEntity.browRecordCount != null) {
-                            count = "${_userController.userStatisticsEntity.browRecordCount}";
-                          }else if (index == 2 && _userController.userStatisticsEntity.cartCount != null) {
-                            count = "${_userController.userStatisticsEntity.cartCount}";
-                          }else if (index == 3 && _userController.userStatisticsEntity.vipCardCount != null) {
-                            count = "${_userController.userStatisticsEntity.vipCardCount}";
-                          }
-                          return Text(
-                            count,
-                            style: context.t24.fw600.color_white(context),
-                          );
+                    Obx(() {
+                      String count = "";
+                      if (index == 0 &&
+                          _userController.userStatisticsEntity.favoritesCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.favoritesCount}";
+                      } else if (index == 1 &&
+                          _userController
+                                  .userStatisticsEntity.browRecordCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.browRecordCount}";
+                      } else if (index == 2 &&
+                          _userController.userStatisticsEntity.cartCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.cartCount}";
+                      } else if (index == 3 &&
+                          _userController.userStatisticsEntity.vipCardCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.vipCardCount}";
+                      }
+                      return Text(
+                        count,
+                        style: context.t24.fw600.color_white(context),
+                      );
                     }),
                     const SizedBox(height: 4),
                     Text(
@@ -345,41 +367,42 @@ class _UserWrapState extends State<UserWrap> {
       },
       customChildren: Row(
         children: [
-          Column(
-            children: [
-              SizedBox(
-                height: context.wbSize.s16
-              ),
-              IncomeItem(
-                contentText: _getWatting()['num'].toString(),
-                unitText: _getWatting()['unit'].toString(),
-                contansText: '可提现金额',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText: _getWatting()['num'].toString(),
+                  unitText: _getWatting()['unit'].toString(),
+                  contansText: '可提现金额',
+                ),
+              ],
+            ),
           ),
-          Column(
-            children: [
-              SizedBox(
-                  height: context.wbSize.s16
-              ),
-              IncomeItem(
-                contentText: _getPending()['num'].toString(),
-                unitText: _getPending()['unit'].toString(),
-                contansText: '未审核/未到账',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText: _getPending()['num'].toString(),
+                  unitText: _getPending()['unit'].toString(),
+                  contansText: '未审核/未到账',
+                ),
+              ],
+            ),
           ),
-          Column(
-            children: [
-              SizedBox(
-                  height: context.wbSize.s16
-              ),
-              IncomeItem(
-                contentText: "${_userController.settlementEntity.bankCards ?? 0}",
-                unitText: '',
-                contansText: '银行卡',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText:
+                      "${_userController.settlementEntity.bankCards ?? 0}",
+                  unitText: '',
+                  contansText: '银行卡',
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -406,7 +429,7 @@ class _UserWrapState extends State<UserWrap> {
       int incomeWait = _userController.settlementEntity.merchantIncomeWait ?? 0;
       int withdraw = _userController.settlementEntity.merchantWithdraw ?? 0;
 
-      if (_userInfo.userInfo.myPromoter == true ||
+      if (_userController.userInfo.myPromoter == true ||
           pending > 0 ||
           incomeWait > 0 ||
           withdraw > 0) {
@@ -437,9 +460,12 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildBranchManage(BuildContext context) {
     return Obx(() {
       if (_userController.userInfo.myBranchStore == true) {
-        int brancheAmount = _userController.mainStoreRadarDataEntity.brancheAmount ?? 0;
-        String brancheAmountString = Util.unitConvert(brancheAmount / 100)['num'].toString();
-        String brancheAmountUnitString = Util.unitConvert(brancheAmount / 100)['unit'].toString();
+        int brancheAmount =
+            _userController.mainStoreRadarDataEntity.brancheAmount ?? 0;
+        String brancheAmountString =
+            Util.unitConvert(brancheAmount / 100)['num'].toString();
+        String brancheAmountUnitString =
+            Util.unitConvert(brancheAmount / 100)['unit'].toString();
         return GridHasTitle(
             title: '分店管理',
             subName: '查看详情',
@@ -447,7 +473,10 @@ class _UserWrapState extends State<UserWrap> {
               _userGripController.handlePress('分店管理');
             },
             customChildren: Container(
-              padding: EdgeInsets.only(left: context.wbSize.s16, right: context.wbSize.s16, top:context.wbSize.s12),
+              padding: EdgeInsets.only(
+                  left: context.wbSize.s16,
+                  right: context.wbSize.s16,
+                  top: context.wbSize.s12),
               child: Column(
                 children: [
                   Row(
@@ -462,7 +491,8 @@ class _UserWrapState extends State<UserWrap> {
                       IncomeItem(
                           unitText: '间',
                           column: 2,
-                          contentText: "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
+                          contentText:
+                              "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
                           contansText: '旗下店铺',
                           align: DivAlign.left,
                           erthWidth: 16),
@@ -472,18 +502,20 @@ class _UserWrapState extends State<UserWrap> {
                     height: 16,
                   ),
                   Row(
-                    children:  [
-                     IncomeItem(
+                    children: [
+                      IncomeItem(
                           unitText: '人',
                           column: 2,
-                          contentText: "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
+                          contentText:
+                              "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
                           contansText: '本月新增客户',
                           erthWidth: 16,
                           align: DivAlign.left),
                       IncomeItem(
                         unitText: '间',
                         column: 2,
-                        contentText: "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
+                        contentText:
+                            "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
                         contansText: '本月新增店铺',
                         erthWidth: 16,
                         align: DivAlign.left,

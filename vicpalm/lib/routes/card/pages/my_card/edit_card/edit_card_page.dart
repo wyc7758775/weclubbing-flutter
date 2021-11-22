@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
@@ -34,7 +35,7 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
   binding: EditCardBinding,
 )
 class EditCardPage extends GetView<EditCardController> {
-  /// 直播设置控制器
+  /// 设置控制器
   final _editCardController = Get.find<EditCardController>();
 
   /// 名片详情控制器
@@ -77,6 +78,95 @@ class EditCardPage extends GetView<EditCardController> {
     );
   }
 
+  final _outlineInputBorder = const OutlineInputBorder(
+    gapPadding: 0,
+    // borderSide: BorderSide(
+    //   color: Colors.grey,
+    // ),
+    borderSide: BorderSide.none,
+  );
+
+  // final _outlineInputBorder = const UnderlineInputBorder(
+  //   borderSide: BorderSide(
+  //     color: Colors.red,
+  //   ),
+  // );
+
+  /// 输入框item
+  Widget inputItemView({
+    String img = "assets/images/card/tempCard/icon_manager-head.png",
+    String hint = "标签",
+    String hintText = "请输入",
+    bool isRequired = true,
+    bool enabled = true,
+    TextInputType? keyboardType,
+    List<TextInputFormatter>? inputFormatters,
+    int maxLines = 1,
+    TextEditingController? controller,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: DSColors.borderColor,
+          ),
+        ),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 80,
+            child: Text(
+              hint,
+              style: const TextStyle(
+                  // fontWeight: FontWeight.bold,
+                  ),
+            ),
+          ),
+          Expanded(
+            child: TextField(
+              controller: controller, //控制器
+              enabled: enabled,
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.black87,
+              ), //文字大小、颜色
+              maxLines: maxLines, //最多多少行
+              minLines: 1, //最少多少行
+              // maxLength: 30,
+              textAlign: TextAlign.start,
+              // textDirection: TextDirection.rtl,
+              keyboardType: keyboardType,
+              inputFormatters: inputFormatters,
+
+              decoration: InputDecoration(
+                // hintTextDirection: TextDirection.rtl,
+                hintText: hintText,
+                hintStyle: const TextStyle(
+                  fontSize: 14,
+                ),
+                fillColor: Colors.transparent, //背景颜色，必须结合filled: true,才有效
+                filled: true, //重点，必须设置为true，fillColor才有效
+                isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                contentPadding: const EdgeInsets.symmetric(
+                  // horizontal: 8,
+                  vertical: 12,
+                ), //内容内边距，影响高度
+                border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                focusedBorder: _outlineInputBorder,
+                enabledBorder: _outlineInputBorder,
+                disabledBorder: _outlineInputBorder,
+                focusedErrorBorder: _outlineInputBorder,
+                errorBorder: _outlineInputBorder,
+              ),
+              onChanged: (value) {},
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// 处理头像右边文字显示问题
   String handleAvatarShow() {
     String text = "(可替换)";
@@ -103,10 +193,11 @@ class EditCardPage extends GetView<EditCardController> {
         children: [
           TitleView(text: "基础信息"),
           Container(
-            decoration: const BoxDecoration(
+            padding: const EdgeInsets.only(bottom: 5),
+            decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: Colors.grey,
+                  color: DSColors.borderColor,
                 ),
               ),
             ),
@@ -117,7 +208,7 @@ class EditCardPage extends GetView<EditCardController> {
                   child: Text(
                     "头像",
                     style: TextStyle(
-                      fontWeight: FontWeight.bold,
+                      // fontWeight: FontWeight.bold,
                       fontSize: 14,
                       color: DSColors.black,
                     ),
@@ -139,31 +230,8 @@ class EditCardPage extends GetView<EditCardController> {
                                   maxAssets: 1,
                                 );
                                 if (assets != null) {
-                                  // await assets[0].originFile.then(
-                                  //   (value) async {
-                                  //     AliyunController().upload(
-                                  //         value!.path,
-                                  //         AliyunListener(onCreate:
-                                  //             (String uploadId) {
-                                  //           print("上传ID     " + uploadId);
-                                  //         }, onSuccess:
-                                  //             (String url, String objectKey) {
-                                  //           print("上传成功url     " + url);
-                                  //         }, onError: (String error) {
-                                  //           print("上传出错     " + error);
-                                  //         }, onProgress: (int done, int total) {
-                                  //           print("上传进度     " +
-                                  //               done.toString() +
-                                  //               "    " +
-                                  //               total.toString());
-                                  //         }));
-                                  //   },
-                                  // );
-
                                   _editCardController
                                       .createOssStsUploadWithFile(assets);
-                                  // _liveRoomSettingsController
-                                  //     .createOssStsUploadWithFile(assets);
                                 }
                               },
                               child: const Text('从相册选取'),
@@ -204,37 +272,30 @@ class EditCardPage extends GetView<EditCardController> {
                   child: Obx(
                     () {
                       return _editCardController.avatar.isNotEmpty
-                          ? Padding(
-                              padding: const EdgeInsets.only(
+                          ? Container(
+                              margin: const EdgeInsets.only(
                                 left: 20,
                               ),
-                              child: DSImage.network(
-                                _editCardController.avatar,
-                                width: 30,
-                                height: 30,
-                                fit: BoxFit.fill,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: DSColors.borderColor,
+                                ),
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(5),
+                                child: DSImage.network(
+                                  _editCardController.avatar,
+                                  width: 30,
+                                  height: 30,
+                                  fit: BoxFit.fill,
+                                ),
                               ),
                             )
                           : Container();
                     },
                   ),
                 ),
-                // AliyunOssUploader(
-                //   props: DSUploaderProps(
-                //     // gutter: 0,
-                //     columnNum: 1,
-                //     showUploadWhenMaxCount: false,
-                //     value: [],
-                //     maxCount: 1,
-                //     // uploadWidget: imageOrVideoPlaceholderView(),
-                //     gridThemeData: const DSGridThemeData(
-                //       itemHeight: 100,
-                //       itemContentSpacer: 10,
-                //     ),
-                //   ),
-                //   onRemove: (value, item) {},
-                //   onChangeItem: (value, index) {},
-                // ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10),
                   child: Obx(() {
@@ -249,74 +310,42 @@ class EditCardPage extends GetView<EditCardController> {
               ],
             ),
           ),
-          Obx(
-            () => basicInfoItemView(
-                title: "姓名",
-                hint: "请输入姓名",
-                value: _editCardController.name,
-                onChange: (text) {
-                  _editCardController.name = text;
-                }),
+          inputItemView(
+            hint: "姓名",
+            hintText: "请输入姓名",
+            inputFormatters: <TextInputFormatter>[
+              LengthLimitingTextInputFormatter(20),
+            ],
+            controller: _editCardController.basisInfo[0],
           ),
-          Container(
-            decoration: const BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  color: Colors.grey,
-                ),
-              ),
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 80,
-                  child: Text(
-                    "职位",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: DSColors.black,
-                    ),
-                  ),
-                ),
-                Container(
-                  height: 40,
-                  alignment: Alignment.center,
-                  child: Obx(() {
-                    return Text(_editCardController.position);
-                  }),
-                ),
-              ],
-            ),
+          inputItemView(
+            hint: "职位",
+            hintText: "请输入您的职位",
+            enabled: false,
+            controller: _editCardController.basisInfo[1],
           ),
-          // Obx(
-          //   () => basicInfoItemView(
-          //       title: "职位",
-          //       hint: "请输入职位",
-          //       value: _editCardController.position,
-          //       onChange: (text) {
-          //         _editCardController.position = text;
-          //       }),
-          // ),
-          Obx(
-            () => basicInfoItemView(
-                title: "手机号码",
-                hint: "请输入手机号码",
-                value: _editCardController.phone,
-                onChange: (phone) {
-                  _editCardController.phone = phone;
-                }),
+          inputItemView(
+            hint: "手机号码",
+            hintText: "请输入手机号",
+            keyboardType: TextInputType.phone,
+            inputFormatters: <TextInputFormatter>[
+              LengthLimitingTextInputFormatter(11),
+              FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+            ],
+            controller: _editCardController.basisInfo[2],
           ),
-          Obx(
-            () => basicInfoItemView(
-              title: "微信",
-              hint: "选填 请输入微信号",
-              value: _editCardController.weChat,
-              onChange: (value) {
-                _editCardController.weChat = value;
-              },
-              isShowBorder: false,
-            ),
+          inputItemView(
+            hint: "微信",
+            hintText: "选填 请输入微信号",
+            inputFormatters: <TextInputFormatter>[
+              // LengthLimitingTextInputFormatter(18),
+              // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+              FilteringTextInputFormatter(
+                RegExp("^[a-z0-9A-Z]+"),
+                allow: true,
+              ), //只允许输入数字，字母
+            ],
+            controller: _editCardController.basisInfo[3],
           ),
         ],
       ),
@@ -451,7 +480,10 @@ class EditCardPage extends GetView<EditCardController> {
         fontSize: 16,
         fontWeight: FontWeight.normal,
       ),
-      body: SafeArea(
+      body: Container(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
         child: Column(
           children: [
             Expanded(
