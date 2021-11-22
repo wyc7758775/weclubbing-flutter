@@ -1009,6 +1009,8 @@ class JsonConvert<T> {
 				return agentManageReponseEntityListProductSkusFromJson(data as AgentManageReponseEntityListProductSkus, json) as T;
 			case AgentManageReponseEntityListProductFileJsonObj:
 				return agentManageReponseEntityListProductFileJsonObjFromJson(data as AgentManageReponseEntityListProductFileJsonObj, json) as T;
+			case AgentManageLogisticsTemple:
+				return agentManageLogisticsTempleFromJson(data as AgentManageLogisticsTemple, json) as T;
 			case PayResultWechatEntity:
 				return payResultWechatEntityFromJson(data as PayResultWechatEntity, json) as T;
 			case PayResultWechatParams:
@@ -2162,6 +2164,8 @@ class JsonConvert<T> {
 				return agentManageReponseEntityListProductSkusToJson(data as AgentManageReponseEntityListProductSkus);
 			case AgentManageReponseEntityListProductFileJsonObj:
 				return agentManageReponseEntityListProductFileJsonObjToJson(data as AgentManageReponseEntityListProductFileJsonObj);
+			case AgentManageLogisticsTemple:
+				return agentManageLogisticsTempleToJson(data as AgentManageLogisticsTemple);
 			case PayResultWechatEntity:
 				return payResultWechatEntityToJson(data as PayResultWechatEntity);
 			case PayResultWechatParams:
@@ -3604,6 +3608,9 @@ class JsonConvert<T> {
 		}
 		if(type == (AgentManageReponseEntityListProductFileJsonObj).toString()){
 			return AgentManageReponseEntityListProductFileJsonObj().fromJson(json);
+		}
+		if(type == (AgentManageLogisticsTemple).toString()){
+			return AgentManageLogisticsTemple().fromJson(json);
 		}
 		if(type == (PayResultWechatEntity).toString()){
 			return PayResultWechatEntity().fromJson(json);
@@ -5332,6 +5339,9 @@ class JsonConvert<T> {
 		}
 		if(<AgentManageReponseEntityListProductFileJsonObj>[] is M){
 			return data.map<AgentManageReponseEntityListProductFileJsonObj>((e) => AgentManageReponseEntityListProductFileJsonObj().fromJson(e)).toList() as M;
+		}
+		if(<AgentManageLogisticsTemple>[] is M){
+			return data.map<AgentManageLogisticsTemple>((e) => AgentManageLogisticsTemple().fromJson(e)).toList() as M;
 		}
 		if(<PayResultWechatEntity>[] is M){
 			return data.map<PayResultWechatEntity>((e) => PayResultWechatEntity().fromJson(e)).toList() as M;

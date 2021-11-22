@@ -371,13 +371,20 @@ class LivePushController extends GetxController
 
   /// 关闭直播间
   Future<void> closePushRoom() async {
-    if (!isPortrait.value) {
-      toggleFullScreen();
-      return;
-    }
-    stopPreview();
-    stopPush();
-    Get.back<void>();
+    DSDialog.show(
+      titleText: '提示',
+      messageText: "是否关闭直播间",
+      confirmText: '确定',
+      onConfirm: () {
+        if (!isPortrait.value) {
+          toggleFullScreen();
+          return;
+        }
+        stopPreview();
+        stopPush();
+        Get.back<void>();
+      },
+    );
   }
 
   /// 改变美颜

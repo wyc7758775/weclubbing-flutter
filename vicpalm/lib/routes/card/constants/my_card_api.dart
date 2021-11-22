@@ -49,4 +49,15 @@ class MyCardApi {
 
   /// 删除名片
   static String delClerk = "/remote/biz/user/merchant/clerk/del";
+
+  /// 获取当前名片当前收藏的状态
+  static String getStatusInCheckFollow =
+      '/remote/biz/clerkusermerchantrel/checkFollow';
+
+  /// 更新名片收藏状态
+  static String addFollowStatus = '/remote/biz/clerkusermerchantrel/add';
+
+  /// 删除名片收藏状态
+  static String deleteFollowStatus =
+      '/remote/biz/clerkusermerchantrel/deleteByClerkIds';
 }

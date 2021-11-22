@@ -62,6 +62,12 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+    Get.delete<GoodsManageItemController>();
+  }
+
   /// 初始化
   @override
   Widget build(BuildContext context) {

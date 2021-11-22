@@ -6,6 +6,29 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 直播-主播端-预播管理
 class LivePushTabBarProductsclass extends StatefulWidget {
+  static DSOverlayFutureFunc? _cancel;
+
+  /// 显示
+  static Future<void> show() async {
+    await hide();
+    _cancel = DSPopup.show(
+      child: const LivePushTabBarProductsclass(),
+      onCloseEnd: () async {
+        _cancel = null;
+      },
+    );
+  }
+
+  /// 隐藏
+  static Future<void> hide() async {
+    if (_cancel != null) {
+      try {
+        await _cancel!();
+      } catch (_) {}
+      _cancel = null;
+    }
+  }
+
   ///
   const LivePushTabBarProductsclass({Key? key}) : super(key: key);
 
