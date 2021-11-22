@@ -54,17 +54,15 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                 child: DSCellGroup(
                   border: false,
                   children: [
-                    DSCell(
-                      title: '剩余时长',
-                      rightIconWidget: DSSwitch(
-                        value: _isSecret,
-                        onChange: ({required bool value}) {
-                          setState(() {
-                            _isSecret = !_isSecret;
-                          });
-                        },
+                    if (_controller.liveRemaiTimeStr.isNotEmpty)
+                      DSCell(
+                        title: '剩余时长',
+                        rightIconWidget: Text(
+                          _controller.liveRemaiTimeStr,
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 14),
+                        ),
                       ),
-                    ),
                     DSCell(
                       title: '直播间私密房间',
                       rightIconWidget: DSSwitch(
