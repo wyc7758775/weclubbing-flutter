@@ -367,36 +367,42 @@ class _UserWrapState extends State<UserWrap> {
       },
       customChildren: Row(
         children: [
-          Column(
-            children: [
-              SizedBox(height: context.wbSize.s16),
-              IncomeItem(
-                contentText: _getWatting()['num'].toString(),
-                unitText: _getWatting()['unit'].toString(),
-                contansText: '可提现金额',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText: _getWatting()['num'].toString(),
+                  unitText: _getWatting()['unit'].toString(),
+                  contansText: '可提现金额',
+                ),
+              ],
+            ),
           ),
-          Column(
-            children: [
-              SizedBox(height: context.wbSize.s16),
-              IncomeItem(
-                contentText: _getPending()['num'].toString(),
-                unitText: _getPending()['unit'].toString(),
-                contansText: '未审核/未到账',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText: _getPending()['num'].toString(),
+                  unitText: _getPending()['unit'].toString(),
+                  contansText: '未审核/未到账',
+                ),
+              ],
+            ),
           ),
-          Column(
-            children: [
-              SizedBox(height: context.wbSize.s16),
-              IncomeItem(
-                contentText:
-                    "${_userController.settlementEntity.bankCards ?? 0}",
-                unitText: '',
-                contansText: '银行卡',
-              ),
-            ],
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox(height: context.wbSize.s16),
+                IncomeItem(
+                  contentText:
+                      "${_userController.settlementEntity.bankCards ?? 0}",
+                  unitText: '',
+                  contansText: '银行卡',
+                ),
+              ],
+            ),
           ),
         ],
       ),
