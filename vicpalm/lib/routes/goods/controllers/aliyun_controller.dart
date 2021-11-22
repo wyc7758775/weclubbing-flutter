@@ -128,24 +128,23 @@ class AliyunController {
   void _pickerCamera(BuildContext context, AliyunListener? listener,
       Function(List<String> path)? pickBack) async {
     final entity = await CameraPicker.pickFromCamera(context);
+    Get.back<dynamic>();
     if (entity != null) {
       final file = await entity.file;
       if (file != null) {
-        if (listener != null) {
-          upload(
-              file.path,
-              AliyunListener(
-                  onCreate: (String taskId) {},
-                  onProgress: (String uploadId, int done, int total) {},
-                  onSuccess: (String uploadId, String url, String objectKey) {
-                    if (url.isNotEmpty) {
-                      if (pickBack != null) {
-                        pickBack([url]);
-                      }
+        upload(
+            file.path,
+            AliyunListener(
+                onCreate: (String taskId) {},
+                onProgress: (String uploadId, int done, int total) {},
+                onSuccess: (String uploadId, String url, String objectKey) {
+                  if (url.isNotEmpty) {
+                    if (pickBack != null) {
+                      pickBack([url]);
                     }
-                  },
-                  onError: (String uploadId, String error) {}));
-        }
+                  }
+                },
+                onError: (String uploadId, String error) {}));
       }
     }
   }
@@ -163,6 +162,8 @@ class AliyunController {
               : RequestType.all,
       specialPickerType: SpecialPickerType.wechatMoment,
     );
+
+    Get.back<dynamic>();
 
     List<String> pathList = [];
     for (final element in (assets ?? <AssetEntity>[])) {

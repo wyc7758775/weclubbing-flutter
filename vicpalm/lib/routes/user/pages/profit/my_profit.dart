@@ -433,8 +433,8 @@ class _MyProfitState extends State<MyProfit> {
     if (index == 0) {
       Get.toNamed<dynamic>(UserPageKeys.incomeExpensesRecords);
     } else if (index == 1) {
-      Share.show();
-      // Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
+      // Share.show();
+      Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
     } else if (index == 2) {
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     }

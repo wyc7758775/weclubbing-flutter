@@ -422,8 +422,12 @@ class _BankCardEditState extends State<BankCardEdit> {
         pickBack: (urls) {
           if (urls.isNotEmpty) {
             controller.getScanBankcard(url: urls[0]).then((value) {
-              if (value.containsKey("number")) {
-                cardNo.text = value["number"].toString();
+              if (value.containsKey("card_num")) {
+                if (isPersonal) {
+                  cardNo.text = value["card_num"].toString();
+                } else {
+                  companyCardNo.text = value["card_num"].toString();
+                }
               }
             });
           }
