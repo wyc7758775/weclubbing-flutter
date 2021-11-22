@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/temporary_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
@@ -67,8 +66,8 @@ class _BusinessPageState extends State<BusinessPage>
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
-  /// 控制器
-  final _detailsController = Get.put(TemporaryCardDetailsController());
+  // /// 控制器
+  // final _detailsController = Get.put(TemporaryCardDetailsController());
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -247,7 +246,6 @@ class _BusinessPageState extends State<BusinessPage>
 
   List<Widget> _headerSliverBuilder(
       BuildContext context, bool innerBoxIsScrolled) {
-    final double windowWidth = MediaQuery.of(context).size.width;
     return <Widget>[
       _buildTitleBar(context),
       const SliverToBoxAdapter(child: BusinessCardFunctions()),
@@ -268,8 +266,7 @@ class _BusinessPageState extends State<BusinessPage>
           toolbarActiveTextColor: Colors.black87,
           toolbarInactiveIconColor: Colors.white,
           toolbarActiveIconColor: Colors.black87,
-          titleText:
-              _cardDetailController.cardDetails.merchantName.toString() ?? '',
+          titleText: _cardDetailController.cardDetails.merchantName.toString(),
           actionsBuilder: (
             BuildContext context,
             double shrinkOffset,

@@ -1,4 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_color_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/material.dart';
@@ -14,8 +17,14 @@ class BusinessCardCover extends StatelessWidget {
   /// 名片详情
   final CardInfoResponseData? cardDetail;
 
+  /// 控制器
+  final _cardDetailController = Get.find<OtherCardDetailsController>();
+
   /// 商务名片 控制器
   final _businessCardController = Get.put(BusinessCardController());
+
+  /// 名片主题控制器
+  final _businessCardColor = Get.put(BusinessCardColorsController());
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +79,8 @@ class BusinessCardCover extends StatelessWidget {
               borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(12),
                   topRight: Radius.circular(12)),
-              color: const Color(0xff222327).withAlpha(200),
+              color: _businessCardColor
+                  .getNavMerchantIndexBgColor(cardDetail?.styleId ?? 'blue'),
             ),
             child: const Center(
               child: Text('进入企业', style: TextStyle(color: Colors.white)),
@@ -95,90 +105,98 @@ class BusinessCardCover extends StatelessWidget {
   }
 
   Widget _buildProfile() {
-    return Row(
-      children: [
-        const SizedBox(width: 12),
-        Container(
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                  color: Colors.yellow, width: 1, style: BorderStyle.solid)),
-          child: ProfileImage(
-            src: cardDetail?.headimg ?? '',
-            width: 66,
-            height: 66,
-          ),
-        ),
-        const SizedBox(width: 12),
-        _buildLinkInfo()
-      ],
-    );
+    return Obx(() => Row(
+          children: [
+            const SizedBox(width: 12),
+            Container(
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                      color: _businessCardColor.getMainColor(
+                          _cardDetailController.cardDetails.styleId ?? 'blue'),
+                      width: 1,
+                      style: BorderStyle.solid)),
+              child: ProfileImage(
+                src: cardDetail?.headimg ?? '',
+                width: 66,
+                height: 66,
+              ),
+            ),
+            const SizedBox(width: 12),
+            _buildLinkInfo()
+          ],
+        ));
   }
 
   Widget _buildLinkInfo() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(cardDetail?.name ?? '数据异常',
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-        Text(
-          '电话：${cardDetail?.phone ?? '*********'}',
-          style: const TextStyle(
-              fontSize: 15,
-              color: Color(0xff613A00),
-              fontWeight: FontWeight.w500),
-        ),
-        Text(
-          '微信：${cardDetail?.wx ?? '*********'}',
-          style: const TextStyle(
-              fontSize: 15,
-              color: Color(0xff613A00),
-              fontWeight: FontWeight.w500),
-        ),
-      ],
-    );
+    return Obx(() {
+      Color mainColor = _businessCardColor
+          .getMainColor(_cardDetailController.cardDetails.styleId ?? 'blue');
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(cardDetail?.name ?? '数据异常',
+              style: TextStyle(
+                  fontSize: 20, fontWeight: FontWeight.w700, color: mainColor)),
+          Text(
+            '电话：${cardDetail?.phone ?? '*********'}',
+            style: TextStyle(
+                fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+          ),
+          Text(
+            '微信：${cardDetail?.wx ?? '*********'}',
+            style: TextStyle(
+                fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+          ),
+        ],
+      );
+    });
   }
 
   Widget _buildInfo() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(
-          height: 12,
-        ),
-        Row(
-          children: [
-            const SizedBox(
-              width: 12,
-            ),
-            Text(
-              cardDetail?.position ?? '数据异常',
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: Color(0xff613A00),
+    return Obx(() {
+      Color mainColor = _businessCardColor
+          .getMainColor(_cardDetailController.cardDetails.styleId ?? 'blue');
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(
+            height: 12,
+          ),
+          Row(
+            children: [
+              const SizedBox(
+                width: 12,
               ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            const SizedBox(
-              width: 12,
-            ),
-            Text(
-              '公司：${cardDetail?.company ?? '数据异常'}',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: Color(0xff613A00),
+              Text(
+                cardDetail?.position ?? '数据异常',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  color: mainColor,
+                ),
               ),
-            ),
-          ],
-        ),
-        _buildAddress(),
-      ],
-    );
+            ],
+          ),
+          Row(
+            children: [
+              const SizedBox(
+                width: 12,
+              ),
+              Text(
+                '公司：${cardDetail?.company ?? '数据异常'}',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: mainColor,
+                ),
+              ),
+            ],
+          ),
+          _buildAddress(),
+        ],
+      );
+    });
   }
 
   Widget _buildAddress() {
@@ -186,6 +204,10 @@ class BusinessCardCover extends StatelessWidget {
       return const SizedBox.shrink();
     }
     final String addr = cardDetail?.merchantAddr ?? cardDetail?.addr ?? '';
+    Color buttonBgColor =
+        _businessCardColor.getButtonBgColor(cardDetail?.styleId ?? 'blue');
+    Color buttonFontColor =
+        _businessCardColor.getButtonFontColor(cardDetail?.styleId ?? 'blue');
     return Row(
       children: [
         const SizedBox(
@@ -196,7 +218,7 @@ class BusinessCardCover extends StatelessWidget {
           child: Expanded(
               child: Text.rich(TextSpan(children: [
             TextSpan(
-              text: '地址：${addr ?? '数据异常'}',
+              text: '地址：$addr',
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -215,14 +237,15 @@ class BusinessCardCover extends StatelessWidget {
                     height: 18,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12),
+                        color: buttonBgColor,
                         border: Border.all(
-                            color: Colors.yellow,
+                            color: Colors.white,
                             width: 1,
                             style: BorderStyle.solid)),
-                    child: const Center(
+                    child: Center(
                       child: Text(
                         '导航',
-                        style: TextStyle(fontSize: 10, color: Colors.black54),
+                        style: TextStyle(fontSize: 10, color: buttonFontColor),
                       ),
                     ),
                   )),
