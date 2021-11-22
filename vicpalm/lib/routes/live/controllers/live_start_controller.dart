@@ -90,8 +90,7 @@ class LiveStartController extends GetxController with LiveService {
           }
         }
 
-        final aa =
-            await remainingTime(roomData.timePack, roomData.liveDuration);
+        String aa = await remainingTime(roomData);
         print(aa);
       }
     }
@@ -116,25 +115,28 @@ class LiveStartController extends GetxController with LiveService {
     print(str);
   }
 
-  Future<String> remainingTime(num timePack, num liveDuration) async {
+  Future<String> remainingTime(PostCreateChatroomEntity roomData) async {
     String remaining = '';
     // if (api.d.user && api.d.user.merchantType && (api.d.user.merchantType == 'merchant' || api.d.user.merchantType == '365')){
     //
     // }
     num remainingNum = 0;
-    if (timePack == -1) {
-    } else if (timePack != -1 && (timePack - liveDuration) > 0) {
-      // 剩余时长
-      num subtractNum = timePack - liveDuration;
-      if (subtractNum >= 60) {}
-      remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
-      print(remainingNum);
-      // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
+    if (roomData != null) {
+      if (roomData.timePack == -1) {
+      } else if (roomData.timePack != -1 &&
+          (roomData.timePack - roomData.liveDuration) > 0) {
+        // 剩余时长
+        num subtractNum = roomData.timePack - roomData.liveDuration;
+        if (subtractNum >= 60) {}
+        remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
+        print(remainingNum);
+        // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
 
-    } else if (chatroomData.timePack != -1 &&
-        (chatroomData.timePack - chatroomData.liveDuration) <= 0) {
-      // 用完了
-      return '0分钟';
+      } else if (chatroomData.timePack != -1 &&
+          (chatroomData.timePack - chatroomData.liveDuration) <= 0) {
+        // 用完了
+        return '0分钟';
+      }
     }
     return remaining;
   }
