@@ -16,43 +16,55 @@ class LiveStartController extends GetxController with LiveService {
 
   /// 推流链接
   final _pushUrl = ''.obs;
-
   String get pushUrl => _pushUrl.value;
 
   /// 直播间标题
   final _liveText = ''.obs;
-
   String get liveText => _liveText.value;
-
   set liveText(String value) {
     _liveText(value);
   }
 
   /// 直播间图片
   final _liveImage = ''.obs;
-
   String get liveImage => _liveImage.value;
-
   set liveImage(String value) {
     _liveImage(value);
   }
 
   /// 直播间被拒时的图片
   final _auditUrl = ''.obs;
-
   String get auditUrl => _auditUrl.value;
-
   set auditUrl(String value) {
     _auditUrl(value);
   }
 
   /// 监听标题或者图片是否改变
   final _textOrImgChange = false.obs;
-
   bool get textOrImgChange => _textOrImgChange.value;
-
   set textOrImgChange(bool value) {
     _textOrImgChange(value);
+  }
+
+  /// 直播间总时长
+  final _liveTotaTimeStr = ''.obs;
+  String get liveTotaTimeStr => _liveTotaTimeStr.value;
+  set liveTotaTimeStr(String value) {
+    _liveTotaTimeStr(value);
+  }
+
+  /// 直播间已使用时长
+  final _liveUseTimeStr = ''.obs;
+  String get liveUseTimeStr => _liveUseTimeStr.value;
+  set liveUseTimeStr(String value) {
+    _liveUseTimeStr(value);
+  }
+
+  /// 直播间剩余时长
+  final _liveRemaiTimeStr = ''.obs;
+  String get liveRemaiTimeStr => _liveRemaiTimeStr.value;
+  set liveRemaiTimeStr(String value) {
+    _liveRemaiTimeStr(value);
   }
 
   /// 初始化
@@ -99,10 +111,9 @@ class LiveStartController extends GetxController with LiveService {
           }
         }
 
-        String aa = await remainingTime(
+        /// 统计直播时长
+        remainingTime(
             chatroomData.timePack ?? 0, chatroomData.liveDuration ?? 0);
-
-        print(aa);
       }
     }
   }
@@ -126,26 +137,43 @@ class LiveStartController extends GetxController with LiveService {
     print(str);
   }
 
-  Future<String> remainingTime(int timePack, int liveDuration) async {
+  void remainingTime(int timePack, int liveDuration) async {
     String remaining = '';
-    // if (api.d.user && api.d.user.merchantType && (api.d.user.merchantType == 'merchant' || api.d.user.merchantType == '365')){
+
+    /// 判断是不是商家
+    // if (_userController.merchantInfo.merchantType != null &&
+    //     (_userController.merchantInfo.merchantType == 'merchant' ||
+    //         _userController.merchantInfo.merchantType == '365')) {
     //
     // }
-    num remainingNum = 0;
     if (timePack == -1) {
       /// 不需要
     } else if (timePack != -1 && (timePack - liveDuration) > 0) {
+      /// 获取总时长
+      num totaNum = timePack >= 60 ? timePack / 60 : timePack;
+      String totaStr =
+          timePack >= 60 ? '${totaNum.toStringAsFixed(2)}小时，' : '$totaNum分钟，';
+      _liveTotaTimeStr(totaStr);
+
+      /// 已用时长
+      num useNum = liveDuration >= 60 ? liveDuration / 60 : liveDuration;
+      String useStr =
+          useNum >= 60 ? '${useNum.toStringAsFixed(2)}小时，' : '$useNum分钟，';
+      _liveUseTimeStr(useStr);
+
       // 剩余时长
       num subtractNum = timePack - liveDuration;
-      if (subtractNum >= 60) {}
-      remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
 
-      // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
+      /// 取小时或分钟
+      num remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
 
+      /// 最终剩余时长
+      remaining = subtractNum >= 60
+          ? '${remainingNum.toStringAsFixed(2).toString()}小时'
+          : '$remainingNum分钟';
+      _liveRemaiTimeStr(remaining);
     } else if (chatroomData.timePack != -1 && (timePack - liveDuration) <= 0) {
       // 用完了
-      return '0分钟';
     }
-    return remaining;
   }
 }
