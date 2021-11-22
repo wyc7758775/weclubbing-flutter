@@ -16,32 +16,41 @@ class LiveStartController extends GetxController with LiveService {
 
   /// 推流链接
   final _pushUrl = ''.obs;
+
   String get pushUrl => _pushUrl.value;
 
   /// 直播间标题
   final _liveText = ''.obs;
+
   String get liveText => _liveText.value;
+
   set liveText(String value) {
     _liveText(value);
   }
 
   /// 直播间图片
   final _liveImage = ''.obs;
+
   String get liveImage => _liveImage.value;
+
   set liveImage(String value) {
     _liveImage(value);
   }
 
   /// 直播间被拒时的图片
   final _auditUrl = ''.obs;
+
   String get auditUrl => _auditUrl.value;
+
   set auditUrl(String value) {
     _auditUrl(value);
   }
 
   /// 监听标题或者图片是否改变
   final _textOrImgChange = false.obs;
+
   bool get textOrImgChange => _textOrImgChange.value;
+
   set textOrImgChange(bool value) {
     _textOrImgChange(value);
   }
@@ -90,8 +99,9 @@ class LiveStartController extends GetxController with LiveService {
           }
         }
 
-        final aa =
-            await remainingTime(roomData.timePack, roomData.liveDuration);
+        String aa = await remainingTime(
+            chatroomData.timePack ?? 0, chatroomData.liveDuration ?? 0);
+
         print(aa);
       }
     }
@@ -116,23 +126,23 @@ class LiveStartController extends GetxController with LiveService {
     print(str);
   }
 
-  Future<String> remainingTime(num timePack, num liveDuration) async {
+  Future<String> remainingTime(int timePack, int liveDuration) async {
     String remaining = '';
     // if (api.d.user && api.d.user.merchantType && (api.d.user.merchantType == 'merchant' || api.d.user.merchantType == '365')){
     //
     // }
     num remainingNum = 0;
     if (timePack == -1) {
+      /// 不需要
     } else if (timePack != -1 && (timePack - liveDuration) > 0) {
       // 剩余时长
       num subtractNum = timePack - liveDuration;
       if (subtractNum >= 60) {}
       remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
-      print(remainingNum);
+
       // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
 
-    } else if (chatroomData.timePack != -1 &&
-        (chatroomData.timePack - chatroomData.liveDuration) <= 0) {
+    } else if (chatroomData.timePack != -1 && (timePack - liveDuration) <= 0) {
       // 用完了
       return '0分钟';
     }
