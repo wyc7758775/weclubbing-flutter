@@ -67,7 +67,15 @@ class _UserWrapState extends State<UserWrap> {
                   _userController.merchantInfo.name ?? "",
                   style: const TextStyle(fontSize: 18),
                 )),
-            actions: [_buildAction()],
+            actionsBuilder: (
+                BuildContext context,
+                double shrinkOffset,
+                double? minExtent,
+                double maxExtent,
+                bool overlapsContent,
+                ) {
+              return [_buildAction(shrinkOffset)];
+            },
             background: Stack(
               children: [
                 _buildTopBackgroundImage(context),
@@ -173,7 +181,7 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 悬浮的目录
-  Widget _buildAction() {
+  Widget _buildAction(double shrinkOffset) {
     return DSTouchable(
         onPress: () {
           _userGripController.handlePress('设置');
@@ -184,7 +192,7 @@ class _UserWrapState extends State<UserWrap> {
           alignment: Alignment.center,
           child: Text(
             '设置',
-            style: TextStyle(color: DSColors.black3, fontSize: 14),
+            style: TextStyle(color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent, fontSize: 14),
           ),
         ));
   }
@@ -463,36 +471,42 @@ class _UserWrapState extends State<UserWrap> {
           },
           customChildren: Row(
             children: [
-              Column(
-                children: [
-                  SizedBox(height: context.wbSize.s16),
-                  IncomeItem(
-                    contentText: _getWatting()['num'].toString(),
-                    unitText: _getWatting()['unit'].toString(),
-                    contansText: '可提现金额',
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText: _getWatting()['num'].toString(),
+                      unitText: _getWatting()['unit'].toString(),
+                      contansText: '可提现金额',
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                children: [
-                  SizedBox(height: context.wbSize.s16),
-                  IncomeItem(
-                    contentText: _getPending()['num'].toString(),
-                    unitText: _getPending()['unit'].toString(),
-                    contansText: '未审核/未到账',
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText: _getPending()['num'].toString(),
+                      unitText: _getPending()['unit'].toString(),
+                      contansText: '未审核/未到账',
+                    ),
+                  ],
+                ),
               ),
-              Column(
-                children: [
-                  SizedBox(height: context.wbSize.s16),
-                  IncomeItem(
-                    contentText:
-                    "${_userController.settlementEntity.bankCards ?? 0}",
-                    unitText: '',
-                    contansText: '银行卡',
-                  ),
-                ],
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText:
+                      "${_userController.settlementEntity.bankCards ?? 0}",
+                      unitText: '',
+                      contansText: '银行卡',
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -577,21 +591,25 @@ class _UserWrapState extends State<UserWrap> {
                     children: [
                       Row(
                         children: [
-                          IncomeItem(
-                              unitText: brancheAmountUnitString,
-                              column: 2,
-                              contentText: brancheAmountString,
-                              contansText: '总营业额',
-                              align: DivAlign.left,
-                              erthWidth: 16),
-                          IncomeItem(
-                              unitText: '间',
-                              column: 2,
-                              contentText:
-                                  "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
-                              contansText: '旗下店铺',
-                              align: DivAlign.left,
-                              erthWidth: 16),
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: brancheAmountUnitString,
+                                column: 2,
+                                contentText: brancheAmountString,
+                                contansText: '总营业额',
+                                align: DivAlign.left,
+                                erthWidth: 16),
+                          ),
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: '间',
+                                column: 2,
+                                contentText:
+                                    "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
+                                contansText: '旗下店铺',
+                                align: DivAlign.left,
+                                erthWidth: 16),
+                          ),
                         ],
                       ),
                       const SizedBox(
@@ -599,22 +617,26 @@ class _UserWrapState extends State<UserWrap> {
                       ),
                       Row(
                         children: [
-                          IncomeItem(
-                              unitText: '人',
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: '人',
+                                column: 2,
+                                contentText:
+                                    "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
+                                contansText: '本月新增客户',
+                                erthWidth: 16,
+                                align: DivAlign.left),
+                          ),
+                          Expanded(
+                            child: IncomeItem(
+                              unitText: '间',
                               column: 2,
                               contentText:
-                                  "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
-                              contansText: '本月新增客户',
+                                  "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
+                              contansText: '本月新增店铺',
                               erthWidth: 16,
-                              align: DivAlign.left),
-                          IncomeItem(
-                            unitText: '间',
-                            column: 2,
-                            contentText:
-                                "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
-                            contansText: '本月新增店铺',
-                            erthWidth: 16,
-                            align: DivAlign.left,
+                              align: DivAlign.left,
+                            ),
                           ),
                         ],
                       ),
@@ -654,30 +676,38 @@ class _UserWrapState extends State<UserWrap> {
                   margin: EdgeInsets.only(top: context.wbSize.s12),
                   child: Row(
                     children: [
-                      IncomeItem(
-                        unitText: '人',
-                        column: 4,
-                        contentText: "${_userController.managementSasData.role1Count ?? 0}",
-                        contansText: '事业合伙人',
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText: "${_userController.managementSasData.role1Count ?? 0}",
+                          contansText: '事业合伙人',
+                        ),
                       ),
-                      IncomeItem(
-                        unitText: '人',
-                        column: 4,
-                        contentText: "${_userController.managementSasData.role0Count ?? 0}",
-                        contansText: '共享合伙人',
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText: "${_userController.managementSasData.role0Count ?? 0}",
+                          contansText: '共享合伙人',
+                        ),
                       ),
-                      IncomeItem(
-                        unitText: '人',
-                        column: 4,
-                        contentText: "${_userController.managementSasData.agent ?? 0}",
-                        contansText: '代理商',
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText: "${_userController.managementSasData.agent ?? 0}",
+                          contansText: '代理商',
+                        ),
                       ),
-                      IncomeItem(
-                        unitText: '人',
-                        column: 4,
-                        contentText:
-                            _userController.customerDataInOverview.toString(),
-                        contansText: '客户',
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText:
+                              _userController.customerDataInOverview.toString(),
+                          contansText: '客户',
+                        ),
                       ),
                     ],
                   ))));

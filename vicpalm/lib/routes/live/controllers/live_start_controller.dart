@@ -66,27 +66,33 @@ class LiveStartController extends GetxController with LiveService {
           _userController.userInfo.merchantCode.toString());
       _chatroomData(roomData);
 
-      /// 直播间昵称
-      if (roomData != null && roomData.description != '') {
-        _liveText(roomData.description);
-      }
-
-      /// 直播间图片
-      if (roomData != null && roomData.bgUrl != '') {
-        _liveImage(roomData.bgUrl);
-      }
-
-      /// 直播间被拒绝时的图片
-      if (roomData != null && roomData.auditUrl != '') {
-        _auditUrl(roomData.auditUrl);
-      }
-
-      /// 获取推流链接
-      if (roomData != null && roomData.id != null) {
-        final pushUrlStr = await getRequestPushUrl(roomData.id.toString());
-        if (pushUrlStr != null) {
-          _pushUrl(pushUrlStr);
+      if (roomData != null) {
+        /// 直播间昵称
+        if (roomData.description != '') {
+          _liveText(roomData.description);
         }
+
+        /// 直播间图片
+        if (roomData.bgUrl != '') {
+          _liveImage(roomData.bgUrl);
+        }
+
+        /// 直播间被拒绝时的图片
+        if (roomData.auditUrl != '') {
+          _auditUrl(roomData.auditUrl);
+        }
+
+        /// 获取推流链接
+        if (roomData.id != null) {
+          final pushUrlStr = await getRequestPushUrl(roomData.id.toString());
+          if (pushUrlStr != null) {
+            _pushUrl(pushUrlStr);
+          }
+        }
+
+        final aa =
+            await remainingTime(roomData.timePack, roomData.liveDuration);
+        print(aa);
       }
     }
   }
@@ -108,5 +114,28 @@ class LiveStartController extends GetxController with LiveService {
       chatroomData.id.toString(),
     );
     print(str);
+  }
+
+  Future<String> remainingTime(num timePack, num liveDuration) async {
+    String remaining = '';
+    // if (api.d.user && api.d.user.merchantType && (api.d.user.merchantType == 'merchant' || api.d.user.merchantType == '365')){
+    //
+    // }
+    num remainingNum = 0;
+    if (timePack == -1) {
+    } else if (timePack != -1 && (timePack - liveDuration) > 0) {
+      // 剩余时长
+      num subtractNum = timePack - liveDuration;
+      if (subtractNum >= 60) {}
+      remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
+      print(remainingNum);
+      // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
+
+    } else if (chatroomData.timePack != -1 &&
+        (chatroomData.timePack - chatroomData.liveDuration) <= 0) {
+      // 用完了
+      return '0分钟';
+    }
+    return remaining;
   }
 }

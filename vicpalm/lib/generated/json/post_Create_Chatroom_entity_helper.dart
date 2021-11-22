@@ -86,13 +86,13 @@ postCreateChatroomEntityFromJson(PostCreateChatroomEntity data, Map<String, dyna
 	}
 	if (json['liveDuration'] != null) {
 		data.liveDuration = json['liveDuration'] is String
-				? int.tryParse(json['liveDuration'])
-				: json['liveDuration'].toInt();
+				? num.tryParse(json['liveDuration'])
+				: json['liveDuration'];
 	}
 	if (json['timePack'] != null) {
 		data.timePack = json['timePack'] is String
-				? int.tryParse(json['timePack'])
-				: json['timePack'].toInt();
+				? num.tryParse(json['timePack'])
+				: json['timePack'];
 	}
 	return data;
 }

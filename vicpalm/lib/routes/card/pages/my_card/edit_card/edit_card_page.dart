@@ -35,7 +35,7 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
   binding: EditCardBinding,
 )
 class EditCardPage extends GetView<EditCardController> {
-  /// 直播设置控制器
+  /// 设置控制器
   final _editCardController = Get.find<EditCardController>();
 
   /// 名片详情控制器

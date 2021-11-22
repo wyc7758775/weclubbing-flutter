@@ -21,19 +21,19 @@ PODS:
     - AliyunOSSiOS
     - Flutter
   - AliyunOSSiOS (2.10.10)
-  - AMap3DMap (8.1.0):
-    - AMapFoundation (~> 1.6.9)
+  - AMap3DMap (8.0.1):
+    - AMapFoundation (~> 1.6.8)
   - amap_flutter_location (0.0.1):
     - AMapLocation (~> 2.6.7)
     - Flutter
   - amap_flutter_map (0.0.1):
     - AMap3DMap
     - Flutter
-  - AMapFoundation (1.6.9)
+  - AMapFoundation (1.6.8)
   - AMapLocation (2.6.9):
     - AMapFoundation (~> 1.6.8)
-  - AMapSearch (8.1.0):
-    - AMapFoundation (~> 1.6.9)
+  - AMapSearch (7.9.0):
+    - AMapFoundation (~> 1.6.6)
   - back_to_desktop (0.0.1):
     - Flutter
   - camera (0.0.1):
@@ -77,6 +77,8 @@ PODS:
   - im_flutter_sdk (0.0.1):
     - Flutter
     - HyphenateChat (= 3.8.3.1)
+  - image_gallery_saver (1.5.0):
+    - Flutter
   - image_picker (0.0.1):
     - Flutter
   - integration_test (0.0.1):
@@ -92,13 +94,14 @@ PODS:
   - libwebp/webp (1.2.1)
   - Masonry (1.1.0)
   - MBProgressHUD (1.1.0)
-  - MJExtension (3.4.0)
+  - MJExtension (3.3.0)
   - MMKV (1.2.11):
     - MMKVCore (~> 1.2.11)
   - mmkv_plugin (1.2.12):
     - Flutter
     - MMKV (>= 1.2.10)
   - MMKVCore (1.2.11)
+  - MTBBarcodeScanner (5.0.11)
   - package_info (0.0.1):
     - Flutter
   - package_info_plus (0.4.5):
@@ -110,10 +113,15 @@ PODS:
   - photo_manager (1.0.0):
     - Flutter
     - FlutterMacOS
+  - qr_code_scanner (0.2.0):
+    - Flutter
+    - MTBBarcodeScanner
   - Reachability (3.2)
   - SDWebImage (5.0.6):
     - SDWebImage/Core (= 5.0.6)
   - SDWebImage/Core (5.0.6)
+  - sensors_plus (0.0.1):
+    - Flutter
   - Sentry (7.1.4):
     - Sentry/Core (= 7.1.4)
   - Sentry/Core (7.1.4)
@@ -121,7 +129,7 @@ PODS:
     - Flutter
     - FlutterMacOS
     - Sentry (~> 7.1.3)
-  - shared_preferences (0.0.1):
+  - shared_preferences_ios (0.0.1):
     - Flutter
   - sqflite (0.0.2):
     - Flutter
@@ -167,6 +175,7 @@ DEPENDENCIES:
   - fluwx (from `.symlinks/plugins/fluwx/ios`)
   - gallery_saver (from `.symlinks/plugins/gallery_saver/ios`)
   - im_flutter_sdk (from `.symlinks/plugins/im_flutter_sdk/ios`)
+  - image_gallery_saver (from `.symlinks/plugins/image_gallery_saver/ios`)
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
@@ -175,8 +184,10 @@ DEPENDENCIES:
   - path_provider_ios (from `.symlinks/plugins/path_provider_ios/ios`)
   - permission_handler (from `.symlinks/plugins/permission_handler/ios`)
   - photo_manager (from `.symlinks/plugins/photo_manager/ios`)
+  - qr_code_scanner (from `.symlinks/plugins/qr_code_scanner/ios`)
+  - sensors_plus (from `.symlinks/plugins/sensors_plus/ios`)
   - sentry_flutter (from `.symlinks/plugins/sentry_flutter/ios`)
-  - shared_preferences (from `.symlinks/plugins/shared_preferences/ios`)
+  - shared_preferences_ios (from `.symlinks/plugins/shared_preferences_ios/ios`)
   - sqflite (from `.symlinks/plugins/sqflite/ios`)
   - tx_lite_av_sdk (from `.symlinks/plugins/tx_lite_av_sdk/ios`)
   - url_launcher (from `.symlinks/plugins/url_launcher/ios`)
@@ -204,6 +215,7 @@ SPEC REPOS:
     - MJExtension
     - MMKV
     - MMKVCore
+    - MTBBarcodeScanner
     - Reachability
     - SDWebImage
     - Sentry
@@ -245,6 +257,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/gallery_saver/ios"
   im_flutter_sdk:
     :path: ".symlinks/plugins/im_flutter_sdk/ios"
+  image_gallery_saver:
+    :path: ".symlinks/plugins/image_gallery_saver/ios"
   image_picker:
     :path: ".symlinks/plugins/image_picker/ios"
   integration_test:
@@ -261,10 +275,14 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/permission_handler/ios"
   photo_manager:
     :path: ".symlinks/plugins/photo_manager/ios"
+  qr_code_scanner:
+    :path: ".symlinks/plugins/qr_code_scanner/ios"
+  sensors_plus:
+    :path: ".symlinks/plugins/sensors_plus/ios"
   sentry_flutter:
     :path: ".symlinks/plugins/sentry_flutter/ios"
-  shared_preferences:
-    :path: ".symlinks/plugins/shared_preferences/ios"
+  shared_preferences_ios:
+    :path: ".symlinks/plugins/shared_preferences_ios/ios"
   sqflite:
     :path: ".symlinks/plugins/sqflite/ios"
   tx_lite_av_sdk:
@@ -287,12 +305,12 @@ SPEC CHECKSUMS:
   AliPlayerSDK_iOS: adb99e9427d1ee5357053fe49b9c1dfe25af1ef8
   aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
   AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
-  AMap3DMap: 135eaaf64a29aeb2f0bca07670db26fbf3271245
+  AMap3DMap: d903e03e7bf1c51bb6448b66cdebb4a18608a29f
   amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
-  AMapFoundation: 8d8ecbb0b2e9ce5487995360d26c885d94642bfd
+  AMapFoundation: 32e9a0264ee62f5aa2aaf82bdafdda7985ce09c7
   AMapLocation: 3ec0e9bf53800b40cceb313cbd047743f75e2483
-  AMapSearch: 5c1cc07429f04b9cc76438fcb2411c66fdbbb178
+  AMapSearch: 94cff5f6ab7233c1639111e486861ac2acea6d4b
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: 3164201dc344383e62282964016528c4f5a9ad50
   connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
@@ -309,25 +327,29 @@ SPEC CHECKSUMS:
   gallery_saver: f7778870cb195e72bcb7e64d04cc6f53a136af08
   HyphenateChat: dc9bedc84c610b9031c86a36b3231604d01026b4
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
+  image_gallery_saver: 259eab68fb271cfd57d599904f7acdc7832e7ef2
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
   integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
   libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MBProgressHUD: e7baa36a220447d8aeb12769bf0585582f3866d9
-  MJExtension: 6c15c7b93398447252c0defdb8d69d02d218a41e
+  MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
   MMKV: 217b643c181c3d2f71983206ca1972d0a6e99881
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: f9e4f56742fdebbd042f7a273e278927f182cee7
+  MTBBarcodeScanner: f453b33c4b7dfe545d8c6484ed744d55671788cb
   package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
   path_provider_ios: 7d7ce634493af4477d156294792024ec3485acd5
   permission_handler: ccb20a9fad0ee9b1314a52b70b76b473c5f8dab0
   photo_manager: 84fa94fbeb82e607333ea9a13c43b58e0903a463
+  qr_code_scanner: bb67d64904c3b9658ada8c402e8b4d406d5d796e
   Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
   SDWebImage: 920f1a2ff1ca8296ad34f6e0510a1ef1d70ac965
+  sensors_plus: 5717760720f7e6acd96fdbd75b7428f5ad755ec2
   Sentry: 1d3eb1a25f8c5333c88dd5603904a6d461cd9fcf
   sentry_flutter: f20d4f199442900fbdab2b8496f1d2091d8b94d9
-  shared_preferences: 5033afbb22d372e15aff8ff766df9021b845f273
+  shared_preferences_ios: aef470a42dc4675a1cdd50e3158b42e3d1232b32
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   tx_lite_av_sdk: 9fa7020b957954c7a0574570ff79c1f339b28a63
   TXLiteAVSDK_Professional: ffce98ab1e0e202e9795712318220d77739f11d0
@@ -343,4 +365,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
 
-COCOAPODS: 1.10.2
+COCOAPODS: 1.11.2

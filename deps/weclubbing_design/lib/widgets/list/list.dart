@@ -886,18 +886,17 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     /// 空数据
     if (hasEmpty) {
       return CustomScrollView(
-        slivers: [
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List<Widget>.generate(
-                _itemCount,
-                (index) => _itemBuilder(context, index),
-              ),
-            ),
-          ),
-        ],
+        slivers: List<Widget>.generate(
+          _itemCount,
+          (index) {
+            if (!hasHeader && !hasFooter) {
+              return DSLoaderSliverFillRemaining(
+                child: _itemBuilder(context, index),
+              );
+            }
+            return SliverToBoxAdapter(child: _itemBuilder(context, index));
+          },
+        ),
       );
     }
 

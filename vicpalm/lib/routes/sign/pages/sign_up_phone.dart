@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/widgets/sign_in_other.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_up_phone_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -298,14 +297,14 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
   void _handlePassword2Change(String v) => controller.signUpPassword2 = v;
 
   void _getSignUpPhoneCode() {
-    DebounceHelper.debounce('getSignUpPhoneCode', () {
-      controller.getSignUpPhoneCode();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('getSignUpPhoneCode', () {
+    controller.getSignUpPhoneCode();
+    // }, wait: const Duration(seconds: 1));
   }
 
   void _signUpPhoneStep() {
-    DebounceHelper.debounce('signInPhone', () {
-      controller.signUpPhoneStep();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('signInPhone', () {
+    controller.signUpPhoneStep();
+    // }, wait: const Duration(seconds: 1));
   }
 }

@@ -8,7 +8,6 @@ import '../../theme/theme_2.dart';
 
 import '../button/button.dart';
 import '../icon/icon.dart';
-import '../text/text.dart';
 
 import 'sliver/widget.dart';
 
@@ -180,10 +179,8 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       shape: shape,
       backgroundColor: _navBarThemeData.navBarBackgroundColor,
       foregroundColor: foregroundColor,
-      brightness: brightness,
       iconTheme: iconTheme,
       actionsIconTheme: actionsIconTheme,
-      textTheme: textTheme,
       primary: primary,
       centerTitle: centerTitle,
       excludeHeaderSemantics: excludeHeaderSemantics,
@@ -192,7 +189,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       bottomOpacity: bottomOpacity,
       toolbarHeight: _navBarThemeData.navBarHeight,
       leadingWidth: leadingWidth,
-      backwardsCompatibility: backwardsCompatibility,
       toolbarTextStyle: toolbarTextStyle,
       titleTextStyle: _titleTextStyle,
       systemOverlayStyle: systemOverlayStyle,
@@ -250,7 +246,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       return title;
     }
     if (titleText != null) {
-      return DSText(data: titleText, style: style);
+      return Text(titleText!, style: style);
     }
   }
 }
