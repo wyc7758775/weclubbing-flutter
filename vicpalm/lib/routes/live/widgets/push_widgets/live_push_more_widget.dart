@@ -1,6 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/grid/grid.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
@@ -90,6 +93,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
       switch (index) {
         // 预播管理
         case 0:
+          Get.toNamed<dynamic>(LivePageKeys.livePushPrepare);
           break;
         // 美颜
         case 1:
@@ -110,6 +114,17 @@ class LivePushMoreWidget extends GetView<LivePushController> {
           break;
         // 推流链接
         case 6:
+          final _url = Get.find<LiveStartController>().pushUrl;
+          DSDialog.show(
+            titleText: '推流链接',
+            messageText: _url,
+            confirmText: '复制',
+            onConfirm: () {
+              final _data = ClipboardData(text: _url);
+              Clipboard.setData(_data);
+              DSToast.show(text: "复制成功");
+            },
+          );
           break;
         // 设置
         case 7:

@@ -71,10 +71,10 @@ class PostCreateChatroomEntity with JsonConvert<PostCreateChatroomEntity> {
   int? auditStatus;
 
   ///
-  late num liveDuration;
+  int? liveDuration;
 
   ///
-  late num timePack;
+  int? timePack;
 
   ///
 }
