@@ -2,13 +2,15 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
-class OtherCardDetailsController extends GetxController with CardService {
+class OtherCardDetailsController extends GetxController
+    with BusinessCardService, CardService {
   /// 初始化
   OtherCardDetailsController();
 
@@ -84,6 +86,17 @@ class OtherCardDetailsController extends GetxController with CardService {
     _isShowMerchandiseItem(value);
   }
 
+  /// 是否已经收藏
+  final _isFollow = false.obs;
+
+  ///
+  bool get isFollow => _isFollow.value;
+
+  ///
+  set isFollow(bool value) {
+    _isFollow(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -97,7 +110,69 @@ class OtherCardDetailsController extends GetxController with CardService {
   }
 
   /// 初始化接口数据
-  void initService() {}
+  void initService() {
+    getStatusInCheckFollow();
+  }
+
+  /// 获取当前收藏的状态
+  void getStatusInCheckFollow() async {
+    if (!hasAuthCheckFollow()) return;
+    final String clerkId = _cardDetails.value.clerkId ?? '';
+    try {
+      final _result = await checkFollow(clerkId: clerkId);
+      if (!_result) {
+        addFollow();
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'checkFollow',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 收藏
+  Future<void> addFollow() async {
+    final String clerkId = _cardDetails.value.clerkId ?? '';
+    final _addResult = await addFollowStatus(
+        clerkId: clerkId,
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+        userId: _userController.userId ?? '');
+    if (_addResult) {
+      _isFollow(true);
+      DSToast.show(text: '收藏成功！');
+    }
+  }
+
+  /// 手操 收藏
+  void handleFollow() async {
+    try {
+      if (_isFollow.value) {
+        final String clerkId = _cardDetails.value.clerkId ?? '';
+        final _result = await deleteFollowStatus(clerkId: clerkId);
+        if (_result) {
+          DSToast.show(text: '收藏失败！');
+        }
+      } else {
+        addFollow();
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'handleFollow',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 是否有权限获取当前收藏名片的状态
+  bool hasAuthCheckFollow() {
+    bool tempHasAuth = (_userController.userId != cardDetails.userId) &&
+        cardDetails.status == 1 &&
+        cardDetails.merchantStatus != '0';
+    return tempHasAuth;
+  }
 
   /// 获取是否是自己的名片
   void getStatusByIsMind() {
