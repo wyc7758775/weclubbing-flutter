@@ -137,9 +137,7 @@ class LiveStartController extends GetxController with LiveService {
     print(str);
   }
 
-  void remainingTime(int timePack1, int liveDuration1) async {
-    num timePack = 100;
-    num liveDuration = 50;
+  void remainingTime(int timePack, int liveDuration) async {
     String remaining = '';
 
     /// 判断是不是商家
@@ -150,29 +148,6 @@ class LiveStartController extends GetxController with LiveService {
     // }
     if (timePack == -1) {
       /// 不需要
-      /// 获取总时长
-      num totaNum = timePack >= 60 ? timePack / 60 : timePack;
-      String totaStr =
-          timePack >= 60 ? '${totaNum.toStringAsFixed(2)}小时，' : '$totaNum分钟，';
-      _liveTotaTimeStr(totaStr);
-
-      /// 已用时长
-      num useNum = liveDuration >= 60 ? liveDuration / 60 : liveDuration;
-      String useStr =
-          timePack >= 60 ? '${useNum.toStringAsFixed(2)}小时，' : '$useNum分钟，';
-      _liveUseTimeStr(useStr);
-
-      // 剩余时长
-      num subtractNum = timePack - liveDuration;
-
-      /// 取小时或分钟
-      num remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
-
-      /// 最终剩余时长时长
-      remaining = subtractNum >= 60
-          ? '${remainingNum.toStringAsFixed(2).toString()}小时'
-          : '$remainingNum分钟';
-      _liveRemaiTimeStr(remaining);
     } else if (timePack != -1 && (timePack - liveDuration) > 0) {
       /// 获取总时长
       num totaNum = timePack >= 60 ? timePack / 60 : timePack;
