@@ -24,7 +24,7 @@ class UserGripController {
   UserGripController();
 
   /// 工作台控制器
-  final _userBaseController = Get.put(UserController());
+  final _userBaseController = Get.find<UserController>();
 
   ///
   Function get handlePress => _navRoutersPress;

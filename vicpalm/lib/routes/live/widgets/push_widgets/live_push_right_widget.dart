@@ -1,7 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import 'live_push_more_widget.dart';
 
@@ -13,7 +16,7 @@ final List<Map<String, String>> _controlsArr = [
 ];
 
 ///
-class LivePushRightWidget extends StatelessWidget {
+class LivePushRightWidget extends GetView<LivePushController> {
   ///
   const LivePushRightWidget({Key? key}) : super(key: key);
 
@@ -25,7 +28,7 @@ class LivePushRightWidget extends StatelessWidget {
       _slivers.add(Column(
         children: [
           DSTouchable(
-            onPress: () => _onPress(_controlsArr[i]['text'] ?? ''),
+            onPress: () => _onPress(i),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               mainAxisSize: MainAxisSize.min,
@@ -73,27 +76,31 @@ class LivePushRightWidget extends StatelessWidget {
           margin: const EdgeInsets.only(right: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: [
-              ..._slivers,
-            ],
+            children: _slivers,
           ),
         ),
       ),
     );
   }
 
-  void _onPress(String text) {
-    switch (text) {
-      case '刷新弹幕':
-        break;
-      case '镜头':
-        break;
-      case '分享':
-        break;
-      case '更多功能':
-        LivePushMoreWidget.show();
-        break;
-    }
-    // Navigator.pop(context);
+  void _onPress(int index) {
+    DebounceHelper.debounce('LivePushRight', () async {
+      switch (index) {
+        // 刷新弹幕
+        case 0:
+          break;
+        // 镜头
+        case 1:
+          controller.pushController.switchCamera();
+          break;
+        // 分享
+        case 2:
+          break;
+        // 更多功能
+        case 3:
+          LivePushMoreWidget.show();
+          break;
+      }
+    }, wait: const Duration(seconds: 1));
   }
 }

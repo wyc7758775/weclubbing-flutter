@@ -95,7 +95,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
                       child: AliPlayer(
                         controller: aliPlayerController!,
                         // showControls: false,
-                        isLive: true,
                         deviceOrientationsOnEnterFullScreen: const [
                           DeviceOrientation.landscapeLeft,
                           DeviceOrientation.landscapeRight,
@@ -104,7 +103,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                           DeviceOrientation.portraitUp,
                         ],
                         firstFrameImage: _snapshot,
-                        controls: getStack(),
+                        // controls: getStack(),
                       ),
                     ),
                 ],
@@ -124,7 +123,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -139,7 +137,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 child: showMsg.value ? showGoods("", "", "") : Container(),
               ),
               //  底部
-              Positioned(bottom: 0, left: 0, child: bottom()),
+              Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
           ));
   }

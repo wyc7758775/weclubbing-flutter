@@ -8,12 +8,18 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 
 /// 商品管理商品item控制器
 class GoodsManageItemController extends GetxController {
   /// 初始化控制器
   GoodsManageItemController();
+  /// 商家code
+  late String _merchantCode = '';
+
+  ///
+  String get merchantCode => _merchantCode;
 
   /// 商家头像
   late String _merchantHeadImg = '';
@@ -121,26 +127,36 @@ class GoodsManageItemController extends GetxController {
 
   /// 过滤代理商品的信息
   void getGoodsAgentItemInfo(AgentManageReponseEntityList? goodsItemInfo) {
-    _merchantHeadImg = goodsItemInfo!.product!.store!.bgUrls![0];
-    _merchantName = goodsItemInfo.product!.store!.name ?? '';
+    if (goodsItemInfo != null && goodsItemInfo.product != null && goodsItemInfo.product!.store != null) {
+      if (goodsItemInfo.product!.store!.headimg != null) {
+        _merchantHeadImg = goodsItemInfo.product!.store!.headimg!;
+      }else if (goodsItemInfo.product!.store!.bgUrls != null && goodsItemInfo.product!.store!.bgUrls!.isNotEmpty) {
+        _merchantHeadImg = goodsItemInfo.product!.store!.bgUrls![0];
+      }
 
-    _goodsTitle = goodsItemInfo.product!.name!;
+      if (goodsItemInfo.product!.store!.code != null) {
+        _merchantCode = goodsItemInfo.product!.store!.code!;
+      }
 
-    final Map _goodHeadImg = json.decode(
-      goodsItemInfo.product!.fileJson.toString(),
-    ) as Map;
-    final List images = _goodHeadImg["illustration"] as List;
-    _goodsHeadImg = images.isNotEmpty ? images[0].toString() : "";
-    _totalNum = '';
-    _goodsPrice = '200';
+      _merchantName = goodsItemInfo.product!.store!.name ?? '';
+      _goodsTitle = goodsItemInfo.product!.name!;
 
-    final Map<String, Object> goodsTypeMap =
-        getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
+      final Map _goodHeadImg = json.decode(
+        goodsItemInfo.product!.fileJson.toString(),
+      ) as Map;
+      final List images = _goodHeadImg["illustration"] as List;
+      _goodsHeadImg = images.isNotEmpty ? images[0].toString() : "";
+      _totalNum = '';
+      _goodsPrice = '200';
 
-    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
-    _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
-    // ignore: cast_nullable_to_non_nullable
-    _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
+      final Map<String, Object> goodsTypeMap =
+      getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
+
+      _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+      _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
+      // ignore: cast_nullable_to_non_nullable
+      _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
+    }
   }
 
   /// 获取商品价格区间
@@ -259,6 +275,13 @@ class GoodsManageItemController extends GetxController {
       'goodsTypeText': tempGoodsTypeText,
       'goodsTypeTextFontColor': tmepGoodsTypeTextFontColor
     };
+  }
+
+  /// 跳转企业详情
+  void routerMerchantDetail() {
+    if (merchantCode.isNotEmpty) {
+      Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage, arguments:merchantCode);
+    }
   }
 
   /// 跳转商品详情
