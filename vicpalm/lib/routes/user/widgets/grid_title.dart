@@ -75,18 +75,8 @@ class _GridHasTitleState extends State<GridHasTitle> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: getMarginTop(context),
-      padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
-      child: Container(
-          decoration: BoxDecoration(
-            color: context.color_white,
-            borderRadius: getBorderRadius(),
-          ),
-          clipBehavior: Clip.hardEdge,
-          child: Column(
-            children: [buildTitle(context), buildGrid(context)],
-          )),
+    return Column(
+      children: [buildTitle(context), buildGrid(context)],
     );
   }
 

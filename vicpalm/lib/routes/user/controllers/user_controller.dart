@@ -12,12 +12,13 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_tab_service.dart';
 import 'package:flutter/widgets.dart';
 
 import '../services/user_service.dart';
 
 /// 控制器
-class UserController extends GetxController with UserService {
+class UserController extends GetxController with UserService, UserTabService {
   /// 构造
   UserController();
 
