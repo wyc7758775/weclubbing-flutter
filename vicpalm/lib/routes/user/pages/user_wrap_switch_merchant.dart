@@ -33,29 +33,38 @@ class SwitchMerchant extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     _userBaseController.initWidgetBinding();
-    return Column(
-      children: [
-        buildMerchant(context),
-        Obx(() {
-          if (_userBaseController.isShowUserTabPermission()) {
-            return buildPermissionEnter(context);
-          }
-          return Container();
-        }),
-        Obx(() {
-          if (_userBaseController.isShowUserTabClientData()) {
-            return buildClientData(context);
-          }
-          return Container(
-            width: MediaQuery.of(context).size.width - 32,
-            height: context.wbSize.s12,
-            decoration: BoxDecoration(
-              color: context.color_white,
-              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
-            ),
-          );
-        }),
-      ],
+    return Container(
+      decoration: BoxDecoration(
+          color: context.color_white, borderRadius: BorderRadius.circular(16)),
+      clipBehavior: Clip.hardEdge,
+      margin: EdgeInsets.only(
+          left: context.wbSize.s16,
+          right: context.wbSize.s16,
+          top: context.wbSize.s16),
+      child: Column(
+        children: [
+          buildMerchant(context),
+          Obx(() {
+            if (_userBaseController.isShowUserTabPermission()) {
+              return buildPermissionEnter(context);
+            }
+            return Container();
+          }),
+          Obx(() {
+            if (_userBaseController.isShowUserTabClientData()) {
+              return buildClientData(context);
+            }
+            return Container(
+              width: MediaQuery.of(context).size.width - 32,
+              height: context.wbSize.s12,
+              decoration: BoxDecoration(
+                color: context.color_white,
+                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
+              ),
+            );
+          }),
+        ],
+      ),
     );
   }
 
@@ -145,78 +154,70 @@ class SwitchMerchant extends StatelessWidget {
 
   /// 当前企业名称
   Widget buildMerchantTitle(BuildContext context, void Function() show) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: Stack(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(16)),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                DSTouchable(
-                    onPress: () async {
-                      if (onPressSwtichMerchant != null) {
-                        await onPressSwtichMerchant!(show);
-                        // show();
-                      }
-                    },
-                    child: Row(
-                      children: [
-                        Obx(() {
-                          return Text(
-                              _userBaseController.currentMerchantInfo.name ??
-                                  "",
-                              style: context.t14.color_27292b(context));
-                        }),
-                        // const SizedBox(width: 7),
-                        const Icon(Icons.arrow_drop_down_outlined,
-                            color: Colors.black),
-                        const SizedBox(width: 7),
-                      ],
-                    )),
-              ],
-            ),
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              DSTouchable(
+                  onPress: () async {
+                    if (onPressSwtichMerchant != null) {
+                      await onPressSwtichMerchant!(show);
+                      // show();
+                    }
+                  },
+                  child: Row(
+                    children: [
+                      Obx(() {
+                        return Text(
+                            _userBaseController.currentMerchantInfo.name ??
+                                "",
+                            style: context.t14.color_27292b(context));
+                      }),
+                      // const SizedBox(width: 7),
+                      const Icon(Icons.arrow_drop_down_outlined,
+                          color: Colors.black),
+                      const SizedBox(width: 7),
+                    ],
+                  )),
+              // if (_userBaseController.currentMerchantInfo.role != null &&
+              //     (_userBaseController.currentMerchantInfo.role ==
+              //             'clerk_normal' ||
+              //         _userBaseController.currentMerchantInfo.role ==
+              //             'clerk_manager'))
+              //   Positioned(
+              //     right: 0,
+              //     top: 0,
+              //     child: DSImage.network(
+              //       "https://weclubbing.oss-cn-shenzhen.aliyuncs.com/upload/temp/2021/11/15/20/11/56/99_5G1375.png",
+              //       height: 18,
+              //     ),
+              //   )
+            ],
           ),
-          //右上角企业类型/合伙人类型图标
-          Obx(() {
-            if (_userBaseController.currentMerchantInfo.status != null &&
-                _userBaseController.currentMerchantInfo.status == 2) {
-              return Container();
-            }
-            if (_userBaseController.isMine() &&
-                _userBaseController.currentMerchantInfo.merchantType != null) {
-              return Positioned(
-                right: 0,
-                top: 0,
-                child: DSImage.network(
-                  "https://weclubbing.oss-cn-shenzhen.aliyuncs.com/upload/temp/2021/11/15/20/11/56/99_5G1375.png",
-                  height: 18,
-                ),
-              );
-            } else if (_userBaseController.currentMerchantInfo.role != null &&
-                (_userBaseController.currentMerchantInfo.role ==
-                        'clerk_normal' ||
-                    _userBaseController.currentMerchantInfo.role ==
-                        'clerk_manager')) {
-              return Positioned(
-                right: 0,
-                top: 0,
-                child: DSImage.network(
-                  "https://weclubbing.oss-cn-shenzhen.aliyuncs.com/upload/temp/2021/11/15/20/11/56/99_5G1375.png",
-                  height: 18,
-                ),
-              );
-            }
+        ),
+        //右上角企业类型/合伙人类型图标
+        Obx(() {
+          if (_userBaseController.currentMerchantInfo.status != null &&
+              _userBaseController.currentMerchantInfo.status == 2) {
             return Container();
-          }),
-        ],
-      ),
+          }
+          if (_userBaseController.isMine() &&
+              _userBaseController.currentMerchantInfo.merchantType != null) {
+            return Positioned(
+              right: 0,
+              top: 0,
+              child: DSImage.network(
+                "https://oss.vicpalm.com/static/weclubbing/checkin/img/${_userBaseController.currentMerchantInfo.merchantType}/icon.png",
+                height: 18,
+              ),
+            );
+          }
+          return Container();
+        }),
+      ],
     );
   }
 
@@ -249,8 +250,6 @@ class SwitchMerchant extends StatelessWidget {
   /// 企业类别和入住时间和二维码
   Widget buildMerchantType(BuildContext context) {
     return Container(
-      color: DSColors.white,
-      margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
         children: [
@@ -311,19 +310,14 @@ class SwitchMerchant extends StatelessWidget {
               child: Column(
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       buildClientItem(
                           titleData: '近七日新增客户(人)',
-                          numberData: _userBaseController
-                              .overviewData.customercount7
-                              .toString(),
+                          numberData: "${_userBaseController.overviewData.customercount7 ?? 0}",
                           textTypeData: DSTextType.largeNumberRed),
                       buildClientItem(
                           titleData: '新增客户总数(人)',
-                          numberData: _userBaseController
-                              .overviewData.customernumToday
-                              .toString(),
+                          numberData: "${_userBaseController.overviewData.customernumToday ?? 0}",
                           textTypeData: DSTextType.largeNumberBlue),
                     ],
                   ),
@@ -331,18 +325,14 @@ class SwitchMerchant extends StatelessWidget {
                     height: 16,
                   ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       buildClientItem(
                           titleData: '新增收益（元）',
-                          numberData: _userBaseController
-                              .overviewData.todayIncome
-                              .toString(),
+                          numberData: "${_userBaseController.overviewData.todayIncome ?? 0}",
                           textTypeData: DSTextType.largeNumberRed),
                       buildClientItem(
                           titleData: '累计访问量（次）',
-                          numberData:
-                              _userBaseController.overviewData.views.toString(),
+                          numberData: "${_userBaseController.overviewData.views ?? 0}",
                           textTypeData: DSTextType.largeNumberBlue),
                     ],
                   ),
@@ -356,19 +346,21 @@ class SwitchMerchant extends StatelessWidget {
       {required String titleData,
       required String numberData,
       required DSTextType textTypeData}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DSText(
-          data: titleData.trim(),
-          style: const TextStyle(
-              fontSize: 13, height: 18 / 13, color: CustomTheme.black2),
-        ),
-        DSText(
-          data: numberData.trim(),
-          type: textTypeData,
-        )
-      ],
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          DSText(
+            data: titleData.trim(),
+            style: const TextStyle(
+                fontSize: 13, height: 18 / 13, color: CustomTheme.black2),
+          ),
+          DSText(
+            data: numberData.trim(),
+            type: textTypeData,
+          )
+        ],
+      ),
     );
   }
 }
