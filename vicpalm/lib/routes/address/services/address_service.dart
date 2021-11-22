@@ -161,14 +161,30 @@ mixin AddressService {
   ///  获取城市选择器三级列表
   Future<List<DSPickerCascadeDataItem>> getCityChildren() async {
     final List<DSPickerCascadeDataItem> date = <DSPickerCascadeDataItem>[];
+    ApiClientResult<List<City>>? result;
     try {
-      final _result = await ApiClient().getResult<List<City>>(
-          options: Options(receiveTimeout: 10000),
-          path: AddressApi.provinceChildren,
-          query: <String, String>{'pcode': '01'});
-      if (_result.data != null && _result.result) {
+      // 有缓存读缓存
+      final jsonString =
+          MMKVStorage().getString(AddressCacheKeys.cityLevelThirdKey);
+      if (jsonString != null) {
+        result = ApiClientResult<List<City>>.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>,
+        );
+      }
+      //没有缓存读接口
+      if (result == null || result.data!.isEmpty) {
+        result = await ApiClient().getResult<List<City>>(
+            options: Options(receiveTimeout: 10000),
+            path: AddressApi.provinceChildren,
+            query: <String, String>{'pcode': '01'});
+      }
+      //然后存到缓存中
+      MMKVStorage().setString(
+          AddressCacheKeys.cityLevelThirdKey, json.encode(result.toJson()));
+      // 处理数据
+      if (result.data != null && result.result) {
         //  1级目录 省 如果pcodeStr==01则是省
-        for (final list in _result.data!) {
+        for (final list in result.data!) {
           if (list.pcodeStr == "01") {
             date.add(DSPickerCascadeDataItem(
                 name: list.name ?? "", value: list.code ?? ""));
@@ -177,7 +193,7 @@ mixin AddressService {
         //  二级目录  市 如果pcodeStr==省的code则是市
         for (int i = 0; i < date.length; i++) {
           List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
-          for (final list in _result.data!) {
+          for (final list in result.data!) {
             if (list.pcodeStr == date[i].value) {
               temp.add(DSPickerCascadeDataItem(
                   name: list.name ?? "", value: list.code ?? ""));
@@ -193,7 +209,7 @@ mixin AddressService {
           if (date[i].children != null) {
             for (int j = 0; j < date[i].children!.length; j++) {
               List<DSPickerCascadeDataItem> temp = <DSPickerCascadeDataItem>[];
-              for (final list in _result.data!) {
+              for (final list in result.data!) {
                 if (list.pcodeStr == date[i].children![j].value) {
                   temp.add(DSPickerCascadeDataItem(
                       name: list.name ?? "", value: list.code ?? ""));
@@ -208,22 +224,58 @@ mixin AddressService {
         }
       }
     } catch (e) {
-      e.printError();
+      Logger().debug("getCityChildren", error: e);
     }
     return date;
   }
 
-  ///  wzj 2021/9/6 15:47
-  ///  获取城市选择器三级列表
+  // ///  wzj 2021/9/6 15:47
+  // ///  获取城市选择器三级列表
+  // Future<List<City>?> getCity() async {
+  //   try {
+  //     final _result = await ApiClient().getResult<List<City>>(
+  //         options: Options(receiveTimeout: 10000),
+  //         path: AddressApi.provinceChildren,
+  //         query: <String, String>{'pcode': '01'});
+  //     return _result.data;
+  //   } catch (e) {
+  //     e.printError();
+  //   }
+  // }
+
+  /// 获取城市选择器三级列表 带缓存
   Future<List<City>?> getCity() async {
+    ApiClientResult<List<City>>? _result;
     try {
-      final _result = await ApiClient().getResult<List<City>>(
-          options: Options(receiveTimeout: 10000),
-          path: AddressApi.provinceChildren,
-          query: <String, String>{'pcode': '01'});
-      return _result.data;
-    } catch (e) {
-      e.printError();
+      final jsonString = MMKVStorage().getString(AddressCacheKeys.cityCacheKey);
+      if (jsonString != null) {
+        _result = ApiClientResult<List<City>>.fromJson(
+          json.decode(jsonString) as Map<String, dynamic>,
+        );
+      }
+      // 有缓存读缓存   没有缓存读接口 然后存到缓存中
+      if (_result != null && _result.isDataValid && _result.data!.isNotEmpty) {
+        return _result.data!;
+      } else {
+        _result = await ApiClient().getResult<List<City>>(
+            options: Options(receiveTimeout: 10000),
+            path: AddressApi.provinceChildren,
+            query: <String, String>{'pcode': '01'});
+        final temp = _result.toJson();
+        //缓存数据
+        MMKVStorage()
+            .setString(AddressCacheKeys.cityCacheKey, json.encode(temp));
+        if (_result.isDataValid && _result.data!.isNotEmpty) {
+          return _result.data!;
+        }
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getCachedCity',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
+    return _result?.data;
   }
 }

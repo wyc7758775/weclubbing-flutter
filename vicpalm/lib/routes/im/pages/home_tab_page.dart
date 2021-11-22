@@ -55,11 +55,6 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
       appBar: DSNavBar(
         titleText: '消息',
         showLeading: false,
-        // title: Container(
-        //   width: 100,
-        //   height: 40,
-        //   color: Colors.red,
-        // ),
         actions: [
           DSTouchable(
               onPress: () {
@@ -90,7 +85,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         frameRendering: true,
         enableCheckConnect: false,
         header: const IMHomeHeadWidget(),
-        emptyWidget: const IMHomeHeadWidget(),
+        emptyWidget: const SizedBox.shrink(),
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         requestNetworkData: _imController.getConversations,
         itemBuilder: _itemBuilder,

@@ -354,7 +354,7 @@ class _DSLoaderState extends State<DSLoader> {
               onRefresh: widget.canRefreshWhenNotDone ? _refresh : null,
               onLoad: null,
               slivers: [
-                _DSLoaderSliverWidget(child: _widget),
+                DSLoaderSliverFillRemaining(child: _widget),
               ],
             );
           }

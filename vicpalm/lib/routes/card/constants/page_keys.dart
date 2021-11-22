@@ -48,6 +48,9 @@ class CardPageKeys {
   ///名片详情
   static const String cardDetails = '/cardDetails';
 
+  /// 申请名片
+  static const String applyCard = '/applyCard';
+
   /// 商务名片
   static const String business = '/business';
 

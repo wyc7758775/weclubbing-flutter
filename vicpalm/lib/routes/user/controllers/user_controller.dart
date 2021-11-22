@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_ent
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
 import 'package:flutter/widgets.dart';
+import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import '../services/user_service.dart';
 
@@ -41,7 +42,9 @@ class UserController extends GetxController with UserService {
       getUserStatistics();
       getMainStoreRadarData();
       getUserMerchantFunction();
+      return;
     }
+    isMerchantMode = false;
   }
 
   /// 是否免支付
@@ -64,10 +67,14 @@ class UserController extends GetxController with UserService {
 
   /// 环境（购物、经营模式）
   bool get isMerchantMode => _isMerchantMode.value;
-  final _isMerchantMode = false.obs;
+  final _isMerchantMode =
+      false.fromCache(UserCacheKeys.merchantModeCacheKey).obs;
 
   /// 设置是否企业
-  set isMerchantMode(bool value) => _isMerchantMode(value);
+  set isMerchantMode(bool value) {
+    _isMerchantMode(value);
+    value.toCache(UserCacheKeys.merchantModeCacheKey);
+  }
 
   /// 设置是否是企业监听器
   Worker setIsMerchantModeListener(ValueChanged<bool> callback) {
@@ -490,6 +497,7 @@ class UserController extends GetxController with UserService {
 
   /// 退出登录时清除相关数据
   Future<void> clearWhenSignOut() async {
+    isMerchantMode = false;
     deleteCachedUserInfo();
     deleteCachedMerchantInfo();
     // _overviewData(OverviewUserResponseEntity());

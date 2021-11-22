@@ -470,6 +470,7 @@ class _VideoPageState extends State<VideoPage> {
           if (widget.editCallBack != null) {
             widget.editCallBack!();
           }
+          _controller!.pause();
         } else if (index == 1) {
           if (widget.delCallBack != null) {
             widget.delCallBack!();

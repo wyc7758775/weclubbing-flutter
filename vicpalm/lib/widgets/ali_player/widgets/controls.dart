@@ -141,7 +141,8 @@ class _AliPlayerControlsState extends State<AliPlayerControls>
                           : _buildHitArea(),
                     ),
                   ),
-                  _buildBottomBar(backgroundColor, iconColor, barHeight),
+                  if (parent.showControlsBottomBar)
+                    _buildBottomBar(backgroundColor, iconColor, barHeight),
                 ],
               ),
             if (playerController.shouldCheckAllowMobileNetwork)

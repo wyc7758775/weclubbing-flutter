@@ -88,14 +88,14 @@ public class AliyunOssClient extends AliyunOssWrapper {
     conf.setMaxConcurrentRequest(maxConcurrentRequestCount); // 最大并发请求数，默认5个。
     conf.setConnectionTimeout(timeoutIntervalForRequest); // 连接超时，默认15秒。
     conf.setSocketTimeout(timeoutIntervalForResource); // socket超时，默认15秒。
-    client =
+    getInstance().client =
         new OSSClient(applicationContext.getApplicationContext(), endpoint, credentialProvider);
 
     onSuccess(result, AliyunOssMethod.init, true);
   }
 
   public boolean checkInit(String method, Result result) {
-    boolean isInit = client != null;
+    boolean isInit = getInstance().client != null;
     if (!isInit) {
       Map<String, Object> data = new HashMap<>();
       data.put("code", -500);

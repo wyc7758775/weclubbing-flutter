@@ -95,7 +95,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
                       child: AliPlayer(
                         controller: aliPlayerController!,
                         // showControls: false,
-                        isLive: true,
                         deviceOrientationsOnEnterFullScreen: const [
                           DeviceOrientation.landscapeLeft,
                           DeviceOrientation.landscapeRight,
@@ -104,7 +103,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                           DeviceOrientation.portraitUp,
                         ],
                         firstFrameImage: _snapshot,
-                        controls: getStack(),
+                        // controls: getStack(),
                       ),
                     ),
                 ],
@@ -124,7 +123,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -139,7 +137,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 child: showMsg.value ? showGoods("", "", "") : Container(),
               ),
               //  底部
-              Positioned(bottom: 0, left: 0, child: bottom()),
+              Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
           ));
   }
@@ -170,7 +168,11 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ClipRRect(
                     borderRadius: BorderRadius.circular(18),
                     child: Obx(() => controller.chatroomInfo.bgUrl != null
-                        ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                        ? DSImage.network(
+                            controller.chatroomInfo.bgUrl!,
+                            width: 36,
+                            height: 36,
+                          )
                         : Container())),
                 Container(
                   padding: const EdgeInsets.only(left: 8, right: 24),
@@ -382,17 +384,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                                         topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                child: Obx(() => LiveProductsView(
-                                      merchantList: controller.merchantList,
-                                      type: controller.type,
-                                      index: controller.selectMerchant,
-                                      onChangedTab: (int index) {
-                                        controller.selectType = index;
-                                      },
-                                      onChangedMerchant: (int index) {
-                                        controller.selectMerchant = index;
-                                      },
-                                    )),
+                                child: LiveProductsView(),
                               ),
                             ),
                           ),
