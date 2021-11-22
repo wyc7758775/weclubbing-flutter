@@ -276,6 +276,7 @@ class _BusinessPageState extends State<BusinessPage>
             double? minExtent,
             double maxExtent,
             bool overlapsContent,
+            double ratio,
           ) {
             return [buildDsPopoverButtonView(shrinkOffset)];
           },

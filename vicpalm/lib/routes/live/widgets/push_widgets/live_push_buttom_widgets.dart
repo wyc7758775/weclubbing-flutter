@@ -13,6 +13,8 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
+import 'live_push_files_widget.dart';
+
 final List<Map<String, String>> _controlsArr = [
   {'text': '预播管理', 'image': 'assets/images/live/live_icon_prebroadcast.png'},
   {'text': '商品', 'image': 'assets/images/live/live_icon_goods.png'},
@@ -139,7 +141,7 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
   void _onPress(Map<String, String> item, int index) {
     _controlsArr[index] = item;
     switch (index) {
-      // '预管理
+      // 预播管理
       case 0:
         Get.toNamed<dynamic>(LivePageKeys.livePushPrepare);
         break;
@@ -153,7 +155,7 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
               return const LivePushTabBarProductsclass();
             });
         break;
-      // '开直播
+      // 开直播
       case 2:
         if (_startController.pushUrl != '') {
           /// 首先判断是否已经开始推流
@@ -179,13 +181,13 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
           }
         }
         break;
-      // '天室
+      // 聊天室
       case 3:
         break;
-      // '料库
+      // 资料库
       case 4:
+        LivePushFilesWidget.show();
         break;
     }
-    // Navigator.pop(context);
   }
 }

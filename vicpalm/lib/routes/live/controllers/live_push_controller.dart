@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
@@ -146,21 +147,27 @@ class LivePushController extends GetxController
 
   /// 直播间商品标签拦
   final _tabBarList = <Widget>[].obs;
+
   List<Widget> get tabBarList => _tabBarList;
+
   set tabBarList(List<Widget> list) {
     _tabBarList(list);
   }
 
   /// 直播间商品标签页
   final _tabBarViewList = <Widget>[].obs;
+
   List<Widget> get tabBarViewList => _tabBarViewList;
+
   set tabBarViewList(List<Widget> list) {
     _tabBarViewList(list);
   }
 
   /// 标签索引
   final _tabIndex = 0.obs;
+
   int get tabIndex => _tabIndex.value;
+
   set tabIndex(int value) {
     _tabIndex(value);
     goodsListController.silentRefresh();
@@ -168,7 +175,9 @@ class LivePushController extends GetxController
 
   /// 直播间商品列表分类标签数组
   final _tabList = <CompanyGoodsTypeList>[].obs;
+
   List<CompanyGoodsTypeList> get tabList => _tabList;
+
   set tabList(List<CompanyGoodsTypeList> val) {
     _tabList(val);
   }
@@ -407,5 +416,22 @@ class LivePushController extends GetxController
         error: e,
       );
     }
+  }
+
+  /// 获取资料库分页列表
+  Future<DSListRequestNetworkResult<LivePushGetFileListItem>> getFilePagingList(
+      int pageIndex) async {
+    if (_userController.userId == null) {
+      return DSListRequestNetworkResult<LivePushGetFileListItem>(data: []);
+    }
+    final _result = await getLivePushFileList(
+      userId: _userController.userId!,
+      index: pageIndex,
+    );
+
+    return DSListRequestNetworkResult(
+      noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
+      data: _result.data ?? [],
+    );
   }
 }

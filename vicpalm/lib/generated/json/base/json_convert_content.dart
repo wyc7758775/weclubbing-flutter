@@ -213,6 +213,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response
 import 'package:com_weclubbing_vicpalm/generated/json/my_collection_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/goods_vip_counpons_response_entity_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
@@ -1029,6 +1031,8 @@ class JsonConvert<T> {
 				return myCollectionResponseListInfoEventInfoMerchantFromJson(data as MyCollectionResponseListInfoEventInfoMerchant, json) as T;
 			case GoodsVipCounponsResponseEntityEntity:
 				return goodsVipCounponsResponseEntityEntityFromJson(data as GoodsVipCounponsResponseEntityEntity, json) as T;
+			case LivePushGetFileListItem:
+				return livePushGetFileListItemFromJson(data as LivePushGetFileListItem, json) as T;
 			case ShoppingRequest:
 				return shoppingRequestFromJson(data as ShoppingRequest, json) as T;
 			case FerightEntity:
@@ -2180,6 +2184,8 @@ class JsonConvert<T> {
 				return myCollectionResponseListInfoEventInfoMerchantToJson(data as MyCollectionResponseListInfoEventInfoMerchant);
 			case GoodsVipCounponsResponseEntityEntity:
 				return goodsVipCounponsResponseEntityEntityToJson(data as GoodsVipCounponsResponseEntityEntity);
+			case LivePushGetFileListItem:
+				return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
 			case ShoppingRequest:
 				return shoppingRequestToJson(data as ShoppingRequest);
 			case FerightEntity:
@@ -3631,6 +3637,9 @@ class JsonConvert<T> {
 		}
 		if(type == (GoodsVipCounponsResponseEntityEntity).toString()){
 			return GoodsVipCounponsResponseEntityEntity().fromJson(json);
+		}
+		if(type == (LivePushGetFileListItem).toString()){
+			return LivePushGetFileListItem().fromJson(json);
 		}
 		if(type == (ShoppingRequest).toString()){
 			return ShoppingRequest().fromJson(json);
@@ -5356,6 +5365,9 @@ class JsonConvert<T> {
 		}
 		if(<GoodsVipCounponsResponseEntityEntity>[] is M){
 			return data.map<GoodsVipCounponsResponseEntityEntity>((e) => GoodsVipCounponsResponseEntityEntity().fromJson(e)).toList() as M;
+		}
+		if(<LivePushGetFileListItem>[] is M){
+			return data.map<LivePushGetFileListItem>((e) => LivePushGetFileListItem().fromJson(e)).toList() as M;
 		}
 		if(<ShoppingRequest>[] is M){
 			return data.map<ShoppingRequest>((e) => ShoppingRequest().fromJson(e)).toList() as M;

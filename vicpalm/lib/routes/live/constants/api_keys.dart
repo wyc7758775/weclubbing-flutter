@@ -41,4 +41,8 @@ class LiveApiKeys {
 
   /// 获取名片商城
   static const String eventList = "/order/fastevent/inrewardPage";
+
+  /// 获取直播资料库
+  static const String getLivePushFileList =
+      "/remote/biz/user/folder/get/files/by/fileStatus";
 }
