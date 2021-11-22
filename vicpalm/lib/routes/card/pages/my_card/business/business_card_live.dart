@@ -30,8 +30,8 @@ class BusinessCardLive extends StatelessWidget {
         Row(
           children: [
             DSImage.asset('assets/images/user/user_tab_page/icon_position.png',
-                width: Get.context!.wbSize.s24,
-                height: Get.context!.wbSize.s24),
+                width: Get.context!.wbSize.iconSize24,
+                height: Get.context!.wbSize.iconSize24),
             SizedBox(
               width: Get.context!.wbSize.s10,
             ),

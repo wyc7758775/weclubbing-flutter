@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 商务名片详情中 名片卡片封面
 class BusinessCardCover extends StatelessWidget {
@@ -59,6 +60,7 @@ class BusinessCardCover extends StatelessWidget {
     return Stack(
       children: [
         _buildNavMerchantIndex(),
+        _buildCollect(),
         _buildCardBox(),
       ],
     );
@@ -89,6 +91,41 @@ class BusinessCardCover extends StatelessWidget {
         )
       ],
     );
+  }
+
+  Widget _buildCollect() {
+    return Obx(() {
+      if (_cardDetailController.isMind) {
+        return const SizedBox.shrink();
+      }
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Container(
+                width: Get.context!.wbSize.iconSize44,
+                height: Get.context!.wbSize.iconSize44,
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(12),
+                      bottomRight: Radius.circular(12)),
+                  // color: Color(0x11f3f3f3),
+                  color: Color(0x91535E6E),
+                ),
+                child: Center(
+                  child: DSIcon(
+                      size: Get.context!.wbSize.iconSize24,
+                      icon: DSIcons.musicO,
+                      color: Colors.white),
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
+    });
   }
 
   Widget _buildCardBox() {
@@ -138,13 +175,15 @@ class BusinessCardCover extends StatelessWidget {
           Text(cardDetail?.name ?? '数据异常',
               style: TextStyle(
                   fontSize: 20, fontWeight: FontWeight.w700, color: mainColor)),
-          Text(
-            '电话：${cardDetail?.phone ?? '*********'}',
-            style: TextStyle(
-                fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+          Obx(
+            () => Text(
+              '电话：${_businessCardController.cardPhone}',
+              style: TextStyle(
+                  fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+            ),
           ),
           Text(
-            '微信：${cardDetail?.wx ?? '*********'}',
+            '微信：${_businessCardController.cardWx}',
             style: TextStyle(
                 fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
           ),
@@ -180,8 +219,8 @@ class BusinessCardCover extends StatelessWidget {
           ),
           Row(
             children: [
-              const SizedBox(
-                width: 12,
+              SizedBox(
+                width: Get.context!.wbSize.s12,
               ),
               Text(
                 '公司：${cardDetail?.company ?? '数据异常'}',
@@ -191,6 +230,13 @@ class BusinessCardCover extends StatelessWidget {
                   color: mainColor,
                 ),
               ),
+              SizedBox(
+                width: Get.context!.wbSize.s8,
+              ),
+              Obx(
+                () => DSImage.asset(_businessCardController.logo,
+                    width: Get.context!.wbSize.iconSize48),
+              )
             ],
           ),
           _buildAddress(),
@@ -239,7 +285,7 @@ class BusinessCardCover extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         color: buttonBgColor,
                         border: Border.all(
-                            color: Colors.white,
+                            color: buttonFontColor,
                             width: 1,
                             style: BorderStyle.solid)),
                     child: Center(

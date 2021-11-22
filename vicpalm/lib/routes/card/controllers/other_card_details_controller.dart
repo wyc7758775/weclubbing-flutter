@@ -1,9 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -12,21 +12,11 @@ class OtherCardDetailsController extends GetxController with CardService {
   /// 初始化
   OtherCardDetailsController();
 
-  // final _shoppingPanelController = Get.find<ShoppingPanelController>();
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   /// 路由参数
   final info = (Get.arguments as Map<String, dynamic>).obs;
-
-  // /// 其他名片详情
-  // final _otherCardDetails = CardDetailsResponseEntity().obs;
-  //
-  // /// 外界获取其他名片详情
-  // CardDetailsResponseEntity get otherCardDetails => _otherCardDetails.value;
-  //
-  // /// 外界设置其他名片详情
-  // set otherCardDetails(CardDetailsResponseEntity value) {
-  //   _otherCardDetails(value);
-  // }
 
   /// 名片详情
   final _cardDetails = CardInfoResponseData().obs;
@@ -61,6 +51,28 @@ class OtherCardDetailsController extends GetxController with CardService {
     _isShowMyCard(value);
   }
 
+  /// 是否是自己的名片
+  final _isMind = false.obs;
+
+  ///
+  bool get isMind => _isMind.value;
+
+  ///
+  set isMind(bool value) {
+    _isMind(value);
+  }
+
+  /// 自己是否是该名片的老大
+  final _isMindStore = false.obs;
+
+  ///
+  bool get isMindStore => _isMindStore.value;
+
+  ///
+  set isMindStore(bool value) {
+    _isMindStore(value);
+  }
+
   /// 是否显示商品item
   final _isShowMerchandiseItem = true.obs;
 
@@ -76,53 +88,28 @@ class OtherCardDetailsController extends GetxController with CardService {
   @override
   void onInit() {
     super.onInit();
-    init();
   }
 
-  /// 初始化控制器
-  Future<void> init() async {
-    // getCardDetails();
+  /// 初始化数据
+  void initDate() {
+    getStatusByIsMind();
+    getStatusByIsMindStore();
   }
 
-  /// 获取名片详情
-  Future<CardInfoResponseData?> getCardDetails() async {
-    if (info["params"].id == null) {
-      return null;
-    }
+  /// 初始化接口数据
+  void initService() {}
 
-    getCardInfo(
-      id: info["params"].id.toString(),
-    ).then((value) {
-      if (value != null) {
-        _cardDetails(value);
-        return value;
-      }
-    });
+  /// 获取是否是自己的名片
+  void getStatusByIsMind() {
+    bool tempIsMind = _userController.userId == _cardDetails.value.userId;
+    _isMind(tempIsMind);
+  }
 
-    // try {
-    //   final result = await getOtherCardInfo(id: info["params"].id.toString());
-    //
-    //   if (info["params"].merchantCode != null) {
-    //     /// 临时注释
-    //     // await Get.find<ShoppingPanelController>().getCardMallGoodsLists(
-    //     //   storeCode: info["params"].merchantCode.toString(),
-    //     // );
-    //     Get.put(ShoppingPanelController()).getCardMallGoodsLists(
-    //       storeCode: info["params"].merchantCode.toString(),
-    //     );
-    //   }
-    //
-    //   if (result != null) {
-    //     _otherCardDetails(result);
-    //     return result;
-    //   }
-    // } catch (error, stackTrace) {
-    //   Logger().debug(
-    //     'getCardDetails',
-    //     error: error,
-    //     stackTrace: stackTrace,
-    //   );
-    // }
+  /// 获取是否是自己企业的名片
+  void getStatusByIsMindStore() {
+    bool tempIsMind = _cardDetails.value.merchantCode ==
+        (_userController.userInfo.merchantCode ?? '');
+    _isMindStore(tempIsMind);
   }
 
   /// 获取前十名浏览人数
