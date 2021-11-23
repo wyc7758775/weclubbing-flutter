@@ -1,0 +1,83 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:buffer/buffer.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+
+///
+mixin WBSocketUtilMixin {
+  /// 地址
+  final socketConnectUrl =
+      'test.vicpalm.com'; // kReleaseMode ? 'lpush.vicpalm.com'
+  /// 端口
+  final socketConnectPort = 9090;
+
+  /// 心跳代码
+  final pingCode = 1;
+
+  /// 推送代码
+  final pushCode = 2;
+
+  /// 注册代码
+  final registerCode = 3;
+
+  /// 心跳数据
+  List<int> get pingBytes =>
+      packageData(pingCode) ?? Uint8List.fromList([0, 4, 0, 0, 0, pingCode]);
+
+  /// 是否心跳
+  bool isPing(List<int> bytes) {
+    return bytes.length > 5 && bytes[5] == pingCode;
+  }
+
+  /// 是否推送
+  bool isPush(List<int> bytes) {
+    return bytes.length > 5 && bytes[5] == pushCode;
+  }
+
+  /// 是否注册
+  bool isRegister(List<int> bytes) {
+    return bytes.length > 5 && bytes[5] == registerCode;
+  }
+
+  /// 解析数据
+  Map<String, dynamic>? parseData(List<int> data) {
+    final _reader = ByteDataReader();
+    int _len = 0;
+    try {
+      _reader.add(data);
+      _len = _reader.readUint16() - 4;
+      _reader.readInt32();
+      final _bytes = _reader.read(_len);
+      if (_bytes.isNotEmpty) {
+        return json.decode(String.fromCharCodes(_bytes))
+            as Map<String, dynamic>?;
+      }
+    } catch (error, stackTrace) {
+      Logger().error(
+        'socket parse data error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 打包数据
+  List<int>? packageData(int code, {Map<String, dynamic>? data}) {
+    final _writer = ByteDataWriter();
+    try {
+      final _json = json.encode(data);
+      final _len = _json.length + 4;
+      _writer.writeUint16(_len, Endian.big);
+      _writer.writeInt32(code, Endian.big);
+      _writer.write(utf8.encode(_json));
+      return _writer.toBytes();
+    } catch (error, stackTrace) {
+      Logger().error(
+        'socket package data error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+}

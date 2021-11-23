@@ -104,23 +104,31 @@ class BusinessCardCover extends StatelessWidget {
           Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Container(
-                width: Get.context!.wbSize.iconSize44,
-                height: Get.context!.wbSize.iconSize44,
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      bottomRight: Radius.circular(12)),
-                  // color: Color(0x11f3f3f3),
-                  color: Color(0x91535E6E),
+              DSTouchable(
+                onPress: _cardDetailController.handleFollow,
+                child: Container(
+                  width: Get.context!.wbSize.iconSize44,
+                  height: Get.context!.wbSize.iconSize44,
+                  decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        bottomRight: Radius.circular(12)),
+                    // color: Color(0x11f3f3f3),
+                    color: Color(0x91535E6E),
+                  ),
+                  child: Center(
+                    child: _cardDetailController.isFollow
+                        ? DSIcon(
+                            size: Get.context!.wbSize.iconSize24,
+                            icon: DSIcons.musicO,
+                            color: Colors.white)
+                        : DSIcon(
+                            size: Get.context!.wbSize.iconSize24,
+                            icon: DSIcons.cartCircleO,
+                            color: Colors.white),
+                  ),
                 ),
-                child: Center(
-                  child: DSIcon(
-                      size: Get.context!.wbSize.iconSize24,
-                      icon: DSIcons.musicO,
-                      color: Colors.white),
-                ),
-              ),
+              )
             ],
           ),
         ],

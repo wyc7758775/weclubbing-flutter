@@ -53,16 +53,13 @@ class BusinessCardController extends GetxController {
     iniData();
   }
 
-  /// 初始化控制器
-  Future<void> init() async {}
-
   /// 初始化数据
   void iniData() {
     CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
-    String tempPhone = '**********', tempWx = '*********';
+    String tempPhone = '*******', tempWx = '******';
     if (isLookEachOther()) {
-      tempPhone = cardDetail.phone ?? '';
-      tempWx = cardDetail.wx ?? '';
+      tempPhone = cardDetail.phone ?? '******';
+      tempWx = cardDetail.wx ?? '******';
     }
     _cardPhone(tempPhone);
     _cardWx(tempWx);
@@ -87,12 +84,17 @@ class BusinessCardController extends GetxController {
     });
   }
 
-  ///
-  bool isLookEachOther(
-      {bool isMind = false, bool isMindStore = false, int lookEachOther = 0}) {
-    bool isShow = _cardDetailController.isMindStore ||
-        (!_cardDetailController.isMind &&
-            (_cardDetailController.cardDetails.lookEachOther != 0));
+  /// 是否有查看联系方式的权限
+  /// todo: 通过控制器来获取值不踏实
+  bool isLookEachOther() {
+    bool isShow = true;
+    if (!_cardDetailController.isMind) {
+      isShow = _cardDetailController.cardDetails.lookEachOther == 1;
+    }
+
+    if (_cardDetailController.isMindStore) {
+      isShow = true;
+    }
 
     return isShow;
   }
