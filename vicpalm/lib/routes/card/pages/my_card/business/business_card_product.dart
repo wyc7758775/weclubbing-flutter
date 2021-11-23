@@ -28,22 +28,25 @@ class BusinessCardProduct extends StatelessWidget {
 
   ///
   Widget _buildBody(BuildContext context) {
-    return DSList<GetCardMallGoodsListResponseDataList>.waterfallFlow(
-      primary: true,
-      refreshable: false,
-      // header: _header(),
-      padding: EdgeInsets.symmetric(
-        horizontal: Get.context!.wbSize.s12,
-        vertical: Get.context!.wbSize.s12,
+    return Container(
+      color: Colors.white,
+      child: DSList<GetCardMallGoodsListResponseDataList>.waterfallFlow(
+        primary: true,
+        refreshable: false,
+        // header: _header(),
+        padding: EdgeInsets.symmetric(
+          horizontal: Get.context!.wbSize.s12,
+          vertical: Get.context!.wbSize.s12,
+        ),
+        requestNetworkData: (int index) async =>
+            _cardDetailController.getProduct(index),
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 10,
+        firstRefresh: true,
+        frameRenderingPlaceholderBuilder: _placeholderBuilder,
+        itemBuilder: _itemBuilder,
       ),
-      requestNetworkData: (int index) async =>
-          _cardDetailController.getProduct(index),
-      waterfallFlowCrossAxisCount: 2,
-      waterfallFlowMainAxisSpacing: 10,
-      waterfallFlowCrossAxisSpacing: 10,
-      firstRefresh: true,
-      frameRenderingPlaceholderBuilder: _placeholderBuilder,
-      itemBuilder: _itemBuilder,
     );
   }
 
