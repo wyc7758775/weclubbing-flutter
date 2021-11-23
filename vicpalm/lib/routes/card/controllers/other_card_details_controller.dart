@@ -97,6 +97,39 @@ class OtherCardDetailsController extends GetxController
     _isFollow(value);
   }
 
+  /// 商品列表自定义名称
+  final _productName = '商品列表'.obs;
+
+  ///
+  String get productName => _productName.value;
+
+  ///
+  set productName(String value) {
+    _productName(value);
+  }
+
+  /// 动态列表菜单名称
+  final _newName = '动态列表'.obs;
+
+  ///
+  String get newName => _newName.value;
+
+  ///
+  set newName(String value) {
+    _newName(value);
+  }
+
+  /// 0 商品列表在左， 1 动态在左
+  final _menuSort = '0'.obs;
+
+  ///
+  String get menuSort => _menuSort.value;
+
+  ///
+  set menuSort(String value) {
+    _menuSort(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -112,6 +145,8 @@ class OtherCardDetailsController extends GetxController
   /// 初始化接口数据
   void initService() {
     getStatusInCheckFollow();
+    getMenuSortApi();
+    getMenuNames();
   }
 
   /// 获取当前收藏的状态
@@ -132,6 +167,21 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
+  ///
+  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
+      getProduct(int index) async {
+    List<GetCardMallGoodsListResponseDataList>? result;
+    try {
+      result = await getPrivateProducts(
+          pageIndex: index, storeCode: _cardDetails.value.merchantCode ?? '');
+    } catch (error) {
+      Logger().debug('getProduct', error: error);
+    }
+
+    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
+        data: result, noMore: result == null || result.isEmpty);
+  }
+
   /// 收藏
   Future<void> addFollow() async {
     final String clerkId = _cardDetails.value.clerkId ?? '';
@@ -142,6 +192,39 @@ class OtherCardDetailsController extends GetxController
     if (_addResult) {
       _isFollow(true);
       DSToast.show(text: '收藏成功！');
+    }
+  }
+
+  /// 获取菜单自定义名称
+  Future<void> getMenuNames() async {
+    try {
+      final _resultProductName = await getMenuName(
+          merchantCode: _cardDetails.value.merchantCode ?? '',
+          type: 'clerkProductName',
+          code: 'clerk.product.name');
+
+      _productName(_resultProductName?.value ?? '商品列表');
+      final _resultNewsName = await getMenuName(
+          merchantCode: _cardDetails.value.merchantCode ?? '',
+          type: 'clerkNewsName',
+          code: 'clerk.news.name');
+
+      _newName(_resultNewsName?.value ?? '动态列表');
+    } catch (error) {
+      Logger().debug('getMenuName', error: error);
+    }
+  }
+
+  /// 获取菜单的顺序
+  Future<void> getMenuSortApi() async {
+    try {
+      final _resultProductName = await getMenuName(
+          merchantCode: _cardDetails.value.merchantCode ?? '',
+          type: 'clerkNewsName',
+          code: 'clerk.news.name');
+      _menuSort(_resultProductName?.value ?? '0');
+    } catch (error) {
+      Logger().debug('getMenuSortApi', error: error);
     }
   }
 
@@ -202,42 +285,5 @@ class OtherCardDetailsController extends GetxController
         return value;
       }
     });
-  }
-
-  /// 获取名片商城商品
-  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
-      getCardMallGoodsLists(int index) async {
-    CardInfoResponseData itemData = CardInfoResponseData();
-    if (info["params"] != null) {
-      itemData = info["params"] as CardInfoResponseData;
-    }
-
-    if (itemData.merchantCode == null) {
-      DSToast.show(text: '商品id为空!');
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        success: false,
-      );
-    }
-
-    try {
-      final result = await getCardMallGoodsList(
-        storeCode: itemData.merchantCode!,
-        index: index,
-      );
-
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        data: result!.xList,
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardMallGoodsLists',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-      noMore: true,
-    );
   }
 }

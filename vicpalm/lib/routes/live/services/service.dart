@@ -7,7 +7,9 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
@@ -75,14 +77,14 @@ mixin LiveService {
 
   /// 主播端预播管理
   /// index当前页 limit页条数 chatroomId 聊天室ID
-  Future<Map<String, dynamic>?> getRecordingPrecast(
+  Future<LivePushPreparesEntity?> getRecordingPrecast(
     int index,
     int limit,
     String chatroomId,
   ) async {
     // final List<LivePushPrepareEntity> groupList = [];
     try {
-      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+      final _result = await ApiClient().getResult<LivePushPreparesEntity>(
           path: LiveApiKeys.getRecordingPrecast,
           query: <String, dynamic>{
             'index': index,
@@ -222,5 +224,39 @@ mixin LiveService {
       Logger().debug('getEventTypeList', error: e);
     }
     return const ApiClientResult<List<LivePushGetFileListItem>>();
+  }
+
+  /// 获取直播间录播视频
+  ///
+  /// 参数：
+  /// * [chatroomId] 类型: [String], 必填 房间id
+  /// * [index] 类型: [int], 分页
+  /// * [limit] 类型: [int], 分页
+  ///
+  Future<LivePushVideoManageEntity?> getgetVideoManage(
+    int index,
+    int limit,
+    String chatroomId,
+  ) async {
+    try {
+      final _result = await ApiClient().getResult<LivePushVideoManageEntity>(
+          path: LiveApiKeys.getRecordingHistory,
+          query: <String, dynamic>{
+            'index': index,
+            'limit': limit,
+            'chatroomId': chatroomId,
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingPrecast,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
   }
 }

@@ -2,7 +2,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -61,10 +60,6 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
         ],
       ),
     );
-  }
-
-  Widget _placeholderBuilder(LivePushPrepareEntity item, int index) {
-    return const SizedBox.shrink();
   }
 
   Widget _itemBuilder(LivePushProductsList item, int index) {

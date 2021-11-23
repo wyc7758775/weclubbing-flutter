@@ -290,11 +290,22 @@ class _BusinessPageState extends State<BusinessPage>
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
           // height: 250,
-          child: DSImage.network(
-            _cardDetailController.cardDetails.bgskinUrl ?? '',
-            height: 250,
-            fit: BoxFit.cover,
-          ),
+          child: _cardDetailController.cardDetails.bgskinUrl == null
+              ? Container(
+                  width: MediaQuery.of(context).size.width,
+                  height: 250,
+                  decoration: const BoxDecoration(
+                    // borderRadius: BorderRadius.circular(12),
+                    borderRadius:
+                        BorderRadius.vertical(bottom: Radius.circular(32)),
+                    color: Colors.blue,
+                  ),
+                )
+              : DSImage.network(
+                  _cardDetailController.cardDetails.bgskinUrl ?? '',
+                  height: 250,
+                  fit: BoxFit.cover,
+                ),
         ));
   }
 
@@ -305,42 +316,53 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildTabBar() {
-    return Container(
+    return Obx(() => Container(
         // margin: const EdgeInsets.only(bottom: 12),
         color: Colors.white,
         child: DSTabBar(
-          controller: _tabController,
-          labelPadding: EdgeInsets.zero,
-          indicator: DSTabBarBoxIndicator(
-            margin: const EdgeInsets.only(bottom: 4),
-            borderSide: const BorderSide(width: 5.0),
-            size: 25,
-            boxShadow: [
-              BoxShadow(
-                color: DSColors.color_7EA4FC.withOpacity(0.6),
-                offset: const Offset(0, 2),
-                blurRadius: 4,
-              ),
-            ],
-            gradient: LinearGradient(
-              colors: [
-                DSColors.color_5ABDFF,
-                DSColors.color_5ABDFF.withOpacity(0.4),
+            controller: _tabController,
+            labelPadding: EdgeInsets.zero,
+            indicator: DSTabBarBoxIndicator(
+              margin: const EdgeInsets.only(bottom: 4),
+              borderSide: const BorderSide(width: 5.0),
+              size: 25,
+              boxShadow: [
+                BoxShadow(
+                  color: DSColors.color_7EA4FC.withOpacity(0.6),
+                  offset: const Offset(0, 2),
+                  blurRadius: 4,
+                ),
               ],
+              gradient: LinearGradient(
+                colors: [
+                  DSColors.color_5ABDFF,
+                  DSColors.color_5ABDFF.withOpacity(0.4),
+                ],
+              ),
             ),
-          ),
-          tabs: const [
-            DSTabBarTab(text: '商品列表'),
-            DSTabBarTab(text: '企业动态'),
-          ],
-        ));
+            tabs: _cardDetailController.menuSort == '0'
+                ? [
+                    DSTabBarTab(text: _cardDetailController.productName),
+                    DSTabBarTab(text: _cardDetailController.newName),
+                  ]
+                : [
+                    DSTabBarTab(text: _cardDetailController.newName),
+                    DSTabBarTab(text: _cardDetailController.productName),
+                  ])));
   }
 
   Widget _buildBody(BuildContext context) {
-    return DSTabBarView(controller: _tabController, children: const [
-      BusinessCardProduct(),
-      BusinessCardNews(),
-    ]);
+    return Obx(() => DSTabBarView(
+        controller: _tabController,
+        children: _cardDetailController.menuSort == '0'
+            ? [
+                BusinessCardProduct(),
+                const BusinessCardNews(),
+              ]
+            : [
+                const BusinessCardNews(),
+                BusinessCardProduct(),
+              ]));
   }
 
   @override

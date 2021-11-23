@@ -60,4 +60,10 @@ class MyCardApi {
   /// 删除名片收藏状态
   static String deleteFollowStatus =
       '/remote/biz/clerkusermerchantrel/deleteByClerkIds';
+
+  /// 获取菜单的自定义名称
+  static String getMenuName = '/remote/biz/merchant/config/value/get';
+
+  /// 获取菜单的前后顺序
+  static String getMenuSort = '/remote/biz/merchant/config/value/list';
 }

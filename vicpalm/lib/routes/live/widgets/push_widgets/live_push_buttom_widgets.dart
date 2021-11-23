@@ -159,28 +159,19 @@ class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
         break;
       // 开直播
       case 2:
-        // if (_startController.chatroomData.timePack == -1) {
-        //   _startLive(item, index);
-        // } else {
-        //   DSDialog.show(
-        //     titleText: '直播时长通知',
-        //     messageText:
-        //         "当前您的直播时长总计${_startController.liveTotaTimeStr}已使用时长${_startController.liveUseTimeStr},剩余时长${_startController.liveRemaiTimeStr}",
-        //     confirmText: '继续开播',
-        //     onConfirm: () {
-        //       _startLive(item, index);
-        //     },
-        //   );
-        // }
-        DSDialog.show(
-          titleText: '直播时长通知',
-          messageText:
-              "当前您的直播时长总计${_startController.liveTotaTimeStr}已使用时长${_startController.liveUseTimeStr},剩余时长${_startController.liveRemaiTimeStr}",
-          confirmText: '继续开播',
-          onConfirm: () {
-            _startLive(item, index);
-          },
-        );
+        if (_startController.chatroomData.timePack == -1) {
+          _startLive(item, index);
+        } else {
+          DSDialog.show(
+            titleText: '直播时长通知',
+            messageText:
+                "当前您的直播时长总计${_startController.liveTotaTimeStr}已使用时长${_startController.liveUseTimeStr},剩余时长${_startController.liveRemaiTimeStr}",
+            confirmText: '继续开播',
+            onConfirm: () {
+              _startLive(item, index);
+            },
+          );
+        }
         break;
       // 聊天室
       case 3:
