@@ -47,6 +47,7 @@ class BusinessCardCover extends StatelessWidget {
               image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
               fit: BoxFit.cover,
             ),
+            color: Colors.blue,
           ),
           child: Stack(
             children: [_buildCard()],

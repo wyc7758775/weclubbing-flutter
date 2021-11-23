@@ -4,8 +4,11 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 
-import 'dart:io'; // For Platform.isX
+import 'dart:io';
+
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart'; // For Platform.isX
 
 /// 数据层服务
 mixin BusinessCardService {
@@ -129,5 +132,62 @@ mixin BusinessCardService {
       );
     }
     return [];
+  }
+
+  /// 获取名片详情菜单的自定义名称
+  /// @merchantCode: 名片详情商家code
+  /// @type: 'clerknewName' / 'clerkProductName'
+  /// @code: 'clerk.product.name' / 'clerk.news.name'
+  Future<BusinessCardMenuNameEntity?> getMenuName(
+      {required String merchantCode,
+      required String type,
+      required String code}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+        path: MyCardApi.getMenuName,
+        query: <String, String>{
+          'merchantCode': merchantCode,
+          'type': type,
+          'code': code
+        },
+      );
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取菜单的先后顺序
+  /// @type: 'merchantIndexCard'
+  /// @code: 'merchant.index.card'
+  Future<BusinessCardMenuNameEntity?> getMenuSort(
+      {required String merchantCode,
+      String type = 'merchantIndexCard',
+      String code = 'merchant.index.card'}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+          path: MyCardApi.getMenuSort,
+          query: <String, String>{
+            'merchantCode': merchantCode,
+            'type': type,
+            'code': code
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
   }
 }

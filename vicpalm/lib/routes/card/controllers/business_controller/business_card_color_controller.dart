@@ -90,7 +90,7 @@ class BusinessCardColorsController extends GetxController {
 
   ///
   Color getButtonFontColor(String type) {
-    return buttonFontColor[type] ?? const Color(0x2F506Fa1);
+    return buttonFontColor[type] ?? const Color(0xFFFFFFFF);
   }
 
   ///

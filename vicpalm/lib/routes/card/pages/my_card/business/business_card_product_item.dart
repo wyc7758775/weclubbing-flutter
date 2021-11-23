@@ -24,7 +24,6 @@ class BusinessCardProductItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          // color: const Color(0xffffffff),
         ),
         width: 158,
         child: Column(
