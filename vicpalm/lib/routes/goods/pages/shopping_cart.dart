@@ -470,12 +470,12 @@ class _ShoppingCartState extends State<ShoppingCart> {
                       children: [
                         Container(
                           padding: const EdgeInsets.fromLTRB(12, 0, 0, 4),
-                          height: 25,
+                          height: 20,
                           child: Text(
                             _shoppingCartController
                                 .cartList[index].items[i].eventName!,
                             style: productStyle,
-                            maxLines: 2,
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -569,7 +569,7 @@ class _ShoppingCartState extends State<ShoppingCart> {
                   // const SizedBox(height: 18),
                 ],
               ),
-              // 预留定金商品显示结束时间 新接口没有该数据
+              const SizedBox(height: 5),
               if (_shoppingCartController
                       .cartList[index].items[i].productTypeCodeName ==
                   '订金')

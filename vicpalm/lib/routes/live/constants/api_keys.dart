@@ -45,4 +45,8 @@ class LiveApiKeys {
   /// 获取直播资料库
   static const String getLivePushFileList =
       "/remote/biz/user/folder/get/files/by/fileStatus";
+
+  ///  获取企业的关注人数
+  static const String getCounts =
+      "/order/biz/usermerchantrel/countByMerchantCode";
 }

@@ -87,26 +87,18 @@ class _LivePlayPageState extends State<LivePlayPage> {
           builder: (BuildContext context, Orientation orientation) {
             return Scaffold(
               resizeToAvoidBottomInset: false,
-              body: Column(
-                children: [
-                  if (aliPlayerController != null)
-                    Container(
-                      color: Colors.black,
-                      child: AliPlayer(
-                        controller: aliPlayerController!,
-                        // showControls: false,
-                        deviceOrientationsOnEnterFullScreen: const [
-                          DeviceOrientation.landscapeLeft,
-                          DeviceOrientation.landscapeRight,
-                        ],
-                        deviceOrientationsAfterFullScreen: const [
-                          DeviceOrientation.portraitUp,
-                        ],
-                        firstFrameImage: _snapshot,
-                        // controls: getStack(),
-                      ),
-                    ),
+              body: AliPlayer(
+                controller: aliPlayerController!,
+                // showControls: false,
+                deviceOrientationsOnEnterFullScreen: const [
+                  DeviceOrientation.landscapeLeft,
+                  DeviceOrientation.landscapeRight,
                 ],
+                deviceOrientationsAfterFullScreen: const [
+                  DeviceOrientation.portraitUp,
+                ],
+                firstFrameImage: _snapshot,
+                controls: getStack(),
               ),
             );
           },
@@ -146,14 +138,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
   Widget head() {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage, parameters: {
-          "code": controller.merchantInfo.merchant!.code.toString(),
-          "name": controller.merchantInfo.merchant!.name.toString(),
-          "type": controller.merchantInfo.merchant!.tagName.toString(),
-          "merchantType":
-              controller.merchantInfo.merchant!.merchantType.toString(),
-          "bgUrl": controller.merchantInfo.merchant!.bgUrls![0].toString(),
-        });
+        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
       },
       child: Row(
         children: [
@@ -199,7 +184,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                     onPress: () {
                       controller.merchantInfo.merchant?.isFavorites == 0
                           ? controller.collect()
-                          : DSToast.show(text: "去直播详情");
+                          : Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
                     },
                     child: Container(
                       width: 48,
