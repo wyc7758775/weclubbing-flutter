@@ -8,8 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_
 
 import 'dart:io';
 
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_delete_entity.dart'; // For Platform.isX
-
 /// 数据层服务
 mixin BusinessCardService {
   /// 查看当前名片的收藏情况

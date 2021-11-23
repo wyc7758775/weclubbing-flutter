@@ -67,10 +67,11 @@ mixin WBSocketUtilMixin {
     final _writer = ByteDataWriter();
     try {
       final _json = json.encode(data);
-      final _len = _json.length + 4;
+      final _jsonBytes = utf8.encode(_json);
+      final _len = _jsonBytes.length + 4;
       _writer.writeUint16(_len, Endian.big);
       _writer.writeInt32(code, Endian.big);
-      _writer.write(utf8.encode(_json));
+      _writer.write(_jsonBytes);
       return _writer.toBytes();
     } catch (error, stackTrace) {
       Logger().error(

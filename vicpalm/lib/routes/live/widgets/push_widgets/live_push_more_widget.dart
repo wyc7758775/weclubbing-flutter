@@ -93,7 +93,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
       switch (index) {
         // 预播管理
         case 0:
-          Get.toNamed<dynamic>(LivePageKeys.livePushPrepare);
+          Get.toNamed<dynamic>(LivePageKeys.LiveVideoManagePage);
           break;
         // 美颜
         case 1:

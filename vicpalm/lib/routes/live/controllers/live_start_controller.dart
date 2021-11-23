@@ -1,7 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
+import 'package:weclubbing_design/widgets/tabs/tabs.dart';
 
 /// 控制器
 class LiveStartController extends GetxController with LiveService {
@@ -67,6 +73,31 @@ class LiveStartController extends GetxController with LiveService {
     _liveRemaiTimeStr(value);
   }
 
+  /// 直播间商品列表分类标签数组
+  final _tabList = <CompanyGoodsTypeList>[].obs;
+  List<CompanyGoodsTypeList> get tabList => _tabList;
+  set tabList(List<CompanyGoodsTypeList> val) {
+    _tabList(val);
+  }
+
+  /// 页码
+  final goodsListController = DSListController<LivePushProductsList>();
+
+  /// 直播间商品标签拦
+  final _tabBarList = <Widget>[].obs;
+  List<Widget> get tabBarList => _tabBarList;
+  set tabBarList(List<Widget> list) {
+    // goodsListController.silentRefresh();
+    _tabBarList(list);
+  }
+
+  /// 直播间商品标签页
+  final _tabBarViewList = <Widget>[].obs;
+  List<Widget> get tabBarViewList => _tabBarViewList;
+  set tabBarViewList(List<Widget> list) {
+    _tabBarViewList(list);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -75,8 +106,9 @@ class LiveStartController extends GetxController with LiveService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    print(_userController.userInfo.headimg);
+  Future<void> init() async {}
+
+  Future<void> loadData() async {
     if (_userController.userInfo.name != null &&
         _userController.userInfo.code != null) {
       /// 创建直播间
@@ -86,6 +118,9 @@ class LiveStartController extends GetxController with LiveService {
           5000,
           _userController.userInfo.merchantCode.toString());
       _chatroomData(roomData);
+
+      /// 获取直播间商品列表分类
+      requestCompanyGoodsTypeList();
 
       if (roomData != null) {
         /// 直播间昵称
@@ -118,6 +153,7 @@ class LiveStartController extends GetxController with LiveService {
     }
   }
 
+  /// 创建直播间
   Future<PostCreateChatroomEntity?> getCreateChatroom(
     String name,
     String description,
@@ -127,16 +163,17 @@ class LiveStartController extends GetxController with LiveService {
     return postRequestCreateChatroom(name, description, maxusers, merchantCode);
   }
 
+  /// 修改直播间头像昵称
   void requestUpdateChatroomInfo() {
     String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
-    final str = postUpdateChatroomInfo(
+    postUpdateChatroomInfo(
       liveText,
       liveBgUrl,
       chatroomData.id.toString(),
     );
-    print(str);
   }
 
+  /// 计算直播间剩余直播时长
   void remainingTime(int timePack, int liveDuration) async {
     String remaining = '';
 
@@ -174,6 +211,28 @@ class LiveStartController extends GetxController with LiveService {
       _liveRemaiTimeStr(remaining);
     } else if (chatroomData.timePack != -1 && (timePack - liveDuration) <= 0) {
       // 用完了
+    }
+  }
+
+  /// 获取直播间分类标签数组
+  void requestCompanyGoodsTypeList() async {
+    CompanyGoodsType? companyGoodsType = await getCompanyGoodsTypeList(
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    if (companyGoodsType != null) {
+      final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+      int count = 0;
+      for (var temp in companyGoodsType.typeList) {
+        count += temp.count ?? 0;
+      }
+      all.name = "全部商品";
+      all.count = count;
+      companyGoodsType.typeList.insert(0, all);
+      _tabList(companyGoodsType.typeList);
+      for (var i = 0; i < companyGoodsType.typeList.length; i++) {
+        _tabBarList.add(DSTabBarTab(text: companyGoodsType.typeList[i].name));
+        _tabBarViewList.add(
+            LivePushProductsPage(typeCode: companyGoodsType.typeList[i].code));
+      }
     }
   }
 }

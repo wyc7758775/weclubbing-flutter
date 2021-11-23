@@ -1,11 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
-import 'package:weclubbing_design/widgets/grid/grid.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 ///
 class LivePushHeadWidgets extends StatefulWidget {
@@ -19,6 +20,12 @@ class LivePushHeadWidgets extends StatefulWidget {
 }
 
 class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
+  /// 开始控制器
+  final _startController = Get.find<LiveStartController>();
+
+  /// 推流控制器
+  final _pushController = Get.find<LivePushController>();
+
   ///
   @override
   Widget build(BuildContext context) {
@@ -59,14 +66,15 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       clipBehavior: Clip.hardEdge,
-                      child: DSImage.network('', width: 32, height: 32),
+                      child: DSImage.asset(_startController.liveImage,
+                          width: 32, height: 32),
                     ),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            '企业的名字啊',
+                            _startController.liveText,
                             maxLines: 1,
                             style: CustomTheme.title4
                                 .copyWith(color: Colors.white),

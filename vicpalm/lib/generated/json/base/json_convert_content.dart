@@ -183,10 +183,12 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dar
 import 'package:com_weclubbing_vicpalm/generated/json/live_detail_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/live_push_prepare_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_prepares_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_products_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_video_manage_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_clerk_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
@@ -1098,9 +1100,12 @@ class JsonConvert<T> {
       case LivePushGetFileListItem:
         return livePushGetFileListItemFromJson(
             data as LivePushGetFileListItem, json) as T;
-      case LivePushPrepareEntity:
-        return livePushPrepareEntityFromJson(
-            data as LivePushPrepareEntity, json) as T;
+      case LivePushPreparesEntity:
+        return livePushPreparesEntityFromJson(
+            data as LivePushPreparesEntity, json) as T;
+      case LivePushPreparesList:
+        return livePushPreparesListFromJson(data as LivePushPreparesList, json)
+            as T;
       case LivePushProductsEntity:
         return livePushProductsEntityFromJson(
             data as LivePushProductsEntity, json) as T;
@@ -1116,6 +1121,12 @@ class JsonConvert<T> {
       case LivePushProductsListInRewardEventProduct:
         return livePushProductsListInRewardEventProductFromJson(
             data as LivePushProductsListInRewardEventProduct, json) as T;
+      case LivePushVideoManageEntity:
+        return livePushVideoManageEntityFromJson(
+            data as LivePushVideoManageEntity, json) as T;
+      case LivePushVideoManageList:
+        return livePushVideoManageListFromJson(
+            data as LivePushVideoManageList, json) as T;
       case MerchantClerk:
         return merchantClerkFromJson(data as MerchantClerk, json) as T;
       case MerchantClerkMerchant:
@@ -2757,8 +2768,10 @@ class JsonConvert<T> {
         return liveDetailListToJson(data as LiveDetailList);
       case LivePushGetFileListItem:
         return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
-      case LivePushPrepareEntity:
-        return livePushPrepareEntityToJson(data as LivePushPrepareEntity);
+      case LivePushPreparesEntity:
+        return livePushPreparesEntityToJson(data as LivePushPreparesEntity);
+      case LivePushPreparesList:
+        return livePushPreparesListToJson(data as LivePushPreparesList);
       case LivePushProductsEntity:
         return livePushProductsEntityToJson(data as LivePushProductsEntity);
       case LivePushProductsList:
@@ -2772,6 +2785,11 @@ class JsonConvert<T> {
       case LivePushProductsListInRewardEventProduct:
         return livePushProductsListInRewardEventProductToJson(
             data as LivePushProductsListInRewardEventProduct);
+      case LivePushVideoManageEntity:
+        return livePushVideoManageEntityToJson(
+            data as LivePushVideoManageEntity);
+      case LivePushVideoManageList:
+        return livePushVideoManageListToJson(data as LivePushVideoManageList);
       case MerchantClerk:
         return merchantClerkToJson(data as MerchantClerk);
       case MerchantClerkMerchant:
@@ -4404,8 +4422,11 @@ class JsonConvert<T> {
     if (type == (LivePushGetFileListItem).toString()) {
       return LivePushGetFileListItem().fromJson(json);
     }
-    if (type == (LivePushPrepareEntity).toString()) {
-      return LivePushPrepareEntity().fromJson(json);
+    if (type == (LivePushPreparesEntity).toString()) {
+      return LivePushPreparesEntity().fromJson(json);
+    }
+    if (type == (LivePushPreparesList).toString()) {
+      return LivePushPreparesList().fromJson(json);
     }
     if (type == (LivePushProductsEntity).toString()) {
       return LivePushProductsEntity().fromJson(json);
@@ -4421,6 +4442,12 @@ class JsonConvert<T> {
     }
     if (type == (LivePushProductsListInRewardEventProduct).toString()) {
       return LivePushProductsListInRewardEventProduct().fromJson(json);
+    }
+    if (type == (LivePushVideoManageEntity).toString()) {
+      return LivePushVideoManageEntity().fromJson(json);
+    }
+    if (type == (LivePushVideoManageList).toString()) {
+      return LivePushVideoManageList().fromJson(json);
     }
     if (type == (MerchantClerk).toString()) {
       return MerchantClerk().fromJson(json);
@@ -6883,10 +6910,15 @@ class JsonConvert<T> {
               (e) => LivePushGetFileListItem().fromJson(e))
           .toList() as M;
     }
-    if (<LivePushPrepareEntity>[] is M) {
+    if (<LivePushPreparesEntity>[] is M) {
       return data
-          .map<LivePushPrepareEntity>(
-              (e) => LivePushPrepareEntity().fromJson(e))
+          .map<LivePushPreparesEntity>(
+              (e) => LivePushPreparesEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushPreparesList>[] is M) {
+      return data
+          .map<LivePushPreparesList>((e) => LivePushPreparesList().fromJson(e))
           .toList() as M;
     }
     if (<LivePushProductsEntity>[] is M) {
@@ -6916,6 +6948,18 @@ class JsonConvert<T> {
       return data
           .map<LivePushProductsListInRewardEventProduct>(
               (e) => LivePushProductsListInRewardEventProduct().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushVideoManageEntity>[] is M) {
+      return data
+          .map<LivePushVideoManageEntity>(
+              (e) => LivePushVideoManageEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushVideoManageList>[] is M) {
+      return data
+          .map<LivePushVideoManageList>(
+              (e) => LivePushVideoManageList().fromJson(e))
           .toList() as M;
     }
     if (<MerchantClerk>[] is M) {
