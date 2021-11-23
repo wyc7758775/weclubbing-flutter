@@ -336,9 +336,9 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildBody(BuildContext context) {
-    return DSTabBarView(controller: _tabController, children: const [
+    return DSTabBarView(controller: _tabController, children: [
       BusinessCardProduct(),
-      BusinessCardNews(),
+      const BusinessCardNews(),
     ]);
   }
 

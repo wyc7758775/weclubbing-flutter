@@ -132,6 +132,21 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
+  ///
+  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
+      getProduct(int index) async {
+    List<GetCardMallGoodsListResponseDataList>? result;
+    try {
+      result = await getPrivateProducts(
+          pageIndex: index, storeCode: _cardDetails.value.merchantCode ?? '');
+    } catch (error) {
+      Logger().debug('getProduct', error: error);
+    }
+
+    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
+        data: result, noMore: result == null || result.isEmpty);
+  }
+
   /// 收藏
   Future<void> addFollow() async {
     final String clerkId = _cardDetails.value.clerkId ?? '';
@@ -205,39 +220,4 @@ class OtherCardDetailsController extends GetxController
   }
 
   /// 获取名片商城商品
-  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
-      getCardMallGoodsLists(int index) async {
-    CardInfoResponseData itemData = CardInfoResponseData();
-    if (info["params"] != null) {
-      itemData = info["params"] as CardInfoResponseData;
-    }
-
-    if (itemData.merchantCode == null) {
-      DSToast.show(text: '商品id为空!');
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        success: false,
-      );
-    }
-
-    try {
-      final result = await getCardMallGoodsList(
-        storeCode: itemData.merchantCode!,
-        index: index,
-      );
-
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        data: result!.xList,
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardMallGoodsLists',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-      noMore: true,
-    );
-  }
 }

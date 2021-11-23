@@ -1,14 +1,22 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/icon/icon.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 名片详情 - 商品列表item
 class BusinessCardProductItem extends StatelessWidget {
   ///
-  const BusinessCardProductItem({Key? key}) : super(key: key);
+  const BusinessCardProductItem({Key? key, required this.productItem})
+      : super(key: key);
+
+  ///
+  final GetCardMallGoodsListResponseDataList productItem;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +24,7 @@ class BusinessCardProductItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: const Color(0xffffffff),
+          // color: const Color(0xffffffff),
         ),
         width: 158,
         child: Column(
@@ -44,74 +52,76 @@ class BusinessCardProductItem extends StatelessWidget {
   }
 
   Widget _buildImage() {
-    return Container(
+    final image = Commons.getGoodsImg(productItem.fileJson ?? "").isEmpty
+        ? ""
+        : Commons.getGoodsImg(productItem.fileJson ?? "")[0].toString();
+    return DSImage.network(
+      image,
       width: 158,
       height: 158,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        // color: Color(0x11f3f3f3),
-        color: const Color(0x91535E6E),
-      ),
+      shape: BoxShape.rectangle,
+      borderRadius:
+          BorderRadius.all(Radius.circular(Get.context!.wbSize.radius12)),
     );
   }
 
   Widget _buildProductTitle() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s8),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              '线上商城搭建',
-              style: Get.context!.t14.fw500,
-            ),
-          )
-        ],
-      ),
+    final productTitle = productItem.title ?? '数据异常';
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            productTitle,
+            style: Get.context!.t14.fw500,
+          ),
+        )
+      ],
     );
   }
 
   Widget _buildTag() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s8),
-      child: const TagTypeGoods(
-        typeCode: 'virtual',
-        addressType: 'merchant',
-      ),
+    return TagTypeGoods(
+      typeCode: productItem.typeCode ?? 'virtual',
+      addressType: productItem.addressType ?? 'merchant',
     );
   }
 
+  /// todo: 这里的hot字段没看到咧
   Widget _buildPrice(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: context.wbSize.s8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text.rich(TextSpan(children: [
-            TextSpan(
-                text: '¥',
-                style: context.adaptTextStyle(8).color_ff3b30(context)),
-            TextSpan(
-                text: '78.00',
-                style: context.adaptTextStyle(14).color_ff3b30(context)),
-          ])),
-          Row(
-            children: [
-              DSIcon(
-                  size: context.wbSize.iconSize12,
-                  icon: DSIcons.fireO,
-                  color: Colors.black54),
-              SizedBox(
-                width: context.wbSize.s2,
-              ),
-              Text(
-                '0',
-                style: context.adaptTextStyle(12).color_grey2(context),
-              )
-            ],
-          ),
-        ],
-      ),
+    String priceInString = productItem.minPrice.toString();
+    if (productItem.minPrice != productItem.maxPrice) {
+      priceInString =
+          '${productItem.minPrice.toString()} - ${productItem.maxPrice.toString()}';
+    }
+    String finalPrice = Util.getPriceInFen2yuan(priceInString);
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text.rich(TextSpan(children: [
+          TextSpan(
+              text: '¥',
+              style: context.adaptTextStyle(8).color_ff3b30(context)),
+          TextSpan(
+              text: finalPrice,
+              style: context.adaptTextStyle(14).color_ff3b30(context)),
+        ])),
+        Row(
+          children: [
+            DSIcon(
+                size: context.wbSize.iconSize12,
+                icon: DSIcons.fireO,
+                color: Colors.black54),
+            SizedBox(
+              width: context.wbSize.s2,
+            ),
+            Text(
+              '0',
+              style: context.adaptTextStyle(12).color_grey2(context),
+            )
+          ],
+        ),
+      ],
     );
   }
 }

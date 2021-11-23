@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+
+import 'dart:io'; // For Platform.isX
 
 /// 数据层服务
 mixin BusinessCardService {
@@ -75,5 +78,56 @@ mixin BusinessCardService {
       Logger().debug(e);
     }
     return false;
+  }
+
+  /// 获取名片商城
+  /// @storeCode: 名片详情对应的企业的code
+  /// @sortType: 在这里固定'customize' 寓意不明
+  /// @sortOrder: 排序，default = 'asc'
+  /// @categoryCode: 商品种类Code
+  /// @excludedProductTypeCodes: 要屏蔽的商品类型，和hidden一起使用
+  /// @hidden: 是否隐藏你要隐藏的商品，和excludedProductTypeCodes一起使用
+  Future<List<GetCardMallGoodsListResponseDataList>>
+      // params.excludedProductTypeCodes = JSON.stringify(['virtual'])
+      // params.hidden = 1
+      getPrivateProducts(
+          {required int pageIndex,
+          required String storeCode,
+          String sortType = 'customize',
+          String sortOrder = 'asc',
+          String? categoryCode}) async {
+    try {
+      int? hidden;
+      String? excludedProductTypeCodes;
+      // 并非不用，只是还要获取一个地方的判断才行
+      if (Platform.isIOS && false) {
+        hidden = 1;
+        excludedProductTypeCodes = json.encode(['virtual']);
+      }
+      final result =
+          await ApiClient().getResult<GetCardMallGoodsListResponseData>(
+        path: MyCardApi.getFasteventInrewardPage,
+        query: <String, dynamic>{
+          'pageIndex': pageIndex,
+          'pageLimit': 20,
+          'storeCode': storeCode,
+          'sortOrder ': 'asc',
+          'categoryCode': categoryCode,
+          'hidden': hidden,
+          'excludedProductTypeCodes': excludedProductTypeCodes
+        },
+      );
+      if (result.data != null &&
+          result.data!.xList != null &&
+          result.data!.xList!.isNotEmpty) {
+        return result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+    return [];
   }
 }
