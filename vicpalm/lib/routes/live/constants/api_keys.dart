@@ -48,4 +48,8 @@ class LiveApiKeys {
 
   /// 主播端录播视频管理
   static const String getRecordingHistory = "/im/recording/history/page";
+
+  ///  获取企业的关注人数
+  static const String getCounts =
+      "/order/biz/usermerchantrel/countByMerchantCode";
 }

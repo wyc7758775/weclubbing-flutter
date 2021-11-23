@@ -184,7 +184,7 @@ mixin CService {
         return _result.data!;
       }
     } catch (e) {
-      Logger().debug("getChatroomInfo", error: e);
+      Logger().debug("getDetails", error: e);
     }
     return LiveDetailEntity();
   }
@@ -299,5 +299,33 @@ mixin CService {
       );
     }
     return InreWardResponse();
+  }
+
+  /// 获取企业关注人数
+  /// wzj 2021/11/23 14:37
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 如果为null则返回0
+  ///
+  Future<int> getCounts({required String code}) async {
+    try {
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+          path: LiveApiKeys.getCounts,
+          query: <String, dynamic>{"merchantCode": code});
+      if (_result.isDataValid && _result.data != null) {
+        return _result.data!["count"] as int;
+      }
+    } on Exception catch (e) {
+      Logger().debug(
+        'getCounts',
+        error: e,
+      );
+    }
+    return 0;
   }
 }

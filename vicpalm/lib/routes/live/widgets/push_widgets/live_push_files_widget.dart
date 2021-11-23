@@ -1,8 +1,13 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -135,20 +140,23 @@ class LivePushFilesWidget extends GetView<LivePushController> {
                         _timeString,
                         style: context.t13.color_grey3(context),
                       ),
-                      Container(
-                        width: 24,
-                        height: 24,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 1,
-                            color: context.color_primary,
+                      GestureDetector(
+                        onTap: () => _pushToGroup(item),
+                        child: Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 1,
+                              color: context.color_primary,
+                            ),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          '推',
-                          style: context.t14.color_primary(context),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '推',
+                            style: context.t14.color_primary(context),
+                          ),
                         ),
                       ),
                     ],
@@ -173,5 +181,34 @@ class LivePushFilesWidget extends GetView<LivePushController> {
   Widget _frameRenderingPlaceholderBuilder(
       LivePushGetFileListItem item, int index) {
     return const SizedBox.shrink();
+  }
+
+  /// [WBSocketController] 推送
+  Future<void> _pushToGroup(LivePushGetFileListItem item) async {
+    DSOverlayFutureFunc? _cancelToast;
+    try {
+      final _groupId = Get.find<LiveStartController>().chatroomData.id;
+      if (_groupId == null || _groupId.isEmpty) {
+        return;
+      }
+      _cancelToast = DSToast.show(type: DSToastType.loading);
+      final _text = json.encode(item.toJson());
+      final _success = await Get.find<WBSocketController>().pushToGroup(
+        WBSocketPushToGroupModel.needResponse(
+          groupId: _groupId,
+          text: _text,
+        ),
+      );
+      await _cancelToast();
+      DSToast.show(text: _success.toString());
+      return;
+    } catch (error, stackTrace) {
+      Logger().error(
+        'live push file error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    _cancelToast?.call();
   }
 }

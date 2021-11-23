@@ -37,5 +37,6 @@ class LiveDetailBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<LiveDetailController>(() => LiveDetailController());
+    Get.lazyPut<LivePlayController>(() => LivePlayController());
   }
 }
