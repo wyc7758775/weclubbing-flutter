@@ -1,7 +1,8 @@
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
+
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
@@ -43,7 +44,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     return Column(
       children: [
         Expanded(
-          child: DSList<LivePushPrepareEntity>.list(
+          child: DSList<LivePushPreparesList>.list(
             refreshable: true,
             itemBuilder: _itemBuilder,
             requestNetworkData: _livePushController.getRequestRecordingPrecast,
@@ -54,11 +55,11 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     );
   }
 
-  Widget _placeholderBuilder(LivePushPrepareEntity item, int index) {
+  Widget _placeholderBuilder(LivePushPreparesList item, int index) {
     return const SizedBox.shrink();
   }
 
-  Widget _itemBuilder(LivePushPrepareEntity item, int index) {
+  Widget _itemBuilder(LivePushPreparesList item, int index) {
     return Container(
       // color: Colors.yellow,
       child: Padding(
@@ -114,7 +115,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     );
   }
 
-  Widget _imageLeft(LivePushPrepareEntity item) {
+  Widget _imageLeft(LivePushPreparesList item) {
     return Container(
       decoration: BoxDecoration(
         color: CustomTheme.gray_3,
@@ -133,7 +134,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     );
   }
 
-  Widget _titleContent(LivePushPrepareEntity item) {
+  Widget _titleContent(LivePushPreparesList item) {
     return Padding(
       padding: const EdgeInsets.only(left: CustomTheme.space8),
       child: Column(
@@ -149,7 +150,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     );
   }
 
-  Widget _getTitle(LivePushPrepareEntity item) {
+  Widget _getTitle(LivePushPreparesList item) {
     return Expanded(
       child: DSText(
         type: DSTextType.title3,
@@ -161,7 +162,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
     );
   }
 
-  void _handlePress(LivePushPrepareEntity item, int index) {
+  void _handlePress(LivePushPreparesList item, int index) {
     // Get.toNamed<void>(
     //   IMPageKeys.imChatDetail,
     //   arguments: IMChatDetailPageProps(

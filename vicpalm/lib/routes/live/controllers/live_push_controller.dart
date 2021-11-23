@@ -4,8 +4,9 @@ import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orienta
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -96,9 +97,6 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
-
-    /// 获取直播间商品列表分类
-    requestCompanyGoodsTypeList();
   }
 
   /// 视图 id
@@ -117,8 +115,6 @@ class LivePushController extends GetxController
 
   /// 用户信息控制器
   final _userController = Get.find<UserController>();
-
-  List<CompanyGoodsTypeList> typeList = [];
 
   /// 是否已经开始推流
   final _isStartPush = false.obs;
@@ -140,46 +136,6 @@ class LivePushController extends GetxController
   ///
   set isPushValue(bool value) {
     _isPush(value);
-  }
-
-  /// 页码
-  final goodsListController = DSListController<LivePushProductsList>();
-
-  /// 直播间商品标签拦
-  final _tabBarList = <Widget>[].obs;
-
-  List<Widget> get tabBarList => _tabBarList;
-
-  set tabBarList(List<Widget> list) {
-    _tabBarList(list);
-  }
-
-  /// 直播间商品标签页
-  final _tabBarViewList = <Widget>[].obs;
-
-  List<Widget> get tabBarViewList => _tabBarViewList;
-
-  set tabBarViewList(List<Widget> list) {
-    _tabBarViewList(list);
-  }
-
-  /// 标签索引
-  final _tabIndex = 0.obs;
-
-  int get tabIndex => _tabIndex.value;
-
-  set tabIndex(int value) {
-    _tabIndex(value);
-    goodsListController.silentRefresh();
-  }
-
-  /// 直播间商品列表分类标签数组
-  final _tabList = <CompanyGoodsTypeList>[].obs;
-
-  List<CompanyGoodsTypeList> get tabList => _tabList;
-
-  set tabList(List<CompanyGoodsTypeList> val) {
-    _tabList(val);
   }
 
   /// 美颜类型，默认光滑
@@ -272,7 +228,7 @@ class LivePushController extends GetxController
   }
 
   /// 请求预播列表
-  Future<DSListRequestNetworkResult<LivePushPrepareEntity>>
+  Future<DSListRequestNetworkResult<LivePushPreparesList>>
       getRequestRecordingPrecast(
     int _pageIndex,
   ) async {
@@ -281,16 +237,10 @@ class LivePushController extends GetxController
       20,
       _controller.chatroomData.id ?? '',
     );
-    final _arr = <LivePushPrepareEntity>[];
-    if (result != null && result['list'] != null) {
-      for (final e in (result['list'] ?? <dynamic>[]) as List) {
-        _arr.add(LivePushPrepareEntity().fromJson(e as Map<String, dynamic>));
-      }
-    }
     if (result != null) {
       return DSListRequestNetworkResult(
-        noMore: _arr.isEmpty,
-        data: _arr,
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
       );
     }
 
@@ -310,7 +260,6 @@ class LivePushController extends GetxController
       pageIndex: _pageIndex,
       pageLimit: 20,
       storeCode: _userController.userInfo.merchantCode ?? '',
-      categoryCode: typeCode,
     );
     if (result != null) {
       return DSListRequestNetworkResult(
@@ -323,28 +272,6 @@ class LivePushController extends GetxController
       noMore: true,
       data: [],
     );
-  }
-
-  /// 获取直播间分类标签数组
-  void requestCompanyGoodsTypeList() async {
-    CompanyGoodsType? companyGoodsType = await getCompanyGoodsTypeList(
-        merchantCode: _userController.userInfo.merchantCode ?? '');
-    if (companyGoodsType != null) {
-      final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-      int count = 0;
-      for (var temp in companyGoodsType.typeList) {
-        count += temp.count ?? 0;
-      }
-      all.name = "全部商品";
-      all.count = count;
-      companyGoodsType.typeList.insert(0, all);
-      _tabList(companyGoodsType.typeList);
-      for (var i = 0; i < companyGoodsType.typeList.length; i++) {
-        _tabBarList.add(DSTabBarTab(text: companyGoodsType.typeList[i].name));
-        _tabBarViewList.add(
-            LivePushProductsPage(typeCode: companyGoodsType.typeList[i].code));
-      }
-    }
   }
 
   /// 是否竖屏
@@ -439,6 +366,29 @@ class LivePushController extends GetxController
     return DSListRequestNetworkResult(
       noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
       data: _result.data ?? [],
+    );
+  }
+
+  /// 请求录播视频列表
+  Future<DSListRequestNetworkResult<LivePushVideoManageList>>
+      getRequestVideoManage(
+    int _pageIndex,
+  ) async {
+    final result = await getgetVideoManage(
+      _pageIndex,
+      20,
+      _controller.chatroomData.id ?? '',
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
     );
   }
 }
