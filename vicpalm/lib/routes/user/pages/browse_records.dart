@@ -206,8 +206,9 @@ class _BrowseRecordsState extends State<BrowseRecords>
             companyImage: _company?.bgUrls?[0] ?? "",
             price: (_price ?? 0 / 100).toDouble().toString(),
             goodsImage: image,
-            logistics: _goods?.product?.typeCode,
+            logistics: _goods?.addressType,
             typeCode: _goods?.typeCode,
+            goodsProductType: _goods?.product?.typeCode,
             typeCodeName: _goods?.typeCodeName,
           ),
         );
@@ -255,8 +256,9 @@ class _BrowseRecordsState extends State<BrowseRecords>
               companyImage: _company?.bgUrls?[0] ?? "",
               price: (_price ?? 0 / 100).toDouble().toString(),
               goodsImage: image,
-              logistics: _goods?.product?.typeCode,
+              logistics: _goods?.addressType,
               typeCode: _goods?.typeCode,
+              goodsProductType: _goods?.product?.typeCode,
               typeCodeName: _goods?.typeCodeName,
             ),
           );

@@ -446,22 +446,6 @@ class _BankCardEditState extends State<BankCardEdit> {
                 id.text = value?.num ?? "";
               });
             }
-            /*
-            AliyunController().upload(
-                urls[0],
-                AliyunListener(
-                    onCreate: (String taskId) {},
-                    onProgress: (String uploadId, int done, int total) {},
-                    onSuccess: (String uploadId, String url, String objectKey) {
-                      if (url.isNotEmpty) {
-                        profitController.getIdMsgByImage(url, 0).then((value) {
-                          id.text = value?.num ?? "";
-                        });
-                      }
-                    },
-                    onError: (String uploadId, String error) {}),);
-
-             */
           }
         });
   }
