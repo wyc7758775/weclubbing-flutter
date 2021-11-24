@@ -66,4 +66,7 @@ class MyCardApi {
 
   /// 获取菜单的前后顺序
   static String getMenuSort = '/remote/biz/merchant/config/value/list';
+
+  /// 获取名片详情中的动态列表
+  static String getNewsList = '/remote/biz/user/merchant/news/list';
 }
