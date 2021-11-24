@@ -14,19 +14,18 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/repositories/company_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/merchant_news_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin CompanyService {
-  // final _companyRepository = CompanyRepository();
-
   final _userController = UserController();
 
   final _companyMap = <String, CompanyInfo>{}.obs;
@@ -39,20 +38,11 @@ mixin CompanyService {
     CompanyInfo _resultData = CompanyInfo();
 
     try {
-      // final _companyResult =
-      //     await _companyRepository.getCompanyInfo(merchantCode);
-      // if (_companyResult.data != null && _companyResult.result) {
-      //   _resultData = _companyResult.data!;
       final _companyResult = await getMerchantInfo(code: merchantCode);
       if (_companyResult.userCode != null) {
         _resultData = _companyResult;
 
         await Future.wait<dynamic>([
-          // _companyRepository.getCompanyConfig(merchantCode),
-          // _companyRepository.getCompanyStatus(merchantCode),
-          // _companyRepository.getCompanyNewsTypeList(merchantCode, 1),
-          // _companyRepository.getCompanyGoodsTypeList(merchantCode),
-          // _companyRepository.countByMerchantCode(merchantCode),
           getCompanyConfig(merchantCode: merchantCode),
           getCompanyStatus(merchantCode: merchantCode),
           getCompanyNewsTypeList(merchantCode: merchantCode, hidden: 1),
@@ -105,7 +95,6 @@ mixin CompanyService {
       }
 
       _companyMap.assign(merchantCode, _resultData);
-      // _companyMap[merchantCode] = _resultData;
 
       cacheCompanyInfoMap();
     } catch (error, stackTrace) {
@@ -278,6 +267,93 @@ mixin CompanyService {
       Logger().debug('getCompanyNewsTypeList', error: e);
     }
   }
+
+  ///=======================分割线====企业展示里面的动态=============
+  /// 获取动态分类
+  /// wzj 2021/11/24 17:42
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<List<TagResponse>> getNewTypeList({required String code}) async {
+    try {
+      final _result = await ApiClient().getResult<List<TagResponse>>(
+          showLoading: true,
+          path: MerchantNewsCreateApi.merchantNewsTypeList,
+          query: <String, String>{
+            "merchantCode": code,
+            "tagCode": await getTagCode(code: code),
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getNewTypeList", error: e);
+    }
+    return [];
+  }
+
+  /// 获取动态列表
+  /// wzj 2021/11/24 17:42
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 必填 商家code
+  /// * [type] 类型: [String], 必填 分类
+  ///
+  /// 结果：
+  ///
+  /// * [List] - 如果为null则返回空的列表
+  ///
+  Future<List<CompanyNewsList>> getNewList(
+      {required String code,
+      required String type,
+      int? index = 1,
+      int? limit = 10}) async {
+    try {
+      var params = <String, dynamic>{
+        "merchantCode": code,
+        "type": type,
+        "skip": index! * limit!,
+        "limit": limit,
+        "hidden": 1,
+        "setMerchant": true,
+        "cache": false
+      };
+      final _result = await ApiClient().getResult<List<CompanyNewsList>>(
+          path: MerchantNewsCreateApi.newList, query: params);
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getNewList", error: e);
+    }
+    return [];
+  }
+
+  ///  获取企业分类code
+  Future<String> getTagCode({required String code}) async {
+    try {
+      final _result = await ApiClient().getResult<List<TagResponse>>(
+          path: MerchantNewsCreateApi.merchantTagList,
+          query: <String, String>{
+            "merchantCode": code,
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data![0].tagCode ?? "";
+      }
+    } catch (e) {
+      Logger().debug("message", error: e);
+    }
+    return "";
+  }
+
+  ///=======================================分割线 end=================
 
   /// 获取企业已发布商品类型
   /// wzj 2021/10/25 16:39

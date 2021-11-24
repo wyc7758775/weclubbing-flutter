@@ -6,4 +6,7 @@ class MerchantNewsCreateApi {
 
   /// 获取企业分类code
   static const String merchantTagList = '/remote/biz/user/merchant/tag/list';
+
+  ///  企业展示里面的列表
+  static const String newList = "/remote/biz/user/merchant/news/list";
 }

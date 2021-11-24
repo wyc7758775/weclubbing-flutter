@@ -523,20 +523,24 @@ class MerchantHeader extends StatelessWidget {
               children: [
                 DSTouchable(
                   onPress: () {
-                    controller
-                        .collectionMerchant(
-                            merchantCode: merchantInfo.merchant?.code ?? "",
-                            collection: !helper.isFavorites.value)
-                        .then((value) {
-                      if (value) {
-                        helper.isFavorites(!helper.isFavorites.value);
-                        if (helper.isFavorites.value) {
-                          DSToast.show(text: "已收藏");
-                        } else {
-                          DSToast.show(text: "已取消收藏");
-                        }
-                      }
-                    });
+                    // CompanyController()
+                    //     .getType(code: merchantInfo.merchant?.code ?? "");
+                    CompanyController()
+                        .getData(code: merchantInfo.merchant?.code ?? "");
+                    // controller
+                    //     .collectionMerchant(
+                    //         merchantCode: merchantInfo.merchant?.code ?? "",
+                    //         collection: !helper.isFavorites.value)
+                    //     .then((value) {
+                    //   if (value) {
+                    //     helper.isFavorites(!helper.isFavorites.value);
+                    //     if (helper.isFavorites.value) {
+                    //       DSToast.show(text: "已收藏");
+                    //     } else {
+                    //       DSToast.show(text: "已取消收藏");
+                    //     }
+                    //   }
+                    // });
                   },
                   child: Row(
                     children: [
