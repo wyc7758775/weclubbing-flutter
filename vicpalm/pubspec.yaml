@@ -11,6 +11,7 @@ dependencies:
   azlistview: ^2.0.0-nullsafety.0
   back_to_desktop:
     path: ../deps/back_to_desktop
+  buffer: ^1.1.1
   cached_network_image: ^3.0.0
   image_gallery_saver: ^1.7.1
   camera: ^0.8.1
@@ -73,8 +74,10 @@ dependencies:
   screen_adapter:
     path: ../deps/screen_adapter
   sentry_flutter: ^5.0.0
+  sensors_plus: ^1.2.1
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  sticky_headers: ^0.2.0
   tx_lite_av_sdk:
     path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3
@@ -132,6 +135,7 @@ flutter:
     - assets/images/emoji/
     - assets/images/card/
     - assets/images/card/tempCard/
+    - assets/images/card/business/
     - assets/images/e_sign/
     - assets/images/goods_manage/
     - assets/images/ground/

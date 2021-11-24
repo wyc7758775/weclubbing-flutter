@@ -12,10 +12,10 @@ import 'constants/app_config.dart';
 
 /// app入口
 Future<void> run() async {
-  /// 初始化
+  // 初始化
   WBAdapterBinding.ensureInitialized();
 
-  /// 设备方向，强制竖屏
+  // 设备方向，强制竖屏
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -52,7 +52,7 @@ Future<void> run() async {
     );
   }
 
-  // 初始化缓存，允许APP
+  // 初始化缓存
   try {
     String cryptKey = 'weclubbing_storage';
     if (!kReleaseMode) {
@@ -67,12 +67,13 @@ Future<void> run() async {
     );
   }
 
+// 运行APP
   runApp();
 }
 
-///
+/// 运行APP
 void runApp() {
-  /// 崩溃反馈
+  // 错误收集
   if (kReleaseMode) {
     SentryFlutter.init(
       (options) {

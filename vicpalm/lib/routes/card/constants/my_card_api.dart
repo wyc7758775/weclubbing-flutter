@@ -49,4 +49,21 @@ class MyCardApi {
 
   /// 删除名片
   static String delClerkUrl = "/remote/biz/user/merchant/clerk/del";
+
+  /// 获取当前名片当前收藏的状态
+  static String getStatusInCheckFollow =
+      '/remote/biz/clerkusermerchantrel/checkFollow';
+
+  /// 更新名片收藏状态
+  static String addFollowStatus = '/remote/biz/clerkusermerchantrel/add';
+
+  /// 删除名片收藏状态
+  static String deleteFollowStatus =
+      '/remote/biz/clerkusermerchantrel/deleteByClerkIds';
+
+  /// 获取菜单的自定义名称
+  static String getMenuName = '/remote/biz/merchant/config/value/get';
+
+  /// 获取菜单的前后顺序
+  static String getMenuSort = '/remote/biz/merchant/config/value/list';
 }

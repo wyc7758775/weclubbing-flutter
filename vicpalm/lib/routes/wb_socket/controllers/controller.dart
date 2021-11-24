@@ -1,0 +1,454 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:collection/collection.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_user_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/mixin.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+/// 回调函数类型
+typedef WBSocketListenerCallback = void Function(
+  WBSocketPushBaseModel old,
+  WBSocketPushBaseModel next,
+  Map<String, dynamic>? json,
+);
+
+/// 长连接控制器(tcp)
+class WBSocketController extends GetxController with WBSocketUtilMixin {
+  /// 构造
+  WBSocketController();
+
+  /// 登录控制器
+  final _signController = Get.find<SignController>();
+
+  /// 连接超时时间，5s
+  final _timeoutDuration = const Duration(seconds: 5);
+
+  /// 心跳间隔时间，10s一次
+  final _pingInterval = const Duration(seconds: 10);
+
+  /// 重连间隔时间 5s
+  final _reconnectDuration = const Duration(seconds: 5);
+
+  /// ping 任务定时器
+  Timer? _timer;
+
+  /// 是否开启日志
+  bool get _enableLog => true;
+
+  /// 连接实例
+  Socket? _socket;
+
+  /// 是否已连接
+  bool _isConnectSocket = false;
+
+  /// 是否需要重新连接
+  bool _shouldReconnectSocket = false;
+
+  /// 是否重连中
+  bool _isReconnectingSocket = false;
+
+  /// 是否已注册
+  bool _isRegister = false;
+
+  /// 是否已开启连接
+  bool get _hasSocket => _socket != null;
+
+  /// 是否有权限
+  bool get _hasAuth =>
+      _signController.isSignIn && _signController.userId != null;
+
+  /// 是否已开启连接且有权限
+  bool get _hasSocketAndAuth => _hasSocket && _hasAuth;
+
+  /// 是否已开启连接且有权限且已连接
+  bool get _hasSocketAndAuthAndConnect => _hasSocketAndAuth && _isConnectSocket;
+
+  /// 是否已开启连接且有权限且已连接且已注册
+  bool get _hasSocketAndAuthAndConnectAndRegister =>
+      _hasSocketAndAuthAndConnect && _isRegister;
+
+  /// 客户端推送事件
+  final _pushEventsOfTypeFromClient = <WBSocketPushBaseModel>[].obs;
+
+  /// 服务器推送返回事件
+  final _pushEventsOfTypeFromServer = <WBSocketPushBaseModel>[].obs;
+
+  ///
+  final _listeners = <WBSocketSubscription>[];
+
+  /// 初始化
+  @override
+  void onInit() {
+    super.onInit();
+    init();
+  }
+
+  /// 销毁
+  @override
+  void onClose() {
+    super.onClose();
+    disconnectSocket();
+    _pushEventsOfTypeFromServer.clear();
+    _listeners.clear();
+  }
+
+  /// 初始化
+  Future<void> init() async {
+    _signInListener();
+    _signController.signInNotifier.addListener(_signInListener);
+  }
+
+  /// 登录监听
+  void _signInListener() {
+    final _isSignIn = _signController.signInNotifier.value;
+    if (_isSignIn) {
+      _shouldReconnectSocket = true;
+      connectSocket();
+    } else {
+      _shouldReconnectSocket = false;
+      disconnectSocket();
+    }
+  }
+
+  /// 开启心跳任务
+  Future<void> startPingTask() async {
+    stopPingTask();
+    _timer = Timer.periodic(_pingInterval, (_) {
+      ping();
+    });
+  }
+
+  /// 停止心跳任务
+  Future<void> stopPingTask() async {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  /// 连接
+  Future<void> connectSocket() async {
+    if (!_hasSocket && _hasAuth) {
+      _debugPrint('socket connect');
+      try {
+        _socket = await Socket.connect(
+          socketConnectUrl,
+          socketConnectPort,
+          timeout: _timeoutDuration,
+        );
+        _isConnectSocket = true;
+        _socket!.listen(
+          _handleSocketEvent,
+          onError: _handleSocketError,
+          onDone: _handleSocketDone,
+        );
+        register();
+        startPingTask();
+        return;
+      } catch (error, stackTrace) {
+        Logger().error(
+          'socket connect error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+        _handleSocketError(error, stackTrace);
+      }
+    }
+  }
+
+  /// 处理远端数据
+  void _handleSocketEvent(dynamic message) {
+    _debugPrint('socket listen: $message');
+    if (message != null && message is List<int> && message.isNotEmpty) {
+      // 心跳回执
+      if (isPing(message)) {
+        _debugPrint('socket ping done: ${parseData(message)}');
+      }
+      // 推送回执
+      if (isPush(message)) {
+        final _json = parseData(message);
+        _debugPrint('socket push done: $_json');
+        // && _json['type'] != null && _json['type'] is int
+        if (_json != null) {
+          _handleSocketPushEventOfType(_json, _json['type'] as int?);
+        }
+      }
+      // 注册回执
+      if (isRegister(message)) {
+        _debugPrint('socket register done: ${parseData(message)}');
+        _isRegister = true;
+      }
+    }
+  }
+
+  /// 处理远端数据
+  void _handleSocketPushEventOfType(Map<String, dynamic> data, int? type) {
+    _debugPrint('socket listen: data($data) type($type)');
+    late WBSocketPushBaseModel _next;
+    switch (type) {
+      case 3:
+        // [SocketPushType.toUser]
+        _next = WBSocketPushToUserModel.fromJson(data);
+        break;
+      case 1:
+        // [SocketPushType.toGroupNoneResponse]
+        _next = WBSocketPushToGroupModel.fromJson(data);
+        break;
+      case 4:
+        // [SocketPushType.toGroupNeedResponse]
+        _next = WBSocketPushToGroupModel.fromJson(data);
+        break;
+      default:
+        _next = WBSocketPushBaseModel.fromJson(data);
+        break;
+    }
+    if (_next.cid != null && _next.ct != null) {
+      // 查询客户端缓存
+      final _old = _pushEventsOfTypeFromClient
+          .lastWhereOrNull((e) => e.cid == _next.cid && e.ct == _next.ct);
+      if (_old != null) {
+        // 同步监听回调
+        _pushEventsOfTypeFromServer.add(_next);
+        bool _shouldRemove = false;
+        // 异步监听回调
+        _listeners.map((e) {
+          if (e.type == _old.type) {
+            e.listener(_old, _next, data);
+            _shouldRemove = true;
+          }
+        });
+        // 删除客户端缓存
+        if (_shouldRemove) {
+          _pushEventsOfTypeFromClient
+              .removeWhere((e) => e.cid == _next.cid && e.ct == _next.ct);
+        }
+      }
+    }
+  }
+
+  /// 出错重连
+  void _handleSocketError(Object error, StackTrace stackTrace) {
+    Logger().error(
+      'socket error, prepare reconnect',
+      error: error,
+      stackTrace: stackTrace,
+    );
+    _isConnectSocket = false;
+    reconnectSocket();
+  }
+
+  /// 中断重连
+  void _handleSocketDone() {
+    _debugPrint('socket done, prepare reconnect');
+    _isConnectSocket = false;
+    reconnectSocket();
+  }
+
+  /// 重连
+  Future<void> reconnectSocket() async {
+    if (_shouldReconnectSocket && !_isReconnectingSocket) {
+      disconnectSocket();
+      _isReconnectingSocket = true;
+      Future<void>.delayed(_reconnectDuration).then((_) async {
+        _debugPrint('socket reconnect');
+        await connectSocket();
+        _isReconnectingSocket = false;
+      });
+    }
+  }
+
+  /// 断开
+  Future<void> disconnectSocket() async {
+    if (_hasSocket) {
+      _debugPrint('socket disconnect');
+      _socket!.close();
+      _socket = null;
+      stopPingTask();
+    }
+  }
+
+  /// 心跳
+  Future<bool> ping() async {
+    if (_hasSocketAndAuthAndConnectAndRegister) {
+      _debugPrint('socket ping');
+      try {
+        _socket!.add(pingBytes);
+        return true;
+      } catch (error, stackTrace) {
+        Logger().error(
+          'socket ping error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+    return false;
+  }
+
+  /// 推送
+  Future<bool> push(WBSocketPushBaseModel data) async {
+    _debugPrint('socket push no auth',
+        enable: !_hasSocketAndAuthAndConnectAndRegister);
+    if (_hasSocketAndAuthAndConnectAndRegister) {
+      _debugPrint('socket push: $data');
+      Worker? _worker;
+      try {
+        final _bytes = packageData(pushCode, data: data.toJson());
+        if (_bytes != null) {
+          _pushEventsOfTypeFromClient.add(data);
+          // 判断包含cid&ct开启同步
+          if (data.cid != null && data.ct != null) {
+            // 同步
+            final _completer = Completer<bool>();
+            // 清除
+            void _remove() {
+              // 销毁
+              _worker?.dispose();
+              _worker = null;
+              // 删除
+              _pushEventsOfTypeFromServer
+                  .removeWhere((e) => e.cid == data.cid && e.ct == data.ct);
+            }
+
+            // 监听
+            _worker = ever<List<WBSocketPushBaseModel>>(
+                _pushEventsOfTypeFromServer, (list) {
+              // 判断是否为当前push
+              if (list.indexWhere(
+                      (e) => e.cid == data.cid && e.ct == data.ct) >=
+                  0) {
+                // 清除
+                _remove();
+                // 返回
+                _completer.complete(true);
+              }
+            });
+            // 发送
+            _socket!.add(_bytes);
+            // 设置超时时间，等待返回
+            return _completer.future.timeout(_timeoutDuration, onTimeout: () {
+              // 清除
+              _remove();
+              return false;
+            });
+          }
+          _socket!.add(_bytes);
+        }
+      } catch (error, stackTrace) {
+        Logger().error(
+          'socket push error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+    return false;
+  }
+
+  /// 推送给用户
+  Future<bool> pushToUser(WBSocketPushToUserModel model) async {
+    return push(model);
+  }
+
+  /// 推送给群组
+  /// [forceNeedResponse] 强制需要响应
+  Future<bool> pushToGroup(
+    WBSocketPushToGroupModel model, {
+    bool forceNeedResponse = true,
+  }) async {
+    if (model.type == WBSocketPushType.toGroupNeedResponse ||
+        model.type == WBSocketPushType.toGroupNoneResponse) {
+      if (forceNeedResponse) {
+        model.type = WBSocketPushType.toGroupNoneResponse;
+      }
+      return push(model);
+    }
+    return false;
+  }
+
+  /// 注册
+  Future<bool> register() async {
+    if (_hasSocketAndAuthAndConnect) {
+      final _data = <String, dynamic>{
+        "ver": "1.1",
+        "platform": Platform.operatingSystem.toLowerCase(),
+        "userId": _signController.userId
+      };
+      _debugPrint('socket register: $_data');
+      try {
+        final _bytes = packageData(registerCode, data: _data);
+        if (_bytes != null) {
+          _socket!.add(_bytes);
+          return true;
+        }
+      } catch (error, stackTrace) {
+        Logger().error(
+          'socket register error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+    return false;
+  }
+
+  /// 添加监听
+  void on(WBSocketPushType type, WBSocketListenerCallback listener) {
+    if (_listeners.isNotEmpty) {
+      void _worker() {
+        _listeners.removeWhere((e) => e.listener == listener);
+      }
+
+      final _subscription = WBSocketSubscription(
+        type,
+        _worker,
+        listener,
+      );
+      _listeners.add(_subscription);
+    }
+  }
+
+  /// 打印
+  void _debugPrint(String p, {bool enable = true}) {
+    if (_enableLog && enable) {
+      debugPrint(p);
+    }
+  }
+}
+
+/// 监听订阅器
+class WBSocketSubscription {
+  /// 构造
+  WBSocketSubscription(
+    this.type,
+    this.worker,
+    this.listener,
+  );
+
+  /// 类型
+  final WBSocketPushType type;
+
+  /// 调度
+  final VoidCallback worker;
+
+  /// 监听
+  WBSocketListenerCallback listener;
+
+  /// 是否已取消
+  bool get isCancel => _isCancel;
+  bool _isCancel = false;
+
+  /// 取消订阅
+  void cancel() {
+    if (_isCancel) {
+      return;
+    }
+    _isCancel = true;
+    worker();
+  }
+}

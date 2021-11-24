@@ -464,7 +464,7 @@ class DSOverlay {
   ///
   static DSOverlayFutureFunc showAnimationWidget({
     required DSOverlayBuilder builder,
-    required Duration animationDuration,
+    Duration animationDuration = const Duration(milliseconds: 250),
     Duration? animationReverseDuration,
     DSOverlayAnimation? maskAnimation,
     DSOverlayAnimation? contentAnimation,

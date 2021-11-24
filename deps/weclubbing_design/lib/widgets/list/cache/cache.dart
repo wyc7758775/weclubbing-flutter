@@ -9,9 +9,8 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
     this.loadCacheExtent = 50,
     this.dataFromJson,
     this.dataToJson,
-  })
-      : assert(!cacheable ||
-      (cacheable && dataFromJson != null && dataToJson != null)),
+  })  : assert(!cacheable ||
+            (cacheable && dataFromJson != null && dataToJson != null)),
         _dataEndIndex = loadCacheExtent,
         super(0);
 
@@ -99,7 +98,7 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
       final _preferDataPage = (index / loadCacheExtent).floor() + 1;
       // 期望的下一页结束下标
       final _preferDataEndIndex =
-      min(itemCount, _preferDataPage * loadCacheExtent);
+          min(itemCount, _preferDataPage * loadCacheExtent);
       // 期望的下一页结束下标大于当前数据结束下标，加载本地缓存
       if (_preferDataEndIndex > _dataEndIndex) {
         final _temp = _dataEndIndex;
@@ -146,7 +145,7 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
       final _preferClearPage = (index / loadCacheExtent).floor() + 2;
       // 期望清除的下一页结束下标
       final _preferClearEndIndex =
-      min(itemCount, _preferClearPage * loadCacheExtent);
+          min(itemCount, _preferClearPage * loadCacheExtent);
       // 期望清除的下一页结束下标 当前数据结束下标，清除内存缓存
       if (_preferClearEndIndex < _dataEndIndex) {
         final _temp = _dataEndIndex;
@@ -298,7 +297,9 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
   /// 删除数据
   void removeAt(int index, ItemType item) {
     assert(index >= 0 && index < _list.length);
-    _storage.removeValue(getCacheKeyAtIndex(index));
+    if (cacheable) {
+      _storage.removeValue(getCacheKeyAtIndex(index));
+    }
     _map[index] = null;
     refreshListState();
   }
@@ -306,10 +307,12 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
   /// 更新数据
   void upadteAt(int index, ItemType item) {
     assert(index >= 0 && index < _list.length);
-    _storage.setString(
-      getCacheKeyAtIndex(index),
-      jsonEncode(dataToJson!(item)),
-    );
+    if (cacheable && dataToJson != null) {
+      _storage.setString(
+        getCacheKeyAtIndex(index),
+        jsonEncode(dataToJson!(item)),
+      );
+    }
     _map[index] = item;
     refreshListState();
   }
@@ -388,8 +391,7 @@ class DSListItemCacheBuilder<ItemType> extends StatefulWidget {
 
   /// 列表子元素节点
   @override
-  StatefulElement createElement() =>
-      _DSListCacheElement<ItemType>(
+  StatefulElement createElement() => _DSListCacheElement<ItemType>(
         index: index,
         item: item,
         onMount: onMount,

@@ -10,7 +10,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/widgets/sign_in_other.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -199,8 +198,8 @@ class SignInPhonePage extends GetView<SignController> {
   }
 
   void _signInPhone() {
-    DebounceHelper.debounce('signInPhone', () {
-      controller.signInPhonePassword();
-    }, wait: const Duration(seconds: 1));
+    // DebounceHelper.debounce('signInPhone', () {
+    controller.signInPhonePassword();
+    // }, wait: const Duration(seconds: 1));
   }
 }

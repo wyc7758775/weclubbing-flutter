@@ -47,6 +47,7 @@ class AliPlayer extends StatefulWidget {
     this.y = 0,
     this.showControlsOnInitialize = true,
     this.showControls = true,
+    this.showControlsBottomBar = true,
     this.allowedScreenSleep = true,
     this.isLive = false,
     this.allowFullScreen = true,
@@ -77,6 +78,9 @@ class AliPlayer extends StatefulWidget {
 
   /// 是否显示控制窗
   final bool showControls;
+
+  /// 是否显示控制窗底部条
+  final bool showControlsBottomBar;
 
   /// 是否允许手机息屏
   final bool allowedScreenSleep;

@@ -3,12 +3,12 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 /// 名片商城返回值
 class InreWardResponse with JsonConvert<InreWardResponse> {
-  dynamic? orderKey;
-  dynamic? orderSort;
+  dynamic orderKey;
+  dynamic orderSort;
   String? condition;
-  dynamic? filterKey;
-  dynamic? filter;
-  dynamic? extend;
+  dynamic filterKey;
+  dynamic filter;
+  dynamic extend;
   int? count;
   @JSONField(name: "list")
   List<InreWardResponseList>? xList;
@@ -21,7 +21,7 @@ class InreWardResponse with JsonConvert<InreWardResponse> {
   bool? nextDisable;
   bool? lastDisable;
   bool? jumpEnable;
-  dynamic? searchValue;
+  dynamic searchValue;
 }
 
 class InreWardResponseList with JsonConvert<InreWardResponseList> {
@@ -42,9 +42,9 @@ class InreWardResponseList with JsonConvert<InreWardResponseList> {
   int? sort;
   InreWardResponseListProduct? product;
   InreWardResponseListMerchant? merchant;
-  dynamic? onshelf;
+  dynamic onshelf;
   List<InreWardResponseListInRewardEventProduct>? inRewardEventProduct;
-  dynamic? activityInfo;
+  dynamic activityInfo;
   String? typeCodeName;
   String? minPriceYuan;
   String? maxPriceYuan;

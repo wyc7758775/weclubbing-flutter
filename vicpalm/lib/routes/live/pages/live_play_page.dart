@@ -87,27 +87,18 @@ class _LivePlayPageState extends State<LivePlayPage> {
           builder: (BuildContext context, Orientation orientation) {
             return Scaffold(
               resizeToAvoidBottomInset: false,
-              body: Column(
-                children: [
-                  if (aliPlayerController != null)
-                    Container(
-                      color: Colors.black,
-                      child: AliPlayer(
-                        controller: aliPlayerController!,
-                        // showControls: false,
-                        isLive: true,
-                        deviceOrientationsOnEnterFullScreen: const [
-                          DeviceOrientation.landscapeLeft,
-                          DeviceOrientation.landscapeRight,
-                        ],
-                        deviceOrientationsAfterFullScreen: const [
-                          DeviceOrientation.portraitUp,
-                        ],
-                        firstFrameImage: _snapshot,
-                        controls: getStack(),
-                      ),
-                    ),
+              body: AliPlayer(
+                controller: aliPlayerController!,
+                // showControls: false,
+                deviceOrientationsOnEnterFullScreen: const [
+                  DeviceOrientation.landscapeLeft,
+                  DeviceOrientation.landscapeRight,
                 ],
+                deviceOrientationsAfterFullScreen: const [
+                  DeviceOrientation.portraitUp,
+                ],
+                firstFrameImage: _snapshot,
+                controls: getStack(),
               ),
             );
           },
@@ -124,7 +115,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -139,7 +129,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 child: showMsg.value ? showGoods("", "", "") : Container(),
               ),
               //  底部
-              Positioned(bottom: 0, left: 0, child: bottom()),
+              Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
           ));
   }
@@ -148,14 +138,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
   Widget head() {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage, parameters: {
-          "code": controller.merchantInfo.merchant!.code.toString(),
-          "name": controller.merchantInfo.merchant!.name.toString(),
-          "type": controller.merchantInfo.merchant!.tagName.toString(),
-          "merchantType":
-              controller.merchantInfo.merchant!.merchantType.toString(),
-          "bgUrl": controller.merchantInfo.merchant!.bgUrls![0].toString(),
-        });
+        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
       },
       child: Row(
         children: [
@@ -170,7 +153,11 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ClipRRect(
                     borderRadius: BorderRadius.circular(18),
                     child: Obx(() => controller.chatroomInfo.bgUrl != null
-                        ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                        ? DSImage.network(
+                            controller.chatroomInfo.bgUrl!,
+                            width: 36,
+                            height: 36,
+                          )
                         : Container())),
                 Container(
                   padding: const EdgeInsets.only(left: 8, right: 24),
@@ -197,7 +184,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                     onPress: () {
                       controller.merchantInfo.merchant?.isFavorites == 0
                           ? controller.collect()
-                          : DSToast.show(text: "去直播详情");
+                          : Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
                     },
                     child: Container(
                       width: 48,
@@ -382,17 +369,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                                         topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                child: Obx(() => LiveProductsView(
-                                      merchantList: controller.merchantList,
-                                      type: controller.type,
-                                      index: controller.selectMerchant,
-                                      onChangedTab: (int index) {
-                                        controller.selectType = index;
-                                      },
-                                      onChangedMerchant: (int index) {
-                                        controller.selectMerchant = index;
-                                      },
-                                    )),
+                                child: LiveProductsView(),
                               ),
                             ),
                           ),
