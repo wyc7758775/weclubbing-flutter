@@ -260,7 +260,7 @@ class _BusinessPageState extends State<BusinessPage>
 
   Widget _buildTitleBar(BuildContext context) {
     return Obx(() => DSSliverNavBar(
-          transparencyFactor: 4,
+          transparencyFactor: 2,
           showSafeArea: true,
           toolbarInactiveTextColor: Colors.white,
           toolbarActiveTextColor: Colors.black87,

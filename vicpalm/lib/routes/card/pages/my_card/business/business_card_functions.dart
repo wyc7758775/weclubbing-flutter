@@ -26,7 +26,10 @@ class BusinessCardFunctions extends StatelessWidget {
           DSGridItem(
             text: iconItem['text'] as String,
             iconWidget: _buildIcon(iconItem['icon'] as String),
-            onPress: () {},
+            onPress: () {
+              _businessCardController
+                  .handleFunction(iconItem['text'] as String);
+            },
           ),
         );
       }

@@ -231,7 +231,7 @@ class OtherCardDetailsController extends GetxController
   /// 获取菜单的顺序
   Future<void> getMenuSortApi() async {
     try {
-      final _resultProductName = await getMenuName(
+      final _resultProductName = await getMenuSort(
           merchantCode: _cardDetails.value.merchantCode ?? '',
           type: 'clerkNewsName',
           code: 'clerk.news.name');
