@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.da
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -14,6 +15,9 @@ class BusinessCardController extends GetxController {
 
   /// 名片详情数据控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   ///
   final _cardPhone = ''.obs;
@@ -159,6 +163,11 @@ class BusinessCardController extends GetxController {
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth()
       },
+      <String, dynamic>{
+        'text': teamText(),
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
     ];
     return tempWidgets;
   }
@@ -171,6 +180,20 @@ class BusinessCardController extends GetxController {
         !isOffice();
 
     return auth;
+  }
+
+  ///
+  String teamText() {
+    String teamText = '企业同事';
+    int? merchantTypeStatus = _userController.userInfo.merchantTypeStatus;
+
+    if (merchantTypeStatus != null &&
+        (merchantTypeStatus == 1 || merchantTypeStatus == 3) &&
+        _userController.userInfo.merchantCode ==
+            _cardDetailController.cardDetails.merchantCode) {
+      teamText = '旗下精英';
+    }
+    return teamText;
   }
 
   ///
