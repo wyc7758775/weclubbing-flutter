@@ -20,4 +20,7 @@ class LivePageKeys {
 
   /// 直播-主播端-录播视频
   static const String LiveVideoManagePage = '/LiveVideoManagePage';
+
+  /// 视频播放页
+  static const String playVoid = '/playVoid';
 }
