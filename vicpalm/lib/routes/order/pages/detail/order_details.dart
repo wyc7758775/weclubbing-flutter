@@ -63,7 +63,7 @@ class OrderDetails extends GetView<dynamic> {
   final _orderItemController = Get.put(OrderItemController());
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.find<UserController>();
 
   final _props = Get.arguments as OrderDetailProps;
 

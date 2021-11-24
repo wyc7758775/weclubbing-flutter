@@ -79,20 +79,20 @@ class BusinessCardProductItem extends StatelessWidget {
   }
 
   Widget _buildTag() {
-    return TagTypeGoods(
+    return TagTypeGoods(      addressType: productItem.addressType ?? 'merchant',
+
       typeCode: productItem.typeCode ?? 'virtual',
-      addressType: productItem.addressType ?? 'merchant',
     );
   }
 
   /// todo: 这里的hot字段没看到咧
   Widget _buildPrice(BuildContext context) {
-    String priceInString = productItem.minPrice.toString();
+    String priceInString =
+        Util.getPriceInFen2yuan(productItem.minPrice.toString());
     if (productItem.minPrice != productItem.maxPrice) {
       priceInString =
-          '${productItem.minPrice.toString()} - ${productItem.maxPrice.toString()}';
+          '${productItem.minPrice.toString()} -  ${productItem.maxPrice.toString()}';
     }
-    String finalPrice = Util.getPriceInFen2yuan(priceInString);
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -102,7 +102,7 @@ class BusinessCardProductItem extends StatelessWidget {
               text: '¥',
               style: context.adaptTextStyle(8).color_ff3b30(context)),
           TextSpan(
-              text: finalPrice,
+              text: priceInString,
               style: context.adaptTextStyle(14).color_ff3b30(context)),
         ])),
         Row(

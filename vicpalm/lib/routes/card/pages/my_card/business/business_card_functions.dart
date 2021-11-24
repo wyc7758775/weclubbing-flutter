@@ -1,7 +1,9 @@
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_box.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -9,7 +11,32 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 名片详情 - 主要功能按钮部分
 class BusinessCardFunctions extends StatelessWidget {
   ///
-  const BusinessCardFunctions({Key? key}) : super(key: key);
+  BusinessCardFunctions({Key? key}) : super(key: key);
+
+  /// 商务名片 控制器
+  final _businessCardController = Get.put(BusinessCardController());
+
+  /// 获取当前主要的功能按钮
+  List<Widget> getFunctions() {
+    List<Widget> tempWidgets = [];
+
+    for (var iconItem in _businessCardController.getFunctions()) {
+      if (iconItem['isShow'] as bool) {
+        tempWidgets.add(
+          DSGridItem(
+            text: iconItem['text'] as String,
+            iconWidget: _buildIcon(iconItem['icon'] as String),
+            onPress: () {
+              _businessCardController
+                  .handleFunction(iconItem['text'] as String);
+            },
+          ),
+        );
+      }
+    }
+
+    return tempWidgets;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,62 +50,7 @@ class BusinessCardFunctions extends StatelessWidget {
             scrollable: true,
             columnNum: 3,
             scrollableLineNum: 6,
-            children: [
-              DSGridItem(
-                text: "名片编辑",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "每日海报",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "分享名片",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "名片商城",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "企业同事",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "拍名片",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "联系电话",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "企业群聊",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-              DSGridItem(
-                text: "我的团队",
-                iconWidget: _buildIcon(
-                    'assets/images/user/user_tab_page/icon_position.png'),
-                onPress: () {},
-              ),
-            ],
+            children: getFunctions(),
           ),
         ),
         SizedBox(

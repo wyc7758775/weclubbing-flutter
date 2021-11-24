@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
@@ -130,6 +131,17 @@ class OtherCardDetailsController extends GetxController
     _menuSort(value);
   }
 
+  ///
+  final _clerkStatusText = ''.obs;
+
+  ///
+  String get clerkStatusText => _clerkStatusText.value;
+
+  ///
+  set clerkStatusText(String value) {
+    _clerkStatusText(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -138,6 +150,7 @@ class OtherCardDetailsController extends GetxController
 
   /// 初始化数据
   void initDate() {
+    getStatusByClerk();
     getStatusByIsMind();
     getStatusByIsMindStore();
   }
@@ -218,7 +231,7 @@ class OtherCardDetailsController extends GetxController
   /// 获取菜单的顺序
   Future<void> getMenuSortApi() async {
     try {
-      final _resultProductName = await getMenuName(
+      final _resultProductName = await getMenuSort(
           merchantCode: _cardDetails.value.merchantCode ?? '',
           type: 'clerkNewsName',
           code: 'clerk.news.name');
@@ -255,6 +268,36 @@ class OtherCardDetailsController extends GetxController
         cardDetails.status == 1 &&
         cardDetails.merchantStatus != '0';
     return tempHasAuth;
+  }
+
+  /// 获取当前名片的状态
+  void getStatusByClerk() {
+    String tempStatusText = ClerkStatusText.ojbk;
+    String? merchantStatus = _cardDetails.value.merchantStatus;
+    int? clerkStatus = _cardDetails.value.status;
+    if (_cardDetails.value.merchantCode == 'temporary') {
+      tempStatusText = ClerkStatusText.temporary;
+    }
+    if (merchantStatus != null) {
+      if (merchantStatus == '-1') {
+        tempStatusText = ClerkStatusText.waitPay;
+      } else if (merchantStatus == '0') {
+        tempStatusText = ClerkStatusText.noStatusInMerchant;
+      } else if (merchantStatus == '2') {
+        tempStatusText = ClerkStatusText.auditInMerchant;
+      } else if (merchantStatus == '3') {
+        tempStatusText = ClerkStatusText.pastInMerchant;
+      } else if (merchantStatus == '4') {
+        tempStatusText = ClerkStatusText.rejectInMerchant;
+      }
+    } else if (clerkStatus != null) {
+      if (clerkStatus == 0) {
+        tempStatusText = ClerkStatusText.noStatus;
+      } else if (clerkStatus == 2) {
+        tempStatusText = ClerkStatusText.audit;
+      }
+    }
+    _clerkStatusText(tempStatusText);
   }
 
   /// 获取是否是自己的名片

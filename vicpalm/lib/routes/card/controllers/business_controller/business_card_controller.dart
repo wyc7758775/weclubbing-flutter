@@ -1,7 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -12,6 +17,9 @@ class BusinessCardController extends GetxController {
 
   /// 名片详情数据控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   ///
   final _cardPhone = ''.obs;
@@ -105,5 +113,121 @@ class BusinessCardController extends GetxController {
             .merchantLogos[_cardDetailController.cardDetails.merchantType] ??
         '';
     _logo(tempLogo);
+  }
+
+  ///
+  String teamText() {
+    String teamText = BusinessFunctions.colleagues;
+    int? merchantTypeStatus = _userController.userInfo.merchantTypeStatus;
+
+    if (merchantTypeStatus != null &&
+        (merchantTypeStatus == 1 || merchantTypeStatus == 3) &&
+        _userController.userInfo.merchantCode ==
+            _cardDetailController.cardDetails.merchantCode) {
+      teamText = BusinessFunctions.elite;
+    }
+    return teamText;
+  }
+
+  ///
+  bool is365() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.personal365;
+  }
+
+  ///
+  bool is365Store() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.personal365store;
+  }
+
+  ///
+  bool isOffice() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.official;
+  }
+
+  /// 获取功能按钮的权限
+  List<Map<String, dynamic>> getFunctions() {
+    List<Map<String, dynamic>> tempWidgets = [
+      <String, dynamic>{
+        'text': BusinessFunctions.clerkEdit,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow':
+            (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
+                _cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.poster,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.share,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.market,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.takeClerk,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': _cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.linkPhone,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.exchange,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': !_cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.teamIm,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.myTeam,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
+      <String, dynamic>{
+        'text': teamText(),
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
+    ];
+    return tempWidgets;
+  }
+
+  ///
+  bool hasTeamAuth() {
+    bool auth = _cardDetailController.isMind &&
+        !is365() &&
+        !is365Store() &&
+        !isOffice();
+
+    return auth;
+  }
+
+  /// 功能按钮的主要操作
+  void handleFunction(String type) {
+    if (type == BusinessFunctions.share) {
+      share();
+    }
+  }
+
+  /// 分享名片
+  void share() {
+    if (!isLookEachOther()) {
+      DSToast.show(text: '该企业设置了不可分享');
+      return;
+    }
   }
 }
