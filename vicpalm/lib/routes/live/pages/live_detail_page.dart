@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
@@ -45,36 +47,52 @@ class LiveDetailPage extends StatelessWidget {
           Container(),
           //APP Bar
           Container(
-            color: const Color.fromRGBO(50, 107, 204, 1),
             width: size.width,
             height: size.height * 208 / 812,
             alignment: Alignment.topLeft,
-            padding: const EdgeInsets.only(top: 40),
             child: Stack(
               children: [
                 Container(
+                  width: size.width,
+                  height: size.height * 208 / 812,
+                  color: DSColors.green,
                   child: DSImage.network(
                     livePlayController.merchantInfo.merchant?.headimg ?? "",
                     fit: BoxFit.fill,
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.only(left: 12),
-                      child: DSTouchable(
-                        onPress: () {
-                          Get.back<dynamic>();
-                        },
-                        child: Icon(Icons.arrow_back_ios,
-                            size: 20, color: DSColors.white),
+                //虚化层
+                Positioned.fill(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.06),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    Text("直播详情", style: context.t17.fw500.color_white(context)),
-                    const SizedBox(width: 12),
-                  ],
+                  ),
                 ),
+                Container(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: DSTouchable(
+                            onPress: () {
+                              Get.back<dynamic>();
+                            },
+                            child: Icon(Icons.arrow_back_ios,
+                                size: 20, color: DSColors.white),
+                          ),
+                        ),
+                        Text("直播详情",
+                            style: context.t17.fw500.color_white(context)),
+                        const SizedBox(width: 12),
+                      ],
+                    )),
               ],
             ),
           ),
@@ -88,7 +106,7 @@ class LiveDetailPage extends StatelessWidget {
             top: 98,
             left: (size.width - 68) / 2,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(12.0),
+              borderRadius: BorderRadius.circular(8.0),
               child: Image.network(
                 livePlayController.merchantInfo.merchant?.headimg ?? "",
                 width: 68,

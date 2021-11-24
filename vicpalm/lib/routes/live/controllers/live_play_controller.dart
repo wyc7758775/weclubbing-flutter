@@ -102,17 +102,6 @@ class LivePlayController extends GetxController with CService {
     _selectType(value);
   }
 
-  // ///  商品列表
-  // final _goods = InreWardResponse().obs;
-  //
-  // ///  商品列表
-  // InreWardResponse get goods => _goods.value;
-  //
-  // ///  商品列表
-  // set goods(InreWardResponse value) {
-  //   _goods(value);
-  // }
-
   /// 初始化
   @override
   void onInit() {
@@ -147,7 +136,6 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
@@ -181,7 +169,6 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> getType() async {
     type = await getEventTypes(
@@ -258,13 +245,20 @@ class LivePlayController extends GetxController with CService {
   /// * [InreWardResponse] - 如果为null则返回空的实体
   ///
   Future<InreWardResponse> getData({String? pageIndex}) async {
+    String code = "";
+    if (merchantList.length > selectMerchant) {
+      code = merchantList[selectMerchant].merchant?.code ?? "";
+    }
+    String typeCode = "";
+    if (type.typeList.length > selectType) {
+      typeCode = type.typeList[selectType].code ?? "";
+    }
     return await internalRewardEventPage(
-      storeCode: merchantList[selectMerchant].merchant?.code ?? "",
-      productStoreCode: merchantList[selectMerchant].merchant?.code ==
-              merchantInfo.merchant?.code
+      storeCode: code,
+      productStoreCode: code == merchantInfo.merchant?.code
           ? ""
           : merchantInfo.merchant?.code,
-      typeCode: type.typeList[selectType].code,
+      typeCode: typeCode,
       pageIndex: pageIndex,
     );
   }

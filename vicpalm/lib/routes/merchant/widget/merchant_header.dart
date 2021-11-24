@@ -11,6 +11,7 @@ import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
@@ -286,7 +287,7 @@ class MerchantHeader extends StatelessWidget {
           child: Stack(
             children: [
               DSSwipe(
-                autoPlay: false,
+                autoPlay: true,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 270,
@@ -539,14 +540,18 @@ class MerchantHeader extends StatelessWidget {
                   },
                   child: Row(
                     children: [
-                      ImageIcon(const AssetImage("assets/images/icon_like.png"),
-                          size: 20,
-                          color: helper.isFavorites.value
-                              ? DSColors.red
-                              : DSColors.black9),
+                      helper.isFavorites.value
+                          ? Image.asset(
+                              "assets/images/merchant/icon_merchant_favorites.png",
+                              width: 20,
+                            )
+                          : Image.asset(
+                              "assets/images/icon_like.png",
+                              width: 20,
+                            ),
                       const SizedBox(width: 4),
-                      DSText(
-                        data: "收藏企业",
+                      Text(
+                        helper.isFavorites.value ? "已收藏" : "收藏企业",
                         style: TextStyle(
                             color: helper.isFavorites.value
                                 ? DSColors.red
@@ -557,7 +562,9 @@ class MerchantHeader extends StatelessWidget {
                   ),
                 ),
                 DSTouchable(
-                  onPress: () {},
+                  onPress: () async {
+                    launch("tel://${merchantInfo.merchant?.phone ?? ''}");
+                  },
                   child: Row(
                     children: [
                       Image.asset(
@@ -565,8 +572,8 @@ class MerchantHeader extends StatelessWidget {
                         width: 20,
                       ),
                       const SizedBox(width: 4),
-                      DSText(
-                        data: "致电联系",
+                      Text(
+                        "致电联系",
                         style: TextStyle(color: DSColors.black6, fontSize: 13),
                       )
                     ],

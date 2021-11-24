@@ -706,6 +706,7 @@ mixin CompanyService {
       try {
         final _result = await ApiClient().getResult<dynamic>(
             path: MerchantApi.signIn,
+            showLoading: true,
             query: <String, String>{
               'storeCode': merchantCode,
               'userCode': _userController.userInfo.code!

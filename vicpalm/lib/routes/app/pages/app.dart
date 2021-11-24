@@ -90,7 +90,7 @@ class _AppState extends State<App> {
             ],
             builder: (BuildContext context, Widget? child) {
               final Widget _child = transitionBuilder(context, child);
-              return _child;
+              return WBTheme(child: _child);
             },
           );
         },

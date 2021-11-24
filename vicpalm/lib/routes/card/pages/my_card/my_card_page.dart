@@ -182,8 +182,10 @@ class _MyCartPageState extends State<MyCartPage>
             return getFilter();
           },
           builder: (_, show) {
-            return SizedBox(
+            return Container(
               width: (MediaQuery.of(context).size.width - 32) / 3,
+              // color: index.isOdd ? Colors.cyan : Colors.greenAccent,
+              color: Colors.transparent,
               child: GestureDetector(
                 onTap: () {
                   show();
@@ -536,12 +538,14 @@ class _MyCartPageState extends State<MyCartPage>
           children: [
             Container(
               width: MediaQuery.of(context).size.width,
-              color: DSColors.white,
+              color: context.color_ffffff,
               padding: const EdgeInsets.symmetric(
                 vertical: 8,
-                horizontal: 16,
+                // horizontal: 16,
               ),
+              alignment: Alignment.center,
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: filterMenuBarView(),
               ),
             ),

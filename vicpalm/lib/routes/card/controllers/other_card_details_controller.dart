@@ -196,6 +196,9 @@ class OtherCardDetailsController extends GetxController
         data: result, noMore: result == null || result.isEmpty);
   }
 
+  ///
+  late List<CompanyNewsList> newsList;
+
   /// 获取动态列表数据
   Future<DSListRequestNetworkResult<CompanyNewsList>> getNewsListApi(
       int index) async {
@@ -203,6 +206,7 @@ class OtherCardDetailsController extends GetxController
     try {
       result = await getNewsList(
           index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
+      newsList.addAll(result ?? <CompanyNewsList>[]);
     } catch (error) {
       Logger().debug('getProduct', error: error);
     }

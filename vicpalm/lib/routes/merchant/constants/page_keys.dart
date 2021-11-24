@@ -17,4 +17,7 @@ class CompanyPageKeys {
 
   /// 合伙人动态
   static const String merchantPartnerNews = "/merchantPartnerNews";
+
+  /// 企业展示
+  static const String merchantNewsList = "/merchantNewsList";
 }
