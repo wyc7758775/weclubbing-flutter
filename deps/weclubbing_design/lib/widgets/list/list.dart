@@ -7,6 +7,8 @@ import 'package:flutter/rendering.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/widgets/sliver_list.dart';
+import 'package:weclubbing_design/widgets/list/widgets/sliver_waterfall_flow.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'list/list_library.dart';
@@ -19,6 +21,19 @@ import 'widgets/waterfall_flow_view.dart';
 part 'cache/cache.dart';
 
 part 'list_controller.dart';
+
+/// 渲染分片列表元素函数类型(slivers)
+///
+/// 参数：
+///
+/// * context - 类型 [BuildContext] - 上下文
+///
+/// 返回：
+///
+/// [List] [Widget] 分片列表
+///
+typedef DSListSliversBuilder = List<Widget> Function(
+    BuildContext context, Widget list);
 
 /// 渲染列表子元素函数类型
 ///
@@ -128,9 +143,6 @@ enum DSListType {
 
   /// 瀑布流
   waterfallFlowView,
-
-  /// 自定义
-  custom,
 }
 
 /// 列表
@@ -328,8 +340,11 @@ class DSList<ItemType> extends StatefulWidget {
   /// 空组件 [DSLoader.emptyWidget]
   final Widget? emptyWidget;
 
-  /// 自定义列表
-  final WidgetBuilder? customBuilder;
+  /// 是否分片列表
+  final bool isSliver;
+
+  /// 分片列表
+  final DSListSliversBuilder? sliversBuilder;
 
   /// 列表
   ///
@@ -368,8 +383,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.headerIndex = 0,
     this.refresherFooter,
     this.firstRefresh = true,
-    // this.firstRefreshWidget,
-    // this.emptyWidget,
     this.topBouncing = true,
     this.bottomBouncing = true,
     this.closeToTrailing = false,
@@ -419,7 +432,8 @@ class DSList<ItemType> extends StatefulWidget {
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
-        customBuilder = null,
+        isSliver = false,
+        sliversBuilder = null,
         super(key: key);
 
   /// 宫格
@@ -460,8 +474,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.headerIndex = 0,
     this.refresherFooter,
     this.firstRefresh = true,
-    // this.firstRefreshWidget,
-    // this.emptyWidget,
     this.topBouncing = true,
     this.bottomBouncing = true,
     this.closeToTrailing = false,
@@ -511,7 +523,8 @@ class DSList<ItemType> extends StatefulWidget {
         waterfallFlowCrossAxisCount = 1,
         waterfallFlowMainAxisSpacing = 0,
         waterfallFlowCrossAxisSpacing = 0,
-        customBuilder = null,
+        isSliver = false,
+        sliversBuilder = null,
         super(key: key);
 
   /// 瀑布流
@@ -552,8 +565,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.headerIndex = 0,
     this.refresherFooter,
     this.firstRefresh = true,
-    // this.firstRefreshWidget,
-    // this.emptyWidget,
     this.topBouncing = true,
     this.bottomBouncing = true,
     this.closeToTrailing = false,
@@ -603,22 +614,23 @@ class DSList<ItemType> extends StatefulWidget {
         gridCrossAxisSpacing = 0.0,
         gridChildAspectRatio = 1.0,
         gridMainAxisExtent = 0,
-        customBuilder = null,
+        isSliver = false,
+        sliversBuilder = null,
         super(key: key);
 
-  /// 自定义列表
+  /// 分片列表
   ///
   /// 最小化使用方式
   /// ```dart
-  /// DSList<ListItemInfoModel>.custom(
+  /// DSList<ListItemInfoModel>.sliver(
   ///    requestNetworkData: _getData,
-  ///    customBuilder: _customBuilder,
+  ///    sliversBuilder: _sliversBuilder,
   ///    header: _header,
   ///    footer: _footer,
   /// );
   /// ```
   ///
-  const DSList.custom({
+  const DSList.sliver({
     Key? key,
     this.listController,
     this.refreshController,
@@ -643,14 +655,21 @@ class DSList<ItemType> extends StatefulWidget {
     this.headerIndex = 0,
     this.refresherFooter,
     this.firstRefresh = true,
-    // this.firstRefreshWidget,
-    // this.emptyWidget,
     this.topBouncing = true,
     this.bottomBouncing = true,
+    this.listType = DSListType.listView,
     this.closeToTrailing = false,
     this.lastChildLayoutTypeBuilder,
     this.onExposure,
     this.onRecycle,
+    this.gridCrossAxisCount = 1,
+    this.gridMainAxisSpacing = 0.0,
+    this.gridCrossAxisSpacing = 0.0,
+    this.gridChildAspectRatio = 1.0,
+    this.gridMainAxisExtent = 0,
+    this.waterfallFlowCrossAxisCount = 1,
+    this.waterfallFlowMainAxisSpacing = 0,
+    this.waterfallFlowCrossAxisSpacing = 0,
 
     /// ------
 
@@ -670,6 +689,7 @@ class DSList<ItemType> extends StatefulWidget {
     this.dataFromJson,
     this.dataToJson,
     required this.requestNetworkData,
+    required this.itemBuilder,
     this.header,
     this.footer,
     this.triggerLoadNumber = 10,
@@ -679,22 +699,13 @@ class DSList<ItemType> extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
-    required this.customBuilder,
+    this.sliversBuilder,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
         assert(!cacheable ||
             (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
-        listType = DSListType.custom,
-        gridCrossAxisCount = 1,
-        gridMainAxisSpacing = 0.0,
-        gridCrossAxisSpacing = 0.0,
-        gridChildAspectRatio = 1.0,
-        gridMainAxisExtent = 0,
-        waterfallFlowCrossAxisCount = 1,
-        waterfallFlowMainAxisSpacing = 0,
-        waterfallFlowCrossAxisSpacing = 0,
-        itemBuilder = null,
+        isSliver = true,
         super(key: key);
 
   @override
@@ -867,8 +878,9 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       // () async {},
       onLoad: widget.loadable ? _load : null,
       // () async {},
-      builder: (_) =>
-          _firstRefreshed ? _listBuilder() : const SizedBox.shrink(),
+      builder: (_) => _firstRefreshed
+          ? (widget.isSliver ? _sliverListBuilder() : _listBuilder())
+          : const SizedBox.shrink(),
     );
     if (widget.frameRendering &&
         (widget.listType != DSListType.listView ||
@@ -879,25 +891,31 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     return _buildWidget;
   }
 
-  /// 自定义列表渲染
+  /// 空列表渲染
+  Widget _emptyListBuilder() {
+    final _itemCount = _getItemCount();
+    return CustomScrollView(
+      slivers: List<Widget>.generate(
+        _itemCount,
+        (index) {
+          if (!hasHeader && !hasFooter) {
+            return DSLoaderSliverFillRemaining(
+              child: _itemBuilder(context, index),
+            );
+          }
+          return SliverToBoxAdapter(child: _itemBuilder(context, index));
+        },
+      ),
+    );
+  }
+
+  /// 列表渲染
   Widget _listBuilder() {
     final _itemCount = _getItemCount();
 
-    /// 空数据
+    // 空列表
     if (hasEmpty) {
-      return CustomScrollView(
-        slivers: List<Widget>.generate(
-          _itemCount,
-          (index) {
-            if (!hasHeader && !hasFooter) {
-              return DSLoaderSliverFillRemaining(
-                child: _itemBuilder(context, index),
-              );
-            }
-            return SliverToBoxAdapter(child: _itemBuilder(context, index));
-          },
-        ),
-      );
+      return _emptyListBuilder();
     }
 
     final _listDelegate = DSListDelegate(
@@ -932,7 +950,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
         );
         break;
       case DSListType.gridView:
-        final gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
+        final _gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.gridCrossAxisCount,
           mainAxisSpacing: widget.gridMainAxisSpacing,
           crossAxisSpacing: widget.gridCrossAxisSpacing,
@@ -956,13 +974,13 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
           listDelegate: _listDelegate,
-          gridDelegate: gridDelegate,
+          gridDelegate: _gridDelegate,
           itemCount: _itemCount,
           itemBuilder: _itemBuilder,
         );
         break;
       case DSListType.waterfallFlowView:
-        final gridDelegate =
+        final _gridDelegate =
             DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
           crossAxisCount: widget.waterfallFlowCrossAxisCount,
           mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
@@ -988,16 +1006,98 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
           keyboardDismissBehavior: widget.keyboardDismissBehavior,
           restorationId: widget.restorationId,
           clipBehavior: widget.clipBehavior,
-          gridDelegate: gridDelegate,
+          gridDelegate: _gridDelegate,
           itemCount: _itemCount,
           itemBuilder: _itemBuilder,
         );
         break;
-      case DSListType.custom:
-        _listWidget = widget.customBuilder!(context);
-        break;
     }
     return _listWidget;
+  }
+
+  /// 分片列表渲染
+  Widget _sliverListBuilder() {
+    final _itemCount = _getItemCount();
+
+    // 空列表
+    if (hasEmpty) {
+      return _emptyListBuilder();
+    }
+
+    final _listDelegate = DSListDelegate(
+      closeToTrailing: widget.closeToTrailing,
+      lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,
+      onExposure: widget.onExposure,
+      onRecycle: widget.onRecycle,
+    );
+    final _delegate = SliverChildBuilderDelegate(
+      _itemBuilder,
+      // findChildIndexCallback: widget.findChildIndexCallback,
+      childCount: _itemCount,
+      addAutomaticKeepAlives: widget.addAutomaticKeepAlives,
+      addRepaintBoundaries: widget.addRepaintBoundaries,
+      addSemanticIndexes: widget.addSemanticIndexes,
+      // semanticIndexCallback: widget.semanticIndexCallback,
+      // semanticIndexOffset: widget.semanticIndexOffset,
+    );
+    late Widget _listWidget;
+    switch (widget.listType) {
+      case DSListType.listView:
+        _listWidget = DSSliverList(
+          delegate: _delegate,
+          listDelegate: _listDelegate,
+        );
+        break;
+      case DSListType.gridView:
+        final _gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: widget.gridCrossAxisCount,
+          mainAxisSpacing: widget.gridMainAxisSpacing,
+          crossAxisSpacing: widget.gridCrossAxisSpacing,
+          childAspectRatio: widget.gridChildAspectRatio,
+          mainAxisExtent: widget.gridMainAxisExtent,
+        );
+        _listWidget = DSSliverGrid(
+          delegate: _delegate,
+          gridDelegate: _gridDelegate,
+          listDelegate: _listDelegate,
+        );
+        break;
+      case DSListType.waterfallFlowView:
+        final _gridDelegate =
+            DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+          crossAxisCount: widget.waterfallFlowCrossAxisCount,
+          mainAxisSpacing: widget.waterfallFlowMainAxisSpacing,
+          crossAxisSpacing: widget.waterfallFlowCrossAxisSpacing,
+          closeToTrailing: widget.closeToTrailing,
+          lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,
+          onRecycle: widget.onRecycle,
+          onExposure: widget.onExposure,
+        );
+        _listWidget = DSSliverWaterfallFlow(
+          delegate: _delegate,
+          gridDelegate: _gridDelegate,
+        );
+        break;
+    }
+    return CustomScrollView(
+      slivers: widget.sliversBuilder != null
+          ? widget.sliversBuilder!(context, _listWidget)
+          : [_listWidget],
+      scrollDirection: widget.scrollDirection,
+      reverse: widget.reverse,
+      controller: scrollController,
+      primary: widget.primary,
+      physics: widget.physics,
+      // scrollBehavior: widget.scrollBehavior,
+      // shrinkWrap: widget.shrinkWrap,
+      // anchor: widget.anchor,
+      cacheExtent: widget.cacheExtent,
+      semanticChildCount: widget.semanticChildCount,
+      dragStartBehavior: widget.dragStartBehavior,
+      keyboardDismissBehavior: widget.keyboardDismissBehavior,
+      restorationId: widget.restorationId,
+      clipBehavior: widget.clipBehavior,
+    );
   }
 
   Widget _itemBuilder(BuildContext context, int listIndex) {
