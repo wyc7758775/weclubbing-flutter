@@ -17,4 +17,7 @@ class LivePageKeys {
 
   /// 直播-主播端-详情页
   static const String LiveDetailPage = '/LiveDetailPage';
+
+  /// 直播-主播端-录播视频
+  static const String LiveVideoManagePage = '/LiveVideoManagePage';
 }

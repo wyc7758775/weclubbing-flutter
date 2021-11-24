@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/temporary_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
@@ -67,8 +66,8 @@ class _BusinessPageState extends State<BusinessPage>
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
-  /// 控制器
-  final _detailsController = Get.put(TemporaryCardDetailsController());
+  // /// 控制器
+  // final _detailsController = Get.put(TemporaryCardDetailsController());
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -247,10 +246,9 @@ class _BusinessPageState extends State<BusinessPage>
 
   List<Widget> _headerSliverBuilder(
       BuildContext context, bool innerBoxIsScrolled) {
-    final double windowWidth = MediaQuery.of(context).size.width;
     return <Widget>[
       _buildTitleBar(context),
-      const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      SliverToBoxAdapter(child: BusinessCardFunctions()),
       const SliverToBoxAdapter(child: BusinessCardCopartner()),
       const SliverToBoxAdapter(child: BusinessCardLive()),
       const SliverToBoxAdapter(child: BusinessCardSign()),
@@ -262,20 +260,20 @@ class _BusinessPageState extends State<BusinessPage>
 
   Widget _buildTitleBar(BuildContext context) {
     return Obx(() => DSSliverNavBar(
-          transparencyFactor: 4,
+          transparencyFactor: 2,
           showSafeArea: true,
           toolbarInactiveTextColor: Colors.white,
           toolbarActiveTextColor: Colors.black87,
           toolbarInactiveIconColor: Colors.white,
           toolbarActiveIconColor: Colors.black87,
-          titleText:
-              _cardDetailController.cardDetails.merchantName.toString() ?? '',
+          titleText: _cardDetailController.cardDetails.merchantName.toString(),
           actionsBuilder: (
             BuildContext context,
             double shrinkOffset,
             double? minExtent,
             double maxExtent,
             bool overlapsContent,
+            double ratio,
           ) {
             return [buildDsPopoverButtonView(shrinkOffset)];
           },
@@ -292,11 +290,22 @@ class _BusinessPageState extends State<BusinessPage>
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
           // height: 250,
-          child: DSImage.network(
-            _cardDetailController.cardDetails.bgskinUrl ?? '',
-            height: 250,
-            fit: BoxFit.cover,
-          ),
+          child: _cardDetailController.cardDetails.bgskinUrl == null
+              ? Container(
+                  width: MediaQuery.of(context).size.width,
+                  height: 250,
+                  decoration: const BoxDecoration(
+                    // borderRadius: BorderRadius.circular(12),
+                    borderRadius:
+                        BorderRadius.vertical(bottom: Radius.circular(32)),
+                    color: Colors.blue,
+                  ),
+                )
+              : DSImage.network(
+                  _cardDetailController.cardDetails.bgskinUrl ?? '',
+                  height: 250,
+                  fit: BoxFit.cover,
+                ),
         ));
   }
 
@@ -307,42 +316,53 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildTabBar() {
-    return Container(
+    return Obx(() => Container(
         // margin: const EdgeInsets.only(bottom: 12),
         color: Colors.white,
         child: DSTabBar(
-          controller: _tabController,
-          labelPadding: EdgeInsets.zero,
-          indicator: DSTabBarBoxIndicator(
-            margin: const EdgeInsets.only(bottom: 4),
-            borderSide: const BorderSide(width: 5.0),
-            size: 25,
-            boxShadow: [
-              BoxShadow(
-                color: DSColors.color_7EA4FC.withOpacity(0.6),
-                offset: const Offset(0, 2),
-                blurRadius: 4,
-              ),
-            ],
-            gradient: LinearGradient(
-              colors: [
-                DSColors.color_5ABDFF,
-                DSColors.color_5ABDFF.withOpacity(0.4),
+            controller: _tabController,
+            labelPadding: EdgeInsets.zero,
+            indicator: DSTabBarBoxIndicator(
+              margin: const EdgeInsets.only(bottom: 4),
+              borderSide: const BorderSide(width: 5.0),
+              size: 25,
+              boxShadow: [
+                BoxShadow(
+                  color: DSColors.color_7EA4FC.withOpacity(0.6),
+                  offset: const Offset(0, 2),
+                  blurRadius: 4,
+                ),
               ],
+              gradient: LinearGradient(
+                colors: [
+                  DSColors.color_5ABDFF,
+                  DSColors.color_5ABDFF.withOpacity(0.4),
+                ],
+              ),
             ),
-          ),
-          tabs: const [
-            DSTabBarTab(text: '商品列表'),
-            DSTabBarTab(text: '企业动态'),
-          ],
-        ));
+            tabs: _cardDetailController.menuSort == '0'
+                ? [
+                    DSTabBarTab(text: _cardDetailController.productName),
+                    DSTabBarTab(text: _cardDetailController.newName),
+                  ]
+                : [
+                    DSTabBarTab(text: _cardDetailController.newName),
+                    DSTabBarTab(text: _cardDetailController.productName),
+                  ])));
   }
 
   Widget _buildBody(BuildContext context) {
-    return DSTabBarView(controller: _tabController, children: const [
-      BusinessCardProduct(),
-      BusinessCardNews(),
-    ]);
+    return Obx(() => DSTabBarView(
+        controller: _tabController,
+        children: _cardDetailController.menuSort == '0'
+            ? [
+                BusinessCardProduct(),
+                const BusinessCardNews(),
+              ]
+            : [
+                const BusinessCardNews(),
+                BusinessCardProduct(),
+              ]));
   }
 
   @override

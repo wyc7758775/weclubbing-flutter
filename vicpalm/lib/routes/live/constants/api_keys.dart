@@ -41,4 +41,15 @@ class LiveApiKeys {
 
   /// 获取名片商城
   static const String eventList = "/order/fastevent/inrewardPage";
+
+  /// 获取直播资料库
+  static const String getLivePushFileList =
+      "/remote/biz/user/folder/get/files/by/fileStatus";
+
+  /// 主播端录播视频管理
+  static const String getRecordingHistory = "/im/recording/history/page";
+
+  ///  获取企业的关注人数
+  static const String getCounts =
+      "/order/biz/usermerchantrel/countByMerchantCode";
 }

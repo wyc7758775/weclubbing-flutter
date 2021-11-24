@@ -7,7 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.
 
 /// 搜索数据层
 mixin SearchService {
-  /// 获取名片列表
+  /// 搜索名片(自己的和收藏的)与房间
   ///
   /// * 参数
   ///
@@ -43,21 +43,6 @@ mixin SearchService {
     }
 
     return null;
-
-    // final _result = await HttpControl().get<Map>(
-    //   SearchApi.getAddressBookSearchUrl,
-    //   data: {
-    //     "filter": filter,
-    //     "type": type,
-    //   },
-    //   loading: loading,
-    // );
-    //
-    // if (_result != null) {
-    //   // return _result;
-    // }
-    //
-    // return null;
   }
 
   /// 获取名片的商家列表
@@ -101,20 +86,85 @@ mixin SearchService {
     }
 
     return null;
+  }
 
-    // final _result = await HttpControl().get<Map>(
-    //   SearchApi.getAddressBookSearchUrl,
-    //   data: {
-    //     "filter": filter,
-    //     "type": type,
-    //   },
-    //   loading: loading,
-    // );
-    //
-    // if (_result != null) {
-    //   // return _result;
-    // }
-    //
-    // return null;
+  /// 删除关联关系
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 当前操作人Id
+  /// * [merchantCodes] 类型: [String], 必填, 选中的商家code数组，json.stringfiy()那种
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  ///
+  Future<bool> delMerchantClerk({
+    required String userId,
+    required String merchantCodes,
+    bool? showLoading,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<bool>(
+        path: SearchApi.delMerchantClerkUrl,
+        showErrorToast: true,
+        showLoading: showLoading ?? false,
+        query: <String, String>{
+          "userId": userId,
+          "merchantCodes": merchantCodes,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'delMerchantClerk',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return false;
+  }
+
+  /// 新增关联关系
+  ///
+  /// * 参数
+  ///
+  /// * [userId] 类型: [String], 必填, 当前操作人Id
+  /// * [merchantCodes] 类型: [String], 必填, 商家code数组，json.stringfiy()那种
+  /// * [type] 类型: [String], 必填, 类别,普通传common
+  ///
+  /// * [showLoading] 类型: [bool], 选填, 是否显示loading
+  Future<bool> addMerchantClerk({
+    required String userId,
+    required String merchantCodes,
+    required String type,
+    bool? showLoading,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<bool>(
+        path: SearchApi.addMerchantClerkUrl,
+        showErrorToast: true,
+        showLoading: showLoading ?? false,
+        query: <String, dynamic>{
+          "userId": userId,
+          "merchantCodes": merchantCodes,
+          "type": type,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'addMerchantClerk',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return false;
   }
 }

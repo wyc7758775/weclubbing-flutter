@@ -1,0 +1,222 @@
+import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
+
+import 'dart:io';
+
+/// 数据层服务
+mixin BusinessCardService {
+  /// 查看当前名片的收藏情况
+  /// @clerkId: 当前名片ID
+  Future<bool> checkFollow({
+    required String clerkId,
+  }) async {
+    try {
+      final result = await ApiClient().getResult<bool>(
+        path: MyCardApi.getStatusInCheckFollow,
+        query: <String, String>{
+          'clerkId': clerkId,
+        },
+      );
+      if (result != null) {
+        return result as bool;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
+  }
+
+  /// 收藏
+  /// @clerkId: 当前名片id
+  /// @merchantCode: 当前名片merchantCode
+  /// @userId: 当前登录用户userId
+  Future<bool> addFollowStatus(
+      {required String clerkId,
+      required String merchantCode,
+      required String userId}) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: MyCardApi.addFollowStatus,
+        query: <String, String>{
+          'userId': userId,
+          'merchantCode': merchantCode,
+          'clerkId': clerkId
+        },
+      );
+
+      if (result != null) {
+        return result as bool;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
+  }
+
+  /// 取消收藏
+  /// @clerkId: 当前名片id
+  Future<bool> deleteFollowStatus({
+    required String clerkId,
+  }) async {
+    try {
+      final clerkIds = json.encode([clerkId]);
+      final result = await ApiClient().postResult<bool>(
+        path: MyCardApi.deleteFollowStatus,
+        query: <String, String>{
+          'clerkIds': clerkIds,
+        },
+      );
+
+      if (result != null) {
+        return result as bool;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
+  }
+
+  /// 获取名片商城
+  /// @storeCode: 名片详情对应的企业的code
+  /// @sortType: 在这里固定'customize' 寓意不明
+  /// @sortOrder: 排序，default = 'asc'
+  /// @categoryCode: 商品种类Code
+  /// @excludedProductTypeCodes: 要屏蔽的商品类型，和hidden一起使用
+  /// @hidden: 是否隐藏你要隐藏的商品，和excludedProductTypeCodes一起使用
+  Future<List<GetCardMallGoodsListResponseDataList>>
+      // params.excludedProductTypeCodes = JSON.stringify(['virtual'])
+      // params.hidden = 1
+      getPrivateProducts(
+          {required int pageIndex,
+          required String storeCode,
+          String sortType = 'customize',
+          String sortOrder = 'asc',
+          String? categoryCode}) async {
+    try {
+      int? hidden;
+      String? excludedProductTypeCodes;
+      // 并非不用，只是还要获取一个地方的判断才行
+      if (Platform.isIOS && false) {
+        hidden = 1;
+        excludedProductTypeCodes = json.encode(['virtual']);
+      }
+      final result =
+          await ApiClient().getResult<GetCardMallGoodsListResponseData>(
+        path: MyCardApi.getFasteventInrewardPage,
+        query: <String, dynamic>{
+          'pageIndex': pageIndex,
+          'pageLimit': 20,
+          'storeCode': storeCode,
+          'sortOrder ': 'asc',
+          'categoryCode': categoryCode,
+          'hidden': hidden,
+          'excludedProductTypeCodes': excludedProductTypeCodes
+        },
+      );
+      if (result.data != null &&
+          result.data!.xList != null &&
+          result.data!.xList!.isNotEmpty) {
+        return result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+    return [];
+  }
+
+  /// 获取名片详情菜单的自定义名称
+  /// @merchantCode: 名片详情商家code
+  /// @type: 'clerknewName' / 'clerkProductName'
+  /// @code: 'clerk.product.name' / 'clerk.news.name'
+  Future<BusinessCardMenuNameEntity?> getMenuName(
+      {required String merchantCode,
+      required String type,
+      required String code}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+        path: MyCardApi.getMenuName,
+        query: <String, String>{
+          'merchantCode': merchantCode,
+          'type': type,
+          'code': code
+        },
+      );
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取菜单的先后顺序
+  /// @type: 'merchantIndexCard'
+  /// @code: 'merchant.index.card'
+  Future<BusinessCardMenuNameEntity?> getMenuSort(
+      {required String merchantCode,
+      String type = 'merchantIndexCard',
+      String code = 'merchant.index.card'}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+          path: MyCardApi.getMenuSort,
+          query: <String, String>{
+            'merchantCode': merchantCode,
+            'type': type,
+            'code': code
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取名片详情中的动态
+  ///                     limit: 10,
+  //                     includePlatform: false,
+  //                     setMerchant: true,
+  //                     cache: false,
+  //                     clerk: 1,
+  //                     scope: 'clerk',
+  //                     hidden: 1,
+  Future<BusinessCardMenuNameEntity?> getNewsList(
+      {required String merchantCode,
+      String type = 'merchantIndexCard',
+      String code = 'merchant.index.card'}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+          path: MyCardApi.getNewsList,
+          query: <String, String>{
+            'merchantCode': merchantCode,
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+}

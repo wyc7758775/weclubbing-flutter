@@ -666,7 +666,6 @@ class OrderController extends GetxController with OrderMakeService {
                       fontSize: CustomTheme.fontSize14),
                   contentPadding: EdgeInsets.zero),
               onChanged: (String text) {
-                print('获取当前输入的内容：$text');
                 trackingNumber = text;
               },
             ),

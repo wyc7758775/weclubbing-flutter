@@ -3,9 +3,13 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -93,10 +97,6 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
-
-    final _companyResult = await getCompanyGoodsTypeList(
-        merchantCode: _userController.userInfo.merchantCode ?? '');
-    print(_companyResult);
   }
 
   /// 视图 id
@@ -228,7 +228,7 @@ class LivePushController extends GetxController
   }
 
   /// 请求预播列表
-  Future<DSListRequestNetworkResult<LivePushPrepareEntity>>
+  Future<DSListRequestNetworkResult<LivePushPreparesList>>
       getRequestRecordingPrecast(
     int _pageIndex,
   ) async {
@@ -237,16 +237,10 @@ class LivePushController extends GetxController
       20,
       _controller.chatroomData.id ?? '',
     );
-    final _arr = <LivePushPrepareEntity>[];
-    if (result != null && result['list'] != null) {
-      for (final e in (result['list'] ?? <dynamic>[]) as List) {
-        _arr.add(LivePushPrepareEntity().fromJson(e as Map<String, dynamic>));
-      }
-    }
     if (result != null) {
       return DSListRequestNetworkResult(
-        noMore: _arr.isEmpty,
-        data: _arr,
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
       );
     }
 
@@ -256,9 +250,11 @@ class LivePushController extends GetxController
     );
   }
 
+  /// 获取直播间商品列表
   Future<DSListRequestNetworkResult<LivePushProductsList>>
       getRequestInrewardPage(
     int _pageIndex,
+    String? typeCode,
   ) async {
     final result = await getInrewardPage(
       pageIndex: _pageIndex,
@@ -302,13 +298,20 @@ class LivePushController extends GetxController
 
   /// 关闭直播间
   Future<void> closePushRoom() async {
-    if (!isPortrait.value) {
-      toggleFullScreen();
-      return;
-    }
-    stopPreview();
-    stopPush();
-    Get.back<void>();
+    DSDialog.show(
+      titleText: '提示',
+      messageText: "是否关闭直播间",
+      confirmText: '确定',
+      onConfirm: () {
+        if (!isPortrait.value) {
+          toggleFullScreen();
+          return;
+        }
+        stopPreview();
+        stopPush();
+        Get.back<void>();
+      },
+    );
   }
 
   /// 改变美颜
@@ -347,5 +350,45 @@ class LivePushController extends GetxController
         error: e,
       );
     }
+  }
+
+  /// 获取资料库分页列表
+  Future<DSListRequestNetworkResult<LivePushGetFileListItem>> getFilePagingList(
+      int pageIndex) async {
+    if (_userController.userId == null) {
+      return DSListRequestNetworkResult<LivePushGetFileListItem>(data: []);
+    }
+    final _result = await getLivePushFileList(
+      userId: _userController.userId!,
+      index: pageIndex,
+    );
+
+    return DSListRequestNetworkResult(
+      noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
+      data: _result.data ?? [],
+    );
+  }
+
+  /// 请求录播视频列表
+  Future<DSListRequestNetworkResult<LivePushVideoManageList>>
+      getRequestVideoManage(
+    int _pageIndex,
+  ) async {
+    final result = await getgetVideoManage(
+      _pageIndex,
+      20,
+      _controller.chatroomData.id ?? '',
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 }

@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_clerk_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/search_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class AssociateSearchController extends GetxController with SearchService {
+class AssociateSearchController extends GetxController
+    with SearchService, UserService {
   /// 初始化
   AssociateSearchController();
 
@@ -70,5 +74,50 @@ class AssociateSearchController extends GetxController with SearchService {
       noMore: true,
       data: [],
     );
+  }
+
+  ///
+  Future<bool> delMerchantClerkResult({
+    required String merchantCodes,
+  }) async {
+    if ((userInfo.id ?? "").isEmpty) {
+      DSToast.show(text: "用户id为空");
+      return false;
+    }
+
+    List<String> item = [];
+
+    item.add(merchantCodes);
+
+    final result = await delMerchantClerk(
+      userId: userInfo.id!,
+      merchantCodes: json.encode(item),
+      showLoading: true,
+    );
+
+    return result;
+  }
+
+  ///
+  Future<bool> addMerchantClerkResult({
+    required String merchantCodes,
+  }) async {
+    if ((userInfo.id ?? "").isEmpty) {
+      DSToast.show(text: "用户id为空");
+      return false;
+    }
+
+    List<String> item = [];
+
+    item.add(merchantCodes);
+
+    final result = await addMerchantClerk(
+      userId: userInfo.id!,
+      merchantCodes: json.encode(item),
+      type: 'common',
+      showLoading: true,
+    );
+
+    return result;
   }
 }
