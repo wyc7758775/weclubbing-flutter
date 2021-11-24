@@ -26,7 +26,7 @@ class GetClerkMerchantDataList with JsonConvert<GetClerkMerchantDataList> {
   dynamic? userId;
   dynamic? createdTime;
   dynamic? modifiedTime;
-  dynamic? type;
+  String? type;
   String? merchantCode;
   String? merchantName;
   String? merchantAddr;

@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/partner_search_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/search/partner_search_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/corporate/corporate_rank_response_entity.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +67,34 @@ class _PartnerSearchState extends State<PartnerSearch> {
   /// item视图
   Widget itemView({required CorporateRankResponseEntity item}) {
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        DSDialog.show(
+          titleText: '提示',
+          messageText: '申请为 ${item.name} 的企业合伙人?',
+          onConfirm: () {
+            if ((item.code ?? "").isNotEmpty && (item.name ?? "").isNotEmpty) {
+              Get.toNamed<dynamic>(
+                CardPageKeys.applyCard,
+                arguments: {
+                  "item": ApplyRequest(
+                    merchantCode: item.code!,
+                    // headimg: _myCardController.userInfo.headimg,
+                    // nickname: _myCardController.userInfo.nickname,
+                    company: item.name!,
+                    // phone: _myCardController.userInfo.phone,
+                    wx: "",
+                    address: "",
+                    isManage: true,
+                  ),
+                },
+              )!
+                  .then((dynamic value) {
+                if (value != null) {}
+              });
+            }
+          },
+        );
+      },
       child: Container(
         margin: EdgeInsets.only(
           left: context.wbSize.s12,

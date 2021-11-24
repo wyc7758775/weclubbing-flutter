@@ -39,10 +39,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_respons
 import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_merchant_function_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
@@ -379,6 +379,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/generated/json/company_goods_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_card_live_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/my_card_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_noti_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_noti_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -655,15 +657,15 @@ class JsonConvert<T> {
       case PermissionsListItem:
         return permissionsListItemFromJson(data as PermissionsListItem, json)
             as T;
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityFromJson(
+            data as OrderGetTrackingEntity, json) as T;
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityFromJson(
             data as CustomerClerkListModelEntity, json) as T;
       case CustomerClerkListModelList:
         return customerClerkListModelListFromJson(
             data as CustomerClerkListModelList, json) as T;
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityFromJson(
-            data as OrderGetTrackingEntity, json) as T;
       case GetUserLowerInfoResponseData:
         return getUserLowerInfoResponseDataFromJson(
             data as GetUserLowerInfoResponseData, json) as T;
@@ -1409,9 +1411,8 @@ class JsonConvert<T> {
       case MerchantMemberBalanceRechargeData:
         return merchantMemberBalanceRechargeDataFromJson(
             data as MerchantMemberBalanceRechargeData, json) as T;
-      case GetMerchantInfoData:
-        return getMerchantInfoDataFromJson(data as GetMerchantInfoData, json)
-            as T;
+      case MerchantInfoData:
+        return merchantInfoDataFromJson(data as MerchantInfoData, json) as T;
       case GetMerchantInfoDataMerchantCity:
         return getMerchantInfoDataMerchantCityFromJson(
             data as GetMerchantInfoDataMerchantCity, json) as T;
@@ -2016,6 +2017,8 @@ class JsonConvert<T> {
       case GetCardLiveResponseData:
         return getCardLiveResponseDataFromJson(
             data as GetCardLiveResponseData, json) as T;
+      case MyCardInfoData:
+        return myCardInfoDataFromJson(data as MyCardInfoData, json) as T;
       case SysMsgNotiEntity:
         return sysMsgNotiEntityFromJson(data as SysMsgNotiEntity, json) as T;
       case OrderInfoEntity:
@@ -2367,14 +2370,14 @@ class JsonConvert<T> {
             data as UserMerchantFunctionEntity);
       case PermissionsListItem:
         return permissionsListItemToJson(data as PermissionsListItem);
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityToJson(
             data as CustomerClerkListModelEntity);
       case CustomerClerkListModelList:
         return customerClerkListModelListToJson(
             data as CustomerClerkListModelList);
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case GetUserLowerInfoResponseData:
         return getUserLowerInfoResponseDataToJson(
             data as GetUserLowerInfoResponseData);
@@ -3017,8 +3020,8 @@ class JsonConvert<T> {
       case MerchantMemberBalanceRechargeData:
         return merchantMemberBalanceRechargeDataToJson(
             data as MerchantMemberBalanceRechargeData);
-      case GetMerchantInfoData:
-        return getMerchantInfoDataToJson(data as GetMerchantInfoData);
+      case MerchantInfoData:
+        return merchantInfoDataToJson(data as MerchantInfoData);
       case GetMerchantInfoDataMerchantCity:
         return getMerchantInfoDataMerchantCityToJson(
             data as GetMerchantInfoDataMerchantCity);
@@ -3562,6 +3565,8 @@ class JsonConvert<T> {
         return companyGoodsListMerchantToJson(data as CompanyGoodsListMerchant);
       case GetCardLiveResponseData:
         return getCardLiveResponseDataToJson(data as GetCardLiveResponseData);
+      case MyCardInfoData:
+        return myCardInfoDataToJson(data as MyCardInfoData);
       case SysMsgNotiEntity:
         return sysMsgNotiEntityToJson(data as SysMsgNotiEntity);
       case OrderInfoEntity:
@@ -3936,14 +3941,14 @@ class JsonConvert<T> {
     if (type == (PermissionsListItem).toString()) {
       return PermissionsListItem().fromJson(json);
     }
+    if (type == (OrderGetTrackingEntity).toString()) {
+      return OrderGetTrackingEntity().fromJson(json);
+    }
     if (type == (CustomerClerkListModelEntity).toString()) {
       return CustomerClerkListModelEntity().fromJson(json);
     }
     if (type == (CustomerClerkListModelList).toString()) {
       return CustomerClerkListModelList().fromJson(json);
-    }
-    if (type == (OrderGetTrackingEntity).toString()) {
-      return OrderGetTrackingEntity().fromJson(json);
     }
     if (type == (GetUserLowerInfoResponseData).toString()) {
       return GetUserLowerInfoResponseData().fromJson(json);
@@ -4760,8 +4765,8 @@ class JsonConvert<T> {
     if (type == (MerchantMemberBalanceRechargeData).toString()) {
       return MerchantMemberBalanceRechargeData().fromJson(json);
     }
-    if (type == (GetMerchantInfoData).toString()) {
-      return GetMerchantInfoData().fromJson(json);
+    if (type == (MerchantInfoData).toString()) {
+      return MerchantInfoData().fromJson(json);
     }
     if (type == (GetMerchantInfoDataMerchantCity).toString()) {
       return GetMerchantInfoDataMerchantCity().fromJson(json);
@@ -5405,6 +5410,9 @@ class JsonConvert<T> {
     if (type == (GetCardLiveResponseData).toString()) {
       return GetCardLiveResponseData().fromJson(json);
     }
+    if (type == (MyCardInfoData).toString()) {
+      return MyCardInfoData().fromJson(json);
+    }
     if (type == (SysMsgNotiEntity).toString()) {
       return SysMsgNotiEntity().fromJson(json);
     }
@@ -5986,6 +5994,12 @@ class JsonConvert<T> {
           .map<PermissionsListItem>((e) => PermissionsListItem().fromJson(e))
           .toList() as M;
     }
+    if (<OrderGetTrackingEntity>[] is M) {
+      return data
+          .map<OrderGetTrackingEntity>(
+              (e) => OrderGetTrackingEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<CustomerClerkListModelEntity>[] is M) {
       return data
           .map<CustomerClerkListModelEntity>(
@@ -5996,12 +6010,6 @@ class JsonConvert<T> {
       return data
           .map<CustomerClerkListModelList>(
               (e) => CustomerClerkListModelList().fromJson(e))
-          .toList() as M;
-    }
-    if (<OrderGetTrackingEntity>[] is M) {
-      return data
-          .map<OrderGetTrackingEntity>(
-              (e) => OrderGetTrackingEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetUserLowerInfoResponseData>[] is M) {
@@ -7470,9 +7478,9 @@ class JsonConvert<T> {
               (e) => MerchantMemberBalanceRechargeData().fromJson(e))
           .toList() as M;
     }
-    if (<GetMerchantInfoData>[] is M) {
+    if (<MerchantInfoData>[] is M) {
       return data
-          .map<GetMerchantInfoData>((e) => GetMerchantInfoData().fromJson(e))
+          .map<MerchantInfoData>((e) => MerchantInfoData().fromJson(e))
           .toList() as M;
     }
     if (<GetMerchantInfoDataMerchantCity>[] is M) {
@@ -8683,6 +8691,11 @@ class JsonConvert<T> {
       return data
           .map<GetCardLiveResponseData>(
               (e) => GetCardLiveResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<MyCardInfoData>[] is M) {
+      return data
+          .map<MyCardInfoData>((e) => MyCardInfoData().fromJson(e))
           .toList() as M;
     }
     if (<SysMsgNotiEntity>[] is M) {
