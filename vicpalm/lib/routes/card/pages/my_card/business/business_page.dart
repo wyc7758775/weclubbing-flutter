@@ -357,10 +357,10 @@ class _BusinessPageState extends State<BusinessPage>
         children: _cardDetailController.menuSort == '0'
             ? [
                 BusinessCardProduct(),
-                const BusinessCardNews(),
+                BusinessCardNews(),
               ]
             : [
-                const BusinessCardNews(),
+                BusinessCardNews(),
                 BusinessCardProduct(),
               ]));
   }

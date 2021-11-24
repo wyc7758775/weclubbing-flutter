@@ -5,8 +5,11 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
+
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 
 /// 数据层服务
 mixin BusinessCardService {
@@ -164,19 +167,20 @@ mixin BusinessCardService {
   /// 获取菜单的先后顺序
   /// @type: 'merchantIndexCard'
   /// @code: 'merchant.index.card'
-  Future<BusinessCardMenuNameEntity?> getMenuSort(
+  Future<List<BusinessSortResponseEntity>?> getMenuSort(
       {required String merchantCode,
       String type = 'merchantIndexCard',
       String code = 'merchant.index.card'}) async {
     try {
-      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
-          path: MyCardApi.getMenuSort,
-          query: <String, String>{
-            'merchantCode': merchantCode,
-            'type': type,
-            'code': code
-          },
-          showLoading: true);
+      final result = await ApiClient()
+          .getResult<List<BusinessSortResponseEntity>>(
+              path: MyCardApi.getMenuSort,
+              query: <String, String>{
+                'merchantCode': merchantCode,
+                'type': type,
+                'code': code
+              },
+              showLoading: true);
 
       if (result.data != null) {
         return result.data!;
@@ -190,27 +194,36 @@ mixin BusinessCardService {
   }
 
   /// 获取名片详情中的动态
-  ///                     limit: 10,
-  //                     includePlatform: false,
-  //                     setMerchant: true,
-  //                     cache: false,
-  //                     clerk: 1,
-  //                     scope: 'clerk',
-  //                     hidden: 1,
-  Future<BusinessCardMenuNameEntity?> getNewsList(
-      {required String merchantCode,
-      String type = 'merchantIndexCard',
-      String code = 'merchant.index.card'}) async {
+  /// @merchantCode: 名片详情的企业CODE
+  /// @skip: 唉
+  /// @type: 动态的类型
+  /// @limit: 10,
+  /// @includePlatform: false,
+  /// @setMerchant: true,
+  /// @cache: false,
+  /// @clerk: 1,
+  /// @scope: 'clerk',
+  /// @hidden: 1,
+  Future<List<CompanyNewsList>?> getNewsList(
+      {required String merchantCode, required int index, String? type}) async {
     try {
-      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+      final result = await ApiClient().getResult<List<CompanyNewsList>>(
           path: MyCardApi.getNewsList,
-          query: <String, String>{
+          query: <String, dynamic>{
             'merchantCode': merchantCode,
+            'skip': (index - 1) * 10,
+            'limit': 10,
+            'type': type,
+            'includePlatform': false,
+            'setMerchant': true,
+            'cache': false,
+            'scope': 'clerk',
+            'hidden': 1,
           },
-          showLoading: true);
+          showLoading: false);
 
       if (result.data != null) {
-        return result.data!;
+        return result.data;
       }
     } catch (error) {
       Logger().debug(
