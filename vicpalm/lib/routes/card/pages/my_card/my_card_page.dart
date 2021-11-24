@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
@@ -45,6 +46,95 @@ class _MyCartPageState extends State<MyCartPage>
     super.initState();
   }
 
+  /// 没有
+  Widget noMineClerkView() {
+    return DSTouchable(
+      onPress: () {
+        final merchantCode = _myCardController.userInfo.merchantCode;
+        if ((merchantCode ?? "").isNotEmpty) {
+          Get.toNamed<dynamic>(
+            CardPageKeys.applyCard,
+            arguments: {
+              "item": ApplyRequest(
+                merchantCode: merchantCode!,
+                headimg: _myCardController.userInfo.headimg,
+                nickname: _myCardController.userInfo.nickname,
+                company: _myCardController.userInfo.merchants?[0].name ?? "",
+                phone: _myCardController.userInfo.phone,
+                wx: "",
+                address: "",
+                isManage: true,
+              ),
+            },
+          )!
+              .then((dynamic value) {
+            if (value != null) {
+              _myCardController.getMyCardDsListController.refresh();
+            }
+          });
+        }
+      },
+      child: Container(
+        width: MediaQuery.of(context).size.width,
+        height: 56,
+        margin: EdgeInsets.only(
+          left: context.wbSize.s16,
+          right: context.wbSize.s16,
+          top: context.wbSize.s12,
+        ),
+        padding: EdgeInsets.only(
+          left: context.wbSize.s12,
+          right: context.wbSize.s12,
+        ),
+        decoration: BoxDecoration(
+          // color: Colors.orange,
+          // color: Colors.orange,
+          color: context.color_ffffff,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            DSImage.asset(
+              "assets/images/card/icon_manege_blue.png",
+              width: 40,
+              height: 40,
+            ),
+            SizedBox(
+              width: context.wbSize.s12,
+            ),
+            Expanded(
+              child: Text(
+                '您有名片待领取',
+                style: context.t14,
+              ),
+            ),
+            Text(
+              ' 1 张',
+              style: context.t14,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget mineClerkItemView() {
+    final cardInfo = CardInfoResponseData();
+
+    cardInfo.id = _myCardController.myCardInfoData.id;
+    cardInfo.headimg = _myCardController.myCardInfoData.headimg;
+    cardInfo.merchantBgUrls = _myCardController.myCardInfoData.merchantBgUrls;
+    cardInfo.merchantName = _myCardController.myCardInfoData.merchantName;
+    cardInfo.name = _myCardController.myCardInfoData.name;
+    cardInfo.role = _myCardController.myCardInfoData.role;
+    cardInfo.position = _myCardController.myCardInfoData.position;
+    cardInfo.merchantType = _myCardController.myCardInfoData.merchantType;
+    cardInfo.branchCount = _myCardController.myCardInfoData.branchCount;
+    cardInfo.memberCount = _myCardController.myCardInfoData.memberCount;
+
+    return _itemBuilder(cardInfo);
+  }
+
   /// 获取直播列表
   Widget headerView() {
     return Column(
@@ -71,51 +161,11 @@ class _MyCartPageState extends State<MyCartPage>
                   ),
                 );
         }),
-        // DSTouchable(
-        //   onPress: () {
-        //     Get.toNamed<dynamic>(CardPageKeys.applyCard);
-        //   },
-        //   child: Container(
-        //     width: MediaQuery.of(context).size.width,
-        //     height: 56,
-        //     margin: EdgeInsets.only(
-        //       left: context.wbSize.s16,
-        //       right: context.wbSize.s16,
-        //       top: context.wbSize.s12,
-        //     ),
-        //     padding: EdgeInsets.only(
-        //       left: context.wbSize.s12,
-        //       right: context.wbSize.s12,
-        //     ),
-        //     decoration: BoxDecoration(
-        //       color: Colors.orange,
-        //       // color: Colors.orange,
-        //       borderRadius: BorderRadius.circular(12),
-        //     ),
-        //     child: Row(
-        //       children: [
-        //         DSImage.asset(
-        //           "assets/images/card/icon_manege_blue.png",
-        //           width: 40,
-        //           height: 40,
-        //         ),
-        //         SizedBox(
-        //           width: context.wbSize.s12,
-        //         ),
-        //         Expanded(
-        //           child: Text(
-        //             '您有名片待领取',
-        //             style: context.t14,
-        //           ),
-        //         ),
-        //         Text(
-        //           ' 1 张',
-        //           style: context.t14,
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // ),
+        Obx(() {
+          return (_myCardController.myCardInfoData.id ?? "").isNotEmpty
+              ? mineClerkItemView()
+              : noMineClerkView();
+        }),
       ],
     );
   }
@@ -453,7 +503,7 @@ class _MyCartPageState extends State<MyCartPage>
         onFail: () {
           DSDialog.show(
             titleText: '提示',
-            messageText: '是否要删除该名片',
+            messageText: '是否要删除该名片111',
           );
           // print('print 10:57: 删除名片}');
         },
@@ -504,6 +554,7 @@ class _MyCartPageState extends State<MyCartPage>
                 //       ? Container()
                 //       : headerView();
                 // }),
+                // emptyWidget: Container(),
                 header: headerView(),
                 itemBuilder: (CardInfoResponseData item, int index) {
                   return _itemBuilder(item);

@@ -100,7 +100,7 @@ getClerkMerchantDataListFromJson(
     data.modifiedTime = json['modifiedTime'];
   }
   if (json['type'] != null) {
-    data.type = json['type'];
+    data.type = json['type'].toString();
   }
   if (json['merchantCode'] != null) {
     data.merchantCode = json['merchantCode'].toString();

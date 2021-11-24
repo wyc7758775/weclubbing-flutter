@@ -3,8 +3,8 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/apply_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/get_merchant_info_entity.dart';
 
-/// create by 韦斌 on 2021/9/16 11:38
-/// 说明: 通讯录数据层
+/// create by 韦斌 on 2021/11/22 17:10
+/// 说明: 申请名片数据层
 mixin ApplyService {
   /// 获取企业名片申请状态
   ///
@@ -14,12 +14,12 @@ mixin ApplyService {
   ///
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   ///
-  Future<void> getClerkApplyState({
+  Future<int?> getClerkApplyState({
     required String merchantCode,
     bool? showLoading = false,
   }) async {
     try {
-      final _result = await ApiClient().getResult<Map>(
+      final _result = await ApiClient().getResult<int>(
         path: ApplyApi.getClerkApplyStateUrl,
         showLoading: showLoading ?? false,
         query: <String, dynamic>{
@@ -28,7 +28,7 @@ mixin ApplyService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -49,12 +49,12 @@ mixin ApplyService {
   ///
   /// * [showLoading] 类型: String, 选填, 是否显示loading
   ///
-  Future<GetMerchantInfoData?> getMerchantInfo({
+  Future<MerchantInfoData?> getMerchantInfo({
     String? merchantCode,
     bool? showLoading = false,
   }) async {
     try {
-      final _result = await ApiClient().getResult<GetMerchantInfoData>(
+      final _result = await ApiClient().getResult<MerchantInfoData>(
         path: ApplyApi.getMerchantInfoUrl,
         showLoading: showLoading ?? false,
         query: <String, dynamic>{
@@ -88,12 +88,14 @@ mixin ApplyService {
   /// * [sex] 类型: [String], 选填, 性别
   /// * [headimg] 类型: [String], 选填, 头像
   /// * [position] 类型: [String], 选填, 职位
+  /// * [company] 类型: [String], 选填, 公司
   /// * [qq] 类型: [String], 选填, QQ
   /// * [wx] 类型: [String], 选填, 微信
   /// * [inviteStatus] 类型: [int], 选填, 是否邀请
   /// * [role] 类型: [String], 选填, 名片角色
   /// * [parentUserId] 类型: [String], 选填, 上级userId
   /// * [clerkCityId] 类型: [String], 选填, 名片城市id
+  /// * [status] 类型: [int], 选填, 状态
   /// * [userId] 类型: [String], 选填, 测试专用用户id
   /// * [videoUrl] 类型: [String], 选填, 视频地址url
   /// * [voiceUrl] 类型: [String], 选填, 音频url
@@ -118,12 +120,14 @@ mixin ApplyService {
     String? sex,
     String? headimg,
     String? position,
+    String? company,
     String? qq,
     String? wx,
     int? inviteStatus,
     String? role,
     String? parentUserId,
     String? clerkCityId,
+    int? status,
     String? userId,
     String? videoUrl,
     String? voiceUrl,
@@ -141,6 +145,7 @@ mixin ApplyService {
     try {
       final _result = await ApiClient().postResult<int>(
         path: ApplyApi.applyMerchantClerkUrl,
+        showErrorToast: true,
         showLoading: loading ?? false,
         query: <String, dynamic>{
           "merchantCode": merchantCode,
@@ -151,12 +156,14 @@ mixin ApplyService {
           "sex": sex,
           "headimg": headimg,
           "position": position,
+          "company": company,
           "qq": qq,
           "wx": wx,
           "inviteStatus": inviteStatus,
           "role": role,
           "parentUserId": parentUserId,
           "clerkCityId": clerkCityId,
+          "status": status,
           "userId": userId,
           "videoUrl": videoUrl,
           "voiceUrl": voiceUrl,
