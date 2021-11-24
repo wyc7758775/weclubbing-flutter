@@ -111,7 +111,7 @@ class _CardSearchState extends State<CardSearch> {
         onItem: (value) {
           // print('print 10:55: 点击了名片}');
           if (value != null) {
-            _myCardController.jumpCardDetails(item: value);
+            _cardSearchController.jumpCardDetails(item: value);
           }
         },
         onDataAnalysis: (index) {

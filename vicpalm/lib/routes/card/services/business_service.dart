@@ -188,4 +188,35 @@ mixin BusinessCardService {
       );
     }
   }
+
+  /// 获取名片详情中的动态
+  ///                     limit: 10,
+  //                     includePlatform: false,
+  //                     setMerchant: true,
+  //                     cache: false,
+  //                     clerk: 1,
+  //                     scope: 'clerk',
+  //                     hidden: 1,
+  Future<BusinessCardMenuNameEntity?> getNewsList(
+      {required String merchantCode,
+      String type = 'merchantIndexCard',
+      String code = 'merchant.index.card'}) async {
+    try {
+      final result = await ApiClient().getResult<BusinessCardMenuNameEntity>(
+          path: MyCardApi.getNewsList,
+          query: <String, String>{
+            'merchantCode': merchantCode,
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
@@ -6,11 +7,46 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/repositories/my_card_repository.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 
 /// 数据层服务
 mixin CardService {
+  /// 获取我的名片信息
+  ///
+  /// * 参数
+  ///
+  /// * [merchantCode] 类型: [String], 必填, 商家编码
+  ///
+  /// * [showLoading] 类型: [String], 选填, 是否显示loading
+  ///
+  Future<MyCardInfoData?> getMyCardInfo({
+    required String merchantCode,
+    bool? showLoading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<MyCardInfoData>(
+        path: MyCardApi.getMyCardInfoUrl,
+        showLoading: showLoading ?? false,
+        query: <String, dynamic>{
+          "merchantCode": merchantCode,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMyCardInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
+
   /// 获取我的名片的行业列表
   ///
   /// * 参数
@@ -120,6 +156,9 @@ mixin CardService {
   /// * [filter] 类型: [String], 选填, 过滤条件（旧版app兼容用，五一后删除,理论上跟tagCode的值一样，传tagCode，orderby这些不传）
   /// * [level] 类型: [String], 选填, 商家级别,merchant为基础，channel为品牌，ultimate为旗舰商家级别
   /// * [app] 类型: [String], 选填, 根据商家平台类型获取对应的数据，例如travel、education等不同的行业
+  /// * [client] 类型: [String], 选填,
+  /// * [mineMerchantCode] 类型: [String], 选填,
+  ///
   /// * [loading] 类型: [bool], 选填, 是否显示loading
   Future<List<CardInfoResponseData>?> getMyCardList({
     String? tagCode,
@@ -132,6 +171,8 @@ mixin CardService {
     String? filter,
     String? level,
     String? app,
+    String? client,
+    String? mineMerchantCode,
     bool? loading,
   }) async {
     // try {
@@ -196,6 +237,8 @@ mixin CardService {
         "filter": filter,
         "level": level,
         "app": app,
+        "client": client,
+        "mineMerchantCode": mineMerchantCode,
       },
       loading: loading,
     );
@@ -630,12 +673,13 @@ mixin CardService {
   /// * [id] 类型: String, 必填, 名片id
   /// * [merchantCode] 类型: String, 必填, 商家code
   /// * [userId] 类型: String, 选填, 测试用userId
-  /// * [loading] 类型: bool, 选填, 是否显示loading
+  ///
+  /// * [showLoading] 类型: bool, 选填, 是否显示loading
   Future<bool> delClerk({
     required String id,
     required String merchantCode,
     String? userId,
-    bool? loading,
+    bool? showLoading,
   }) async {
     // try {
     //   final _result = await _myCardRepository.delClerk(
@@ -654,20 +698,45 @@ mixin CardService {
     //     stackTrace: stackTrace,
     //   );
     // }
-    final _result = await HttpControl().get<ResultInfo>(
-      MyCardApi.delClerk,
-      data: {
-        "id": id,
-        "merchantCode": merchantCode,
-        "userId": userId,
-      },
-      loading: loading,
-    );
 
-    if (_result?.result != null && _result!.result!) {
-      return true;
+    try {
+      final _result = await ApiClient().postResult<bool>(
+        path: MyCardApi.delClerkUrl,
+        showLoading: showLoading ?? false,
+        query: <String, dynamic>{
+          "id": id,
+          "merchantCode": merchantCode,
+          "userId": userId,
+        },
+      );
+
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'delClerk',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
 
     return false;
+
+    // final _result = await HttpControl().get<ResultInfo>(
+    //   MyCardApi.delClerkUrl,
+    //   data: {
+    //     "id": id,
+    //     "merchantCode": merchantCode,
+    //     "userId": userId,
+    //   },
+    //   loading: showLoading,
+    // );
+    //
+    // if (_result?.result != null && _result!.result!) {
+    //   return true;
+    // }
+    //
+    // return false;
   }
 }

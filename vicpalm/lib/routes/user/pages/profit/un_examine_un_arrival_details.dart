@@ -70,7 +70,7 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
           String skuName = "";
           String orderNo = "";
           String createTime = "";
-          String coupons = "";
+          String discount = "";
           int carriage = 0;
 
           if (type == "1") {
@@ -82,12 +82,27 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
             attr = orderInfo.value.productDescription ?? "";
 
             money =
-                "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
+                "￥${Util.getPriceInFen2yuan(orderInfo.value.price.toString())}";
 
             totalMoney =
                 "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
+
             count = "x${orderInfo.value.num ?? 0}";
             skuName = orderInfo.value.skuName ?? "";
+
+            if (((orderInfo.value.totalPrice ?? 0) -
+                    ((orderInfo.value.price ?? 0) *
+                        (orderInfo.value.num ?? 1)) -
+                    (orderInfo.value.carriage ?? 0)) !=
+                0) {
+              discount =
+                  "￥${Util.getPriceInFen2yuan(((orderInfo.value.totalPrice ?? 0) - ((orderInfo.value.price ?? 0) * (orderInfo.value.num ?? 1)) - (orderInfo.value.carriage ?? 0)).toString())}";
+            }
+
+            if (orderInfo.value.carriage != null) {
+              carriage = orderInfo.value.carriage ?? 0;
+            }
+
             orderNo = "订单编号：${orderInfo.value.code}";
             createTime =
                 "下单日期：${DateTime.fromMillisecondsSinceEpoch(orderInfo.value.createdTime ?? 0).format(format: "yyyy年MM月dd日 HH:mm:ss")}";
@@ -97,30 +112,6 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
             createTime = "创建日期：${Get.parameters["createTime"] ?? ""}";
             image = Get.parameters["goodsImage"] ?? "";
             orderNo = "订单编号：${orderInfo.value.code}";
-            count = "x1";
-
-            if (Get.parameters["num"] != null && Get.parameters["num"] != "0") {
-              count = "x${Get.parameters["num"]}";
-            }
-
-            if (Get.parameters["relationType"] ==
-                "relation_type_customer_order") {
-              money = "￥${Get.parameters["itemPrice"] ?? ""}";
-              if (orderInfo.value.totalPrice != null) {
-                totalMoney =
-                    "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
-              }
-
-              coupons = Get.parameters["coupons"] ?? "";
-
-              if (orderInfo.value.carriage != null) {
-                carriage = orderInfo.value.carriage ?? 0;
-              }
-            }
-
-            // if (!image.startsWith("http")) {
-            //   image = Commons.getGoodsPoster(image);
-            // }
 
             if (image.contains("illustration")) {
               image = Commons.getGoodsPoster(image);
@@ -130,6 +121,46 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
 
               image = url + image;
             }
+
+            if (Get.parameters["relationType"] ==
+                "relation_type_customer_order") {
+              image = Commons.getGoodsPoster(
+                  (orderInfo.value.productFileUrls ?? []).isNotEmpty
+                      ? orderInfo.value.productFileUrls![0].toString()
+                      : "");
+              title = orderInfo.value.productName ?? "";
+              attr = orderInfo.value.productDescription ?? "";
+
+              money =
+                  "￥${Util.getPriceInFen2yuan(orderInfo.value.price.toString())}";
+
+              totalMoney =
+                  "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
+
+              count = "x${orderInfo.value.num ?? 0}";
+              skuName = orderInfo.value.skuName ?? "";
+
+              if (((orderInfo.value.totalPrice ?? 0) -
+                      ((orderInfo.value.price ?? 0) *
+                          (orderInfo.value.num ?? 1)) -
+                      (orderInfo.value.carriage ?? 0)) !=
+                  0) {
+                discount =
+                    "￥${Util.getPriceInFen2yuan(((orderInfo.value.totalPrice ?? 0) - ((orderInfo.value.price ?? 0) * (orderInfo.value.num ?? 1)) - (orderInfo.value.carriage ?? 0)).toString())}";
+              }
+
+              if (orderInfo.value.carriage != null) {
+                carriage = orderInfo.value.carriage ?? 0;
+              }
+
+              orderNo = "订单编号：${orderInfo.value.code}";
+              createTime =
+                  "下单日期：${DateTime.fromMillisecondsSinceEpoch(orderInfo.value.createdTime ?? 0).format(format: "yyyy年MM月dd日 HH:mm:ss")}";
+            }
+
+            // if (!image.startsWith("http")) {
+            //   image = Commons.getGoodsPoster(image);
+            // }
           }
 
           return Column(
@@ -190,11 +221,21 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                   ],
                                 ),
                                 if (attr.isNotEmpty)
-                                  Text(
-                                    attr,
-                                    style: TextStyle(
-                                        color: DSColors.black6, fontSize: 13),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          attr,
+                                          style: TextStyle(
+                                              color: DSColors.black6,
+                                              fontSize: 13),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        ),
+                                      )
+                                    ],
                                   ),
+                                /*
                                 if (type != "1" &&
                                     Get.parameters["relationType"] ==
                                         "relation_type_customer_order")
@@ -209,6 +250,8 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                       ),
                                     ],
                                   ),
+
+                                 */
                                 Expanded(child: Container()),
                                 if (skuName.isNotEmpty)
                                   Row(
@@ -235,25 +278,8 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                         ],
                       ),
                     ),
-                    if (totalMoney.isNotEmpty) const SizedBox(height: 12),
-                    if (totalMoney.isNotEmpty)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "商品总价",
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 14),
-                          ),
-                          Text(
-                            totalMoney,
-                            style:
-                                TextStyle(color: DSColors.black6, fontSize: 14),
-                          )
-                        ],
-                      ),
-                    if (coupons.isNotEmpty) const SizedBox(height: 8),
-                    if (coupons.isNotEmpty)
+                    if (discount.isNotEmpty) const SizedBox(height: 8),
+                    if (discount.isNotEmpty)
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -263,7 +289,7 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                 TextStyle(color: DSColors.black6, fontSize: 14),
                           ),
                           Text(
-                            "￥${Util.getPriceInFen2yuan(coupons.toString())}",
+                            discount,
                             style:
                                 TextStyle(color: DSColors.black6, fontSize: 14),
                           ),
@@ -284,6 +310,23 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                             style:
                                 TextStyle(color: DSColors.black6, fontSize: 14),
                           ),
+                        ],
+                      ),
+                    if (totalMoney.isNotEmpty) const SizedBox(height: 12),
+                    if (totalMoney.isNotEmpty)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "商品总价",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                          Text(
+                            totalMoney,
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          )
                         ],
                       ),
                   ],

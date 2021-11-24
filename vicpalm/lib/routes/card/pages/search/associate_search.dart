@@ -65,9 +65,48 @@ class _AssociateSearchState extends State<AssociateSearch> {
   }
 
   /// item视图
-  Widget itemView({required GetClerkMerchantDataList item}) {
+  Widget itemView({
+    required GetClerkMerchantDataList item,
+    required Function(int isLike) callBack,
+  }) {
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        if ((item.merchantCode ?? "").isEmpty) {
+          return;
+        }
+
+        DSDialog.show(
+          titleText: (item.type ?? "").isNotEmpty ? "取消关联" : "关联企业",
+          messageText: (item.type ?? "").isNotEmpty
+              ? "是否取消与企业 ${item.merchantName} 进行关联"
+              : "是否与企业 ${item.merchantName} 进行关联",
+          labelText:
+              (item.type ?? "").isNotEmpty ? "取消关联后仍可重新关联" : "关联后可手动取消关联",
+          onConfirm: () {
+            if ((item.type ?? "").isNotEmpty) {
+              _associateSearchController
+                  .delMerchantClerkResult(
+                merchantCodes: item.merchantCode!,
+              )
+                  .then((value) {
+                if (value) {
+                  callBack(0);
+                }
+              });
+            } else {
+              _associateSearchController
+                  .addMerchantClerkResult(
+                merchantCodes: item.merchantCode!,
+              )
+                  .then((value) {
+                if (value) {
+                  callBack(1);
+                }
+              });
+            }
+          },
+        );
+      },
       child: Container(
         margin: EdgeInsets.only(
           left: context.wbSize.s12,
@@ -96,7 +135,7 @@ class _AssociateSearchState extends State<AssociateSearch> {
                     style: context.t16.fw600,
                   ),
                 ),
-                item.type != null
+                (item.type ?? "").isNotEmpty
                     ? Container(
                         color: context.color_f1f2f5,
                         padding: EdgeInsets.all(context.wbSize.s2),
@@ -177,16 +216,7 @@ class _AssociateSearchState extends State<AssociateSearch> {
         ),
       ],
       body: Container(
-        margin: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom,
-        ),
-        // padding: EdgeInsets.only(
-        //   left: DSCommonStyles.spacingSm,
-        //   right: DSCommonStyles.spacingSm,
-        // ),
-        width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height,
-        // color: Colors.orange,
+        color: context.color_ffffff,
         child: Column(
           children: [
             Container(
@@ -215,9 +245,25 @@ class _AssociateSearchState extends State<AssociateSearch> {
                 requestNetworkData:
                     _associateSearchController.getClerkMerchantResult,
                 itemBuilder: (GetClerkMerchantDataList item, int index) {
-                  return itemView(item: item);
+                  return itemView(
+                    item: item,
+                    callBack: (int isLike) {
+                      if (isLike == 0) {
+                        item.type = "";
+                      } else if (isLike == 1) {
+                        item.type = "common";
+                      }
+                      _associateSearchController.refreshController
+                          .upadteAt(index, item);
+                    },
+                  );
                 },
               ),
+            ),
+            Container(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).padding.bottom,
+              color: Colors.white,
             ),
           ],
         ),

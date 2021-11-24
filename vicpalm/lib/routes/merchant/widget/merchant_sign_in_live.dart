@@ -6,34 +6,42 @@ import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 签到
-class MerchantSignInLive extends StatelessWidget {
+class MerchantSignInLive extends StatefulWidget {
   ///
   MerchantSignInLive({
     Key? key,
     required this.merchantInfo,
-    required bool isSign,
+    required this.isSign,
     required this.showSign,
-  }) : super(key: key) {
-    signIn(isSign);
-  }
+  }) : super(key: key);
 
   /// 企业实体
   final CompanyInfo merchantInfo;
 
-  /// 企业数据控制器
-  final controller = Get.find<CompanyController>();
-
   /// 是否已签到
-  final signIn = false.obs;
+  bool isSign;
 
   /// 是否显示签到
   final bool showSign;
 
   @override
+  _MerchantSignInLiveState createState() => _MerchantSignInLiveState();
+}
+
+class _MerchantSignInLiveState extends State<MerchantSignInLive> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  /// 企业数据控制器
+  final controller = Get.find<CompanyController>();
+
+  @override
   Widget build(BuildContext context) {
     Widget result = Container();
 
-    if (showSign && merchantInfo.merchant?.isLive == 1) {
+    if (widget.showSign && widget.merchantInfo.merchant?.isLive == 1) {
       result = Column(
         children: [
           getSign(),
@@ -45,9 +53,9 @@ class MerchantSignInLive extends StatelessWidget {
           getLive(),
         ],
       );
-    } else if (showSign && merchantInfo.merchant?.isLive != 1) {
+    } else if (widget.showSign && widget.merchantInfo.merchant?.isLive != 1) {
       result = getSign();
-    } else if (!showSign && merchantInfo.merchant?.isLive == 1) {
+    } else if (!widget.showSign && widget.merchantInfo.merchant?.isLive == 1) {
       result = getLive();
     }
 
@@ -64,15 +72,14 @@ class MerchantSignInLive extends StatelessWidget {
   ///
   Widget getSign() {
     return Container(
-        height: 48,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: DSColors.white,
-        ),
-        child: Obx(() {
-          if (!signIn.value) {
-            return Row(
+      height: 48,
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: DSColors.white,
+      ),
+      child: !widget.isSign
+          ? Row(
               children: [
                 Image.asset(
                   "assets/images/merchant/icon_merchant_sign.png",
@@ -100,9 +107,8 @@ class MerchantSignInLive extends StatelessWidget {
                   ),
                 )
               ],
-            );
-          } else {
-            return Row(
+            )
+          : Row(
               children: [
                 Image.asset(
                   "assets/images/merchant/icon_merchant_sign.png",
@@ -121,10 +127,12 @@ class MerchantSignInLive extends StatelessWidget {
                     onPress: () {
                       controller
                           .merchantSignIn(
-                              merchantCode: merchantInfo.merchant?.code ?? "")
+                              merchantCode:
+                                  widget.merchantInfo.merchant?.code ?? "")
                           .then((value) {
                         if (value) {
-                          signIn(false);
+                          widget.isSign = false;
+                          setState(() {});
                         }
                       });
                     },
@@ -143,9 +151,8 @@ class MerchantSignInLive extends StatelessWidget {
                       ),
                     ))
               ],
-            );
-          }
-        }));
+            ),
+    );
   }
 
   ///

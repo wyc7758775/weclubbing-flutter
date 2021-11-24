@@ -38,12 +38,11 @@ class LiveDetailController extends GetxController with CService {
   }
 
   ///
-  Future<LiveDetailEntity> getdetails({
-    String? limit,
-    String? chatroomId,
+  Future<LiveDetailEntity> getData({
     String? index,
   }) async {
-    final temp = await getDetails(limit: '', chatroomId: '', index: '');
+    final temp =
+        await getDetails(limit: "10", chatroomId: roomId, index: index ?? "1");
     return temp;
   }
 }

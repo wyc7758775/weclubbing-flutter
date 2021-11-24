@@ -121,7 +121,20 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       titleText: '提示',
       messageText: '是否要删除该名片',
       onConfirm: () {
-        Navigator.of(context).pop();
+        if ((_allCardData.value.id ?? "").isNotEmpty &&
+            (_allCardData.value.merchantCode ?? "").isNotEmpty) {
+          _otherCardDetailsController
+              .delClerk(
+            id: _allCardData.value.id!,
+            merchantCode: _allCardData.value.merchantCode!,
+            showLoading: true,
+          )
+              .then((value) {
+            if (value) {
+              Get.back(result: "refresh");
+            }
+          });
+        }
       },
     );
   }

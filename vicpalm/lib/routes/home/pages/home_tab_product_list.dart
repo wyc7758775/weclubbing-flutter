@@ -78,8 +78,9 @@ class _HomeTabProductListState extends State<HomeTabProductList>
       companyName: _company?.name,
       goodsName: item.title,
       price: item.minPriceYuan,
-      logistics: item.product?.typeCode,
+      logistics: item.addressType,
       typeCode: item.typeCode,
+      goodsProductType: item.product?.typeCode,
       typeCodeName: item.typeCodeName,
     );
   }
@@ -98,8 +99,9 @@ class _HomeTabProductListState extends State<HomeTabProductList>
         companyImage: OssHelper.resizeImage(_company?.bgUrls?[0] ?? ""),
         price: item.minPriceYuan,
         goodsImage: _image,
-        logistics: item.product?.typeCode,
+        logistics: item.addressType,
         typeCode: item.typeCode,
+        goodsProductType: item.product?.typeCode,
         typeCodeName: item.typeCodeName,
       ),
     );

@@ -98,20 +98,21 @@ class MapUtil {
     launch(url);
   }
 
-  static Future<bool> isBaiduMapInstall() {
-    return canLaunch('baidumap://map/direction');
+  static Future<bool> isBaiduMapInstall() async {
+    return await canLaunch('baidumap://map/direction');
   }
 
-  static Future<bool> isTencentMapInstall() {
-    return canLaunch('qqmap://map/routeplan');
+  static Future<bool> isTencentMapInstall() async {
+    return await canLaunch('qqmap://map/routeplan');
   }
 
-  static Future<bool> isAmapMapInstall() {
-    return canLaunch('${Platform.isAndroid ? 'android' : 'ios'}amap://navi');
+  static Future<bool> isAmapMapInstall() async {
+    return await canLaunch(
+        '${Platform.isAndroid ? 'android' : 'ios'}amap://navi');
   }
 
   /// 判断地图是否有安装
-  static Future<bool> isMapInstall(String url) {
-    return canLaunch(url);
+  static Future<bool> isMapInstall(String url) async {
+    return await canLaunch(url);
   }
 }
