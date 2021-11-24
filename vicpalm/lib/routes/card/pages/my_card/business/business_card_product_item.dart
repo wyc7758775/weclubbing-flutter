@@ -79,9 +79,9 @@ class BusinessCardProductItem extends StatelessWidget {
   }
 
   Widget _buildTag() {
-    return TagTypeGoods(
+    return TagTypeGoods(      addressType: productItem.addressType ?? 'merchant',
+
       typeCode: productItem.typeCode ?? 'virtual',
-      addressType: productItem.addressType ?? 'merchant',
     );
   }
 

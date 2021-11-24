@@ -248,7 +248,7 @@ class _BusinessPageState extends State<BusinessPage>
       BuildContext context, bool innerBoxIsScrolled) {
     return <Widget>[
       _buildTitleBar(context),
-      const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      SliverToBoxAdapter(child: BusinessCardFunctions()),
       const SliverToBoxAdapter(child: BusinessCardCopartner()),
       const SliverToBoxAdapter(child: BusinessCardLive()),
       const SliverToBoxAdapter(child: BusinessCardSign()),

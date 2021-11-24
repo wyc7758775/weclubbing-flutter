@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -105,5 +107,87 @@ class BusinessCardController extends GetxController {
             .merchantLogos[_cardDetailController.cardDetails.merchantType] ??
         '';
     _logo(tempLogo);
+  }
+
+  /// 获取功能按钮的权限
+  List<Map<String, dynamic>> getFunctions() {
+    List<Map<String, dynamic>> tempWidgets = [
+      <String, dynamic>{
+        'text': '名片编辑',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow':
+            (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
+                _cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': '每日海报',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': '分享名片',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': '名片商城',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': '拍名片',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': _cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': '联系电话',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true
+      },
+      <String, dynamic>{
+        'text': '名片交换',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': !_cardDetailController.isMind
+      },
+      <String, dynamic>{
+        'text': '企业群聊',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
+      <String, dynamic>{
+        'text': '我的团队',
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth()
+      },
+    ];
+    return tempWidgets;
+  }
+
+  ///
+  bool hasTeamAuth() {
+    bool auth = _cardDetailController.isMind &&
+        !is365() &&
+        !is365Store() &&
+        !isOffice();
+
+    return auth;
+  }
+
+  ///
+  bool is365() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.personal365;
+  }
+
+  ///
+  bool is365Store() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.personal365store;
+  }
+
+  ///
+  bool isOffice() {
+    return _cardDetailController.cardDetails.merchantType ==
+        SettleTypeKeys.official;
   }
 }
