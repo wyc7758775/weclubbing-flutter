@@ -244,7 +244,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 出错重连
   void _handleSocketError(Object error, StackTrace stackTrace) {
     Logger().error(
-      'socket error, prepare reconnect',
+      'socket error',
       error: error,
       stackTrace: stackTrace,
     );
@@ -254,7 +254,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 
   /// 中断重连
   void _handleSocketDone() {
-    _debugPrint('socket done, prepare reconnect');
+    _debugPrint('socket done');
     _isConnectSocket = false;
     reconnectSocket();
   }
@@ -262,6 +262,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 重连
   Future<void> reconnectSocket() async {
     if (_shouldReconnectSocket && !_isReconnectingSocket) {
+      _debugPrint('socket prepare reconnect');
       disconnectSocket();
       _isReconnectingSocket = true;
       Future<void>.delayed(_reconnectDuration).then((_) async {
