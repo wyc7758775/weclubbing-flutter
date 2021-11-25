@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
@@ -105,6 +106,15 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
+
+    /// 是否是私密直播间
+    if (_liveStartController.chatroomData.isPrivate == 1) {
+      _privatePassword(_liveStartController.chatroomData.password);
+      passwordController.text =
+          _liveStartController.chatroomData.password.toString();
+      print(_liveStartController.chatroomData.password.toString());
+      _openPrivate(true);
+    }
   }
 
   /// 视图 id
@@ -119,7 +129,7 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
-  final _controller = Get.find<LiveStartController>();
+  final _liveStartController = Get.find<LiveStartController>();
 
   /// 用户信息控制器
   final _userController = Get.find<UserController>();
@@ -157,6 +167,43 @@ class LivePushController extends GetxController
 
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
+
+  /// 是否打开音效
+  final _isOpenSound = false.obs;
+  bool get isOpenSound => _isOpenSound.value;
+  set isOpenSound(bool value) {
+    _isOpenSound(value);
+  }
+
+  /// 是否发开直播间私密
+  final _openPrivate = false.obs;
+  bool get openPrivate => _openPrivate.value;
+  set openPrivate(bool value) {
+    _openPrivate(value);
+  }
+
+  /// 选中订单音效
+  final _selectedOrderSound = false.obs;
+  bool get selectedOrderSound => _selectedOrderSound.value;
+  set selectedOrderSound(bool value) {
+    _selectedOrderSound(value);
+  }
+
+  /// 选中红包音效
+  final _selectedRedSound = false.obs;
+  bool get selectedRedSound => _selectedRedSound.value;
+  set selectedRedSound(bool value) {
+    _selectedRedSound(value);
+  }
+
+  final TextEditingController passwordController = TextEditingController();
+
+  /// 私密直播间密码
+  final _privatePassword = ''.obs;
+  String get privatePassword => _privatePassword.value;
+  set privatePassword(String value) {
+    _privatePassword(value);
+  }
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -258,7 +305,7 @@ class LivePushController extends GetxController
     final result = await getRecordingPrecast(
       _pageIndex,
       20,
-      _controller.chatroomData.id ?? '',
+      _liveStartController.chatroomData.id ?? '',
     );
     if (result != null) {
       return DSListRequestNetworkResult(
@@ -412,7 +459,29 @@ class LivePushController extends GetxController
     final result = await getgetVideoManage(
       _pageIndex,
       20,
-      _controller.chatroomData.id ?? '',
+      _liveStartController.chatroomData.id ?? '',
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
+  }
+
+  /// 请求直播间账户列表
+  Future<DSListRequestNetworkResult<LivePushAccountManageList>>
+      getRequestAccountManage(
+    int _pageIndex,
+  ) async {
+    final result = await getAccountManage(
+      _pageIndex,
+      20,
     );
     if (result != null) {
       return DSListRequestNetworkResult(

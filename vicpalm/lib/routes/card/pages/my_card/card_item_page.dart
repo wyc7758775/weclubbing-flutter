@@ -1,11 +1,10 @@
-import 'dart:math' as math;
-
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_bottom_bar_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_util.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -73,7 +72,10 @@ class CardItemPage extends StatefulWidget {
   _CardItemPageState createState() => _CardItemPageState();
 }
 
-class _CardItemPageState extends State<CardItemPage> with UserService {
+class _CardItemPageState extends State<CardItemPage> {
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   Map<String, Object>? showData;
 
   /// 是否显示遮罩层
@@ -326,7 +328,7 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
 
   /// 旧代码,留档, 已将代码抽到CardItemBottomBarPage组件中,
 
-  
+
   /// 数据分析左边视图
   Widget dataAnalysisLeftVIew({Color color = Colors.black}) {
     return DSTouchable(

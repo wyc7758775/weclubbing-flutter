@@ -98,6 +98,13 @@ class LiveStartController extends GetxController with LiveService {
     _tabBarViewList(list);
   }
 
+  /// 私密直播间密码
+  final _privatePassword = ''.obs;
+  String get privatePassword => _privatePassword.value;
+  set privatePassword(String value) {
+    _privatePassword(value);
+  }
+
   /// 初始化
   @override
   void onInit() {

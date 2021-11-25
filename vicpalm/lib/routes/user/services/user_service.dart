@@ -1,124 +1,82 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
-import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 数据层服务
 mixin UserService {
-  /// 用户接口实例
-  final _userRepository = UserRepository();
-
-  /// 登录用户详情
-  UserInfoResponseData get userInfo => _userInfo.value;
-  final _userInfo = (const ApiClientResult<UserInfoResponseData>()
-              .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
-          UserInfoResponseData())
-      .obs;
-
-  /// 登录用户企业详情
-  MerchantInfoResponseData get merchantInfo => _merchantInfo.value;
-  final _merchantInfo = (const ApiClientResult<MerchantInfoResponseData>()
-              .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
-          MerchantInfoResponseData())
-      .obs;
-
   /// 获取登录用户信息
-  Future<UserInfoResponseData?> getUserInfoService() async {
-    if (userInfo.id != null) {
-      // 从服务器获取最新登录用户信息
-      DC<UserInfoResponseData> _result;
-      _result = await getUserInfoByIdService(userInfo.id!);
-      if (_result.result != null && _result.result!.data != null) {
-        return _result.result!.data;
-      }
-    }
-    return null;
-  }
-
-  /// 获取登录用户信息
-  Future<DC<UserInfoResponseData>> getUserInfoByIdService(String userId) async {
-    ApiClientResult<UserInfoResponseData>? _result;
+  ///
+  /// 参数
+  ///
+  /// * [userId] 类型: [String],  用户id
+  ///
+  /// 结果
+  ///
+  /// * [ApiClientResult]-[UserInfoResponseData] - 若为null为数据无效，否则有效
+  ///
+  Future<ApiClientResult<UserInfoResponseData>?> getUserInfoByIdService({
+    required String userId,
+  }) async {
     try {
-      // 请求
-      _result = await _userRepository.getUserInfo(userId);
+      final _result = await ApiClient().getResult<UserInfoResponseData>(
+        path: UserApiKeys.getUserInfo,
+        query: <String, dynamic>{
+          'userId': userId,
+        },
+      );
       // 有效判断
       if (_result.isDataValid && _result.data!.id != null) {
-        // 更新
-        _userInfo(_result.data);
-        // 缓存
-        _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
-        return DC.data(
-          data: _result.data!,
-          code: _result.resultCode,
-          message: _result.message,
-        );
+        return _result;
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'getUserInfoById',
+        'getUserInfoByIdService',
         error: error,
         stackTrace: stackTrace,
       );
     }
-    return DC.error(code: _result?.resultCode, message: _result?.message);
-  }
-
-  /// 删除缓存登录用户信息
-  void deleteCachedUserInfo() {
-    _userInfo(UserInfoResponseData());
-    UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
   }
 
   /// 获取登录用户企业信息
-  Future<bool> getMerchantInfo() async {
-    // 请求企业信息
+  ///
+  /// 参数
+  ///
+  /// * 无
+  ///
+  /// 结果
+  ///
+  /// * [ApiClientResult]-[MerchantInfoResponseData] - 若为null为数据无效，否则有效
+  ///
+  Future<ApiClientResult<MerchantInfoResponseData>?>
+      getMerchantInfoService() async {
     try {
-      // 请求
-      final _data = await _userRepository.getMerchantInfo();
+      final _result = await ApiClient().getResult<MerchantInfoResponseData>(
+          path: UserApiKeys.getMerchantInfo);
       // 有效判断
-      if (_data.isDataValid && _data.data!.id != null) {
-        // 更新
-        _merchantInfo(_data.data);
-        // 缓存
-        _data.toCache(cacheKey: UserCacheKeys.merchantInfoCacheKey);
-        return true;
+      if (_result.isDataValid && _result.data!.id != null) {
+        return _result;
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'getMerchantInfo',
+        'getMerchantInfoService',
         error: error,
         stackTrace: stackTrace,
       );
     }
-    // 删除当前缓存的企业信息
-    deleteCachedMerchantInfo();
-    return false;
-  }
-
-  /// 删除缓存登录用户信息
-  void deleteCachedMerchantInfo() {
-    _merchantInfo(MerchantInfoResponseData());
-    UserCacheKeys.merchantInfoCacheKey.cacheKeyRemoveCache;
   }
 
   ///我的收藏
@@ -263,6 +221,7 @@ mixin UserService {
   /// * [TagTreeEntity] - 如果为null则返回空的实体
   ///
   Future<TagTreeEntity> getTag(String rootCode) async {
+    final userInfo = Get.find<UserController>().userInfo;
     late TagTreeEntity data;
     try {
       if (userInfo.id != null) {
@@ -285,6 +244,7 @@ mixin UserService {
   ///获取用户浏览记录
   Future<BrowseRecordsResponseEntity> getUserBrowseRecord(
       String catalog, String pageIndex) async {
+    final userInfo = Get.find<UserController>().userInfo;
     BrowseRecordsResponseEntity browse = BrowseRecordsResponseEntity();
     try {
       if (userInfo.id != null) {
@@ -317,6 +277,7 @@ mixin UserService {
   /// * [bool] - 是否成功
   ///
   Future<bool> clearUserBrowseRecord() async {
+    final userInfo = Get.find<UserController>().userInfo;
     try {
       if (userInfo.id != null) {
         final _result = await ApiClient().postResult<dynamic>(

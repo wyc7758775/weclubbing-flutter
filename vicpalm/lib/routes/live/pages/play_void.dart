@@ -33,6 +33,7 @@ class _PlayVoidState extends State<PlayVoid> {
   void initState() {
     super.initState();
     aliPlayerController ??= AliPlayerController(
+      playerId: url,
       url: url,
       autoPlay: true,
       looping: true,
