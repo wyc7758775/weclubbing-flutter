@@ -124,7 +124,7 @@ class DSDatetimePicker extends StatefulWidget {
       DSOverlayFutureFunc cancelFunc,
       Widget child,
     ) {
-      Widget _child = Builder(
+      final _child = Builder(
         builder: (context) {
           return Column(
             mainAxisAlignment: MainAxisAlignment.end,
