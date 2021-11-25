@@ -333,8 +333,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                                   _controller.headImg.value = value[0].url!;
                                 }
                               },
-                              delBack: (
-                                  {required int index, required String path}) {
+                              delBack: (index, path) {
                                 _controller.headImg.value = "";
                               },
                               addBuilder: (BuildContext context, Size size,
