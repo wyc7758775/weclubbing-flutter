@@ -52,4 +52,8 @@ class LiveApiKeys {
   ///  获取企业的关注人数
   static const String getCounts =
       "/order/biz/usermerchantrel/countByMerchantCode";
+
+  ///  获取直播间账户信息列表
+  static const String getLiveUserSettlements =
+      "/order/fastSettlement/userSettlements";
 }

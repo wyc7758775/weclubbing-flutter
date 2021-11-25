@@ -179,6 +179,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dar
 import 'package:com_weclubbing_vicpalm/generated/json/inre_ward_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_detail_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_account_manage_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -1092,6 +1094,12 @@ class JsonConvert<T> {
         return liveDetailEntityFromJson(data as LiveDetailEntity, json) as T;
       case LiveDetailList:
         return liveDetailListFromJson(data as LiveDetailList, json) as T;
+      case LivePushAccountManageEntity:
+        return livePushAccountManageEntityFromJson(
+            data as LivePushAccountManageEntity, json) as T;
+      case LivePushAccountManageList:
+        return livePushAccountManageListFromJson(
+            data as LivePushAccountManageList, json) as T;
       case LivePushGetFileListItem:
         return livePushGetFileListItemFromJson(
             data as LivePushGetFileListItem, json) as T;
@@ -2758,6 +2766,12 @@ class JsonConvert<T> {
         return liveDetailEntityToJson(data as LiveDetailEntity);
       case LiveDetailList:
         return liveDetailListToJson(data as LiveDetailList);
+      case LivePushAccountManageEntity:
+        return livePushAccountManageEntityToJson(
+            data as LivePushAccountManageEntity);
+      case LivePushAccountManageList:
+        return livePushAccountManageListToJson(
+            data as LivePushAccountManageList);
       case LivePushGetFileListItem:
         return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
       case LivePushPreparesEntity:
@@ -4407,6 +4421,12 @@ class JsonConvert<T> {
     }
     if (type == (LiveDetailList).toString()) {
       return LiveDetailList().fromJson(json);
+    }
+    if (type == (LivePushAccountManageEntity).toString()) {
+      return LivePushAccountManageEntity().fromJson(json);
+    }
+    if (type == (LivePushAccountManageList).toString()) {
+      return LivePushAccountManageList().fromJson(json);
     }
     if (type == (LivePushGetFileListItem).toString()) {
       return LivePushGetFileListItem().fromJson(json);
@@ -6885,6 +6905,18 @@ class JsonConvert<T> {
     if (<LiveDetailList>[] is M) {
       return data
           .map<LiveDetailList>((e) => LiveDetailList().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushAccountManageEntity>[] is M) {
+      return data
+          .map<LivePushAccountManageEntity>(
+              (e) => LivePushAccountManageEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushAccountManageList>[] is M) {
+      return data
+          .map<LivePushAccountManageList>(
+              (e) => LivePushAccountManageList().fromJson(e))
           .toList() as M;
     }
     if (<LivePushGetFileListItem>[] is M) {
