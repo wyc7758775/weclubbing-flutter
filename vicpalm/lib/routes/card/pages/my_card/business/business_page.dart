@@ -258,7 +258,12 @@ class _BusinessPageState extends State<BusinessPage>
     return <Widget>[
       _buildTitleBar(context),
       SliverPinnedToBoxAdapter(
-        child: _buildTabBar(),
+        child: Obx(() {
+          if (_cardDetailController.isLoadingInMenu) {
+            return SizedBox.shrink();
+          }
+          return _buildTabBar();
+        }),
       ),
     ];
   }
