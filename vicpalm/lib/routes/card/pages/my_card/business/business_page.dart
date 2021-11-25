@@ -8,16 +8,17 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_copartner.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_cover.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_functions.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_product.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'business_card_copartner.dart';
+import 'business_card_functions.dart';
 import 'business_card_live.dart';
 import 'business_card_news.dart';
 import 'business_card_sign.dart';
@@ -238,20 +239,24 @@ class _BusinessPageState extends State<BusinessPage>
     return DSRefresher.builder(builder: _buildContainer);
   }
 
-  Widget _buildContainer(BuildContext context, ScrollPhysics physics,
-      Widget? header, Widget? footer) {
+  Widget _buildContainer(
+    BuildContext context,
+    ScrollPhysics physics,
+    Widget? header,
+    Widget? footer,
+  ) {
     return ExtendedNestedScrollViewWithBounce(
-        headerSliverBuilder: _headerSliverBuilder, body: _buildBody(context));
+      pinnedHeaderSliverHeightBuilder: () =>
+          MediaQuery.of(context).padding.top + 44 + 36,
+      headerSliverBuilder: _headerSliverBuilder,
+      body: _buildBody(context),
+    );
   }
 
   List<Widget> _headerSliverBuilder(
       BuildContext context, bool innerBoxIsScrolled) {
     return <Widget>[
       _buildTitleBar(context),
-      SliverToBoxAdapter(child: BusinessCardFunctions()),
-      const SliverToBoxAdapter(child: BusinessCardCopartner()),
-      const SliverToBoxAdapter(child: BusinessCardLive()),
-      const SliverToBoxAdapter(child: BusinessCardSign()),
       SliverPinnedToBoxAdapter(
         child: _buildTabBar(),
       ),
@@ -277,10 +282,19 @@ class _BusinessPageState extends State<BusinessPage>
           ) {
             return [buildDsPopoverButtonView(shrinkOffset)];
           },
-          background: Stack(
+          background: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              _buildBackgroundImageBar(context),
-              _buildCardCover(context)
+              Stack(
+                children: [
+                  _buildBackgroundImageBar(context),
+                  // _buildCardCover(context)
+                ],
+              ),
+              BusinessCardFunctions(),
+              BusinessCardCopartner(),
+              BusinessCardLive(),
+              BusinessCardSign(),
             ],
           ),
         ));
