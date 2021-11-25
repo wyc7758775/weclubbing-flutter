@@ -124,10 +124,27 @@ class DSDatetimePicker extends StatefulWidget {
       DSOverlayFutureFunc cancelFunc,
       Widget child,
     ) {
-      Widget _child = child;
-      _child = contentAnimation(controller, cancelFunc, _child);
-      _child = Align(alignment: Alignment.bottomCenter, child: _child);
-      return SafeArea(child: _child);
+      Widget _child = Builder(
+        builder: (context) {
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                color: DSPickerTheme.of(context).pickerBackgroundColor,
+                child: SafeArea(
+                  left: false,
+                  top: false,
+                  right: false,
+                  bottom: true,
+                  child: child,
+                ),
+              ),
+            ],
+          );
+        },
+      );
+      return contentAnimation(controller, cancelFunc, _child);
     }
 
     final cancel = DSOverlay.showAnimationWidget(

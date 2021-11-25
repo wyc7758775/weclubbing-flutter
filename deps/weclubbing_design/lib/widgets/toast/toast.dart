@@ -59,6 +59,7 @@ class DSToast extends StatelessWidget {
     DSToastPosition? position,
     String? text,
     IconData? icon,
+    int? maxLines,
     DSOverlayBuilder? loadingBuilder,
     EdgeInsetsGeometry? padding,
     TextStyle? textStyle,
@@ -129,6 +130,7 @@ class DSToast extends StatelessWidget {
           type: type,
           text: text,
           icon: icon,
+          maxLines: maxLines,
           loadingBuilder: loadingBuilder,
           padding: padding,
           textStyle: textStyle,
@@ -185,6 +187,7 @@ class DSToast extends StatelessWidget {
     this.type = DSToastType.text,
     this.text,
     this.icon,
+    this.maxLines,
     this.loadingBuilder,
     this.padding,
     this.textStyle,
@@ -201,6 +204,9 @@ class DSToast extends StatelessWidget {
 
   /// 图标
   final IconData? icon;
+
+  /// 多行
+  final int? maxLines;
 
   /// 加载构建
   final DSOverlayBuilder? loadingBuilder;
@@ -295,7 +301,7 @@ class DSToast extends StatelessWidget {
                   data: text,
                   style: _textStyle,
                   textAlign: TextAlign.center,
-                  maxLines: isIconType ? 2 : 1,
+                  maxLines: maxLines ?? (isIconType ? 2 : 1),
                   overflow: TextOverflow.clip,
                 ),
             ],
