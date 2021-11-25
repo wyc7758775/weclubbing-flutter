@@ -1,9 +1,12 @@
+import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/settle_in_service.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 /// 入驻控制器
 class SettleInController extends GetxController with SettleInService {
@@ -61,6 +64,21 @@ class SettleInController extends GetxController with SettleInService {
   ///职位名控制器
   final positionController = TextEditingController();
 
+  ///推广员工号
+  final promoterController = TextEditingController();
+
+  ///推广员工号
+  final ticketCodeController = TextEditingController();
+
+  ///负责人姓名
+  final inChargeController = TextEditingController();
+
+  ///负责人电话
+  final inChargePhoneController = TextEditingController();
+
+  ///地图控制器
+  AMapController? mapController;
+
   ///企业名称
   final merchantName = "".obs;
 
@@ -69,6 +87,9 @@ class SettleInController extends GetxController with SettleInService {
 
   ///企业分类
   final tagList = <String>[].obs;
+
+  ///
+  final tagName = "".obs;
 
   ///入驻烈性
   final checkInType = "".obs;
@@ -80,13 +101,16 @@ class SettleInController extends GetxController with SettleInService {
   final ticketCode = "".obs;
 
   ///
-  final incharge = "".obs;
+  final inCharge = "".obs;
 
   ///
-  final inchargePhone = "".obs;
+  final inChargePhone = "".obs;
 
   ///增值服务
   final services = <FeePayInfoServices>[].obs;
+
+  ///增值服务
+  final servicesSelected = <FeeItemDefaultSelect>[].obs;
 
   ///头像
   final headImg = "".obs;
@@ -105,17 +129,39 @@ class SettleInController extends GetxController with SettleInService {
 
     ///赋值第一个
     if (data.isNotEmpty) {
-      _chooseItem(data[0]);
+      chooseSettleIn(data[0]);
+    }
+  }
+
+  ///选择哪一个
+  void chooseSettleIn(FeeItem? item) {
+    if (item != null) {
+      _chooseItem(item);
+      final defaultSelect = item.defaultSelect;
+      if (defaultSelect != null) {
+        servicesSelected.clear();
+        servicesSelected.add(defaultSelect);
+
+        ///初始化请求一次资费
+        final array = <FeePayServicesEntity>[];
+        final entity = FeePayServicesEntity();
+        entity.ticketCode = defaultSelect.ticketCode;
+        entity.code = defaultSelect.code;
+        array.add(entity);
+
+        ///请求资费
+        getFeeInfo(promoterCode.value, ticketCode.value, array);
+      }
     }
   }
 
   ///获取资费,把页面传值传进来
   void getFeeInfo(String? promoterCode, String? ticketCode,
-      List<FeePayInfoServices>? services) async {
+      List<FeePayServicesEntity>? services) async {
     final merchantType = chooseItem.merchantType ?? "";
     final pCode = promoterCode ?? "";
     final tCode = ticketCode ?? "";
-    final service = services ?? <FeePayInfoServices>[];
+    final service = services ?? <FeePayServicesEntity>[];
     final result = getFeePayInfo(merchantType, pCode, tCode, service);
     _feedPayInfo(await result);
   }

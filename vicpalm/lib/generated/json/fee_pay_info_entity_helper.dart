@@ -443,8 +443,7 @@ feePayInfoListFromJson(FeePayInfoList data, Map<String, dynamic> json) {
     data.name = json['name'].toString();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['feeRaw'] != null) {
     data.feeRaw = json['feeRaw'] is String
@@ -476,6 +475,9 @@ feePayInfoListFromJson(FeePayInfoList data, Map<String, dynamic> json) {
   if (json['ticketCode'] != null) {
     data.ticketCode = json['ticketCode'].toString();
   }
+  if (json['choose'] != null) {
+    data.choose = json['choose'];
+  }
   return data;
 }
 
@@ -492,5 +494,6 @@ Map<String, dynamic> feePayInfoListToJson(FeePayInfoList entity) {
   data['timeField'] = entity.timeField;
   data['promoterCode'] = entity.promoterCode;
   data['ticketCode'] = entity.ticketCode;
+  data['choose'] = entity.choose;
   return data;
 }

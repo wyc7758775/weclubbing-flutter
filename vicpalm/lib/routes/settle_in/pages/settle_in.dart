@@ -215,7 +215,7 @@ class SettleIn extends StatelessWidget {
                                   right: 12,
                                   child: DSTouchable(
                                     onPress: () {
-                                      controller.chooseItem = e;
+                                      controller.chooseSettleIn(e);
                                     },
                                     child: Obx(() => Container(
                                           width: 20,

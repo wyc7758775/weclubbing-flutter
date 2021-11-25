@@ -1,17 +1,28 @@
+import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/payment_channels.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/quick_map_address.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/services_selected.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -38,8 +49,6 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   /// 初始化控制器
   final _controller = Get.find<SettleInController>();
 
-  //
-
   @override
   void initState() {
     // TODO: implement initState
@@ -50,6 +59,9 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   Widget build(BuildContext context) {
     final title = _controller.settleTitle;
     final merchantType = _controller.chooseItem.merchantType ?? "merchant";
+    final widget = merchantType == SettleTypeKeys.personal365
+        ? get365()
+        : getMerchant(merchantType);
     return PageWidget(
         titleLabel: title,
         body: SafeArea(
@@ -58,17 +70,32 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               Expanded(
                 child: SingleChildScrollView(
                   child: Container(
+                    decoration: BoxDecoration(color: context.color_f1f2f5),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Column(
                       children: [
                         getTitleImage(),
-                        if (merchantType == SettleTypeKeys.personal365)
-                          get365(),
-                        if (merchantType == SettleTypeKeys.personal365store)
-                          get365store(),
-                        if (merchantType == SettleTypeKeys.merchant)
-                          getMerchant(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        widget,
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        const QuickMapAddress(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        getPayType(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        getPayCount(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        getButtonImage(),
                       ],
                     ),
                   ),
@@ -101,7 +128,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   Widget getButtonImage() {
     final merchantType = _controller.chooseItem.merchantType ?? "";
     return Container(
-        padding: EdgeInsets.zero,
+        padding: const EdgeInsets.only(left: 8, right: 8),
         child: Row(
           children: [
             if (merchantType != "")
@@ -115,73 +142,278 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
         ));
   }
 
+  ///支付计算
+  Widget getPayCount() {
+    final widgetArray = <Widget>[];
+    final list = _controller.feedPayInfo.xList;
+    int total = 0;
+    if (list != null) {
+      for (var i = 0; i < list.length; i++) {
+        final item = list[i];
+        final name = item.name ?? "";
+        final fee = item.fee ?? "0";
+        final text = item.text ?? "";
+        total += int.parse(fee);
+        widgetArray.add(ImageRightLeftRow(
+          rightText: Util.getPriceInFen2yuan(fee) + text,
+          rightStyle: context.t11.light,
+          leftText: name,
+          leftStyle: context.t12.normal,
+        ));
+      }
+    }
+
+    widgetArray.add(DSTouchable(
+      onPress: () {
+        ///编辑入驻项
+        showServices();
+      },
+      child: Container(
+        height: 30,
+        decoration: BoxDecoration(
+            border: Border.all(width: 1, color: context.color_abb1b8),
+            borderRadius: BorderRadius.circular(20.0)),
+        padding: const EdgeInsets.only(left: 12, right: 12),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DSImage.asset("assets/images/settlein/icon_name.png",
+                width: 16, height: 16),
+            const SizedBox(width: 4),
+            Text("修改增值服务项", style: context.t12.color_abb1b8(context))
+          ],
+        ),
+      ),
+    ));
+
+    widgetArray.add(ImageRightLeftRow(
+      paddingLeft: 0,
+      paddingRight: 0,
+      imagePath: "assets/images/settlein/icon_name.png",
+      leftStyle: context.t16.normal,
+      rightStyle: context.t12.light,
+      leftText: "总计",
+      rightText: "￥${Util.getPriceInFen2yuan(total.toString())}",
+    ));
+    return Container(
+      padding: const EdgeInsets.only(left: 16, right: 16),
+      decoration: BoxDecoration(
+          color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
+      alignment: Alignment.center,
+      child: Column(children: widgetArray),
+    );
+  }
+
+  /// 支付方式
+  Widget getPayType() {
+    return Container(
+      padding: const EdgeInsets.only(left: 16, right: 16),
+      decoration: BoxDecoration(
+          color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
+      alignment: Alignment.center,
+      child: Column(
+        children: [
+          ImageRightLeftFill(
+              paddingLeft: 0,
+              paddingRight: 0,
+              imagePath: "assets/images/settlein/icon_name.png",
+              textController: _controller.promoterController,
+              leftText: "邀请码",
+              leftStyle: context.t16.normal,
+              hintStyle: context.t12.light,
+              hintText: "您的推邀请码"),
+          ImageRightLeftRow(
+            paddingLeft: 0,
+            paddingRight: 0,
+            imagePath: "assets/images/settlein/icon_name.png",
+            leftText: "缴费途径",
+            leftStyle: context.t16.normal,
+            rightText: "单次缴纳",
+            rightStyle: context.t12.light,
+            arrowRight: true,
+            arrowPress: () {
+              showPayWay();
+            },
+          ),
+          const ThirdPartyPayPopups(),
+        ],
+      ),
+    );
+  }
+
+  ///选择支付类型
+  void showPayWay() {
+    final res = PaymentChannels(
+      callback: (dynamic value) {
+        if (value != null) {}
+      },
+      stepDeposit: 1,
+    );
+    showMaterialModalBottomSheet<dynamic>(
+      context: context,
+      enableDrag: false,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return res;
+      },
+    );
+  }
+
+  ///修改增值服务
+  void showServices() {
+    final list = _controller.feedPayInfo.xList;
+    if (list != null) {
+      final res = ServicesSelected(
+        callback: (dynamic value) {
+          if (value != null) {}
+        },
+        services: list,
+        merchantType: _controller.chooseItem.merchantType ?? "",
+      );
+      showMaterialModalBottomSheet<dynamic>(
+        context: context,
+        enableDrag: false,
+        backgroundColor: Colors.transparent,
+        builder: (BuildContext context) {
+          return res;
+        },
+      );
+    }
+  }
+
   ///智能名片
   Widget get365() {
     return Container(
       padding: EdgeInsets.zero,
       child: Column(
         children: [
-          SizedBox(
-            height: 50,
-            child: Row(
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: context.color_ffffff,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(12),
+                )),
+            child: Column(
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    DSImage.asset("assets/images/settlein/icon_head.png",
-                        width: 18, height: 18),
-                    const SizedBox(width: 13),
-                    SizedBox(
-                      width: 100,
-                      child: Text(
-                        "头像11",
-                        style: context.t16.normal,
+                SizedBox(
+                  height: 50,
+                  child: Row(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          DSImage.asset("assets/images/settlein/icon_head.png",
+                              width: 20, height: 20),
+                          const SizedBox(width: 13),
+                          SizedBox(
+                            width: 100,
+                            child: Text(
+                              "头像",
+                              style: context.t16.normal,
+                            ),
+                          )
+                        ],
                       ),
-                    )
-                  ],
+                      const Expanded(child: SizedBox()),
+                      Row(
+                        children: [
+                          Text('上传头像', style: context.t12.light),
+                          SizedBox(
+                            width: 33,
+                            height: 33,
+                            child: DSFilePicker(
+                              cellWidth: 33,
+                              fileList: _controller.headImg.value == ""
+                                  ? []
+                                  : [_controller.headImg.value],
+                              callBack: (value) {
+                                if (value.isNotEmpty && value[0].url != null) {
+                                  _controller.headImg.value = value[0].url!;
+                                }
+                              },
+                              delBack: (
+                                  {required int index, required String path}) {
+                                _controller.headImg.value = "";
+                              },
+                              addBuilder: (BuildContext context, Size size,
+                                  Function action) {
+                                return DSTouchable(
+                                  onPress: () {
+                                    action();
+                                  },
+                                  child: Icon(
+                                    Icons.image_outlined,
+                                    size: 33,
+                                    color: DSColors.black9,
+                                  ),
+                                );
+                              },
+                            ),
+                          )
+                        ],
+                      )
+                    ],
+                  ),
                 ),
-                const Expanded(child: SizedBox()),
-                // Row(
-                //   children: [
-                //     Text('上传头像11', style: context.t12.normal),
-                //     SizedBox(
-                //       width: 33,
-                //       height: 33,
-                //       child: DSFilePicker(
-                //         cellWidth: 33,
-                //         fileList: _controller.headImg.value == ""
-                //             ? []
-                //             : [_controller.headImg.value],
-                //         callBack: (value) {
-                //           if (value.isNotEmpty && value[0].url != null) {
-                //             _controller.headImg.value = value[0].url!;
-                //           }
-                //         },
-                //         delBack: ({required int index, required String path}) {
-                //           _controller.headImg.value = "";
-                //         },
-                //         addBuilder:
-                //             (BuildContext context, Size size, Function action) {
-                //           return DSTouchable(
-                //             onPress: () {
-                //               action();
-                //             },
-                //             child: Icon(
-                //               Icons.image_outlined,
-                //               size: 33,
-                //               color: DSColors.black9,
-                //             ),
-                //           );
-                //         },
-                //       ),
-                //     )
-                //   ],
-                // )
+                ImageRightLeftFill(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    textController: _controller.nickNameController,
+                    leftText: "姓名",
+                    leftStyle: context.t16.normal,
+                    hintStyle: context.t12.light,
+                    hintText: "您的姓名"),
+                ImageRightLeftFill(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    textController: _controller.phoneController,
+                    leftText: "电话",
+                    leftStyle: context.t16.normal,
+                    hintStyle: context.t12.light,
+                    hintText: "您的电话"),
+                ImageRightLeftFill(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    textController: _controller.wechatController,
+                    leftText: "微信",
+                    leftStyle: context.t16.normal,
+                    hintStyle: context.t12.light,
+                    hintText: "您的微信号"),
+                ImageRightLeftFill(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    textController: _controller.companyController,
+                    leftText: "公司",
+                    leftStyle: context.t16.normal,
+                    hintStyle: context.t12.light,
+                    hintText: "您的公司名"),
+                ImageRightLeftFill(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    textController: _controller.positionController,
+                    leftText: "职位",
+                    leftStyle: context.t16.normal,
+                    hintStyle: context.t12.light,
+                    hintText: "您的职位"),
+                ImageRightLeftRow(
+                  paddingLeft: 0,
+                  paddingRight: 0,
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftStyle: context.t16.normal,
+                  rightStyle: context.t12.light,
+                  leftText: "行业分类",
+                  rightText: "选择行业分类",
+                  arrowRight: true,
+                ),
               ],
             ),
-          ),
-          ImageRightLeftFill(
-            textController: _controller.nickNameController,
           )
         ],
       ),
@@ -189,27 +421,114 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   }
 
   ///智能小店
-  Widget get365store() {
+  Widget getMerchant(String type) {
     return Container(
       padding: EdgeInsets.zero,
       child: Column(
         children: [
-          ImageRightLeftFill(
-            textController: _controller.nickNameController,
-          )
-        ],
-      ),
-    );
-  }
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: context.color_ffffff,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(12),
+                )),
+            child: Column(
+              children: [
+                Obx(() {
+                  return ImageRightLeftRow(
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    leftText: "企业名称",
+                    leftStyle: context.t16.normal,
+                    arrowRight: true,
+                    rightText: _controller.merchantName.value,
+                    rightStyle: context.t12.light,
+                    arrowPress: () {
+                      Get.toNamed<dynamic>(SettlePageKeys.inputMerchantName,
+                              parameters: {
+                            "name": _controller.merchantName.value,
+                            "shortName": _controller.merchantShortName.value,
+                          })!
+                          .then((dynamic value) {
+                        ///
+                        if (value != null && value["name"] != null) {
+                          _controller.merchantShortName.value =
+                              value["shortName"] as String;
+                          _controller.merchantName.value =
+                              value["name"] as String;
+                        }
+                      });
+                    },
+                  );
+                }),
+                Obx(() {
+                  return ImageRightLeftRow(
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    leftText: "经营范围",
+                    leftStyle: context.t16.normal,
+                    rightText: _controller.tagName.value,
+                    rightStyle: context.t12.light,
+                    arrowRight: true,
+                    arrowPress: () {
+                      Get.toNamed<dynamic>(
+                        GoodsManagePageKeys.businessIndustry,
+                      )!
+                          .then((dynamic value) {
+                        if (value != null &&
+                            value.code != null &&
+                            value.name != null) {
+                          String tagCode = value.code as String;
 
-  ///普通企业入驻
-  Widget getMerchant() {
-    return Container(
-      padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          ImageRightLeftFill(
-            textController: _controller.nickNameController,
+                          ///重新赋值
+                          _controller.tagName.value = value.name as String;
+                          _controller.tagList.clear();
+                          _controller.tagList.add(tagCode);
+                        }
+                      });
+                    },
+                  );
+                }),
+                ImageRightLeftFill(
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftText: "联系方式",
+                  leftStyle: context.t16.normal,
+                  hintStyle: context.t12.light,
+                  hintText: "请输入电话",
+                  textController: _controller.phoneController,
+                )
+              ],
+            ),
+          ),
+          const SizedBox(
+            height: 12,
+          ),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+                color: context.color_ffffff,
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(12),
+                )),
+            child: Column(
+              children: [
+                ImageRightLeftFill(
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftText: "负责人姓名",
+                  leftStyle: context.t16.normal,
+                  hintStyle: context.t12.light,
+                  hintText: "负责人姓名",
+                  textController: _controller.inChargeController,
+                ),
+                ImageRightLeftFill(
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftText: "负责人电话",
+                  leftStyle: context.t16.normal,
+                  hintStyle: context.t12.light,
+                  hintText: "绑定的手机",
+                  textController: _controller.inChargePhoneController,
+                )
+              ],
+            ),
           )
         ],
       ),
