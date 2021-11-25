@@ -59,6 +59,7 @@ mixin SettleInService {
       final result = await ApiClient().getResult<FeePayInfoEntity>(
         path: SettleInApi.feeInfo,
         query: params,
+        showLoading: true,
       );
       if (result.data != null) {
         return result.data!;

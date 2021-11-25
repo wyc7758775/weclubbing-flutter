@@ -48,7 +48,6 @@ class SettleInSubmit extends StatefulWidget {
 class _SettleInSubmitState extends State<SettleInSubmit> {
   /// 初始化控制器
   final _controller = Get.find<SettleInController>();
-
   @override
   void initState() {
     // TODO: implement initState
@@ -132,12 +131,17 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
         child: Row(
           children: [
             if (merchantType != "")
-              DSImage.network(
-                  "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
-                      merchantType +
-                      "/btn.png",
-                  width: 343,
-                  height: 44),
+              DSTouchable(
+                  onPress: () {
+                    //提交
+                    _controller.submit();
+                  },
+                  child: DSImage.network(
+                      "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                          merchantType +
+                          "/btn.png",
+                      width: 343,
+                      height: 44)),
           ],
         ));
   }
@@ -197,12 +201,11 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
       rightText: "￥${Util.getPriceInFen2yuan(total.toString())}",
     ));
     return Container(
-      padding: const EdgeInsets.only(left: 16, right: 16),
-      decoration: BoxDecoration(
-          color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
-      alignment: Alignment.center,
-      child: Column(children: widgetArray),
-    );
+        padding: const EdgeInsets.only(left: 16, right: 16),
+        decoration: BoxDecoration(
+            color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
+        alignment: Alignment.center,
+        child: Column(children: widgetArray));
   }
 
   /// 支付方式
@@ -222,6 +225,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               leftText: "邀请码",
               leftStyle: context.t16.normal,
               hintStyle: context.t12.light,
+              textInputType: TextInputType.visiblePassword,
               hintText: "您的推邀请码"),
           ImageRightLeftRow(
             paddingLeft: 0,
@@ -373,6 +377,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                     leftText: "电话",
                     leftStyle: context.t16.normal,
                     hintStyle: context.t12.light,
+                    textInputType: TextInputType.phone,
                     hintText: "您的电话"),
                 ImageRightLeftFill(
                     paddingLeft: 0,
@@ -490,6 +495,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                   imagePath: "assets/images/settlein/icon_name.png",
                   leftText: "联系方式",
+                  textInputType: TextInputType.phone,
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
                   hintText: "请输入电话",
@@ -523,6 +529,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   leftText: "负责人电话",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
+                  textInputType: TextInputType.phone,
                   hintText: "绑定的手机",
                   textController: _controller.inChargePhoneController,
                 )
