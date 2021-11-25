@@ -108,7 +108,7 @@ class OrderAfterController extends GetxController with OrderMakeService {
 
   /// 获取当前售后类型
   void getTypeCode(int index) {
-    List<String> tempTypeCodes = ['return_order', 'refund_order'];
+    List<String> tempTypeCodes = ['refund_order', 'return_order'];
     typeCode = tempTypeCodes[index];
   }
 
@@ -176,6 +176,8 @@ class OrderAfterController extends GetxController with OrderMakeService {
   /// 提交售后
   void submitAfter() async {
     if (!checkEmpty()) return;
+    print('当前售后类型：${typeCode}');
+    return;
     try {
       await complainOrder(
           orderCode: orderCode,
