@@ -151,6 +151,9 @@ unExamineInfoListFromJson(UnExamineInfoList data, Map<String, dynamic> json) {
 	if (json['batchName'] != null) {
 		data.batchName = json['batchName'].toString();
 	}
+	if (json['relation'] != null) {
+		data.relation = UnExamineInfoListRelation().fromJson(json['relation']);
+	}
 	return data;
 }
 
@@ -179,5 +182,33 @@ Map<String, dynamic> unExamineInfoListToJson(UnExamineInfoList entity) {
 	data['statusName'] = entity.statusName;
 	data['amountYuan'] = entity.amountYuan;
 	data['batchName'] = entity.batchName;
+	data['relation'] = entity.relation?.toJson();
+	return data;
+}
+
+unExamineInfoListRelationFromJson(UnExamineInfoListRelation data, Map<String, dynamic> json) {
+	if (json['price'] != null) {
+		data.price = json['price'] is String
+				? double.tryParse(json['price'])
+				: json['price'].toDouble();
+	}
+	if (json['num'] != null) {
+		data.num = json['num'] is String
+				? int.tryParse(json['num'])
+				: json['num'].toInt();
+	}
+	if (json['totalPrice'] != null) {
+		data.totalPrice = json['totalPrice'] is String
+				? double.tryParse(json['totalPrice'])
+				: json['totalPrice'].toDouble();
+	}
+	return data;
+}
+
+Map<String, dynamic> unExamineInfoListRelationToJson(UnExamineInfoListRelation entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['price'] = entity.price;
+	data['num'] = entity.num;
+	data['totalPrice'] = entity.totalPrice;
 	return data;
 }

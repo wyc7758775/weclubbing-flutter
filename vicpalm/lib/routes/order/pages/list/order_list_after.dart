@@ -49,7 +49,7 @@ class _OrderListTrackingState extends State<OrderListAfter>
       ),
       frameRendering: true,
       requestNetworkData: _requestNetworkData,
-      header: _header(),
+      // header: _header(),
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,
     );
@@ -83,9 +83,7 @@ class _OrderListTrackingState extends State<OrderListAfter>
 
   Widget _header() {
     return DSTouchable(
-        onPress: () {
-          DSDatetimePicker.show(onConfirm: (value) {});
-        },
+        onPress: () {},
         child: Container(
           width: 343,
           height: 30,

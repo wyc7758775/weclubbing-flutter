@@ -61,11 +61,34 @@ class EditTemporaryCardController extends GetxController
     _headImgOssInfo(value);
   }
 
+  /// 输入框控制器，一般用于获取文本、修改文本等
+  final TextEditingController addAddrInput = TextEditingController();
+
   /// 个人信息
   final personalInfo = List.generate(3, (index) => TextEditingController());
 
   /// 个人信息
   final companyInfo = List.generate(3, (index) => TextEditingController());
+
+  /// 省
+  final pname = "".obs;
+
+  /// 市
+  final cityname = "".obs;
+
+  /// 区
+  final adname = "".obs;
+
+  /// 添加临时名片地址
+  final _addAddr = "".obs;
+
+  /// 获取添加临时名片地址
+  String get addAddr => _addAddr.value;
+
+  /// 设置添加临时名片地址
+  set addAddr(String value) {
+    _addAddr(value);
+  }
 
   /// 初始化
   @override
@@ -241,15 +264,12 @@ class EditTemporaryCardController extends GetxController
     // await cancel();
   }
 
-  /// 编辑临时名片
-  Future<void> updateTemporaryClerks() async {
+  /// 验证详细
+  void verify({
+    String type = "",
+  }) {
     if ((_userController.userId ?? "").isEmpty) {
       DSToast.show(text: "用户id为空");
-      return;
-    }
-
-    if (itemInfo.id == null) {
-      DSToast.show(text: "临时名片id为空");
       return;
     }
 
@@ -280,6 +300,21 @@ class EditTemporaryCardController extends GetxController
       DSToast.show(text: "职位为空");
       return;
     }
+
+    if (type == "edit") {
+      updateTemporaryClerks();
+    } else if (type == "add") {
+      addTemporaryClerks();
+    }
+  }
+
+  /// 编辑临时名片
+  Future<void> updateTemporaryClerks() async {
+    if (itemInfo.id == null) {
+      DSToast.show(text: "临时名片id为空");
+      return;
+    }
+
     if (companyInfo[2].text.isEmpty) {
       DSToast.show(text: "公司地址为空");
       return;
@@ -304,6 +339,47 @@ class EditTemporaryCardController extends GetxController
           Get.back<dynamic>(result: value.data);
         } else {
           DSToast.show(text: "临时名片编辑失败");
+        }
+      }
+    });
+  }
+
+  /// 添加临时名片
+  Future<void> addTemporaryClerks() async {
+    if ((_userController.userInfo.merchantCode ?? "").isEmpty) {
+      DSToast.show(text: "用户merchantCode为空");
+      return;
+    }
+
+    if (pname.value.isEmpty) {
+      DSToast.show(text: "公司地址为空");
+      return;
+    }
+
+    if (addAddr.isEmpty) {
+      DSToast.show(text: "详细地址为空");
+      return;
+    }
+
+    addTemporaryClerk(
+      operatorUserId: _userController.userId!,
+      operatorClerkMerchantCode: _userController.userInfo.merchantCode!,
+      headimg: headImg,
+      name: personalInfo[0].text,
+      phone: personalInfo[1].text,
+      wx: personalInfo[2].text,
+      company: companyInfo[0].text,
+      position: companyInfo[1].text,
+      addr: "${pname.value}${cityname.value}${adname.value}$addAddr",
+      loading: true,
+    ).then((value) {
+      if (value != null) {
+        if (value.result) {
+          DSToast.show(text: "临时名片新增成功");
+          _temporaryCardController.temporaryClerkController.refresh();
+          Get.back<dynamic>(result: value.data);
+        } else {
+          DSToast.show(text: "临时名片新增失败");
         }
       }
     });

@@ -39,9 +39,6 @@ class Urls {
   /// kReleaseMode ? _releaseMediaPrefix :
   static String mediaPrefix = developmentMediaPrefix;
 
-  /// kReleaseMode ? 'ws://lpush.vicpalm.com:9091/' :
-  final wsUrl = 'ws://test.vicpalm.com:9091/';
-
   /// 协议
 
   /// 用户协议

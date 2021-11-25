@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -35,7 +36,7 @@ class CardDetailsPage extends StatefulWidget {
 
 class _CardDetailsPageState extends State<CardDetailsPage> {
   /// 控制器
-  final _otherCardDetailsController = Get.put(OtherCardDetailsController());
+  final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
@@ -43,7 +44,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
   final type = CardJumpType.card.obs;
 
   /// 名片展示数据
-  final _allCardData = CardDetailsResponseEntity().obs;
+  final _allCardData = CardInfoResponseData().obs;
 
   @override
   void initState() {
@@ -51,21 +52,57 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
     type(Get.arguments["type"]! as CardJumpType);
 
-    if (type.value == CardJumpType.card) {
-      Future.delayed(Duration.zero, loadData);
-    } else {
-      _allCardData.value.cardDetails =
-          Get.arguments["params"] as CardInfoResponseData;
-    }
+    // if (type.value == CardJumpType.card) {
+    //   Future.delayed(Duration.zero, loadData);
+    // } else {
+    //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
+    // }
   }
 
   /// 请求数据
-  void loadData() async {
-    _otherCardDetailsController.getCardDetails().then((value) {
-      if (value != null) {
-        _allCardData(value);
-      }
-    });
+  Future<void> loadData() async {
+    final id = Get.arguments["params"].id.toString();
+    final storeCode = Get.arguments["params"].merchantCode.toString();
+    if (id.isEmpty) {
+      DSToast.show(text: "id为空!");
+      return;
+    }
+
+    if (storeCode.isEmpty) {
+      DSToast.show(text: "商家code为空");
+      return;
+    }
+
+    final result = await _otherCardDetailsController.getCardInfo(
+      id: id,
+      loading: false,
+    );
+
+    _shoppingPanelController.getCardMallList(1);
+
+    // _shoppingPanelController.refreshController.refresh();
+
+    if (result != null) {
+      _allCardData(result);
+      _otherCardDetailsController.cardDetails = result;
+      _otherCardDetailsController.initDate();
+      _otherCardDetailsController.initService();
+    }
+
+    // _otherCardDetailsController.getCardInfo(id: id).then(
+    //   (value) {
+    //     if (value != null) {
+    //       _allCardData(value);
+    //       _otherCardDetailsController.cardDetails = value;
+    //     }
+    //   },
+    // );
+
+    // _otherCardDetailsController.getCardDetails().then((value) {
+    //   if (value != null) {
+    //     _allCardData(value);
+    //   }
+    // });
   }
 
   /// 处理编辑
@@ -84,7 +121,20 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       titleText: '提示',
       messageText: '是否要删除该名片',
       onConfirm: () {
-        Navigator.of(context).pop();
+        if ((_allCardData.value.id ?? "").isNotEmpty &&
+            (_allCardData.value.merchantCode ?? "").isNotEmpty) {
+          _otherCardDetailsController
+              .delClerk(
+            id: _allCardData.value.id!,
+            merchantCode: _allCardData.value.merchantCode!,
+            showLoading: true,
+          )
+              .then((value) {
+            if (value) {
+              Get.back(result: "refresh");
+            }
+          });
+        }
       },
     );
   }
@@ -120,7 +170,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       case "business":
         return BusinessPage(
           type: type.value,
-          item: _allCardData.value.cardDetails,
+          item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
           clerkMallCallBack: handleMallGoods,
@@ -128,7 +178,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       case "festival":
         return FestivalPage(
           type: type.value,
-          item: _allCardData.value.cardDetails,
+          item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
           clerkMallCallBack: handleMallGoods,
@@ -153,7 +203,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
         // );
         return BusinessPage(
           type: type.value,
-          item: _allCardData.value.cardDetails,
+          item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
         );
@@ -162,13 +212,33 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Obx(() {
-        return handleInterfaceShow(
-          styleType: _allCardData.value.cardDetails?.styleType ??
-              _otherCardDetailsController.info["params"].styleType.toString(),
-        );
-      }),
+    return PageWidget(
+      showAppBar: false,
+      body: DSLoader(
+        request: () async {
+          if (type.value == CardJumpType.card ||
+              type.value == CardJumpType.addressBook) {
+            await loadData();
+          } else {
+            _allCardData.value =
+                Get.arguments["params"] as CardInfoResponseData;
+          }
+
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return Obx(() {
+            final styleType = _allCardData.value.styleType;
+            final temp = _allCardData.value;
+            if ((temp.id ?? "").isEmpty) {
+              return Container();
+            }
+            return handleInterfaceShow(
+              styleType: styleType,
+            );
+          });
+        },
+      ),
     );
   }
 

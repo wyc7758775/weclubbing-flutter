@@ -1,17 +1,23 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
-import 'package:flutter/material.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 售后控制器
 class OrderAfterController extends GetxController with OrderMakeService {
   ///
   OrderAfterController();
+
+  /// 订单控制器
+  final _orderController = Get.find<OrderController>();
 
   /// 订单code
   String orderCode = '';
@@ -55,6 +61,20 @@ class OrderAfterController extends GetxController with OrderMakeService {
     _damagePrice(value);
   }
 
+  /// 当前上传的图片
+  final _albumUrlList = <String>[].obs;
+
+  ///
+  List<String> get albumUrlList => _albumUrlList;
+
+  ///
+  set albumUrlList(List<String> value) {
+    _albumUrlList(value);
+  }
+
+  /// 保存已经上传的图片 oss的回调url
+  List<String> uploadAlbumUrlList = <String>[];
+
   final _props = Get.arguments as OrderAfterActiveProps;
 
   /// 初始化
@@ -70,6 +90,7 @@ class OrderAfterController extends GetxController with OrderMakeService {
       final OrderInfoItems orderItem = _props.orderInfo.items![_props.index];
       orderCode = orderItem.code.toString();
 
+      // todo: 虚拟商品的这个payPrice是0
       _finalPrice(Util.getPriceInFen2yuan(orderItem.payPrice.toString()));
       if (orderItem.damagePrice != null && orderItem.typeCode == 'deposit') {
         _damagePrice(orderItem.damagePrice.toString());
@@ -97,6 +118,36 @@ class OrderAfterController extends GetxController with OrderMakeService {
     return tempTitle;
   }
 
+  /// 获取当前售后类型
+  List<String> getOptionsList() {
+    List<String> tempOptions = ['申请仅退款 (仅退款，不寄回商品)'];
+
+    if (_props.orderInfo.items != null && _props.orderInfo.items!.isNotEmpty) {
+      if (Util.getGoodsTypeText(
+              _props.orderInfo.items?.first.typeCode as String) ==
+          'EntityProduct') {
+        tempOptions = ['申请仅退款 (仅退款，不寄回商品)', '退货退款 (寄回商品退款)'];
+      } else {
+        getTypeCode(0);
+      }
+    }
+
+    return tempOptions;
+  }
+
+  /// 保存上传oss的回调url
+  void saveImagesByOss(List<FileInfo>? value) {
+    if (value == null || value.isEmpty) return;
+    // 这个回调是只要成功就返回一次，而且有时候不成功也会返回
+    for (var element in value) {
+      if (element.url != null &&
+          element.url != '' &&
+          !uploadAlbumUrlList.contains(element.url)) {
+        uploadAlbumUrlList.add(element.url ?? '');
+      }
+    }
+  }
+
   /// 校验
   bool checkEmpty() {
     bool isPass = true;
@@ -108,10 +159,9 @@ class OrderAfterController extends GetxController with OrderMakeService {
       tipString = '请选择退货的理由';
       isPass = false;
     }
-    if (isPass != false) {
+    if (isPass == false) {
       DSToast.show(text: tipString);
     }
-    DSToast.show(text: tipString);
     return isPass;
   }
 
@@ -120,16 +170,19 @@ class OrderAfterController extends GetxController with OrderMakeService {
     if (!checkEmpty()) return;
     try {
       await complainOrder(
-        orderCode: orderCode,
-        typeCode: typeCode,
-        title: _title.value,
-        description: description,
-      );
+          orderCode: orderCode,
+          typeCode: typeCode,
+          title: _title.value,
+          description: description,
+          url: json.encode(uploadAlbumUrlList));
       DSToast.show(text: '提交售后成功');
       Get.back<dynamic>();
     } catch (error) {
       DSToast.show(text: '提交失败');
       Logger().debug(error);
+    } finally {
+      _orderController.refresh();
+      _orderController.currentListController.refresh();
     }
   }
 }

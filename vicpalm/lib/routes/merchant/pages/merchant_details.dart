@@ -729,10 +729,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                     }
                   });
                 },
-                child: Icon(
-                  Icons.view_quilt_outlined,
-                  color: DSColors.black,
-                  size: 20,
+                child: Image.asset(
+                  "assets/images/merchant/icon_merchant_class_more.png",
+                  width: 20,
                 ),
               ),
           ],
@@ -754,12 +753,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             shrinkWrap: true,
             itemCount: newsDataList.length,
             itemBuilder: (BuildContext context, int index) {
-              final _news = newsDataList[index];
               return CompanyNewsItem(
-                  news: _news,
-                  onCollectionBack: () {
-                    // isCollection(true);
-                  });
+                dataList: newsDataList,
+                index: index,
+                helper: helper,
+              );
             },
           );
         }),
@@ -883,7 +881,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               return DSTouchable(
                 onPress: () {
                   Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                      arguments: _goods.code);
+                      parameters: {"code": _goods.code});
                 },
                 child: VideoGoodsView(
                   // id: _goods.id,
@@ -892,6 +890,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                   companyImage: _company.bgUrls[0],
                   price: _goods.minPriceYuan,
                   goodsImage: image,
+                  goodsProductType: _goods.product.typeCode,
+                  logistics: _goods.addressType,
+                  typeCode: _goods.typeCode,
                 ),
               );
             },

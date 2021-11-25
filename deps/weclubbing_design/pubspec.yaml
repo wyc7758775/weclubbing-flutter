@@ -10,12 +10,14 @@ dependencies:
   flutter_cache_manager: ^3.0.1
   get: ^4.1.4
   json_annotation: ^4.0.1
-  keframe: ^2.0.1
+  keframe: ^2.0.3
   value_layout_builder: ^0.3.1
   weclubbing_helper:
     path: ../weclubbing_helper
   weclubbing_storage:
     path: ../weclubbing_storage
+  weclubbing_theme:
+    path: ../weclubbing_theme
 description: A new Flutter package project.
 dev_dependencies:
   flutter_test:

@@ -8,6 +8,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_contr
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -310,19 +314,30 @@ class _GoodsHeaderState extends State<GoodsHeader> {
                     ),
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 30,
-                  height: 30,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(50)),
-                      color: opacity == 1
-                          ? DSColors.white
-                          : DSColors.black.withOpacity(0.5)),
-                  child: DSIcon(
-                    icon: Iconfont.iconShareBack,
-                    size: 20,
-                    color: opacity == 1 ? DSColors.black : DSColors.white,
+                DSTouchable(
+                  onPress: () {
+                    if (!Get.find<SignController>().isSignIn) {
+                      DSToast.show(text: "请先登录");
+                      Get.toNamed<dynamic>(SignPageKeys.signIn);
+                    } else {
+                      Share.shareGoods(data: widget.goodsInfo);
+                    }
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(left: 10, right: 12),
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(50)),
+                        color: opacity == 1
+                            ? DSColors.white
+                            : DSColors.black.withOpacity(0.5)),
+                    child: DSIcon(
+                      icon: Iconfont.iconShareBack,
+                      size: 20,
+                      color: opacity == 1 ? DSColors.black : DSColors.white,
+                    ),
                   ),
                 ),
               ],
@@ -395,5 +410,13 @@ class _GoodsHeaderState extends State<GoodsHeader> {
         ),
       );
     });
+  }
+
+  @override
+  void dispose() {
+    if (_controller != null) {
+      _controller!.dispose();
+    }
+    super.dispose();
   }
 }

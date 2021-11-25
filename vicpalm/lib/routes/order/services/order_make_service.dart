@@ -302,9 +302,9 @@ mixin OrderMakeService {
       {required String orderCode}) async {
     try {
       final result = await ApiClient().getResult<CustomerOrderInfoEntity>(
-          path: OrderApi.customerOrderInfo,
-          query: <String, String>{"orderCode": orderCode},
-          showLoading: true);
+        path: OrderApi.customerOrderInfo,
+        query: <String, String>{"orderCode": orderCode},
+      );
 
       if (result.data != null) {
         return result.data!;
@@ -454,6 +454,28 @@ mixin OrderMakeService {
             'userCode': _userController.userInfo.code.toString(),
             'content': contentJson,
             'url': url ?? '[]'
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+  }
+
+  /// 商家输入串码
+  Future<OrderGetTrackingEntity?> submitTrackingNumber({
+    required String orderCode,
+    required String trackingNumber,
+  }) async {
+    try {
+      final result = await ApiClient().postResult<OrderGetTrackingEntity>(
+          path: OrderApi.submitTrackingNumber,
+          query: <String, String>{
+            'orderCode': orderCode,
+            'trackingNumber': trackingNumber, //'store_agree',
           },
           showLoading: true);
 

@@ -2,14 +2,17 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/logistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import 'order_controller.dart';
+import 'order_status_controller.dart';
 
 /// 订单详情售后控制器
 class OrderDetailAfterController extends GetxController with OrderMakeService {
@@ -18,6 +21,12 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
 
   /// 订单控制器
   final _orderController = Get.find<OrderController>();
+
+  /// orderItem 控制器
+  final _orderItemController = Get.find<OrderItemController>();
+
+  ///用户控制器
+  final _userController = Get.find<UserController>();
 
   /// 标题
   final _title = '退货退款'.obs;
@@ -173,6 +182,28 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     _hasLogistics(value);
   }
 
+  /// 退货凭证缩放图
+  final _images = <String>[].obs;
+
+  ///
+  List<String> get images => _images;
+
+  ///
+  set images(List<String> value) {
+    _images(value);
+  }
+
+  /// 售后当前状态
+  final _afterStatusText = ''.obs;
+
+  ///
+  String get afterStatusText => _afterStatusText.value;
+
+  ///
+  set afterStatusText(String value) {
+    _afterStatusText(value);
+  }
+
   ///
   OrderInfoItemsAfterSale? afterSale;
 
@@ -190,6 +221,9 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
       getTitle();
       getBaseInfo();
       getAddressInfo();
+      getImages();
+      getAfterStatus();
+      getAfterStatus();
     }
   }
 
@@ -199,7 +233,7 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
       _title('退货退款');
       _reasonTitle('退货理由');
     } else {
-      _title('仅退款');
+      _title('申请退款');
       _reasonTitle('退款理由');
     }
   }
@@ -270,6 +304,47 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
         error: error,
       );
     }
+  }
+
+  /// 获取售后预览图
+  void getImages() {
+    if (afterSale?.url != null) {
+      try {
+        List<String> tempUrls =
+            (json.decode(afterSale!.url!) as List<dynamic>? ?? <dynamic>[])
+                .cast<String>();
+        _images(tempUrls);
+      } catch (error) {
+        Logger().debug(
+          'getImages',
+          error: error,
+        );
+      }
+    }
+  }
+
+  /// 获取售后当前状态
+  void getAfterStatus() {
+    var order = _orderController.orderInfoEntity;
+    final OrderInfoItems orderItems = order.items![0];
+    Map<String, Object> orderStatusText =
+        _orderItemController.getOrderStatusText(
+            status: 2,
+            afterSaleStatus: order.items?.first.afterSale?.status ?? 0,
+            afterSale: order.items?.first.afterSale,
+            addressType: order.addressType ?? '',
+            endPayTime: order.endPayTime,
+            isSigned: order.isSigned,
+            dueTime: order.dueTime,
+            onshelfStoreCode: order.onshelfStoreCode,
+            merchantCode: _userController.userInfo.merchantCode,
+            storeCode: order.storeCode,
+            trackingNumberExist: order.trackingNumberExist,
+            typeCode: orderItems.typeCode ?? '',
+            orderType: OrderBelongToType.user);
+
+    final String tagText = orderStatusText['tagText'].toString();
+    _afterStatusText(tagText);
   }
 
   /// 获取售后的数据

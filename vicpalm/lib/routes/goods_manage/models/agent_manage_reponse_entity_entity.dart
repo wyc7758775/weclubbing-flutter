@@ -174,7 +174,7 @@ class AgentManageReponseEntityListProduct
   bool? agented;
   dynamic? currentAuditProductSub;
   dynamic? logistictempCode;
-  dynamic? orderLogisticsTemple;
+  AgentManageLogisticsTemple? orderLogisticsTemple;
   int? agentUnreaded;
   List<dynamic>? categoryCodes;
   String? introduce;
@@ -338,4 +338,13 @@ class AgentManageReponseEntityListProductFileJsonObj
     with JsonConvert<AgentManageReponseEntityListProductFileJsonObj> {
   List<String>? illustration;
   List<String>? longPicture;
+}
+
+class AgentManageLogisticsTemple
+    with JsonConvert<AgentManageLogisticsTemple> {
+  String? name;
+  String? code;
+  int? status;
+  int? chargeType;
+  String? storeCode;
 }

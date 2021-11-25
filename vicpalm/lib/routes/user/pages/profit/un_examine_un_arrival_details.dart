@@ -1,4 +1,6 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
@@ -45,13 +47,17 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
       backgroundColor: DSColors.white,
       body: DSLoader(
         request: () async {
-          // if (type == "1") {
-          //   final info = await controller.getCustomerOrderInfo(
-          //       orderCode: orderCode ?? "");
-          //
-          //   orderInfo(info);
-          // }
+          if (type == "1" ||
+              Get.parameters["relationType"] ==
+                  "relation_type_customer_order") {
+            final info = await controller.getCustomerOrderInfo(
+                orderCode: orderCode ?? "");
 
+            orderInfo(info);
+            if (info.id == null) {
+              return const DSLoaderEvent.done(message: "数据异常");
+            }
+          }
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
@@ -64,6 +70,8 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
           String skuName = "";
           String orderNo = "";
           String createTime = "";
+          String discount = "";
+          int carriage = 0;
 
           if (type == "1") {
             image = Commons.getGoodsPoster(
@@ -72,10 +80,29 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                     : "");
             title = orderInfo.value.productName ?? "";
             attr = orderInfo.value.productDescription ?? "";
-            money = "￥${orderInfo.value.priceYuan}";
-            totalMoney = "￥${orderInfo.value.totalPriceYuan}";
+
+            money =
+                "￥${Util.getPriceInFen2yuan(orderInfo.value.price.toString())}";
+
+            totalMoney =
+                "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
+
             count = "x${orderInfo.value.num ?? 0}";
             skuName = orderInfo.value.skuName ?? "";
+
+            if (((orderInfo.value.totalPrice ?? 0) -
+                    ((orderInfo.value.price ?? 0) *
+                        (orderInfo.value.num ?? 1)) -
+                    (orderInfo.value.carriage ?? 0)) !=
+                0) {
+              discount =
+                  "￥${Util.getPriceInFen2yuan(((orderInfo.value.totalPrice ?? 0) - ((orderInfo.value.price ?? 0) * (orderInfo.value.num ?? 1)) - (orderInfo.value.carriage ?? 0)).toString())}";
+            }
+
+            if (orderInfo.value.carriage != null) {
+              carriage = orderInfo.value.carriage ?? 0;
+            }
+
             orderNo = "订单编号：${orderInfo.value.code}";
             createTime =
                 "下单日期：${DateTime.fromMillisecondsSinceEpoch(orderInfo.value.createdTime ?? 0).format(format: "yyyy年MM月dd日 HH:mm:ss")}";
@@ -84,6 +111,56 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
             money = "￥${Get.parameters["goodsPrice"] ?? ""}";
             createTime = "创建日期：${Get.parameters["createTime"] ?? ""}";
             image = Get.parameters["goodsImage"] ?? "";
+            orderNo = "订单编号：${orderInfo.value.code}";
+
+            if (image.contains("illustration")) {
+              image = Commons.getGoodsPoster(image);
+            } else if (image.startsWith("/")) {
+              final count = Env().data.apiBaseUrl.lastIndexOf("/");
+              final url = Env().data.apiBaseUrl.substring(0, count);
+
+              image = url + image;
+            }
+
+            if (Get.parameters["relationType"] ==
+                "relation_type_customer_order") {
+              image = Commons.getGoodsPoster(
+                  (orderInfo.value.productFileUrls ?? []).isNotEmpty
+                      ? orderInfo.value.productFileUrls![0].toString()
+                      : "");
+              title = orderInfo.value.productName ?? "";
+              attr = orderInfo.value.productDescription ?? "";
+
+              money =
+                  "￥${Util.getPriceInFen2yuan(orderInfo.value.price.toString())}";
+
+              totalMoney =
+                  "￥${Util.getPriceInFen2yuan(orderInfo.value.totalPrice.toString())}";
+
+              count = "x${orderInfo.value.num ?? 0}";
+              skuName = orderInfo.value.skuName ?? "";
+
+              if (((orderInfo.value.totalPrice ?? 0) -
+                      ((orderInfo.value.price ?? 0) *
+                          (orderInfo.value.num ?? 1)) -
+                      (orderInfo.value.carriage ?? 0)) !=
+                  0) {
+                discount =
+                    "￥${Util.getPriceInFen2yuan(((orderInfo.value.totalPrice ?? 0) - ((orderInfo.value.price ?? 0) * (orderInfo.value.num ?? 1)) - (orderInfo.value.carriage ?? 0)).toString())}";
+              }
+
+              if (orderInfo.value.carriage != null) {
+                carriage = orderInfo.value.carriage ?? 0;
+              }
+
+              orderNo = "订单编号：${orderInfo.value.code}";
+              createTime =
+                  "下单日期：${DateTime.fromMillisecondsSinceEpoch(orderInfo.value.createdTime ?? 0).format(format: "yyyy年MM月dd日 HH:mm:ss")}";
+            }
+
+            // if (!image.startsWith("http")) {
+            //   image = Commons.getGoodsPoster(image);
+            // }
           }
 
           return Column(
@@ -114,8 +191,11 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
-                            child: Image.network(image,
-                                width: 80, height: 80, fit: BoxFit.cover),
+                            child: image.startsWith("http")
+                                ? Image.network(image,
+                                    width: 80, height: 80, fit: BoxFit.cover)
+                                : Image.asset(image,
+                                    width: 80, height: 80, fit: BoxFit.cover),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -123,12 +203,15 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Expanded(
                                         child: Text(
                                       title,
                                       style: TextStyle(
                                           fontSize: 14, color: DSColors.black3),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                     )),
                                     Text(
                                       money,
@@ -138,11 +221,37 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                   ],
                                 ),
                                 if (attr.isNotEmpty)
-                                  Text(
-                                    attr,
-                                    style: TextStyle(
-                                        color: DSColors.black6, fontSize: 13),
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          attr,
+                                          style: TextStyle(
+                                              color: DSColors.black6,
+                                              fontSize: 13),
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                        ),
+                                      )
+                                    ],
                                   ),
+                                /*
+                                if (type != "1" &&
+                                    Get.parameters["relationType"] ==
+                                        "relation_type_customer_order")
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        count,
+                                        style: TextStyle(
+                                            color: DSColors.black6,
+                                            fontSize: 13),
+                                      ),
+                                    ],
+                                  ),
+
+                                 */
                                 Expanded(child: Container()),
                                 if (skuName.isNotEmpty)
                                   Row(
@@ -169,9 +278,44 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (discount.isNotEmpty) const SizedBox(height: 8),
+                    if (discount.isNotEmpty)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "折扣",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                          Text(
+                            discount,
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    if (carriage > 0) const SizedBox(height: 8),
+                    if (carriage > 0)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "运费(快递)",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                          Text(
+                            "￥${Util.getPriceInFen2yuan(carriage.toString())}",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 14),
+                          ),
+                        ],
+                      ),
                     if (totalMoney.isNotEmpty) const SizedBox(height: 12),
                     if (totalMoney.isNotEmpty)
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
                             "商品总价",
@@ -184,7 +328,7 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                                 TextStyle(color: DSColors.black6, fontSize: 14),
                           )
                         ],
-                      )
+                      ),
                   ],
                 ),
               ),
@@ -198,7 +342,9 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (type == "1")
+                    if (type == "1" ||
+                        Get.parameters["relationType"] ==
+                            "relation_type_customer_order")
                       Row(
                         children: [
                           Expanded(
@@ -233,7 +379,10 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                           )
                         ],
                       ),
-                    if (type == "1") const SizedBox(height: 8),
+                    if (type == "1" ||
+                        Get.parameters["relationType"] ==
+                            "relation_type_customer_order")
+                      const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -243,7 +392,7 @@ class UnExamineUnArrivalDetails extends StatelessWidget {
                               TextStyle(color: DSColors.black6, fontSize: 12),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

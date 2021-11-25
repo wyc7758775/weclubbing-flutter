@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_status_controller.dart';
@@ -56,19 +56,28 @@ class OrderAction extends StatelessWidget {
   final bool? isShowAfterAfter;
 
   /// 当前按钮
-  List<dynamic>? _options;
+  List<Widget>? _options;
 
   /// 获取当前的操作
   List<Widget> getOptions<T>() {
+    _orderController.currentListController = listController;
     final String couponCode = _orderController.getCouponCodes(order);
     final Map<OrderButtonInUser, Widget> userButtons = {
       OrderButtonInUser.emptyView: const SizedBox(
         width: 80,
       ),
-      OrderButtonInUser.imUser: const DSButton(
-          type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
-      OrderButtonInUser.imMerchant:
-          const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      OrderButtonInUser.imUser: DSButton(
+          onPress: () =>
+              {_orderController.routeChat(order, OrderImTargetType.agent)},
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '联系卖家'),
+      OrderButtonInUser.imMerchant: DSButton(
+        size: DSButtonSize.medium,
+        text: '联系商家',
+        onPress: () =>
+            {_orderController.routeChat(order, OrderImTargetType.agent)},
+      ),
       OrderButtonInUser.delete: DSButton(
           onPress: () async {
             DSDialog.show(
@@ -95,8 +104,12 @@ class OrderAction extends StatelessWidget {
           text: '删除'),
       OrderButtonInUser.pay: DSButton(
           onPress: () {
+            _orderPayController.initData(); // 有可能之前已经有多选了
             _orderPayController.handleChangeOrder(order);
-            Get.toNamed<dynamic>(OrderPageKeys.orderBatchPay);
+            Get.toNamed<void>(OrderPageKeys.orderBatchPay)?.then((_) {
+              _orderPayController.initData();
+              listController.refresh(); // 不刷新当前的页面的话，那个订单前面的选择没有办法清楚
+            });
           },
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
@@ -133,6 +146,7 @@ class OrderAction extends StatelessWidget {
           text: '出示券码'),
       OrderButtonInUser.affirmReceipt: DSButton(
           onPress: () async {
+            // todo: 写在这里有点多余
             DSDialog.show(
                 titleText: '确认收货',
                 messageText: '确认收货后将会自动完成订单',

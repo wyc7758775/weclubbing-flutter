@@ -753,7 +753,7 @@ agentManageReponseEntityListProductFromJson(AgentManageReponseEntityListProduct 
 		data.logistictempCode = json['logistictempCode'];
 	}
 	if (json['orderLogisticsTemple'] != null) {
-		data.orderLogisticsTemple = json['orderLogisticsTemple'];
+		data.orderLogisticsTemple = AgentManageLogisticsTemple().fromJson(json['orderLogisticsTemple']);
 	}
 	if (json['agentUnreaded'] != null) {
 		data.agentUnreaded = json['agentUnreaded'] is String
@@ -881,7 +881,7 @@ Map<String, dynamic> agentManageReponseEntityListProductToJson(AgentManageRepons
 	data['agented'] = entity.agented;
 	data['currentAuditProductSub'] = entity.currentAuditProductSub;
 	data['logistictempCode'] = entity.logistictempCode;
-	data['orderLogisticsTemple'] = entity.orderLogisticsTemple;
+	data['orderLogisticsTemple'] = entity.orderLogisticsTemple?.toJson();
 	data['agentUnreaded'] = entity.agentUnreaded;
 	data['categoryCodes'] = entity.categoryCodes;
 	data['introduce'] = entity.introduce;
@@ -1539,5 +1539,38 @@ Map<String, dynamic> agentManageReponseEntityListProductFileJsonObjToJson(AgentM
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['illustration'] = entity.illustration;
 	data['longPicture'] = entity.longPicture;
+	return data;
+}
+
+agentManageLogisticsTempleFromJson(AgentManageLogisticsTemple data, Map<String, dynamic> json) {
+	if (json['name'] != null) {
+		data.name = json['name'].toString();
+	}
+	if (json['code'] != null) {
+		data.code = json['code'].toString();
+	}
+	if (json['status'] != null) {
+		data.status = json['status'] is String
+				? int.tryParse(json['status'])
+				: json['status'].toInt();
+	}
+	if (json['chargeType'] != null) {
+		data.chargeType = json['chargeType'] is String
+				? int.tryParse(json['chargeType'])
+				: json['chargeType'].toInt();
+	}
+	if (json['storeCode'] != null) {
+		data.storeCode = json['storeCode'].toString();
+	}
+	return data;
+}
+
+Map<String, dynamic> agentManageLogisticsTempleToJson(AgentManageLogisticsTemple entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['name'] = entity.name;
+	data['code'] = entity.code;
+	data['status'] = entity.status;
+	data['chargeType'] = entity.chargeType;
+	data['storeCode'] = entity.storeCode;
 	return data;
 }

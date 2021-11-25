@@ -57,7 +57,7 @@ class _BankCardListState extends State<BankCardList> {
 
   Widget getBankCardList() {
     return DSList<BankcardEntity>.list(
-      footer: getAction(),
+      emptyWidget: getAction(),
       listController: controller.listController,
       requestNetworkData: controller.getBankCardData,
       itemBuilder: (BankcardEntity item, int index) {
@@ -71,6 +71,7 @@ class _BankCardListState extends State<BankCardList> {
                 item: controller.dataList[index],
               ),
             ),
+            if (controller.dataList.length - 1 == index) getAction()
           ],
         );
       },
@@ -133,93 +134,13 @@ class _BankCardListState extends State<BankCardList> {
     );
   }
 
-  /*
-  Widget getBankCardList(){
-    return Obx(() {
-      return EasyRefresh(
-        onRefresh: refresh,
-        child: ListView.builder(
-          itemCount: controller.dataList.length + 1,
-          itemBuilder: (BuildContext context, int index) {
-            if (index != controller.dataList.length) {
-              return DSTouchable(
-                onPress: () {
-                  toCardDetails(index);
-                },
-                child: BankCardItem(
-                  item: controller.dataList[index],
-                ),
-              );
-            } else {
-              return DSTouchable(
-                onPress: toAddBankCard,
-                child: Container(
-                  height: 60,
-                  margin: const EdgeInsets.only(top: 10),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(
-                      borderRadius:
-                      const BorderRadius.all(Radius.circular(12)),
-                      color: DSColors.white),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: DSColors.white,
-                          borderRadius: const BorderRadius.all(
-                              Radius.circular(10)),
-                          border: Border.all(color: DSColors.color_EE),
-                        ),
-                        child: Center(
-                          child: Icon(
-                            Icons.add,
-                            size: 25,
-                            color: DSColors.primaryColor,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      Row(
-                        children: [
-                          DSText(
-                            data: "添加银行卡",
-                            style: TextStyle(
-                                color: DSColors.black3, fontSize: 14),
-                          ),
-                          const SizedBox(
-                            width: 12,
-                          ),
-                          DSText(
-                            data: "个人储蓄",
-                            style: TextStyle(
-                                fontSize: 12, color: DSColors.black9),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                ),
-              );
-            }
-          },
-        ),
-      );
-    });
-  }
-
-   */
-
   /// 跳转详情
   void toCardDetails(int index) {
     controller.bankCard = controller.dataList[index];
     Get.toNamed<dynamic>(UserPageKeys.bankCardDetails)!.then((dynamic value) {
-      // if (value != null) {
-      controller.listController.callRefresh();
-      // }
+      if (value != null) {
+        controller.listController.callRefresh();
+      }
     });
   }
 
@@ -295,8 +216,12 @@ class BankCardItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final String cardNo = item.bankCard ?? "";
     final int count = cardNo.length ~/ 4;
-    final String last =
-        cardNo.substring(cardNo.length - cardNo.length % 4, cardNo.length);
+    final String last = cardNo.substring(
+        cardNo.length -
+            (cardNo.length % 4 == 0
+                ? (cardNo.length > 4 ? 4 : cardNo.length)
+                : cardNo.length % 4),
+        cardNo.length);
 
     final Widget dian = Wrap(
       children: List.filled(count, 1).map((e) {

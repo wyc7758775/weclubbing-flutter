@@ -178,7 +178,7 @@ class GoodsOptionsWidget extends StatelessWidget {
               //   )
               // else
               const SizedBox(),
-              agentOptions[_goodsManageController.agentGoodsTyep.toString()] ??
+              agentOptions[_goodsManageController.agentGoodsType.toString()] ??
                   Container()
             ],
           )),

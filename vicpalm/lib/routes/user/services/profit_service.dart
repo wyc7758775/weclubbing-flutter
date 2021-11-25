@@ -520,17 +520,17 @@ mixin ProfitService {
           switch (secondTypeIndex) {
             case 0:
               {
-                data["type"] = "['type_pay','type_income']";
+                data["types"] = "['type_pay','type_income']";
               }
               break;
             case 1:
               {
-                data["type"] = "['type_income']";
+                data["types"] = "['type_income']";
               }
               break;
             case 2:
               {
-                data["type"] = "['type_pay']";
+                data["types"] = "['type_pay']";
               }
               break;
           }
@@ -722,8 +722,10 @@ mixin ProfitService {
   Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
     try {
       final result = await ApiClient().postResult<Map>(
-          path: ApiProfit.scanBankcard,
-          query: <String, String>{"imageUrl": url});
+        path: ApiProfit.scanBankcard,
+        query: <String, String>{"imageUrl": url},
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data!;
@@ -738,7 +740,7 @@ mixin ProfitService {
   Future<GiftHistoryEntity> getGiftHistoryService(
       {required String code}) async {
     try {
-      final result = await ApiClient().postResult<GiftHistoryEntity>(
+      final result = await ApiClient().getResult<GiftHistoryEntity>(
           path: ApiProfit.giftHistory, query: <String, String>{"code": code});
 
       if (result.data != null) {

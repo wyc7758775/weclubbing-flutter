@@ -56,16 +56,16 @@ class ShoppingPanelItemPage extends StatelessWidget {
     return Expanded(
       child: Row(
         children: [
-          DSText(
-            data: hint,
+          Text(
+            hint ?? "",
             style: TextStyle(
               color: hintColor,
               fontSize: fontSize,
             ),
           ),
           Expanded(
-            child: DSText(
-              data: text,
+            child: Text(
+              text ?? "",
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: textColor,
@@ -163,19 +163,20 @@ class ShoppingPanelItemPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DSText(
-                        data: item.title,
+                      Text(
+                        item.title ?? "",
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
+                          color: DSColors.black,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Row(
                         children: [
                           Flexible(
-                            child: DSText(
-                              data: item.minPriceYuan,
+                            child: Text(
+                              item.minPriceYuan ?? "",
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: DSColors.red,
@@ -189,8 +190,8 @@ class ShoppingPanelItemPage extends StatelessWidget {
                                 left: 20,
                                 top: 2,
                               ),
-                              child: DSText(
-                                data: "${item.total}人已购",
+                              child: Text(
+                                "${item.total}人已购",
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   fontSize: 12,
@@ -205,8 +206,8 @@ class ShoppingPanelItemPage extends StatelessWidget {
                         // margin: const EdgeInsets.only(top: 2),
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         color: Colors.yellow,
-                        child: DSText(
-                          data: "物流",
+                        child: Text(
+                          "物流",
                           style: TextStyle(
                             color: DSColors.white,
                             fontSize: 12,

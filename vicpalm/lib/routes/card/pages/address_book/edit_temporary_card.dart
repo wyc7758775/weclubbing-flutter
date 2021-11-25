@@ -1,12 +1,15 @@
 import 'package:amap_flutter_map/amap_flutter_map.dart';
+import 'package:amap_flutter_base/amap_flutter_base.dart' as base;
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_temporary_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/addr_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -131,7 +134,9 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
                 focusedErrorBorder: _outlineInputBorder,
                 errorBorder: _outlineInputBorder,
               ),
-              onChanged: (value) {},
+              onChanged: (value) {
+                _editController.addAddr = value;
+              },
             ),
           ),
         ],
@@ -144,11 +149,11 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
     return Obx(() {
       final set = <Marker>{};
       if (lat.value > 0 && lng.value > 0) {
-        // set.add(
-        //   Marker(
-        //     position: LatLng(lat.value, lng.value, latitude: null),
-        //   ),
-        // );
+        set.add(
+          Marker(
+            position: base.LatLng(lat.value, lng.value),
+          ),
+        );
       }
       return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -229,37 +234,39 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
             Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!
                 .then((dynamic value) async {
               // final list = _editAddressController.allCity;
-              // if (value != null) {
-              //   value = value as AmapPoisPois;
-              //   var pIndex =
-              //   list.indexWhere((element) => element.txCode == value.adcode);
-              //   var aIndex =
-              //   list.indexWhere((element) => element.txCode == value.pcode);
-              //   var cIndex =
-              //   list.indexWhere((element) => element.name == value.cityname);
-              //   var temp = _editAddressController.customerAddress;
-              //   temp.provinceName = list[aIndex].name;
-              //   temp.provinceCode = list[aIndex].code;
-              //   temp.cityName = list[cIndex].name;
-              //   temp.cityCode = list[cIndex].code;
-              //   temp.areaName = list[pIndex].name;
-              //   temp.areaCode = list[pIndex].code;
-              //   addController.text = value.address ?? '';
-              //   temp.address = value.address;
-              //   _editAddressController.customerAddress = temp;
-              // }
+              if (value != null) {
+                value = value as AmapPoisPois;
+
+                if ((value.location ?? "").isNotEmpty) {
+                  final locations = value.location!.split(",");
+
+                  if (locations[0].isNotEmpty && locations[1].isNotEmpty) {
+                    lat(double.parse(locations[0]));
+                    lng(double.parse(locations[1]));
+                  }
+                }
+
+                _editController.pname(value.pname);
+                _editController.cityname(value.cityname);
+                _editController.adname(value.adname);
+                _editController.addAddr = value.address ?? "";
+              }
             });
           },
           child: Row(
             children: [
-              SizedBox(
+              const SizedBox(
                 width: 34,
               ),
               Expanded(
-                child: Text("啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦",
+                child: Obx(() {
+                  return Text(
+                    "${_editController.pname.value}${_editController.cityname.value}${_editController.adname.value}",
                     style: TextStyle(
                       color: DSColors.black,
-                    )),
+                    ),
+                  );
+                }),
               ),
               Container(
                 width: 1,
@@ -276,28 +283,44 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
         SizedBox(
           height: DSCommonStyles.spacingSm,
         ),
-        Row(
-          children: [
-            SizedBox(
-              width: 34,
-            ),
-            Text("详细地址:"),
-            Expanded(
-              child: Text(
-                "啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦啦",
-                overflow: TextOverflow.ellipsis,
-                maxLines: 3,
+        DSTouchable(
+          onPress: () {
+            AddrPopup.show();
+          },
+          child: Row(
+            children: [
+              const SizedBox(
+                width: 34,
               ),
-            ),
-            Container(
-              width: 1,
-              height: 10,
-              color: DSColors.borderColor,
-            ),
-            Icon(
-              Icons.place,
-            ),
-          ],
+              Text(
+                "详细地址 : ",
+                style: TextStyle(
+                  color: DSColors.black,
+                ),
+              ),
+              Expanded(
+                child: Obx(() {
+                  return Text(
+                    _editController.addAddr,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 3,
+                    style: TextStyle(
+                      color: DSColors.black,
+                    ),
+                  );
+                }),
+              ),
+              Container(
+                width: 1,
+                height: 10,
+                color: DSColors.borderColor,
+              ),
+              Icon(
+                Icons.drive_file_rename_outline,
+                color: DSColors.black,
+              ),
+            ],
+          ),
         ),
         Padding(
           padding: EdgeInsets.only(
@@ -334,7 +357,8 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
       return DSTouchable(
         onPress: () {
           FocusScope.of(context).requestFocus(FocusNode());
-          _editController.updateTemporaryClerks();
+          _editController.verify(type: "edit");
+          // _editController.updateTemporaryClerks();
         },
         child: Container(
           height: 48,
@@ -391,7 +415,9 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
             ),
             Expanded(
               child: DSTouchable(
-                onPress: () {},
+                onPress: () {
+                  _editController.verify(type: "add");
+                },
                 child: Container(
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
@@ -495,99 +521,108 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
                                       );
                                     }),
                                   ),
-                                  _editController.headImg.isEmpty
-                                      ? Container(
-                                          width: 36,
-                                          height: 36,
-                                          color: Colors.orange,
-                                        )
-                                      : DSTouchable(
-                                          onPress: () async {
-                                            showCupertinoModalPopup<dynamic>(
-                                              context: context,
-                                              builder: (context) {
-                                                return CupertinoActionSheet(
-                                                  actions: <Widget>[
-                                                    CupertinoActionSheetAction(
-                                                      onPressed: () async {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                        final List<AssetEntity>?
-                                                            assets =
-                                                            await AssetPicker
-                                                                .pickAssets(
-                                                          context,
-                                                          maxAssets: 1,
-                                                        );
-                                                        if (assets != null) {
-                                                          _editController
-                                                              .createOssStsUploadWithFile(
-                                                                  assets);
-                                                        }
-                                                      },
-                                                      child:
-                                                          const Text('从相册选取'),
-                                                      // isDefaultAction: true,
+                                  DSTouchable(
+                                    onPress: () async {
+                                      showCupertinoModalPopup<dynamic>(
+                                        context: context,
+                                        builder: (context) {
+                                          return CupertinoActionSheet(
+                                            actions: <Widget>[
+                                              CupertinoActionSheetAction(
+                                                onPressed: () async {
+                                                  Navigator.of(context).pop();
+                                                  final List<AssetEntity>?
+                                                      assets = await AssetPicker
+                                                          .pickAssets(
+                                                    context,
+                                                    maxAssets: 1,
+                                                  );
+                                                  if (assets != null) {
+                                                    _editController
+                                                        .createOssStsUploadWithFile(
+                                                            assets);
+                                                  }
+                                                },
+                                                child: const Text('从相册选取'),
+                                                // isDefaultAction: true,
+                                              ),
+                                              CupertinoActionSheetAction(
+                                                onPressed: () async {
+                                                  Navigator.of(context).pop();
+
+                                                  final AssetEntity? entity =
+                                                      await CameraPicker
+                                                          .pickFromCamera(
+                                                    context,
+                                                  );
+                                                  final List<AssetEntity>
+                                                      listEntity = [];
+                                                  if (entity != null) {
+                                                    listEntity.add(entity);
+
+                                                    if (listEntity.isNotEmpty) {
+                                                      // _liveRoomSettingsController
+                                                      //     .createOssStsUploadWithFile(listEntity);
+                                                    }
+                                                  }
+                                                },
+                                                child: const Text('拍照'),
+                                                // isDestructiveAction: true,
+                                              ),
+                                            ],
+                                            cancelButton:
+                                                CupertinoActionSheetAction(
+                                              onPressed: () {
+                                                Navigator.of(context)
+                                                    .pop('cancel');
+                                              },
+                                              child: const Text('取消'),
+                                            ),
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Obx(
+                                      () {
+                                        return _editController
+                                                .headImg.isNotEmpty
+                                            ? DSImage.network(
+                                                _editController.headImg,
+                                                width: 36,
+                                                height: 36,
+                                                fit: BoxFit.fill,
+                                              )
+                                            : Container(
+                                                width: 36,
+                                                height: 36,
+                                                decoration: BoxDecoration(
+                                                  border: Border.all(
+                                                    color: DSColors.borderColor,
+                                                  ),
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                ),
+                                                child: Column(
+                                                  children: [
+                                                    Icon(
+                                                      Icons.crop_original,
+                                                      size: 20,
+                                                      color: DSColors.color_9E,
                                                     ),
-                                                    CupertinoActionSheetAction(
-                                                      onPressed: () async {
-                                                        Navigator.of(context)
-                                                            .pop();
-
-                                                        final AssetEntity?
-                                                            entity =
-                                                            await CameraPicker
-                                                                .pickFromCamera(
-                                                          context,
-                                                        );
-                                                        final List<AssetEntity>
-                                                            listEntity = [];
-                                                        if (entity != null) {
-                                                          listEntity
-                                                              .add(entity);
-
-                                                          if (listEntity
-                                                              .isNotEmpty) {
-                                                            // _liveRoomSettingsController
-                                                            //     .createOssStsUploadWithFile(listEntity);
-                                                          }
-                                                        }
-                                                      },
-                                                      child: const Text('拍照'),
-                                                      // isDestructiveAction: true,
+                                                    Text(
+                                                      "图片",
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        color:
+                                                            DSColors.color_9E,
+                                                      ),
                                                     ),
                                                   ],
-                                                  cancelButton:
-                                                      CupertinoActionSheetAction(
-                                                    onPressed: () {
-                                                      Navigator.of(context)
-                                                          .pop('cancel');
-                                                    },
-                                                    child: const Text('取消'),
-                                                  ),
-                                                );
-                                              },
-                                            );
-                                          },
-                                          child: Obx(
-                                            () {
-                                              return _editController
-                                                      .headImg.isNotEmpty
-                                                  ? DSImage.network(
-                                                      _editController.headImg,
-                                                      width: 36,
-                                                      height: 36,
-                                                      fit: BoxFit.fill,
-                                                    )
-                                                  : DSImage.network(
-                                                      _editController.headImg,
-                                                      width: 36,
-                                                      height: 36,
-                                                      fit: BoxFit.fill,
-                                                    );
-                                            },
-                                          ),
-                                        ),
+                                                ),
+                                              );
+                                      },
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),

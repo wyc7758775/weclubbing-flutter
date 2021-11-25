@@ -35,10 +35,12 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "com.weclubbing.next"
+//        applicationId "com.weclubbing"
         minSdkVersion 21
         targetSdkVersion 30
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        multiDexEnabled true
     }
 
     signingConfigs {
@@ -60,11 +62,11 @@ android {
         }
     }
 
-    configurations.all {
-        resolutionStrategy {
-            force 'com.squareup.okhttp3:okhttp:3.10.0'
-        }
-    }
+//    configurations.all {
+//        resolutionStrategy {
+//            force 'com.squareup.okhttp3:okhttp:3.10.0'
+//        }
+//    }
 }
 
 flutter {

@@ -129,13 +129,15 @@ class _LocationPickerState extends State<LocationPicker> {
             getSearch(),
             getMap(context),
             getTabBar(),
-            Obx(() {
-              if (city.isNotEmpty || (lat > 0 && lng > 0)) {
-                return getRecord(context);
-              } else {
-                return Container();
-              }
-            }),
+            Expanded(
+              child: Obx(() {
+                if (city.isNotEmpty || (lat > 0 && lng > 0)) {
+                  return getRecord(context);
+                } else {
+                  return Container();
+                }
+              }),
+            ),
           ],
         ));
   }
@@ -339,8 +341,7 @@ class _LocationPickerState extends State<LocationPicker> {
 
   /// 记录
   Widget getRecord(BuildContext context) {
-    return Expanded(
-        child: MediaQuery.removePadding(
+    return MediaQuery.removePadding(
       context: context,
       child: DSList<AmapPoisPois>.list(
         listController: listController,
@@ -416,67 +417,67 @@ class _LocationPickerState extends State<LocationPicker> {
         },
       ),
       /*
-            child: Obx(
-              () {
-                return EasyRefresh(
-                  onRefresh: refresh,
-                  onLoad: getData,
-                  child: ListView.builder(
-                    itemCount: mapDataList.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      final item = mapDataList[index];
-                      if (index == 0 && _mapController != null) {
-                        final temp = item.location.toString().split(",");
-                        Future.delayed(const Duration(milliseconds: 300), () {
-                          lat(double.parse(temp[1]));
-                          lng(double.parse(temp[0]));
-                          isMove = true;
-                          _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
-                              LatLng(lat.value, lng.value), 14));
-                        });
-                      }
-                      return DSTouchable(
-                        onPress: () {
-                          Get.back(result: item);
-                        },
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(color: DSColors.color_F8),
-                            ),
-                            color: DSColors.white,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+        child: Obx(
+          () {
+            return EasyRefresh(
+              onRefresh: refresh,
+              onLoad: getData,
+              child: ListView.builder(
+                itemCount: mapDataList.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final item = mapDataList[index];
+                  if (index == 0 && _mapController != null) {
+                    final temp = item.location.toString().split(",");
+                    Future.delayed(const Duration(milliseconds: 300), () {
+                      lat(double.parse(temp[1]));
+                      lng(double.parse(temp[0]));
+                      isMove = true;
+                      _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
+                          LatLng(lat.value, lng.value), 14));
+                    });
+                  }
+                  return DSTouchable(
+                    onPress: () {
+                      Get.back(result: item);
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(color: DSColors.color_F8),
+                        ),
+                        color: DSColors.white,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    item.name ?? "",
-                                    style: TextStyle(
-                                        color: DSColors.black, fontSize: 14),
-                                  ),
-                                ],
-                              ),
                               Text(
-                                item.address ?? "",
+                                item.name ?? "",
                                 style: TextStyle(
-                                    color: DSColors.black9, fontSize: 12),
-                              )
+                                    color: DSColors.black, fontSize: 14),
+                              ),
                             ],
                           ),
-                        ),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
-             */
-    ));
+                          Text(
+                            item.address ?? "",
+                            style: TextStyle(
+                                color: DSColors.black9, fontSize: 12),
+                          )
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+         */
+    );
   }
 }

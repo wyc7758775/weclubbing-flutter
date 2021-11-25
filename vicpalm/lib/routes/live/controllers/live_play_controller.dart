@@ -1,5 +1,9 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -76,6 +80,28 @@ class LivePlayController extends GetxController with CService {
     _selectMerchant(value);
   }
 
+  ///  分类
+  final _type = EventTypesEntity().obs;
+
+  ///  分类
+  EventTypesEntity get type => _type.value;
+
+  ///  分类
+  set type(EventTypesEntity value) {
+    _type(value);
+  }
+
+  ///  选中的分类下标
+  final _selectType = 0.obs;
+
+  ///  选中的分类下标
+  int get selectType => _selectType.value;
+
+  ///  选中的分类下标
+  set selectType(int value) {
+    _selectType(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -110,22 +136,50 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
-    merchantList = await getMerchantClerkList(
+    final _result = await getMerchantClerkList(
         storeCode: code, userId: _userController.userId ?? "");
+    _merchantList.addAll(_result);
     // 自己的店排在最前面
     final temp = <MerchantClerk>[];
-    temp.addAll(merchantList);
+
     for (var list in merchantList) {
       (_userController.userId == list.merchant?.userId)
           ? temp.insert(0, list)
           : temp.add(list);
     }
-    print(temp);
-    print(merchantList);
+    merchantList = temp;
+
+    //  选择默认的店 要有商品
+    int i = 0;
+    for (var list in merchantList) {
+      list.eventNum != null && list.eventNum! > 0 ? selectMerchant = i : i++;
+    }
+    getType();
+  }
+
+  /// 刷新分类
+  /// wzj 2021/11/19 15:42
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  ///
+  Future<void> getType() async {
+    type = await getEventTypes(
+        code: merchantList[selectMerchant].merchant?.code ?? "",
+        typeCode: json.encode(["inreward"]));
+    if (type.typeList.isNotEmpty) {
+      type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList.add(EventTypesTypeList()
+        ..name = "其他"
+        ..code = "0");
+    }
   }
 
   /// 收藏
@@ -133,9 +187,7 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 参数：
   ///
-  ///
   /// 结果：
-  ///
   ///
   void collect() async {
     var temp = MerchantInfo();
@@ -152,9 +204,62 @@ class LivePlayController extends GetxController with CService {
     merchantInfo = temp;
   }
 
+  /// 取消收藏
+  /// wzj 2021年11月24日14:36:25
+  ///
+  /// 参数：
+  ///
+  /// 结果：
+  ///
+  void noCollect() async {
+    var temp = MerchantInfo();
+    temp = merchantInfo;
+    bool tag = await cancelCollection(
+        contentCode: merchantInfo.merchant?.code ?? "",
+        type: CollectionType.company);
+    if (tag) {
+      DSToast.show(text: "取消收藏");
+      temp.merchant!.isFavorites = 0;
+    } else {
+      DSToast.show(text: "取消收藏失败");
+      temp.merchant!.isFavorites = 1;
+    }
+    merchantInfo = temp;
+  }
+
   /// 获取拉流地址 就是直播地址
   Future<String> getUrl({required String chatroomId, String? isTra}) async {
     return getPullUrl(
         chatroomId: chatroomId, urlType: "HTTP_FLV", isTra: isTra);
+  }
+
+  /// 获取商品列表
+  /// wzj 2021/11/18 19:20
+  ///
+  /// 参数：
+  ///
+  /// * [pageIndex] 类型: [String], 选传 分页
+  ///
+  /// 结果：
+  ///
+  /// * [InreWardResponse] - 如果为null则返回空的实体
+  ///
+  Future<InreWardResponse> getData({String? pageIndex}) async {
+    String code = "";
+    if (merchantList.length > selectMerchant) {
+      code = merchantList[selectMerchant].merchant?.code ?? "";
+    }
+    String typeCode = "";
+    if (type.typeList.length > selectType) {
+      typeCode = type.typeList[selectType].code ?? "";
+    }
+    return await internalRewardEventPage(
+      storeCode: code,
+      productStoreCode: code == merchantInfo.merchant?.code
+          ? ""
+          : merchantInfo.merchant?.code,
+      typeCode: typeCode,
+      pageIndex: pageIndex,
+    );
   }
 }

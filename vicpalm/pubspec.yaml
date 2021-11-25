@@ -11,7 +11,9 @@ dependencies:
   azlistview: ^2.0.0-nullsafety.0
   back_to_desktop:
     path: ../deps/back_to_desktop
+  buffer: ^1.1.1
   cached_network_image: ^3.0.0
+  image_gallery_saver: ^1.7.1
   camera: ^0.8.1
   chewie: ^1.1.0
   collection: ^1.15.0
@@ -55,7 +57,7 @@ dependencies:
     path: ../deps/im_flutter_sdk
   image_picker: ^0.8.0
   json_annotation: ^4.0.1
-  keframe: ^2.0.1
+  keframe: ^2.0.3
   logger: ^1.0.0
   meta: ^1.2.4
   modal_bottom_sheet: ^2.0.0
@@ -72,8 +74,10 @@ dependencies:
   screen_adapter:
     path: ../deps/screen_adapter
   sentry_flutter: ^5.0.0
+  sensors_plus: ^1.2.1
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  sticky_headers: ^0.2.0
   tx_lite_av_sdk:
     path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3
@@ -101,6 +105,8 @@ dependencies:
   lpinyin: ^2.0.2
 #  虚线组件
   dash_painter: ^1.0.2
+  # 扫码
+  qr_code_scanner: ^0.6.1
 description: com.weclubbing.vicpalm
 dev_dependencies:
   build_runner: ^1.10.13
@@ -129,7 +135,9 @@ flutter:
     - assets/images/emoji/
     - assets/images/card/
     - assets/images/card/tempCard/
+    - assets/images/card/business/
     - assets/images/e_sign/
+    - assets/images/goods_manage/
     - assets/images/ground/
     - assets/images/home/
     - assets/images/mainhome/
@@ -151,6 +159,8 @@ flutter:
     - assets/images/setting/
     - assets/images/membercard/
     - assets/images/live/
+    - assets/images/share/
+    - assets/images/order/
   fonts:
     - family: Iconfont
       fonts:

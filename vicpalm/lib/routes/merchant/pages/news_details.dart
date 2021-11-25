@@ -9,10 +9,12 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
@@ -57,6 +59,7 @@ class NewsDetails extends GetView<CompanyController> {
             return const DSLoaderEvent.error(message: "找不到此动态");
           } else {
             newsDetails = result;
+            isLike(newsDetails.isLike ?? false);
             return const DSLoaderEvent.done();
           }
         },
@@ -117,6 +120,7 @@ class NewsDetails extends GetView<CompanyController> {
                             map["value"].toString().endsWith(".flv") ||
                             map["value"].toString().endsWith(".mp3")))) {
                   map["isImage"] = false;
+                  map["isVideo"] = true;
                   fileUrls.add(map["value"].toString());
                   fileList.add(map);
                 } else if (map["type"] == "link") {
@@ -165,13 +169,21 @@ class NewsDetails extends GetView<CompanyController> {
                       children: [
                         Row(
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
-                              child: Image.network(
-                                companyImage,
-                                width: 40,
-                                height: 40,
-                                fit: BoxFit.cover,
+                            DSTouchable(
+                              onPress: () {
+                                Get.toNamed<dynamic>(
+                                  CompanyPageKeys.companyDetailsPage,
+                                  arguments: newsDetails.merchant?.code ?? "",
+                                );
+                              },
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  companyImage,
+                                  width: 40,
+                                  height: 40,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -240,9 +252,26 @@ class NewsDetails extends GetView<CompanyController> {
                                         map["value"]
                                             .toString()
                                             .endsWith(".mp3")))) {
-                              final temp = VideoPlayerController.network(
-                                  map["value"].toString());
-                              return VideoPlayer(temp);
+                              AliPlayerController _controller =
+                                  AliPlayerController(
+                                url: map["value"].toString(),
+                                autoPlay: true,
+                                looping: true,
+                              );
+                              String _snapshot =
+                                  OssHelper.snapshotVideo(_controller.url);
+                              return AliPlayer(
+                                controller: _controller,
+                                allowFullScreen: false,
+                                deviceOrientationsOnEnterFullScreen: const [
+                                  DeviceOrientation.landscapeLeft,
+                                  DeviceOrientation.landscapeRight,
+                                ],
+                                deviceOrientationsAfterFullScreen: const [
+                                  DeviceOrientation.portraitUp,
+                                ],
+                                firstFrameImage: _snapshot,
+                              );
                             } else {
                               return Container();
                             }
@@ -307,33 +336,6 @@ class NewsDetails extends GetView<CompanyController> {
                                 ),
                               ],
                             )),
-                        /*
-                        DSTouchable(
-                            onPress: contact,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 6, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: DSColors.black.withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
-                                children: [
-                                  DSIcon(
-                                    icon: Iconfont.iconShareBack,
-                                    color: DSColors.white,
-                                    size: 20,
-                                  ),
-                                  Text(
-                                    " 联系",
-                                    style: TextStyle(
-                                        color: DSColors.white, fontSize: 12),
-                                  ),
-                                ],
-                              ),
-                            )),
-
-                         */
                       ],
                     ))
               ],
@@ -350,6 +352,13 @@ class NewsDetails extends GetView<CompanyController> {
         .collectionNews(newId: newsDetails.id ?? "", collection: !isLike.value)
         .then((value) {
       if (value) {
+        Get.find<CompanyController>()
+            .getNewsInfo(id: newsDetails.id ?? "")
+            .then((value) {
+          final temp = value?.isLike;
+          print(temp);
+        });
+
         isLike(!isLike.value);
         if (isLike.value) {
           DSToast.show(text: "已收藏");

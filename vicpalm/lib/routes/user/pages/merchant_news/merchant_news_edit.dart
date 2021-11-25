@@ -1,16 +1,19 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
@@ -32,15 +35,18 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   final tabList = <TagResponse>[].obs;
 
   final _controller = Get.put(MerchantNewsController());
+  final _userController = Get.find<UserController>();
 
   late AliyunOssUploaderController aliYunController;
 
   TabController? tabController;
 
   ///  图片、视频列表
-  // final uploaderList = <Map<String, Object>>[];
+  final uploaderList = <Map<String, Object>>[];
 
-  final uploaderList = <String>[];
+  final showList = <String>[];
+
+  final threeDFileList = <String>[];
 
   ///  3D
   late var threeD = <String, Object>{};
@@ -67,16 +73,12 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
     // TODO: implement initState
     super.initState();
     getTabList();
-    aliYunController = AliyunOssUploaderController(
-      pickAssetsProps: const AliyunOssUploaderPickAssetsProps(
-        requestType: RequestType.image,
-        specialPickerType: SpecialPickerType.wechatMoment,
-      ),
-    );
   }
 
   Future<void> getTabList() async {
-    _controller.getTypeList().then((value) {
+    _controller
+        .getTypeList(code: _userController.merchantInfo.code ?? "")
+        .then((value) {
       tabController = TabController(length: value.length, vsync: this);
       value[0].isSelect = true;
       tabList.addAll(value);
@@ -96,31 +98,34 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             color: DSColors.black,
           ))
         ],
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        getType(),
-                        getArea(),
-                        getPictureVideo(),
-                        get3DPanorama(),
-                        getGoods(),
-                        getBusinessCardState(),
-                        getShopState(),
-                      ],
-                    ),
+        body: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      getType(),
+                      getArea(),
+                      getPictureVideo(),
+                      get3DPanorama(),
+                      getGoods(),
+                      getBusinessCardState(),
+                      getShopState(),
+                    ],
                   ),
                 ),
               ),
-              getAction(),
-            ],
-          ),
+            ),
+            getAction(),
+            Container(
+              height: (MediaQueryData.fromWindow(window).padding.bottom == 0
+                  ? 12
+                  : MediaQueryData.fromWindow(window).padding.bottom),
+            )
+          ],
         ));
   }
 
@@ -241,11 +246,31 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           column: 3,
           max: 9,
           fileType: FileType.media,
-          fileList: uploaderList,
-          callBack: (list) {
+          fileList: showList,
+          callBack: (list) async {
+            showList.clear();
             for (final temp in list) {
               if (temp.state == 0 && temp.url != null) {
-                uploaderList.add(temp.url!);
+                showList.add(temp.url!);
+                if (temp.type == "video") {
+                  var t = <String, Object>{
+                    "type": "video",
+                    "value": temp.url!,
+                    "image":
+                        "${temp.url}?x-oss-process=video/snapshot,t_${_videoImageFrame.value},f_jpg"
+                  };
+                  uploaderList.add(t);
+                } else {
+                  if (await _controller.scanImageFlag(url: temp.url)) {
+                    var t = <String, Object>{
+                      "type": "image",
+                      "value": temp.url as Object
+                    };
+                    uploaderList.add(t);
+                  } else {
+                    DSToast.show(text: '图片违规');
+                  }
+                }
               }
             }
           },
@@ -254,93 +279,31 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
               onPress: () {
                 action();
               },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.image,
-                    size: 25,
-                    color: DSColors.color_E5,
-                  ),
-                  const SizedBox(height: 6),
-                  Text("图片/视频",
-                      style: TextStyle(color: DSColors.color_E5, fontSize: 10)),
-                ],
+              child: Container(
+                width: size.width,
+                height: size.height,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border:
+                        Border.all(width: 0.5, color: DSColors.borderColor)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.image,
+                      size: 25,
+                      color: DSColors.color_E5,
+                    ),
+                    const SizedBox(height: 6),
+                    Text("图片/视频",
+                        style:
+                            TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                  ],
+                ),
               ),
             );
           },
         ),
-        /*
-        AliyunOssUploader(
-          controller: aliYunController,
-          props: DSUploaderProps(
-              gutter: 0,
-              columnNum: 3,
-              showUploadWhenMaxCount: false,
-              value: [],
-              // maxCount: 9,
-              uploadWidget: ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Container(
-                  decoration: BoxDecoration(color: DSColors.color_EE),
-                  child: Center(
-                    child: Container(
-                      width: 70,
-                      height: 70,
-                      decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.color_D8),
-                          color: DSColors.white,
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(6))),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.image,
-                            size: 25,
-                            color: DSColors.color_E5,
-                          ),
-                          const SizedBox(height: 6),
-                          DSText(
-                              data: "图片/视频",
-                              style: TextStyle(
-                                  color: DSColors.color_E5, fontSize: 10)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              gridThemeData: const DSGridThemeData(itemHeight: 70)),
-          onChangeSuccess: (value) async {
-            if (value.isNotEmpty) {
-              uploaderList.clear();
-              for (var list in value) {
-                if (list.isImage) {
-                  if (await _controller.scanImageFlag(url: list.url)) {
-                    var t = <String, Object>{
-                      "type": "image",
-                      "value": list.url as Object
-                    };
-                    uploaderList.add(t);
-                  } else {
-                    DSToast.show(text: '图片违规');
-                  }
-                }
-                if (list.isVideo) {
-                  var t = <String, Object>{
-                    "type": "video",
-                    "value": list.url!,
-                    "image":
-                        "${list.url}?x-oss-process=video/snapshot,t_${_videoImageFrame.value},f_jpg"
-                  };
-                  uploaderList.add(t);
-                }
-              }
-            }
-          },
-        )
-        */
       ],
     );
   }
@@ -359,57 +322,17 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         const SizedBox(
           height: 10,
         ),
-        AliyunOssUploader(
-          uploaderThemeData: DSUploaderThemeData(
-            uploaderBackgroundColor: DSColors.white,
-          ),
-          props: DSUploaderProps(
-              gutter: 0,
-              columnNum: 1,
-              showUploadWhenMaxCount: false,
-              value: [],
-              maxCount: 1,
-              uploadWidget: ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Container(
-                  decoration: BoxDecoration(color: DSColors.color_EE),
-                  child: Center(
-                    child: Container(
-                      width: 50,
-                      height: 50,
-                      decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.color_D8),
-                          color: DSColors.white,
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(6))),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.image,
-                            size: 20,
-                            color: DSColors.color_E5,
-                          ),
-                          // const SizedBox(height: 6),
-                          DSText(
-                              data: "图片",
-                              style: TextStyle(
-                                  color: DSColors.color_E5, fontSize: 10)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              gridThemeData: DSGridThemeData(
-                itemHeight: 50,
-                itemColor: DSColors.white,
-              )),
-          onChangeSuccess: (value) async {
-            if (value.isNotEmpty) {
-              for (var list in value) {
+        DSFilePicker(
+          column: 3,
+          max: 9,
+          fileType: FileType.media,
+          fileList: threeDFileList,
+          callBack: (list) async {
+            for (final temp in list) {
+              if (temp.state == 0 && temp.url != null) {
+                threeDFileList.add(temp.url!);
                 final _result =
-                    await _controller.convertImageInfo(url: list.url);
+                    await _controller.convertImageInfo(url: temp.url);
                 if (_result.desUri != null) {
                   threeD = <String, Object>{
                     "type": "link",
@@ -421,7 +344,36 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
               }
             }
           },
-        )
+          addBuilder: (BuildContext context, Size size, Function action) {
+            return DSTouchable(
+              onPress: () {
+                action();
+              },
+              child: Container(
+                width: size.width,
+                height: size.height,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8),
+                    border:
+                        Border.all(width: 0.5, color: DSColors.borderColor)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.image,
+                      size: 25,
+                      color: DSColors.color_E5,
+                    ),
+                    const SizedBox(height: 6),
+                    Text("图片",
+                        style:
+                            TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -461,10 +413,13 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                     child: Row(
                       children: [
                         const SizedBox(width: 10),
-                        Image.network(
-                          Commons.getGoodsImg(e.fileJson!)[0].toString(),
-                          width: 50,
-                          height: 50,
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: Image.network(
+                            Commons.getGoodsImg(e.fileJson!)[0].toString(),
+                            width: 50,
+                            height: 50,
+                          ),
                         ),
                         const SizedBox(width: 5),
                         Column(
@@ -545,8 +500,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             const SizedBox(
               width: 6,
             ),
-            Switch(
+            CupertinoSwitch(
                 value: isShowCard.value,
+                activeColor: DSColors.primaryColor,
                 onChanged: (value) {
                   isShowCard(value);
                 }),
@@ -580,8 +536,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
             const SizedBox(
               width: 6,
             ),
-            Switch(
+            CupertinoSwitch(
                 value: isShowShop.value,
+                activeColor: DSColors.primaryColor,
                 onChanged: (value) {
                   isShowShop(value);
                 }),
@@ -621,7 +578,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         typeName = list.typeName!;
       }
     }
-    /*
+
     _controller.publishNews(
       type: type,
       typeName: typeName,
@@ -631,8 +588,6 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
       clerk: isShowCard.value ? 1 : 0,
       syncToBranch: isShowShop.value.toString(),
     );
-
-     */
   }
 
   void typeEdit() {

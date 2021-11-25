@@ -3,15 +3,17 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+
 import './user_wrap_switch_merchant.dart';
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
@@ -28,10 +30,11 @@ class UserWrap extends StatefulWidget {
 }
 
 class _UserWrapState extends State<UserWrap> {
-  final _userController = Get.put(UserController());
+  final _userController = Get.find<UserController>();
+
+  final _signController = Get.find<SignController>();
 
   final _userGripController = Get.put(UserGripController());
-  final _userInfo = UserController();
 
   @override
   void initState() {
@@ -60,7 +63,16 @@ class _UserWrapState extends State<UserWrap> {
                   _userController.merchantInfo.name ?? "",
                   style: const TextStyle(fontSize: 18),
                 )),
-            actions: [_buildAction()],
+            actionsBuilder: (
+              BuildContext context,
+              double shrinkOffset,
+              double? minExtent,
+              double maxExtent,
+              bool overlapsContent,
+              double ratio,
+            ) {
+              return [_buildAction(shrinkOffset)];
+            },
             background: Stack(
               children: [
                 _buildTopBackgroundImage(context),
@@ -82,14 +94,14 @@ class _UserWrapState extends State<UserWrap> {
       0: Column(
         children: [
           _buildUserInfo(context),
-          _buildMyStore(),
+          _buildMyStore(context),
         ],
       ),
       1: Column(
         children: [
           _buildUserInfo(context),
           _buildFourRoutesInUser(),
-          _buildMyOrder(),
+          _buildMyOrder(context),
         ],
       )
     };
@@ -109,8 +121,8 @@ class _UserWrapState extends State<UserWrap> {
           child: Column(
             children: [
               _buildMyIncome(context),
-              _buildMyOrder(),
-              _buildSprese(),
+              _buildMyOrder(context),
+              _buildSprese(context),
               _buildBranchManage(context),
               _buildSwitchMerchant(), // 切换企业
             ],
@@ -135,7 +147,7 @@ class _UserWrapState extends State<UserWrap> {
             child: Column(
               children: [
                 _buildMyIncome(context),
-                _buildSprese(),
+                _buildSprese(context),
                 _buildAccessibility(),
               ],
             )),
@@ -148,14 +160,17 @@ class _UserWrapState extends State<UserWrap> {
 
     return Padding(
       padding: EdgeInsets.only(bottom: _safe + 88),
-      child: Obx(() => Get.find<UserController>().isMerchantMode
-          ? businessWidget
-          : userWidget),
+      child: Container(
+        // color: context.color_white,
+        child: Obx(() => Get.find<UserController>().isMerchantMode
+            ? businessWidget
+            : userWidget),
+      ),
     );
   }
 
   /// 悬浮的目录
-  Widget _buildAction() {
+  Widget _buildAction(double shrinkOffset) {
     return DSTouchable(
         onPress: () {
           _userGripController.handlePress('设置');
@@ -166,7 +181,9 @@ class _UserWrapState extends State<UserWrap> {
           alignment: Alignment.center,
           child: Text(
             '设置',
-            style: TextStyle(color: DSColors.black3, fontSize: 14),
+            style: TextStyle(
+                color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent,
+                fontSize: 14),
           ),
         ));
   }
@@ -196,13 +213,64 @@ class _UserWrapState extends State<UserWrap> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Obx((){
-              bool isMerchantMode = Get.find<UserController>().isMerchantMode;
-              String? headImg = isMerchantMode ? _userController.merchantInfo.headimg : _userController.userInfo.headimg;
-              String? name = isMerchantMode ? _userController.merchantInfo.name : _userController.userInfo.nickname;
-              String? decoration = isMerchantMode ? _userController.merchantInfo.tagName : "Tel:${_userController.userInfo.phone}";
+            Obx(() {
+              if (!_signController.isSignIn) {
+                return Expanded(
+                  child: DSTouchable(
+                    onPress: () {
+                      Get.toNamed<dynamic>(SignPageKeys.signIn);
+                    },
+                    child: Row(
+                      children: [
+                        Container(
+                          height: 60,
+                          width: 60,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: DSColors.white,
+                              width: 1,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: DSImage.asset(
+                              'assets/images/user/user_tab_page/mine.png',
+                              width: 50,
+                              height: 50),
+                        ),
+                        Expanded(
+                          child: Container(
+                            margin: const EdgeInsets.only(left: 8),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '点击登录',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.t18.fw600.color_white(context),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              } else {
+                bool isMerchantMode = Get.find<UserController>().isMerchantMode;
+                String? headImg = isMerchantMode
+                    ? _userController.merchantInfo.headimg
+                    : _userController.userInfo.headimg;
+                String? name = isMerchantMode
+                    ? _userController.merchantInfo.name
+                    : _userController.userInfo.nickname;
+                String? decoration = isMerchantMode
+                    ? _userController.merchantInfo.tagName
+                    : "Tel:${_userController.userInfo.phone ?? ""}";
 
-              return Expanded(
+                return Expanded(
                   child: Row(
                     children: [
                       ProfileImage(src: headImg),
@@ -233,6 +301,7 @@ class _UserWrapState extends State<UserWrap> {
                     ],
                   ),
                 );
+              }
             }),
             DSTouchable(
                 onPress: () {
@@ -241,10 +310,12 @@ class _UserWrapState extends State<UserWrap> {
                 child: Container(
                   padding: EdgeInsets.all(context.wbSize.s8),
                   alignment: Alignment.center,
-                  child: DSImage.asset('assets/images/user/user_tab_page/icon_service.png',
-                      width: context.wbSize.iconSize20, height: context.wbSize.iconSize20, color:context.color_white),
-                )
-            ),
+                  child: DSImage.asset(
+                      'assets/images/user/user_tab_page/icon_service.png',
+                      width: context.wbSize.iconSize20,
+                      height: context.wbSize.iconSize20,
+                      color: context.color_white),
+                )),
             DSTouchable(
                 onPress: () {
                   _userGripController.handlePress('设置');
@@ -252,10 +323,12 @@ class _UserWrapState extends State<UserWrap> {
                 child: Container(
                   padding: EdgeInsets.all(context.wbSize.s8),
                   alignment: Alignment.center,
-                  child: DSImage.asset('assets/images/user/user_tab_page/icon_setting.png',
-                      width: context.wbSize.iconSize20, height: context.wbSize.iconSize20, color:context.color_white),
-                )
-            ),
+                  child: DSImage.asset(
+                      'assets/images/user/user_tab_page/icon_setting.png',
+                      width: context.wbSize.iconSize20,
+                      height: context.wbSize.iconSize20,
+                      color: context.color_white),
+                )),
           ],
         ));
   }
@@ -279,21 +352,34 @@ class _UserWrapState extends State<UserWrap> {
                 },
                 child: Column(
                   children: [
-                    Obx((){
-                          String count = "";
-                          if (index == 0 && _userController.userStatisticsEntity.favoritesCount != null) {
-                            count = "${_userController.userStatisticsEntity.favoritesCount}";
-                          }else if (index == 1 && _userController.userStatisticsEntity.browRecordCount != null) {
-                            count = "${_userController.userStatisticsEntity.browRecordCount}";
-                          }else if (index == 2 && _userController.userStatisticsEntity.cartCount != null) {
-                            count = "${_userController.userStatisticsEntity.cartCount}";
-                          }else if (index == 3 && _userController.userStatisticsEntity.vipCardCount != null) {
-                            count = "${_userController.userStatisticsEntity.vipCardCount}";
-                          }
-                          return Text(
-                            count,
-                            style: context.t24.fw600.color_white(context),
-                          );
+                    Obx(() {
+                      String count = "0";
+                      if (index == 0 &&
+                          _userController.userStatisticsEntity.favoritesCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.favoritesCount}";
+                      } else if (index == 1 &&
+                          _userController
+                                  .userStatisticsEntity.browRecordCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.browRecordCount}";
+                      } else if (index == 2 &&
+                          _userController.userStatisticsEntity.cartCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.cartCount}";
+                      } else if (index == 3 &&
+                          _userController.userStatisticsEntity.vipCardCount !=
+                              null) {
+                        count =
+                            "${_userController.userStatisticsEntity.vipCardCount}";
+                      }
+                      return Text(
+                        count,
+                        style: context.t24.fw600.color_white(context),
+                      );
                     }),
                     const SizedBox(height: 4),
                     Text(
@@ -311,110 +397,128 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 我的店铺
-  Widget _buildMyStore() {
-    return Column(children: [
-      Obx(() => GridHasTitle(
-            title: '我的店铺',
-            subName: '进入主页',
-            isShowBottomBorder: false,
-            children: _userGripController.getIconInMyStore(),
-            handlePressSubName: () {
-              _userController.userInfo;
-            },
-          )),
-      Container(
-        height: 1,
-        color: const Color(0xffF1F2F5),
-        margin: const EdgeInsets.symmetric(horizontal: 16),
-      ),
-      GridHasTitle(
-        isShowMarginTop: false,
-        isShowTopBorder: false,
-        children: _userGripController.iconInMerchantManage(),
-      )
-    ]);
+  Widget _buildMyStore(BuildContext context) {
+    return Obx(() {
+      final userInfo = _userController.userInfo;
+      List<DSGridItem> childrenMyStore = _userGripController.getIconInMyStore();
+      List<DSGridItem> childrenMgr = _userGripController.iconInMerchantManage();
+      if (childrenMyStore.isEmpty && childrenMgr.isEmpty) {
+        return Container();
+      }
+      return _buildContent(
+          context,
+          Column(children: [
+            GridHasTitle(
+              title: '我的店铺',
+              subName: '进入主页',
+              isShowBottomBorder: false,
+              children: childrenMyStore,
+              handlePressSubName: () {
+                _userController.userInfo;
+              },
+            ),
+            if (childrenMyStore.isNotEmpty && childrenMgr.isNotEmpty)
+              Container(
+                height: 1,
+                color: const Color(0xffF1F2F5),
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+              ),
+            GridHasTitle(
+              isShowMarginTop: false,
+              isShowTopBorder: false,
+              children: childrenMgr,
+            )
+          ]));
+    });
   }
 
   /// 我的收益
   Widget _buildMyIncome(BuildContext context) {
-    return GridHasTitle(
-      title: '我的收益',
-      subName: '进入收益',
-      handlePressSubName: () {
-        _userGripController.handlePress('我的收益');
-      },
-      customChildren: Row(
-        children: [
-          Column(
+    return _buildContent(
+        context,
+        GridHasTitle(
+          title: '我的收益',
+          subName: '进入收益',
+          handlePressSubName: () {
+            _userGripController.handlePress('我的收益');
+          },
+          customChildren: Row(
             children: [
-              SizedBox(
-                height: context.wbSize.s16
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText: _getWatting()['num'].toString(),
+                      unitText: _getWatting()['unit'].toString(),
+                      contansText: '可提现金额',
+                    ),
+                  ],
+                ),
               ),
-              IncomeItem(
-                contentText: _getWatting()['num'].toString(),
-                unitText: _getWatting()['unit'].toString(),
-                contansText: '可提现金额',
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText: _getPending()['num'].toString(),
+                      unitText: _getPending()['unit'].toString(),
+                      contansText: '未审核/未到账',
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    IncomeItem(
+                      contentText:
+                          "${_userController.settlementEntity.bankCards ?? 0}",
+                      unitText: '',
+                      contansText: '银行卡',
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
-          Column(
-            children: [
-              SizedBox(
-                  height: context.wbSize.s16
-              ),
-              IncomeItem(
-                contentText: _getPending()['num'].toString(),
-                unitText: _getPending()['unit'].toString(),
-                contansText: '未审核/未到账',
-              ),
-            ],
-          ),
-          Column(
-            children: [
-              SizedBox(
-                  height: context.wbSize.s16
-              ),
-              IncomeItem(
-                contentText: "${_userController.settlementEntity.bankCards ?? 0}",
-                unitText: '',
-                contansText: '银行卡',
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+        ));
   }
 
   /// 我的订单-用户订单
-  Widget _buildMyOrder() {
-    return GridHasTitle(
-      title: '我的订单',
-      subName: '全部订单',
-      columnNum: 5,
-      handlePressSubName: () {
-        _userGripController.handlePress('全部订单');
-      },
-      children: _userGripController.iconInOrder(),
-    );
+  Widget _buildMyOrder(BuildContext context) {
+    return _buildContent(
+        context,
+        GridHasTitle(
+          title: '我的订单',
+          subName: '全部订单',
+          columnNum: 5,
+          handlePressSubName: () {
+            _userGripController.handlePress('全部订单');
+          },
+          children: _userGripController.iconInOrder(),
+        ));
   }
 
   /// 我的推广
-  Widget _buildSprese() {
+  Widget _buildSprese(BuildContext context) {
     return Obx(() {
       int pending = _userController.settlementEntity.merchantPending ?? 0;
       int incomeWait = _userController.settlementEntity.merchantIncomeWait ?? 0;
       int withdraw = _userController.settlementEntity.merchantWithdraw ?? 0;
 
-      if (_userInfo.userInfo.myPromoter == true ||
+      if (_userController.userInfo.myPromoter == true ||
           pending > 0 ||
           incomeWait > 0 ||
           withdraw > 0) {
-        return GridHasTitle(
-          title: '我的推广',
-          columnNum: 3,
-          children: _userGripController.iconInSprese(),
-        );
+        return _buildContent(
+            context,
+            GridHasTitle(
+              title: '我的推广',
+              columnNum: 3,
+              children: _userGripController.iconInSprese(),
+            ));
       } else {
         return Container(
           margin: EdgeInsets.only(top: context.wbSize.s12),
@@ -437,62 +541,81 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildBranchManage(BuildContext context) {
     return Obx(() {
       if (_userController.userInfo.myBranchStore == true) {
-        int brancheAmount = _userController.mainStoreRadarDataEntity.brancheAmount ?? 0;
-        String brancheAmountString = Util.unitConvert(brancheAmount / 100)['num'].toString();
-        String brancheAmountUnitString = Util.unitConvert(brancheAmount / 100)['unit'].toString();
-        return GridHasTitle(
-            title: '分店管理',
-            subName: '查看详情',
-            handlePressSubName: () {
-              _userGripController.handlePress('分店管理');
-            },
-            customChildren: Container(
-              padding: EdgeInsets.only(left: context.wbSize.s16, right: context.wbSize.s16, top:context.wbSize.s12),
-              child: Column(
-                children: [
-                  Row(
+        int brancheAmount =
+            _userController.mainStoreRadarDataEntity.brancheAmount ?? 0;
+        String brancheAmountString =
+            Util.unitConvert(brancheAmount / 100)['num'].toString();
+        String brancheAmountUnitString =
+            Util.unitConvert(brancheAmount / 100)['unit'].toString();
+        return _buildContent(
+            context,
+            GridHasTitle(
+                title: '分店管理',
+                subName: '查看详情',
+                handlePressSubName: () {
+                  _userGripController.handlePress('分店管理');
+                },
+                customChildren: Container(
+                  padding: EdgeInsets.only(
+                      left: context.wbSize.s16,
+                      right: context.wbSize.s16,
+                      top: context.wbSize.s12),
+                  child: Column(
                     children: [
-                      IncomeItem(
-                          unitText: brancheAmountUnitString,
-                          column: 2,
-                          contentText: brancheAmountString,
-                          contansText: '总营业额',
-                          align: DivAlign.left,
-                          erthWidth: 16),
-                      IncomeItem(
-                          unitText: '间',
-                          column: 2,
-                          contentText: "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
-                          contansText: '旗下店铺',
-                          align: DivAlign.left,
-                          erthWidth: 16),
-                    ],
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  Row(
-                    children:  [
-                     IncomeItem(
-                          unitText: '人',
-                          column: 2,
-                          contentText: "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
-                          contansText: '本月新增客户',
-                          erthWidth: 16,
-                          align: DivAlign.left),
-                      IncomeItem(
-                        unitText: '间',
-                        column: 2,
-                        contentText: "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
-                        contansText: '本月新增店铺',
-                        erthWidth: 16,
-                        align: DivAlign.left,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: brancheAmountUnitString,
+                                column: 2,
+                                contentText: brancheAmountString,
+                                contansText: '总营业额',
+                                align: DivAlign.left,
+                                erthWidth: 16),
+                          ),
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: '间',
+                                column: 2,
+                                contentText:
+                                    "${_userController.mainStoreRadarDataEntity.brancheCount ?? 0}",
+                                contansText: '旗下店铺',
+                                align: DivAlign.left,
+                                erthWidth: 16),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: IncomeItem(
+                                unitText: '人',
+                                column: 2,
+                                contentText:
+                                    "${_userController.mainStoreRadarDataEntity.newBrancheCustomerNum ?? 0}",
+                                contansText: '本月新增客户',
+                                erthWidth: 16,
+                                align: DivAlign.left),
+                          ),
+                          Expanded(
+                            child: IncomeItem(
+                              unitText: '间',
+                              column: 2,
+                              contentText:
+                                  "${_userController.mainStoreRadarDataEntity.newBrancheCount ?? 0}",
+                              contansText: '本月新增店铺',
+                              erthWidth: 16,
+                              align: DivAlign.left,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-            ));
+                )));
       }
       return Container();
     });
@@ -514,81 +637,94 @@ class _UserWrapState extends State<UserWrap> {
       if (_userController.userMerchantFunctionEntity.merchantUser == null) {
         return Container();
       }
-
-      return GridHasTitle(
-          title: '人员管理',
-          subName: '查看详情',
-          handlePressSubName: () {
-            _userGripController.handlePress('人员管理');
-          },
-          customChildren: Container(
-              margin: EdgeInsets.only(top: context.wbSize.s12),
-              child: Row(
-                children: [
-                  IncomeItem(
-                    unitText: '人',
-                    column: 4,
-                    contentText:
-                        _userController.managementSasData.role1Count.toString(),
-                    contansText: '事业合伙人',
-                  ),
-                  IncomeItem(
-                    unitText: '人',
-                    column: 4,
-                    contentText:
-                        _userController.managementSasData.role0Count.toString(),
-                    contansText: '共享合伙人',
-                  ),
-                  IncomeItem(
-                    unitText: '人',
-                    column: 4,
-                    contentText:
-                        _userController.managementSasData.agent.toString(),
-                    contansText: '代理商',
-                  ),
-                  IncomeItem(
-                    unitText: '人',
-                    column: 4,
-                    contentText:
-                        _userController.customerDataInOverview.toString(),
-                    contansText: '客户',
-                  ),
-                ],
-              )));
+      return _buildContent(
+          context,
+          GridHasTitle(
+              title: '人员管理',
+              subName: '查看详情',
+              handlePressSubName: () {
+                _userGripController.handlePress('人员管理');
+              },
+              customChildren: Container(
+                  margin: EdgeInsets.only(top: context.wbSize.s12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText:
+                              "${_userController.managementSasData.role1Count ?? 0}",
+                          contansText: '事业合伙人',
+                        ),
+                      ),
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText:
+                              "${_userController.managementSasData.role0Count ?? 0}",
+                          contansText: '共享合伙人',
+                        ),
+                      ),
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText:
+                              "${_userController.managementSasData.agent ?? 0}",
+                          contansText: '代理商',
+                        ),
+                      ),
+                      Expanded(
+                        child: IncomeItem(
+                          unitText: '人',
+                          column: 4,
+                          contentText:
+                              _userController.customerDataInOverview.toString(),
+                          contansText: '客户',
+                        ),
+                      ),
+                    ],
+                  ))));
     });
   }
 
   /// 帮助中心、资讯广场、解决方案
   Widget _buildHelpAndMarketAndSolution() {
-    return Column(children: [
-      GridHasTitle(
-        title: '帮助中心',
-        isShowBottomBorder: false,
-        children: _userGripController.iconInHelp(),
-      ),
-      GridHasTitle(
-        title: '资讯广场',
-        isShowMarginTop: false,
-        isShowTopBorder: false,
-        isShowBottomBorder: false,
-        children: _userGripController.iconInMarket(),
-      ),
-      GridHasTitle(
-        title: '解决方案',
-        isShowMarginTop: false,
-        isShowTopBorder: false,
-        children: _userGripController.iconInSolution(),
-      )
-    ]);
+    return _buildContent(
+        context,
+        Column(children: [
+          GridHasTitle(
+            title: '帮助中心',
+            isShowBottomBorder: false,
+            children: _userGripController.iconInHelp(),
+          ),
+          GridHasTitle(
+            title: '资讯广场',
+            isShowMarginTop: false,
+            isShowTopBorder: false,
+            isShowBottomBorder: false,
+            children: _userGripController.iconInMarket(),
+          ),
+          GridHasTitle(
+            title: '解决方案',
+            isShowMarginTop: false,
+            isShowTopBorder: false,
+            children: _userGripController.iconInSolution(),
+          )
+        ]));
   }
 
   /// 购物环境 - 辅助功能
   Widget _buildAccessibility() {
-    return GridHasTitle(
-      title: '辅助功能',
-      columnNum: 4,
-      children: _userGripController.iconInAccessibility(),
-    );
+    return _buildContent(
+        context,
+        GridHasTitle(
+          title: '辅助功能',
+          columnNum: 4,
+          children: _userGripController.iconInAccessibility(),
+        ));
   }
 
   /// 入驻按钮
@@ -623,7 +759,6 @@ class _UserWrapState extends State<UserWrap> {
     final double watting =
         (_userController.settlementEntity.waiting ?? 0).toDouble();
     return Util.unitConvert(watting / 100);
-    // return {'num': '0', 'unit': '元'};
   }
 
   /// 获取审核中+未到账
@@ -632,5 +767,19 @@ class _UserWrapState extends State<UserWrap> {
         (_userController.settlementEntity.outstandingOrdersIncome ?? 0);
     final double watting = pending.toDouble();
     return Util.unitConvert(watting / 100);
+  }
+
+  /// 模块最外层框框
+  Widget _buildContent(BuildContext context, Widget? child) {
+    return Container(
+      decoration: BoxDecoration(
+          color: context.color_white, borderRadius: BorderRadius.circular(16)),
+      clipBehavior: Clip.hardEdge,
+      margin: EdgeInsets.only(
+          left: context.wbSize.s16,
+          right: context.wbSize.s16,
+          top: context.wbSize.s16),
+      child: child,
+    );
   }
 }

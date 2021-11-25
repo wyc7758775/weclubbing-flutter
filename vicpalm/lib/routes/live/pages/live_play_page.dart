@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -51,7 +52,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    FlutterAliplayer.enableConsoleLog(false);
+    FlutterAliplayer.enableConsoleLog(true);
     super.initState();
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
@@ -86,27 +87,18 @@ class _LivePlayPageState extends State<LivePlayPage> {
           builder: (BuildContext context, Orientation orientation) {
             return Scaffold(
               resizeToAvoidBottomInset: false,
-              body: Column(
-                children: [
-                  if (aliPlayerController != null)
-                    Container(
-                      color: Colors.black,
-                      child: AliPlayer(
-                        controller: aliPlayerController!,
-                        // showControls: false,
-                        isLive: true,
-                        deviceOrientationsOnEnterFullScreen: const [
-                          DeviceOrientation.landscapeLeft,
-                          DeviceOrientation.landscapeRight,
-                        ],
-                        deviceOrientationsAfterFullScreen: const [
-                          DeviceOrientation.portraitUp,
-                        ],
-                        firstFrameImage: _snapshot,
-                        controls: getStack(),
-                      ),
-                    ),
+              body: AliPlayer(
+                controller: aliPlayerController!,
+                // showControls: false,
+                deviceOrientationsOnEnterFullScreen: const [
+                  DeviceOrientation.landscapeLeft,
+                  DeviceOrientation.landscapeRight,
                 ],
+                deviceOrientationsAfterFullScreen: const [
+                  DeviceOrientation.portraitUp,
+                ],
+                firstFrameImage: _snapshot,
+                controls: getStack(),
               ),
             );
           },
@@ -123,13 +115,6 @@ class _LivePlayPageState extends State<LivePlayPage> {
         : Stack(
             children: [
               // gestrue
-              GestureDetector(
-                onVerticalDragStart: (v) => print('onVerticalDragStart'),
-                onVerticalDragDown: (v) => print('onVerticalDragDown'),
-                onVerticalDragUpdate: (v) => print('onVerticalDragUpdate'),
-                onVerticalDragCancel: () => print('onVerticalDragCancel'),
-                onVerticalDragEnd: (v) => print('onVerticalDragEnd'),
-              ),
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -144,7 +129,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 child: showMsg.value ? showGoods("", "", "") : Container(),
               ),
               //  底部
-              Positioned(bottom: 0, left: 0, child: bottom()),
+              Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
           ));
   }
@@ -153,7 +138,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
   Widget head() {
     return DSTouchable(
       onPress: () {
-        DSToast.show(text: "去直播详情");
+        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
       },
       child: Row(
         children: [
@@ -168,7 +153,11 @@ class _LivePlayPageState extends State<LivePlayPage> {
                 ClipRRect(
                     borderRadius: BorderRadius.circular(18),
                     child: Obx(() => controller.chatroomInfo.bgUrl != null
-                        ? DSImage.network(controller.chatroomInfo.bgUrl!)
+                        ? DSImage.network(
+                            controller.chatroomInfo.bgUrl!,
+                            width: 36,
+                            height: 36,
+                          )
                         : Container())),
                 Container(
                   padding: const EdgeInsets.only(left: 8, right: 24),
@@ -195,7 +184,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
                     onPress: () {
                       controller.merchantInfo.merchant?.isFavorites == 0
                           ? controller.collect()
-                          : DSToast.show(text: "去直播详情");
+                          : Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
                     },
                     child: Container(
                       width: 48,
@@ -373,20 +362,22 @@ class _LivePlayPageState extends State<LivePlayPage> {
                             child: DSTouchable(
                               onPress: () {},
                               child: Container(
+                                decoration: BoxDecoration(
+                                    color: DSColors.white,
+                                    borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(12),
+                                        topRight: Radius.circular(12))),
                                 height:
                                     MediaQuery.of(context).size.height * 0.6,
-                                color: Colors.red,
+                                child: LiveProductsView(),
                               ),
                             ),
                           ),
                         );
                       });
                 },
-                child: DSImage.asset(
-                  "assets/images/im/icon_goods.png",
-                  width: 38,
-                  height: 38,
-                ),
+                child: DSImage.asset("assets/images/im/icon_goods.png",
+                    width: 38, height: 38),
               ),
               Container(
                 width: 129,
@@ -464,7 +455,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
     return Container(
       height: 258,
       width: 208,
-      color: DSColors.white.withOpacity(0.5),
+      color: DSColors.white.withOpacity(0),
     );
   }
 }

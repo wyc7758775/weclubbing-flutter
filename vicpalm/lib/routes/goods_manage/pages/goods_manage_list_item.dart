@@ -7,11 +7,14 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_options.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_product_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/product_goods_list_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/self_goods_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'agent_goods_list_item.dart';
 import 'goods_info.dart';
 
 /// 当前商品的类别
@@ -35,7 +38,7 @@ class GoodsManageItem extends StatefulWidget {
       : super(key: key);
 
   /// 商品信息
-  GoodsManageReponseList? goodsItem;
+  final GoodsManageReponseList? goodsItem;
 
   /// 代理商品类型
   AgentManageReponseEntityList? agentItem;
@@ -59,34 +62,37 @@ class _GoodsManageItemState extends State<GoodsManageItem> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+    Get.delete<GoodsManageItemController>();
+  }
+
   /// 初始化
   @override
   Widget build(BuildContext context) {
-    if (widget.type == GoodsItemType.agent) {
+    Widget itemDetail = Container();
+    if (widget.type == GoodsItemType.agent && widget.agentItem != null) {
       _goodsManageItemController.getGoodsAgentItemInfo(widget.agentItem);
-    } else if (widget.type == GoodsItemType.shelf) {
+      itemDetail = AgentGoodsListItem(item: widget.agentItem!);
+    } else if (widget.type == GoodsItemType.shelf && widget.goodsItem != null) {
       _goodsManageItemController.getGoodsItemInfo(widget.goodsItem);
-    } else if (widget.type == GoodsItemType.product) {
+      itemDetail = SelfGoodsListItem(item: widget.goodsItem!);
+    } else if (widget.type == GoodsItemType.product && widget.productItem != null) {
       _goodsManageItemController.getProductItemInfo(widget.productItem);
+      itemDetail = ProductGoodsListItem(item: widget.productItem!);
     }
+
     return DSTouchable(
         onPress: () => _goodsManageItemController.routerGoodsDetail(
             widget.goodsItem?.code ?? '',
             _goodsManageItemController.goodsHeadImg),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Container(
             decoration: BoxDecoration(
                 color: DSColors.white, borderRadius: BorderRadius.circular(16)),
-            child: Column(
-              children: [
-                _buildMerchantInfo(),
-                _buildGoodsType(),
-                _buildGoodsInfo(context),
-                _buildOffShelfContext(),
-                _buildOptions(),
-              ],
-            ),
+            child: itemDetail,
           ),
         ));
   }

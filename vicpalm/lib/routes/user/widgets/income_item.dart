@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 左对齐或者中心
 enum DivAlign {
@@ -70,7 +71,7 @@ class IncomeItem extends StatelessWidget {
                 margin: const EdgeInsets.only(left: 4),
                 child: DSText(
                   data: unitText ?? '',
-                  style: TextStyle(color: DSColors.color_27292B, fontSize: 11),
+                  style: context.t11.color_27292b(context),
                 ),
               )
             ],
