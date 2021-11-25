@@ -1,16 +1,14 @@
 import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/services/app_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/ac_action_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/ac_action_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:flutter/material.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/count_down/count_down.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
@@ -19,11 +17,17 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/ac_action_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(name: SettingPageKeys.phoneAcAction, binding: AcActionBinding)
-class AcActionPage extends StatelessWidget with UserService {
-  // const AcActionPage({Key? key}) : super(key: key);
+class AcActionPage extends GetView<AcActionController> {
+  ///
+  const AcActionPage({Key? key}) : super(key: key);
+
   /// 设置控制器
-  final _acActionController = Get.find<AcActionController>();
+  AcActionController get _acActionController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +46,6 @@ class AcActionPage extends StatelessWidget with UserService {
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
                   ))),
-
       body: GestureDetector(
         onTap: () {
           FocusManager.instance.primaryFocus!.unfocus();
@@ -67,18 +70,20 @@ class AcActionPage extends StatelessWidget with UserService {
                       width: 80,
                       child: const Text("中国+86",
                           style: TextStyle(
-                              color: Color(0xff27292B), //设置字体颜色
-                              fontSize: 16,
-                              // fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                              )),
+                            color: Color(0xff27292B), //设置字体颜色
+                            fontSize: 16,
+                            // fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                          )),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width-24-80,
+                      width: MediaQuery.of(context).size.width - 24 - 80,
                       height: 40,
                       child: TextField(
                         keyboardType: TextInputType.phone,
-                        onChanged: (String text) =>
-                            {print(text), _acActionController.phoneString(text)},
+                        onChanged: (String text) => {
+                          print(text),
+                          _acActionController.phoneString(text)
+                        },
                         controller: TextEditingController(
                             text: userInfo.phone.toString()),
                         enabled: true,
@@ -106,7 +111,10 @@ class AcActionPage extends StatelessWidget with UserService {
                   ],
                 ),
               ),
-              Container(height: 1,color: Color(0xffF1F2F5),),
+              Container(
+                height: 1,
+                color: Color(0xffF1F2F5),
+              ),
               // const SizedBox(
               //   height: 20,
               // ),
@@ -129,7 +137,7 @@ class AcActionPage extends StatelessWidget with UserService {
                           )),
                     ),
                     Container(
-                      width: MediaQuery.of(context).size.width-24-80-80,
+                      width: MediaQuery.of(context).size.width - 24 - 80 - 80,
                       height: 40,
                       child: TextField(
                         keyboardType: TextInputType.number,
@@ -187,14 +195,16 @@ class AcActionPage extends StatelessWidget with UserService {
                         if (_acActionController.phoneString.value.length == 0) {
                           DSToast.show(text: "请输入手机号！");
                           return;
-                        } else if (_acActionController.phoneString.value.length !=
+                        } else if (_acActionController
+                                .phoneString.value.length !=
                             11) {
                           DSToast.show(text: "输入的手机号码错误！");
                           return;
                         }
                         _acActionController.phoneCaptchaClientAction(
                             key: _acActionController.rsaEncryptedSalt16!,
-                            url: _acActionController.salt16EncryptorEncrypt(url));
+                            url: _acActionController
+                                .salt16EncryptorEncrypt(url));
                       },
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(15),
@@ -208,11 +218,11 @@ class AcActionPage extends StatelessWidget with UserService {
                                 ? Text("获取验证码",
                                     textAlign: TextAlign.center,
                                     style: TextStyle(
-                                        color: Color(0xff2E6DFF), //设置字体颜色
-                                        fontSize: 12,
-                                        // fontFamily:
-                                        //     CustomTheme.fontFamily //设置字体大小ß
-                                        ))
+                                      color: Color(0xff2E6DFF), //设置字体颜色
+                                      fontSize: 12,
+                                      // fontFamily:
+                                      //     CustomTheme.fontFamily //设置字体大小ß
+                                    ))
                                 : Row(
                                     children: [
                                       SizedBox(
@@ -226,24 +236,24 @@ class AcActionPage extends StatelessWidget with UserService {
                                           duration: _acActionController
                                               .countDownDuration,
                                           textStyle: TextStyle(
-                                              color: Color(0xff2E6DFF), //设置字体颜色
-                                              fontSize: 12,
-                                              // fontFamily:
-                                              //     CustomTheme.fontFamily //设置字体大小ß
-                                              ),
+                                            color: Color(0xff2E6DFF), //设置字体颜色
+                                            fontSize: 12,
+                                            // fontFamily:
+                                            //     CustomTheme.fontFamily //设置字体大小ß
+                                          ),
                                           onChange: (value) {},
-                                          onFinished:
-                                              _acActionController.finishCountDown,
+                                          onFinished: _acActionController
+                                              .finishCountDown,
                                         ),
                                       ),
                                       Text("s后重试",
                                           textAlign: TextAlign.center,
                                           style: TextStyle(
-                                              color: Color(0xff2E6DFF), //设置字体颜色
-                                              fontSize: 12,
-                                              // fontFamily:
-                                              //     CustomTheme.fontFamily //设置字体大小ß
-                                              ))
+                                            color: Color(0xff2E6DFF), //设置字体颜色
+                                            fontSize: 12,
+                                            // fontFamily:
+                                            //     CustomTheme.fontFamily //设置字体大小ß
+                                          ))
                                     ],
                                   );
                           }),
@@ -284,10 +294,10 @@ class AcActionPage extends StatelessWidget with UserService {
                     child: const Text("认证",
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            color: CustomTheme.white, //设置字体颜色
-                            fontSize: 15,
-                            // fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                            )),
+                          color: CustomTheme.white, //设置字体颜色
+                          fontSize: 15,
+                          // fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                        )),
                   ),
                 ),
               )

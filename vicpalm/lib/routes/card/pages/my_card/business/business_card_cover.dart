@@ -272,42 +272,47 @@ class BusinessCardCover extends StatelessWidget {
         ),
         SizedBox(
           width: 260,
-          child: Expanded(
-              child: Text.rich(TextSpan(children: [
-            TextSpan(
-              text: '地址：$addr',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: mainColor,
-              ),
-            ),
-            const WidgetSpan(
-                child: SizedBox(
-              width: 8,
-            )),
-            WidgetSpan(
-              child: DSTouchable(
-                  onPress: () => _businessCardController.navMap(cardDetail),
-                  child: Container(
-                    width: 36,
-                    height: 18,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        color: buttonBgColor,
-                        border: Border.all(
-                            color: buttonFontColor,
-                            width: 1,
-                            style: BorderStyle.solid)),
-                    child: Center(
-                      child: Text(
-                        '导航',
-                        style: TextStyle(fontSize: 10, color: buttonFontColor),
-                      ),
-                    ),
-                  )),
-            )
-          ]))),
+          child: Row(
+            children: [
+              Expanded(
+                  child: Text.rich(TextSpan(children: [
+                TextSpan(
+                  text: '地址：$addr',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: mainColor,
+                  ),
+                ),
+                const WidgetSpan(
+                    child: SizedBox(
+                  width: 8,
+                )),
+                WidgetSpan(
+                  child: DSTouchable(
+                      onPress: () => _businessCardController.navMap(cardDetail),
+                      child: Container(
+                        width: 36,
+                        height: 18,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: buttonBgColor,
+                            border: Border.all(
+                                color: buttonFontColor,
+                                width: 1,
+                                style: BorderStyle.solid)),
+                        child: Center(
+                          child: Text(
+                            '导航',
+                            style:
+                                TextStyle(fontSize: 10, color: buttonFontColor),
+                          ),
+                        ),
+                      )),
+                )
+              ]))),
+            ],
+          ),
         )
       ],
     );

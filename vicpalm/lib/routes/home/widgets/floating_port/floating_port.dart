@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/foundation.dart';
@@ -56,6 +58,8 @@ class HomeFloatingPort extends StatefulWidget {
 
 class _HomeFloatingPortState extends State<HomeFloatingPort>
     with SingleTickerProviderStateMixin {
+  final _signController = Get.find<SignController>();
+
   final _userController = Get.find<UserController>();
 
   /// 当前位置
@@ -154,6 +158,11 @@ class _HomeFloatingPortState extends State<HomeFloatingPort>
   }
 
   Future<void> _press() async {
+    if (!_signController.isSignIn) {
+      Get.toNamed<void>(SignPageKeys.signIn);
+      return;
+    }
+
     if (_changingMode) {
       return;
     }
