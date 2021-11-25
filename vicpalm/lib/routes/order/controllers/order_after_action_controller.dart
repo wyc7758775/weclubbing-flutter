@@ -132,7 +132,7 @@ class OrderAfterController extends GetxController with OrderMakeService {
       if (Util.getGoodsTypeText(
                   _props.orderInfo.items?.first.typeCode as String) ==
               'EntityProduct' &&
-          !_orderItemController.isTakeGoodStatus(
+          _orderItemController.isTakeGoodStatus(
               _props.orderInfo.status, _props.orderInfo.trackingNumberExist)) {
         tempOptions = ['申请仅退款 (仅退款，不寄回商品)', '退货退款 (寄回商品退款)'];
       } else {
