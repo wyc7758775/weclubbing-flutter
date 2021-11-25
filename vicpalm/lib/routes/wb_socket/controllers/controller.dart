@@ -94,19 +94,20 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   @override
   void onClose() {
     super.onClose();
-    disconnectSocket();
-    _pushEventsOfTypeFromServer.clear();
-    _listeners.clear();
+    stop();
   }
 
   /// 初始化
   Future<void> init() async {
-    // _start();
-    _signController.signInNotifier.addListener(_start);
+    /// 初始化时，发布环境默认开启socket，调试环境默认不开启需手动开启
+    if (kReleaseMode) {
+      start();
+      _signController.signInNotifier.addListener(start);
+    }
   }
 
   /// 启动、登录监听
-  void _start() {
+  void start() {
     final _isSignIn = _signController.signInNotifier.value;
     if (_isSignIn) {
       _shouldReconnectSocket = true;
@@ -115,6 +116,14 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       _shouldReconnectSocket = false;
       disconnectSocket();
     }
+  }
+
+  /// 关闭
+  void stop() {
+    _shouldReconnectSocket = false;
+    disconnectSocket();
+    _pushEventsOfTypeFromServer.clear();
+    _listeners.clear();
   }
 
   /// 开启心跳任务
@@ -214,18 +223,19 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       if (_old != null) {
         // 同步监听回调
         _pushEventsOfTypeFromServer.add(_next);
-        bool _shouldRemove = false;
+        bool _whetherHandel = false;
         // 异步监听回调
         _listeners.map((e) {
           if (e.type == _old.type) {
             e.listener(_old, _next, data);
-            _shouldRemove = true;
+            _whetherHandel = true;
           }
         });
         // 删除客户端缓存
-        if (_shouldRemove) {
+        if (_whetherHandel) {
           _pushEventsOfTypeFromClient
               .removeWhere((e) => e.cid == _next.cid && e.ct == _next.ct);
+          // TODO 若存在_sid,_st，需原路推送_sid,_st
         }
       }
     }
@@ -311,6 +321,8 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
               _worker?.dispose();
               _worker = null;
               // 删除
+              _pushEventsOfTypeFromClient
+                  .removeWhere((e) => e.cid == data.cid && e.ct == data.ct);
               _pushEventsOfTypeFromServer
                   .removeWhere((e) => e.cid == data.cid && e.ct == data.ct);
             }
@@ -366,6 +378,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       if (forceNeedResponse) {
         model.type = WBSocketPushType.toGroupNoneResponse;
       }
+      await Future<void>.delayed(const Duration(milliseconds: 250));
       return push(model);
     }
     return false;
@@ -398,8 +411,11 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   }
 
   /// 添加监听
-  void on(WBSocketPushType type, WBSocketListenerCallback listener) {
-    if (_listeners.isNotEmpty) {
+  WBSocketSubscription? on(
+      WBSocketPushType type, WBSocketListenerCallback listener) {
+    final _find = _listeners
+        .lastWhereOrNull((e) => e.type == type && e.listener == listener);
+    if (_find == null) {
       void _worker() {
         _listeners.removeWhere((e) => e.listener == listener);
       }
@@ -410,7 +426,21 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
         listener,
       );
       _listeners.add(_subscription);
+      return _subscription;
     }
+  }
+
+  /// 添加个人监听
+  WBSocketSubscription? onSelf(WBSocketListenerCallback listener) {
+    return on(WBSocketPushType.toUser, listener);
+  }
+
+  /// 添加群组监听
+  List<WBSocketSubscription?> onGroup(WBSocketListenerCallback listener) {
+    final _workers = <WBSocketSubscription?>[];
+    _workers.add(on(WBSocketPushType.toGroupNoneResponse, listener));
+    _workers.add(on(WBSocketPushType.toGroupNeedResponse, listener));
+    return _workers;
   }
 
   /// 打印
