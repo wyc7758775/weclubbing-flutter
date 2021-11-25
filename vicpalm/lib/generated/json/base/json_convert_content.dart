@@ -2135,12 +2135,9 @@ class JsonConvert<T> {
             data as MerchantTypeBuyRequest, json) as T;
       case ConvertImage:
         return convertImageFromJson(data as ConvertImage, json) as T;
-      case GetPromoterRelationMerchantListResponseEntity:
-        return getPromoterRelationMerchantListResponseEntityFromJson(
-            data as GetPromoterRelationMerchantListResponseEntity, json) as T;
-      case GetPromoterRelationMerchantListResponseData:
-        return getPromoterRelationMerchantListResponseDataFromJson(
-            data as GetPromoterRelationMerchantListResponseData, json) as T;
+      case GetPromoterRelationListData:
+        return getPromoterRelationListDataFromJson(
+            data as GetPromoterRelationListData, json) as T;
       case CustomerSourceArrayEntity:
         return customerSourceArrayEntityFromJson(
             data as CustomerSourceArrayEntity, json) as T;
@@ -3684,12 +3681,9 @@ class JsonConvert<T> {
         return merchantTypeBuyRequestToJson(data as MerchantTypeBuyRequest);
       case ConvertImage:
         return convertImageToJson(data as ConvertImage);
-      case GetPromoterRelationMerchantListResponseEntity:
-        return getPromoterRelationMerchantListResponseEntityToJson(
-            data as GetPromoterRelationMerchantListResponseEntity);
-      case GetPromoterRelationMerchantListResponseData:
-        return getPromoterRelationMerchantListResponseDataToJson(
-            data as GetPromoterRelationMerchantListResponseData);
+      case GetPromoterRelationListData:
+        return getPromoterRelationListDataToJson(
+            data as GetPromoterRelationListData);
       case CustomerSourceArrayEntity:
         return customerSourceArrayEntityToJson(
             data as CustomerSourceArrayEntity);
@@ -5572,11 +5566,8 @@ class JsonConvert<T> {
     if (type == (ConvertImage).toString()) {
       return ConvertImage().fromJson(json);
     }
-    if (type == (GetPromoterRelationMerchantListResponseEntity).toString()) {
-      return GetPromoterRelationMerchantListResponseEntity().fromJson(json);
-    }
-    if (type == (GetPromoterRelationMerchantListResponseData).toString()) {
-      return GetPromoterRelationMerchantListResponseData().fromJson(json);
+    if (type == (GetPromoterRelationListData).toString()) {
+      return GetPromoterRelationListData().fromJson(json);
     }
     if (type == (CustomerSourceArrayEntity).toString()) {
       return CustomerSourceArrayEntity().fromJson(json);
@@ -8976,16 +8967,10 @@ class JsonConvert<T> {
       return data.map<ConvertImage>((e) => ConvertImage().fromJson(e)).toList()
           as M;
     }
-    if (<GetPromoterRelationMerchantListResponseEntity>[] is M) {
+    if (<GetPromoterRelationListData>[] is M) {
       return data
-          .map<GetPromoterRelationMerchantListResponseEntity>((e) =>
-              GetPromoterRelationMerchantListResponseEntity().fromJson(e))
-          .toList() as M;
-    }
-    if (<GetPromoterRelationMerchantListResponseData>[] is M) {
-      return data
-          .map<GetPromoterRelationMerchantListResponseData>(
-              (e) => GetPromoterRelationMerchantListResponseData().fromJson(e))
+          .map<GetPromoterRelationListData>(
+              (e) => GetPromoterRelationListData().fromJson(e))
           .toList() as M;
     }
     if (<CustomerSourceArrayEntity>[] is M) {

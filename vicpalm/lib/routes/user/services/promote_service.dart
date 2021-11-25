@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/promote_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_cert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
@@ -20,12 +19,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_use
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/promote_repository.dart';
 
 /// 我的推广相关服务
 mixin PromoteService {
   /// 推广接口实例
-  final _promoteRepository = PromoteRepository();
 
   /// ----------
   /// 收益提现
@@ -903,6 +900,9 @@ mixin PromoteService {
   }
 
   /// 获取用户推广企业列表 测试: userId:99
+  ///
+  /// * 参数
+  ///
   /// * [userId] 类型: String, 必填, 用户id
   /// * [skip] 类型: int, 必填, 跳过多少条
   /// * [limit] 类型: int, 必填, 每页多少条
@@ -910,9 +910,10 @@ mixin PromoteService {
   /// * [endDT] 类型: String, 选填, 结束时间20190801
   /// * [merchantCityId] 类型: String, 选填, 城市id
   /// * [tagCode] 类型: String, 选填, 行业编码
+  ///
   /// * [loading] 类型: bool, 选填, 是否显示loading
-  Future<List<GetPromoterRelationMerchantListResponseData>?>
-      getPromoterRelationMerchantList({
+  ///
+  Future<List<GetPromoterRelationListData>?> getPromoterRelationMerchantList({
     required String userId,
     required int skip,
     required int limit,
@@ -964,8 +965,8 @@ mixin PromoteService {
     // }
 
     try {
-      final _result = await ApiClient()
-          .getResult<List<GetPromoterRelationMerchantListResponseData>>(
+      final _result =
+          await ApiClient().getResult<List<GetPromoterRelationListData>>(
         path: PromoteApi.getPromoterRelationMerchantList,
         showLoading: loading,
         query: <String, dynamic>{
