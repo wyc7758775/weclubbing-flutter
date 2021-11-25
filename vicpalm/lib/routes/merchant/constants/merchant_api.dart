@@ -61,4 +61,11 @@ class MerchantApi {
 
   /// 根据支付Code获取 企业信息
   static const String merchantByPayCode = "/remote/merchant/byPayCode";
+
+  /// 获取企业货源分类
+  static const String merchantSourceTypeList =
+      "/order/eventType/getProductTypes";
+
+  /// 获取企业货源列表
+  static const String merchantSourceList = "/order/product/page";
 }

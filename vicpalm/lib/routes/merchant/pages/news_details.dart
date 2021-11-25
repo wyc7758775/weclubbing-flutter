@@ -260,17 +260,20 @@ class NewsDetails extends GetView<CompanyController> {
                               );
                               String _snapshot =
                                   OssHelper.snapshotVideo(_controller.url);
-                              return AliPlayer(
-                                controller: _controller,
-                                allowFullScreen: false,
-                                deviceOrientationsOnEnterFullScreen: const [
-                                  DeviceOrientation.landscapeLeft,
-                                  DeviceOrientation.landscapeRight,
-                                ],
-                                deviceOrientationsAfterFullScreen: const [
-                                  DeviceOrientation.portraitUp,
-                                ],
-                                firstFrameImage: _snapshot,
+                              return SizedBox(
+                                width: MediaQuery.of(context).size.width - 24,
+                                child: AliPlayer(
+                                  controller: _controller,
+                                  allowFullScreen: false,
+                                  deviceOrientationsOnEnterFullScreen: const [
+                                    DeviceOrientation.landscapeLeft,
+                                    DeviceOrientation.landscapeRight,
+                                  ],
+                                  deviceOrientationsAfterFullScreen: const [
+                                    DeviceOrientation.portraitUp,
+                                  ],
+                                  firstFrameImage: _snapshot,
+                                ),
                               );
                             } else {
                               return Container();
