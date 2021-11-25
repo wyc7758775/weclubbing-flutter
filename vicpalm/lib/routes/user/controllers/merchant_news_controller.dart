@@ -42,8 +42,8 @@ class MerchantNewsController extends GetxController with MerchantNewService {
   ///  获取商家自定义分类
   //if (data[i].sort >= 0) 自定义分类
   //      else 平台默认分类
-  Future<List<TagResponse>> getTypeList() async {
-    return getMerchantNewTypeList();
+  Future<List<TagResponse>> getTypeList({required String code}) async {
+    return getMerchantNewTypeList(code: code);
   }
 
   ///  添加分类

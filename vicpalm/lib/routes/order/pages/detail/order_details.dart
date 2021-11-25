@@ -388,7 +388,7 @@ class OrderDetails extends GetView<dynamic> {
           'assets/images/order/statusBg.png',
           height: 120,
           width: MediaQuery.of(context).size.width,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
         ),
         Container(
           height: 120,

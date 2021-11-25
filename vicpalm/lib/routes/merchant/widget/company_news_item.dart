@@ -13,22 +13,45 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'merchant_type_image.dart';
 
-/// 企业动态
+/// 底部的类型
+enum FooterType {
+  ///
+  clerk,
 
+  ///
+  merchant
+}
+
+/// 企业动态
 class CompanyNewsItem extends StatefulWidget {
   ///
-  CompanyNewsItem({
-    Key? key,
-    required this.dataList,
-    required this.index,
-    this.helper,
-  }) : super(key: key);
+  CompanyNewsItem(
+      {Key? key,
+      required this.dataList,
+      required this.index,
+      this.helper,
+      this.handleTopNews,
+      this.handleCancelShow,
+      this.footerType = FooterType.merchant})
+      : super(key: key);
 
+  /// 底部样式类型
+  final FooterType footerType;
+
+  /// 置顶动态 于 名片详情中
+  final Function(int)? handleTopNews;
+
+  /// 取消显示在 名片详情中
+  final Function(int)? handleCancelShow;
+
+  ///
   List<CompanyNewsList> dataList;
 
+  ///
   int index;
 
   ///
@@ -72,8 +95,10 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
                 getContent(),
                 getGoodsItem(),
                 SizedBox(
-                  height: 41,
-                  child: getFoot(),
+                  height: widget.footerType == FooterType.merchant ? 41 : 49,
+                  child: widget.footerType == FooterType.merchant
+                      ? getFoot()
+                      : getFootByClerk(),
                   // child: CompanyNewsTool(
                   //   newsInfo: news,
                   //   showLike: false,
@@ -635,6 +660,58 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             ),
           ),
         )
+      ],
+    );
+  }
+
+  /// 骚气的名片动态foote
+  Widget getFootByClerk() {
+    return Column(
+      children: [
+        SizedBox(
+          height: Get.context!.wbSize.s6,
+        ),
+        Row(
+          children: [
+            DSTouchable(
+                onPress: share,
+                child: Row(
+                  children: [
+                    Image.asset(
+                      "assets/images/merchant/icon_share.png",
+                      width: 16,
+                    ),
+                    const SizedBox(width: 4),
+                    Text('分享',
+                        style: TextStyle(fontSize: 12, color: DSColors.black6)),
+                  ],
+                )),
+            Expanded(child: Container()),
+            Row(
+              children: [
+                DSButton(
+                  onPress: () {
+                    if (widget.handleTopNews != null) {
+                      widget.handleTopNews!(widget.index);
+                    }
+                  },
+                  text: '置顶',
+                ),
+                SizedBox(
+                  width: Get.context!.wbSize.s4,
+                ),
+                DSButton(
+                  onPress: () {
+                    if (widget.handleCancelShow != null) {
+                      widget.handleCancelShow!(widget.index);
+                    }
+                  },
+                  text: '取消内容展示',
+                ),
+              ],
+            )
+          ],
+        ),
       ],
     );
   }

@@ -125,7 +125,7 @@ class OrderDetailUserInfo extends StatelessWidget {
                   ),
                   DSTouchable(
                     onPress: () {
-                      Clipboard.setData(const ClipboardData(text: "我是复制内容"));
+                      Clipboard.setData(ClipboardData(text: phone));
                       DSToast.show(text: "复制成功");
                     },
                     child: Row(

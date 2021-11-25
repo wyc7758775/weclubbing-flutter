@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
@@ -28,6 +29,7 @@ class MerchantNewsList extends StatefulWidget {
 class _MerchantNewsListState extends State<MerchantNewsList> {
   /// 控制器
   final controller = Get.find<MerchantNewsController>();
+  final _userController = Get.find<UserController>();
 
   /// 页码
   int pageIndex = 1;
@@ -45,7 +47,8 @@ class _MerchantNewsListState extends State<MerchantNewsList> {
   void initState() {
     super.initState();
 
-    controller.getMerchantNewTypeList();
+    controller.getMerchantNewTypeList(
+        code: _userController.merchantInfo.code ?? "");
     refresh();
   }
 
@@ -165,7 +168,8 @@ class _MerchantNewsListState extends State<MerchantNewsList> {
   void tagEdit() {
     Get.toNamed<dynamic>(UserPageKeys.merchantNewsType)!.then((dynamic value) {
       if (value != null) {
-        controller.getMerchantNewTypeList();
+        controller.getMerchantNewTypeList(
+            code: _userController.merchantInfo.code ?? "");
       }
     });
   }

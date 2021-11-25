@@ -101,7 +101,7 @@ class FeePayInfoServices with JsonConvert<FeePayInfoServices> {
 class FeePayInfoList with JsonConvert<FeePayInfoList> {
   String? code;
   String? name;
-  int? fee;
+  String? fee;
   int? feeRaw;
   String? text;
   String? timeType;
@@ -110,4 +110,5 @@ class FeePayInfoList with JsonConvert<FeePayInfoList> {
   int? timeField;
   String? promoterCode;
   String? ticketCode;
+  bool? choose;
 }

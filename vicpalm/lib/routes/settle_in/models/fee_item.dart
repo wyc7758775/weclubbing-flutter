@@ -45,7 +45,7 @@ class FeeItemDefaultSelect with JsonConvert<FeeItemDefaultSelect> {
   dynamic? products;
   int? createdTime;
   String? id;
-  dynamic? ticketCode;
+  String? ticketCode;
   int? timeCheck;
   int? level;
   int? timeField;

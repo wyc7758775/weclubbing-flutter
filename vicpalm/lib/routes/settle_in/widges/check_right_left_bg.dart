@@ -59,7 +59,7 @@ class CheckRightLeftBg extends StatelessWidget {
   final TextStyle? leftStyle;
 
   ///
-  final RxBool? check;
+  final bool? check;
 
   ///
   final bool? arrowRight;
@@ -102,12 +102,9 @@ class CheckRightLeftBg extends StatelessWidget {
                     child: DSCheckbox(
                       mainAxisSize: MainAxisSize.min,
                       padding: EdgeInsets.zero,
-                      value: true,
+                      value: check ?? false,
                       onChanged: (val) {
                         ///赋值
-                        if (check != null) {
-                          check!(val);
-                        }
                       },
                     ),
                   ),

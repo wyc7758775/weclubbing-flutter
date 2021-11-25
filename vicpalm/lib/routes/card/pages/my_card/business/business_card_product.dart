@@ -11,10 +11,16 @@ import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 名片详情 - 商品列表
-class BusinessCardProduct extends StatelessWidget {
+class BusinessCardProduct extends StatefulWidget {
   ///
-  BusinessCardProduct({Key? key}) : super(key: key);
+  const BusinessCardProduct({Key? key}) : super(key: key);
 
+  @override
+  State<BusinessCardProduct> createState() => _BusinessCardProductState();
+}
+
+class _BusinessCardProductState extends State<BusinessCardProduct>
+    with AutomaticKeepAliveClientMixin {
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
@@ -69,4 +75,7 @@ class BusinessCardProduct extends StatelessWidget {
       productItem: item,
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
