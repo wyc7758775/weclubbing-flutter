@@ -337,11 +337,7 @@ class LiveDetailPage extends StatelessWidget {
                             ),
                             DSTouchable(
                               onPress: () {
-                                // Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
-                                //   "id": livePlayController.chatroomInfo.id??"",
-                                //   "userId": item.userId ?? "",
-                                //   "code": item.code ?? ""
-                                // });
+                                Get.back<dynamic>();
                               },
                               child: Container(
                                 height: 20,
@@ -407,8 +403,23 @@ class LiveDetailPage extends StatelessWidget {
                           children: [
                             DSTouchable(
                               onPress: () {
-                                Get.toNamed<dynamic>(LivePageKeys.playVoid,
-                                    parameters: {"url": item.videoUrl ?? ""});
+                                DSDialog.show(
+                                    titleText: "提示",
+                                    titleTextStyle: context.t16.bold,
+                                    confirmText: "前往",
+                                    confirmTextStyle:
+                                        context.t14.color_black(context),
+                                    contentWidget: const Text(
+                                        "当前正在观看直播中，前往观看录播会关闭当前直播，是否前往"),
+                                    onConfirm: () {
+                                      livePlayController.aliPlayerController
+                                          .pause();
+                                      Get.toNamed<dynamic>(
+                                          LivePageKeys.playVoid,
+                                          parameters: {
+                                            "url": item.videoUrl ?? ""
+                                          });
+                                    });
                               },
                               child: Container(
                                 height: 20,
@@ -471,15 +482,24 @@ class LiveDetailPage extends StatelessWidget {
                     "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
                     style: context.t12.color_black_50(context),
                   ),
-
-                  // if (item.isPlay == 1) item(item, context, size),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       DSTouchable(
                         onPress: () {
-                          Get.toNamed<dynamic>(LivePageKeys.playVoid,
-                              parameters: {"url": item.videoUrl ?? ""});
+                          DSDialog.show(
+                              titleText: "提示",
+                              titleTextStyle: context.t16.bold,
+                              confirmText: "前往",
+                              confirmTextStyle:
+                                  context.t14.color_black(context),
+                              contentWidget:
+                                  const Text("当前正在观看直播中，前往观看录播会关闭当前直播，是否前往"),
+                              onConfirm: () {
+                                livePlayController.aliPlayerController.pause();
+                                Get.toNamed<dynamic>(LivePageKeys.playVoid,
+                                    parameters: {"url": item.videoUrl ?? ""});
+                              });
                         },
                         child: Container(
                           height: 20,
