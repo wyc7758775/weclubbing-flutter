@@ -55,5 +55,5 @@ class LiveApiKeys {
 
   ///  获取直播间账户信息列表
   static const String getLiveUserSettlements =
-      "/order/fastSettlement/userSettlements";
+      "/remote/fastSettlement/userSettlements";
 }

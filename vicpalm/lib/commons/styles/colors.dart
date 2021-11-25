@@ -109,10 +109,12 @@ class DSColors {
   static Color get red => !isDark() ? Colors.red : Colors.red;
 
   ///
-  static Color get red1 => !isDark() ? const Color(0xffFF3954) : const Color(0xffFF3954);
+  static Color get red1 =>
+      !isDark() ? const Color(0xffFF3954) : const Color(0xffFF3954);
 
   ///
-  static Color get red2 => !isDark() ? const Color(0xffff6767) : const Color(0xffff6767);
+  static Color get red2 =>
+      !isDark() ? const Color(0xffff6767) : const Color(0xffff6767);
 
   ///
   static Color get color_E5 =>

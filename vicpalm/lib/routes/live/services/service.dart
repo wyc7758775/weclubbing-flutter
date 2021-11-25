@@ -267,9 +267,9 @@ mixin LiveService {
   /// * [index] 类型: [int], 分页
   /// * [limit] 类型: [int], 分页
   /// * [mode] 类型: [String], 必填 模式 order/merchant
-  /// * [pendingStatus] 类型: [String], 必填 待入账
+  /// * [pendingStatus] 类型: [bool], 必填 待入账
   ///
-  Future<LivePushAccountManageEntity?> getgetAccountManage(int index, int limit,
+  Future<LivePushAccountManageEntity?> getAccountManage(int index, int limit,
       {String mode = 'order', bool pendingStatus = true}) async {
     try {
       final _result = await ApiClient().getResult<LivePushAccountManageEntity>(

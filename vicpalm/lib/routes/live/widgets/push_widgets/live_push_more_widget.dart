@@ -108,6 +108,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
           break;
         // 账户
         case 4:
+          Get.toNamed<dynamic>(LivePageKeys.LiveAccountManage);
           break;
         // 清晰度
         case 5:
@@ -128,6 +129,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
           break;
         // 设置
         case 7:
+          Get.toNamed<dynamic>(LivePageKeys.LivePushSetting);
           break;
       }
     }, wait: const Duration(seconds: 1));
