@@ -165,6 +165,14 @@ class LivePushController extends GetxController
   /// 设置当前资料库推送文件
   set pushFile(LivePushGetFileListItem value) => _pushFile(value);
 
+  /// 当前清晰度
+  int get quality => _quality.value;
+  final _quality =
+      TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION.obs;
+
+  /// 设置清晰度
+  set quality(int value) => _quality(value);
+
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
       return;
@@ -365,6 +373,18 @@ class LivePushController extends GetxController
         error: e,
       );
     }
+  }
+
+  /// 改变清晰度
+  Future<bool> changeQuality(int value) async {
+    if (value >= TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION &&
+        value <=
+            TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_LINKMIC_SUB_PUBLISHER) {
+      pushController.setVideoQuality(value);
+      _quality(value);
+      return true;
+    }
+    return false;
   }
 
   /// 获取资料库分页列表
