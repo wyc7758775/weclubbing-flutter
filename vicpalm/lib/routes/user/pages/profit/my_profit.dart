@@ -67,6 +67,7 @@ class _MyProfitState extends State<MyProfit> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "我的收益",
+      /*
       body: Column(
         children: [
           // MapWidget(),
@@ -76,7 +77,9 @@ class _MyProfitState extends State<MyProfit> {
           ),
         ],
       ),
-      /*
+
+       */
+
       body: DSLoader.withRefresher(
         onRefresh: () async {
           await refresh();
@@ -90,7 +93,7 @@ class _MyProfitState extends State<MyProfit> {
             child: Column(
               children: [
                 // MapWidget(),
-                MerchantMap(),
+                // MerchantMap(),
                 getPanel(),
                 getAction(),
               ],
@@ -98,8 +101,6 @@ class _MyProfitState extends State<MyProfit> {
           );
         },
       ),
-
-       */
     );
   }
 

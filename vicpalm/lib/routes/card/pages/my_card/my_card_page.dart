@@ -505,7 +505,7 @@ class _MyCartPageState extends State<MyCartPage>
         onFail: () {
           DSDialog.show(
             titleText: '提示',
-            messageText: '是否要删除该名片111',
+            messageText: '是否要删除该名片',
           );
           // print('print 10:57: 删除名片}');
         },

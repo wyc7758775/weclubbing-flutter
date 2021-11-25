@@ -12,6 +12,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'live_push_beauty_widget.dart';
+import 'live_push_switch_quality_widget.dart';
 
 final List<Map<String, String>> _controlsArr = [
   {'text': '预播管理', 'image': 'assets/images/live/live_more_audio.png'},
@@ -111,6 +112,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
           break;
         // 清晰度
         case 5:
+          LivePushSwitchQualityWidget.show();
           break;
         // 推流链接
         case 6:
