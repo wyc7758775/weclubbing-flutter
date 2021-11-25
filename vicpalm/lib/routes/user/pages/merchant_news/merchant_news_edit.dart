@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:com_weclubbing_vicpalm/widgets/uploader/aliyun_oss_uploader.dart';
@@ -13,7 +14,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
@@ -35,6 +35,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   final tabList = <TagResponse>[].obs;
 
   final _controller = Get.put(MerchantNewsController());
+  final _userController = Get.find<UserController>();
 
   late AliyunOssUploaderController aliYunController;
 
@@ -75,7 +76,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
   }
 
   Future<void> getTabList() async {
-    _controller.getTypeList().then((value) {
+    _controller
+        .getTypeList(code: _userController.merchantInfo.code ?? "")
+        .then((value) {
       tabController = TabController(length: value.length, vsync: this);
       value[0].isSelect = true;
       tabList.addAll(value);

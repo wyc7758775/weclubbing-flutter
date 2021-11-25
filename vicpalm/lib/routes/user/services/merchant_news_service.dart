@@ -21,18 +21,16 @@ mixin MerchantNewService {
   final _userInfo = UserController();
 
   ///  获取企业分类code
-  Future<String> getTagCode() async {
+  Future<String> getTagCode({required String code}) async {
     try {
-      if (_userInfo.userInfo.merchantCode != null) {
-        final _result = await ApiClient().getResult<List<TagResponse>>(
-            // showLoading: true,
-            path: MerchantNewsCreateApi.merchantTagList,
-            query: <String, String>{
-              "merchantCode": _userInfo.userInfo.merchantCode!,
-            });
-        if (_result.result && _result.data != null) {
-          return _result.data![0].tagCode ?? "";
-        }
+      final _result = await ApiClient().getResult<List<TagResponse>>(
+          // showLoading: true,
+          path: MerchantNewsCreateApi.merchantTagList,
+          query: <String, String>{
+            "merchantCode": code,
+          });
+      if (_result.result && _result.data != null) {
+        return _result.data![0].tagCode ?? "";
       }
     } catch (e) {
       Logger().debug("message", error: e);
@@ -41,15 +39,16 @@ mixin MerchantNewService {
   }
 
   ///  获取商家动态类型列表
-  Future<List<TagResponse>> getMerchantNewTypeList() async {
+  Future<List<TagResponse>> getMerchantNewTypeList(
+      {required String code}) async {
     try {
       if (_userInfo.userInfo.merchantCode != null) {
         final _result = await ApiClient().getResult<List<TagResponse>>(
             showLoading: true,
             path: MerchantNewsCreateApi.merchantNewsTypeList,
             query: <String, String>{
-              "merchantCode": _userInfo.userInfo.merchantCode!,
-              "tagCode": await getTagCode(),
+              "merchantCode": code,
+              "tagCode": await getTagCode(code: code),
             });
 
         if (_result.result && _result.data != null) {

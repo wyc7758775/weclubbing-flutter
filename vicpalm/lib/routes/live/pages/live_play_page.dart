@@ -455,7 +455,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
     return Container(
       height: 258,
       width: 208,
-      color: DSColors.white.withOpacity(0.5),
+      color: DSColors.white.withOpacity(0),
     );
   }
 }
