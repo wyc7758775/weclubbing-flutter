@@ -11,4 +11,10 @@ class SettlePageKeys {
 
   /// 入驻提交页面
   static const String settleInUpgrade = '/settleInUpgrade';
+
+  /// 企业名称输入
+  static const String inputMerchantName = '/inputMerchantName';
+
+  /// 输入企业优惠券
+  static const String inputMerchantCoupon = '/inputMerchantCoupon';
 }

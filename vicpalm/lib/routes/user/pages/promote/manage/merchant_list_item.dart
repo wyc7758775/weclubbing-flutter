@@ -16,10 +16,10 @@ class MerchantListItem extends StatelessWidget {
   }) : super(key: key);
 
   /// item 数据
-  final GetPromoterRelationMerchantListResponseData item;
+  final GetPromoterRelationListData item;
 
   /// 点击事件
-  final Function(GetPromoterRelationMerchantListResponseData item)? onItemPress;
+  final Function(GetPromoterRelationListData item)? onItemPress;
 
   @override
   Widget build(BuildContext context) {

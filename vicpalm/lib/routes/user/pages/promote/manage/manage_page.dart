@@ -6,10 +6,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_team_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_income_and_business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/promoters_item_page.dart';
+import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -35,9 +41,6 @@ class _ManagePageState extends State<ManagePage>
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
-  ///
-  final GlobalKey _globalKey = GlobalKey();
-
   /// 筛选菜单key
   final GlobalKey _filterMenu = GlobalKey();
 
@@ -47,9 +50,12 @@ class _ManagePageState extends State<ManagePage>
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
 
+  late TabController _tabController;
+
   @override
   void initState() {
     super.initState();
+    _tabController = TabController(length: 4, vsync: this);
   }
 
   /// 进度条
@@ -580,28 +586,6 @@ class _ManagePageState extends State<ManagePage>
   /// 筛选菜单栏
   Widget filterMenuBarView() {
     return GestureDetector(
-      // onTap: () async {
-      //   // print(
-      //   //     'print 16:15: ${MediaQuery.of(context).padding.top + kToolbarHeight}');
-      //   // final double appBarHeight =
-      //   //     MediaQuery.of(context).padding.top + kToolbarHeight;
-      //   // final renderBox =
-      //   //     _filterMenu.currentContext!.findRenderObject() as RenderBox;
-      //   // print('print 16:18: ${renderBox.localToGlobal(Offset.zero).dy}');
-      //   // print('print 16:23: ${renderBox.globalToLocal(Offset.zero)}');
-      //
-      //   if (_globalKey.currentContext!.size!.height != 0) {
-      //     await _scrollController.animateTo(
-      //       _globalKey.currentContext!.size!.height,
-      //       duration: const Duration(milliseconds: 300),
-      //       curve: Curves.easeIn,
-      //     );
-      //
-      //     Future.delayed(const Duration(milliseconds: 100), () {
-      //       // show();
-      //     });
-      //   }
-      // },
       onTap: filterPopup,
       child: Container(
         color: Colors.white,
@@ -698,322 +682,6 @@ class _ManagePageState extends State<ManagePage>
         ),
       ),
     );
-
-    // return DSDropdownMenuTheme.merge(
-    //   data: DSDropdownMenuThemeData(
-    //     dropdownMenuBackgroundColor: Colors.transparent,
-    //   ),
-    //   child: DSDropdownMenuButton(
-    //     dropdownMenuBuilder: (_, cancel) {
-    //       cancels = cancel;
-    //       return Container(
-    //         width: MediaQuery.of(context).size.width,
-    //         height: 300,
-    //         color: Colors.white,
-    //         child: Column(
-    //           children: [
-    //             Expanded(
-    //               child: SingleChildScrollView(
-    //                 child: Padding(
-    //                   padding: EdgeInsets.symmetric(
-    //                     horizontal: DSCommonStyles.spacingSm,
-    //                   ),
-    //                   child: Obx(() {
-    //                     return Column(
-    //                       mainAxisAlignment: MainAxisAlignment.start,
-    //                       crossAxisAlignment: CrossAxisAlignment.start,
-    //                       children: [
-    //                         getDateTime(),
-    //                         getFilter(),
-    //                       ],
-    //                     );
-    //                   }),
-    //                 ),
-    //               ),
-    //             ),
-    //             SizedBox(
-    //               height: 48,
-    //               child: Row(
-    //                 children: [
-    //                   Expanded(
-    //                     child: DSTouchable(
-    //                       onPress: () {
-    //                         _promoteController.handleReset();
-    //                       },
-    //                       child: Container(
-    //                         alignment: Alignment.center,
-    //                         decoration: BoxDecoration(
-    //                           border: Border(
-    //                             top: BorderSide(color: DSColors.color_E5),
-    //                           ),
-    //                         ),
-    //                         child: const Text(
-    //                           "重置",
-    //                         ),
-    //                       ),
-    //                     ),
-    //                   ),
-    //                   Expanded(
-    //                     child: DSTouchable(
-    //                       onPress: () {
-    //                         if (cancels != null) {
-    //                           cancels!();
-    //                         }
-    //                         _promoteController.getData();
-    //                       },
-    //                       child: Container(
-    //                         alignment: Alignment.center,
-    //                         decoration: const BoxDecoration(
-    //                           color: Colors.blue,
-    //                           border: Border(
-    //                             top: BorderSide(color: Colors.blue),
-    //                           ),
-    //                         ),
-    //                         child: const Text(
-    //                           "完成",
-    //                           style: TextStyle(
-    //                             color: Colors.white,
-    //                           ),
-    //                         ),
-    //                       ),
-    //                     ),
-    //                   ),
-    //                 ],
-    //               ),
-    //             ),
-    //           ],
-    //         ),
-    //       );
-    //       // return getFilter();
-    //     },
-    //     builder: (_, show) {
-    //       return GestureDetector(
-    //         onTap: () async {
-    //           // print(
-    //           //     'print 16:15: ${MediaQuery.of(context).padding.top + kToolbarHeight}');
-    //           // final double appBarHeight =
-    //           //     MediaQuery.of(context).padding.top + kToolbarHeight;
-    //           // final renderBox =
-    //           //     _filterMenu.currentContext!.findRenderObject() as RenderBox;
-    //           // print('print 16:18: ${renderBox.localToGlobal(Offset.zero).dy}');
-    //           // print('print 16:23: ${renderBox.globalToLocal(Offset.zero)}');
-    //
-    //           if (_globalKey.currentContext!.size!.height != 0) {
-    //             await _scrollController.animateTo(
-    //               _globalKey.currentContext!.size!.height,
-    //               duration: const Duration(milliseconds: 300),
-    //               curve: Curves.easeIn,
-    //             );
-    //
-    //             Future.delayed(const Duration(milliseconds: 100), () {
-    //               show();
-    //             });
-    //           }
-    //         },
-    //         child: Container(
-    //           color: Colors.white,
-    //           height: 50,
-    //           width: MediaQuery.of(context).size.width,
-    //           child: Row(
-    //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //             children: [
-    //               Row(
-    //                 children: [
-    //                   Container(
-    //                     padding: const EdgeInsets.symmetric(horizontal: 5),
-    //                     decoration: BoxDecoration(
-    //                       color: DSColors.primaryColor,
-    //                       borderRadius: BorderRadius.circular(
-    //                         DSCommonStyles.borderMd,
-    //                       ),
-    //                     ),
-    //                     child: Row(
-    //                       children: [
-    //                         Text(
-    //                           "总览",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: TextStyle(
-    //                             color: DSColors.white,
-    //                             fontSize: 12,
-    //                           ),
-    //                         ),
-    //                         Icon(
-    //                           Icons.arrow_drop_down_outlined,
-    //                           color: DSColors.white,
-    //                         ),
-    //                       ],
-    //                     ),
-    //                   ),
-    //                   const SizedBox(
-    //                     width: 12,
-    //                   ),
-    //                   Row(
-    //                     children: [
-    //                       Obx(() {
-    //                         return Text(
-    //                           _promoteController.startDT.isEmpty
-    //                               ? "起始日期"
-    //                               : _promoteController.startDT,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         );
-    //                       }),
-    //                       Padding(
-    //                         padding: const EdgeInsets.symmetric(horizontal: 5),
-    //                         child: Text(
-    //                           "至",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         ),
-    //                       ),
-    //                       Obx(() {
-    //                         return Text(
-    //                           _promoteController.endDT.isEmpty
-    //                               ? "结束日期"
-    //                               : _promoteController.endDT,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         );
-    //                       }),
-    //                     ],
-    //                   ),
-    //                 ],
-    //               ),
-    //               Row(
-    //                 children: [
-    //                   Icon(
-    //                     Icons.filter_alt_outlined,
-    //                     size: 15,
-    //                     color: DSColors.black9,
-    //                   ),
-    //                   Text(
-    //                     "筛选",
-    //                     style: TextStyle(
-    //                       color: DSColors.black9,
-    //                     ),
-    //                   )
-    //                 ],
-    //               ),
-    //             ],
-    //           ),
-    //         ),
-    //       );
-    //     },
-    //     activeBuilder: (_, show) {
-    //       return GestureDetector(
-    //         onTap: () {
-    //           // if (_globalKey.currentContext!.size!.height != 0) {
-    //           //   _scrollController.animateTo(
-    //           //     _globalKey.currentContext!.size!.height,
-    //           //     duration: const Duration(milliseconds: 300),
-    //           //     curve: Curves.easeIn,
-    //           //   );
-    //           // }
-    //           show();
-    //         },
-    //         child: SizedBox(
-    //           height: 50,
-    //           child: Row(
-    //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //             children: [
-    //               Row(
-    //                 children: [
-    //                   Container(
-    //                     padding: const EdgeInsets.symmetric(horizontal: 5),
-    //                     decoration: BoxDecoration(
-    //                       color: DSColors.primaryColor,
-    //                       borderRadius: BorderRadius.circular(
-    //                         DSCommonStyles.borderMd,
-    //                       ),
-    //                     ),
-    //                     child: Row(
-    //                       children: [
-    //                         Text(
-    //                           "总览",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: TextStyle(
-    //                             color: DSColors.white,
-    //                             fontSize: 12,
-    //                           ),
-    //                         ),
-    //                         Icon(
-    //                           Icons.arrow_drop_down_outlined,
-    //                           color: DSColors.white,
-    //                         ),
-    //                       ],
-    //                     ),
-    //                   ),
-    //                   const SizedBox(
-    //                     width: 12,
-    //                   ),
-    //                   Row(
-    //                     children: [
-    //                       Obx(() {
-    //                         return Text(
-    //                           _promoteController.startDT.isEmpty
-    //                               ? "起始日期"
-    //                               : _promoteController.startDT,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         );
-    //                       }),
-    //                       Padding(
-    //                         padding: const EdgeInsets.symmetric(horizontal: 5),
-    //                         child: Text(
-    //                           "至",
-    //                           overflow: TextOverflow.ellipsis,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         ),
-    //                       ),
-    //                       Obx(() {
-    //                         return Text(
-    //                           _promoteController.endDT.isEmpty
-    //                               ? "结束日期"
-    //                               : _promoteController.endDT,
-    //                           style: TextStyle(
-    //                             color: DSColors.black9,
-    //                             fontSize: 15,
-    //                           ),
-    //                         );
-    //                       }),
-    //                     ],
-    //                   ),
-    //                 ],
-    //               ),
-    //               Row(
-    //                 children: [
-    //                   Icon(
-    //                     Icons.filter_alt_outlined,
-    //                     size: 15,
-    //                     color: DSColors.black9,
-    //                   ),
-    //                   Text(
-    //                     "筛选",
-    //                     style: TextStyle(
-    //                       color: DSColors.black9,
-    //                     ),
-    //                   )
-    //                 ],
-    //               ),
-    //             ],
-    //           ),
-    //         ),
-    //       );
-    //     },
-    //   ),
-    // );
   }
 
   /// 筛选弹窗
@@ -1109,7 +777,7 @@ class _ManagePageState extends State<ManagePage>
                           if (cancels != null) {
                             cancels!();
                           }
-                          _promoteController.getData();
+                          // _promoteController.getData();
                           Navigator.pop(context);
                         },
                         child: Container(
@@ -1134,6 +802,78 @@ class _ManagePageState extends State<ManagePage>
           ),
         );
       },
+    );
+  }
+
+  List<Widget> _buildSliverHeader(
+    BuildContext context,
+    bool innerBoxIsScrolled,
+  ) {
+    return [
+      SliverToBoxAdapter(
+        child: Column(
+          children: [
+            Obx(() {
+              return promoterView();
+            }),
+            Padding(
+              padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
+              child: const ManageIncomeAndBusinessPage(),
+            ),
+            Obx(() {
+              return expiredBusinessView();
+            }),
+          ],
+        ),
+      ),
+      SliverPinnedToBoxAdapter(
+        child: Container(
+          key: _filterMenu,
+          width: MediaQuery.of(context).size.width,
+          height: 50,
+          color: Colors.white,
+          padding: EdgeInsets.symmetric(
+            horizontal: DSCommonStyles.spacingSm,
+          ),
+          child: filterMenuBarView(),
+        ),
+      ),
+    ];
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return DSList<GetPromoterRelationListData>.list(
+      primary: true,
+      // cacheable: false,
+      // refreshable: false,
+      // frameRendering: true,
+      requestNetworkData: _promoteController.getDatas,
+      itemBuilder: (GetPromoterRelationListData item, int index) {
+        return MerchantItemPage(
+          name: item.name,
+          tagName: item.tagName,
+          free: item.free,
+          checkInST: item.checkInST,
+          checkInET: item.checkInET,
+          onPress: () {},
+        );
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context, ScrollPhysics physics,
+      Widget? header, Widget? footer) {
+    return ExtendedNestedScrollViewWithBounce(
+      controller: _scrollController,
+      physics: physics,
+      pinnedHeaderSliverHeightBuilder: () => 36,
+      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+        return <Widget>[
+          if (header != null) header,
+          ..._buildSliverHeader(context, innerBoxIsScrolled),
+        ];
+      },
+      body: _buildBody(context),
     );
   }
 
@@ -1163,73 +903,105 @@ class _ManagePageState extends State<ManagePage>
           ),
         )
       ],
-      body: DSRefresher(
-        onRefresh: _promoteController.refreshs,
-        onLoad: _promoteController.getData,
+      body: DSRefresher.builder(
+        // scrollController: _scrollController,
+        // onRefresh: _homeController.refreshHomeTabPage,
+        // onRefresh: _promoteController.refreshs,
+        // onLoad: _promoteController.getDatas,
         controller: _promoteController.manageRefresher,
-        child: CustomScrollView(
-          controller: _scrollController,
-          slivers: <Widget>[
-            SliverToBoxAdapter(
-              child: Column(
-                key: _globalKey,
-                children: [
-                  Obx(() {
-                    return promoterView();
-                  }),
-                  Padding(
-                    padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
-                    child: const ManageIncomeAndBusinessPage(),
-                  ),
-                  Obx(() {
-                    return expiredBusinessView();
-                  }),
-                ],
-              ),
-            ),
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: CustomSliverDelegate(
-                child: Container(
-                  key: _filterMenu,
-                  width: MediaQuery.of(context).size.width,
-                  height: 50,
-                  color: Colors.white,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: DSCommonStyles.spacingSm,
-                  ),
-                  child: filterMenuBarView(),
-                ),
-                minHeight: 50,
-                maxHeight: 50,
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: Obx(() {
-                return ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: _promoteController.merchantList.length,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (BuildContext context, int index) {
-                    final item = _promoteController.merchantList[index];
-                    return MerchantItemPage(
-                      name: item.name,
-                      tagName: item.tagName,
-                      free: item.free,
-                      checkInST: item.checkInST,
-                      checkInET: item.checkInET,
-                      onPress: () {
-                        print('print 09:30: ${item}');
-                      },
-                    );
-                  },
-                );
-              }),
-            ),
-          ],
-        ),
+        builder: _buildContent,
       ),
     );
+    // return PageWidget(
+    //   titleLabel: "推广管理",
+    //   action: [
+    //     DSTouchable(
+    //       onPress: () {
+    //         Get.toNamed<dynamic>(
+    //           ProtocolPageKeys.protocolPage,
+    //           arguments: {
+    //             "title": "推广说明",
+    //             "url": IndustryConstant.link_promoterIntroduce
+    //           },
+    //         );
+    //       },
+    //       child: Padding(
+    //         padding: const EdgeInsets.only(right: 16),
+    //         child: Text(
+    //           "推广说明",
+    //           style: TextStyle(
+    //             color: DSColors.primaryColor,
+    //           ),
+    //         ),
+    //       ),
+    //     )
+    //   ],
+    //   body: DSRefresher(
+    //     onRefresh: _promoteController.refreshs,
+    //     onLoad: _promoteController.getData,
+    //     controller: _promoteController.manageRefresher,
+    //     child: CustomScrollView(
+    //       controller: _scrollController,
+    //       slivers: <Widget>[
+    //         SliverToBoxAdapter(
+    //           child: Column(
+    //             children: [
+    //               Obx(() {
+    //                 return promoterView();
+    //               }),
+    //               Padding(
+    //                 padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
+    //                 child: const ManageIncomeAndBusinessPage(),
+    //               ),
+    //               Obx(() {
+    //                 return expiredBusinessView();
+    //               }),
+    //             ],
+    //           ),
+    //         ),
+    //         SliverPersistentHeader(
+    //           pinned: true,
+    //           delegate: CustomSliverDelegate(
+    //             child: Container(
+    //               key: _filterMenu,
+    //               width: MediaQuery.of(context).size.width,
+    //               height: 50,
+    //               color: Colors.white,
+    //               padding: EdgeInsets.symmetric(
+    //                 horizontal: DSCommonStyles.spacingSm,
+    //               ),
+    //               child: filterMenuBarView(),
+    //             ),
+    //             minHeight: 50,
+    //             maxHeight: 50,
+    //           ),
+    //         ),
+    //         SliverToBoxAdapter(
+    //           child: Obx(() {
+    //             return ListView.builder(
+    //               shrinkWrap: true,
+    //               itemCount: _promoteController.merchantList.length,
+    //               physics: const NeverScrollableScrollPhysics(),
+    //               itemBuilder: (BuildContext context, int index) {
+    //                 final item = _promoteController.merchantList[index];
+    //                 return MerchantItemPage(
+    //                   name: item.name,
+    //                   tagName: item.tagName,
+    //                   free: item.free,
+    //                   checkInST: item.checkInST,
+    //                   checkInET: item.checkInET,
+    //                   onPress: () {
+    //                     print('print 09:30: ${item}');
+    //                   },
+    //                 );
+    //               },
+    //             );
+    //           }),
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
   }
 
   @override

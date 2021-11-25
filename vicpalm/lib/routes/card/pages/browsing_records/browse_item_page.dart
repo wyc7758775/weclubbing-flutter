@@ -1,7 +1,5 @@
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/browsing_records/get_min_brows_load_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -10,11 +8,15 @@ class BrowseItemPage extends StatelessWidget {
   /// 构造
   BrowseItemPage({
     this.item,
+    this.onTap,
     Key? key,
   }) : super(key: key);
 
   /// 数据item
   GetMinBrowsLoadResponseData? item;
+
+  /// 点击事件
+  Function(GetMinBrowsLoadResponseData item)? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,11 @@ class BrowseItemPage extends StatelessWidget {
     final merchantName = item?.merchantName;
 
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        if (onTap != null && item != null) {
+          onTap!(item!);
+        }
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(
           horizontal: 12,
