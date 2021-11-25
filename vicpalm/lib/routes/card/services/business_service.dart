@@ -180,7 +180,7 @@ mixin BusinessCardService {
                 'type': type,
                 'code': code
               },
-              showLoading: true);
+              showLoading: false);
 
       if (result.data != null) {
         return result.data!;
@@ -224,6 +224,50 @@ mixin BusinessCardService {
 
       if (result.data != null) {
         return result.data;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 是否置顶名片
+  /// @id: 动态id
+  Future<bool?> topNewsInClerk({required String id}) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: MyCardApi.updateNewsStatusByTopSort,
+          query: <String, String>{
+            'id': id,
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 是否展示动态到名片中
+  /// @id: 动态id
+  Future<bool?> isShowNewsInClerk({required String id}) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+          path: MyCardApi.updateNewsStatusByShow,
+          query: <String, String>{
+            'id': id,
+          },
+          showLoading: true);
+
+      if (result.data != null) {
+        return result.data!;
       }
     } catch (error) {
       Logger().debug(

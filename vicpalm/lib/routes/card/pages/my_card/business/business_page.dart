@@ -288,13 +288,13 @@ class _BusinessPageState extends State<BusinessPage>
               Stack(
                 children: [
                   _buildBackgroundImageBar(context),
-                  // _buildCardCover(context)
+                  _buildCardCover(context)
                 ],
               ),
               BusinessCardFunctions(),
-              BusinessCardCopartner(),
-              BusinessCardLive(),
-              BusinessCardSign(),
+              const BusinessCardCopartner(),
+              const BusinessCardLive(),
+              const BusinessCardSign(),
             ],
           ),
         ));
@@ -331,7 +331,6 @@ class _BusinessPageState extends State<BusinessPage>
 
   Widget _buildTabBar() {
     return Obx(() => Container(
-        // margin: const EdgeInsets.only(bottom: 12),
         color: Colors.white,
         child: DSTabBar(
             controller: _tabController,
@@ -366,7 +365,17 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildBody(BuildContext context) {
-    return Obx(() => DSTabBarView(
+    return DSLoader(
+        request: () async {
+          await _cardDetailController.getMenuNames();
+
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) => _buildTabList(context));
+  }
+
+  Widget _buildTabList(BuildContext context) {
+    return DSTabBarView(
         controller: _tabController,
         children: _cardDetailController.menuSort == '0'
             ? [
@@ -376,7 +385,7 @@ class _BusinessPageState extends State<BusinessPage>
             : [
                 BusinessCardNews(),
                 BusinessCardProduct(),
-              ]));
+              ]);
   }
 
   @override
