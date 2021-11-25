@@ -120,6 +120,8 @@ class OrderDetails extends GetView<dynamic> {
                         _buildOrderUser(),
                         OrderDetailAfterAddress(),
                         _buildAfter(),
+
+                        /// todo: 做到这里
                         Container(
                           margin: const EdgeInsets.symmetric(
                               vertical: 12, horizontal: 12),
