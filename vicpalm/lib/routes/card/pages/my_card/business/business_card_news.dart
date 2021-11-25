@@ -1,4 +1,6 @@
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -21,14 +23,16 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
+  /// 商务名片 控制器
+  final _businessCardController = Get.find<BusinessCardController>();
+
   @override
-  Widget build(BuildContext context) {
-    return _buildBody(context);
-  }
+  Widget build(BuildContext context) => _buildBody(context);
 
   ///
   Widget _buildBody(BuildContext context) {
-    return DSList<dynamic>.list(
+    return DSList<CompanyNewsList>.list(
+      listController: _businessCardController.newDSListController,
       primary: true,
       refreshable: false,
       padding: EdgeInsets.symmetric(
@@ -54,10 +58,12 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
       index: index,
       footerType: FooterType.clerk,
       handleCancelShow: (int index) {
-        print('index:$index');
+        String? newsId = _cardDetailController.newsList[index].id;
+        _businessCardController.handleNoShowNewsInClerk(newsId);
       },
       handleTopNews: (int index) {
-        print('index:$index');
+        String? newsId = _cardDetailController.newsList[index].id;
+        _businessCardController.handleTopNewsInClerk(newsId);
       },
     );
   }

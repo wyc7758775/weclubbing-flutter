@@ -69,4 +69,12 @@ class MyCardApi {
 
   /// 获取名片详情中的动态列表
   static String getNewsList = '/remote/biz/user/merchant/news/list';
+
+  /// 动态置顶
+  static String updateNewsStatusByTopSort =
+      '/remote/biz/user/merchant/news/top';
+
+  /// 取消在名片中展示
+  static String updateNewsStatusByShow =
+      '/remote/biz/user/merchant/news/clerk/cancel';
 }
