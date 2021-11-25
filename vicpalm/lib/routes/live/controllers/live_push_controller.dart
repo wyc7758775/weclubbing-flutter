@@ -8,10 +8,10 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -70,6 +70,11 @@ class LivePushController extends GetxController
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);
+
+    // 调试环境手动关闭socket
+    if (!kReleaseMode) {
+      Get.find<WBSocketController>().stop();
+    }
   }
 
   /// 前后台切换监听
@@ -89,6 +94,9 @@ class LivePushController extends GetxController
 
   /// 初始化控制器
   Future<void> init() async {
+    /// 开启socket
+    Get.find<WBSocketController>().start();
+
     /// 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
@@ -196,6 +204,21 @@ class LivePushController extends GetxController
   set privatePassword(String value) {
     _privatePassword(value);
   }
+
+  /// 当前资料库推送文件
+  LivePushGetFileListItem get pushFile => _pushFile.value;
+  final _pushFile = LivePushGetFileListItem().obs;
+
+  /// 设置当前资料库推送文件
+  set pushFile(LivePushGetFileListItem value) => _pushFile(value);
+
+  /// 当前清晰度
+  int get quality => _quality.value;
+  final _quality =
+      TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION.obs;
+
+  /// 设置清晰度
+  set quality(int value) => _quality(value);
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -397,6 +420,18 @@ class LivePushController extends GetxController
         error: e,
       );
     }
+  }
+
+  /// 改变清晰度
+  Future<bool> changeQuality(int value) async {
+    if (value >= TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION &&
+        value <=
+            TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_LINKMIC_SUB_PUBLISHER) {
+      pushController.setVideoQuality(value);
+      _quality(value);
+      return true;
+    }
+    return false;
   }
 
   /// 获取资料库分页列表

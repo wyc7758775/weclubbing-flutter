@@ -1,15 +1,7 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
 
-class GetPromoterRelationMerchantListResponseEntity
-    with JsonConvert<GetPromoterRelationMerchantListResponseEntity> {
-  bool? result;
-  String? resultCode;
-  String? message;
-  List<GetPromoterRelationMerchantListResponseData>? data;
-}
-
-class GetPromoterRelationMerchantListResponseData
-    with JsonConvert<GetPromoterRelationMerchantListResponseData> {
+class GetPromoterRelationListData
+    with JsonConvert<GetPromoterRelationListData> {
   String? id;
   int? createdTime;
   int? modifiedTime;

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
@@ -31,10 +32,8 @@ class LivePlayPage extends StatefulWidget {
   _LivePlayPageState createState() => _LivePlayPageState();
 }
 
-class _LivePlayPageState extends State<LivePlayPage> {
-  ///
-  AliPlayerController? aliPlayerController;
-
+class _LivePlayPageState extends State<LivePlayPage>
+    with WidgetsBindingObserver, RouteAware {
   final controller = Get.find<LivePlayController>();
 
   ///  直播间id
@@ -47,6 +46,12 @@ class _LivePlayPageState extends State<LivePlayPage> {
   final focusModel = false.obs;
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routerObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
   void initState() {
     controller.initChatroomInfo(
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
@@ -56,11 +61,11 @@ class _LivePlayPageState extends State<LivePlayPage> {
     super.initState();
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
-        aliPlayerController ??= AliPlayerController(
+        controller.aliPlayerController = AliPlayerController(
           url: controller.url,
           autoPlay: true,
           looping: true,
-        )..aliPlayer.setScalingMode(0);
+        );
       }
     });
     controller.url =
@@ -74,21 +79,34 @@ class _LivePlayPageState extends State<LivePlayPage> {
 
   @override
   void dispose() {
-    aliPlayerController?.dispose();
+    routerObserver.unsubscribe(this);
     super.dispose();
+  }
+
+  /// 跳转到下一页
+  @override
+  void didPushNext() {
+    controller.aliPlayerController.pause();
+  }
+
+  /// 跳转当前页
+  @override
+  void didPopNext() {
+    controller.aliPlayerController.play();
   }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (controller.url != "" && aliPlayerController != null) {
-        final _snapshot = OssHelper.snapshotVideo(aliPlayerController!.url);
+      if (controller.url != "" && controller.aliPlayerController.url != "") {
+        final _snapshot =
+            OssHelper.snapshotVideo(controller.aliPlayerController.url);
         return OrientationBuilder(
           builder: (BuildContext context, Orientation orientation) {
             return Scaffold(
               resizeToAvoidBottomInset: false,
               body: AliPlayer(
-                controller: aliPlayerController!,
+                controller: controller.aliPlayerController,
                 // showControls: false,
                 deviceOrientationsOnEnterFullScreen: const [
                   DeviceOrientation.landscapeLeft,
@@ -151,12 +169,13 @@ class _LivePlayPageState extends State<LivePlayPage> {
             child: Row(
               children: [
                 ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(20),
                     child: Obx(() => controller.chatroomInfo.bgUrl != null
                         ? DSImage.network(
                             controller.chatroomInfo.bgUrl!,
-                            width: 36,
-                            height: 36,
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.fill,
                           )
                         : Container())),
                 Container(
@@ -208,7 +227,7 @@ class _LivePlayPageState extends State<LivePlayPage> {
           Expanded(child: Container()),
           DSTouchable(
             onPress: () {
-              setState(() {});
+              controller.aliPlayerController.togglePause();
             },
             child: Container(
               width: 32,

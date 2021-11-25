@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -102,12 +103,31 @@ class LivePlayController extends GetxController with CService {
     _selectType(value);
   }
 
+  ///  阿里播放器控制器
+  final _aliPlayerController = AliPlayerController(url: '').obs;
+
+  ///  阿里播放器控制器
+  AliPlayerController get aliPlayerController => _aliPlayerController.value;
+
+  ///  阿里播放器控制器
+  set aliPlayerController(AliPlayerController value) {
+    _aliPlayerController(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
     init();
   }
+
+  @override
+  void onClose() {
+    aliPlayerController.dispose();
+    super.onClose();
+  }
+
+  ///  销毁
 
   /// 初始化控制器
   Future<void> init() async {}

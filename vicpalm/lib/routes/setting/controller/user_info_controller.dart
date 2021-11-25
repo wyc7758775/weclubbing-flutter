@@ -5,9 +5,9 @@ import 'package:com_weclubbing_vicpalm/routes/setting/services/setting_service.d
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 
 /// 控制器
-class UserInfoController extends GetxController with SettingService {
+class SettingUserInfoController extends GetxController with SettingService {
   /// 构造
-  UserInfoController();
+  SettingUserInfoController();
 
   final age = DateTime.now().toString().obs;
   final nickName = "".obs;

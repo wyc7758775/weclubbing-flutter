@@ -1,31 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 
-getPromoterRelationMerchantListResponseEntityFromJson(GetPromoterRelationMerchantListResponseEntity data, Map<String, dynamic> json) {
-	if (json['result'] != null) {
-		data.result = json['result'];
-	}
-	if (json['resultCode'] != null) {
-		data.resultCode = json['resultCode'].toString();
-	}
-	if (json['message'] != null) {
-		data.message = json['message'].toString();
-	}
-	if (json['data'] != null) {
-		data.data = (json['data'] as List).map((v) => GetPromoterRelationMerchantListResponseData().fromJson(v)).toList();
-	}
-	return data;
-}
-
-Map<String, dynamic> getPromoterRelationMerchantListResponseEntityToJson(GetPromoterRelationMerchantListResponseEntity entity) {
-	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['result'] = entity.result;
-	data['resultCode'] = entity.resultCode;
-	data['message'] = entity.message;
-	data['data'] =  entity.data?.map((v) => v.toJson())?.toList();
-	return data;
-}
-
-getPromoterRelationMerchantListResponseDataFromJson(GetPromoterRelationMerchantListResponseData data, Map<String, dynamic> json) {
+getPromoterRelationListDataFromJson(GetPromoterRelationListData data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
 		data.id = json['id'].toString();
 	}
@@ -364,7 +339,7 @@ getPromoterRelationMerchantListResponseDataFromJson(GetPromoterRelationMerchantL
 	return data;
 }
 
-Map<String, dynamic> getPromoterRelationMerchantListResponseDataToJson(GetPromoterRelationMerchantListResponseData entity) {
+Map<String, dynamic> getPromoterRelationListDataToJson(GetPromoterRelationListData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['id'] = entity.id;
 	data['createdTime'] = entity.createdTime;

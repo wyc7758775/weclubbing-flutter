@@ -2063,12 +2063,9 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantCountResponseEntity:
         return getPromoterRelationMerchantCountResponseEntityFromJson(
             data as GetPromoterRelationMerchantCountResponseEntity, json) as T;
-      case GetPromoterRelationMerchantListResponseEntity:
-        return getPromoterRelationMerchantListResponseEntityFromJson(
-            data as GetPromoterRelationMerchantListResponseEntity, json) as T;
-      case GetPromoterRelationMerchantListResponseData:
-        return getPromoterRelationMerchantListResponseDataFromJson(
-            data as GetPromoterRelationMerchantListResponseData, json) as T;
+      case GetPromoterRelationListData:
+        return getPromoterRelationListDataFromJson(
+            data as GetPromoterRelationListData, json) as T;
       case GetUserCityListResponseData:
         return getUserCityListResponseDataFromJson(
             data as GetUserCityListResponseData, json) as T;
@@ -3622,12 +3619,9 @@ class JsonConvert<T> {
       case GetPromoterRelationMerchantCountResponseEntity:
         return getPromoterRelationMerchantCountResponseEntityToJson(
             data as GetPromoterRelationMerchantCountResponseEntity);
-      case GetPromoterRelationMerchantListResponseEntity:
-        return getPromoterRelationMerchantListResponseEntityToJson(
-            data as GetPromoterRelationMerchantListResponseEntity);
-      case GetPromoterRelationMerchantListResponseData:
-        return getPromoterRelationMerchantListResponseDataToJson(
-            data as GetPromoterRelationMerchantListResponseData);
+      case GetPromoterRelationListData:
+        return getPromoterRelationListDataToJson(
+            data as GetPromoterRelationListData);
       case GetUserCityListResponseData:
         return getUserCityListResponseDataToJson(
             data as GetUserCityListResponseData);
@@ -5510,11 +5504,8 @@ class JsonConvert<T> {
     if (type == (GetPromoterRelationMerchantCountResponseEntity).toString()) {
       return GetPromoterRelationMerchantCountResponseEntity().fromJson(json);
     }
-    if (type == (GetPromoterRelationMerchantListResponseEntity).toString()) {
-      return GetPromoterRelationMerchantListResponseEntity().fromJson(json);
-    }
-    if (type == (GetPromoterRelationMerchantListResponseData).toString()) {
-      return GetPromoterRelationMerchantListResponseData().fromJson(json);
+    if (type == (GetPromoterRelationListData).toString()) {
+      return GetPromoterRelationListData().fromJson(json);
     }
     if (type == (GetUserCityListResponseData).toString()) {
       return GetUserCityListResponseData().fromJson(json);
@@ -8848,16 +8839,10 @@ class JsonConvert<T> {
               GetPromoterRelationMerchantCountResponseEntity().fromJson(e))
           .toList() as M;
     }
-    if (<GetPromoterRelationMerchantListResponseEntity>[] is M) {
+    if (<GetPromoterRelationListData>[] is M) {
       return data
-          .map<GetPromoterRelationMerchantListResponseEntity>((e) =>
-              GetPromoterRelationMerchantListResponseEntity().fromJson(e))
-          .toList() as M;
-    }
-    if (<GetPromoterRelationMerchantListResponseData>[] is M) {
-      return data
-          .map<GetPromoterRelationMerchantListResponseData>(
-              (e) => GetPromoterRelationMerchantListResponseData().fromJson(e))
+          .map<GetPromoterRelationListData>(
+              (e) => GetPromoterRelationListData().fromJson(e))
           .toList() as M;
     }
     if (<GetUserCityListResponseData>[] is M) {
