@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
@@ -97,6 +99,50 @@ class OtherCardDetailsController extends GetxController
     _isFollow(value);
   }
 
+  /// 商品列表自定义名称
+  final _productName = '商品列表'.obs;
+
+  ///
+  String get productName => _productName.value;
+
+  ///
+  set productName(String value) {
+    _productName(value);
+  }
+
+  /// 动态列表菜单名称
+  final _newName = '动态列表'.obs;
+
+  ///
+  String get newName => _newName.value;
+
+  ///
+  set newName(String value) {
+    _newName(value);
+  }
+
+  /// 0 商品列表在左， 1 动态在左
+  final _menuSort = '0'.obs;
+
+  ///
+  String get menuSort => _menuSort.value;
+
+  ///
+  set menuSort(String value) {
+    _menuSort(value);
+  }
+
+  ///
+  final _clerkStatusText = ''.obs;
+
+  ///
+  String get clerkStatusText => _clerkStatusText.value;
+
+  ///
+  set clerkStatusText(String value) {
+    _clerkStatusText(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -105,6 +151,7 @@ class OtherCardDetailsController extends GetxController
 
   /// 初始化数据
   void initDate() {
+    getStatusByClerk();
     getStatusByIsMind();
     getStatusByIsMindStore();
   }
@@ -112,6 +159,8 @@ class OtherCardDetailsController extends GetxController
   /// 初始化接口数据
   void initService() {
     getStatusInCheckFollow();
+    getMenuSortApi();
+    getMenuNames();
   }
 
   /// 获取当前收藏的状态
@@ -132,6 +181,40 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
+  /// 获取商品列表数据
+  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
+      getProduct(int index) async {
+    List<GetCardMallGoodsListResponseDataList>? result;
+    try {
+      result = await getPrivateProducts(
+          pageIndex: index, storeCode: _cardDetails.value.merchantCode ?? '');
+    } catch (error) {
+      Logger().debug('getProduct', error: error);
+    }
+
+    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
+        data: result, noMore: result == null || result.isEmpty);
+  }
+
+  ///
+  late List<CompanyNewsList> newsList;
+
+  /// 获取动态列表数据
+  Future<DSListRequestNetworkResult<CompanyNewsList>> getNewsListApi(
+      int index) async {
+    List<CompanyNewsList>? result;
+    try {
+      result = await getNewsList(
+          index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
+      newsList.addAll(result ?? <CompanyNewsList>[]);
+    } catch (error) {
+      Logger().debug('getProduct', error: error);
+    }
+
+    return DSListRequestNetworkResult<CompanyNewsList>(
+        data: result, noMore: result == null || result.isEmpty);
+  }
+
   /// 收藏
   Future<void> addFollow() async {
     final String clerkId = _cardDetails.value.clerkId ?? '';
@@ -142,6 +225,38 @@ class OtherCardDetailsController extends GetxController
     if (_addResult) {
       _isFollow(true);
       DSToast.show(text: '收藏成功！');
+    }
+  }
+
+  /// 获取菜单自定义名称
+  Future<void> getMenuNames() async {
+    try {
+      final _resultProductName = await getMenuName(
+          merchantCode: _cardDetails.value.merchantCode ?? '',
+          type: 'clerkProductName',
+          code: 'clerk.product.name');
+
+      _productName(_resultProductName?.value ?? '商品列表');
+      final _resultNewsName = await getMenuName(
+          merchantCode: _cardDetails.value.merchantCode ?? '',
+          type: 'clerkNewsName',
+          code: 'clerk.news.name');
+
+      _newName(_resultNewsName?.value ?? '动态列表');
+    } catch (error) {
+      Logger().debug('getMenuName', error: error);
+    }
+  }
+
+  /// 获取菜单的顺序
+  Future<void> getMenuSortApi() async {
+    try {
+      final _resultProductName = await getMenuSort(
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+      );
+      _menuSort(_resultProductName?.first.value ?? '0');
+    } catch (error) {
+      Logger().debug('getMenuSortApi', error: error);
     }
   }
 
@@ -174,6 +289,36 @@ class OtherCardDetailsController extends GetxController
     return tempHasAuth;
   }
 
+  /// 获取当前名片的状态
+  void getStatusByClerk() {
+    String tempStatusText = ClerkStatusText.ojbk;
+    String? merchantStatus = _cardDetails.value.merchantStatus;
+    int? clerkStatus = _cardDetails.value.status;
+    if (_cardDetails.value.merchantCode == 'temporary') {
+      tempStatusText = ClerkStatusText.temporary;
+    }
+    if (merchantStatus != null) {
+      if (merchantStatus == '-1') {
+        tempStatusText = ClerkStatusText.waitPay;
+      } else if (merchantStatus == '0') {
+        tempStatusText = ClerkStatusText.noStatusInMerchant;
+      } else if (merchantStatus == '2') {
+        tempStatusText = ClerkStatusText.auditInMerchant;
+      } else if (merchantStatus == '3') {
+        tempStatusText = ClerkStatusText.pastInMerchant;
+      } else if (merchantStatus == '4') {
+        tempStatusText = ClerkStatusText.rejectInMerchant;
+      }
+    } else if (clerkStatus != null) {
+      if (clerkStatus == 0) {
+        tempStatusText = ClerkStatusText.noStatus;
+      } else if (clerkStatus == 2) {
+        tempStatusText = ClerkStatusText.audit;
+      }
+    }
+    _clerkStatusText(tempStatusText);
+  }
+
   /// 获取是否是自己的名片
   void getStatusByIsMind() {
     bool tempIsMind = _userController.userId == _cardDetails.value.userId;
@@ -202,42 +347,5 @@ class OtherCardDetailsController extends GetxController
         return value;
       }
     });
-  }
-
-  /// 获取名片商城商品
-  Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
-      getCardMallGoodsLists(int index) async {
-    CardInfoResponseData itemData = CardInfoResponseData();
-    if (info["params"] != null) {
-      itemData = info["params"] as CardInfoResponseData;
-    }
-
-    if (itemData.merchantCode == null) {
-      DSToast.show(text: '商品id为空!');
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        success: false,
-      );
-    }
-
-    try {
-      final result = await getCardMallGoodsList(
-        storeCode: itemData.merchantCode!,
-        index: index,
-      );
-
-      return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        data: result!.xList,
-      );
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getCardMallGoodsLists',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-      noMore: true,
-    );
   }
 }

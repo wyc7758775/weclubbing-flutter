@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
 
@@ -144,7 +145,9 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
         child: Container(
           decoration: BoxDecoration(color: DSColors.white),
           padding: EdgeInsets.only(
-              bottom: MediaQueryData.fromWindow(window).padding.bottom),
+              bottom: MediaQueryData.fromWindow(window).padding.bottom == 0
+                  ? 12
+                  : MediaQueryData.fromWindow(window).padding.bottom),
           child: Wrap(
             children: <Widget>[
               for (var map in title)
@@ -162,6 +165,7 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
                       MapUtil.gotoGoogleMap(
                           longitude: lat ?? 0, latitude: lng ?? 0);
                     }
+                    Get.back<dynamic>();
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -170,18 +174,34 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
                         border: Border(
                             bottom: BorderSide(color: DSColors.color_F8))),
                     child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Expanded(
-                          child: Text(
-                            map["title"].toString(),
-                            style: TextStyle(color: DSColors.black),
-                          ),
+                        Text(
+                          map["title"].toString(),
+                          style: TextStyle(color: DSColors.black),
                         )
                       ],
                     ),
                   ),
                 ),
+              DSTouchable(
+                onPress: () {
+                  Get.back<dynamic>();
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  height: 45,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "取消",
+                        style: TextStyle(color: DSColors.black),
+                      )
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ),

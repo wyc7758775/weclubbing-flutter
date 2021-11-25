@@ -77,8 +77,8 @@ class OrderDetailOrderMessage extends StatelessWidget {
                         ),
                         DSTouchable(
                             onPress: () {
-                              Clipboard.setData(
-                                  const ClipboardData(text: "我是复制内容"));
+                              Clipboard.setData(ClipboardData(
+                                  text: '${orderDetailEntity.code}'));
                               DSToast.show(text: "复制成功");
                             },
                             child: Container(

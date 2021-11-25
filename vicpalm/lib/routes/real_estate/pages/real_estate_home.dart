@@ -273,12 +273,14 @@ class _RealEstateHomeState extends State<RealEstateHome> {
                 return SliverList(
                     delegate: SliverChildBuilderDelegate((context, index) {
                   final _news = newsDataList[index];
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 16),
-                    child: CompanyNewsItem(
-                      news: _news,
-                    ),
-                  );
+                  // return Container(
+                  //   margin: const EdgeInsets.symmetric(horizontal: 16),
+                  //   child: CompanyNewsItem(
+                  //     news: _news,
+                  //   ),
+                  // );
+
+                  return Container();
                 }, childCount: newsDataList.length));
               }),
             ],

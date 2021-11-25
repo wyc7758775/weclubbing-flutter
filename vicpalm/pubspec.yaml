@@ -77,6 +77,7 @@ dependencies:
   sensors_plus: ^1.2.1
   shared_preferences: ^2.0.5
 #  sign_in_with_apple: ^3.0.0
+  sticky_headers: ^0.2.0
   tx_lite_av_sdk:
     path: ../deps/tx_lite_av_sdk
   url_launcher: ^6.0.3

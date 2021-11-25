@@ -722,8 +722,10 @@ mixin ProfitService {
   Future<Map<dynamic, dynamic>> scanBankcard({required String url}) async {
     try {
       final result = await ApiClient().postResult<Map>(
-          path: ApiProfit.scanBankcard,
-          query: <String, String>{"imageUrl": url});
+        path: ApiProfit.scanBankcard,
+        query: <String, String>{"imageUrl": url},
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data!;

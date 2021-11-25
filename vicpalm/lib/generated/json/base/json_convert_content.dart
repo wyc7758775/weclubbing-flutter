@@ -75,8 +75,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response
 import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_card_menu_name_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_sort_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_tag_code_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/my_card_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_address_book_search_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_address_book_search_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_clerk_merchant_entity.dart';
@@ -553,9 +559,8 @@ class JsonConvert<T> {
       case GetTemporaryClerkResponseDataList:
         return getTemporaryClerkResponseDataListFromJson(
             data as GetTemporaryClerkResponseDataList, json) as T;
-      case GetMerchantInfoData:
-        return getMerchantInfoDataFromJson(data as GetMerchantInfoData, json)
-            as T;
+      case MerchantInfoData:
+        return merchantInfoDataFromJson(data as MerchantInfoData, json) as T;
       case GetMerchantInfoDataMerchantCity:
         return getMerchantInfoDataMerchantCityFromJson(
             data as GetMerchantInfoDataMerchantCity, json) as T;
@@ -623,9 +628,17 @@ class JsonConvert<T> {
       case GetUserShareResponseData:
         return getUserShareResponseDataFromJson(
             data as GetUserShareResponseData, json) as T;
+      case BusinessCardMenuNameEntity:
+        return businessCardMenuNameEntityFromJson(
+            data as BusinessCardMenuNameEntity, json) as T;
+      case BusinessSortResponseEntity:
+        return businessSortResponseEntityFromJson(
+            data as BusinessSortResponseEntity, json) as T;
       case GetClerkTagCodeListResponseData:
         return getClerkTagCodeListResponseDataFromJson(
             data as GetClerkTagCodeListResponseData, json) as T;
+      case MyCardInfoData:
+        return myCardInfoDataFromJson(data as MyCardInfoData, json) as T;
       case GetAddressBookSearchData:
         return getAddressBookSearchDataFromJson(
             data as GetAddressBookSearchData, json) as T;
@@ -2288,8 +2301,8 @@ class JsonConvert<T> {
       case GetTemporaryClerkResponseDataList:
         return getTemporaryClerkResponseDataListToJson(
             data as GetTemporaryClerkResponseDataList);
-      case GetMerchantInfoData:
-        return getMerchantInfoDataToJson(data as GetMerchantInfoData);
+      case MerchantInfoData:
+        return merchantInfoDataToJson(data as MerchantInfoData);
       case GetMerchantInfoDataMerchantCity:
         return getMerchantInfoDataMerchantCityToJson(
             data as GetMerchantInfoDataMerchantCity);
@@ -2351,9 +2364,17 @@ class JsonConvert<T> {
         return getStyleAllResponseDataToJson(data as GetStyleAllResponseData);
       case GetUserShareResponseData:
         return getUserShareResponseDataToJson(data as GetUserShareResponseData);
+      case BusinessCardMenuNameEntity:
+        return businessCardMenuNameEntityToJson(
+            data as BusinessCardMenuNameEntity);
+      case BusinessSortResponseEntity:
+        return businessSortResponseEntityToJson(
+            data as BusinessSortResponseEntity);
       case GetClerkTagCodeListResponseData:
         return getClerkTagCodeListResponseDataToJson(
             data as GetClerkTagCodeListResponseData);
+      case MyCardInfoData:
+        return myCardInfoDataToJson(data as MyCardInfoData);
       case GetAddressBookSearchData:
         return getAddressBookSearchDataToJson(data as GetAddressBookSearchData);
       case GetClerkMerchantData:
@@ -3850,8 +3871,8 @@ class JsonConvert<T> {
     if (type == (GetTemporaryClerkResponseDataList).toString()) {
       return GetTemporaryClerkResponseDataList().fromJson(json);
     }
-    if (type == (GetMerchantInfoData).toString()) {
-      return GetMerchantInfoData().fromJson(json);
+    if (type == (MerchantInfoData).toString()) {
+      return MerchantInfoData().fromJson(json);
     }
     if (type == (GetMerchantInfoDataMerchantCity).toString()) {
       return GetMerchantInfoDataMerchantCity().fromJson(json);
@@ -3921,8 +3942,17 @@ class JsonConvert<T> {
     if (type == (GetUserShareResponseData).toString()) {
       return GetUserShareResponseData().fromJson(json);
     }
+    if (type == (BusinessCardMenuNameEntity).toString()) {
+      return BusinessCardMenuNameEntity().fromJson(json);
+    }
+    if (type == (BusinessSortResponseEntity).toString()) {
+      return BusinessSortResponseEntity().fromJson(json);
+    }
     if (type == (GetClerkTagCodeListResponseData).toString()) {
       return GetClerkTagCodeListResponseData().fromJson(json);
+    }
+    if (type == (MyCardInfoData).toString()) {
+      return MyCardInfoData().fromJson(json);
     }
     if (type == (GetAddressBookSearchData).toString()) {
       return GetAddressBookSearchData().fromJson(json);
@@ -5847,9 +5877,9 @@ class JsonConvert<T> {
               (e) => GetTemporaryClerkResponseDataList().fromJson(e))
           .toList() as M;
     }
-    if (<GetMerchantInfoData>[] is M) {
+    if (<MerchantInfoData>[] is M) {
       return data
-          .map<GetMerchantInfoData>((e) => GetMerchantInfoData().fromJson(e))
+          .map<MerchantInfoData>((e) => MerchantInfoData().fromJson(e))
           .toList() as M;
     }
     if (<GetMerchantInfoDataMerchantCity>[] is M) {
@@ -5984,10 +6014,27 @@ class JsonConvert<T> {
               (e) => GetUserShareResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<BusinessCardMenuNameEntity>[] is M) {
+      return data
+          .map<BusinessCardMenuNameEntity>(
+              (e) => BusinessCardMenuNameEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessSortResponseEntity>[] is M) {
+      return data
+          .map<BusinessSortResponseEntity>(
+              (e) => BusinessSortResponseEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<GetClerkTagCodeListResponseData>[] is M) {
       return data
           .map<GetClerkTagCodeListResponseData>(
               (e) => GetClerkTagCodeListResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<MyCardInfoData>[] is M) {
+      return data
+          .map<MyCardInfoData>((e) => MyCardInfoData().fromJson(e))
           .toList() as M;
     }
     if (<GetAddressBookSearchData>[] is M) {

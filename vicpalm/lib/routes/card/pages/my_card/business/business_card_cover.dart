@@ -47,6 +47,7 @@ class BusinessCardCover extends StatelessWidget {
               image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
               fit: BoxFit.cover,
             ),
+            color: Colors.blue,
           ),
           child: Stack(
             children: [_buildCard()],
@@ -262,6 +263,8 @@ class BusinessCardCover extends StatelessWidget {
         _businessCardColor.getButtonBgColor(cardDetail?.styleId ?? 'blue');
     Color buttonFontColor =
         _businessCardColor.getButtonFontColor(cardDetail?.styleId ?? 'blue');
+    Color mainColor = _businessCardColor
+        .getMainColor(_cardDetailController.cardDetails.styleId ?? 'blue');
     return Row(
       children: [
         const SizedBox(
@@ -273,10 +276,10 @@ class BusinessCardCover extends StatelessWidget {
               child: Text.rich(TextSpan(children: [
             TextSpan(
               text: '地址：$addr',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
-                color: Color(0xff613A00),
+                color: mainColor,
               ),
             ),
             const WidgetSpan(
