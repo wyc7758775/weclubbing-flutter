@@ -127,8 +127,6 @@ class LivePlayController extends GetxController with CService {
     super.onClose();
   }
 
-  ///  销毁
-
   /// 初始化控制器
   Future<void> init() async {}
 
@@ -194,9 +192,9 @@ class LivePlayController extends GetxController with CService {
     type = await getEventTypes(
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
-    if (type.typeList.isNotEmpty) {
-      type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
-      type.typeList.add(EventTypesTypeList()
+    if ((type.typeList ?? []).isNotEmpty) {
+      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
         ..code = "0");
     }
@@ -270,8 +268,8 @@ class LivePlayController extends GetxController with CService {
       code = merchantList[selectMerchant].merchant?.code ?? "";
     }
     String typeCode = "";
-    if (type.typeList.length > selectType) {
-      typeCode = type.typeList[selectType].code ?? "";
+    if ((type.typeList ?? []).length > selectType) {
+      typeCode = type.typeList![selectType].code ?? "";
     }
     return await internalRewardEventPage(
       storeCode: code,
