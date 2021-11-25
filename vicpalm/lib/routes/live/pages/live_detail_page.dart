@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
@@ -41,40 +43,54 @@ class LiveDetailPage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // 背景
-          Container(),
           //APP Bar
           Container(
-            color: const Color.fromRGBO(50, 107, 204, 1),
             width: size.width,
             height: size.height * 208 / 812,
             alignment: Alignment.topLeft,
-            padding: const EdgeInsets.only(top: 40),
             child: Stack(
               children: [
                 Container(
+                  width: size.width,
+                  height: size.height * 208 / 812,
+                  color: DSColors.green,
                   child: DSImage.network(
                     livePlayController.merchantInfo.merchant?.headimg ?? "",
                     fit: BoxFit.fill,
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.only(left: 12),
-                      child: DSTouchable(
-                        onPress: () {
-                          Get.back<dynamic>();
-                        },
-                        child: Icon(Icons.arrow_back_ios,
-                            size: 20, color: DSColors.white),
+                //虚化层
+                Positioned.fill(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.06),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    Text("直播详情", style: context.t17.fw500.color_white(context)),
-                    const SizedBox(width: 12),
-                  ],
+                  ),
                 ),
+                Container(
+                    padding: const EdgeInsets.only(top: 40),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: DSTouchable(
+                            onPress: () {
+                              Get.back<dynamic>();
+                            },
+                            child: Icon(Icons.arrow_back_ios,
+                                size: 20, color: DSColors.white),
+                          ),
+                        ),
+                        Text("直播详情",
+                            style: context.t17.fw500.color_white(context)),
+                        const SizedBox(width: 12),
+                      ],
+                    )),
               ],
             ),
           ),
@@ -88,7 +104,7 @@ class LiveDetailPage extends StatelessWidget {
             top: 98,
             left: (size.width - 68) / 2,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(12.0),
+              borderRadius: BorderRadius.circular(8.0),
               child: Image.network(
                 livePlayController.merchantInfo.merchant?.headimg ?? "",
                 width: 68,
@@ -117,7 +133,7 @@ class LiveDetailPage extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(12.0)),
           color: Colors.white),
       height: 170,
-      width: size.width - 40,
+      width: size.width - 24,
       child: Column(
         children: [
           Row(
@@ -319,56 +335,33 @@ class LiveDetailPage extends StatelessWidget {
                                   "${livePlayController.chatroomInfo.affiliationsCount ?? "0"}人观看",
                                   style: context.t11.color_858c96(context)),
                             ),
-                            Container(
-                              height: 20,
-                              width: 56,
-                              alignment: Alignment.center,
-                              margin: const EdgeInsets.only(top: 7, right: 12),
-                              decoration: BoxDecoration(
-                                  color: DSColors.main_color_blue,
-                                  borderRadius: BorderRadius.circular(10.0),
-                                  border: Border.all(
-                                      color: DSColors.main_color_blue)),
-                              child: Text(
-                                "进入直播",
-                                style: context.t11.color_white(context),
+                            DSTouchable(
+                              onPress: () {
+                                // Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+                                //   "id": livePlayController.chatroomInfo.id??"",
+                                //   "userId": item.userId ?? "",
+                                //   "code": item.code ?? ""
+                                // });
+                              },
+                              child: Container(
+                                height: 20,
+                                width: 56,
+                                alignment: Alignment.center,
+                                margin:
+                                    const EdgeInsets.only(top: 7, right: 12),
+                                decoration: BoxDecoration(
+                                    color: DSColors.main_color_blue,
+                                    borderRadius: BorderRadius.circular(10.0),
+                                    border: Border.all(
+                                        color: DSColors.main_color_blue)),
+                                child: Text(
+                                  "进入直播",
+                                  style: context.t11.color_white(context),
+                                ),
                               ),
                             ),
                           ],
                         )
-
-                        // live == 0
-                        //     ? Text(time)
-                        //     : Row(
-                        //         children: [
-                        //           Text("直播中", style: context.t13.color_2e6dff(context)),
-                        //           const Icon(Icons.monochrome_photos),
-                        //         ],
-                        //       ),
-                        // const SizedBox(height: 4),
-                        // Row(
-                        //   children: [
-                        //     if (live == 1)
-                        //       Text("$count人观看", style: context.t11.color_858c96(context)),
-                        //     Expanded(child: Container()),
-                        //     Container(
-                        //       height: 20,
-                        //       width: 56,
-                        //       alignment: Alignment.center,
-                        //       margin: const EdgeInsets.only(bottom: 12, right: 12),
-                        //       decoration: BoxDecoration(
-                        //           color: DSColors.main_color_blue,
-                        //           borderRadius: BorderRadius.circular(10.0),
-                        //           border: Border.all(color: DSColors.main_color_blue)),
-                        //       child: Text(
-                        //         live == 1 ? "进入直播" : "查看录播",
-                        //         style: live == 1
-                        //             ? context.t11.color_white(context)
-                        //             : context.t11.color_2e6dff(context),
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
                       ],
                     ),
                   ),
@@ -409,61 +402,33 @@ class LiveDetailPage extends StatelessWidget {
                           "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
                           style: context.t12.color_black_50(context),
                         ),
-
-                        // if (item.isPlay == 1) item(item, context, size),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            Container(
-                              height: 20,
-                              width: 56,
-                              alignment: Alignment.center,
-                              margin: const EdgeInsets.only(top: 7, right: 12),
-                              decoration: BoxDecoration(
-                                  color: DSColors.white,
-                                  borderRadius: BorderRadius.circular(10.0),
-                                  border: Border.all(
-                                      color: DSColors.main_color_blue)),
-                              child: Text(
-                                "查看录播",
-                                style: context.t11.color_2e6dff(context),
+                            DSTouchable(
+                              onPress: () {
+                                Get.toNamed<dynamic>(LivePageKeys.playVoid,
+                                    parameters: {"url": item.videoUrl ?? ""});
+                              },
+                              child: Container(
+                                height: 20,
+                                width: 56,
+                                alignment: Alignment.center,
+                                margin:
+                                    const EdgeInsets.only(top: 7, right: 12),
+                                decoration: BoxDecoration(
+                                    color: DSColors.white,
+                                    borderRadius: BorderRadius.circular(10.0),
+                                    border: Border.all(
+                                        color: DSColors.main_color_blue)),
+                                child: Text(
+                                  "查看录播",
+                                  style: context.t11.color_2e6dff(context),
+                                ),
                               ),
                             ),
                           ],
                         )
-
-                        // live == 0
-                        //     ? Text(time)
-                        //     : Row(
-                        //         children: [
-                        //           Text("直播中", style: context.t13.color_2e6dff(context)),
-                        //           const Icon(Icons.monochrome_photos),
-                        //         ],
-                        //       ),
-                        // const SizedBox(height: 4),
-                        // Row(
-                        //   children: [
-                        //     if (live == 1)
-                        //       Text("$count人观看", style: context.t11.color_858c96(context)),
-                        //     Expanded(child: Container()),
-                        //     Container(
-                        //       height: 20,
-                        //       width: 56,
-                        //       alignment: Alignment.center,
-                        //       margin: const EdgeInsets.only(bottom: 12, right: 12),
-                        //       decoration: BoxDecoration(
-                        //           color: DSColors.main_color_blue,
-                        //           borderRadius: BorderRadius.circular(10.0),
-                        //           border: Border.all(color: DSColors.main_color_blue)),
-                        //       child: Text(
-                        //         live == 1 ? "进入直播" : "查看录播",
-                        //         style: live == 1
-                        //             ? context.t11.color_white(context)
-                        //             : context.t11.color_2e6dff(context),
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
                       ],
                     ),
                   ),
@@ -511,56 +476,29 @@ class LiveDetailPage extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Container(
-                        height: 20,
-                        width: 56,
-                        alignment: Alignment.center,
-                        margin: const EdgeInsets.only(top: 7, right: 12),
-                        decoration: BoxDecoration(
-                            color: DSColors.white,
-                            borderRadius: BorderRadius.circular(10.0),
-                            border:
-                                Border.all(color: DSColors.main_color_blue)),
-                        child: Text(
-                          "查看录播",
-                          style: context.t11.color_2e6dff(context),
+                      DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(LivePageKeys.playVoid,
+                              parameters: {"url": item.videoUrl ?? ""});
+                        },
+                        child: Container(
+                          height: 20,
+                          width: 56,
+                          alignment: Alignment.center,
+                          margin: const EdgeInsets.only(top: 7, right: 12),
+                          decoration: BoxDecoration(
+                              color: DSColors.white,
+                              borderRadius: BorderRadius.circular(10.0),
+                              border:
+                                  Border.all(color: DSColors.main_color_blue)),
+                          child: Text(
+                            "查看录播",
+                            style: context.t11.color_2e6dff(context),
+                          ),
                         ),
                       ),
                     ],
                   )
-
-                  // live == 0
-                  //     ? Text(time)
-                  //     : Row(
-                  //         children: [
-                  //           Text("直播中", style: context.t13.color_2e6dff(context)),
-                  //           const Icon(Icons.monochrome_photos),
-                  //         ],
-                  //       ),
-                  // const SizedBox(height: 4),
-                  // Row(
-                  //   children: [
-                  //     if (live == 1)
-                  //       Text("$count人观看", style: context.t11.color_858c96(context)),
-                  //     Expanded(child: Container()),
-                  //     Container(
-                  //       height: 20,
-                  //       width: 56,
-                  //       alignment: Alignment.center,
-                  //       margin: const EdgeInsets.only(bottom: 12, right: 12),
-                  //       decoration: BoxDecoration(
-                  //           color: DSColors.main_color_blue,
-                  //           borderRadius: BorderRadius.circular(10.0),
-                  //           border: Border.all(color: DSColors.main_color_blue)),
-                  //       child: Text(
-                  //         live == 1 ? "进入直播" : "查看录播",
-                  //         style: live == 1
-                  //             ? context.t11.color_white(context)
-                  //             : context.t11.color_2e6dff(context),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                 ],
               ),
             ),

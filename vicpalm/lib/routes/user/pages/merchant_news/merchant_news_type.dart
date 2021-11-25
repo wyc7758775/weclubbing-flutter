@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/merchant_news_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/merchant_news_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -33,7 +34,7 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   final isEdit = false.obs;
   final text = "".obs;
   final _controller = Get.put(MerchantNewsController());
-
+  final _userController = Get.find<UserController>();
   @override
   void initState() {
     super.initState();
@@ -41,7 +42,8 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
   }
 
   void getList() async {
-    final result = await _controller.getTypeList();
+    final result = await _controller.getTypeList(
+        code: _userController.merchantInfo.code ?? "");
     dataList.clear();
     defaultList.clear();
     for (final list in result) {

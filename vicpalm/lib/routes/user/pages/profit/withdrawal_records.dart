@@ -101,7 +101,7 @@ class WithdrawalRecords extends GetView<ProfitController> {
                     image: item.bankName ?? "",
                     title: item.bank ?? "",
                     money: Util.getPriceInFen2yuan(
-                      item.realAmount.toString(),
+                      item.totalAmount.toString(),
                     ),
                     statusName: item.statusName ?? "",
                   ),

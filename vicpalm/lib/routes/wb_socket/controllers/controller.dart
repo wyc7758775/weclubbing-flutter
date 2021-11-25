@@ -101,12 +101,12 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 
   /// 初始化
   Future<void> init() async {
-    _signInListener();
-    _signController.signInNotifier.addListener(_signInListener);
+    // _start();
+    _signController.signInNotifier.addListener(_start);
   }
 
-  /// 登录监听
-  void _signInListener() {
+  /// 启动、登录监听
+  void _start() {
     final _isSignIn = _signController.signInNotifier.value;
     if (_isSignIn) {
       _shouldReconnectSocket = true;

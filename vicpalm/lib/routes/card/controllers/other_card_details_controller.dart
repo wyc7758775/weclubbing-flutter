@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
@@ -180,7 +181,7 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
-  ///
+  /// 获取商品列表数据
   Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
       getProduct(int index) async {
     List<GetCardMallGoodsListResponseDataList>? result;
@@ -192,6 +193,25 @@ class OtherCardDetailsController extends GetxController
     }
 
     return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
+        data: result, noMore: result == null || result.isEmpty);
+  }
+
+  ///
+  late List<CompanyNewsList> newsList;
+
+  /// 获取动态列表数据
+  Future<DSListRequestNetworkResult<CompanyNewsList>> getNewsListApi(
+      int index) async {
+    List<CompanyNewsList>? result;
+    try {
+      result = await getNewsList(
+          index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
+      newsList.addAll(result ?? <CompanyNewsList>[]);
+    } catch (error) {
+      Logger().debug('getProduct', error: error);
+    }
+
+    return DSListRequestNetworkResult<CompanyNewsList>(
         data: result, noMore: result == null || result.isEmpty);
   }
 
@@ -232,10 +252,9 @@ class OtherCardDetailsController extends GetxController
   Future<void> getMenuSortApi() async {
     try {
       final _resultProductName = await getMenuSort(
-          merchantCode: _cardDetails.value.merchantCode ?? '',
-          type: 'clerkNewsName',
-          code: 'clerk.news.name');
-      _menuSort(_resultProductName?.value ?? '0');
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+      );
+      _menuSort(_resultProductName?.first.value ?? '0');
     } catch (error) {
       Logger().debug('getMenuSortApi', error: error);
     }

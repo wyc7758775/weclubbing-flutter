@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 
 /// 数据层服务
 mixin SettleInService {
@@ -46,7 +47,7 @@ mixin SettleInService {
     String merchantType,
     String promoterCode,
     String ticketCode,
-    List<FeePayInfoServices> services,
+    List<FeePayServicesEntity> services,
   ) async {
     final Map<String, dynamic> params = <String, dynamic>{};
     params["merchantType"] = merchantType;

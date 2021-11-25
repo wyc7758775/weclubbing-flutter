@@ -576,9 +576,10 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                                 "${item.type == "type_pay" ? "-" : ""}￥${item.amountYuan}",
                                 style: TextStyle(
                                     fontSize: 14,
-                                    color: item.status == 2 || item.status == 4
-                                        ? DSColors.black3
-                                        : DSColors.color_FF3B30),
+                                    color: item.type == "type_income" ||
+                                            item.type == "type_refund"
+                                        ? DSColors.color_FF3B30
+                                        : DSColors.black3),
                               )
                             ],
                           ),

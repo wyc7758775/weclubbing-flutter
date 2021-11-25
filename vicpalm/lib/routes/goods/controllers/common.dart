@@ -162,9 +162,9 @@ class Commons {
       _time = "前天${_timeService.format(format: "HH:mm")}";
     } else if (difference.inDays > 2) {
       if (_timeNow.year != _timeService.year) {
-        _time = _timeService.format(format: "YYYY年MM月DD日HH:mm");
+        _time = _timeService.format(format: "YYYY年MM月dd日HH:mm");
       } else {
-        _time = _timeService.format(format: "MM月DD日HH:mm");
+        _time = _timeService.format(format: "MM月dd日HH:mm");
       }
     }
     return _time;

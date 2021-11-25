@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -18,6 +19,7 @@ class VideoGoodsView extends StatelessWidget {
     this.typeCodeName,
     this.videoUrl,
     this.goodsLine = 2,
+    this.goodsProductType,
   }) : super(key: key);
 
   /// 商品名称
@@ -46,6 +48,9 @@ class VideoGoodsView extends StatelessWidget {
 
   /// 活动标签
   final String? typeCode;
+
+  /// 打折？我不知道是啥，村哥的组件用的
+  final String? goodsProductType;
 
   /// 活动标签名字
   final String? typeCodeName;
@@ -125,8 +130,13 @@ class VideoGoodsView extends StatelessWidget {
                   margin: const EdgeInsets.only(top: 4, bottom: 9),
                   child: Row(
                     children: [
-                      getLogistics(),
-                      getActivity(),
+                      TagTypeGoods(
+                        goodsPay: typeCode,
+                        addressType: logistics,
+                        typeCode: goodsProductType,
+                      ),
+                      // getLogistics(),
+                      // getActivity(),
                     ],
                   ),
                 ),
