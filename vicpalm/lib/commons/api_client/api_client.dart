@@ -205,7 +205,10 @@ class ApiClient extends DioForNative {
         onSuccess?.call();
       } else {
         onError?.call();
-        _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
+        _showErrorToast(
+          text: _result.message ?? 'response_error'.tr,
+          showErrorToast: showErrorToast,
+        );
       }
       return _result;
     } catch (err) {
@@ -213,7 +216,10 @@ class ApiClient extends DioForNative {
       _hideLoading();
       onError?.call();
       final _result = _responseDioErrorHandler<T>(err);
-      _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
+      _showErrorToast(
+        text: _result.message ?? 'response_error'.tr,
+        showErrorToast: showErrorToast,
+      );
       return _result;
     }
   }
