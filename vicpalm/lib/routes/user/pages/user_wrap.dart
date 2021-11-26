@@ -90,25 +90,24 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 工作台和用户信息界面的切换 头部主要区域
   Widget _buildHeader(BuildContext context) {
-    final Map<int, Widget> headerMap = {
-      0: Column(
+    return Obx(() {
+      final _mode = Get.find<UserController>().isMerchantMode;
+      return Column(
         children: [
           _buildUserInfo(context),
-          _buildMyStore(context),
+          if (_mode)
+            _buildMyStore(context)
+          else ...[
+            _buildFourRoutesInUser(),
+            _buildMyOrder(context),
+          ]
         ],
-      ),
-      1: Column(
-        children: [
-          _buildUserInfo(context),
-          _buildFourRoutesInUser(),
-          _buildMyOrder(context),
-        ],
-      )
-    };
+      );
+    });
 
-    return Obx(() =>
-        headerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
-        const SizedBox.shrink());
+    // return Obx(() =>
+    //     headerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
+    //     const SizedBox.shrink());
   }
 
   /// 工作台和用户信息界面的切换 下面的主要区域

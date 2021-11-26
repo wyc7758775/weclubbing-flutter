@@ -36,59 +36,71 @@ class LivePushBeautyWidget extends GetView<LivePushController> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(10),
-      color: const Color.fromRGBO(0, 0, 0, 0.8),
-      width: MediaQuery.of(context).size.width,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          renderBeautySliderByType(LivePushBeautyLevelType.beautyLevel),
-          const SizedBox(height: 12),
-          renderBeautySliderByType(LivePushBeautyLevelType.whiteningLevel),
-          const SizedBox(height: 12),
-          renderBeautySliderByType(LivePushBeautyLevelType.ruddyLevel),
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Obx(
-                  () => renderButtonByType(
-                    context,
-                    type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_SMOOTH,
-                    text: '光滑',
-                    isActive: controller.beautyStyle.value ==
-                        TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_SMOOTH,
-                  ),
+      color: context.color_black_80,
+      child: SafeArea(
+        left: false,
+        top: false,
+        right: false,
+        bottom: true,
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              renderBeautySliderByType(
+                  context, LivePushBeautyLevelType.beautyLevel),
+              const SizedBox(height: 12),
+              renderBeautySliderByType(
+                  context, LivePushBeautyLevelType.whiteningLevel),
+              const SizedBox(height: 12),
+              renderBeautySliderByType(
+                  context, LivePushBeautyLevelType.ruddyLevel),
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Obx(
+                      () => renderButtonByType(
+                        context,
+                        type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_SMOOTH,
+                        text: '光滑',
+                        isActive: controller.beautyStyle.value ==
+                            TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_SMOOTH,
+                      ),
+                    ),
+                    Obx(
+                      () => renderButtonByType(
+                        context,
+                        type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_NATURE,
+                        text: '自然',
+                        isActive: controller.beautyStyle.value ==
+                            TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_NATURE,
+                      ),
+                    ),
+                    Obx(
+                      () => renderButtonByType(
+                        context,
+                        type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_HAZY,
+                        text: '朦胧',
+                        isActive: controller.beautyStyle.value ==
+                            TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_HAZY,
+                      ),
+                    ),
+                  ],
                 ),
-                Obx(
-                  () => renderButtonByType(
-                    context,
-                    type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_NATURE,
-                    text: '自然',
-                    isActive: controller.beautyStyle.value ==
-                        TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_NATURE,
-                  ),
-                ),
-                Obx(
-                  () => renderButtonByType(
-                    context,
-                    type: TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_HAZY,
-                    text: '朦胧',
-                    isActive: controller.beautyStyle.value ==
-                        TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_HAZY,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
   /// 渲染美颜滑条
-  Widget renderBeautySliderByType(LivePushBeautyLevelType type) {
+  Widget renderBeautySliderByType(
+      BuildContext context, LivePushBeautyLevelType type) {
     return Obx(() {
       late int _value;
       switch (type) {
@@ -114,10 +126,10 @@ class LivePushBeautyWidget extends GetView<LivePushController> {
               onChanged: (v) => _changeBeauty(v, type),
             ),
           ),
+          SizedBox(width: context.wbSize.s10),
           Text(
             _value.toString(),
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white),
+            style: context.t14.color_white(context),
           ),
         ],
       );

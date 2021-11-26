@@ -183,7 +183,7 @@ class BusinessCardCover extends StatelessWidget {
         children: [
           Text(cardDetail?.name ?? '数据异常',
               style: TextStyle(
-                  fontSize: 20, fontWeight: FontWeight.w700, color: mainColor)),
+                  fontSize: 20, fontWeight: FontWeight.w500, color: mainColor)),
           Obx(
             () => Text(
               '电话：${_businessCardController.cardPhone}',
@@ -220,7 +220,7 @@ class BusinessCardCover extends StatelessWidget {
                 cardDetail?.position ?? '数据异常',
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                   color: mainColor,
                 ),
               ),
@@ -235,7 +235,7 @@ class BusinessCardCover extends StatelessWidget {
                 '公司：${cardDetail?.company ?? '数据异常'}',
                 style: TextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                   color: mainColor,
                 ),
               ),
@@ -272,42 +272,47 @@ class BusinessCardCover extends StatelessWidget {
         ),
         SizedBox(
           width: 260,
-          child: Expanded(
-              child: Text.rich(TextSpan(children: [
-            TextSpan(
-              text: '地址：$addr',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: mainColor,
-              ),
-            ),
-            const WidgetSpan(
-                child: SizedBox(
-              width: 8,
-            )),
-            WidgetSpan(
-              child: DSTouchable(
-                  onPress: () => _businessCardController.navMap(cardDetail),
-                  child: Container(
-                    width: 36,
-                    height: 18,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        color: buttonBgColor,
-                        border: Border.all(
-                            color: buttonFontColor,
-                            width: 1,
-                            style: BorderStyle.solid)),
-                    child: Center(
-                      child: Text(
-                        '导航',
-                        style: TextStyle(fontSize: 10, color: buttonFontColor),
-                      ),
-                    ),
-                  )),
-            )
-          ]))),
+          child: Row(
+            children: [
+              Expanded(
+                  child: Text.rich(TextSpan(children: [
+                TextSpan(
+                  text: '地址：$addr',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: mainColor,
+                  ),
+                ),
+                const WidgetSpan(
+                    child: SizedBox(
+                  width: 8,
+                )),
+                WidgetSpan(
+                  child: DSTouchable(
+                      onPress: () => _businessCardController.navMap(cardDetail),
+                      child: Container(
+                        width: 36,
+                        height: 18,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: buttonBgColor,
+                            border: Border.all(
+                                color: buttonFontColor,
+                                width: 1,
+                                style: BorderStyle.solid)),
+                        child: Center(
+                          child: Text(
+                            '导航',
+                            style:
+                                TextStyle(fontSize: 10, color: buttonFontColor),
+                          ),
+                        ),
+                      )),
+                )
+              ]))),
+            ],
+          ),
         )
       ],
     );

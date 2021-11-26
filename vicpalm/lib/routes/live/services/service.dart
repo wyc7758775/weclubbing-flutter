@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
@@ -245,6 +246,39 @@ mixin LiveService {
             'index': index,
             'limit': limit,
             'chatroomId': chatroomId,
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingPrecast,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取直播间账户信息列表
+  ///
+  /// 参数：
+  /// * [index] 类型: [int], 分页
+  /// * [limit] 类型: [int], 分页
+  /// * [mode] 类型: [String], 必填 模式 order/merchant
+  /// * [pendingStatus] 类型: [bool], 必填 待入账
+  ///
+  Future<LivePushAccountManageEntity?> getAccountManage(int index, int limit,
+      {String mode = 'order', bool pendingStatus = true}) async {
+    try {
+      final _result = await ApiClient().getResult<LivePushAccountManageEntity>(
+          path: LiveApiKeys.getLiveUserSettlements,
+          query: <String, dynamic>{
+            'index': index,
+            'limit': limit,
+            'mode': mode,
+            'pendingStatus': pendingStatus
           });
       if (_result.isDataValid) {
         return _result.data!;

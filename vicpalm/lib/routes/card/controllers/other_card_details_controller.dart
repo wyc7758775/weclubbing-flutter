@@ -110,6 +110,17 @@ class OtherCardDetailsController extends GetxController
     _productName(value);
   }
 
+  /// 菜单栏是在正在加载中
+  final _isLoadingInMenu = true.obs;
+
+  ///
+  bool get isLoadingInMenu => _isLoadingInMenu.value;
+
+  ///
+  set isLoadingInMenu(bool value) {
+    _isLoadingInMenu(value);
+  }
+
   /// 动态列表菜单名称
   final _newName = '动态列表'.obs;
 
@@ -159,8 +170,6 @@ class OtherCardDetailsController extends GetxController
   /// 初始化接口数据
   void initService() {
     getStatusInCheckFollow();
-    getMenuSortApi();
-    getMenuNames();
   }
 
   /// 获取当前收藏的状态
@@ -197,7 +206,15 @@ class OtherCardDetailsController extends GetxController
   }
 
   ///
-  late List<CompanyNewsList> newsList;
+  final _newsList = <CompanyNewsList>[].obs;
+
+  ///
+  List<CompanyNewsList> get newsList => _newsList;
+
+  ///
+  set newsList(List<CompanyNewsList> value) {
+    _newsList(value);
+  }
 
   /// 获取动态列表数据
   Future<DSListRequestNetworkResult<CompanyNewsList>> getNewsListApi(
@@ -206,7 +223,8 @@ class OtherCardDetailsController extends GetxController
     try {
       result = await getNewsList(
           index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
-      newsList.addAll(result ?? <CompanyNewsList>[]);
+      // newsList.addAll(result ?? <CompanyNewsList>[]);
+      _newsList.addAll(result ?? <CompanyNewsList>[]);
     } catch (error) {
       Logger().debug('getProduct', error: error);
     }
@@ -228,9 +246,13 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
-  /// 获取菜单自定义名称
+  /// 获取菜单名片顺序
   Future<void> getMenuNames() async {
     try {
+      final _resultSort = await getMenuSort(
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+      );
+      _menuSort(_resultSort?.first.value ?? '0');
       final _resultProductName = await getMenuName(
           merchantCode: _cardDetails.value.merchantCode ?? '',
           type: 'clerkProductName',
@@ -245,6 +267,8 @@ class OtherCardDetailsController extends GetxController
       _newName(_resultNewsName?.value ?? '动态列表');
     } catch (error) {
       Logger().debug('getMenuName', error: error);
+    } finally {
+      _isLoadingInMenu(false);
     }
   }
 

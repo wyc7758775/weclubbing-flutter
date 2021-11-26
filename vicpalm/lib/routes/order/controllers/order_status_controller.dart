@@ -141,6 +141,16 @@ class OrderItemController extends GetxController {
     return hasValue;
   }
 
+  /// 1.2 是否是已经发货的状态
+  bool isTakeGoodStatus(int? status, bool? trackingNumberExist) {
+    bool isTake = false;
+    if (status == 2 && trackingNumberExist == true) {
+      isTake = true;
+    }
+
+    return isTake;
+  }
+
   /**
    * 一、获取订单状态描述
    */

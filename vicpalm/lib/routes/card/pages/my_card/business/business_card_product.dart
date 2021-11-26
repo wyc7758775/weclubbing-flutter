@@ -30,17 +30,11 @@ class _BusinessCardProductState extends State<BusinessCardProduct>
   }
 
   ///
-  Future<DSListRequestNetworkResult<int>> test(int index) async {
-    return DSListRequestNetworkResult<int>(data: [1, 2, 3, 4, 5], noMore: true);
-  }
-
-  ///
   Widget _buildBody(BuildContext context) {
     return DSList<GetCardMallGoodsListResponseDataList>.sliver(
       listType: DSListType.waterfallFlowView,
       primary: true,
       refreshable: false,
-      // header: _header(),
       padding: EdgeInsets.symmetric(
         horizontal: Get.context!.wbSize.s12,
         vertical: Get.context!.wbSize.s12,
@@ -63,7 +57,7 @@ class _BusinessCardProductState extends State<BusinessCardProduct>
   }
 
   Widget _header() {
-    return Container(height: 300, color: Colors.red);
+    return Container(height: 60, color: Colors.red);
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

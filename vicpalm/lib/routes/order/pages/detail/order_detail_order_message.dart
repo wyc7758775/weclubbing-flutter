@@ -10,6 +10,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 订单信息
 class OrderDetailOrderMessage extends StatelessWidget {
@@ -110,6 +111,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
                     DSText(
                       data: DateTime.fromMillisecondsSinceEpoch(
                               orderDetailEntity.createdTime!)
+                          .format(format: "yyyy-MM-dd HH:mm")
                           .toString(),
                       style: TextStyle(fontSize: 12, color: DSColors.black9),
                     ),

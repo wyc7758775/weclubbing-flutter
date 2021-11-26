@@ -31,6 +31,9 @@ class OrderDetailExpress extends StatelessWidget {
     if (!isShowExpress()) {
       return const SizedBox();
     }
+    if (_orderController.orerLogisticsEntity.xList.isEmpty) {
+      return const SizedBox();
+    }
 
     String detail = '暂无物流信息';
     bool isNavLogistics = false;

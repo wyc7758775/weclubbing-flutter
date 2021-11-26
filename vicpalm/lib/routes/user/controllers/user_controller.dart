@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
@@ -30,7 +31,7 @@ class UserController extends GetxController with UserService, UserTabService {
   @override
   void onInit() {
     super.onInit();
-    if (_signController.isSignIn && userInfo.id != null) {
+    if (_signController.isSignIn && userId != null) {
       if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
         _currentMercChantInfo(userInfo.merchants!.first);
       }
@@ -38,7 +39,7 @@ class UserController extends GetxController with UserService, UserTabService {
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
-      getUserInfoService();
+      getUserInfo();
       getMerchantInfo();
       getUserStatistics();
       getMainStoreRadarData();
@@ -46,6 +47,62 @@ class UserController extends GetxController with UserService, UserTabService {
       return;
     }
     isMerchantMode = false;
+  }
+
+  /// 登录用户详情
+  UserInfoResponseData get userInfo => _userInfo.value;
+  final _userInfo = (const ApiClientResult<UserInfoResponseData>()
+              .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
+          UserInfoResponseData())
+      .obs;
+
+  /// 用户 id
+  String? get userId {
+    final _id = userInfo.id ?? _signController.userId;
+    return _id != null && _id.isNotEmpty ? _id : null;
+  }
+
+  /// 获取用户详情
+  Future<UserInfoResponseData?> getUserInfo() async {
+    if (userId != null) {
+      final _result = await getUserInfoByIdService(userId: userId!);
+      if (_result != null) {
+        _userInfo(_result.data);
+        _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
+        return _result.data;
+      }
+    }
+  }
+
+  /// 删除缓存登录用户信息
+  void deleteCachedUserInfo() {
+    _userInfo(UserInfoResponseData());
+    UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
+  }
+
+  /// 登录用户企业详情
+  MerchantInfoResponseData get merchantInfo => _merchantInfo.value;
+  final _merchantInfo = (const ApiClientResult<MerchantInfoResponseData>()
+              .dataFromCache(cacheKey: UserCacheKeys.merchantInfoCacheKey) ??
+          MerchantInfoResponseData())
+      .obs;
+
+  /// 获取用户详情
+  Future<MerchantInfoResponseData?> getMerchantInfo() async {
+    if (userId != null) {
+      final _result = await getMerchantInfoService();
+      if (_result != null) {
+        _merchantInfo(_result.data);
+        _result.toCache(cacheKey: UserCacheKeys.merchantInfoCacheKey);
+        return _result.data;
+      }
+    }
+  }
+
+  /// 删除缓存登录用户信息
+  void deleteCachedMerchantInfo() {
+    _merchantInfo(MerchantInfoResponseData());
+    UserCacheKeys.merchantInfoCacheKey.cacheKeyRemoveCache;
   }
 
   /// 是否免支付
@@ -165,12 +222,12 @@ class UserController extends GetxController with UserService, UserTabService {
 
   /// 下拉刷新
   Future onRefresh() async {
-    if (_signController.isSignIn && userInfo.id != null) {
+    if (userId != null) {
       _currentMercChantInfo(userInfo.merchants?[0]);
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserStatistics();
-      getUserInfoService();
+      getUserInfoByIdService(userId: userId!);
       getMerchantInfo();
     }
     return true;
@@ -307,7 +364,7 @@ class UserController extends GetxController with UserService, UserTabService {
           _currentMercChantInfo.value.code ?? userInfo.merchantCode.toString();
       if (_currentMercChantInfo.value.role == 'clerk_manager' ||
           _currentMercChantInfo.value.role == 'clerk_normal') {
-        userId = userInfo.id;
+        userId = userId;
       }
       final _result = await getOverviewByMerchantCode(
           userId: userId, merchantCode: merchantCode);
@@ -349,7 +406,7 @@ class UserController extends GetxController with UserService, UserTabService {
   Future<void> getManagementSasByMerchantCodeInUser() async {
     final _result = await getManagementSasByMerchantCode(
         merchantCode: userInfo.merchantCode.toString(),
-        userId: userInfo.id.toString());
+        userId: userId.toString());
     _managementSasData(_result);
   }
 
@@ -361,9 +418,6 @@ class UserController extends GetxController with UserService, UserTabService {
       });
     });
   }
-
-  /// 用户 id
-  String? get userId => userInfo.id;
 
   /// 用户信息统计实体
   final _userStatisticsEntity = (const ApiClientResult<UserStatisticsEntity>()
@@ -401,9 +455,9 @@ class UserController extends GetxController with UserService, UserTabService {
 
   /// 获取个人企业功能
   Future<void> getUserMerchantFunction() async {
-    if (_signController.isSignIn && userInfo.id != null) {
+    if (_signController.isSignIn && userId != null) {
       final _result = await getUserMerchantFunctionReq(
-          userId: userInfo.id!, merchantCode: currentMerchantInfo.code);
+          userId: userId!, merchantCode: currentMerchantInfo.code);
       if (_result != null) {
         userMerchantFunctionEntity = _result;
       }

@@ -1,9 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -11,7 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import '../other_card_details_controller.dart';
 
 /// 控制器
-class BusinessCardController extends GetxController {
+class BusinessCardController extends GetxController with BusinessCardService {
   /// 初始化
   BusinessCardController();
 
@@ -20,6 +23,9 @@ class BusinessCardController extends GetxController {
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
+
+  /// 动态列表控制器
+  final newDSListController = DSListController<CompanyNewsList>();
 
   ///
   final _cardPhone = ''.obs;
@@ -228,6 +234,42 @@ class BusinessCardController extends GetxController {
     if (!isLookEachOther()) {
       DSToast.show(text: '该企业设置了不可分享');
       return;
+    }
+  }
+
+  /// 置顶
+  void handleTopNewsInClerk(String? id) async {
+    assert(id != null || id != '');
+    try {
+      final _result = await topNewsInClerk(id: id!);
+      if (_result != null && _result) {
+        DSToast.show(text: '置顶成功');
+        _cardDetailController.newsList.clear();
+        newDSListController.silentRefresh();
+      }
+    } catch (error) {
+      Logger().debug(
+        'handleTopNewsInClerk',
+        error: error,
+      );
+    }
+  }
+
+  /// 隐藏
+  void handleNoShowNewsInClerk(String? id) async {
+    assert(id != null || id != '');
+    try {
+      final _result = await isShowNewsInClerk(id: id!);
+      if (_result != null && _result) {
+        DSToast.show(text: '已经取消了该内容的展示');
+        _cardDetailController.newsList.clear();
+        newDSListController.silentRefresh();
+      }
+    } catch (error) {
+      Logger().debug(
+        'handleTopNewsInClerk',
+        error: error,
+      );
     }
   }
 }
