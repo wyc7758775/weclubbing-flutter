@@ -124,6 +124,9 @@ class SettleInController extends GetxController with SettleInService {
   ///头像
   final headImg = "".obs;
 
+  ///缴费方式
+  final selectPayType = "stepOnlineOnce".obs;
+
   ///  初始化
   @override
   void onInit() {
@@ -147,20 +150,20 @@ class SettleInController extends GetxController with SettleInService {
     if (item != null) {
       _chooseItem(item);
       final defaultSelect = item.defaultSelect;
+
+      ///初始化请求一次资费
+      final array = <FeePayServicesEntity>[];
       if (defaultSelect != null) {
         servicesSelected.clear();
         servicesSelected.add(defaultSelect);
-
-        ///初始化请求一次资费
-        final array = <FeePayServicesEntity>[];
         final entity = FeePayServicesEntity();
         entity.ticketCode = defaultSelect.ticketCode;
         entity.code = defaultSelect.code;
         array.add(entity);
-
-        ///请求资费
-        getFeeInfo(promoterCode.value, ticketCode.value, array);
       }
+
+      ///请求资费
+      getFeeInfo(promoterCode.value, ticketCode.value, array);
     }
   }
 
@@ -173,6 +176,28 @@ class SettleInController extends GetxController with SettleInService {
     final service = services ?? <FeePayServicesEntity>[];
     final result = getFeePayInfo(merchantType, pCode, tCode, service);
     _feedPayInfo(await result);
+    setService(feedPayInfo.services);
+  }
+
+  ///
+  void setService(List<FeePayInfoServices>? services) {
+    ///赋值servicesSelected
+    final sers = services;
+    final ndefault = <FeeItemDefaultSelect>[];
+    if (sers != null) {
+      for (var i = 0; i < servicesSelected.length; i++) {
+        for (var j = 0; j < sers!.length; j++) {
+          if (servicesSelected[i].code == sers[j].code) {
+            ndefault.add(servicesSelected[i]);
+            sers[i].choose = true;
+          }
+        }
+      }
+    }
+    servicesSelected(ndefault);
+
+    ///把选中的赋值
+    feedPayInfo.services = sers;
   }
 
   ///标题

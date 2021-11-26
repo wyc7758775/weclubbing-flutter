@@ -28,6 +28,7 @@ class CheckRightLeftBg extends StatelessWidget {
     this.rightStyle,
     this.leftStyle,
     this.check,
+    this.checkCallback,
     this.arrowRight = false,
   }) : super(key: key);
 
@@ -60,6 +61,9 @@ class CheckRightLeftBg extends StatelessWidget {
 
   ///
   final bool? check;
+
+  ///
+  final Function? checkCallback;
 
   ///
   final bool? arrowRight;
@@ -105,6 +109,9 @@ class CheckRightLeftBg extends StatelessWidget {
                       value: check ?? false,
                       onChanged: (val) {
                         ///赋值
+                        if (checkCallback != null) {
+                          checkCallback!(val);
+                        }
                       },
                     ),
                   ),
