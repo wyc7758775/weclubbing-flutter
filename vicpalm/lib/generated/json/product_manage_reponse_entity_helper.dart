@@ -235,7 +235,7 @@ productManageReponseListFromJson(ProductManageReponseList data, Map<String, dyna
 		data.agented = json['agented'];
 	}
 	if (json['currentAuditProductSub'] != null) {
-		data.currentAuditProductSub = json['currentAuditProductSub'];
+		data.currentAuditProductSub = ProductManageAuditEventSub().fromJson(json['currentAuditProductSub']);
 	}
 	if (json['logistictempCode'] != null) {
 		data.logistictempCode = json['logistictempCode'].toString();
@@ -367,7 +367,7 @@ Map<String, dynamic> productManageReponseListToJson(ProductManageReponseList ent
 	data['agentNum'] = entity.agentNum;
 	data['onshelfNum'] = entity.onshelfNum;
 	data['agented'] = entity.agented;
-	data['currentAuditProductSub'] = entity.currentAuditProductSub;
+	data['currentAuditProductSub'] = entity.currentAuditProductSub?.toJson();
 	data['logistictempCode'] = entity.logistictempCode;
 	data['orderLogisticsTemple'] = entity.orderLogisticsTemple?.toJson();
 	data['agentUnreaded'] = entity.agentUnreaded;
@@ -1171,5 +1171,32 @@ Map<String, dynamic> productManageReponseListFileJsonObjToJson(ProductManageRepo
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['illustration'] = entity.illustration;
 	data['longPicture'] = entity.longPicture;
+	return data;
+}
+
+productManageAuditEventSubFromJson(ProductManageAuditEventSub data, Map<String, dynamic> json) {
+	if (json['resultName'] != null) {
+		data.resultName = json['resultName'].toString();
+	}
+	if (json['reasonName'] != null) {
+		data.reasonName = json['reasonName'].toString();
+	}
+	if (json['suggestion'] != null) {
+		data.suggestion = json['suggestion'].toString();
+	}
+	if (json['status'] != null) {
+		data.status = json['status'] is String
+				? int.tryParse(json['status'])
+				: json['status'].toInt();
+	}
+	return data;
+}
+
+Map<String, dynamic> productManageAuditEventSubToJson(ProductManageAuditEventSub entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['resultName'] = entity.resultName;
+	data['reasonName'] = entity.reasonName;
+	data['suggestion'] = entity.suggestion;
+	data['status'] = entity.status;
 	return data;
 }

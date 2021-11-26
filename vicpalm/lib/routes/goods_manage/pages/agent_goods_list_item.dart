@@ -1,13 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_goods_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_options.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -17,25 +14,31 @@ import 'goods_manage_list_item.dart';
 
 /// 代理商品列表item
 class AgentGoodsListItem extends StatelessWidget {
-  /// 商品管理控制器
-  final _goodsManageItemController = Get.find<GoodsManageItemController>();
-
-  /// 数据
+  /// 接口数据
   final AgentManageReponseEntityList item;
+
+  /// 显示数据
+  final itemData = AgentGoodsItem();
 
   ///
   AgentGoodsListItem({
     Key? key,
     required this.item,
-  }) : super(key: key);
+  }) : super(key: key){
+    itemData.initData(item);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildMerchantInfo(context),
         _buildGoodsType(context),
         _buildEventInfo(context),
+        _buildOffShelfContext(context),
+        _buildLine(context),
+        _buildOptions(context),
       ],
     );
   }
@@ -44,7 +47,7 @@ class AgentGoodsListItem extends StatelessWidget {
   Widget _buildMerchantInfo(BuildContext context) {
     return DSTouchable(
       onPress: () {
-        _goodsManageItemController.routerMerchantDetail();
+
       },
       child: Container(
         margin: EdgeInsets.only(top: context.wbSize.s10),
@@ -52,16 +55,16 @@ class AgentGoodsListItem extends StatelessWidget {
         child: Row(
           children: [
             ProfileImage(
-              src: _goodsManageItemController.merchantHeadImg,
+              src: itemData.merchantHeadImg,
               width: 18,
               height: 18,
             ),
             SizedBox(width: context.wbSize.s10),
             Text(
-              _goodsManageItemController.merchantName,
+              itemData.merchantName,
               style: context.t12.color_27292b(context),
             ),
-            const Icon(Icons.arrow_forward_ios, size: 12, color: Color(0xff858C96))
+            const Icon(Icons.arrow_forward_ios, size: 10, color: Color(0xff858C96))
           ],
         ),
       ),
@@ -104,15 +107,16 @@ class AgentGoodsListItem extends StatelessWidget {
         if (imgString.isNotEmpty)
           DSImage.asset(
             imgString,
-            width: 15,
-            height: 15,
+            width: context.wbSize.s15,
+            height: context.wbSize.s15,
           ),
         SizedBox(width: context.wbSize.s4),
         Text(
-          _goodsManageItemController.goodsTypeText,
+          itemData.goodsTypeText,
           style:
-          TextStyle(color: _goodsManageItemController.goodsTypeFontColor),
+          TextStyle(color: itemData.goodsTypeFontColor),
         ),
+        Expanded(child: Container()),
         if (item.product!.orderLogisticsTemple != null && item.product!.orderLogisticsTemple!.name != null && item.product!.orderLogisticsTemple!.name!.isNotEmpty)
           Text(
             "运费模板：${item.product!.orderLogisticsTemple!.name}",
@@ -133,14 +137,73 @@ class AgentGoodsListItem extends StatelessWidget {
   /// 3. 商品信息主体信息
   Widget _buildEventInfo(BuildContext context) {
     return Container(
+      margin: EdgeInsets.only(top: context.wbSize.s8),
       padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
       child: GoodsInfoWidget(
-          goodsHeadImg: _goodsManageItemController.goodsHeadImg,
-          goodsTitle: _goodsManageItemController.goodsTitle,
-          goodsPrice: _goodsManageItemController.goodsPrice,
-          endTime: _goodsManageItemController.endTimeText,
+          goodsHeadImg: itemData.goodsHeadImg,
+          goodsTitle: itemData.goodsTitle,
+          goodsPrice: itemData.goodsPrice,
+          strStatus: itemData.strStatus,
           typeCode: item.product?.typeCode,
           goodsType: GoodsItemType.agent),
     );
+  }
+
+  /// 4. 当前商品状态说明：客服审核状态 - 客服下架原因说明
+  Widget _buildOffShelfContext(BuildContext context) {
+    List<Widget> childrenWidget = [];
+    if (item.status == 4 && item.currentAuditEventSub != null) {
+      childrenWidget.add(
+        Container(
+          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          child: Text(
+            "下架原因：${item.currentAuditEventSub!.reasonName}",
+            style: context.t11.color_red(context),
+          ),
+        ),
+      );
+    }
+
+    if (item.status == 2 && item.memo != null && item.memo!.isNotEmpty) {
+      childrenWidget.add(
+        Container(
+          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          child: Text(
+            item.memo!,
+            style: context.t11.color_red(context),
+          ),
+        ),
+      );
+    }
+
+    if (item.status == 5) {
+      childrenWidget.add(
+        Container(
+          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          child: Text(
+            "待客服审核",
+            style: context.t11.color_red(context),
+          ),
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: childrenWidget,
+    );
+  }
+
+  /// 5. 分割线
+  Widget _buildLine(BuildContext context) {
+    return Container(
+      height: 1,
+      color: const Color(0xffF1F2F5),
+      margin: EdgeInsets.symmetric(horizontal: context.wbSize.s16, vertical: context.wbSize.s12),
+    );
+  }
+
+  /// 6. 功能按钮 编辑 - 更多 - 上下架 - 销售量
+  Widget _buildOptions(BuildContext context) {
+    return GoodsOptionsWidget(type: GoodsItemType.agent);
   }
 }

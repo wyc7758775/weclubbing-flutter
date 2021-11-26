@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_batch_pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
@@ -12,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popu
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -97,8 +99,8 @@ class OrderBatchPay extends GetView<dynamic> {
     return Column(
       children: [
         OrderProductItem(orderInstance: orderItems),
-        const SizedBox(
-          height: 12,
+        SizedBox(
+          height: Get.context!.wbSize.s12,
         )
       ],
     );
@@ -108,6 +110,7 @@ class OrderBatchPay extends GetView<dynamic> {
   Widget _buildPriceMessage() {
     final String totalPrice = Util.getPriceInFen2yuan(
         _orderPayController.orderAwaitPayPrice.toString());
+    final String carriage = Get.find<OrderController>().getCarriagePrice();
     return Container(
       padding: EdgeInsets.symmetric(
           horizontal: DSCommonStyles.spacingSm,
@@ -118,7 +121,11 @@ class OrderBatchPay extends GetView<dynamic> {
           SizedBox(
             height: DSCommonStyles.spacingXs,
           ),
-          PriceRow(name: '运费（快递）', value: '¥0.00')
+          PriceRow(
+            name: '运费（快递）',
+            value: carriage,
+            isShowUnit: true,
+          )
         ],
       ),
     );

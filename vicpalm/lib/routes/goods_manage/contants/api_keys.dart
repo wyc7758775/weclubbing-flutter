@@ -8,4 +8,14 @@ class GoodsManageApiKeys {
 
   /// 货源代理行业分类列表
   static const String getTagList = '/order/product/agent/tagList';
+
+  /// 自卖/代理商品列表
+  static const String getFastEventStorePage = '/order/fastevent/storePage';
+
+  /// 货源代理列表
+  static const String getProductAgentMyPage = '/order/product/agent/myPage';
+
+  /// 货源列表
+  static const String getProductStorePage = '/order/product/storePage';
+
 }

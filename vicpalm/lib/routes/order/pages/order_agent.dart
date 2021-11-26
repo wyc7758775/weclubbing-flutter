@@ -29,18 +29,9 @@ class OrderAgent extends StatelessWidget {
   /// 用户信息控制器
   final _userController = Get.find<UserController>();
 
-  /// 是否显示 代理 - 代销
-  bool isShowAgentInfo() {
-    return !_orderItemController.hasAgentStore(
-            onshelfStoreCode: order.onshelfStoreCode ?? '',
-            storeCode: order.storeCode ?? '') &&
-        orderBelongTo == OrderBelongToType.user &&
-        (order.store != null || order.onshelfStore != null);
-  }
-
   @override
   Widget build(BuildContext context) {
-    if (isShowAgentInfo()) {
+    if (_orderItemController.isShowAgentInfo(order, orderBelongTo)) {
       return const SizedBox();
     }
     bool isChannelBool = _orderItemController.isChannel(

@@ -28,6 +28,7 @@ class ImageRightLeftFill extends StatelessWidget {
       this.leftStyle,
       this.hintText = "请输入",
       this.defaultText,
+      this.textInputType = TextInputType.text,
       required this.textController})
       : super(key: key);
 
@@ -66,6 +67,9 @@ class ImageRightLeftFill extends StatelessWidget {
 
   ///
   final TextStyle? leftStyle;
+
+  ///
+  final TextInputType textInputType;
 
   ///
   ///控制器
@@ -114,6 +118,7 @@ class ImageRightLeftFill extends StatelessWidget {
               maxLength: 20,
               textAlign: TextAlign.end,
               style: rStyle,
+              keyboardType: textInputType,
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.zero,
                 hintText: hintText,
