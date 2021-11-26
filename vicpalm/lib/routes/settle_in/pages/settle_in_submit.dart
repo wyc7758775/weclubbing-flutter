@@ -48,7 +48,6 @@ class SettleInSubmit extends StatefulWidget {
 class _SettleInSubmitState extends State<SettleInSubmit> {
   /// 初始化控制器
   final _controller = Get.find<SettleInController>();
-
   @override
   void initState() {
     // TODO: implement initState
@@ -132,77 +131,83 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
         child: Row(
           children: [
             if (merchantType != "")
-              DSImage.network(
-                  "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
-                      merchantType +
-                      "/btn.png",
-                  width: 343,
-                  height: 44),
+              DSTouchable(
+                  onPress: () {
+                    //提交
+                    _controller.submit();
+                  },
+                  child: DSImage.network(
+                      "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                          merchantType +
+                          "/btn.png",
+                      width: 343,
+                      height: 44)),
           ],
         ));
   }
 
   ///支付计算
   Widget getPayCount() {
-    final widgetArray = <Widget>[];
-    final list = _controller.feedPayInfo.xList;
-    int total = 0;
-    if (list != null) {
-      for (var i = 0; i < list.length; i++) {
-        final item = list[i];
-        final name = item.name ?? "";
-        final fee = item.fee ?? "0";
-        final text = item.text ?? "";
-        total += int.parse(fee);
-        widgetArray.add(ImageRightLeftRow(
-          rightText: Util.getPriceInFen2yuan(fee) + text,
-          rightStyle: context.t11.light,
-          leftText: name,
-          leftStyle: context.t12.normal,
-        ));
-      }
-    }
-
-    widgetArray.add(DSTouchable(
-      onPress: () {
-        ///编辑入驻项
-        showServices();
-      },
-      child: Container(
-        height: 30,
-        decoration: BoxDecoration(
-            border: Border.all(width: 1, color: context.color_abb1b8),
-            borderRadius: BorderRadius.circular(20.0)),
-        padding: const EdgeInsets.only(left: 12, right: 12),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            DSImage.asset("assets/images/settlein/icon_name.png",
-                width: 16, height: 16),
-            const SizedBox(width: 4),
-            Text("修改增值服务项", style: context.t12.color_abb1b8(context))
-          ],
-        ),
-      ),
-    ));
-
-    widgetArray.add(ImageRightLeftRow(
-      paddingLeft: 0,
-      paddingRight: 0,
-      imagePath: "assets/images/settlein/icon_name.png",
-      leftStyle: context.t16.normal,
-      rightStyle: context.t12.light,
-      leftText: "总计",
-      rightText: "￥${Util.getPriceInFen2yuan(total.toString())}",
-    ));
     return Container(
-      padding: const EdgeInsets.only(left: 16, right: 16),
-      decoration: BoxDecoration(
-          color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
-      alignment: Alignment.center,
-      child: Column(children: widgetArray),
-    );
+        padding: const EdgeInsets.only(left: 16, right: 16),
+        decoration: BoxDecoration(
+            color: DSColors.white, borderRadius: BorderRadius.circular(12.0)),
+        alignment: Alignment.center,
+        child: Obx(() {
+          final widgetArray = <Widget>[];
+          final list = _controller.feedPayInfo.xList;
+          int total = 0;
+          if (list != null) {
+            for (var i = 0; i < list.length; i++) {
+              final item = list[i];
+              final name = item.name ?? "";
+              final fee = item.fee ?? "0";
+              final text = item.text ?? "";
+              total += int.parse(fee);
+              widgetArray.add(ImageRightLeftRow(
+                rightText: Util.getPriceInFen2yuan(fee) + text,
+                rightStyle: context.t11.light,
+                leftText: name,
+                leftStyle: context.t12.normal,
+              ));
+            }
+          }
+
+          widgetArray.add(DSTouchable(
+            onPress: () {
+              ///编辑入驻项
+              showServices();
+            },
+            child: Container(
+              height: 30,
+              decoration: BoxDecoration(
+                  border: Border.all(width: 1, color: context.color_abb1b8),
+                  borderRadius: BorderRadius.circular(20.0)),
+              padding: const EdgeInsets.only(left: 12, right: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DSImage.asset("assets/images/settlein/icon_name.png",
+                      width: 16, height: 16),
+                  const SizedBox(width: 4),
+                  Text("修改增值服务项", style: context.t12.color_abb1b8(context))
+                ],
+              ),
+            ),
+          ));
+
+          widgetArray.add(ImageRightLeftRow(
+            paddingLeft: 0,
+            paddingRight: 0,
+            imagePath: "assets/images/settlein/icon_name.png",
+            leftStyle: context.t16.normal,
+            rightStyle: context.t12.light,
+            leftText: "总计",
+            rightText: "￥${Util.getPriceInFen2yuan(total.toString())}",
+          ));
+          return Column(children: widgetArray);
+        }));
   }
 
   /// 支付方式
@@ -222,21 +227,49 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               leftText: "邀请码",
               leftStyle: context.t16.normal,
               hintStyle: context.t12.light,
+              textInputType: TextInputType.visiblePassword,
               hintText: "您的推邀请码"),
-          ImageRightLeftRow(
-            paddingLeft: 0,
-            paddingRight: 0,
-            imagePath: "assets/images/settlein/icon_name.png",
-            leftText: "缴费途径",
-            leftStyle: context.t16.normal,
-            rightText: "单次缴纳",
-            rightStyle: context.t12.light,
-            arrowRight: true,
-            arrowPress: () {
-              showPayWay();
-            },
-          ),
-          const ThirdPartyPayPopups(),
+          Obx(() {
+            String payWayStr = "";
+            if (_controller.selectPayType.value != "") {
+              if (_controller.selectPayType.value == 'stepOnlineOnce') {
+                payWayStr = '单次缴纳';
+              } else if (_controller.selectPayType.value == 'stepOnlineMore') {
+                payWayStr = '分次缴纳';
+              } else if (_controller.selectPayType.value == 'stepOfflineOnce') {
+                payWayStr = '对公转账';
+              } else if (_controller.selectPayType.value == 'stepDeposit') {
+                payWayStr = '优先定金';
+              }
+            }
+            return Column(
+              children: [
+                ImageRightLeftRow(
+                  paddingLeft: 0,
+                  paddingRight: 0,
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftText: "缴费途径",
+                  leftStyle: context.t16.normal,
+                  rightText: payWayStr,
+                  rightStyle: context.t12.light,
+                  arrowRight: true,
+                  arrowPress: () {
+                    showPayWay();
+                  },
+                ),
+                if (_controller.selectPayType.value == 'stepOnlineOnce' ||
+                    _controller.selectPayType.value == 'stepOnlineMore')
+                  const ThirdPartyPayPopups(),
+                if (_controller.selectPayType.value == 'stepOfflineOnce' ||
+                    _controller.selectPayType.value == 'stepDeposit')
+                  SizedBox(
+                    height: 26,
+                    child: Text("请在7日内完成转账",
+                        style: context.t12.color_red(context)),
+                  )
+              ],
+            );
+          })
         ],
       ),
     );
@@ -245,10 +278,15 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   ///选择支付类型
   void showPayWay() {
     final res = PaymentChannels(
-      callback: (dynamic value) {
-        if (value != null) {}
+      callback: (String value) {
+        if (value != "") {
+          _controller.selectPayType.value = value;
+        }
       },
-      stepDeposit: 1,
+      stepDeposit: _controller.feedPayInfo.stepDeposit ?? 0,
+      stepOnlineOnce: _controller.feedPayInfo.stepOnlineOnce ?? 0,
+      stepOfflineOnce: _controller.feedPayInfo.stepOfflineOnce ?? 0,
+      stepOnlineMore: _controller.feedPayInfo.stepOnlineMore ?? 0,
     );
     showMaterialModalBottomSheet<dynamic>(
       context: context,
@@ -262,7 +300,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
 
   ///修改增值服务
   void showServices() {
-    final list = _controller.feedPayInfo.xList;
+    final list = _controller.feedPayInfo.services;
     if (list != null) {
       final res = ServicesSelected(
         callback: (dynamic value) {
@@ -373,6 +411,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                     leftText: "电话",
                     leftStyle: context.t16.normal,
                     hintStyle: context.t12.light,
+                    textInputType: TextInputType.phone,
                     hintText: "您的电话"),
                 ImageRightLeftFill(
                     paddingLeft: 0,
@@ -419,7 +458,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
     );
   }
 
-  ///智能小店
+  ///普通企业
   Widget getMerchant(String type) {
     return Container(
       padding: EdgeInsets.zero,
@@ -490,6 +529,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                   imagePath: "assets/images/settlein/icon_name.png",
                   leftText: "联系方式",
+                  textInputType: TextInputType.phone,
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
                   hintText: "请输入电话",
@@ -523,6 +563,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   leftText: "负责人电话",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
+                  textInputType: TextInputType.phone,
                   hintText: "绑定的手机",
                   textController: _controller.inChargePhoneController,
                 )

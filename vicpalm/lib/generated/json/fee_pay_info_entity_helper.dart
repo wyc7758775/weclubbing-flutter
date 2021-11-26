@@ -337,8 +337,7 @@ feePayInfoServicesFromJson(FeePayInfoServices data, Map<String, dynamic> json) {
         : json['sort'].toInt();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['feep'] != null) {
     data.feep = json['feep'] is String
@@ -401,6 +400,9 @@ feePayInfoServicesFromJson(FeePayInfoServices data, Map<String, dynamic> json) {
   if (json['optional'] != null) {
     data.optional = json['optional'];
   }
+  if (json['choose'] != null) {
+    data.choose = json['choose'];
+  }
   return data;
 }
 
@@ -432,6 +434,7 @@ Map<String, dynamic> feePayInfoServicesToJson(FeePayInfoServices entity) {
   data['level'] = entity.level;
   data['nodes'] = entity.nodes;
   data['optional'] = entity.optional;
+  data['choose'] = entity.choose;
   return data;
 }
 
