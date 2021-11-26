@@ -9,73 +9,12 @@ import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.da
 import 'package:com_weclubbing_vicpalm/generated/json/amap_pois_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_helper.dart';
-<<<<<<< HEAD
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_classification_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_address_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_address_response_helper.dart';
-=======
-import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/recommend_list_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/qualification_and_identity_certification_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/shopping_cart_submit_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_submit_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/user_pay_request_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_info_data_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/customer_details_info_data_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/inre_ward_response_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_count_credit_code_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_count_credit_code_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_manage_all_data_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_tag_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/product_agent_tag_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/estate_list_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_user_team_info_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/chatroom_info_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/subbranch_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/user_merchant_function_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_info_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/check_in_fee_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_merchant_tag_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_merchant_tag_model_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_clerk_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_im_member_clerk_info_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/customer_order_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/customer_order_info_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/study_response_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_settlement_sum_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_tag_code_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_tag_code_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_product_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_recommend_product_list_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/member_recharge_request_helper.dart';
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_details_data_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
@@ -220,7 +159,6 @@ import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_resp
 import 'package:com_weclubbing_vicpalm/generated/json/get_chatroom_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_history_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_history_response_entity_helper.dart';
-<<<<<<< HEAD
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_product_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_recommend_merchant_list_response_entity.dart';
@@ -253,40 +191,6 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_prepares_entity_helper.dart';
-=======
-import 'package:com_weclubbing_vicpalm/routes/app/models/get_oss_sts_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_oss_sts_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/business_team_order_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/merchant_step_request.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/merchant_step_request_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/tag_tree_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/business_team_partner_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/agent_manage_reponse_entity_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_result_wechat_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/pay_result_wechat_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/goods_vip_counpons_response_entity_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/shopping_request_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_cancel_coomplain_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/order_cancel_coomplain_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_details_chart_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/customer_details_chart_entity_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/video_plaza/models/get_video_plaza_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/get_video_plaza_list_response_entity_helper.dart';
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_products_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
@@ -595,7 +499,6 @@ class JsonConvert<T> {
       case GetRsaResponseData:
         return getRsaResponseDataFromJson(data as GetRsaResponseData, json)
             as T;
-<<<<<<< HEAD
       case BusinessTeamOrderListEntity:
         return businessTeamOrderListEntityFromJson(
             data as BusinessTeamOrderListEntity, json) as T;
@@ -647,141 +550,6 @@ class JsonConvert<T> {
       case GetCollectionListResponseDataMerchant:
         return getCollectionListResponseDataMerchantFromJson(
             data as GetCollectionListResponseDataMerchant, json) as T;
-=======
-      case MerchantInfoMerchantMerchantCity:
-        return merchantInfoMerchantMerchantCityFromJson(
-            data as MerchantInfoMerchantMerchantCity, json) as T;
-      case MerchantInfoMerchantTemplate:
-        return merchantInfoMerchantTemplateFromJson(
-            data as MerchantInfoMerchantTemplate, json) as T;
-      case MerchantInfoMerchantTemplates:
-        return merchantInfoMerchantTemplatesFromJson(
-            data as MerchantInfoMerchantTemplates, json) as T;
-      case BrowseRecordsResponseEntity:
-        return browseRecordsResponseEntityFromJson(
-            data as BrowseRecordsResponseEntity, json) as T;
-      case BrowseRecordsResponseList:
-        return browseRecordsResponseListFromJson(
-            data as BrowseRecordsResponseList, json) as T;
-      case BrowseRecordsResponseListOrderEvent:
-        return browseRecordsResponseListOrderEventFromJson(
-            data as BrowseRecordsResponseListOrderEvent, json) as T;
-      case BrowseRecordsResponseListOrderEventMerchant:
-        return browseRecordsResponseListOrderEventMerchantFromJson(
-            data as BrowseRecordsResponseListOrderEventMerchant, json) as T;
-      case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
-        return browseRecordsResponseListOrderEventMerchantMerchantCityFromJson(
-            data as BrowseRecordsResponseListOrderEventMerchantMerchantCity,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
-        return browseRecordsResponseListOrderEventMerchantMerchantProvinceFromJson(
-            data as BrowseRecordsResponseListOrderEventMerchantMerchantProvince,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventProduct:
-        return browseRecordsResponseListOrderEventProductFromJson(
-            data as BrowseRecordsResponseListOrderEventProduct, json) as T;
-      case BrowseRecordsResponseListOrderEventProductStore:
-        return browseRecordsResponseListOrderEventProductStoreFromJson(
-            data as BrowseRecordsResponseListOrderEventProductStore, json) as T;
-      case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
-        return browseRecordsResponseListOrderEventProductStoreMerchantCityFromJson(
-            data as BrowseRecordsResponseListOrderEventProductStoreMerchantCity,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
-        return browseRecordsResponseListOrderEventProductStoreMerchantProvinceFromJson(
-            data
-                as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventProductSkus:
-        return browseRecordsResponseListOrderEventProductSkusFromJson(
-            data as BrowseRecordsResponseListOrderEventProductSkus, json) as T;
-      case BrowseRecordsResponseListOrderEventProductFileJsonObj:
-        return browseRecordsResponseListOrderEventProductFileJsonObjFromJson(
-            data as BrowseRecordsResponseListOrderEventProductFileJsonObj,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventOnshelf:
-        return browseRecordsResponseListOrderEventOnshelfFromJson(
-            data as BrowseRecordsResponseListOrderEventOnshelf, json) as T;
-      case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
-        return browseRecordsResponseListOrderEventOnshelfOnshelfSkusFromJson(
-            data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventOriginalEventProducts:
-        return browseRecordsResponseListOrderEventOriginalEventProductsFromJson(
-            data as BrowseRecordsResponseListOrderEventOriginalEventProducts,
-            json) as T;
-      case BrowseRecordsResponseListOrderEventFileJsonObj:
-        return browseRecordsResponseListOrderEventFileJsonObjFromJson(
-            data as BrowseRecordsResponseListOrderEventFileJsonObj, json) as T;
-      case UserMerchantFunctionEntity:
-        return userMerchantFunctionEntityFromJson(
-            data as UserMerchantFunctionEntity, json) as T;
-      case PermissionsListItem:
-        return permissionsListItemFromJson(data as PermissionsListItem, json)
-            as T;
-      case CustomerClerkListModelEntity:
-        return customerClerkListModelEntityFromJson(
-            data as CustomerClerkListModelEntity, json) as T;
-      case CustomerClerkListModelList:
-        return customerClerkListModelListFromJson(
-            data as CustomerClerkListModelList, json) as T;
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityFromJson(
-            data as OrderGetTrackingEntity, json) as T;
-      case GetUserLowerInfoResponseData:
-        return getUserLowerInfoResponseDataFromJson(
-            data as GetUserLowerInfoResponseData, json) as T;
-      case GetUserLowerInfoResponseDataIncome:
-        return getUserLowerInfoResponseDataIncomeFromJson(
-            data as GetUserLowerInfoResponseDataIncome, json) as T;
-      case GetUserLowerInfoResponseDataMerchant:
-        return getUserLowerInfoResponseDataMerchantFromJson(
-            data as GetUserLowerInfoResponseDataMerchant, json) as T;
-      case CheckInFeeListEntity:
-        return checkInFeeListEntityFromJson(data as CheckInFeeListEntity, json)
-            as T;
-      case DynamicNewsMerchantTagModelEntity:
-        return dynamicNewsMerchantTagModelEntityFromJson(
-            data as DynamicNewsMerchantTagModelEntity, json) as T;
-      case GetImMemberClerkInfoEntityData:
-        return getImMemberClerkInfoEntityDataFromJson(
-            data as GetImMemberClerkInfoEntityData, json) as T;
-      case GetImMemberClerkInfoEntityDataList:
-        return getImMemberClerkInfoEntityDataListFromJson(
-            data as GetImMemberClerkInfoEntityDataList, json) as T;
-      case CustomerOrderInfoEntity:
-        return customerOrderInfoEntityFromJson(
-            data as CustomerOrderInfoEntity, json) as T;
-      case StudyResponse:
-        return studyResponseFromJson(data as StudyResponse, json) as T;
-      case StudyResponseModifiedTime:
-        return studyResponseModifiedTimeFromJson(
-            data as StudyResponseModifiedTime, json) as T;
-      case StudyResponseCreatedTime:
-        return studyResponseCreatedTimeFromJson(
-            data as StudyResponseCreatedTime, json) as T;
-      case StudyResponseCateList:
-        return studyResponseCateListFromJson(
-            data as StudyResponseCateList, json) as T;
-      case StudyResponseCateListModifiedTime:
-        return studyResponseCateListModifiedTimeFromJson(
-            data as StudyResponseCateListModifiedTime, json) as T;
-      case StudyResponseCateListCreatedTime:
-        return studyResponseCateListCreatedTimeFromJson(
-            data as StudyResponseCateListCreatedTime, json) as T;
-      case StudyResponseDataList:
-        return studyResponseDataListFromJson(
-            data as StudyResponseDataList, json) as T;
-      case StudyResponseDataListModifiedTime:
-        return studyResponseDataListModifiedTimeFromJson(
-            data as StudyResponseDataListModifiedTime, json) as T;
-      case StudyResponseDataListCreatedTime:
-        return studyResponseDataListCreatedTimeFromJson(
-            data as StudyResponseDataListCreatedTime, json) as T;
-      case GetSettlementSumResponseData:
-        return getSettlementSumResponseDataFromJson(
-            data as GetSettlementSumResponseData, json) as T;
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case GetTagCodeResponseData:
         return getTagCodeResponseDataFromJson(
             data as GetTagCodeResponseData, json) as T;
@@ -1170,6 +938,9 @@ class JsonConvert<T> {
       case AgentManageLogisticsTemple:
         return agentManageLogisticsTempleFromJson(
             data as AgentManageLogisticsTemple, json) as T;
+      case AgentManageAuditEventSub:
+        return agentManageAuditEventSubFromJson(
+            data as AgentManageAuditEventSub, json) as T;
       case DelegateResponse:
         return delegateResponseFromJson(data as DelegateResponse, json) as T;
       case DelegateResponseList:
@@ -1208,6 +979,9 @@ class JsonConvert<T> {
       case GoodsManageReponseListMerchant:
         return goodsManageReponseListMerchantFromJson(
             data as GoodsManageReponseListMerchant, json) as T;
+      case GoodsManageAuditEventSub:
+        return goodsManageAuditEventSubFromJson(
+            data as GoodsManageAuditEventSub, json) as T;
       case ProductAgentTagListEntity:
         return productAgentTagListEntityFromJson(
             data as ProductAgentTagListEntity, json) as T;
@@ -1235,6 +1009,9 @@ class JsonConvert<T> {
       case ProductManageReponseListFileJsonObj:
         return productManageReponseListFileJsonObjFromJson(
             data as ProductManageReponseListFileJsonObj, json) as T;
+      case ProductManageAuditEventSub:
+        return productManageAuditEventSubFromJson(
+            data as ProductManageAuditEventSub, json) as T;
       case ProductTypeEntity:
         return productTypeEntityFromJson(data as ProductTypeEntity, json) as T;
       case ProductTypeTypeList:
@@ -1433,7 +1210,6 @@ class JsonConvert<T> {
       case RecordListHistorySourceTypes:
         return recordListHistorySourceTypesFromJson(
             data as RecordListHistorySourceTypes, json) as T;
-<<<<<<< HEAD
       case AgentListModelEntity:
         return agentListModelEntityFromJson(data as AgentListModelEntity, json)
             as T;
@@ -1518,70 +1294,12 @@ class JsonConvert<T> {
       case CompanyNewsListEventListMerchant:
         return companyNewsListEventListMerchantFromJson(
             data as CompanyNewsListEventListMerchant, json) as T;
-=======
-      case TradingChannelResponseData:
-        return tradingChannelResponseDataFromJson(
-            data as TradingChannelResponseData, json) as T;
-      case CartSubmitPriceEntity:
-        return cartSubmitPriceEntityFromJson(
-            data as CartSubmitPriceEntity, json) as T;
-      case GetCollectionListResponseData:
-        return getCollectionListResponseDataFromJson(
-            data as GetCollectionListResponseData, json) as T;
-      case GetCollectionListResponseDataMerchant:
-        return getCollectionListResponseDataMerchantFromJson(
-            data as GetCollectionListResponseDataMerchant, json) as T;
-      case GoodsManageReponseData:
-        return goodsManageReponseDataFromJson(
-            data as GoodsManageReponseData, json) as T;
-      case GoodsManageReponseList:
-        return goodsManageReponseListFromJson(
-            data as GoodsManageReponseList, json) as T;
-      case GoodsManageReponseListProduct:
-        return goodsManageReponseListProductFromJson(
-            data as GoodsManageReponseListProduct, json) as T;
-      case GoodsManageReponseListMerchant:
-        return goodsManageReponseListMerchantFromJson(
-            data as GoodsManageReponseListMerchant, json) as T;
-      case GoodsManageAuditEventSub:
-        return goodsManageAuditEventSubFromJson(
-            data as GoodsManageAuditEventSub, json) as T;
-      case GoodsSourceEntity:
-        return goodsSourceEntityFromJson(data as GoodsSourceEntity, json) as T;
-      case GoodsSourceStore:
-        return goodsSourceStoreFromJson(data as GoodsSourceStore, json) as T;
-      case GoodsSourceStoreMerchantCity:
-        return goodsSourceStoreMerchantCityFromJson(
-            data as GoodsSourceStoreMerchantCity, json) as T;
-      case GoodsSourceStoreMerchantProvince:
-        return goodsSourceStoreMerchantProvinceFromJson(
-            data as GoodsSourceStoreMerchantProvince, json) as T;
-      case GoodsSourceSkus:
-        return goodsSourceSkusFromJson(data as GoodsSourceSkus, json) as T;
-      case GoodsSourceOrderLogisticsTemple:
-        return goodsSourceOrderLogisticsTempleFromJson(
-            data as GoodsSourceOrderLogisticsTemple, json) as T;
-      case GoodsSourceFileJsonObj:
-        return goodsSourceFileJsonObjFromJson(
-            data as GoodsSourceFileJsonObj, json) as T;
-      case UnArrivalInfo:
-        return unArrivalInfoFromJson(data as UnArrivalInfo, json) as T;
-      case SettlementInfoResponseData:
-        return settlementInfoResponseDataFromJson(
-            data as SettlementInfoResponseData, json) as T;
-      case EditMyCardInfoResponseEntityEntity:
-        return editMyCardInfoResponseEntityEntityFromJson(
-            data as EditMyCardInfoResponseEntityEntity, json) as T;
-      case AgentLevelRequest:
-        return agentLevelRequestFromJson(data as AgentLevelRequest, json) as T;
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case CompanyPartnerNewsEntity:
         return companyPartnerNewsEntityFromJson(
             data as CompanyPartnerNewsEntity, json) as T;
       case CompanyPartnerNewsList:
         return companyPartnerNewsListFromJson(
             data as CompanyPartnerNewsList, json) as T;
-<<<<<<< HEAD
       case MapInfo:
         return mapInfoFromJson(data as MapInfo, json) as T;
       case MapInfoFeatures:
@@ -1597,106 +1315,6 @@ class JsonConvert<T> {
             data as MapInfoFeaturesGeometry, json) as T;
       case ServiceList:
         return serviceListFromJson(data as ServiceList, json) as T;
-=======
-      case GetCardSignatureListResponseData:
-        return getCardSignatureListResponseDataFromJson(
-            data as GetCardSignatureListResponseData, json) as T;
-      case GetMerchantBankCardResponseData:
-        return getMerchantBankCardResponseDataFromJson(
-            data as GetMerchantBankCardResponseData, json) as T;
-      case PayPackageResponseData:
-        return payPackageResponseDataFromJson(
-            data as PayPackageResponseData, json) as T;
-      case GetUserLowerTeamListResponseData:
-        return getUserLowerTeamListResponseDataFromJson(
-            data as GetUserLowerTeamListResponseData, json) as T;
-      case MemberCardDetailsEntity:
-        return memberCardDetailsEntityFromJson(
-            data as MemberCardDetailsEntity, json) as T;
-      case MemberCardDetailsVipLevelInfo:
-        return memberCardDetailsVipLevelInfoFromJson(
-            data as MemberCardDetailsVipLevelInfo, json) as T;
-      case MemberCardDetailsNextVipLevelInfo:
-        return memberCardDetailsNextVipLevelInfoFromJson(
-            data as MemberCardDetailsNextVipLevelInfo, json) as T;
-      case ProductManageReponseEntity:
-        return productManageReponseEntityFromJson(
-            data as ProductManageReponseEntity, json) as T;
-      case ProductManageReponseList:
-        return productManageReponseListFromJson(
-            data as ProductManageReponseList, json) as T;
-      case ProductManageReponseListStore:
-        return productManageReponseListStoreFromJson(
-            data as ProductManageReponseListStore, json) as T;
-      case ProductManageReponseListStoreMerchantCity:
-        return productManageReponseListStoreMerchantCityFromJson(
-            data as ProductManageReponseListStoreMerchantCity, json) as T;
-      case ProductManageReponseListSkus:
-        return productManageReponseListSkusFromJson(
-            data as ProductManageReponseListSkus, json) as T;
-      case ProductManageReponseListOrderLogisticsTemple:
-        return productManageReponseListOrderLogisticsTempleFromJson(
-            data as ProductManageReponseListOrderLogisticsTemple, json) as T;
-      case ProductManageReponseListCategoryCodes:
-        return productManageReponseListCategoryCodesFromJson(
-            data as ProductManageReponseListCategoryCodes, json) as T;
-      case ProductManageReponseListFileJsonObj:
-        return productManageReponseListFileJsonObjFromJson(
-            data as ProductManageReponseListFileJsonObj, json) as T;
-      case ProductManageAuditEventSub:
-        return productManageAuditEventSubFromJson(
-            data as ProductManageAuditEventSub, json) as T;
-      case GetIncomePageResponseData:
-        return getIncomePageResponseDataFromJson(
-            data as GetIncomePageResponseData, json) as T;
-      case PayFrpcodesModelEntity:
-        return payFrpcodesModelEntityFromJson(
-            data as PayFrpcodesModelEntity, json) as T;
-      case IdCardInfo:
-        return idCardInfoFromJson(data as IdCardInfo, json) as T;
-      case IdCardInfoCardRegion:
-        return idCardInfoCardRegionFromJson(data as IdCardInfoCardRegion, json)
-            as T;
-      case IdCardInfoFaceRect:
-        return idCardInfoFaceRectFromJson(data as IdCardInfoFaceRect, json)
-            as T;
-      case IdCardInfoFaceRectCenter:
-        return idCardInfoFaceRectCenterFromJson(
-            data as IdCardInfoFaceRectCenter, json) as T;
-      case IdCardInfoFaceRectSize:
-        return idCardInfoFaceRectSizeFromJson(
-            data as IdCardInfoFaceRectSize, json) as T;
-      case IdCardInfoFaceRectVertices:
-        return idCardInfoFaceRectVerticesFromJson(
-            data as IdCardInfoFaceRectVertices, json) as T;
-      case MerchantInfoResponseData:
-        return merchantInfoResponseDataFromJson(
-            data as MerchantInfoResponseData, json) as T;
-      case MerchantInfoResponseDataMerchantCity:
-        return merchantInfoResponseDataMerchantCityFromJson(
-            data as MerchantInfoResponseDataMerchantCity, json) as T;
-      case MerchantInfoResponseDataTemplates:
-        return merchantInfoResponseDataTemplatesFromJson(
-            data as MerchantInfoResponseDataTemplates, json) as T;
-      case MerchantInfoResponseDataServices:
-        return merchantInfoResponseDataServicesFromJson(
-            data as MerchantInfoResponseDataServices, json) as T;
-      case MerchantInfoResponseDataCheckProducts:
-        return merchantInfoResponseDataCheckProductsFromJson(
-            data as MerchantInfoResponseDataCheckProducts, json) as T;
-      case MerchantInfoResponseDataProducts:
-        return merchantInfoResponseDataProductsFromJson(
-            data as MerchantInfoResponseDataProducts, json) as T;
-      case GetClerkMerchantData:
-        return getClerkMerchantDataFromJson(data as GetClerkMerchantData, json)
-            as T;
-      case GetClerkMerchantDataList:
-        return getClerkMerchantDataListFromJson(
-            data as GetClerkMerchantDataList, json) as T;
-      case GetAddressBookSearchData:
-        return getAddressBookSearchDataFromJson(
-            data as GetAddressBookSearchData, json) as T;
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case CartLogisticsTempleEntity:
         return cartLogisticsTempleEntityFromJson(
             data as CartLogisticsTempleEntity, json) as T;
@@ -1740,7 +1358,6 @@ class JsonConvert<T> {
       case OrderActionAfterLogs:
         return orderActionAfterLogsFromJson(data as OrderActionAfterLogs, json)
             as T;
-<<<<<<< HEAD
       case OrderActionAfterProduct:
         return orderActionAfterProductFromJson(
             data as OrderActionAfterProduct, json) as T;
@@ -1765,71 +1382,6 @@ class JsonConvert<T> {
       case OrderActionAfterOrderAfter:
         return orderActionAfterOrderAfterFromJson(
             data as OrderActionAfterOrderAfter, json) as T;
-=======
-      case BusinessTeamPartnerListEntity:
-        return businessTeamPartnerListEntityFromJson(
-            data as BusinessTeamPartnerListEntity, json) as T;
-      case BusinessTeamPartnerListList:
-        return businessTeamPartnerListListFromJson(
-            data as BusinessTeamPartnerListList, json) as T;
-      case GetStyleAllResponseEntity:
-        return getStyleAllResponseEntityFromJson(
-            data as GetStyleAllResponseEntity, json) as T;
-      case GetStyleAllResponseData:
-        return getStyleAllResponseDataFromJson(
-            data as GetStyleAllResponseData, json) as T;
-      case DelCardSignatureResponseEntity:
-        return delCardSignatureResponseEntityFromJson(
-            data as DelCardSignatureResponseEntity, json) as T;
-      case AgentManageReponseEntityEntity:
-        return agentManageReponseEntityEntityFromJson(
-            data as AgentManageReponseEntityEntity, json) as T;
-      case AgentManageReponseEntityList:
-        return agentManageReponseEntityListFromJson(
-            data as AgentManageReponseEntityList, json) as T;
-      case AgentManageReponseEntityListAgent:
-        return agentManageReponseEntityListAgentFromJson(
-            data as AgentManageReponseEntityListAgent, json) as T;
-      case AgentManageReponseEntityListProduct:
-        return agentManageReponseEntityListProductFromJson(
-            data as AgentManageReponseEntityListProduct, json) as T;
-      case AgentManageReponseEntityListProductStore:
-        return agentManageReponseEntityListProductStoreFromJson(
-            data as AgentManageReponseEntityListProductStore, json) as T;
-      case AgentManageReponseEntityListProductStoreMerchantCity:
-        return agentManageReponseEntityListProductStoreMerchantCityFromJson(
-            data as AgentManageReponseEntityListProductStoreMerchantCity,
-            json) as T;
-      case AgentManageReponseEntityListProductSkus:
-        return agentManageReponseEntityListProductSkusFromJson(
-            data as AgentManageReponseEntityListProductSkus, json) as T;
-      case AgentManageReponseEntityListProductFileJsonObj:
-        return agentManageReponseEntityListProductFileJsonObjFromJson(
-            data as AgentManageReponseEntityListProductFileJsonObj, json) as T;
-      case AgentManageLogisticsTemple:
-        return agentManageLogisticsTempleFromJson(
-            data as AgentManageLogisticsTemple, json) as T;
-      case AgentManageAuditEventSub:
-        return agentManageAuditEventSubFromJson(
-            data as AgentManageAuditEventSub, json) as T;
-      case PayResultWechatEntity:
-        return payResultWechatEntityFromJson(
-            data as PayResultWechatEntity, json) as T;
-      case PayResultWechatParams:
-        return payResultWechatParamsFromJson(
-            data as PayResultWechatParams, json) as T;
-      case DynamicNewsTypeModelEntity:
-        return dynamicNewsTypeModelEntityFromJson(
-            data as DynamicNewsTypeModelEntity, json) as T;
-      case GoodsVipCounponsResponseEntityEntity:
-        return goodsVipCounponsResponseEntityEntityFromJson(
-            data as GoodsVipCounponsResponseEntityEntity, json) as T;
-      case LivePushGetFileListItem:
-        return livePushGetFileListItemFromJson(
-            data as LivePushGetFileListItem, json) as T;
-      case ShoppingRequest:
-        return shoppingRequestFromJson(data as ShoppingRequest, json) as T;
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case OrderCancelCoomplainEntity:
         return orderCancelCoomplainEntityFromJson(
             data as OrderCancelCoomplainEntity, json) as T;
@@ -2019,7 +1571,6 @@ class JsonConvert<T> {
       case RedEnvelopeRequest:
         return redEnvelopeRequestFromJson(data as RedEnvelopeRequest, json)
             as T;
-<<<<<<< HEAD
       case RenewRequest:
         return renewRequestFromJson(data as RenewRequest, json) as T;
       case ServiceRequest:
@@ -2198,369 +1749,6 @@ class JsonConvert<T> {
       case ProjectInfoProductStoreMerchantProvince:
         return projectInfoProductStoreMerchantProvinceFromJson(
             data as ProjectInfoProductStoreMerchantProvince, json) as T;
-=======
-      case ManagementSasReponseEntity:
-        return managementSasReponseEntityFromJson(
-            data as ManagementSasReponseEntity, json) as T;
-      case GetSelfImInfoData:
-        return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
-      case GetImSelectedMerchantsEntity:
-        return getImSelectedMerchantsEntityFromJson(
-            data as GetImSelectedMerchantsEntity, json) as T;
-    }
-    return data as T;
-  }
-
-  static _getToJson<T>(Type type, data) {
-    switch (type) {
-      case City:
-        return cityToJson(data as City);
-      case RecommendList:
-        return recommendListToJson(data as RecommendList);
-      case RecommendListList:
-        return recommendListListToJson(data as RecommendListList);
-      case CertificationEntity:
-        return certificationEntityToJson(data as CertificationEntity);
-      case GetPersonalCertResponseData:
-        return getPersonalCertResponseDataToJson(
-            data as GetPersonalCertResponseData);
-      case FeeItem:
-        return feeItemToJson(data as FeeItem);
-      case FeeItemDefaultSelect:
-        return feeItemDefaultSelectToJson(data as FeeItemDefaultSelect);
-      case ShoppingCartSubmitResponseEntity:
-        return shoppingCartSubmitResponseEntityToJson(
-            data as ShoppingCartSubmitResponseEntity);
-      case ShoppingCartSubmitResponsePreChangeInfo:
-        return shoppingCartSubmitResponsePreChangeInfoToJson(
-            data as ShoppingCartSubmitResponsePreChangeInfo);
-      case ShoppingCartSubmitResponseCouponList:
-        return shoppingCartSubmitResponseCouponListToJson(
-            data as ShoppingCartSubmitResponseCouponList);
-      case UserPayRequest:
-        return userPayRequestToJson(data as UserPayRequest);
-      case CustomerDetailsInfoDataEntity:
-        return customerDetailsInfoDataEntityToJson(
-            data as CustomerDetailsInfoDataEntity);
-      case CustomerDetailsInfoDataDetailList7:
-        return customerDetailsInfoDataDetailList7ToJson(
-            data as CustomerDetailsInfoDataDetailList7);
-      case CustomerDetailsInfoDataDetailList30:
-        return customerDetailsInfoDataDetailList30ToJson(
-            data as CustomerDetailsInfoDataDetailList30);
-      case CustomerDetailsInfoDataDetail:
-        return customerDetailsInfoDataDetailToJson(
-            data as CustomerDetailsInfoDataDetail);
-      case CustomerDetailsInfoDataUser:
-        return customerDetailsInfoDataUserToJson(
-            data as CustomerDetailsInfoDataUser);
-      case InreWardResponse:
-        return inreWardResponseToJson(data as InreWardResponse);
-      case InreWardResponseList:
-        return inreWardResponseListToJson(data as InreWardResponseList);
-      case InreWardResponseListProduct:
-        return inreWardResponseListProductToJson(
-            data as InreWardResponseListProduct);
-      case InreWardResponseListMerchant:
-        return inreWardResponseListMerchantToJson(
-            data as InreWardResponseListMerchant);
-      case InreWardResponseListInRewardEventProduct:
-        return inreWardResponseListInRewardEventProductToJson(
-            data as InreWardResponseListInRewardEventProduct);
-      case GetCountCreditCodeResponseData:
-        return getCountCreditCodeResponseDataToJson(
-            data as GetCountCreditCodeResponseData);
-      case GetManageAllDataResponseEntity:
-        return getManageAllDataResponseEntityToJson(
-            data as GetManageAllDataResponseEntity);
-      case GetAgentPartnerStatusResponseData:
-        return getAgentPartnerStatusResponseDataToJson(
-            data as GetAgentPartnerStatusResponseData);
-      case GetPromoterRelationCityListResponseData:
-        return getPromoterRelationCityListResponseDataToJson(
-            data as GetPromoterRelationCityListResponseData);
-      case GetPromoterRelationUserInfoResponseData:
-        return getPromoterRelationUserInfoResponseDataToJson(
-            data as GetPromoterRelationUserInfoResponseData);
-      case GetPromoterRelationUserInfoResponseDataIncome:
-        return getPromoterRelationUserInfoResponseDataIncomeToJson(
-            data as GetPromoterRelationUserInfoResponseDataIncome);
-      case GetPromoterRelationUserInfoResponseDataMerchant:
-        return getPromoterRelationUserInfoResponseDataMerchantToJson(
-            data as GetPromoterRelationUserInfoResponseDataMerchant);
-      case GetPromoterRelationTagListResponseData:
-        return getPromoterRelationTagListResponseDataToJson(
-            data as GetPromoterRelationTagListResponseData);
-      case GetPromoterRelationMerchantCountResponseEntity:
-        return getPromoterRelationMerchantCountResponseEntityToJson(
-            data as GetPromoterRelationMerchantCountResponseEntity);
-      case ProductAgentTagListEntity:
-        return productAgentTagListEntityToJson(
-            data as ProductAgentTagListEntity);
-      case EstateList:
-        return estateListToJson(data as EstateList);
-      case EstateListList:
-        return estateListListToJson(data as EstateListList);
-      case EstateListListOrderRealEstateAttach:
-        return estateListListOrderRealEstateAttachToJson(
-            data as EstateListListOrderRealEstateAttach);
-      case EstateListListOrderRealEstateAttachEstateExpandModules:
-        return estateListListOrderRealEstateAttachEstateExpandModulesToJson(
-            data as EstateListListOrderRealEstateAttachEstateExpandModules);
-      case EstateListListOrderRealEstateAttachEstateExpandModulesEntry:
-        return estateListListOrderRealEstateAttachEstateExpandModulesEntryToJson(
-            data
-                as EstateListListOrderRealEstateAttachEstateExpandModulesEntry);
-      case EstateListListOrderRealEstateAttachEstateSurroundingInfos:
-        return estateListListOrderRealEstateAttachEstateSurroundingInfosToJson(
-            data as EstateListListOrderRealEstateAttachEstateSurroundingInfos);
-      case EstateListListOrderRealEstateAttachEstateUnitInfos:
-        return estateListListOrderRealEstateAttachEstateUnitInfosToJson(
-            data as EstateListListOrderRealEstateAttachEstateUnitInfos);
-      case EstateListListOrderRealEstateAttachEstateUnitInfosMedias:
-        return estateListListOrderRealEstateAttachEstateUnitInfosMediasToJson(
-            data as EstateListListOrderRealEstateAttachEstateUnitInfosMedias);
-      case EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList:
-        return estateListListOrderRealEstateAttachEstateUnitInfosUnitTagsListToJson(
-            data
-                as EstateListListOrderRealEstateAttachEstateUnitInfosUnitTagsList);
-      case EstateListListOrderRealEstateAttachEstateTags:
-        return estateListListOrderRealEstateAttachEstateTagsToJson(
-            data as EstateListListOrderRealEstateAttachEstateTags);
-      case GetUserTeamInfoResponseData:
-        return getUserTeamInfoResponseDataToJson(
-            data as GetUserTeamInfoResponseData);
-      case GetUserTeamInfoResponseDataIncome:
-        return getUserTeamInfoResponseDataIncomeToJson(
-            data as GetUserTeamInfoResponseDataIncome);
-      case GetUserTeamInfoResponseDataMerchant:
-        return getUserTeamInfoResponseDataMerchantToJson(
-            data as GetUserTeamInfoResponseDataMerchant);
-      case ChatroomInfo:
-        return chatroomInfoToJson(data as ChatroomInfo);
-      case SubbranchListEntity:
-        return subbranchListEntityToJson(data as SubbranchListEntity);
-      case SubbranchListList:
-        return subbranchListListToJson(data as SubbranchListList);
-      case MerchantInfo:
-        return merchantInfoToJson(data as MerchantInfo);
-      case MerchantInfoMerchant:
-        return merchantInfoMerchantToJson(data as MerchantInfoMerchant);
-      case MerchantInfoMerchantMerchantCity:
-        return merchantInfoMerchantMerchantCityToJson(
-            data as MerchantInfoMerchantMerchantCity);
-      case MerchantInfoMerchantTemplate:
-        return merchantInfoMerchantTemplateToJson(
-            data as MerchantInfoMerchantTemplate);
-      case MerchantInfoMerchantTemplates:
-        return merchantInfoMerchantTemplatesToJson(
-            data as MerchantInfoMerchantTemplates);
-      case BrowseRecordsResponseEntity:
-        return browseRecordsResponseEntityToJson(
-            data as BrowseRecordsResponseEntity);
-      case BrowseRecordsResponseList:
-        return browseRecordsResponseListToJson(
-            data as BrowseRecordsResponseList);
-      case BrowseRecordsResponseListOrderEvent:
-        return browseRecordsResponseListOrderEventToJson(
-            data as BrowseRecordsResponseListOrderEvent);
-      case BrowseRecordsResponseListOrderEventMerchant:
-        return browseRecordsResponseListOrderEventMerchantToJson(
-            data as BrowseRecordsResponseListOrderEventMerchant);
-      case BrowseRecordsResponseListOrderEventMerchantMerchantCity:
-        return browseRecordsResponseListOrderEventMerchantMerchantCityToJson(
-            data as BrowseRecordsResponseListOrderEventMerchantMerchantCity);
-      case BrowseRecordsResponseListOrderEventMerchantMerchantProvince:
-        return browseRecordsResponseListOrderEventMerchantMerchantProvinceToJson(
-            data
-                as BrowseRecordsResponseListOrderEventMerchantMerchantProvince);
-      case BrowseRecordsResponseListOrderEventProduct:
-        return browseRecordsResponseListOrderEventProductToJson(
-            data as BrowseRecordsResponseListOrderEventProduct);
-      case BrowseRecordsResponseListOrderEventProductStore:
-        return browseRecordsResponseListOrderEventProductStoreToJson(
-            data as BrowseRecordsResponseListOrderEventProductStore);
-      case BrowseRecordsResponseListOrderEventProductStoreMerchantCity:
-        return browseRecordsResponseListOrderEventProductStoreMerchantCityToJson(
-            data
-                as BrowseRecordsResponseListOrderEventProductStoreMerchantCity);
-      case BrowseRecordsResponseListOrderEventProductStoreMerchantProvince:
-        return browseRecordsResponseListOrderEventProductStoreMerchantProvinceToJson(data
-            as BrowseRecordsResponseListOrderEventProductStoreMerchantProvince);
-      case BrowseRecordsResponseListOrderEventProductSkus:
-        return browseRecordsResponseListOrderEventProductSkusToJson(
-            data as BrowseRecordsResponseListOrderEventProductSkus);
-      case BrowseRecordsResponseListOrderEventProductFileJsonObj:
-        return browseRecordsResponseListOrderEventProductFileJsonObjToJson(
-            data as BrowseRecordsResponseListOrderEventProductFileJsonObj);
-      case BrowseRecordsResponseListOrderEventOnshelf:
-        return browseRecordsResponseListOrderEventOnshelfToJson(
-            data as BrowseRecordsResponseListOrderEventOnshelf);
-      case BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus:
-        return browseRecordsResponseListOrderEventOnshelfOnshelfSkusToJson(
-            data as BrowseRecordsResponseListOrderEventOnshelfOnshelfSkus);
-      case BrowseRecordsResponseListOrderEventOriginalEventProducts:
-        return browseRecordsResponseListOrderEventOriginalEventProductsToJson(
-            data as BrowseRecordsResponseListOrderEventOriginalEventProducts);
-      case BrowseRecordsResponseListOrderEventFileJsonObj:
-        return browseRecordsResponseListOrderEventFileJsonObjToJson(
-            data as BrowseRecordsResponseListOrderEventFileJsonObj);
-      case UserMerchantFunctionEntity:
-        return userMerchantFunctionEntityToJson(
-            data as UserMerchantFunctionEntity);
-      case PermissionsListItem:
-        return permissionsListItemToJson(data as PermissionsListItem);
-      case CustomerClerkListModelEntity:
-        return customerClerkListModelEntityToJson(
-            data as CustomerClerkListModelEntity);
-      case CustomerClerkListModelList:
-        return customerClerkListModelListToJson(
-            data as CustomerClerkListModelList);
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
-      case GetUserLowerInfoResponseData:
-        return getUserLowerInfoResponseDataToJson(
-            data as GetUserLowerInfoResponseData);
-      case GetUserLowerInfoResponseDataIncome:
-        return getUserLowerInfoResponseDataIncomeToJson(
-            data as GetUserLowerInfoResponseDataIncome);
-      case GetUserLowerInfoResponseDataMerchant:
-        return getUserLowerInfoResponseDataMerchantToJson(
-            data as GetUserLowerInfoResponseDataMerchant);
-      case CheckInFeeListEntity:
-        return checkInFeeListEntityToJson(data as CheckInFeeListEntity);
-      case DynamicNewsMerchantTagModelEntity:
-        return dynamicNewsMerchantTagModelEntityToJson(
-            data as DynamicNewsMerchantTagModelEntity);
-      case GetImMemberClerkInfoEntityData:
-        return getImMemberClerkInfoEntityDataToJson(
-            data as GetImMemberClerkInfoEntityData);
-      case GetImMemberClerkInfoEntityDataList:
-        return getImMemberClerkInfoEntityDataListToJson(
-            data as GetImMemberClerkInfoEntityDataList);
-      case CustomerOrderInfoEntity:
-        return customerOrderInfoEntityToJson(data as CustomerOrderInfoEntity);
-      case StudyResponse:
-        return studyResponseToJson(data as StudyResponse);
-      case StudyResponseModifiedTime:
-        return studyResponseModifiedTimeToJson(
-            data as StudyResponseModifiedTime);
-      case StudyResponseCreatedTime:
-        return studyResponseCreatedTimeToJson(data as StudyResponseCreatedTime);
-      case StudyResponseCateList:
-        return studyResponseCateListToJson(data as StudyResponseCateList);
-      case StudyResponseCateListModifiedTime:
-        return studyResponseCateListModifiedTimeToJson(
-            data as StudyResponseCateListModifiedTime);
-      case StudyResponseCateListCreatedTime:
-        return studyResponseCateListCreatedTimeToJson(
-            data as StudyResponseCateListCreatedTime);
-      case StudyResponseDataList:
-        return studyResponseDataListToJson(data as StudyResponseDataList);
-      case StudyResponseDataListModifiedTime:
-        return studyResponseDataListModifiedTimeToJson(
-            data as StudyResponseDataListModifiedTime);
-      case StudyResponseDataListCreatedTime:
-        return studyResponseDataListCreatedTimeToJson(
-            data as StudyResponseDataListCreatedTime);
-      case GetSettlementSumResponseData:
-        return getSettlementSumResponseDataToJson(
-            data as GetSettlementSumResponseData);
-      case GetTagCodeResponseData:
-        return getTagCodeResponseDataToJson(data as GetTagCodeResponseData);
-      case GetRecommendProductListResponseData:
-        return getRecommendProductListResponseDataToJson(
-            data as GetRecommendProductListResponseData);
-      case GetRecommendProductListItem:
-        return getRecommendProductListItemToJson(
-            data as GetRecommendProductListItem);
-      case GetRecommendProductListItemProduct:
-        return getRecommendProductListItemProductToJson(
-            data as GetRecommendProductListItemProduct);
-      case GetRecommendProductListItemMerchant:
-        return getRecommendProductListItemMerchantToJson(
-            data as GetRecommendProductListItemMerchant);
-      case MemberRechargeRequest:
-        return memberRechargeRequestToJson(data as MemberRechargeRequest);
-      case AgentDetailsDataEntity:
-        return agentDetailsDataEntityToJson(data as AgentDetailsDataEntity);
-      case AgentDetailsDataIncomelist7:
-        return agentDetailsDataIncomelist7ToJson(
-            data as AgentDetailsDataIncomelist7);
-      case AgentDetailsDataCountList7:
-        return agentDetailsDataCountList7ToJson(
-            data as AgentDetailsDataCountList7);
-      case GetClerkTagCodeListResponseData:
-        return getClerkTagCodeListResponseDataToJson(
-            data as GetClerkTagCodeListResponseData);
-      case GetUserShareResponseData:
-        return getUserShareResponseDataToJson(data as GetUserShareResponseData);
-      case CardDetailsResponseEntity:
-        return cardDetailsResponseEntityToJson(
-            data as CardDetailsResponseEntity);
-      case CardInfoResponseData:
-        return cardInfoResponseDataToJson(data as CardInfoResponseData);
-      case GetOtherCardInfoResponseDataGroupList:
-        return getOtherCardInfoResponseDataGroupListToJson(
-            data as GetOtherCardInfoResponseDataGroupList);
-      case GetBrowseByClerkIdResponseData:
-        return getBrowseByClerkIdResponseDataToJson(
-            data as GetBrowseByClerkIdResponseData);
-      case CorporateRankResponseEntity:
-        return corporateRankResponseEntityToJson(
-            data as CorporateRankResponseEntity);
-      case BankcarkListResponseData:
-        return bankcarkListResponseDataToJson(data as BankcarkListResponseData);
-      case BusinessTeamPartnerInfoEntity:
-        return businessTeamPartnerInfoEntityToJson(
-            data as BusinessTeamPartnerInfoEntity);
-      case BusinessTeamPartnerInfoSelfData:
-        return businessTeamPartnerInfoSelfDataToJson(
-            data as BusinessTeamPartnerInfoSelfData);
-      case BusinessTeamPartnerInfoSubData:
-        return businessTeamPartnerInfoSubDataToJson(
-            data as BusinessTeamPartnerInfoSubData);
-      case OverviewUserResponseEntity:
-        return overviewUserResponseEntityToJson(
-            data as OverviewUserResponseEntity);
-      case DelegateResponse:
-        return delegateResponseToJson(data as DelegateResponse);
-      case DelegateResponseList:
-        return delegateResponseListToJson(data as DelegateResponseList);
-      case DelegateResponseListStore:
-        return delegateResponseListStoreToJson(
-            data as DelegateResponseListStore);
-      case DelegateResponseListAgent:
-        return delegateResponseListAgentToJson(
-            data as DelegateResponseListAgent);
-      case DelegateResponseListProduct:
-        return delegateResponseListProductToJson(
-            data as DelegateResponseListProduct);
-      case DelegateResponseListProductStore:
-        return delegateResponseListProductStoreToJson(
-            data as DelegateResponseListProductStore);
-      case DelegateResponseListProductStoreMerchantCity:
-        return delegateResponseListProductStoreMerchantCityToJson(
-            data as DelegateResponseListProductStoreMerchantCity);
-      case DelegateResponseListProductSkus:
-        return delegateResponseListProductSkusToJson(
-            data as DelegateResponseListProductSkus);
-      case DelegateResponseListProductFileJsonObj:
-        return delegateResponseListProductFileJsonObjToJson(
-            data as DelegateResponseListProductFileJsonObj);
-      case GoodsRecommendEntity:
-        return goodsRecommendEntityToJson(data as GoodsRecommendEntity);
-      case GoodsRecommendList:
-        return goodsRecommendListToJson(data as GoodsRecommendList);
-      case GoodsRecommendListProduct:
-        return goodsRecommendListProductToJson(
-            data as GoodsRecommendListProduct);
-      case GoodsRecommendListMerchant:
-        return goodsRecommendListMerchantToJson(
-            data as GoodsRecommendListMerchant);
-      case GetConfigResponseData:
-        return getConfigResponseDataToJson(data as GetConfigResponseData);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case RealSourceInfo:
         return realSourceInfoFromJson(data as RealSourceInfo, json) as T;
       case RealSourceInfoList:
@@ -3446,6 +2634,8 @@ class JsonConvert<T> {
       case AgentManageLogisticsTemple:
         return agentManageLogisticsTempleToJson(
             data as AgentManageLogisticsTemple);
+      case AgentManageAuditEventSub:
+        return agentManageAuditEventSubToJson(data as AgentManageAuditEventSub);
       case DelegateResponse:
         return delegateResponseToJson(data as DelegateResponse);
       case DelegateResponseList:
@@ -3481,6 +2671,8 @@ class JsonConvert<T> {
       case GoodsManageReponseListMerchant:
         return goodsManageReponseListMerchantToJson(
             data as GoodsManageReponseListMerchant);
+      case GoodsManageAuditEventSub:
+        return goodsManageAuditEventSubToJson(data as GoodsManageAuditEventSub);
       case ProductAgentTagListEntity:
         return productAgentTagListEntityToJson(
             data as ProductAgentTagListEntity);
@@ -3507,6 +2699,9 @@ class JsonConvert<T> {
       case ProductManageReponseListFileJsonObj:
         return productManageReponseListFileJsonObjToJson(
             data as ProductManageReponseListFileJsonObj);
+      case ProductManageAuditEventSub:
+        return productManageAuditEventSubToJson(
+            data as ProductManageAuditEventSub);
       case ProductTypeEntity:
         return productTypeEntityToJson(data as ProductTypeEntity);
       case ProductTypeTypeList:
@@ -3774,162 +2969,8 @@ class JsonConvert<T> {
             data as MapInfoFeaturesPropertiesParent);
       case MapInfoFeaturesGeometry:
         return mapInfoFeaturesGeometryToJson(data as MapInfoFeaturesGeometry);
-<<<<<<< HEAD
       case ServiceList:
         return serviceListToJson(data as ServiceList);
-=======
-      case RecordListEntity:
-        return recordListEntityToJson(data as RecordListEntity);
-      case RecordListHistoryPageForClient:
-        return recordListHistoryPageForClientToJson(
-            data as RecordListHistoryPageForClient);
-      case RecordListHistoryPageForClientValue:
-        return recordListHistoryPageForClientValueToJson(
-            data as RecordListHistoryPageForClientValue);
-      case RecordListHistorySourceTypes:
-        return recordListHistorySourceTypesToJson(
-            data as RecordListHistorySourceTypes);
-      case TradingChannelResponseData:
-        return tradingChannelResponseDataToJson(
-            data as TradingChannelResponseData);
-      case CartSubmitPriceEntity:
-        return cartSubmitPriceEntityToJson(data as CartSubmitPriceEntity);
-      case GetCollectionListResponseData:
-        return getCollectionListResponseDataToJson(
-            data as GetCollectionListResponseData);
-      case GetCollectionListResponseDataMerchant:
-        return getCollectionListResponseDataMerchantToJson(
-            data as GetCollectionListResponseDataMerchant);
-      case GoodsManageReponseData:
-        return goodsManageReponseDataToJson(data as GoodsManageReponseData);
-      case GoodsManageReponseList:
-        return goodsManageReponseListToJson(data as GoodsManageReponseList);
-      case GoodsManageReponseListProduct:
-        return goodsManageReponseListProductToJson(
-            data as GoodsManageReponseListProduct);
-      case GoodsManageReponseListMerchant:
-        return goodsManageReponseListMerchantToJson(
-            data as GoodsManageReponseListMerchant);
-      case GoodsManageAuditEventSub:
-        return goodsManageAuditEventSubToJson(data as GoodsManageAuditEventSub);
-      case GoodsSourceEntity:
-        return goodsSourceEntityToJson(data as GoodsSourceEntity);
-      case GoodsSourceStore:
-        return goodsSourceStoreToJson(data as GoodsSourceStore);
-      case GoodsSourceStoreMerchantCity:
-        return goodsSourceStoreMerchantCityToJson(
-            data as GoodsSourceStoreMerchantCity);
-      case GoodsSourceStoreMerchantProvince:
-        return goodsSourceStoreMerchantProvinceToJson(
-            data as GoodsSourceStoreMerchantProvince);
-      case GoodsSourceSkus:
-        return goodsSourceSkusToJson(data as GoodsSourceSkus);
-      case GoodsSourceOrderLogisticsTemple:
-        return goodsSourceOrderLogisticsTempleToJson(
-            data as GoodsSourceOrderLogisticsTemple);
-      case GoodsSourceFileJsonObj:
-        return goodsSourceFileJsonObjToJson(data as GoodsSourceFileJsonObj);
-      case UnArrivalInfo:
-        return unArrivalInfoToJson(data as UnArrivalInfo);
-      case SettlementInfoResponseData:
-        return settlementInfoResponseDataToJson(
-            data as SettlementInfoResponseData);
-      case EditMyCardInfoResponseEntityEntity:
-        return editMyCardInfoResponseEntityEntityToJson(
-            data as EditMyCardInfoResponseEntityEntity);
-      case AgentLevelRequest:
-        return agentLevelRequestToJson(data as AgentLevelRequest);
-      case CompanyPartnerNewsEntity:
-        return companyPartnerNewsEntityToJson(data as CompanyPartnerNewsEntity);
-      case CompanyPartnerNewsList:
-        return companyPartnerNewsListToJson(data as CompanyPartnerNewsList);
-      case GetCardSignatureListResponseData:
-        return getCardSignatureListResponseDataToJson(
-            data as GetCardSignatureListResponseData);
-      case GetMerchantBankCardResponseData:
-        return getMerchantBankCardResponseDataToJson(
-            data as GetMerchantBankCardResponseData);
-      case PayPackageResponseData:
-        return payPackageResponseDataToJson(data as PayPackageResponseData);
-      case GetUserLowerTeamListResponseData:
-        return getUserLowerTeamListResponseDataToJson(
-            data as GetUserLowerTeamListResponseData);
-      case MemberCardDetailsEntity:
-        return memberCardDetailsEntityToJson(data as MemberCardDetailsEntity);
-      case MemberCardDetailsVipLevelInfo:
-        return memberCardDetailsVipLevelInfoToJson(
-            data as MemberCardDetailsVipLevelInfo);
-      case MemberCardDetailsNextVipLevelInfo:
-        return memberCardDetailsNextVipLevelInfoToJson(
-            data as MemberCardDetailsNextVipLevelInfo);
-      case ProductManageReponseEntity:
-        return productManageReponseEntityToJson(
-            data as ProductManageReponseEntity);
-      case ProductManageReponseList:
-        return productManageReponseListToJson(data as ProductManageReponseList);
-      case ProductManageReponseListStore:
-        return productManageReponseListStoreToJson(
-            data as ProductManageReponseListStore);
-      case ProductManageReponseListStoreMerchantCity:
-        return productManageReponseListStoreMerchantCityToJson(
-            data as ProductManageReponseListStoreMerchantCity);
-      case ProductManageReponseListSkus:
-        return productManageReponseListSkusToJson(
-            data as ProductManageReponseListSkus);
-      case ProductManageReponseListOrderLogisticsTemple:
-        return productManageReponseListOrderLogisticsTempleToJson(
-            data as ProductManageReponseListOrderLogisticsTemple);
-      case ProductManageReponseListCategoryCodes:
-        return productManageReponseListCategoryCodesToJson(
-            data as ProductManageReponseListCategoryCodes);
-      case ProductManageReponseListFileJsonObj:
-        return productManageReponseListFileJsonObjToJson(
-            data as ProductManageReponseListFileJsonObj);
-      case ProductManageAuditEventSub:
-        return productManageAuditEventSubToJson(
-            data as ProductManageAuditEventSub);
-      case GetIncomePageResponseData:
-        return getIncomePageResponseDataToJson(
-            data as GetIncomePageResponseData);
-      case PayFrpcodesModelEntity:
-        return payFrpcodesModelEntityToJson(data as PayFrpcodesModelEntity);
-      case IdCardInfo:
-        return idCardInfoToJson(data as IdCardInfo);
-      case IdCardInfoCardRegion:
-        return idCardInfoCardRegionToJson(data as IdCardInfoCardRegion);
-      case IdCardInfoFaceRect:
-        return idCardInfoFaceRectToJson(data as IdCardInfoFaceRect);
-      case IdCardInfoFaceRectCenter:
-        return idCardInfoFaceRectCenterToJson(data as IdCardInfoFaceRectCenter);
-      case IdCardInfoFaceRectSize:
-        return idCardInfoFaceRectSizeToJson(data as IdCardInfoFaceRectSize);
-      case IdCardInfoFaceRectVertices:
-        return idCardInfoFaceRectVerticesToJson(
-            data as IdCardInfoFaceRectVertices);
-      case MerchantInfoResponseData:
-        return merchantInfoResponseDataToJson(data as MerchantInfoResponseData);
-      case MerchantInfoResponseDataMerchantCity:
-        return merchantInfoResponseDataMerchantCityToJson(
-            data as MerchantInfoResponseDataMerchantCity);
-      case MerchantInfoResponseDataTemplates:
-        return merchantInfoResponseDataTemplatesToJson(
-            data as MerchantInfoResponseDataTemplates);
-      case MerchantInfoResponseDataServices:
-        return merchantInfoResponseDataServicesToJson(
-            data as MerchantInfoResponseDataServices);
-      case MerchantInfoResponseDataCheckProducts:
-        return merchantInfoResponseDataCheckProductsToJson(
-            data as MerchantInfoResponseDataCheckProducts);
-      case MerchantInfoResponseDataProducts:
-        return merchantInfoResponseDataProductsToJson(
-            data as MerchantInfoResponseDataProducts);
-      case GetClerkMerchantData:
-        return getClerkMerchantDataToJson(data as GetClerkMerchantData);
-      case GetClerkMerchantDataList:
-        return getClerkMerchantDataListToJson(data as GetClerkMerchantDataList);
-      case GetAddressBookSearchData:
-        return getAddressBookSearchDataToJson(data as GetAddressBookSearchData);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case CartLogisticsTempleEntity:
         return cartLogisticsTempleEntityToJson(
             data as CartLogisticsTempleEntity);
@@ -4149,7 +3190,6 @@ class JsonConvert<T> {
         return memberRechargeRequestToJson(data as MemberRechargeRequest);
       case MerchantStepRequest:
         return merchantStepRequestToJson(data as MerchantStepRequest);
-<<<<<<< HEAD
       case MerchantTypeBuyRequest:
         return merchantTypeBuyRequestToJson(data as MerchantTypeBuyRequest);
       case OrderBatchRequest:
@@ -4182,66 +3222,10 @@ class JsonConvert<T> {
         return payResponseDataToJson(data as PayResponseData);
       case PayResponseDataParams:
         return payResponseDataParamsToJson(data as PayResponseDataParams);
-=======
-      case TagTreeEntity:
-        return tagTreeEntityToJson(data as TagTreeEntity);
-      case TagTreeSubs:
-        return tagTreeSubsToJson(data as TagTreeSubs);
-      case TagTreeSubsIcons:
-        return tagTreeSubsIconsToJson(data as TagTreeSubsIcons);
-      case TagTreeSubsSubs:
-        return tagTreeSubsSubsToJson(data as TagTreeSubsSubs);
-      case TagTreeSubsSubsIcons:
-        return tagTreeSubsSubsIconsToJson(data as TagTreeSubsSubsIcons);
-      case BusinessTeamPartnerListEntity:
-        return businessTeamPartnerListEntityToJson(
-            data as BusinessTeamPartnerListEntity);
-      case BusinessTeamPartnerListList:
-        return businessTeamPartnerListListToJson(
-            data as BusinessTeamPartnerListList);
-      case GetStyleAllResponseEntity:
-        return getStyleAllResponseEntityToJson(
-            data as GetStyleAllResponseEntity);
-      case GetStyleAllResponseData:
-        return getStyleAllResponseDataToJson(data as GetStyleAllResponseData);
-      case DelCardSignatureResponseEntity:
-        return delCardSignatureResponseEntityToJson(
-            data as DelCardSignatureResponseEntity);
-      case AgentManageReponseEntityEntity:
-        return agentManageReponseEntityEntityToJson(
-            data as AgentManageReponseEntityEntity);
-      case AgentManageReponseEntityList:
-        return agentManageReponseEntityListToJson(
-            data as AgentManageReponseEntityList);
-      case AgentManageReponseEntityListAgent:
-        return agentManageReponseEntityListAgentToJson(
-            data as AgentManageReponseEntityListAgent);
-      case AgentManageReponseEntityListProduct:
-        return agentManageReponseEntityListProductToJson(
-            data as AgentManageReponseEntityListProduct);
-      case AgentManageReponseEntityListProductStore:
-        return agentManageReponseEntityListProductStoreToJson(
-            data as AgentManageReponseEntityListProductStore);
-      case AgentManageReponseEntityListProductStoreMerchantCity:
-        return agentManageReponseEntityListProductStoreMerchantCityToJson(
-            data as AgentManageReponseEntityListProductStoreMerchantCity);
-      case AgentManageReponseEntityListProductSkus:
-        return agentManageReponseEntityListProductSkusToJson(
-            data as AgentManageReponseEntityListProductSkus);
-      case AgentManageReponseEntityListProductFileJsonObj:
-        return agentManageReponseEntityListProductFileJsonObjToJson(
-            data as AgentManageReponseEntityListProductFileJsonObj);
-      case AgentManageLogisticsTemple:
-        return agentManageLogisticsTempleToJson(
-            data as AgentManageLogisticsTemple);
-      case AgentManageAuditEventSub:
-        return agentManageAuditEventSubToJson(data as AgentManageAuditEventSub);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case PayResultWechatEntity:
         return payResultWechatEntityToJson(data as PayResultWechatEntity);
       case PayResultWechatParams:
         return payResultWechatParamsToJson(data as PayResultWechatParams);
-<<<<<<< HEAD
       case PaySubmitCommitEntity:
         return paySubmitCommitEntityToJson(data as PaySubmitCommitEntity);
       case PaySubmitCommitParams:
@@ -4501,152 +3485,6 @@ class JsonConvert<T> {
       case FerightEbtityListNotlogisticAreaList:
         return ferightEbtityListNotlogisticAreaListToJson(
             data as FerightEbtityListNotlogisticAreaList);
-=======
-      case DynamicNewsTypeModelEntity:
-        return dynamicNewsTypeModelEntityToJson(
-            data as DynamicNewsTypeModelEntity);
-      case GoodsVipCounponsResponseEntityEntity:
-        return goodsVipCounponsResponseEntityEntityToJson(
-            data as GoodsVipCounponsResponseEntityEntity);
-      case LivePushGetFileListItem:
-        return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
-      case ShoppingRequest:
-        return shoppingRequestToJson(data as ShoppingRequest);
-      case OrderCancelCoomplainEntity:
-        return orderCancelCoomplainEntityToJson(
-            data as OrderCancelCoomplainEntity);
-      case OrderCancelCoomplainStore:
-        return orderCancelCoomplainStoreToJson(
-            data as OrderCancelCoomplainStore);
-      case OrderCancelCoomplainStoreMerchantCity:
-        return orderCancelCoomplainStoreMerchantCityToJson(
-            data as OrderCancelCoomplainStoreMerchantCity);
-      case OrderCancelCoomplainOnshelfStore:
-        return orderCancelCoomplainOnshelfStoreToJson(
-            data as OrderCancelCoomplainOnshelfStore);
-      case OrderCancelCoomplainOnshelfStoreMerchantCity:
-        return orderCancelCoomplainOnshelfStoreMerchantCityToJson(
-            data as OrderCancelCoomplainOnshelfStoreMerchantCity);
-      case OrderCancelCoomplainUser:
-        return orderCancelCoomplainUserToJson(data as OrderCancelCoomplainUser);
-      case OrderCancelCoomplainCoupons:
-        return orderCancelCoomplainCouponsToJson(
-            data as OrderCancelCoomplainCoupons);
-      case OrderCancelCoomplainVariables:
-        return orderCancelCoomplainVariablesToJson(
-            data as OrderCancelCoomplainVariables);
-      case OrderCancelCoomplainLogs:
-        return orderCancelCoomplainLogsToJson(data as OrderCancelCoomplainLogs);
-      case OrderCancelCoomplainProduct:
-        return orderCancelCoomplainProductToJson(
-            data as OrderCancelCoomplainProduct);
-      case OrderCancelCoomplainProductStore:
-        return orderCancelCoomplainProductStoreToJson(
-            data as OrderCancelCoomplainProductStore);
-      case OrderCancelCoomplainProductStoreMerchantCity:
-        return orderCancelCoomplainProductStoreMerchantCityToJson(
-            data as OrderCancelCoomplainProductStoreMerchantCity);
-      case OrderCancelCoomplainProductSkus:
-        return orderCancelCoomplainProductSkusToJson(
-            data as OrderCancelCoomplainProductSkus);
-      case OrderCancelCoomplainProductFileJsonObj:
-        return orderCancelCoomplainProductFileJsonObjToJson(
-            data as OrderCancelCoomplainProductFileJsonObj);
-      case OrderCancelCoomplainAfterSale:
-        return orderCancelCoomplainAfterSaleToJson(
-            data as OrderCancelCoomplainAfterSale);
-      case OrderCancelCoomplainSettlements:
-        return orderCancelCoomplainSettlementsToJson(
-            data as OrderCancelCoomplainSettlements);
-      case OrderCancelCoomplainSettlementsUser:
-        return orderCancelCoomplainSettlementsUserToJson(
-            data as OrderCancelCoomplainSettlementsUser);
-      case OrderCancelCoomplainAfterSales:
-        return orderCancelCoomplainAfterSalesToJson(
-            data as OrderCancelCoomplainAfterSales);
-      case OrderCancelCoomplainOrderAfter:
-        return orderCancelCoomplainOrderAfterToJson(
-            data as OrderCancelCoomplainOrderAfter);
-      case CustomerDetailsChartEntityEntity:
-        return customerDetailsChartEntityEntityToJson(
-            data as CustomerDetailsChartEntityEntity);
-      case CustomerDetailsChartEntityCustomerPayList:
-        return customerDetailsChartEntityCustomerPayListToJson(
-            data as CustomerDetailsChartEntityCustomerPayList);
-      case CustomerDetailsChartEntityShareList:
-        return customerDetailsChartEntityShareListToJson(
-            data as CustomerDetailsChartEntityShareList);
-      case GetVideoPlazaListResponseData:
-        return getVideoPlazaListResponseDataToJson(
-            data as GetVideoPlazaListResponseData);
-      case GetVideoPlazaListItem:
-        return getVideoPlazaListItemToJson(data as GetVideoPlazaListItem);
-      case GetVideoPlazaListItemJsonUrlItem:
-        return getVideoPlazaListItemJsonUrlItemToJson(
-            data as GetVideoPlazaListItemJsonUrlItem);
-      case GetVideoPlazaListItemOrderEvent:
-        return getVideoPlazaListItemOrderEventToJson(
-            data as GetVideoPlazaListItemOrderEvent);
-      case LivePushProductsEntity:
-        return livePushProductsEntityToJson(data as LivePushProductsEntity);
-      case LivePushProductsList:
-        return livePushProductsListToJson(data as LivePushProductsList);
-      case LivePushProductsListProduct:
-        return livePushProductsListProductToJson(
-            data as LivePushProductsListProduct);
-      case LivePushProductsListMerchant:
-        return livePushProductsListMerchantToJson(
-            data as LivePushProductsListMerchant);
-      case LivePushProductsListInRewardEventProduct:
-        return livePushProductsListInRewardEventProductToJson(
-            data as LivePushProductsListInRewardEventProduct);
-      case ServiceRequest:
-        return serviceRequestToJson(data as ServiceRequest);
-      case BranchShowData:
-        return branchShowDataToJson(data as BranchShowData);
-      case GetMyCardInfoResponseData:
-        return getMyCardInfoResponseDataToJson(
-            data as GetMyCardInfoResponseData);
-      case CustomerOptEntity:
-        return customerOptEntityToJson(data as CustomerOptEntity);
-      case CompanyNews:
-        return companyNewsToJson(data as CompanyNews);
-      case CompanyNewsList:
-        return companyNewsListToJson(data as CompanyNewsList);
-      case CompanyNewsListEventList:
-        return companyNewsListEventListToJson(data as CompanyNewsListEventList);
-      case CompanyNewsListEventListProduct:
-        return companyNewsListEventListProductToJson(
-            data as CompanyNewsListEventListProduct);
-      case CompanyNewsListEventListMerchant:
-        return companyNewsListEventListMerchantToJson(
-            data as CompanyNewsListEventListMerchant);
-      case CheckInClerk365Request:
-        return checkInClerk365RequestToJson(data as CheckInClerk365Request);
-      case UserInfoResponseData:
-        return userInfoResponseDataToJson(data as UserInfoResponseData);
-      case UserInfoResponseDataCertList:
-        return userInfoResponseDataCertListToJson(
-            data as UserInfoResponseDataCertList);
-      case UserInfoResponseDataMySolution:
-        return userInfoResponseDataMySolutionToJson(
-            data as UserInfoResponseDataMySolution);
-      case UserInfoResponseDataMySquare:
-        return userInfoResponseDataMySquareToJson(
-            data as UserInfoResponseDataMySquare);
-      case UserInfoResponseDataMyHelp:
-        return userInfoResponseDataMyHelpToJson(
-            data as UserInfoResponseDataMyHelp);
-      case UserInfoResponseDataMyMerchant:
-        return userInfoResponseDataMyMerchantToJson(
-            data as UserInfoResponseDataMyMerchant);
-      case UserInfoResponseDataMerchants:
-        return userInfoResponseDataMerchantsToJson(
-            data as UserInfoResponseDataMerchants);
-      case GetChatroomListResponseData:
-        return getChatroomListResponseDataToJson(
-            data as GetChatroomListResponseData);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       case UsageInfo:
         return usageInfoToJson(data as UsageInfo);
       case UsageInfoList:
@@ -5119,30 +3957,17 @@ class JsonConvert<T> {
     if (type == (BusinessSortResponseEntity).toString()) {
       return BusinessSortResponseEntity().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (GetClerkTagCodeListResponseData).toString()) {
       return GetClerkTagCodeListResponseData().fromJson(json);
     }
     if (type == (MyCardInfoData).toString()) {
       return MyCardInfoData().fromJson(json);
-=======
-    if (type == (CustomerClerkListModelEntity).toString()) {
-      return CustomerClerkListModelEntity().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (GetAddressBookSearchData).toString()) {
       return GetAddressBookSearchData().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (GetClerkMerchantData).toString()) {
       return GetClerkMerchantData().fromJson(json);
-=======
-    if (type == (OrderGetTrackingEntity).toString()) {
-      return OrderGetTrackingEntity().fromJson(json);
-    }
-    if (type == (GetUserLowerInfoResponseData).toString()) {
-      return GetUserLowerInfoResponseData().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (GetClerkMerchantDataList).toString()) {
       return GetClerkMerchantDataList().fromJson(json);
@@ -5456,6 +4281,9 @@ class JsonConvert<T> {
     if (type == (AgentManageLogisticsTemple).toString()) {
       return AgentManageLogisticsTemple().fromJson(json);
     }
+    if (type == (AgentManageAuditEventSub).toString()) {
+      return AgentManageAuditEventSub().fromJson(json);
+    }
     if (type == (DelegateResponse).toString()) {
       return DelegateResponse().fromJson(json);
     }
@@ -5495,6 +4323,9 @@ class JsonConvert<T> {
     if (type == (GoodsManageReponseListMerchant).toString()) {
       return GoodsManageReponseListMerchant().fromJson(json);
     }
+    if (type == (GoodsManageAuditEventSub).toString()) {
+      return GoodsManageAuditEventSub().fromJson(json);
+    }
     if (type == (ProductAgentTagListEntity).toString()) {
       return ProductAgentTagListEntity().fromJson(json);
     }
@@ -5521,6 +4352,9 @@ class JsonConvert<T> {
     }
     if (type == (ProductManageReponseListFileJsonObj).toString()) {
       return ProductManageReponseListFileJsonObj().fromJson(json);
+    }
+    if (type == (ProductManageAuditEventSub).toString()) {
+      return ProductManageAuditEventSub().fromJson(json);
     }
     if (type == (ProductTypeEntity).toString()) {
       return ProductTypeEntity().fromJson(json);
@@ -6047,16 +4881,8 @@ class JsonConvert<T> {
     if (type == (OrderInfoProfitStore).toString()) {
       return OrderInfoProfitStore().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (OrderInfoProfitOnshelfStore).toString()) {
       return OrderInfoProfitOnshelfStore().fromJson(json);
-=======
-    if (type == (GoodsManageAuditEventSub).toString()) {
-      return GoodsManageAuditEventSub().fromJson(json);
-    }
-    if (type == (GoodsSourceEntity).toString()) {
-      return GoodsSourceEntity().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (OrderInfoProfitUser).toString()) {
       return OrderInfoProfitUser().fromJson(json);
@@ -6139,16 +4965,8 @@ class JsonConvert<T> {
     if (type == (ServiceRequest).toString()) {
       return ServiceRequest().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (ShoppingRequest).toString()) {
       return ShoppingRequest().fromJson(json);
-=======
-    if (type == (ProductManageAuditEventSub).toString()) {
-      return ProductManageAuditEventSub().fromJson(json);
-    }
-    if (type == (GetIncomePageResponseData).toString()) {
-      return GetIncomePageResponseData().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (UpgradeRequest).toString()) {
       return UpgradeRequest().fromJson(json);
@@ -6333,16 +5151,8 @@ class JsonConvert<T> {
     if (type == (ProjectInfoProductSkus).toString()) {
       return ProjectInfoProductSkus().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (ProjectInfoProductFileJsonObj).toString()) {
       return ProjectInfoProductFileJsonObj().fromJson(json);
-=======
-    if (type == (AgentManageAuditEventSub).toString()) {
-      return AgentManageAuditEventSub().fromJson(json);
-    }
-    if (type == (PayResultWechatEntity).toString()) {
-      return PayResultWechatEntity().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (ProjectInfoProductStore).toString()) {
       return ProjectInfoProductStore().fromJson(json);
@@ -6350,7 +5160,6 @@ class JsonConvert<T> {
     if (type == (ProjectInfoProductStoreMerchantCity).toString()) {
       return ProjectInfoProductStoreMerchantCity().fromJson(json);
     }
-<<<<<<< HEAD
     if (type == (ProjectInfoProductStoreMerchantProvince).toString()) {
       return ProjectInfoProductStoreMerchantProvince().fromJson(json);
     }
@@ -6359,16 +5168,6 @@ class JsonConvert<T> {
     }
     if (type == (RealSourceInfoList).toString()) {
       return RealSourceInfoList().fromJson(json);
-=======
-    if (type == (GoodsVipCounponsResponseEntityEntity).toString()) {
-      return GoodsVipCounponsResponseEntityEntity().fromJson(json);
-    }
-    if (type == (LivePushGetFileListItem).toString()) {
-      return LivePushGetFileListItem().fromJson(json);
-    }
-    if (type == (ShoppingRequest).toString()) {
-      return ShoppingRequest().fromJson(json);
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
     }
     if (type == (RealSourceInfoListStore).toString()) {
       return RealSourceInfoListStore().fromJson(json);
@@ -7253,7 +6052,6 @@ class JsonConvert<T> {
           .map<MyCardInfoData>((e) => MyCardInfoData().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<GetAddressBookSearchData>[] is M) {
       return data
           .map<GetAddressBookSearchData>(
@@ -7261,9 +6059,6 @@ class JsonConvert<T> {
           .toList() as M;
     }
     if (<GetClerkMerchantData>[] is M) {
-=======
-    if (<CustomerClerkListModelEntity>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<GetClerkMerchantData>((e) => GetClerkMerchantData().fromJson(e))
           .toList() as M;
@@ -7274,17 +6069,7 @@ class JsonConvert<T> {
               (e) => GetClerkMerchantDataList().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<GetMerchantListData>[] is M) {
-=======
-    if (<OrderGetTrackingEntity>[] is M) {
-      return data
-          .map<OrderGetTrackingEntity>(
-              (e) => OrderGetTrackingEntity().fromJson(e))
-          .toList() as M;
-    }
-    if (<GetUserLowerInfoResponseData>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<GetMerchantListData>((e) => GetMerchantListData().fromJson(e))
           .toList() as M;
@@ -7841,6 +6626,12 @@ class JsonConvert<T> {
               (e) => AgentManageLogisticsTemple().fromJson(e))
           .toList() as M;
     }
+    if (<AgentManageAuditEventSub>[] is M) {
+      return data
+          .map<AgentManageAuditEventSub>(
+              (e) => AgentManageAuditEventSub().fromJson(e))
+          .toList() as M;
+    }
     if (<DelegateResponse>[] is M) {
       return data
           .map<DelegateResponse>((e) => DelegateResponse().fromJson(e))
@@ -7917,6 +6708,12 @@ class JsonConvert<T> {
               (e) => GoodsManageReponseListMerchant().fromJson(e))
           .toList() as M;
     }
+    if (<GoodsManageAuditEventSub>[] is M) {
+      return data
+          .map<GoodsManageAuditEventSub>(
+              (e) => GoodsManageAuditEventSub().fromJson(e))
+          .toList() as M;
+    }
     if (<ProductAgentTagListEntity>[] is M) {
       return data
           .map<ProductAgentTagListEntity>(
@@ -7969,6 +6766,12 @@ class JsonConvert<T> {
       return data
           .map<ProductManageReponseListFileJsonObj>(
               (e) => ProductManageReponseListFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProductManageAuditEventSub>[] is M) {
+      return data
+          .map<ProductManageAuditEventSub>(
+              (e) => ProductManageAuditEventSub().fromJson(e))
           .toList() as M;
     }
     if (<ProductTypeEntity>[] is M) {
@@ -9028,17 +7831,7 @@ class JsonConvert<T> {
               (e) => SharesPartnerDetailsModelCustomerCountList7().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<BankSmsResponseData>[] is M) {
-=======
-    if (<GoodsManageAuditEventSub>[] is M) {
-      return data
-          .map<GoodsManageAuditEventSub>(
-              (e) => GoodsManageAuditEventSub().fromJson(e))
-          .toList() as M;
-    }
-    if (<GoodsSourceEntity>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<BankSmsResponseData>((e) => BankSmsResponseData().fromJson(e))
           .toList() as M;
@@ -9202,17 +7995,7 @@ class JsonConvert<T> {
               (e) => TradingChannelResponseData().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<VerifyBankSmsResponseData>[] is M) {
-=======
-    if (<ProductManageAuditEventSub>[] is M) {
-      return data
-          .map<ProductManageAuditEventSub>(
-              (e) => ProductManageAuditEventSub().fromJson(e))
-          .toList() as M;
-    }
-    if (<GetIncomePageResponseData>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<VerifyBankSmsResponseData>(
               (e) => VerifyBankSmsResponseData().fromJson(e))
@@ -9534,17 +8317,7 @@ class JsonConvert<T> {
                   .fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>[] is M) {
-=======
-    if (<AgentManageAuditEventSub>[] is M) {
-      return data
-          .map<AgentManageAuditEventSub>(
-              (e) => AgentManageAuditEventSub().fromJson(e))
-          .toList() as M;
-    }
-    if (<PayResultWechatEntity>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<RealSourceInfoListOrderRealEstateAttachEstateUnitInfosMedias>(
               (e) =>
@@ -9567,7 +8340,6 @@ class JsonConvert<T> {
               RealSourceInfoListOrderRealEstateAttachEstateTags().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<RealSourceInfoListFileJsonObj>[] is M) {
       return data
           .map<RealSourceInfoListFileJsonObj>(
@@ -9575,27 +8347,14 @@ class JsonConvert<T> {
           .toList() as M;
     }
     if (<PersonalAcEntity>[] is M) {
-=======
-    if (<GoodsVipCounponsResponseEntityEntity>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e))
           .toList() as M;
     }
-<<<<<<< HEAD
     if (<FeeItem>[] is M) {
       return data.map<FeeItem>((e) => FeeItem().fromJson(e)).toList() as M;
     }
     if (<FeeItemDefaultSelect>[] is M) {
-=======
-    if (<LivePushGetFileListItem>[] is M) {
-      return data
-          .map<LivePushGetFileListItem>(
-              (e) => LivePushGetFileListItem().fromJson(e))
-          .toList() as M;
-    }
-    if (<ShoppingRequest>[] is M) {
->>>>>>> 5494b20463cde9ea22824eb14cec1c57266b7935
       return data
           .map<FeeItemDefaultSelect>((e) => FeeItemDefaultSelect().fromJson(e))
           .toList() as M;

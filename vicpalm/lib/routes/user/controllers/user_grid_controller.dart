@@ -489,7 +489,7 @@ class UserGripController {
           text: '掌创推荐',
           image: 'assets/images/user/user_tab_page/icon_zan.png',
           onPressFunc: () {
-            _navRoutersPress('掌创推荐');
+            _navRoutersPress('掌创推荐')
           },
         ));
       }
