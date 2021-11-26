@@ -110,6 +110,17 @@ class OtherCardDetailsController extends GetxController
     _productName(value);
   }
 
+  /// 菜单栏是在正在加载中
+  final _isLoadingInMenu = true.obs;
+
+  ///
+  bool get isLoadingInMenu => _isLoadingInMenu.value;
+
+  ///
+  set isLoadingInMenu(bool value) {
+    _isLoadingInMenu(value);
+  }
+
   /// 动态列表菜单名称
   final _newName = '动态列表'.obs;
 
@@ -256,6 +267,8 @@ class OtherCardDetailsController extends GetxController
       _newName(_resultNewsName?.value ?? '动态列表');
     } catch (error) {
       Logger().debug('getMenuName', error: error);
+    } finally {
+      _isLoadingInMenu(false);
     }
   }
 

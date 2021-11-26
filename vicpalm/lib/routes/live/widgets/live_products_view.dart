@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +25,9 @@ class LiveProductsView extends StatelessWidget {
 
   ///  列表控制器
   final listController = DSListController<InreWardResponseList>();
+
+  ///
+  final shoppingCartController = Get.find<ShoppingCartController>();
 
   @override
   Widget build(BuildContext context) {
@@ -111,20 +116,45 @@ class LiveProductsView extends StatelessWidget {
                 if (!changeStatus.value)
                   //是否显示商品
                   Expanded(
-                    child: DSList<InreWardResponseList>.list(
-                        listController: listController,
-                        requestNetworkData: (int page) async {
-                          final result =
-                              await controller.getData(pageIndex: "$page");
-                          return DSListRequestNetworkResult<
-                              InreWardResponseList>(
-                            noMore: result.page == page,
-                            data: result.xList ?? [],
-                          );
-                        },
-                        itemBuilder: (InreWardResponseList item, int index) {
-                          return getGoods(item, context);
-                        }),
+                    child: Stack(
+                      children: [
+                        DSList<InreWardResponseList>.list(
+                            listController: listController,
+                            requestNetworkData: (int page) async {
+                              final result =
+                                  await controller.getData(pageIndex: "$page");
+                              return DSListRequestNetworkResult<
+                                  InreWardResponseList>(
+                                noMore: result.page == page,
+                                data: result.xList ?? [],
+                              );
+                            },
+                            itemBuilder:
+                                (InreWardResponseList item, int index) {
+                              return getGoods(item, context);
+                            }),
+                        //购物车小图标
+                        Positioned(
+                            bottom: 70,
+                            right: 16,
+                            child: DSTouchable(
+                              onPress: () {
+                                Get.toNamed<dynamic>(
+                                    GoodsPageKeys.shoppingCartPage);
+                              },
+                              child: Obx(
+                                () => DSBadge(
+                                  content: shoppingCartController.count,
+                                  child: DSImage.asset(
+                                    "assets/images/live/live_shop.png",
+                                    width: 60,
+                                    height: 60,
+                                  ),
+                                ),
+                              ),
+                            ))
+                      ],
+                    ),
                   ),
               ],
             )));
@@ -239,8 +269,8 @@ class LiveProductsView extends StatelessWidget {
 
   ///  分类tab
   Widget getTab() {
-    if (controller.type.typeList.isNotEmpty) {
-      List<Widget> list = controller.type.typeList.asMap().keys.map((index) {
+    if ((controller.type.typeList ?? []).isNotEmpty) {
+      List<Widget> list = controller.type.typeList!.asMap().keys.map((index) {
         return Obx(() {
           return DSTagTheme(
               data: DSTagThemeData(
@@ -258,7 +288,7 @@ class LiveProductsView extends StatelessWidget {
                   controller.selectType = index;
                   listController.refresh();
                 },
-                title: controller.type.typeList[index].name ?? "",
+                title: controller.type.typeList![index].name ?? "",
               ));
         });
       }).toList();

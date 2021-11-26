@@ -2,12 +2,15 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controll
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+import 'business_card_news_header.dart';
 
 /// 名片详情 - 动态列表
 class BusinessCardNews extends StatefulWidget {
@@ -31,10 +34,11 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
 
   ///
   Widget _buildBody(BuildContext context) {
-    return DSList<CompanyNewsList>.list(
-      listController: _businessCardController.newDSListController,
+    return DSList<CompanyNewsList>.sliver(
+      listType: DSListType.listView,
       primary: true,
       refreshable: false,
+      listController: _businessCardController.newDSListController,
       padding: EdgeInsets.symmetric(
         horizontal: Get.context!.wbSize.s12,
         vertical: Get.context!.wbSize.s12,
@@ -42,10 +46,27 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
       requestNetworkData: (int index) async =>
           _cardDetailController.getNewsListApi(index),
       firstRefresh: true,
-      // frameRendering: true,
+      frameRendering: true,
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,
+      header: BusinessCardNewsHeader(
+        cardDetails: _cardDetailController.cardDetails,
+      ),
+      sliversBuilder: (context, list) => [
+        SliverPinnedToBoxAdapter(
+          child: _pinnedHeader(),
+        ),
+        list,
+      ],
     );
+  }
+
+  Widget _header() {
+    return Container(height: 60, color: Colors.red);
+  }
+
+  Widget _pinnedHeader() {
+    return Container(height: 60, color: Colors.red);
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

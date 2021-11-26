@@ -23,4 +23,10 @@ class LivePageKeys {
 
   /// 视频播放页
   static const String playVoid = '/playVoid';
+
+  /// 直播-主播端-账户管理
+  static const String LiveAccountManage = '/LiveAccountManagePage';
+
+  /// 直播-主播端-直播间设置
+  static const String LivePushSetting = '/LivePushSetting';
 }

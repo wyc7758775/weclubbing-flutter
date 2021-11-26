@@ -25,6 +25,11 @@ class _IncomePageState extends State<IncomePage>
   @override
   bool get wantKeepAlive => true;
 
+  @override
+  void initState() {
+    super.initState();
+  }
+
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
 
