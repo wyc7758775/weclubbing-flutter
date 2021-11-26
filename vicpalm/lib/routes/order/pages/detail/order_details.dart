@@ -24,6 +24,7 @@ import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'order_detail_after_address.dart';
 import 'order_detail_product.dart';
@@ -120,20 +121,7 @@ class OrderDetails extends GetView<dynamic> {
                         _buildOrderUser(),
                         OrderDetailAfterAddress(),
                         _buildAfter(),
-
-                        /// todo: 做到这里
-                        Container(
-                          margin: const EdgeInsets.symmetric(
-                              vertical: 12, horizontal: 12),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.circular(12)),
-                            color: Colors.white,
-                          ),
-                          child: OrderAgent(
-                              orderBelongTo: _props.orderBelongType,
-                              order: _orderController.orderInfoEntity),
-                        ), // 代销
+                        _buildAgent(), // 代销
                         OrderDetailProduct(
                           orderDetailEntity: _orderController.orderInfoEntity,
                           orderBelongTo: _props.orderBelongType,
@@ -161,46 +149,76 @@ class OrderDetails extends GetView<dynamic> {
   //   await _orderController.getOrderInfo(_props.code.toString());
   // }
 
+  Widget _buildAgent() {
+    if (!_orderItemController.isShowAgentInfo(
+        _orderController.orderInfoEntity, _props.orderBelongType)) {
+      final wbSize = Get.context!.wbSize;
+      return Container(
+        margin: EdgeInsets.only(
+            left: wbSize.s12, right: wbSize.s12, bottom: wbSize.s12),
+        padding: EdgeInsets.symmetric(horizontal: wbSize.s12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(Radius.circular(wbSize.s12)),
+          color: Colors.white,
+        ),
+        child: OrderAgent(
+            orderBelongTo: _props.orderBelongType,
+            order: _orderController.orderInfoEntity),
+      );
+    } else {
+      return const SizedBox.shrink();
+    }
+  }
+
   /// 消费券码
   Widget _buildCouponCode() {
     if (!_orderController.isShowCouponCode()) {
       return const SizedBox();
     }
     final String couponCode = _orderController.getCouponCodes();
-    return DSTouchable(
-        onPress: () {
-          _orderController.qrShow(couponCode);
-        },
-        child: Container(
-          margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.all(Radius.circular(12)),
-            color: DSColors.white,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '消费券码',
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                          color: DSColors.black),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Text(couponCode)
-                  ],
+    return Container(
+      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '消费券码',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      color: DSColors.black),
                 ),
-              )
-            ],
+                const SizedBox(
+                  height: 10,
+                ),
+                Text(couponCode)
+              ],
+            ),
           ),
-        ));
+          SizedBox(
+            width: Get.context!.wbSize.s8,
+          ),
+          DSTouchable(
+            onPress: () {
+              _orderController.qrShow(couponCode);
+            },
+            child: Icon(
+              Icons.qr_code,
+              color: DSColors.primaryColor,
+              size: 25,
+            ),
+          )
+        ],
+      ),
+    );
   }
 
   /// 虚拟串号
@@ -319,6 +337,7 @@ class OrderDetails extends GetView<dynamic> {
     );
   }
 
+  /// todo: 这里写得太垃圾。等重构完状态的显示问题再进行处理吧
   Widget _buildReplenishText(String? replenishText, int endPayTime) {
     if (replenishText == 'status1') {
       final String tipText = _props.orderBelongType == OrderBelongToType.user
@@ -341,6 +360,26 @@ class OrderDetails extends GetView<dynamic> {
           ),
           Text(' 后自动取消',
               style: TextStyle(color: DSColors.black26, fontSize: 14)),
+        ],
+      );
+    } else if (replenishText == 'status2ByService') {
+      return Row(
+        children: [
+          Text('自动核销截止倒计时：',
+              style: TextStyle(color: DSColors.black26, fontSize: 14)),
+          DSCountdown(
+            duration: Duration(
+                milliseconds: _orderController.orderInfoEntity.dueTime ?? 0),
+            onChange: (value) {},
+            builder: (value) {
+              return Text(
+                Util.getEndTimeText(
+                    _orderController.orderInfoEntity.dueTime ?? 0,
+                    hasUnitType: DateUnitType.day),
+                style: TextStyle(color: DSColors.white, fontSize: 14),
+              );
+            },
+          )
         ],
       );
     } else {
@@ -400,17 +439,14 @@ class OrderDetails extends GetView<dynamic> {
             children: [
               Row(
                 children: [
-                  DSText(
-                    data: tagText,
-                    style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: DSColors.white),
+                  Text(
+                    tagText,
+                    style: context.t16.color_white(context),
                   )
                 ],
               ),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: context.wbSize.s8,
               ),
               Row(
                 children: [
@@ -434,10 +470,12 @@ class OrderDetails extends GetView<dynamic> {
           children: [
             const DSDivider(),
             Obx(() => OrderAction(
-                order: _orderController.orderInfoEntity,
-                listController: _props.listController,
-                orderBelongTo: _props.orderBelongType,
-                isShowAfterAfter: true))
+                  order: _orderController.orderInfoEntity,
+                  listController: _props.listController,
+                  orderBelongTo: _props.orderBelongType,
+                  isShowAfterAfter: true,
+                  routerKey: OrderActionRouteKeys.orderDetail,
+                ))
           ],
         ));
   }

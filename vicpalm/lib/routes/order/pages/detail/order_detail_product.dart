@@ -263,7 +263,11 @@ class OrderDetailProduct extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              PriceRow(name: '商品总价', value: totalPrice),
+              PriceRow(
+                name: '商品总价',
+                value: totalPrice,
+                isShowLine: false,
+              ),
               SizedBox(
                 height: DSCommonStyles.spacingXs,
               ),
