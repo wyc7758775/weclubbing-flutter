@@ -182,11 +182,11 @@ class SettleInController extends GetxController with SettleInService {
   ///
   void setService(List<FeePayInfoServices>? services) {
     ///赋值servicesSelected
-    final sers = services;
+    final sers = services ?? <FeePayInfoServices>[];
     final ndefault = <FeeItemDefaultSelect>[];
     if (sers != null) {
       for (var i = 0; i < servicesSelected.length; i++) {
-        for (var j = 0; j < sers!.length; j++) {
+        for (var j = 0; j < sers.length; j++) {
           if (servicesSelected[i].code == sers[j].code) {
             ndefault.add(servicesSelected[i]);
             sers[i].choose = true;

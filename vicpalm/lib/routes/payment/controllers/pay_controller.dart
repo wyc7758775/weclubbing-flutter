@@ -419,17 +419,20 @@ class PayController extends GetxController with PayService {
 
       /// 判断支付通道是否存在
       assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+
       /// 判断支付通道是否存在
       assert(temp.merchantCode != null && temp.merchantCode!.isNotEmpty);
+
       /// 判断支付通道是否存在
       assert(temp.channel != null && temp.channel!.isNotEmpty);
+
       /// 判断支付通道是否存在
       assert(temp.amount != null);
+
       /// 判断支付通道是否存在
       // assert(temp.couponCode != null && temp.couponCode!.isNotEmpty);
       /// 判断支付通道是否存在
       // assert(temp.bankCard != null && temp.bankCard!.isNotEmpty);
-
 
       if ((temp.frpCode ?? "").isEmpty) {
         DSToast.show(text: "frpCode为空, 暂无可用支付通道");
@@ -437,7 +440,8 @@ class PayController extends GetxController with PayService {
       }
 
       memberRechargePay(
-        model: temp,).then((value) {
+        model: temp,
+      ).then((value) {
         if (value != null) {
           judgeThirdOrBankType(item: value);
         }
@@ -450,7 +454,7 @@ class PayController extends GetxController with PayService {
       temp.frpCode = selectPay;
       assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
       final loadingFn = DSToast.show(type: DSToastType.loading);
-      await getBatchPayInfo(
+      getBatchPayInfo(
         params: temp,
 // >>>>>>> 63e6e1c7ce284c4742cda3653b7aaa1c23173ed6
       ).then((value) {
@@ -459,8 +463,6 @@ class PayController extends GetxController with PayService {
         }
       });
 // <<<<<<< HEAD
-
-
 
     } else if (internalType == BuyType.redEnvelope) {}
 // =======
