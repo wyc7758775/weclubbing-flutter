@@ -15,6 +15,16 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+/// 展示这里模块的入口路由
+enum OrderActionRouteKeys {
+  /// 订单列表
+  orderList,
+
+  /// 订单详情
+  orderDetail
+}
 
 /// 订单action
 class OrderAction extends StatelessWidget {
@@ -33,7 +43,8 @@ class OrderAction extends StatelessWidget {
       required this.order,
       required this.listController,
       required this.orderBelongTo,
-      this.isShowAfterAfter})
+      this.isShowAfterAfter,
+      this.routerKey = OrderActionRouteKeys.orderList})
       : super(key: key);
 
   /// orderItem 控制器
@@ -54,6 +65,9 @@ class OrderAction extends StatelessWidget {
 
   ///
   final bool? isShowAfterAfter;
+
+  ///
+  final OrderActionRouteKeys? routerKey;
 
   /// 当前按钮
   List<Widget>? _options;
@@ -191,7 +205,22 @@ class OrderAction extends StatelessWidget {
           type: DSButtonType.primary,
           size: DSButtonSize.medium,
           text: '修改物流单号'),
-      OrderButtonInUser.damage: const DSText(data: '退款将被扣除违约金'),
+      OrderButtonInUser.damage: Row(
+        children: [
+          const Text(
+            '退款将被扣除违约金',
+            textAlign: TextAlign.right,
+            style: TextStyle(color: Colors.red),
+          ),
+          SizedBox(width: Get.context!.wbSize.s8),
+          DSButton(
+              onPress: () =>
+                  {_orderController.routeChat(order, OrderImTargetType.agent)},
+              type: DSButtonType.primary,
+              size: DSButtonSize.medium,
+              text: '联系卖家')
+        ],
+      ),
       OrderButtonInUser.payment: const Expanded(
         child: Text(
           '该定金商品不可退款',
@@ -305,10 +334,6 @@ class OrderAction extends StatelessWidget {
             isShowAfterAfter != null ? isShowAfterAfter as bool : false);
     List<Widget> tempList = []; // 占位符
     if (orderBelongTo == OrderBelongToType.user) {
-      final extraButtons = [
-        OrderButtonInUser.damage,
-        OrderButtonInUser.payment
-      ];
       userButtons.forEach((key, value) {
         if (target.contains(key)) {
           tempList.add(_packContainer(value));
@@ -343,7 +368,6 @@ class OrderAction extends StatelessWidget {
             Expanded(
                 child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
-              // crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.end,
               children: _options as List<Widget>,
             )),
@@ -355,7 +379,7 @@ class OrderAction extends StatelessWidget {
 
   /// 截止时间
   Widget _buildDeadline() {
-    if (order.status != 1) {
+    if (order.status != 1 || (routerKey == OrderActionRouteKeys.orderDetail)) {
       return const SizedBox();
     }
     return Row(
