@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/proxy_details_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/proxy_details_controller.dart';
@@ -757,7 +758,10 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                 checkInST: item.checkInST,
                 checkInET: item.checkInET,
                 onPress: () {
-                  print('print 09:30: ${item}');
+                  Get.toNamed<dynamic>(
+                    CompanyPageKeys.companyDetailsPage,
+                    arguments: item.code,
+                  );
                 },
               );
             },

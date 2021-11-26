@@ -1,13 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/bindings/home_search_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_search_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/search/goods_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/promote_common.dart';
@@ -16,6 +16,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/home/bindings/home_search_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
@@ -37,9 +38,6 @@ class HomeSearchPage extends StatefulWidget {
 class _HomeSearchPageState extends State<HomeSearchPage> {
   /// 控制器
   final _homeSearchController = Get.find<HomeSearchController>();
-
-  /// 搜索框控制器
-  // final _searchController = Get.put(SearchController());
 
   @override
   void initState() {
@@ -152,31 +150,37 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: List.generate(merchantItem.length, (index) {
-                        return Container(
-                          width: 50,
-                          margin: EdgeInsets.only(
-                            left: index == 0 ? 0 : DSCommonStyles.spacingSm,
-                            right: DSCommonStyles.spacingSm,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              DSImage.network(
-                                merchantItem[index].headimg ?? "",
-                                width: 50,
-                                height: 50,
-                                fit: BoxFit.cover,
-                              ),
-                              Text(
-                                merchantItem[index].name ?? "",
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  fontSize: 12,
+                        return DSTouchable(
+                          onPress: () {
+                            Get.toNamed<dynamic>(
+                              CompanyPageKeys.companyDetailsPage,
+                              arguments: merchantItem[index].code,
+                            );
+                          },
+                          child: Container(
+                            width: 50,
+                            margin: EdgeInsets.only(
+                              left: index == 0 ? 0 : DSCommonStyles.spacingSm,
+                              right: DSCommonStyles.spacingSm,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                DSImage.network(
+                                  merchantItem[index].headimg ?? "",
+                                  width: 50,
+                                  height: 50,
+                                  fit: BoxFit.cover,
                                 ),
-                              ),
-                            ],
+                                Text(
+                                  merchantItem[index].name ?? "",
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.t14,
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       }),
@@ -234,10 +238,11 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
                                 ? 4
                                 : newsItem.length
                             : 0, (index) {
-                      return Container();
-                      // return CompanyNewsItem(
-                      //   news: newsItem[index],
-                      // );
+                      // return Container();
+                      return CompanyNewsItem(
+                        dataList: _homeSearchController.newsList,
+                        index: index,
+                      );
                     }),
                   ),
                 ],
@@ -285,10 +290,10 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         listController: _homeSearchController.newsController,
         requestNetworkData: _homeSearchController.getMerchantNewsPages,
         itemBuilder: (CompanyNewsList item, int index) {
-          // return CompanyNewsItem(
-          //   news: item,
-          // );
-          return Container();
+          return CompanyNewsItem(
+            dataList: _homeSearchController.newsList,
+            index: index,
+          );
         },
       ),
     );
