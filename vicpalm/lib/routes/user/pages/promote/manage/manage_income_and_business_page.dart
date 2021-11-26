@@ -110,7 +110,7 @@ class _ManageIncomeAndBusinessPageState
         ),
         Column(
           children: [
-            titleView(title: "我推广的收益"),
+            if (status) titleView(title: "我推广的收益"),
             Container(
               // color: Colors.redAccent,
               color: DSColors.white,
@@ -196,7 +196,7 @@ class _ManageIncomeAndBusinessPageState
         ),
         Column(
           children: [
-            titleView(title: "我自己的入驻"),
+            if (status) titleView(title: "我自己的入驻"),
             Container(
               // color: Colors.redAccent,
               color: DSColors.white,

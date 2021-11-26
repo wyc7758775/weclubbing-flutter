@@ -83,7 +83,7 @@ class UserGripController {
             parameters: {'pageType': '商品管理'});
         break;
       case '货源管理':
-        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange,
+        Get.toNamed<dynamic>(GoodsManagePageKeys.productMange,
             parameters: {'pageType': '货源管理'});
         break;
       case '推广收益':
