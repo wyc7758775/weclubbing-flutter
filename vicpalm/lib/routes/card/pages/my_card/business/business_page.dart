@@ -250,7 +250,7 @@ class _BusinessPageState extends State<BusinessPage>
     final double windowWidth = MediaQuery.of(context).size.width;
     return <Widget>[
       _buildTitleBar(context),
-      const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      // const SliverToBoxAdapter(child: BusinessCardFunctions()),
       const SliverToBoxAdapter(child: BusinessCardCopartner()),
       const SliverToBoxAdapter(child: BusinessCardLive()),
       const SliverToBoxAdapter(child: BusinessCardSign()),
@@ -270,15 +270,15 @@ class _BusinessPageState extends State<BusinessPage>
           toolbarActiveIconColor: Colors.black87,
           titleText:
               _cardDetailController.cardDetails.merchantName.toString(),
-          actionsBuilder: (
-            BuildContext context,
-            double shrinkOffset,
-            double? minExtent,
-            double maxExtent,
-            bool overlapsContent,
-          ) {
-            return [buildDsPopoverButtonView(shrinkOffset)];
-          },
+          // actionsBuilder: (
+          //   BuildContext context,
+          //   double shrinkOffset,
+          //   double? minExtent,
+          //   double maxExtent,
+          //   bool overlapsContent,
+          // ) {
+          //   return [buildDsPopoverButtonView(shrinkOffset)];
+          // },
           background: Stack(
             children: [
               _buildBackgroundImageBar(context),
