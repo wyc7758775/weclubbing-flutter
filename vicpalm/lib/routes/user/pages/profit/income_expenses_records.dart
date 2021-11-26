@@ -88,7 +88,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
         {"title": "全部"},
         {"title": "全民赚佣"},
         {"title": "合伙人提成"},
-        {"title": "推广收益"}
+        // {"title": "推广收益"}
       ]
     },
     {

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -6,6 +7,8 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -940,5 +943,56 @@ mixin CompanyService {
     }
 
     return MerchantInfoMerchant();
+  }
+
+  /// 获取企业货源分类列表
+  Future<ProductTypeEntity> getMerchantSourceTypeListService(
+      {required String merchantCode}) async {
+    try {
+      final result = await ApiClient().getResult<ProductTypeEntity>(
+          path: MerchantApi.merchantSourceTypeList,
+          query: <String, dynamic>{
+            "storeCode": merchantCode,
+            "countProduct": 0,
+            "excludeEmpty": 1,
+            "statuses": "[1]",
+            "agency": 1,
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantSourceTypeListService", error: e);
+    }
+
+    return ProductTypeEntity();
+  }
+
+  /// 获取企业货源列表
+  Future<GoodsSourceSquareData> getMerchantSourceListService(
+      {required String merchantCode,
+      required int pageIndex,
+      String? categoryCode}) async {
+    try {
+      final result = await ApiClient().getResult<GoodsSourceSquareData>(
+          path: MerchantApi.merchantSourceList,
+          query: <String, dynamic>{
+            "storeCode": merchantCode,
+            "pageIndex": pageIndex,
+            "pageLimit": 10,
+            "isChannel": 1,
+            "statuses": "[1]",
+            "categoryCode": categoryCode,
+            "excludedTypeCodes": Platform.isIOS ? "[\"virtual\"]" : null,
+            "hidden": Platform.isIOS ? 0 : null,
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantSourceListService", error: e);
+    }
+
+    return GoodsSourceSquareData();
   }
 }

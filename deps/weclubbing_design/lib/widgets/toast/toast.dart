@@ -283,7 +283,7 @@ class DSToast extends StatelessWidget {
           );
         }
         final _maxLines =
-            (multiline ? maxLines : (maxLines ?? (isIconType ? 2 : 1))) ?? 1;
+            multiline ? (maxLines ?? 2) : (maxLines ?? (isIconType ? 2 : 1));
         return Container(
           width: isIconType ? _toastThemeData.iconTypeWidth : null,
           height: isIconType ? _toastThemeData.iconTypeHeight : null,
