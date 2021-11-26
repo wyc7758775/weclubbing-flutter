@@ -517,6 +517,7 @@ class _VideoPageState extends State<VideoPage> {
               child: AliPlayer(
                 controller: _controller!,
                 allowFullScreen: false,
+                showControlsBottomBar: false,
                 deviceOrientationsOnEnterFullScreen: const [
                   DeviceOrientation.landscapeLeft,
                   DeviceOrientation.landscapeRight,
@@ -580,13 +581,9 @@ class _VideoPageState extends State<VideoPage> {
 
   @override
   void dispose() {
-    if (_videoPlayerController != null) {
-      _videoPlayerController!.dispose();
-    }
+    _videoPlayerController?.dispose();
 
-    if (_controller != null) {
-      _controller!.dispose();
-    }
+    _controller?.dispose();
     super.dispose();
   }
 }

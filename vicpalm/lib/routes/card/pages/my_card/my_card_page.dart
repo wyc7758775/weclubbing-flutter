@@ -558,7 +558,7 @@ class _MyCartPageState extends State<MyCartPage>
                 //       ? Container()
                 //       : headerView();
                 // }),
-                // emptyWidget: Container(),
+                emptyWidget: Container(),
                 header: headerView(),
                 itemBuilder: (CardInfoResponseData item, int index) {
                   return _itemBuilder(item);
