@@ -149,8 +149,8 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取旗下精英数
-  Future<int> getMerchantElitesCount() async {
-    return await getElitesCount() ?? 0;
+  Future<int> getMerchantElitesCount({required String merchantCode}) async {
+    return await getElitesCount(merchantCode: merchantCode) ?? 0;
   }
 
   /// 获取企业是否有会员系统(显示签到)

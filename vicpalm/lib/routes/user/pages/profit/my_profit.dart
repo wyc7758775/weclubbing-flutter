@@ -3,12 +3,11 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/profit_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/map_data_view.dart';
+// import 'package:com_weclubbing_vicpalm/routes/user/widgets/map_data_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -68,6 +67,13 @@ class _MyProfitState extends State<MyProfit> {
     return PageWidget(
       titleLabel: "我的收益",
       /*
+      body: MerchantMap(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.width,
+      ),
+
+       */
+      /*
       body: Column(
         children: [
           // MapWidget(),
@@ -93,7 +99,6 @@ class _MyProfitState extends State<MyProfit> {
             child: Column(
               children: [
                 // MapWidget(),
-                // MerchantMap(),
                 getPanel(),
                 getAction(),
               ],

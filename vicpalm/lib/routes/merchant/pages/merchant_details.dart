@@ -266,7 +266,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     });
 
     /// 旗下精英数
-    controller.getMerchantElitesCount().then((value) {
+    controller.getMerchantElitesCount(merchantCode: merchantCode).then((value) {
       countParent(value);
     });
 
@@ -761,6 +761,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(8)),
           color: DSColors.white),
+      child: Column(
+        children: [
+          // MapWidget(),
+        ],
+      ),
     );
   }
 

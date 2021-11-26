@@ -44,6 +44,7 @@ class MerchantHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    helper.isFavorites(merchantInfo.merchant?.isFavorites == 1);
     return SliverPinnedPersistentHeader(
         delegate: MySliverPinnedPersistentHeaderDelegate(
             maxExtentProtoType: getHeader(),
