@@ -279,175 +279,88 @@ class LiveDetailPage extends StatelessWidget {
         data: result.xList ?? [],
       );
     }, itemBuilder: (LiveDetailList liveDetailList, int index) {
-      return item(liveDetailList, context, size);
+      return item(liveDetailList, context, size, index);
     });
   }
 
   ///  item 参数见名思意
-  Widget item(LiveDetailList item, BuildContext context, Size size) {
-    if (item.isPlay == 1) {
-      return Column(
-        children: [
-          Container(
-            height: 88,
-            width: size.width - 24,
-            margin: const EdgeInsets.only(right: 12.0, left: 12.0, top: 12.0),
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(12.0),
-            ),
-            child: Row(
-              children: [
-                Container(
+  Widget item(LiveDetailList item, BuildContext context, Size size, int index) {
+    if (index == 0) {
+      return Container(
+        height: 88,
+        width: size.width - 24,
+        margin: const EdgeInsets.only(right: 12.0, left: 12.0, top: 12.0),
+        decoration: BoxDecoration(
+          color: DSColors.white,
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              margin: const EdgeInsets.all(12.0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8.0),
+                child: DSImage.network(
+                  livePlayController.chatroomInfo.bgUrl ?? "",
                   width: 64,
                   height: 64,
-                  margin: const EdgeInsets.all(12.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8.0),
-                    child: DSImage.network(
-                      livePlayController.chatroomInfo.bgUrl ?? "",
-                      width: 64,
-                      height: 64,
-                      fit: BoxFit.fill,
-                    ),
-                  ),
+                  fit: BoxFit.fill,
                 ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 12.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(livePlayController.chatroomInfo.description ?? "",
-                            style: context.t14.color_black(context)),
-                        const SizedBox(height: 4),
-                        Text(
-                          "直播中",
-                          style: context.t12.color_black_50(context),
-                        ),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.only(top: 12.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(livePlayController.chatroomInfo.description ?? "",
+                        style: context.t14.color_black(context)),
+                    const SizedBox(height: 4),
+                    Text(
+                      "直播中",
+                      style: context.t12.color_black_50(context),
+                    ),
 
-                        // if (item.isPlay == 1) item(item, context, size),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Obx(
-                              () => Text(
-                                  "${livePlayController.chatroomInfo.affiliationsCount ?? "0"}人观看",
-                                  style: context.t11.color_858c96(context)),
-                            ),
-                            DSTouchable(
-                              onPress: () {
-                                Get.back<dynamic>();
-                              },
-                              child: Container(
-                                height: 20,
-                                width: 56,
-                                alignment: Alignment.center,
-                                margin:
-                                    const EdgeInsets.only(top: 7, right: 12),
-                                decoration: BoxDecoration(
-                                    color: DSColors.main_color_blue,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                    border: Border.all(
-                                        color: DSColors.main_color_blue)),
-                                child: Text(
-                                  "进入直播",
-                                  style: context.t11.color_white(context),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                )
-              ],
-            ),
-          ),
-          Container(
-            height: 88,
-            width: size.width - 24,
-            margin: const EdgeInsets.only(right: 12.0, left: 12.0, top: 12.0),
-            decoration: BoxDecoration(
-              color: DSColors.white,
-              borderRadius: BorderRadius.circular(12.0),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  margin: const EdgeInsets.all(12.0),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8.0),
-                    child: DSImage.network(item.fileBg ?? "",
-                        width: 64, height: 64),
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 12.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    // if (item.isPlay == 1) item(item, context, size),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(item.fileName ?? "",
-                            style: context.t14.color_black(context)),
-                        const SizedBox(height: 4),
-                        Text(
-                          "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
-                          style: context.t12.color_black_50(context),
+                        Obx(
+                          () => Text(
+                              "${livePlayController.chatroomInfo.affiliationsCount ?? "0"}人观看",
+                              style: context.t11.color_858c96(context)),
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            DSTouchable(
-                              onPress: () {
-                                DSDialog.show(
-                                    titleText: "提示",
-                                    titleTextStyle: context.t16.bold,
-                                    confirmText: "前往",
-                                    confirmTextStyle:
-                                        context.t14.color_black(context),
-                                    contentWidget: const Text(
-                                        "当前正在观看直播中，前往观看录播会关闭当前直播，是否前往"),
-                                    onConfirm: () {
-                                      livePlayController.aliPlayerController
-                                          .pause();
-                                      Get.toNamed<dynamic>(
-                                          LivePageKeys.playVoid,
-                                          parameters: {
-                                            "url": item.videoUrl ?? ""
-                                          });
-                                    });
-                              },
-                              child: Container(
-                                height: 20,
-                                width: 56,
-                                alignment: Alignment.center,
-                                margin:
-                                    const EdgeInsets.only(top: 7, right: 12),
-                                decoration: BoxDecoration(
-                                    color: DSColors.white,
-                                    borderRadius: BorderRadius.circular(10.0),
-                                    border: Border.all(
-                                        color: DSColors.main_color_blue)),
-                                child: Text(
-                                  "查看录播",
-                                  style: context.t11.color_2e6dff(context),
-                                ),
-                              ),
+                        DSTouchable(
+                          onPress: () {
+                            Get.back<dynamic>();
+                          },
+                          child: Container(
+                            height: 20,
+                            width: 56,
+                            alignment: Alignment.center,
+                            margin: const EdgeInsets.only(top: 7, right: 12),
+                            decoration: BoxDecoration(
+                                color: DSColors.main_color_blue,
+                                borderRadius: BorderRadius.circular(10.0),
+                                border: Border.all(
+                                    color: DSColors.main_color_blue)),
+                            child: Text(
+                              "进入直播",
+                              style: context.t11.color_white(context),
                             ),
-                          ],
-                        )
+                          ),
+                        ),
                       ],
-                    ),
-                  ),
-                )
-              ],
-            ),
-          )
-        ],
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
       );
     }
     return Container(
