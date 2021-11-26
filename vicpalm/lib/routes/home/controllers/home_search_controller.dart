@@ -216,8 +216,8 @@ class HomeSearchController extends GetxController
     if (result != null) {
       if (page == 1) {
         _newsList.clear();
-        _newsList.addAll(result.xList ?? []);
       }
+      _newsList.addAll(result.xList ?? []);
 
       return DSListRequestNetworkResult(
         noMore: (result.count ?? 0) <= (page * limit),

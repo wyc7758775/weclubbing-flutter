@@ -153,7 +153,6 @@ class GoodsManageItemController extends GetxController {
       getGoodsTypeText(goodsItemInfo.product!.typeCode.toString());
 
       _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
-      _goodsTypeText = goodsTypeMap['goodsTypeText'].toString();
       // ignore: cast_nullable_to_non_nullable
       _goodsTypeFontColor = goodsTypeMap['goodsTypeTextFontColor'] as Color;
     }

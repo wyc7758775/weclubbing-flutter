@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_item_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -17,15 +16,18 @@ class GoodsOptionsWidget extends StatelessWidget {
   final _goodsManageController = Get.put(GoodsManageController());
 
   /// 商品管理控制器
-  final _goodsManageItemController = Get.put(GoodsManageItemController());
 
   /// 商品管理类别
   GoodsItemType? type = GoodsItemType.shelf;
+
+  ///销售总量
+  String? totalNum = "";
 
   /// 构造初始化
   GoodsOptionsWidget({
     Key? key,
     this.type,
+    this.totalNum,
   }) : super(key: key);
 
   @override
@@ -112,9 +114,9 @@ class GoodsOptionsWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (_goodsManageItemController.totalNum != '')
+          if (totalNum != null && totalNum!.isNotEmpty)
             DSText(
-              data: '销售量：${_goodsManageItemController.totalNum}',
+              data: '销售量：$totalNum',
               style: TextStyle(color: DSColors.color_858C96),
             )
           else
@@ -171,12 +173,6 @@ class GoodsOptionsWidget extends StatelessWidget {
       child: Obx(() => Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // if (_goodsManageItemController.totalNum != '')
-              //   DSText(
-              //     data: '销售量：${_goodsManageItemController.totalNum}',
-              //     style: TextStyle(color: DSColors.color_858C96),
-              //   )
-              // else
               const SizedBox(),
               agentOptions[_goodsManageController.agentGoodsType.toString()] ??
                   Container()

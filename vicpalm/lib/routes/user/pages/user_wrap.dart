@@ -231,12 +231,12 @@ class _UserWrapState extends State<UserWrap> {
                               color: DSColors.white,
                               width: 1,
                             ),
-                            shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: DSImage.asset(
-                              'assets/images/user/user_tab_page/mine.png',
-                              width: 50,
-                              height: 50),
+                              'assets/images/user/user_tab_page/def_user_head.png',
+                              width: 60,
+                              height: 60),
                         ),
                         Expanded(
                           child: Container(
