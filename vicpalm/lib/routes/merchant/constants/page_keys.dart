@@ -20,4 +20,7 @@ class CompanyPageKeys {
 
   /// 企业展示
   static const String merchantNewsList = "/merchantNewsList";
+
+  /// 企业货源列表
+  static const String merchantSourceList = "/merchantSourceList";
 }
