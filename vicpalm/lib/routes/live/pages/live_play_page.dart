@@ -1,11 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -310,55 +314,77 @@ class _LivePlayPageState extends State<LivePlayPage>
               Expanded(child: Container()),
               Column(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    padding: const EdgeInsets.all(6),
-                    margin: const EdgeInsets.only(bottom: 2),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18.0),
-                        color: Colors.black.withOpacity(0.5)),
-                    child: DSImage.asset(
-                      "assets/images/im/icon_database.png",
-                    ),
-                  ),
-                  Text('资料库', style: context.t12.color_white(context)),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    padding: const EdgeInsets.all(7),
-                    margin: const EdgeInsets.only(top: 12, bottom: 2),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(18.0),
-                      color: Colors.black.withOpacity(0.5),
-                    ),
-                    child: DSImage.asset(
-                      "assets/images/im/icon_manager.png",
-                    ),
-                  ),
-                  Text('成为合伙人', style: context.t12.color_white(context)),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    padding: const EdgeInsets.all(6),
-                    margin: const EdgeInsets.only(top: 12, bottom: 2),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18.0),
-                        color: Colors.black.withOpacity(0.5)),
-                    child: DSImage.asset("assets/images/im/icon_videotape.png"),
-                  ),
-                  Text('分享', style: context.t12.color_white(context)),
-                  Container(
-                    width: 36,
-                    height: 36,
-                    padding: const EdgeInsets.all(6),
-                    margin: const EdgeInsets.only(top: 12, bottom: 2),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18.0),
-                        color: Colors.black.withOpacity(0.5)),
-                    child: DSImage.asset("assets/images/im/icon_more.png"),
-                  ),
-                  Text('更多', style: context.t12.color_white(context)),
+                  DSTouchable(
+                      onPress: () {},
+                      child: littleIcon(
+                          "assets/images/im/icon_database.png", "资料库")),
+                  DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(
+                          CardPageKeys.applyCard,
+                          arguments: {
+                            "item": ApplyRequest(
+                                merchantCode:
+                                    controller.merchantInfo.merchant?.code ??
+                                        "",
+                                company:
+                                    controller.merchantInfo.merchant?.name ??
+                                        ""),
+                          },
+                        );
+                      },
+                      child: littleIcon(
+                          "assets/images/im/icon_manager.png", "成为合伙人")),
+                  DSTouchable(
+                      onPress: () {
+                        Share.shareLive(
+                            liveCode:
+                                controller.merchantInfo.merchant?.code ?? "");
+                      },
+                      child: littleIcon(
+                          "assets/images/im/icon_videotape.png", "分享")),
+                  DSTouchable(
+                      onPress: () {
+                        Get.bottomSheet<dynamic>(Container(
+                          height: 100,
+                          decoration: BoxDecoration(
+                            color: DSColors.white,
+                            borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(12.0),
+                                topRight: Radius.circular(12.0)),
+                          ),
+                          child: DSTouchable(
+                            onPress: () {
+                              Get.toNamed<dynamic>(UserPageKeys.promoter,
+                                  parameters: {
+                                    "code": controller
+                                            .merchantInfo.merchant?.code ??
+                                        ""
+                                  });
+                            },
+                            child: Container(
+                              margin: const EdgeInsets.all(20.0),
+                              alignment: Alignment.centerLeft,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.comment_outlined,
+                                    size: 35,
+                                    color: DSColors.black,
+                                  ),
+                                  Text(
+                                    "投诉",
+                                    style: context.t14.bold,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ));
+                      },
+                      child:
+                          littleIcon("assets/images/im/icon_more.png", "更多")),
                 ],
               ),
             ],
@@ -475,6 +501,28 @@ class _LivePlayPageState extends State<LivePlayPage>
       height: 258,
       width: 208,
       color: DSColors.white.withOpacity(0),
+    );
+  }
+
+  ///
+  Widget littleIcon(String url, String text) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12.0),
+      child: Column(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            padding: const EdgeInsets.all(6),
+            margin: const EdgeInsets.only(bottom: 2),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(18.0),
+                color: Colors.black.withOpacity(0.5)),
+            child: DSImage.asset(url),
+          ),
+          Text(text, style: context.t12.color_white(context)),
+        ],
+      ),
     );
   }
 }

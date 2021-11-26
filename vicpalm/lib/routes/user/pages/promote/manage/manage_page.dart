@@ -34,28 +34,23 @@ class ManagePage extends StatefulWidget {
 }
 
 class _ManagePageState extends State<ManagePage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
-  /// 筛选菜单key
-  final GlobalKey _filterMenu = GlobalKey();
-
-  /// CustomScrollView控制器
-  final ScrollController _scrollController = ScrollController();
-
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
-
-  late TabController _tabController;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _promoteController.manageRequest();
   }
 
   /// 进度条
@@ -754,6 +749,9 @@ class _ManagePageState extends State<ManagePage>
                     Expanded(
                       child: DSTouchable(
                         onPress: () {
+                          _promoteController.startDT = "";
+                          _promoteController.endDT = "";
+                          _promoteController.timeCurrentIndex = 0;
                           _promoteController.handleReset();
                         },
                         child: Container(
@@ -777,7 +775,7 @@ class _ManagePageState extends State<ManagePage>
                           if (cancels != null) {
                             cancels!();
                           }
-                          // _promoteController.getData();
+                          _promoteController.listController.silentRefresh();
                           Navigator.pop(context);
                         },
                         child: Container(
@@ -828,7 +826,6 @@ class _ManagePageState extends State<ManagePage>
       ),
       SliverPinnedToBoxAdapter(
         child: Container(
-          key: _filterMenu,
           width: MediaQuery.of(context).size.width,
           height: 50,
           color: Colors.white,
@@ -846,8 +843,8 @@ class _ManagePageState extends State<ManagePage>
       primary: true,
       // cacheable: false,
       // refreshable: false,
-      // frameRendering: true,
-      requestNetworkData: _promoteController.getDatas,
+      listController: _promoteController.listController,
+      requestNetworkData: _promoteController.getDataResult,
       itemBuilder: (GetPromoterRelationListData item, int index) {
         return MerchantItemPage(
           name: item.name,
@@ -861,10 +858,13 @@ class _ManagePageState extends State<ManagePage>
     );
   }
 
-  Widget _buildContent(BuildContext context, ScrollPhysics physics,
-      Widget? header, Widget? footer) {
+  Widget _buildContent(
+    BuildContext context,
+    ScrollPhysics physics,
+    Widget? header,
+    Widget? footer,
+  ) {
     return ExtendedNestedScrollViewWithBounce(
-      controller: _scrollController,
       physics: physics,
       pinnedHeaderSliverHeightBuilder: () => 36,
       headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
@@ -904,11 +904,7 @@ class _ManagePageState extends State<ManagePage>
         )
       ],
       body: DSRefresher.builder(
-        // scrollController: _scrollController,
-        // onRefresh: _homeController.refreshHomeTabPage,
-        // onRefresh: _promoteController.refreshs,
-        // onLoad: _promoteController.getDatas,
-        controller: _promoteController.manageRefresher,
+        onRefresh: _promoteController.manageRequest,
         builder: _buildContent,
       ),
     );
@@ -1007,45 +1003,5 @@ class _ManagePageState extends State<ManagePage>
   @override
   void dispose() {
     super.dispose();
-  }
-}
-
-class NewUserProgressWidget extends StatelessWidget {
-  int progress;
-  double width = 200;
-  double height = 20;
-  double radius = 5;
-
-  NewUserProgressWidget(this.progress);
-
-  @override
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: ClipRRect(
-          borderRadius: BorderRadius.all(Radius.circular(radius)),
-          child: Stack(
-            children: <Widget>[
-              Container(
-                width: width,
-                height: height,
-                decoration: BoxDecoration(color: Colors.red),
-              ),
-              Positioned(
-                left: 0,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.all(Radius.circular(radius)),
-                  child: Container(
-                    width: progress / 100 * width,
-                    height: height,
-                    decoration: BoxDecoration(color: Colors.amberAccent),
-                  ),
-                ),
-              )
-            ],
-          )),
-    );
   }
 }

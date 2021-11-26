@@ -97,13 +97,10 @@ mixin PromoteService {
   /// * [QualificationAndIdentityCertificationEntity] - null xxx
   /// * [QualificationAndIdentityCertificationEntity] - null xxx
   ///
-  Future<QualificationAndIdentityCertificationEntity?>
-      getQualificationAndIdentityCertification({
+  Future<CertificationEntity?> getCertification({
     bool? loading = false,
   }) async {
-    final QualificationAndIdentityCertificationEntity
-        _qualificationAndIdentityCertificationEntity =
-        QualificationAndIdentityCertificationEntity();
+    final CertificationEntity _certificationEntity = CertificationEntity();
 
     // try {
     //   await Future.wait([
@@ -177,17 +174,15 @@ mixin PromoteService {
         final license = value[1];
 
         if (idCard.data != null) {
-          _qualificationAndIdentityCertificationEntity.idCardCertification =
-              idCard.data;
+          _certificationEntity.idCardCertification = idCard.data;
         }
 
         if (license.data != null) {
-          _qualificationAndIdentityCertificationEntity.licenseCertification =
-              license.data;
+          _certificationEntity.licenseCertification = license.data;
         }
       });
 
-      return _qualificationAndIdentityCertificationEntity;
+      return _certificationEntity;
     } catch (error, stackTrace) {
       Logger().debug(
         'getQualificationAndIdentityCertification',

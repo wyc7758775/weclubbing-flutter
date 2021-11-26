@@ -26,16 +26,7 @@ class PromoteController extends GetxController with PromoteService {
   final userId = Get.find<UserController>().userId;
 
   /// 收益提现刷新控制器
-  EasyRefreshController incomeEasyRefresh = EasyRefreshController();
-
-  /// 收益提现刷新控制器
   DSRefresherController incomeRefresher = DSRefresherController();
-
-  /// 管理刷新控制器
-  EasyRefreshController manageEasyRefresh = EasyRefreshController();
-
-  /// 管理刷新控制器
-  DSRefresherController manageRefresher = DSRefresherController();
 
   /// 列表刷新控制器
   final listController = DSListController<GetPromoterRelationListData>();
@@ -45,7 +36,7 @@ class PromoteController extends GetxController with PromoteService {
   void onInit() {
     super.onInit();
 
-    if (Get.arguments is Map) {
+    if (Get.arguments != null && Get.arguments is Map) {
       info = (Get.arguments as Map<String, String>).obs;
 
       if (info["currentIndex"] != null) {
@@ -57,23 +48,7 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    // if (info["currentIndex"] != null &&
-    //     (int.parse(info["currentIndex"]!)) == 0) {
-    //   getSettlementSums();
-    //   getCertification();
-    // } else {
-    //   getManageAllDatas();
-    // }
-    // // getSettlementSums();
-    // // getCertification();
-    // // getManageAllDatas();
-    // await getData(isRefresh: true);
-    // Future.delayed(Duration.zero, () {
-    //   incomeRequest();
-    //   manageRequest();
-    // });
-  }
+  Future<void> init() async {}
 
   /// 收益提现请求数据
   Future<void> incomeRequest({bool? loading}) async {
@@ -81,7 +56,7 @@ class PromoteController extends GetxController with PromoteService {
     await getSettlementSums(loading: loading);
 
     /// 获取认证数据
-    await getCertification(loading: loading);
+    getCertificationResult(loading: loading);
   }
 
   /// 推广管理请求数据
@@ -92,8 +67,7 @@ class PromoteController extends GetxController with PromoteService {
     getPromoterRelationUserInfos();
     getPromoterRelationTagLists();
     getPromoterRelationMerchantCounts();
-
-    // getManageData();
+    listController.silentRefresh();
   }
 
   /// 下标
@@ -130,14 +104,13 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 认证数据
-  final _certification = QualificationAndIdentityCertificationEntity().obs;
+  final _certification = CertificationEntity().obs;
 
   /// 获取认证数据
-  QualificationAndIdentityCertificationEntity get certification =>
-      _certification.value;
+  CertificationEntity get certification => _certification.value;
 
   /// 设置认证数据
-  set certification(QualificationAndIdentityCertificationEntity value) {
+  set certification(CertificationEntity value) {
     _certification(value);
   }
 
@@ -315,13 +288,12 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 获取认证数据
-  Future<void> getCertification({bool? loading}) async {
-    final result =
-        await getQualificationAndIdentityCertification(loading: loading);
-
-    if (result != null) {
-      _certification(result);
-    }
+  Future<void> getCertificationResult({bool? loading}) async {
+    getCertification(loading: loading).then((value) {
+      if (value != null) {
+        _certification(value);
+      }
+    });
   }
 
   /// 获取用户金额
@@ -459,7 +431,7 @@ class PromoteController extends GetxController with PromoteService {
   }
 
   /// 获取用户推广企业列表
-  Future<DSListRequestNetworkResult<GetPromoterRelationListData>> getDatas(
+  Future<DSListRequestNetworkResult<GetPromoterRelationListData>> getDataResult(
     int page,
   ) async {
     if (userId == null) {
@@ -483,8 +455,8 @@ class PromoteController extends GetxController with PromoteService {
       endDT: endDT.isNotEmpty
           ? DateTime.parse(endDT).format(format: "yyyyMMdd")
           : "",
-      // merchantCityId: handleParams(index: 0),
-      // tagCode: handleParams(index: 1),
+      merchantCityId: handleParams(index: 0),
+      tagCode: handleParams(index: 1),
     );
 
     if (_result != null) {

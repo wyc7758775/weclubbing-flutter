@@ -161,4 +161,7 @@ class UserPageKeys {
 
   /// 未审核未到账金额
   static const String unExamineUnArrivalDetails = "/unExamineUnArrivalDetails";
+
+  /// 投诉
+  static const String complaint = "/complaint";
 }

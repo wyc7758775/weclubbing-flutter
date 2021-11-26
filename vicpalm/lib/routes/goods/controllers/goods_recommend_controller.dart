@@ -73,13 +73,13 @@ class GoodsRecommendController extends GetxController
     all.code = null;
     all.name = '全部';
     all.count = _eventTypesEntity.allCount;
-    _eventTypesEntity.typeList.insert(0, all);
+    _eventTypesEntity.typeList?.insert(0, all);
     if (_eventTypesEntity.otherCount! > 0) {
       final other = EventTypesTypeList();
       other.code = '0';
       other.name = '其他';
       other.count = _eventTypesEntity.otherCount;
-      _eventTypesEntity.typeList.add(other);
+      _eventTypesEntity.typeList?.add(other);
     }
     _tabList(_eventTypesEntity.typeList);
     getGoodsList();

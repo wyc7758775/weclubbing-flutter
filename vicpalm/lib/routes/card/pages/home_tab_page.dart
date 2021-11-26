@@ -1,21 +1,15 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/home_tab_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/home_tab_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/address_book_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/my_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/test/test.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
-import 'package:flutter/material.dart';
-
-import 'package:get/get.dart' as getx;
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/card/pages/test/wb_test.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
+import 'package:flutter/material.dart';
+import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -137,7 +131,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                     flex: 0,
                     child: DSTouchable(
                       onLongPress: () {
-                        getx.Get.to<dynamic>(test());
+                        getx.Get.to<dynamic>(WbTest());
                       },
                       onPress: () => _homeTabController.jumpBrowsingRecords(),
                       child: Icon(
