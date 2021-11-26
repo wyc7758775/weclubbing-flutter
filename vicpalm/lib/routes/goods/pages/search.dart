@@ -190,27 +190,33 @@ class _SearchState extends State<Search> {
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   color: DSColors.color_EE,
                   titleStyle: TextStyle(fontSize: 14, color: DSColors.black9)),
-              child: Obx(() {
-                return Wrap(
-                  spacing: 20,
-                  runSpacing: 25,
-                  children: _homeSearchController.historyList
-                      .asMap()
-                      .keys
-                      .map((index) {
-                    return DSTag(
-                      click: () {
-                        _homeSearchController.keyword =
-                            _homeSearchController.historyList[index];
-                        _homeSearchController.search();
-                        Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
-                      },
-                      isFold: false,
-                      title: _homeSearchController.historyList[index],
-                    );
-                  }).toList(),
-                );
-              }),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Obx(() {
+                      return Wrap(
+                        spacing: 20,
+                        runSpacing: 25,
+                        children: _homeSearchController.historyList
+                            .asMap()
+                            .keys
+                            .map((index) {
+                          return DSTag(
+                            click: () {
+                              _homeSearchController.keyword =
+                                  _homeSearchController.historyList[index];
+                              _homeSearchController.search();
+                              Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
+                            },
+                            isFold: true,
+                            title: _homeSearchController.historyList[index],
+                          );
+                        }).toList(),
+                      );
+                    }),
+                  ),
+                ],
+              ),
             ),
           )
         ],
