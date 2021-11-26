@@ -250,7 +250,7 @@ class _BusinessPageState extends State<BusinessPage>
     final double windowWidth = MediaQuery.of(context).size.width;
     return <Widget>[
       _buildTitleBar(context),
-      // const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      SliverToBoxAdapter(child: BusinessCardFunctions()),
       const SliverToBoxAdapter(child: BusinessCardCopartner()),
       const SliverToBoxAdapter(child: BusinessCardLive()),
       const SliverToBoxAdapter(child: BusinessCardSign()),
