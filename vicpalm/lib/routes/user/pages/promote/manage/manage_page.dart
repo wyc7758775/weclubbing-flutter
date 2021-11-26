@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
@@ -22,6 +23,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/8/16 16:44
 /// 说明: 推广管理
@@ -46,6 +48,8 @@ class _ManagePageState extends State<ManagePage>
 
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
+
+  Offset offsetA = const Offset(15, kToolbarHeight + 100);
 
   @override
   void initState() {
@@ -843,6 +847,18 @@ class _ManagePageState extends State<ManagePage>
       primary: true,
       // cacheable: false,
       // refreshable: false,
+      header: Container(
+        width: MediaQuery.of(context).size.width,
+        height: 48,
+        // color: Colors.orange,
+        alignment: Alignment.center,
+        child: Obx(() {
+          return Text(
+            "入驻${_promoteController.promoterRelationMerchantCount}家",
+            style: context.t16.color_abb1b8(context),
+          );
+        }),
+      ),
       listController: _promoteController.listController,
       requestNetworkData: _promoteController.getDataResult,
       itemBuilder: (GetPromoterRelationListData item, int index) {
@@ -852,7 +868,12 @@ class _ManagePageState extends State<ManagePage>
           free: item.free,
           checkInST: item.checkInST,
           checkInET: item.checkInET,
-          onPress: () {},
+          onPress: () {
+            Get.toNamed<dynamic>(
+              CompanyPageKeys.companyDetailsPage,
+              arguments: item.code,
+            );
+          },
         );
       },
     );
@@ -903,9 +924,46 @@ class _ManagePageState extends State<ManagePage>
           ),
         )
       ],
-      body: DSRefresher.builder(
-        onRefresh: _promoteController.manageRequest,
-        builder: _buildContent,
+      body: Stack(
+        children: [
+          DSRefresher.builder(
+            onRefresh: _promoteController.manageRequest,
+            builder: _buildContent,
+          ),
+          // Positioned(
+          //   left: offsetA.dx,
+          //   top: offsetA.dy,
+          //   child: Draggable(
+          //       childWhenDragging: Container(),
+          //       feedback: Material(
+          //         color: Colors.transparent,
+          //         child: Image.asset(
+          //           "assets/images/merchant/icon_merchant_call.png",
+          //           width: 44,
+          //           height: 44,
+          //         ),
+          //       ),
+          //       child: DSTouchable(
+          //         child: Image.asset(
+          //           "assets/images/merchant/icon_merchant_call.png",
+          //           width: 44,
+          //           height: 44,
+          //         ),
+          //       ),
+          //       onDraggableCanceled: (Velocity velocity, Offset offset) {
+          //         double x;
+          //         if (offset.dx > MediaQuery.of(context).size.width / 2) {
+          //           x = MediaQuery.of(context).size.width - 44 - 15;
+          //         } else {
+          //           x = 15;
+          //         }
+          //
+          //         offsetA = Offset(x, offset.dy);
+          //
+          //         setState(() {});
+          //       }),
+          // ),
+        ],
       ),
     );
     // return PageWidget(

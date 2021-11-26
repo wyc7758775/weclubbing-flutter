@@ -25,6 +25,7 @@ class GoodsInfoWidget extends StatelessWidget {
       this.endTime,
       this.typeCode,
       this.addressType,
+      this.strStatus,
       this.goodsPay,
       this.goodsType = GoodsItemType.shelf})
       : super(key: key);
@@ -47,6 +48,9 @@ class GoodsInfoWidget extends StatelessWidget {
   ///
   String? addressType;
 
+  ///状态字符串
+  String? strStatus;
+
   /// 玩法typeCode
   String? goodsPay;
 
@@ -57,10 +61,28 @@ class GoodsInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        ProfileImage(
-          src: goodsHeadImg,
-          width: 90,
-          height: 90,
+        Stack(
+          children: [
+            ProfileImage(
+              src: goodsHeadImg,
+              width: 90,
+              height: 90,
+            ),
+            if (strStatus != null && strStatus!.isNotEmpty)
+              Container(
+                width: 90,
+                height: 90,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: context.color_black_80,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  strStatus!,
+                  style: context.t14.color_white(context),
+                ),
+              ),
+          ]
         ),
         SizedBox(width: context.wbSize.s8),
         Expanded(
@@ -106,8 +128,8 @@ class GoodsInfoWidget extends StatelessWidget {
     return Row(
       children: [
         if (goodsType == GoodsItemType.agent)
-          const Text(
-            '出厂价：',
+          Text(
+            '出厂价：', style: TextStyle(color: DSColors.red, fontSize: 13),
           ),
         if (goodsType == GoodsItemType.agent)
           const SizedBox(
