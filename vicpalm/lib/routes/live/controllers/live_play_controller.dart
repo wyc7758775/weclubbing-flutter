@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -102,11 +103,28 @@ class LivePlayController extends GetxController with CService {
     _selectType(value);
   }
 
+  ///  阿里播放器控制器
+  final _aliPlayerController = AliPlayerController(url: '').obs;
+
+  ///  阿里播放器控制器
+  AliPlayerController get aliPlayerController => _aliPlayerController.value;
+
+  ///  阿里播放器控制器
+  set aliPlayerController(AliPlayerController value) {
+    _aliPlayerController(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
     init();
+  }
+
+  @override
+  void onClose() {
+    aliPlayerController.dispose();
+    super.onClose();
   }
 
   /// 初始化控制器
@@ -174,9 +192,9 @@ class LivePlayController extends GetxController with CService {
     type = await getEventTypes(
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
-    if (type.typeList.isNotEmpty) {
-      type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
-      type.typeList.add(EventTypesTypeList()
+    if ((type.typeList ?? []).isNotEmpty) {
+      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
         ..code = "0");
     }
@@ -250,8 +268,8 @@ class LivePlayController extends GetxController with CService {
       code = merchantList[selectMerchant].merchant?.code ?? "";
     }
     String typeCode = "";
-    if (type.typeList.length > selectType) {
-      typeCode = type.typeList[selectType].code ?? "";
+    if ((type.typeList ?? []).length > selectType) {
+      typeCode = type.typeList![selectType].code ?? "";
     }
     return await internalRewardEventPage(
       storeCode: code,

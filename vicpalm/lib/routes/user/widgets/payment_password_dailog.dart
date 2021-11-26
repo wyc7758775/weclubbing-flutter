@@ -3,10 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/bank_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/password_verification.dart';
 import 'package:flutter/material.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 
 /// 支付密码弹窗
 class PaymentPassword {
@@ -19,12 +17,11 @@ class PaymentPassword {
       message: message,
       callBack: result,
     );
-    showMaterialModalBottomSheet<dynamic>(
-        context: context,
-        backgroundColor: DSColors.black.withOpacity(0.3),
-        builder: (BuildContext context) {
-          return res;
-        });
+
+    Get.dialog<dynamic>(SizedBox(
+      height: MediaQuery.of(context).size.height,
+      child: res,
+    ));
   }
 }
 
@@ -51,111 +48,112 @@ class PaymentPasswordView extends GetView<BankCardController> {
   ///
   late BuildContext context;
 
+  /// 焦点
+  final focusNode = FocusNode();
+
   @override
   Widget build(BuildContext context) {
     this.context = context;
+    Future.delayed(const Duration(milliseconds: 100), () {
+      FocusScope.of(context).requestFocus(focusNode);
+    });
     return DSTouchable(
       onPress: () {
-        // result(false);
-        Navigator.pop(context);
+        Get.back<dynamic>();
       },
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width,
-        height: MediaQuery.of(context).size.height,
-        child: Column(
-          children: [
-            DSTouchable(
-              onPress: () {},
-              child: Container(
-                height: 260,
-                margin: EdgeInsets.only(
-                    left: 24,
-                    right: 24,
-                    top: kToolbarHeight + MediaQuery.of(context).padding.top),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.all(Radius.circular(12)),
-                    color: DSColors.white),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        DSTouchable(
-                            onPress: () {
-                              Navigator.pop(context);
-                            },
-                            child: Icon(
-                              Icons.close,
-                              size: 20,
-                              color: DSColors.black3,
-                            )),
-                        const SizedBox(width: 8),
-                        DSText(
-                          data: "输入支付密码",
-                          style:
-                              TextStyle(fontSize: 12, color: DSColors.black3),
-                        ),
-                        const SizedBox(width: 20, height: 20),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    view ??
-                        DSText(
-                          data: message,
-                          style: TextStyle(fontSize: 16, color: DSColors.black),
-                        ),
-                    const SizedBox(
-                      height: 25,
-                    ),
-                    DSText(
-                      data: "请输入支付密码验证身份",
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                    ),
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    PasswordVerification(
-                      maxLength: 6,
-                      showPassword: true,
-                      value: password,
-                      change: (value) {
-                        password = value;
-                        if (password.length == 6) {
-                          checkPassword();
-                        }
-                      },
-                    ),
-                    /*
-                    DSField.password(
-                      maxLength: 6,
-                      value: password,
-                      showPassword: false,
-                      change: (value) {
-                        password = value;
-                        if (password.length == 6) {
-                          checkPassword();
-                        }
-                      },
-                    ),
-                    */
-                    const SizedBox(
-                      height: 20,
-                    ),
-                    DSTouchable(
-                      onPress: toReset,
-                      child: DSText(
-                        data: "忘记密码",
-                        style: TextStyle(fontSize: 10, color: DSColors.black9),
+      child: Column(
+        children: [
+          DSTouchable(
+            onPress: () {},
+            child: Container(
+              height: 260,
+              margin: EdgeInsets.only(
+                  left: 24,
+                  right: 24,
+                  top: kToolbarHeight + MediaQuery.of(context).padding.top),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(12)),
+                  color: DSColors.white),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      DSTouchable(
+                          onPress: () {
+                            Navigator.pop(context);
+                          },
+                          child: Icon(
+                            Icons.close,
+                            size: 20,
+                            color: DSColors.black3,
+                          )),
+                      const SizedBox(width: 8),
+                      DSText(
+                        data: "输入支付密码",
+                        style: TextStyle(fontSize: 12, color: DSColors.black3),
                       ),
+                      const SizedBox(width: 20, height: 20),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 25,
+                  ),
+                  view ??
+                      DSText(
+                        data: message,
+                        style: TextStyle(fontSize: 16, color: DSColors.black),
+                      ),
+                  const SizedBox(
+                    height: 25,
+                  ),
+                  DSText(
+                    data: "请输入支付密码验证身份",
+                    style: TextStyle(fontSize: 12, color: DSColors.black),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  PinPut(
+                    withCursor: true,
+                    focusNode: focusNode,
+                    fieldsCount: 6,
+                    textStyle: TextStyle(color: DSColors.black3),
+                    followingFieldDecoration: BoxDecoration(
+                      border: Border.all(color: DSColors.black3),
+                      borderRadius: BorderRadius.circular(8),
                     ),
-                  ],
-                ),
+                    selectedFieldDecoration: BoxDecoration(
+                      border: Border.all(color: DSColors.black3),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    submittedFieldDecoration: BoxDecoration(
+                      border: Border.all(color: DSColors.black3),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    keyboardType: TextInputType.visiblePassword,
+                    onChanged: (value) {
+                      password = value;
+                      if (password.length == 6) {
+                        checkPassword();
+                      }
+                    },
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  DSTouchable(
+                    onPress: toReset,
+                    child: DSText(
+                      data: "忘记密码",
+                      style: TextStyle(fontSize: 10, color: DSColors.black9),
+                    ),
+                  ),
+                ],
               ),
-            )
-          ],
-        ),
+            ),
+          )
+        ],
       ),
     );
   }

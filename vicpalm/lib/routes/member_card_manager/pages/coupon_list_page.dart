@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/coupon_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/page1_bindings.dart';
@@ -7,22 +6,17 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/page2
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/page3_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/coupon_list_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/page1_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/my_ticket_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/coupon_list_bindings.dart';
@@ -32,13 +26,19 @@ export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/page3
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: MemberCardManagerKeys.page1, binding: Page1Binding)
-class Page1 extends GetView<dynamic> with UserService {
+class Page1 extends GetView<CouponListController> {
   /// 设置控制器
-  final _couponListController = Get.find<CouponListController>();
+  CouponListController get _couponListController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
+  ///
   int pageIndex = 1;
 
   final openIndex = 0.obs;
   Map<String, dynamic> dic = Get.parameters;
+
   @override
   Widget build(BuildContext context) {
     getDataFromService();
@@ -141,14 +141,20 @@ class Page1 extends GetView<dynamic> with UserService {
   }
 }
 
+///
 @GetXRouteGetPage(name: MemberCardManagerKeys.page2, binding: Page2Binding)
-class Page2 extends GetView<dynamic> with UserService {
+class Page2 extends GetView<CouponListController> {
   /// 设置控制器
-  final _couponListController = Get.find<CouponListController>();
+  CouponListController get _couponListController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   int pageIndex = 1;
 
   final openIndex = 0.obs;
   Map<String, dynamic> dic = Get.parameters;
+
   @override
   Widget build(BuildContext context) {
     getDataFromService();
@@ -252,13 +258,18 @@ class Page2 extends GetView<dynamic> with UserService {
 }
 
 @GetXRouteGetPage(name: MemberCardManagerKeys.page3, binding: Page3Binding)
-class Page3 extends GetView<dynamic> with UserService {
+class Page3 extends GetView<dynamic> {
   /// 设置控制器
   final _couponListController = Get.find<CouponListController>();
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   int pageIndex = 1;
 
   final openIndex = 0.obs;
   Map<String, dynamic> dic = Get.parameters;
+
   @override
   Widget build(BuildContext context) {
     getDataFromService();
@@ -364,12 +375,16 @@ class Page3 extends GetView<dynamic> with UserService {
 class TabInfo {
   String label;
   Widget widget;
+
   TabInfo(this.label, this.widget);
 }
 
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.ticketListPage, binding: CouponListPageBinding)
-class CouponListPage extends GetView<dynamic> with UserService {
+class CouponListPage extends GetView<dynamic> {
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   // const RecordListPage({Key? key}) : super(key: key);
   final tabIndex = 0.obs;
   final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
@@ -384,6 +399,7 @@ class CouponListPage extends GetView<dynamic> with UserService {
       (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
   Map<String, dynamic> dic = Get.parameters;
   final PublicCallback tapOnSureButton = Get.arguments as PublicCallback;
+
   // MemberCardListList model = Get.arguments as MemberCardListList;
   /// 设置控制器
   final _couponListController = Get.find<CouponListController>();
@@ -937,7 +953,9 @@ class CouponListPage extends GetView<dynamic> with UserService {
             },
             child: Container(
               // padding: EdgeInsets.only(top: 2),
-              width: 73, height: 28, alignment: Alignment.center,
+              width: 73,
+              height: 28,
+              alignment: Alignment.center,
               color: Color(0xfff0f0f0),
               child: DSText(
                   data: ScreenList[i],

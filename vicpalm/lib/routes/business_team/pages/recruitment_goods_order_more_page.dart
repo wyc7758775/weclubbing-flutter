@@ -1,7 +1,7 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_product_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_partner_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/controllers/business_team_product_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_order_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_product_list_entity.dart';
@@ -9,26 +9,31 @@ import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_go
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/pages/recruitment_order_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_product_list_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
     name: BusinessTeamManagerPageKeys.recruitmentGoodsOrderMorePage,
     binding: BusinessTeamProductListBindings)
-class RecruitmentGoodsOrderMorePage extends GetView<dynamic> with UserService {
+class RecruitmentGoodsOrderMorePage
+    extends GetView<BusinessTeamProductListController> {
   /// 设置控制器
-  final _businessTeamProductListController =
-      Get.find<BusinessTeamProductListController>();
+  BusinessTeamProductListController get _businessTeamProductListController =>
+      controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
 //membertype要查看的列表
   Map<String, dynamic> dic = Get.parameters;
 

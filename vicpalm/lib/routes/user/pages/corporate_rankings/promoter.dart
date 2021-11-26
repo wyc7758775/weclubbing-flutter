@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_controller.dart';
@@ -11,7 +12,7 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.promoter)
+@GetXRouteGetPage(name: UserPageKeys.complaint)
 
 ///
 class BecomePromoter extends StatelessWidget {
@@ -21,13 +22,8 @@ class BecomePromoter extends StatelessWidget {
   ///投诉内容控制器
   TextEditingController passController = TextEditingController();
 
-  ///
-  void initState() {}
-
-  ///
-  void dispose() {
-    dispose();
-  }
+  ///  投诉code
+  final code = Get.parameters["code"] == null ? "" : Get.parameters["code"]!;
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +92,7 @@ class BecomePromoter extends StatelessWidget {
                     DSToast.show(text: "投诉原因不能为空！");
                   } else {
                     controller.comPlaint(
-                        dataId: "1",
+                        dataId: code,
                         complaintContent: passController.text,
                         complaintAttachment: controller.albumUrlUploadList);
                     Future.delayed(Duration(seconds: 1), () {

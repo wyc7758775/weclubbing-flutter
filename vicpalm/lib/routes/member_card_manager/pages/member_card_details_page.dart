@@ -1,6 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_details_controller.dart';
@@ -8,32 +6,30 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_list_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.memberCardDetailsManager,
     binding: MemberCardDetailsPageBinding)
-class MemberCardDetailsPage extends StatelessWidget with UserService {
+class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
   /// 设置控制器
-  final _memberCardDetailsController = Get.find<MemberCardDetailsController>();
+  MemberCardDetailsController get _memberCardDetailsController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
   MemberCardListList model = Get.arguments as MemberCardListList;
   var list = ['w', '我的券', '立即充值', '商家首页', ""];
+
   @override
   Widget build(BuildContext context) {
     MemberCardDetailsEntity memberCardDetailsEntity = MemberCardDetailsEntity();
@@ -58,10 +54,12 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
               alignment: Alignment.topCenter,
               image: NetworkImage(
                 (_memberCardDetailsController.memberCardDetailsEntity != null &&
+                            _memberCardDetailsController
+                                    .memberCardDetailsEntity.value !=
+                                null) &&
                         _memberCardDetailsController
-                                .memberCardDetailsEntity.value !=
-                            null) && _memberCardDetailsController
-                    .memberCardDetailsEntity.value.coverImg != null
+                                .memberCardDetailsEntity.value.coverImg !=
+                            null
                     ? _memberCardDetailsController
                         .memberCardDetailsEntity.value.coverImg
                         .toString()
@@ -77,7 +75,19 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
               leading: new IconButton(
                 icon: new Icon(
                   Icons.arrow_back_ios,
-                  color: model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffffffff):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                  color: model != null && model.remarks != null
+                      ? (model.remarks == "blue"
+                          ? Color(0xffffffff)
+                          : model.remarks == "blackGold"
+                              ? Color(0xffffffff)
+                              : model.remarks == "lavender"
+                                  ? Color(0xffffffff)
+                                  : model.remarks == "golden"
+                                      ? Color(0xff37424D)
+                                      : model.remarks == "black"
+                                          ? Color(0xffffffff)
+                                          : Color(0xffffff))
+                      : Color(0xffffff), //设置字体颜色
                   //设置字体颜色
                 ),
                 onPressed: () => {Navigator.of(context).pop('刷新')},
@@ -89,7 +99,19 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                 "会员卡详情",
                 style: TextStyle(
                   fontSize: 16,
-                  color:model!=null&&model.remarks!=null?(model.remarks=="blue"?Color(0xffffffff):model.remarks=="blackGold"?Color(0xffffffff):model.remarks=="lavender"?Color(0xffffffff):model.remarks=="golden"?Color(0xff37424D):model.remarks=="black"?Color(0xffffffff):Color(0xffffff)):Color(0xffffff), //设置字体颜色
+                  color: model != null && model.remarks != null
+                      ? (model.remarks == "blue"
+                          ? Color(0xffffffff)
+                          : model.remarks == "blackGold"
+                              ? Color(0xffffffff)
+                              : model.remarks == "lavender"
+                                  ? Color(0xffffffff)
+                                  : model.remarks == "golden"
+                                      ? Color(0xff37424D)
+                                      : model.remarks == "black"
+                                          ? Color(0xffffffff)
+                                          : Color(0xffffff))
+                      : Color(0xffffff), //设置字体颜色
                   //设置字体颜色
                 ),
               ),
@@ -140,13 +162,14 @@ class MemberCardDetailsPage extends StatelessWidget with UserService {
                         itemBuilder: (context, index) {
                           return GestureDetector(
                             onTap: () {
-
                               index == 0 || index == 3
-                                  ?
-                              (index==3?Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-                                  arguments: userInfo.merchantCode.toString()):print(""))
-                                  :
-                              index == 1
+                                  ? (index == 3
+                                      ? Get.toNamed<dynamic>(
+                                          CompanyPageKeys.companyDetailsPage,
+                                          arguments:
+                                              userInfo.merchantCode.toString())
+                                      : print(""))
+                                  : index == 1
                                       ? Get.toNamed<dynamic>(
                                           MemberCardManagerKeys.ticketListPage,
                                           parameters: {

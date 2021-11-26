@@ -1,31 +1,31 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/wechat_ac_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:fluwx/fluwx.dart' as fluwx;
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: SettingPageKeys.wechatAc, binding: WechatACBinding)
-class WechatACPage extends StatelessWidget with UserService , SignService{
+class WechatACPage extends GetView<WechatACController> {
   ///
   // const WechatACPage({Key? key}) : super(key: key);
   // dynamic model = Get.arguments as dynamic;
   /// app控制器
-  final _wechatACController = Get.find<WechatACController>();
+  WechatACController get _wechatACController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   /// app控制器
   // final _appController = Get.find<AppController>();
   /// 微信 open id
@@ -33,8 +33,10 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
 
   /// 微信 union id
   String _wechatUnionId = '';
+
   /// 微信登录验证字段
   String _sendWeChatAuthState = randomNumeric(6);
+
   Future<void> action() async {
     // // 先判断是否安装了微信
     // final _isWeChatInstalled = await fluwx.isWeChatInstalled;
@@ -66,21 +68,13 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
     //   Logger().debug('wechat is not installed');
     //   // 提示未安装微信
     // }
-
-
-
   }
-
-
-
-
-
-
-
 
   @override
   Widget build(BuildContext context) {
-    userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.binding(true):_wechatACController.binding(false);
+    userInfo.unionid != null && userInfo.unionid!.length > 0
+        ? _wechatACController.binding(true)
+        : _wechatACController.binding(false);
     return Scaffold(
       backgroundColor: const Color(0xffF5F5F5),
       appBar: const DSNavBar(
@@ -100,13 +94,14 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
               height: 48,
             ),
             const SizedBox(height: 24),
-             Obx((){return
-               Text(_wechatACController.binding.value==true?"已认证微信":"未认证",
-                   style: TextStyle(
-                     color: Color(0xff27292B), //设置字体颜色
-                     fontSize: 15, //设置字体大小
-                   ));
-             }),
+            Obx(() {
+              return Text(
+                  _wechatACController.binding.value == true ? "已认证微信" : "未认证",
+                  style: TextStyle(
+                    color: Color(0xff27292B), //设置字体颜色
+                    fontSize: 15, //设置字体大小
+                  ));
+            }),
             const SizedBox(height: 15),
             Container(width: 160, height: 0.5, color: const Color(0xffeeeeee)),
             const SizedBox(height: 8),
@@ -130,23 +125,26 @@ class WechatACPage extends StatelessWidget with UserService , SignService{
               width: MediaQuery.of(context).size.width - 32,
               height: 40,
               child: GestureDetector(
-
                 onTap: () {
                   // userInfo.unionid!=null&&userInfo.unionid!.length>0?_wechatACController.unBingdingAction(code: "",block: (dynamic v){Navigator.pop(context, "我是返回值");}):
-                  _wechatACController.action(block: (dynamic v){Navigator.pop(context, "我是返回值");});
+                  _wechatACController.action(block: (dynamic v) {
+                    Navigator.pop(context, "我是返回值");
+                  });
                 },
-
-                child:
-                Obx((){return
-                  ClipRRect(
+                child: Obx(() {
+                  return ClipRRect(
                     borderRadius: BorderRadius.circular(22),
                     child: Container(
-                      width: MediaQuery.of(context).size.width-24,
+                      width: MediaQuery.of(context).size.width - 24,
                       height: 44,
                       alignment: Alignment.center,
                       color: Color(0xff2E6DFF),
-                      child: Text( _wechatACController.binding.value==true?"解除认证":"去认证",
-                          style: TextStyle(color: Colors.white, fontSize: 15.0)),
+                      child: Text(
+                          _wechatACController.binding.value == true
+                              ? "解除认证"
+                              : "去认证",
+                          style:
+                              TextStyle(color: Colors.white, fontSize: 15.0)),
                     ),
                   );
                 }),

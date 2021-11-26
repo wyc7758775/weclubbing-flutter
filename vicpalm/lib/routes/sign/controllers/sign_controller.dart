@@ -173,7 +173,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
       if (!_signInSuccess) {
         // 重置
         _signInData(SignInResponseData());
-        DSToast.show(text: _result.result?.message ?? '获取用户信息失败');
+        DSToast.show(text: '获取用户信息失败');
         return false;
       }
       // 缓存
@@ -342,9 +342,9 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     required String userId,
   }) async {
     // 获取用户详情
-    final _result =
-        await Get.find<UserController>().getUserInfoByIdService(userId);
-    return _result.isValid;
+    final _result = await Get.find<UserController>().getUserInfo();
+    // final _result2 = await Get.find<UserController>().getMerchantInfoService();
+    return _result != null; // && _result2 != null;
   }
 
   /// 登录成功调用，用于清理临时数据

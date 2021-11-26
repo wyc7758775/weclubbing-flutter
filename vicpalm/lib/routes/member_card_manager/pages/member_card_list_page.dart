@@ -1,33 +1,31 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_list_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/search/search.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.memberCardListManager,
     binding: MemberCardListPageBinding)
-class MemberCardListPage extends GetView<dynamic>
-    with WidgetsBindingObserver, UserService {
+class MemberCardListPage extends GetView<MemberCardListController>
+    with WidgetsBindingObserver {
   // const MemberCardListPage({Key? key}) : super(key: key);
+
   /// 设置控制器
-  final _memberCardListController = Get.find<MemberCardListController>();
+  MemberCardListController get _memberCardListController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   final searchStr = "".obs;
 
   int pageIndex = 1;
@@ -91,8 +89,8 @@ class MemberCardListPage extends GetView<dynamic>
                 width: MediaQuery.of(context).size.width - 150,
                 height: 30,
                 color: Colors.white,
-          alignment: Alignment.center,
-          padding: EdgeInsets.only(right: 12),
+                alignment: Alignment.center,
+                padding: EdgeInsets.only(right: 12),
                 child: Container(
                     color: Colors.white,
                     width: MediaQuery.of(context).size.width - 150,
@@ -101,7 +99,7 @@ class MemberCardListPage extends GetView<dynamic>
                     child: Container(
                       width: MediaQuery.of(context).size.width - 150,
                       height: 30,
-                      padding: EdgeInsets.only(left: 10,top: 12),
+                      padding: EdgeInsets.only(left: 10, top: 12),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: Colors.white, // 底色
@@ -112,17 +110,16 @@ class MemberCardListPage extends GetView<dynamic>
                         borderRadius: BorderRadius.circular(30), // 圆角也可控件一边圆角大小
                       ),
                       child: TextField(
-
                         onChanged: (String text) => {
                           this.searchStr(text),
                           print(text),
                         },
                         // key: tfKey ,
                         style: TextStyle(fontSize: 14),
-                        maxLength:20,
+                        maxLength: 20,
                         textAlignVertical: TextAlignVertical.center,
                         decoration: const InputDecoration(
-                          border:InputBorder.none ,
+                            border: InputBorder.none,
                             hintText: "搜索公司名寻找会员卡",
                             counterText: "",
                             enabledBorder: UnderlineInputBorder(
@@ -131,7 +128,6 @@ class MemberCardListPage extends GetView<dynamic>
                             focusedBorder: UnderlineInputBorder(
                               borderSide: BorderSide(color: Colors.transparent),
                             )),
-
                       ),
                     )),
               ),

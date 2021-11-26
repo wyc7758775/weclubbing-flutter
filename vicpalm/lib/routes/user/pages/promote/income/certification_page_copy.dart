@@ -3,7 +3,7 @@
 // import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 // import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 // import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-// import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+// import 'package:com_weclubbing_vicpalm/commons/styles/promote_common.dart';
 // import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 // import 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 // import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';

@@ -76,8 +76,7 @@ class _MerchantMapState extends State<MerchantMap> {
 
   void setConfig() {
     /// 东西经跨度 63°,南北跨度52
-    configScale =
-        (widget.width ?? MediaQuery.of(context).size.width - 100) / 63;
+    configScale = (widget.width) / 63;
     _scale = scale.value;
 
     ///最西端领土73°29'59.79”E，最北端领土53°33′N，124°20′E
@@ -575,7 +574,7 @@ class MerchantMapController {
     final String url =
         "https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=${code ?? 100000}_full";
     HttpControl().requit<Map<String, dynamic>>(url).then((value) {
-      success(value!);
+      success(value);
     });
   }
 }
