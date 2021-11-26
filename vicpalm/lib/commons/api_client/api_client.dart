@@ -361,7 +361,7 @@ class ApiClient extends DioForNative {
     bool showErrorToast = false,
   }) {
     if (showErrorToast) {
-      DSToast.show(text: text, multiline: true);
+      DSToast.show(text: text, multiline: true, maxLines: 2);
     }
   }
 }
