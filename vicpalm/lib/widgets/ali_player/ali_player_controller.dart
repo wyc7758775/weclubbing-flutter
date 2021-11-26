@@ -87,22 +87,22 @@ class AliPlayerController extends ChangeNotifier {
   late FlutterAliplayer _aliPlayer;
 
   /// 视频链接
-  final String url;
+  String url;
 
   /// 是否自动播放
-  final bool autoPlay;
+  bool autoPlay;
 
   /// 开始播放位置
-  final Duration? startAt;
+  Duration? startAt;
 
   /// 是否循环播放
-  final bool looping;
+  bool looping;
 
   /// 是否默认全屏
-  final bool fullScreenByDefault;
+  bool fullScreenByDefault;
 
   /// 是否打开手机流量提醒
-  final bool enableMobileNetworkRemind;
+  bool enableMobileNetworkRemind;
 
   /// 上下文
   static AliPlayerController of(BuildContext context) {
@@ -695,6 +695,15 @@ class AliPlayerController extends ChangeNotifier {
     } else {
       await play();
     }
+  }
+
+  /// 设置url链接
+  Future<void> setUrl(String value) async {
+    if (value.isEmpty || value == url) {
+      return;
+    }
+    url = value;
+    await reload();
   }
 
   /// 重新加载
