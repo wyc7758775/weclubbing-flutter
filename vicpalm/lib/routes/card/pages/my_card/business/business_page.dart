@@ -269,7 +269,7 @@ class _BusinessPageState extends State<BusinessPage>
           toolbarInactiveIconColor: Colors.white,
           toolbarActiveIconColor: Colors.black87,
           titleText:
-              _cardDetailController.cardDetails.merchantName.toString() ?? '',
+              _cardDetailController.cardDetails.merchantName.toString(),
           actionsBuilder: (
             BuildContext context,
             double shrinkOffset,

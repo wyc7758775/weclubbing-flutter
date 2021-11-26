@@ -60,7 +60,7 @@ class ProductManageReponseList with JsonConvert<ProductManageReponseList> {
   int? agentNum;
   int? onshelfNum;
   bool? agented;
-  dynamic? currentAuditProductSub;
+  ProductManageAuditEventSub? currentAuditProductSub;
   String? logistictempCode;
   ProductManageReponseListOrderLogisticsTemple? orderLogisticsTemple;
   int? agentUnreaded;
@@ -262,4 +262,12 @@ class ProductManageReponseListFileJsonObj
     with JsonConvert<ProductManageReponseListFileJsonObj> {
   List<String>? illustration;
   List<String>? longPicture;
+}
+
+class ProductManageAuditEventSub
+    with JsonConvert<ProductManageAuditEventSub> {
+  String? resultName;
+  String? reasonName;
+  String? suggestion;
+  int? status;
 }

@@ -196,7 +196,7 @@ class BusinessCardCover extends StatelessWidget {
           child: Expanded(
               child: Text.rich(TextSpan(children: [
             TextSpan(
-              text: '地址：${addr ?? '数据异常'}',
+              text: '地址：${addr}',
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

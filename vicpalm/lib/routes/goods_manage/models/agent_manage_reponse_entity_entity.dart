@@ -42,7 +42,9 @@ class AgentManageReponseEntityList
   dynamic? templateCode;
   dynamic? templateName;
   dynamic? projectType;
+  AgentManageAuditEventSub? currentAuditEventSub;
   int? houseEventCount;
+  String? memo;
 }
 
 class AgentManageReponseEntityListAgent
@@ -347,4 +349,13 @@ class AgentManageLogisticsTemple
   int? status;
   int? chargeType;
   String? storeCode;
+}
+
+
+class AgentManageAuditEventSub
+    with JsonConvert<AgentManageAuditEventSub> {
+  String? resultName;
+  String? reasonName;
+  String? suggestion;
+  int? status;
 }
