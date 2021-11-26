@@ -1,18 +1,19 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/user_info_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/user_info_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -20,15 +21,18 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 ///
 
 @GetXRouteGetPage(name: SettingPageKeys.info, binding: UserInfoPageBinding)
-class UserInfoPage extends GetView<dynamic>
-    with WidgetsBindingObserver, UserService {
-  // const UserInfoPage({Key? key}) : super(key: key);
-  /// 基本信息控制器
-  // final _userInfoController = Get.put(UserInfoController());
-  final _userInfoController = Get.find<UserInfoController>();
-  static const list = ['头像', '昵称', '性别', '生日', '简介', '保存'];
+class UserInfoPage extends GetView<SettingUserInfoController> {
+  ///
+  const UserInfoPage({Key? key}) : super(key: key);
 
-  UserInfoPage({Key? key}) : super(key: key);
+  /// 用户控制器
+  SettingUserInfoController get _userInfoController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
+  ///
+  static const list = ['头像', '昵称', '性别', '生日', '简介', '保存'];
 
   @override
   Widget build(BuildContext context) {

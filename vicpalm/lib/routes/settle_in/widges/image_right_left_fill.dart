@@ -28,6 +28,7 @@ class ImageRightLeftFill extends StatelessWidget {
       this.leftStyle,
       this.hintText = "请输入",
       this.defaultText,
+      this.textInputType = TextInputType.text,
       required this.textController})
       : super(key: key);
 
@@ -67,14 +68,18 @@ class ImageRightLeftFill extends StatelessWidget {
   ///
   final TextStyle? leftStyle;
 
+  ///
+  final TextInputType textInputType;
+
+  ///
   ///控制器
   final TextEditingController? textController;
 
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
-    final pRight = paddingRight ?? context.wbSize.s16;
-    final pLeft = paddingLeft ?? context.wbSize.s16;
+    final pRight = paddingRight ?? 0;
+    final pLeft = paddingLeft ?? 0;
     final pBox = paddingBox ?? context.wbSize.s12;
     final lStyle = leftStyle ?? context.t12;
     final rStyle = hintStyle ?? context.t12;
@@ -98,7 +103,7 @@ class ImageRightLeftFill extends StatelessWidget {
               SizedBox(
                 width: 100,
                 child: Text(
-                  "$rightText",
+                  "$leftText",
                   style: lStyle,
                 ),
               )
@@ -106,13 +111,14 @@ class ImageRightLeftFill extends StatelessWidget {
           ),
           SizedBox(
             ///限制宽度
-            width: 200,
+            width: 180,
             child: TextField(
               controller: textController,
               maxLines: 1,
               maxLength: 20,
               textAlign: TextAlign.end,
               style: rStyle,
+              keyboardType: textInputType,
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.zero,
                 hintText: hintText,

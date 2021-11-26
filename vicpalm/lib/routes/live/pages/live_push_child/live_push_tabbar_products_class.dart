@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
@@ -6,6 +7,29 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 直播-主播端-预播管理
 class LivePushTabBarProductsclass extends StatefulWidget {
+  static DSOverlayFutureFunc? _cancel;
+
+  /// 显示
+  static Future<void> show() async {
+    await hide();
+    _cancel = DSPopup.show(
+      child: const LivePushTabBarProductsclass(),
+      onCloseEnd: () async {
+        _cancel = null;
+      },
+    );
+  }
+
+  /// 隐藏
+  static Future<void> hide() async {
+    if (_cancel != null) {
+      try {
+        await _cancel!();
+      } catch (_) {}
+      _cancel = null;
+    }
+  }
+
   ///
   const LivePushTabBarProductsclass({Key? key}) : super(key: key);
 
@@ -17,6 +41,8 @@ class LivePushTabBarProductsclass extends StatefulWidget {
 class _LivePushTabBarProductsclassState
     extends State<LivePushTabBarProductsclass>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  final _liveStartController = Get.find<LiveStartController>();
+
   /// 控制器
   final _livePushController = Get.find<LivePushController>();
 
@@ -30,7 +56,7 @@ class _LivePushTabBarProductsclassState
   void initState() {
     super.initState();
     _tabController = TabController(
-        length: _livePushController.tabBarList.length, vsync: this);
+        length: _liveStartController.tabBarList.length, vsync: this);
   }
 
   @override
@@ -73,23 +99,25 @@ class _LivePushTabBarProductsclassState
                 ),
               ),
             ),
-            DSTabBarTheme.merge(
-              data: DSTabBarThemeData(
-                indicatorColor: CustomTheme.primary,
-                labelColor: CustomTheme.primary,
-                unselectedLabelColor: CustomTheme.black.withOpacity(0.7),
+            if (_liveStartController.tabList.length > 1)
+              DSTabBarTheme.merge(
+                data: DSTabBarThemeData(
+                  indicatorColor: CustomTheme.primary,
+                  labelColor: CustomTheme.primary,
+                  unselectedLabelColor: CustomTheme.black.withOpacity(0.7),
+                ),
+                child: DSTabBar(
+                  controller: _tabController,
+                  tabs: _liveStartController.tabBarList,
+                  indicatorWeight: 6,
+                  onTap: _handleTabBarTap,
+                ),
               ),
-              child: DSTabBar(
-                controller: _tabController,
-                tabs: _livePushController.tabBarList,
-                indicatorWeight: 6,
-                onTap: _handleTabBarTap,
-              ),
-            ),
+            // if (_liveStartController.tabList.length > 1)
             Expanded(
               child: DSTabBarView(
                 controller: _tabController,
-                children: _livePushController.tabBarViewList,
+                children: _liveStartController.tabBarViewList,
               ),
             ),
           ],

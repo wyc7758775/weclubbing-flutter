@@ -7,31 +7,32 @@
 
 #pragma mark - Singleton
 
-static AliyunOssClient* instance = nil;
+static AliyunOssClient* _instance = nil;
 
 +(AliyunOssClient *) getInstance {
 	static dispatch_once_t onceToken;
 	dispatch_once(&onceToken, ^{
-		instance = [[self alloc]init];
+		_instance = [[self alloc]init];
 	});
-	return instance;
+	return _instance;
 }
 
 #pragma mark - FlutterPlugin
 
 - (instancetype)initWithChannelName:(NSString *)aChannelName
         registrar:(NSObject<FlutterPluginRegistrar>*)registrar {
-	if(self = [super initWithChannelName:aChannelName
-	           registrar:registrar]) {
-		[self registerManagers];
-	}
-	return self;
+    if(self = [super initWithChannelName:aChannelName
+               registrar:registrar]) {
+        [self registerManagers];
+    }
+    _instance = self;
+	return _instance;
 }
 
 - (void)registerManagers {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-variable"
-	AliyunOssUpload * upload = [[AliyunOssUpload alloc] initWithChannelName:AliyunOssChannelName(@"upload") registrar:self.flutterPluginRegister];
+	AliyunOssUpload * upload = [[AliyunOssUpload alloc] initWithChannelName:AliyunOssChannelName(@"upload") registrar:_instance.flutterPluginRegister];
 
 #pragma clang diagnostic pop
 
@@ -39,9 +40,9 @@ static AliyunOssClient* instance = nil;
 
 - (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {
 	if ([AliyunOssMethodKeyEnableLog isEqualToString:call.method]) {
-		[self enableLog:call result:result];
+		[_instance enableLog:call result:result];
 	} else if ([AliyunOssMethodKeyInit isEqualToString:call.method]) {
-		[self init:call result:result];
+		[_instance init:call result:result];
 	} else {
 		result(FlutterMethodNotImplemented);
 	}
@@ -50,8 +51,6 @@ static AliyunOssClient* instance = nil;
 #pragma mark - Actions
 
 - (void)enableLog:(FlutterMethodCall*)call result:(FlutterResult)result {
-	__weak typeof(self) weakSelf = self;
-
 	BOOL enable = [call.arguments[@"enable"] boolValue];
 
 	if (enable) {
@@ -60,7 +59,7 @@ static AliyunOssClient* instance = nil;
 		[OSSLog disableLog];
 	}
 
-	[weakSelf wrapperCallBack:result
+	[_instance wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyEnableLog
 	 uploadId:nil
 	 error:nil
@@ -68,8 +67,6 @@ static AliyunOssClient* instance = nil;
 }
 
 - (void)init:(FlutterMethodCall*)call result:(FlutterResult)result {
-	__weak typeof(self) weakSelf = self;
-
 	NSString *serverUrl = call.arguments[@"serverUrl"];
 	NSString *endpoint = call.arguments[@"endpoint"];
 	int maxRetryCount = [call.arguments[@"maxRetryCount"] intValue];
@@ -86,9 +83,9 @@ static AliyunOssClient* instance = nil;
 	conf.maxConcurrentRequestCount = maxConcurrentRequestCount; // 最大并发请求数 5
 	conf.timeoutIntervalForRequest = timeoutIntervalForRequest; // 网络请求的超时时间 30
 	conf.timeoutIntervalForResource = timeoutIntervalForResource; // 允许资源传输的最长时间 24 * 60 * 60
-	self.client = [[OSSClient alloc] initWithEndpoint:endpoint credentialProvider:credential clientConfiguration:conf];
+	_instance.client = [[OSSClient alloc] initWithEndpoint:endpoint credentialProvider:credential clientConfiguration:conf];
 
-	[weakSelf wrapperCallBack:result
+	[_instance wrapperCallBack:result
 	 channelName:AliyunOssMethodKeyInit
 	 uploadId:nil
 	 error:nil
@@ -96,13 +93,11 @@ static AliyunOssClient* instance = nil;
 }
 
 - (BOOL)checkInit:(NSString *)method result:(FlutterResult)result {
-	__weak typeof(self) weakSelf = self;
-
-	BOOL isInit = self.client != nil;
+	BOOL isInit = _instance.client != nil;
 	if (!isInit) {
 		NSDictionary *userInfo = [NSDictionary dictionaryWithObject:@"call init first"                                                                      forKey:NSLocalizedDescriptionKey];
 		NSError *aError = [NSError errorWithDomain:@"not initialized" code:-500 userInfo:userInfo];
-		[weakSelf wrapperCallBack:result
+		[_instance wrapperCallBack:result
 		 channelName:method
 		 uploadId:nil
 		 error:aError

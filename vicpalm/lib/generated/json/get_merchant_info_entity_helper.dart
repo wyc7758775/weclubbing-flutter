@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/get_merchant_info_entity.dart';
 
-getMerchantInfoDataFromJson(GetMerchantInfoData data, Map<String, dynamic> json) {
+merchantInfoDataFromJson(MerchantInfoData data, Map<String, dynamic> json) {
 	if (json['checkInET'] != null) {
 		data.checkInET = json['checkInET'] is String
 				? int.tryParse(json['checkInET'])
@@ -343,7 +343,7 @@ getMerchantInfoDataFromJson(GetMerchantInfoData data, Map<String, dynamic> json)
 	return data;
 }
 
-Map<String, dynamic> getMerchantInfoDataToJson(GetMerchantInfoData entity) {
+Map<String, dynamic> merchantInfoDataToJson(MerchantInfoData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['checkInET'] = entity.checkInET;
 	data['modifiedTime'] = entity.modifiedTime;

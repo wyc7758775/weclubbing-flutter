@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -67,6 +70,11 @@ class LivePushController extends GetxController
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);
+
+    // 调试环境手动关闭socket
+    if (!kReleaseMode) {
+      Get.find<WBSocketController>().stop();
+    }
   }
 
   /// 前后台切换监听
@@ -86,6 +94,9 @@ class LivePushController extends GetxController
 
   /// 初始化控制器
   Future<void> init() async {
+    /// 开启socket
+    Get.find<WBSocketController>().start();
+
     /// 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
@@ -96,8 +107,14 @@ class LivePushController extends GetxController
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
 
-    /// 获取直播间商品列表分类
-    requestCompanyGoodsTypeList();
+    /// 是否是私密直播间
+    if (_liveStartController.chatroomData.isPrivate == 1) {
+      _privatePassword(_liveStartController.chatroomData.password);
+      passwordController.text =
+          _liveStartController.chatroomData.password.toString();
+      print(_liveStartController.chatroomData.password.toString());
+      _openPrivate(true);
+    }
   }
 
   /// 视图 id
@@ -112,12 +129,10 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
-  final _controller = Get.find<LiveStartController>();
+  final _liveStartController = Get.find<LiveStartController>();
 
   /// 用户信息控制器
   final _userController = Get.find<UserController>();
-
-  List<CompanyGoodsTypeList> typeList = [];
 
   /// 是否已经开始推流
   final _isStartPush = false.obs;
@@ -141,38 +156,6 @@ class LivePushController extends GetxController
     _isPush(value);
   }
 
-  /// 页码
-  final goodsListController = DSListController<LivePushProductsList>();
-
-  /// 直播间商品标签拦
-  final _tabBarList = <Widget>[].obs;
-  List<Widget> get tabBarList => _tabBarList;
-  set tabBarList(List<Widget> list) {
-    _tabBarList(list);
-  }
-
-  /// 直播间商品标签页
-  final _tabBarViewList = <Widget>[].obs;
-  List<Widget> get tabBarViewList => _tabBarViewList;
-  set tabBarViewList(List<Widget> list) {
-    _tabBarViewList(list);
-  }
-
-  /// 标签索引
-  final _tabIndex = 0.obs;
-  int get tabIndex => _tabIndex.value;
-  set tabIndex(int value) {
-    _tabIndex(value);
-    goodsListController.silentRefresh();
-  }
-
-  /// 直播间商品列表分类标签数组
-  final _tabList = <CompanyGoodsTypeList>[].obs;
-  List<CompanyGoodsTypeList> get tabList => _tabList;
-  set tabList(List<CompanyGoodsTypeList> val) {
-    _tabList(val);
-  }
-
   /// 美颜类型，默认光滑
   final beautyStyle = TxLiteAvSdkDEFBeautyStyle.BEAUTY_STYLE_SMOOTH.obs;
 
@@ -184,6 +167,58 @@ class LivePushController extends GetxController
 
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
+
+  /// 是否打开音效
+  final _isOpenSound = false.obs;
+  bool get isOpenSound => _isOpenSound.value;
+  set isOpenSound(bool value) {
+    _isOpenSound(value);
+  }
+
+  /// 是否发开直播间私密
+  final _openPrivate = false.obs;
+  bool get openPrivate => _openPrivate.value;
+  set openPrivate(bool value) {
+    _openPrivate(value);
+  }
+
+  /// 选中订单音效
+  final _selectedOrderSound = false.obs;
+  bool get selectedOrderSound => _selectedOrderSound.value;
+  set selectedOrderSound(bool value) {
+    _selectedOrderSound(value);
+  }
+
+  /// 选中红包音效
+  final _selectedRedSound = false.obs;
+  bool get selectedRedSound => _selectedRedSound.value;
+  set selectedRedSound(bool value) {
+    _selectedRedSound(value);
+  }
+
+  final TextEditingController passwordController = TextEditingController();
+
+  /// 私密直播间密码
+  final _privatePassword = ''.obs;
+  String get privatePassword => _privatePassword.value;
+  set privatePassword(String value) {
+    _privatePassword(value);
+  }
+
+  /// 当前资料库推送文件
+  LivePushGetFileListItem get pushFile => _pushFile.value;
+  final _pushFile = LivePushGetFileListItem().obs;
+
+  /// 设置当前资料库推送文件
+  set pushFile(LivePushGetFileListItem value) => _pushFile(value);
+
+  /// 当前清晰度
+  int get quality => _quality.value;
+  final _quality =
+      TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION.obs;
+
+  /// 设置清晰度
+  set quality(int value) => _quality(value);
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -263,25 +298,19 @@ class LivePushController extends GetxController
   }
 
   /// 请求预播列表
-  Future<DSListRequestNetworkResult<LivePushPrepareEntity>>
+  Future<DSListRequestNetworkResult<LivePushPreparesList>>
       getRequestRecordingPrecast(
     int _pageIndex,
   ) async {
     final result = await getRecordingPrecast(
       _pageIndex,
       20,
-      _controller.chatroomData.id ?? '',
+      _liveStartController.chatroomData.id ?? '',
     );
-    final _arr = <LivePushPrepareEntity>[];
-    if (result != null && result['list'] != null) {
-      for (final e in (result['list'] ?? <dynamic>[]) as List) {
-        _arr.add(LivePushPrepareEntity().fromJson(e as Map<String, dynamic>));
-      }
-    }
     if (result != null) {
       return DSListRequestNetworkResult(
-        noMore: _arr.isEmpty,
-        data: _arr,
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
       );
     }
 
@@ -301,7 +330,6 @@ class LivePushController extends GetxController
       pageIndex: _pageIndex,
       pageLimit: 20,
       storeCode: _userController.userInfo.merchantCode ?? '',
-      categoryCode: typeCode,
     );
     if (result != null) {
       return DSListRequestNetworkResult(
@@ -314,28 +342,6 @@ class LivePushController extends GetxController
       noMore: true,
       data: [],
     );
-  }
-
-  /// 获取直播间分类标签数组
-  void requestCompanyGoodsTypeList() async {
-    CompanyGoodsType? companyGoodsType = await getCompanyGoodsTypeList(
-        merchantCode: _userController.userInfo.merchantCode ?? '');
-    if (companyGoodsType != null) {
-      final CompanyGoodsTypeList all = CompanyGoodsTypeList();
-      int count = 0;
-      for (var temp in companyGoodsType.typeList) {
-        count += temp.count ?? 0;
-      }
-      all.name = "全部商品";
-      all.count = count;
-      companyGoodsType.typeList.insert(0, all);
-      _tabList(companyGoodsType.typeList);
-      for (var i = 0; i < companyGoodsType.typeList.length; i++) {
-        _tabBarList.add(DSTabBarTab(text: companyGoodsType.typeList[i].name));
-        _tabBarViewList.add(
-            LivePushProductsPage(typeCode: companyGoodsType.typeList[i].code));
-      }
-    }
   }
 
   /// 是否竖屏
@@ -362,13 +368,20 @@ class LivePushController extends GetxController
 
   /// 关闭直播间
   Future<void> closePushRoom() async {
-    if (!isPortrait.value) {
-      toggleFullScreen();
-      return;
-    }
-    stopPreview();
-    stopPush();
-    Get.back<void>();
+    DSDialog.show(
+      titleText: '提示',
+      messageText: "是否关闭直播间",
+      confirmText: '确定',
+      onConfirm: () {
+        if (!isPortrait.value) {
+          toggleFullScreen();
+          return;
+        }
+        stopPreview();
+        stopPush();
+        Get.back<void>();
+      },
+    );
   }
 
   /// 改变美颜
@@ -407,5 +420,79 @@ class LivePushController extends GetxController
         error: e,
       );
     }
+  }
+
+  /// 改变清晰度
+  Future<bool> changeQuality(int value) async {
+    if (value >= TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_STANDARD_DEFINITION &&
+        value <=
+            TxLiteAvSdkDEFVideoQuality.VIDEO_QUALITY_LINKMIC_SUB_PUBLISHER) {
+      pushController.setVideoQuality(value);
+      _quality(value);
+      return true;
+    }
+    return false;
+  }
+
+  /// 获取资料库分页列表
+  Future<DSListRequestNetworkResult<LivePushGetFileListItem>> getFilePagingList(
+      int pageIndex) async {
+    if (_userController.userId == null) {
+      return DSListRequestNetworkResult<LivePushGetFileListItem>(data: []);
+    }
+    final _result = await getLivePushFileList(
+      userId: _userController.userId!,
+      index: pageIndex,
+    );
+
+    return DSListRequestNetworkResult(
+      noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
+      data: _result.data ?? [],
+    );
+  }
+
+  /// 请求录播视频列表
+  Future<DSListRequestNetworkResult<LivePushVideoManageList>>
+      getRequestVideoManage(
+    int _pageIndex,
+  ) async {
+    final result = await getgetVideoManage(
+      _pageIndex,
+      20,
+      _liveStartController.chatroomData.id ?? '',
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
+  }
+
+  /// 请求直播间账户列表
+  Future<DSListRequestNetworkResult<LivePushAccountManageList>>
+      getRequestAccountManage(
+    int _pageIndex,
+  ) async {
+    final result = await getAccountManage(
+      _pageIndex,
+      20,
+    );
+    if (result != null) {
+      return DSListRequestNetworkResult(
+        noMore: result.xList == null || result.xList!.isEmpty,
+        data: result.xList ?? [],
+      );
+    }
+
+    return DSListRequestNetworkResult(
+      noMore: true,
+      data: [],
+    );
   }
 }

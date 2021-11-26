@@ -1,7 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
+import 'package:weclubbing_design/widgets/tabs/tabs.dart';
 
 /// 控制器
 class LiveStartController extends GetxController with LiveService {
@@ -16,43 +22,87 @@ class LiveStartController extends GetxController with LiveService {
 
   /// 推流链接
   final _pushUrl = ''.obs;
-
   String get pushUrl => _pushUrl.value;
 
   /// 直播间标题
   final _liveText = ''.obs;
-
   String get liveText => _liveText.value;
-
   set liveText(String value) {
     _liveText(value);
   }
 
   /// 直播间图片
   final _liveImage = ''.obs;
-
   String get liveImage => _liveImage.value;
-
   set liveImage(String value) {
     _liveImage(value);
   }
 
   /// 直播间被拒时的图片
   final _auditUrl = ''.obs;
-
   String get auditUrl => _auditUrl.value;
-
   set auditUrl(String value) {
     _auditUrl(value);
   }
 
   /// 监听标题或者图片是否改变
   final _textOrImgChange = false.obs;
-
   bool get textOrImgChange => _textOrImgChange.value;
-
   set textOrImgChange(bool value) {
     _textOrImgChange(value);
+  }
+
+  /// 直播间总时长
+  final _liveTotaTimeStr = ''.obs;
+  String get liveTotaTimeStr => _liveTotaTimeStr.value;
+  set liveTotaTimeStr(String value) {
+    _liveTotaTimeStr(value);
+  }
+
+  /// 直播间已使用时长
+  final _liveUseTimeStr = ''.obs;
+  String get liveUseTimeStr => _liveUseTimeStr.value;
+  set liveUseTimeStr(String value) {
+    _liveUseTimeStr(value);
+  }
+
+  /// 直播间剩余时长
+  final _liveRemaiTimeStr = ''.obs;
+  String get liveRemaiTimeStr => _liveRemaiTimeStr.value;
+  set liveRemaiTimeStr(String value) {
+    _liveRemaiTimeStr(value);
+  }
+
+  /// 直播间商品列表分类标签数组
+  final _tabList = <CompanyGoodsTypeList>[].obs;
+  List<CompanyGoodsTypeList> get tabList => _tabList;
+  set tabList(List<CompanyGoodsTypeList> val) {
+    _tabList(val);
+  }
+
+  /// 页码
+  final goodsListController = DSListController<LivePushProductsList>();
+
+  /// 直播间商品标签拦
+  final _tabBarList = <Widget>[].obs;
+  List<Widget> get tabBarList => _tabBarList;
+  set tabBarList(List<Widget> list) {
+    // goodsListController.silentRefresh();
+    _tabBarList(list);
+  }
+
+  /// 直播间商品标签页
+  final _tabBarViewList = <Widget>[].obs;
+  List<Widget> get tabBarViewList => _tabBarViewList;
+  set tabBarViewList(List<Widget> list) {
+    _tabBarViewList(list);
+  }
+
+  /// 私密直播间密码
+  final _privatePassword = ''.obs;
+  String get privatePassword => _privatePassword.value;
+  set privatePassword(String value) {
+    _privatePassword(value);
   }
 
   /// 初始化
@@ -63,8 +113,9 @@ class LiveStartController extends GetxController with LiveService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    print(_userController.userInfo.headimg);
+  Future<void> init() async {}
+
+  Future<void> loadData() async {
     if (_userController.userInfo.name != null &&
         _userController.userInfo.code != null) {
       /// 创建直播间
@@ -74,6 +125,9 @@ class LiveStartController extends GetxController with LiveService {
           5000,
           _userController.userInfo.merchantCode.toString());
       _chatroomData(roomData);
+
+      /// 获取直播间商品列表分类
+      requestCompanyGoodsTypeList();
 
       if (roomData != null) {
         /// 直播间昵称
@@ -99,14 +153,14 @@ class LiveStartController extends GetxController with LiveService {
           }
         }
 
-        String aa = await remainingTime(
+        /// 统计直播时长
+        remainingTime(
             chatroomData.timePack ?? 0, chatroomData.liveDuration ?? 0);
-
-        print(aa);
       }
     }
   }
 
+  /// 创建直播间
   Future<PostCreateChatroomEntity?> getCreateChatroom(
     String name,
     String description,
@@ -116,36 +170,76 @@ class LiveStartController extends GetxController with LiveService {
     return postRequestCreateChatroom(name, description, maxusers, merchantCode);
   }
 
+  /// 修改直播间头像昵称
   void requestUpdateChatroomInfo() {
     String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
-    final str = postUpdateChatroomInfo(
+    postUpdateChatroomInfo(
       liveText,
       liveBgUrl,
       chatroomData.id.toString(),
     );
-    print(str);
   }
 
-  Future<String> remainingTime(int timePack, int liveDuration) async {
+  /// 计算直播间剩余直播时长
+  void remainingTime(int timePack, int liveDuration) async {
     String remaining = '';
-    // if (api.d.user && api.d.user.merchantType && (api.d.user.merchantType == 'merchant' || api.d.user.merchantType == '365')){
+
+    /// 判断是不是商家
+    // if (_userController.merchantInfo.merchantType != null &&
+    //     (_userController.merchantInfo.merchantType == 'merchant' ||
+    //         _userController.merchantInfo.merchantType == '365')) {
     //
     // }
-    num remainingNum = 0;
     if (timePack == -1) {
       /// 不需要
     } else if (timePack != -1 && (timePack - liveDuration) > 0) {
+      /// 获取总时长
+      num totaNum = timePack >= 60 ? timePack / 60 : timePack;
+      String totaStr =
+          timePack >= 60 ? '${totaNum.toStringAsFixed(2)}小时，' : '$totaNum分钟，';
+      _liveTotaTimeStr(totaStr);
+
+      /// 已用时长
+      num useNum = liveDuration >= 60 ? liveDuration / 60 : liveDuration;
+      String useStr =
+          useNum >= 60 ? '${useNum.toStringAsFixed(2)}小时，' : '$useNum分钟，';
+      _liveUseTimeStr(useStr);
+
       // 剩余时长
       num subtractNum = timePack - liveDuration;
-      if (subtractNum >= 60) {}
-      remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
 
-      // remaining = subtractNum >= 60 ? remaining.toFixed(2) + '小时' : remaining + '分钟';
+      /// 取小时或分钟
+      num remainingNum = subtractNum >= 60 ? subtractNum / 60 : subtractNum;
 
+      /// 最终剩余时长
+      remaining = subtractNum >= 60
+          ? '${remainingNum.toStringAsFixed(2).toString()}小时'
+          : '$remainingNum分钟';
+      _liveRemaiTimeStr(remaining);
     } else if (chatroomData.timePack != -1 && (timePack - liveDuration) <= 0) {
       // 用完了
-      return '0分钟';
     }
-    return remaining;
+  }
+
+  /// 获取直播间分类标签数组
+  void requestCompanyGoodsTypeList() async {
+    CompanyGoodsType? companyGoodsType = await getCompanyGoodsTypeList(
+        merchantCode: _userController.userInfo.merchantCode ?? '');
+    if (companyGoodsType != null) {
+      final CompanyGoodsTypeList all = CompanyGoodsTypeList();
+      int count = 0;
+      for (var temp in companyGoodsType.typeList) {
+        count += temp.count ?? 0;
+      }
+      all.name = "全部商品";
+      all.count = count;
+      companyGoodsType.typeList.insert(0, all);
+      _tabList(companyGoodsType.typeList);
+      for (var i = 0; i < companyGoodsType.typeList.length; i++) {
+        _tabBarList.add(DSTabBarTab(text: companyGoodsType.typeList[i].name));
+        _tabBarViewList.add(
+            LivePushProductsPage(typeCode: companyGoodsType.typeList[i].code));
+      }
+    }
   }
 }

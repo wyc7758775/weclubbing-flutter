@@ -66,10 +66,18 @@ class OrderAction extends StatelessWidget {
       OrderButtonInUser.emptyView: const SizedBox(
         width: 80,
       ),
-      OrderButtonInUser.imUser: const DSButton(
-          type: DSButtonType.primary, size: DSButtonSize.medium, text: '联系卖家'),
-      OrderButtonInUser.imMerchant:
-          const DSButton(size: DSButtonSize.medium, text: '联系商家'),
+      OrderButtonInUser.imUser: DSButton(
+          onPress: () =>
+              {_orderController.routeChat(order, OrderImTargetType.agent)},
+          type: DSButtonType.primary,
+          size: DSButtonSize.medium,
+          text: '联系卖家'),
+      OrderButtonInUser.imMerchant: DSButton(
+        size: DSButtonSize.medium,
+        text: '联系商家',
+        onPress: () =>
+            {_orderController.routeChat(order, OrderImTargetType.agent)},
+      ),
       OrderButtonInUser.delete: DSButton(
           onPress: () async {
             DSDialog.show(

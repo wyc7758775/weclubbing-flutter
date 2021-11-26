@@ -167,6 +167,47 @@ mixin CService {
     return result;
   }
 
+  /// 取消收藏
+  /// wzj 2021/11/24 14:40
+  ///
+  /// 参数：
+  ///
+  /// * [contentCode] 类型: [String], 必填 内容code(企业、商品、游记时为编号，资讯、动态则为ID)
+  /// * [type] 类型: [CollectionType], 必填 类型(企业：company，商品：event,资讯：article，动态：news
+  ///
+  /// 结果：
+  ///
+  /// * [bool] - 是否成功
+  ///
+  Future<bool> cancelCollection(
+      {required String contentCode, required CollectionType type}) async {
+    String str = type == CollectionType.news
+        ? "news"
+        : type == CollectionType.event
+            ? "event"
+            : type == CollectionType.company
+                ? "company"
+                : type == CollectionType.article
+                    ? "article"
+                    : "";
+    final queryParameters = <String, dynamic>{
+      'contentCode': contentCode,
+      'type': str,
+    };
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: ApiProfit.cancelCollect, query: queryParameters);
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cancelCollection',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
   /// 获取直播详情数据
   Future<LiveDetailEntity> getDetails(
       {required String chatroomId,
@@ -184,7 +225,7 @@ mixin CService {
         return _result.data!;
       }
     } catch (e) {
-      Logger().debug("getChatroomInfo", error: e);
+      Logger().debug("getDetails", error: e);
     }
     return LiveDetailEntity();
   }
@@ -299,5 +340,33 @@ mixin CService {
       );
     }
     return InreWardResponse();
+  }
+
+  /// 获取企业关注人数
+  /// wzj 2021/11/23 14:37
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [int] - 如果为null则返回0
+  ///
+  Future<int> getCounts({required String code}) async {
+    try {
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+          path: LiveApiKeys.getCounts,
+          query: <String, dynamic>{"merchantCode": code});
+      if (_result.isDataValid && _result.data != null) {
+        return _result.data!["count"] as int;
+      }
+    } on Exception catch (e) {
+      Logger().debug(
+        'getCounts',
+        error: e,
+      );
+    }
+    return 0;
   }
 }

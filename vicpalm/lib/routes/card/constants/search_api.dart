@@ -6,4 +6,11 @@ class SearchApi {
 
   /// 获取名片的商家列表
   static String getClerkMerchantUrl = "/cloud/clerk/group/getClerkMerchant";
+
+  /// 删除关联关系
+  static String delMerchantClerkUrl =
+      "/cloud/clerk/group/deleteByMerchantCodes";
+
+  /// 新增关联关系
+  static String addMerchantClerkUrl = "/cloud/clerk/group/add";
 }

@@ -8,11 +8,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_search_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/scan/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/scan/page/scan.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/card_search_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -61,11 +64,11 @@ class _CardSearchState extends State<CardSearch> {
           },
           rightIcon: DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(CardPageKeys.partnerSearch);
+              Scan.show();
             },
-            child: const Icon(
+            child: Icon(
               Icons.crop_free,
-              color: Colors.black,
+              color: context.color_000000,
             ),
           ),
           showIcon: true,
@@ -111,7 +114,7 @@ class _CardSearchState extends State<CardSearch> {
         onItem: (value) {
           // print('print 10:55: 点击了名片}');
           if (value != null) {
-            _myCardController.jumpCardDetails(item: value);
+            _cardSearchController.jumpCardDetails(item: value);
           }
         },
         onDataAnalysis: (index) {

@@ -11,6 +11,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/services/order_make_service.
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
+import 'order_status_controller.dart';
+
 /// 售后控制器
 class OrderAfterController extends GetxController with OrderMakeService {
   ///
@@ -18,6 +20,10 @@ class OrderAfterController extends GetxController with OrderMakeService {
 
   /// 订单控制器
   final _orderController = Get.find<OrderController>();
+
+  /// 订单状态
+  /// orderItem 控制器
+  final _orderItemController = Get.find<OrderItemController>();
 
   /// 订单code
   String orderCode = '';
@@ -102,7 +108,7 @@ class OrderAfterController extends GetxController with OrderMakeService {
 
   /// 获取当前售后类型
   void getTypeCode(int index) {
-    List<String> tempTypeCodes = ['return_order', 'refund_order'];
+    List<String> tempTypeCodes = ['refund_order', 'return_order'];
     typeCode = tempTypeCodes[index];
   }
 
@@ -124,8 +130,10 @@ class OrderAfterController extends GetxController with OrderMakeService {
 
     if (_props.orderInfo.items != null && _props.orderInfo.items!.isNotEmpty) {
       if (Util.getGoodsTypeText(
-              _props.orderInfo.items?.first.typeCode as String) ==
-          'EntityProduct') {
+                  _props.orderInfo.items?.first.typeCode as String) ==
+              'EntityProduct' &&
+          _orderItemController.isTakeGoodStatus(
+              _props.orderInfo.status, _props.orderInfo.trackingNumberExist)) {
         tempOptions = ['申请仅退款 (仅退款，不寄回商品)', '退货退款 (寄回商品退款)'];
       } else {
         getTypeCode(0);
@@ -168,6 +176,8 @@ class OrderAfterController extends GetxController with OrderMakeService {
   /// 提交售后
   void submitAfter() async {
     if (!checkEmpty()) return;
+    print('当前售后类型：${typeCode}');
+    return;
     try {
       await complainOrder(
           orderCode: orderCode,

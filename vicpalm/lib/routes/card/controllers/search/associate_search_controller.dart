@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_clerk_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/search_service.dart';
@@ -70,5 +72,50 @@ class AssociateSearchController extends GetxController with SearchService {
       noMore: true,
       data: [],
     );
+  }
+
+  ///
+  Future<bool> delMerchantClerkResult({
+    required String merchantCodes,
+  }) async {
+    if ((_userController.userInfo.id ?? "").isEmpty) {
+      DSToast.show(text: "用户id为空");
+      return false;
+    }
+
+    List<String> item = [];
+
+    item.add(merchantCodes);
+
+    final result = await delMerchantClerk(
+      userId: _userController.userInfo.id!,
+      merchantCodes: json.encode(item),
+      showLoading: true,
+    );
+
+    return result;
+  }
+
+  ///
+  Future<bool> addMerchantClerkResult({
+    required String merchantCodes,
+  }) async {
+    if ((_userController.userInfo.id ?? "").isEmpty) {
+      DSToast.show(text: "用户id为空");
+      return false;
+    }
+
+    List<String> item = [];
+
+    item.add(merchantCodes);
+
+    final result = await addMerchantClerk(
+      userId: _userController.userInfo.id!,
+      merchantCodes: json.encode(item),
+      type: 'common',
+      showLoading: true,
+    );
+
+    return result;
   }
 }

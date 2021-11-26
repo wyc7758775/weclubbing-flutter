@@ -181,7 +181,7 @@ feeItemDefaultSelectFromJson(FeeItemDefaultSelect data, Map<String, dynamic> jso
 		data.id = json['id'].toString();
 	}
 	if (json['ticketCode'] != null) {
-		data.ticketCode = json['ticketCode'];
+		data.ticketCode = json['ticketCode'].toString();
 	}
 	if (json['timeCheck'] != null) {
 		data.timeCheck = json['timeCheck'] is String

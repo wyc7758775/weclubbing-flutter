@@ -102,17 +102,13 @@ class SideNavigationItemPage extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: NetworkImage(
-                          item?.headimg ?? "",
-                        ),
-                        fit: BoxFit.contain,
-                      ),
-                      borderRadius: BorderRadius.circular(8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: DSImage.network(
+                      item?.headimg ?? "",
+                      width: 44,
+                      height: 44,
+                      fit: BoxFit.cover,
                     ),
                   ),
                   Expanded(

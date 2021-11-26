@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -27,6 +28,7 @@ class ImageRightLeftRow extends StatelessWidget {
     this.rightStyle,
     this.leftStyle,
     this.arrowRight = false,
+    this.arrowPress,
   }) : super(key: key);
 
   ///图片路径
@@ -61,11 +63,14 @@ class ImageRightLeftRow extends StatelessWidget {
 
   ///
   final bool? arrowRight;
+
+  ///
+  final Function? arrowPress;
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
-    final pRight = paddingRight ?? context.wbSize.s16;
-    final pLeft = paddingLeft ?? context.wbSize.s16;
+    final pRight = paddingRight ?? 0;
+    final pLeft = paddingLeft ?? 0;
     final pBox = paddingBox ?? context.wbSize.s12;
     final lStyle = leftStyle ?? context.t12;
     final rStyle = rightStyle ?? context.t12;
@@ -89,27 +94,28 @@ class ImageRightLeftRow extends StatelessWidget {
               SizedBox(
                 width: 100,
                 child: Text(
-                  "$rightText",
+                  "$leftText",
                   style: lStyle,
                 ),
               )
             ],
           ),
+          const Expanded(child: SizedBox()),
           Row(
             children: [
-              SizedBox(
-                ///限制宽度
-                width: 176,
-                child: Text("$leftText", style: rStyle),
-              ),
+              Text("$rightText", style: rStyle),
               if (arrowRight == true)
                 DSTouchable(
-                    onPress: () {},
+                    onPress: () {
+                      if (arrowPress != null) {
+                        arrowPress!();
+                      }
+                    },
                     child: Row(
                       children: [
                         const SizedBox(width: 6),
-                        Icon(Icons.arrow_forward_ios,
-                            color: context.color_black, size: 12),
+                        Icon(Icons.keyboard_arrow_right,
+                            color: context.color_858c96, size: 20),
                       ],
                     )),
             ],

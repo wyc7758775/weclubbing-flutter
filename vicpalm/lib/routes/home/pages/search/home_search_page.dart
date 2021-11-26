@@ -234,9 +234,10 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
                                 ? 4
                                 : newsItem.length
                             : 0, (index) {
-                      return CompanyNewsItem(
-                        news: newsItem[index],
-                      );
+                      return Container();
+                      // return CompanyNewsItem(
+                      //   news: newsItem[index],
+                      // );
                     }),
                   ),
                 ],
@@ -284,9 +285,10 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         listController: _homeSearchController.newsController,
         requestNetworkData: _homeSearchController.getMerchantNewsPages,
         itemBuilder: (CompanyNewsList item, int index) {
-          return CompanyNewsItem(
-            news: item,
-          );
+          // return CompanyNewsItem(
+          //   news: item,
+          // );
+          return Container();
         },
       ),
     );

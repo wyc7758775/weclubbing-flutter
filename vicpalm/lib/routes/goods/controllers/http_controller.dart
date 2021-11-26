@@ -267,8 +267,13 @@ class HttpControl {
 
     /// 如果不是咱配置的域名，因为格式不合适，所以不解析，直接就返回了
     if (!isNormal) {
-      final _map = Map<String, dynamic>.from(response.data as Map);
-      return _map as T;
+      if (response.data is String) {
+        final _map = json.decode(response.data.toString()) as T;
+        return _map;
+      } else {
+        final _map = Map<String, dynamic>.from(response.data as Map);
+        return _map as T;
+      }
     }
 
     // if (T.toString() == (ResultInfo).toString()) {

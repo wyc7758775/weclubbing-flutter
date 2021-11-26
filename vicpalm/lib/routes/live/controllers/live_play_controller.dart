@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
@@ -102,22 +103,28 @@ class LivePlayController extends GetxController with CService {
     _selectType(value);
   }
 
-  // ///  商品列表
-  // final _goods = InreWardResponse().obs;
-  //
-  // ///  商品列表
-  // InreWardResponse get goods => _goods.value;
-  //
-  // ///  商品列表
-  // set goods(InreWardResponse value) {
-  //   _goods(value);
-  // }
+  ///  阿里播放器控制器
+  final _aliPlayerController = AliPlayerController(url: '').obs;
+
+  ///  阿里播放器控制器
+  AliPlayerController get aliPlayerController => _aliPlayerController.value;
+
+  ///  阿里播放器控制器
+  set aliPlayerController(AliPlayerController value) {
+    _aliPlayerController(value);
+  }
 
   /// 初始化
   @override
   void onInit() {
     super.onInit();
     init();
+  }
+
+  @override
+  void onClose() {
+    aliPlayerController.dispose();
+    super.onClose();
   }
 
   /// 初始化控制器
@@ -147,7 +154,6 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> initMerchantInfo({required String code}) async {
     merchantInfo = await getMerchantInfo(code: code);
@@ -181,15 +187,14 @@ class LivePlayController extends GetxController with CService {
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> getType() async {
     type = await getEventTypes(
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
-    if (type.typeList.isNotEmpty) {
-      type.typeList.insert(0, EventTypesTypeList()..name = "全部商品");
-      type.typeList.add(EventTypesTypeList()
+    if ((type.typeList ?? []).isNotEmpty) {
+      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
         ..code = "0");
     }
@@ -217,6 +222,29 @@ class LivePlayController extends GetxController with CService {
     merchantInfo = temp;
   }
 
+  /// 取消收藏
+  /// wzj 2021年11月24日14:36:25
+  ///
+  /// 参数：
+  ///
+  /// 结果：
+  ///
+  void noCollect() async {
+    var temp = MerchantInfo();
+    temp = merchantInfo;
+    bool tag = await cancelCollection(
+        contentCode: merchantInfo.merchant?.code ?? "",
+        type: CollectionType.company);
+    if (tag) {
+      DSToast.show(text: "取消收藏");
+      temp.merchant!.isFavorites = 0;
+    } else {
+      DSToast.show(text: "取消收藏失败");
+      temp.merchant!.isFavorites = 1;
+    }
+    merchantInfo = temp;
+  }
+
   /// 获取拉流地址 就是直播地址
   Future<String> getUrl({required String chatroomId, String? isTra}) async {
     return getPullUrl(
@@ -235,13 +263,20 @@ class LivePlayController extends GetxController with CService {
   /// * [InreWardResponse] - 如果为null则返回空的实体
   ///
   Future<InreWardResponse> getData({String? pageIndex}) async {
+    String code = "";
+    if (merchantList.length > selectMerchant) {
+      code = merchantList[selectMerchant].merchant?.code ?? "";
+    }
+    String typeCode = "";
+    if ((type.typeList ?? []).length > selectType) {
+      typeCode = type.typeList![selectType].code ?? "";
+    }
     return await internalRewardEventPage(
-      storeCode: merchantList[selectMerchant].merchant?.code ?? "",
-      productStoreCode: merchantList[selectMerchant].merchant?.code ==
-              merchantInfo.merchant?.code
+      storeCode: code,
+      productStoreCode: code == merchantInfo.merchant?.code
           ? ""
           : merchantInfo.merchant?.code,
-      typeCode: type.typeList[selectType].code,
+      typeCode: typeCode,
       pageIndex: pageIndex,
     );
   }

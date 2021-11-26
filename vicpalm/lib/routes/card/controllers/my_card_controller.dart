@@ -1,20 +1,22 @@
-import 'dart:math';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class MyCardController extends GetxController with CardService, UserService {
+class MyCardController extends GetxController with CardService {
   /// 初始化
   MyCardController();
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
   /// 初始化
   @override
@@ -35,6 +37,17 @@ class MyCardController extends GetxController with CardService, UserService {
 
   /// 名片列表DSList控制器
   final getMyCardDsListController = DSListController<CardInfoResponseData>();
+
+  /// 我的名片信息
+  final _myCardInfoData = MyCardInfoData().obs;
+
+  /// 获取我的名片信息
+  MyCardInfoData get myCardInfoData => _myCardInfoData.value;
+
+  /// 设置我的名片信息
+  set myCardInfoData(MyCardInfoData value) {
+    _myCardInfoData(value);
+  }
 
   /// **********
   /// 列表
@@ -219,15 +232,12 @@ class MyCardController extends GetxController with CardService, UserService {
     //   default:
     // }
 
-    Get.toNamed<dynamic>(
-      CardPageKeys.cardDetails,
-      arguments: {
-        "type": type,
-        "params": item,
-      },
-    )!
+    Get.toNamed<dynamic>(CardPageKeys.cardDetails, arguments: {
+      "type": type,
+      "params": item,
+    })!
         .then((dynamic value) async {
-      getMyCards();
+      getMyCardNew(1);
     });
   }
 
@@ -242,92 +252,22 @@ class MyCardController extends GetxController with CardService, UserService {
   }
 
   /// 获取名片列表
-  Future<void> getMyCards() async {
-    const int limit = 20;
-    final int skip = (pageIndex - 1) * limit;
-
-    if (pageIndex == 1) {
-      easyRefreshController.finishLoad(noMore: false);
-      getCardLives();
-    }
-
-    /// 排序（time按时间排序，hot按热度排序，attention按常用频率排序
-    final String orderBy = handleExtractParameters(
-      list: filterList,
-      index: 0,
-    );
-
-    /// 行业分类
-    final String tagCode = handleExtractParameters(
-      list: filterList,
-      index: 1,
-    );
-
-    /// 名片模板
-    final String styleType = handleExtractParameters(
-      list: filterLists,
-      index: 0,
-    );
-
-    /// 名片角色
-    final String role = handleExtractParameters(
-      list: filterLists,
-      index: 1,
-    );
-
-    /// 商家级别,merchant为基础，channel为品牌，ultimate为旗舰
-    final String level = handleExtractParameters(
-      list: filterLists,
-      index: 2,
-    );
-
-    final result = await getMyCardList(
-      tagCode: tagCode,
-      orderBy: orderBy,
-      styleType: styleType,
-      role: role,
-      skip: skip.toString(),
-      limit: limit.toString(),
-      level: level,
-      loading: false,
-    );
-    if (result != null) {
-      if (pageIndex == 1) {
-        _cardDataList.clear();
-      }
-      _cardDataList.addAll(result);
-      if (result.isEmpty) {
-        easyRefreshController.finishLoad(noMore: true);
-      }
-    }
-
-    // await getMyCardsByFilter(
-    //   tagCode: "",
-    //   orderBy: orderBy,
-    //   styleType: styleType,
-    //   role: role,
-    //   skip: skip.toString(),
-    //   limit: limit.toString(),
-    //   level: level,
-    // ).then((value) {
-    //   if (pageIndex == 1) {
-    //     _cardDataList.clear();
-    //   }
-    //   _cardDataList.addAll(value);
-    //   if (value.isEmpty) {
-    //     easyRefreshController.finishLoad(noMore: true);
-    //   }
-    // });
-  }
-
-  /// 获取名片列表
   Future<DSListRequestNetworkResult<CardInfoResponseData>> getMyCardNew(
     int page,
   ) async {
+    if ((userInfo.merchantCode ?? "").isEmpty) {
+      DSToast.show(text: "商家code为空");
+      return DSListRequestNetworkResult(
+        noMore: true,
+        data: [],
+      );
+    }
+
     const int limit = 20;
     final int skip = (page - 1) * limit;
 
     if (page == 1) {
+      getMyCardInfoResult();
       getCardLives();
     }
 
@@ -369,6 +309,8 @@ class MyCardController extends GetxController with CardService, UserService {
       skip: skip.toString(),
       limit: limit.toString(),
       level: level,
+      client: "app",
+      mineMerchantCode: userInfo.merchantCode,
       loading: false,
     );
 
@@ -383,6 +325,20 @@ class MyCardController extends GetxController with CardService, UserService {
       noMore: true,
       data: [],
     );
+  }
+
+  /// 获取我的名片信息
+  Future<void> getMyCardInfoResult() async {
+    if (userInfo.merchantCode == null) {
+      DSToast.show(text: "用户code为空!");
+      return;
+    }
+    getMyCardInfo(merchantCode: userInfo.merchantCode!).then((value) {
+      if (value != null) {
+        _myCardInfoData(MyCardInfoData());
+        _myCardInfoData(value);
+      }
+    });
   }
 
   /// 获取名片直播列表

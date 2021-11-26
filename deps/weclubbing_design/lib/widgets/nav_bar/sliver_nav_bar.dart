@@ -1,12 +1,23 @@
 part of 'nav_bar.dart';
 
 ///
+typedef DSSliverNavBarWidgetBuilder = Widget Function(
+  BuildContext context,
+  double shrinkOffset,
+  double? minExtent,
+  double maxExtent,
+  bool overlapsContent,
+  double ratio,
+);
+
+///
 typedef DSSliverNavBarWidgetsBuilder = List<Widget> Function(
   BuildContext context,
   double shrinkOffset,
   double? minExtent,
   double maxExtent,
   bool overlapsContent,
+  double ratio,
 );
 
 /// 导航栏
@@ -69,7 +80,7 @@ class DSSliverNavBar extends StatelessWidget {
 
   /// [DSSliverAppbar]
   /// 导航栏构建器
-  final DSSliverWidgetBuilder? toolbarBuilder;
+  final DSSliverNavBarWidgetBuilder? toolbarBuilder;
 
   /// 背景组件
   final Widget? background;
@@ -192,10 +203,10 @@ class DSSliverNavBar extends StatelessWidget {
   final Color? toolbarActiveIconColor;
 
   /// 左侧内容构建器
-  final DSSliverWidgetBuilder? leadingBuilder;
+  final DSSliverNavBarWidgetBuilder? leadingBuilder;
 
   /// 标题内容构建器
-  final DSSliverWidgetBuilder? titleBuilder;
+  final DSSliverNavBarWidgetBuilder? titleBuilder;
 
   /// 右侧内容构建器
   final DSSliverNavBarWidgetsBuilder? actionsBuilder;
@@ -215,103 +226,105 @@ class DSSliverNavBar extends StatelessWidget {
     final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight ?? 0;
 
     return DSSliverAppbar(
-      toolbarBuilder: toolbarBuilder ??
+      toolbarBuilder:
           (context, shrinkOffset, minExtent, maxExtent, overlapsContent) {
-            // 变化系数(0...1)
-            final double _ratio =
-                (shrinkOffset / (maxExtent - minExtent!) * transparencyFactor)
-                    .clamp(0.0, 1.0);
-            final _backgroundColor = Color.lerp(
-                toolbarInactiveBackgroundColor,
-                toolbarActiveBackgroundColor ??
-                    _navBarThemeData.navBarBackgroundColor,
-                _ratio);
-            final _textColor = Color.lerp(
-              toolbarInactiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
-              toolbarActiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
-              _ratio,
-            );
-            final _iconColor = Color.lerp(
-              toolbarInactiveIconColor ??
-                  _navBarThemeData.navBarLeadingIconColor,
-              toolbarActiveIconColor ?? _navBarThemeData.navBarLeadingIconColor,
-              _ratio,
-            );
-            final _nextNavBarThemeData = _navBarThemeData.merge(
-              DSNavBarThemeData(
-                navBarTitleTextColor: _textColor,
-                navBarLeadingIconColor: _iconColor,
-                navBarBackgroundColor: Colors.transparent,
-                navBarHeight: _toolbarHeight,
-              ),
-            );
-            final _leading = leadingBuilder != null
-                ? leadingBuilder!(context, shrinkOffset, minExtent, maxExtent,
-                    overlapsContent)
-                : leading;
-            final _title = titleBuilder != null
-                ? titleBuilder!(context, shrinkOffset, minExtent, maxExtent,
-                    overlapsContent)
-                : title;
-            final _actions = actionsBuilder != null
-                ? actionsBuilder!(context, shrinkOffset, minExtent, maxExtent,
-                    overlapsContent)
-                : actions;
-            final _iconTheme = IconTheme.of(context)
-                .copyWith(color: _iconColor)
-                .merge(iconTheme);
-            final _actionsIconTheme = IconTheme.of(context)
-                .copyWith(color: _iconColor)
-                .merge(actionsIconTheme);
-            final _textStyle = DefaultTextStyle.of(context)
-                .style
-                .copyWith(color: _textColor)
-                .merge(toolbarTextStyle);
-            return DefaultTextStyle.merge(
-              style: _textStyle,
-              child: DSNavBarTheme.merge(
-                data: _nextNavBarThemeData,
-                child: Container(
-                  width: MediaQuery.of(context).size.width,
-                  padding: EdgeInsets.only(top: _safeAreaHeight),
-                  color: _backgroundColor,
-                  child: DSNavBar(
-                    leading: _leading,
-                    automaticallyImplyLeading: automaticallyImplyLeading,
-                    title: _title,
-                    actions: _actions,
-                    flexibleSpace: flexibleSpace,
-                    bottom: bottom,
-                    elevation: elevation,
-                    shadowColor: shadowColor,
-                    shape: shape,
-                    foregroundColor: foregroundColor,
-                    brightness: brightness,
-                    iconTheme: _iconTheme,
-                    actionsIconTheme: _actionsIconTheme,
-                    textTheme: textTheme,
-                    primary: false,
-                    centerTitle: centerTitle,
-                    excludeHeaderSemantics: excludeHeaderSemantics,
-                    titleSpacing: titleSpacing,
-                    toolbarOpacity: toolbarOpacity,
-                    bottomOpacity: bottomOpacity,
-                    leadingWidth: leadingWidth,
-                    backwardsCompatibility: false,
-                    toolbarTextStyle: _textStyle,
-                    titleTextStyle: titleTextStyle,
-                    systemOverlayStyle: systemOverlayStyle,
+        // 变化系数(0...1)
+        final double _ratio =
+            (shrinkOffset / (maxExtent - minExtent!) * transparencyFactor)
+                .clamp(0.0, 1.0);
+        if (toolbarBuilder != null) {
+          return toolbarBuilder!(context, shrinkOffset, minExtent, maxExtent,
+              overlapsContent, _ratio);
+        }
+        final _backgroundColor = Color.lerp(
+            toolbarInactiveBackgroundColor,
+            toolbarActiveBackgroundColor ??
+                _navBarThemeData.navBarBackgroundColor,
+            _ratio);
+        final _textColor = Color.lerp(
+          toolbarInactiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
+          toolbarActiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
+          _ratio,
+        );
+        final _iconColor = Color.lerp(
+          toolbarInactiveIconColor ?? _navBarThemeData.navBarLeadingIconColor,
+          toolbarActiveIconColor ?? _navBarThemeData.navBarLeadingIconColor,
+          _ratio,
+        );
+        final _nextNavBarThemeData = _navBarThemeData.merge(
+          DSNavBarThemeData(
+            navBarTitleTextColor: _textColor,
+            navBarLeadingIconColor: _iconColor,
+            navBarBackgroundColor: Colors.transparent,
+            navBarHeight: _toolbarHeight,
+          ),
+        );
+        final _leading = leadingBuilder != null
+            ? leadingBuilder!(context, shrinkOffset, minExtent, maxExtent,
+                overlapsContent, _ratio)
+            : leading;
+        final _title = titleBuilder != null
+            ? titleBuilder!(context, shrinkOffset, minExtent, maxExtent,
+                overlapsContent, _ratio)
+            : title;
+        final _actions = actionsBuilder != null
+            ? actionsBuilder!(context, shrinkOffset, minExtent, maxExtent,
+                overlapsContent, _ratio)
+            : actions;
+        final _iconTheme =
+            IconTheme.of(context).copyWith(color: _iconColor).merge(iconTheme);
+        final _actionsIconTheme = IconTheme.of(context)
+            .copyWith(color: _iconColor)
+            .merge(actionsIconTheme);
+        final _textStyle = DefaultTextStyle.of(context)
+            .style
+            .copyWith(color: _textColor)
+            .merge(toolbarTextStyle);
+        return DefaultTextStyle.merge(
+          style: _textStyle,
+          child: DSNavBarTheme.merge(
+            data: _nextNavBarThemeData,
+            child: Container(
+              width: MediaQuery.of(context).size.width,
+              padding: EdgeInsets.only(top: _safeAreaHeight),
+              color: _backgroundColor,
+              child: DSNavBar(
+                leading: _leading,
+                automaticallyImplyLeading: automaticallyImplyLeading,
+                title: _title,
+                actions: _actions,
+                flexibleSpace: flexibleSpace,
+                bottom: bottom,
+                elevation: elevation,
+                shadowColor: shadowColor,
+                shape: shape,
+                foregroundColor: foregroundColor,
+                brightness: brightness,
+                iconTheme: _iconTheme,
+                actionsIconTheme: _actionsIconTheme,
+                textTheme: textTheme,
+                primary: false,
+                centerTitle: centerTitle,
+                excludeHeaderSemantics: excludeHeaderSemantics,
+                titleSpacing: titleSpacing,
+                toolbarOpacity: toolbarOpacity,
+                bottomOpacity: bottomOpacity,
+                leadingWidth: leadingWidth,
+                backwardsCompatibility: false,
+                toolbarTextStyle: _textStyle,
+                titleTextStyle: titleTextStyle,
+                systemOverlayStyle: systemOverlayStyle,
 
-                    /// custom
-                    showLeading: showLeading,
-                    onLeadingPress: onLeadingPress,
-                    titleText: titleText,
-                    leadingButtonThemeData: leadingButtonThemeData,
-                  ),
-                ),
+                /// custom
+                showLeading: showLeading,
+                onLeadingPress: onLeadingPress,
+                titleText: titleText,
+                leadingButtonThemeData: leadingButtonThemeData,
               ),
-            );
-          },
+            ),
+          ),
+        );
+      },
       background: background,
       toolbarHeight: _toolbarHeight + _safeAreaHeight,
       onBuild: onBuild,

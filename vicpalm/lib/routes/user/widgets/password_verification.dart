@@ -1,169 +1,734 @@
-import 'dart:math' as math;
+// import 'dart:math' as math;
+//
+// import 'package:flutter/material.dart';
+//
+// /// 输入框类型
+// enum PasswordVerificationType {
+//   /// 密码圆框
+//   passwordRect,
+//
+//   /// 密码下边
+//   passwordBorder,
+//
+//   /// 验证码
+//   code,
+// }
+//
+// ///
+// // ignore: camel_case_types
+// typedef CodeClick = bool Function();
+//
+// /// 输入框
+// class PasswordVerification extends StatefulWidget {
+//   ///
+//   const PasswordVerification({
+//     Key? key,
+//     this.value,
+//     this.codeClick,
+//     this.change,
+//     this.type = PasswordVerificationType.passwordRect,
+//     this.isBorder,
+//     this.showPassword,
+//     this.maxLength = 6,
+//   }) : super(key: key);
+//
+//   /// 密码/验证码长度
+//   final int? maxLength;
+//
+//   /// 文本框类型
+//   final PasswordVerificationType type;
+//
+//   /// 值
+//   final String? value;
+//
+//   /// 文字改变
+//   final Function(String text)? change;
+//
+//   /// 验证码点击按钮回调
+//   final CodeClick? codeClick;
+//
+//   /// 是否显示密码
+//   final bool? showPassword;
+//
+//   /// 是否有边框
+//   final bool? isBorder;
+//
+//   @override
+//   _PasswordVerificationState createState() => _PasswordVerificationState();
+// }
+//
+// class _PasswordVerificationState extends State<PasswordVerification> {
+//   List<TextEditingController> controllerList = [];
+//
+//   List<FocusNode> focusList = [];
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//
+//     for (int i = 0; i < widget.maxLength!; i++) {
+//       controllerList.add(TextEditingController());
+//       focusList.add(FocusNode());
+//     }
+//
+//     Future.delayed(const Duration(milliseconds: 100), () {
+//       for (final temp in controllerList) {
+//         temp.clear();
+//       }
+//
+//       FocusScope.of(context).requestFocus(focusList[0]);
+//     });
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return LayoutBuilder(
+//       builder: (BuildContext context, BoxConstraints constraints) {
+//         return getPassword(constraints);
+//       },
+//     );
+//   }
+//
+//   Widget getPassword(BoxConstraints constraints) {
+//     double width = constraints.maxWidth;
+//     List<Widget> inputList = [];
+//     List<String> value = (widget.value ?? "").split("");
+//
+//     double cellWidth =
+//         (width - (widget.maxLength! - 1) * 10) / widget.maxLength!;
+//
+//     cellWidth = math.min(cellWidth, constraints.maxHeight);
+//
+//     for (int i = 0; i < widget.maxLength!; i++) {
+//       controllerList[i].text = i < value.length ? value[i] : "";
+//       inputList.add(Container(
+//         width: cellWidth, //fieldThemeData.passwordSize,
+//         height: cellWidth, //fieldThemeData.passwordSize,
+//         decoration: BoxDecoration(
+//             borderRadius: widget.type == PasswordVerificationType.passwordRect
+//                 ? const BorderRadius.all(Radius.circular(4))
+//                 : null,
+//             color: widget.type == PasswordVerificationType.passwordRect
+//                 ? const Color(0xfff8f8f8)
+//                 : null,
+//             border: widget.type == PasswordVerificationType.passwordRect
+//                 ? null
+//                 : const Border(
+//                     bottom: BorderSide(color: Color(0xffdddddd), width: 0.5))),
+//         child: Center(
+//           child: TextField(
+//             keyboardType: TextInputType.visiblePassword,
+//             focusNode: focusList[i],
+//             controller: controllerList[i],
+//             textAlign: TextAlign.center,
+//             obscureText: (widget.showPassword ?? false),
+//             decoration: const InputDecoration(
+//                 isDense: true,
+//                 border: InputBorder.none,
+//                 contentPadding: EdgeInsets.zero),
+//             onChanged: (details) {
+//               if (details.length > 1) {
+//                 List<String> tempList = details.split("");
+//                 if (tempList.length == widget.maxLength) {
+//                   for (int j = 0;
+//                       j < math.min(tempList.length, controllerList.length);
+//                       j++) {
+//                     controllerList[j].text = tempList[j];
+//                   }
+//                 } else {
+//                   for (int j = i;
+//                       j < math.min(tempList.length + i, widget.maxLength!);
+//                       j++) {
+//                     controllerList[j].text = tempList[j - i];
+//                   }
+//                   FocusScope.of(context).requestFocus(focusList[
+//                       math.min(i + tempList.length - 1, widget.maxLength!)]);
+//                 }
+//               } else if (details.length == 1 && i != (widget.maxLength! - 1)) {
+//                 FocusScope.of(context).requestFocus(focusList[i + 1]);
+//               } else if (details.isEmpty && i != 0) {
+//                 FocusScope.of(context).requestFocus(focusList[i - 1]);
+//               }
+//               String res = "";
+//               for (final TextEditingController controller in controllerList) {
+//                 res += controller.text;
+//               }
+//               if (widget.change != null) {
+//                 widget.change!(res);
+//               }
+//             },
+//           ),
+//         ),
+//       ));
+//     }
+//
+//     return Container(
+//       padding: const EdgeInsets.symmetric(vertical: 8),
+//       child: Wrap(
+//         spacing: 10,
+//         children: inputList,
+//       ),
+//     );
+//   }
+// }
+//
+//
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-/// 输入框类型
-enum PasswordVerificationType {
-  /// 密码圆框
-  passwordRect,
+///
+class PinPut extends StatefulWidget {
+  ///
+  const PinPut(
+      {Key? key,
+      required this.fieldsCount,
+      this.onSubmit,
+      this.onSaved,
+      this.onChanged,
+      this.onTap,
+      this.onClipboardFound,
+      this.controller,
+      this.focusNode,
+      this.preFilledWidget,
+      this.separatorPositions = const [],
+      this.separator = const SizedBox(width: 15.0),
+      this.textStyle,
+      this.submittedFieldDecoration,
+      this.selectedFieldDecoration,
+      this.followingFieldDecoration,
+      this.disabledDecoration,
+      this.eachFieldWidth,
+      this.eachFieldHeight,
+      this.fieldsAlignment = MainAxisAlignment.spaceBetween,
+      this.eachFieldAlignment = Alignment.center,
+      this.eachFieldMargin,
+      this.eachFieldPadding,
+      this.eachFieldConstraints =
+          const BoxConstraints(minHeight: 40.0, minWidth: 40.0),
+      this.inputDecoration = const InputDecoration(
+        contentPadding: EdgeInsets.zero,
+        border: InputBorder.none,
+        counterText: '',
+      ),
+      this.animationCurve = Curves.linear,
+      this.animationDuration = const Duration(milliseconds: 160),
+      this.pinAnimationType = PinAnimationType.slide,
+      this.slideTransitionBeginOffset,
+      this.enabled = true,
+      this.checkClipboard = false,
+      this.useNativeKeyboard = true,
+      this.autofocus = false,
+      this.autovalidateMode = AutovalidateMode.disabled,
+      this.withCursor = false,
+      this.cursor,
+      this.keyboardAppearance,
+      this.inputFormatters,
+      this.validator,
+      this.keyboardType = TextInputType.number,
+      this.obscureText,
+      this.textCapitalization = TextCapitalization.none,
+      this.textInputAction,
+      this.toolbarOptions,
+      this.mainAxisSize = MainAxisSize.max,
+      this.autofillHints})
+      : assert(fieldsCount > 0),
+        super(key: key);
 
-  /// 密码下边
-  passwordBorder,
+  /// Displayed fields count. PIN code length.
+  final int fieldsCount;
 
-  /// 验证码
-  code,
+  /// Same as FormField onFieldSubmitted, called when PinPut submitted.
+  final ValueChanged<String>? onSubmit;
+
+  /// Signature for being notified when a form field changes value.
+  final FormFieldSetter<String>? onSaved;
+
+  /// Called every time input value changes.
+  final ValueChanged<String>? onChanged;
+
+  /// Called when user clicks on PinPut
+  final VoidCallback? onTap;
+
+  /// Called when Clipboard has value of length fieldsCount.
+  final ValueChanged<String?>? onClipboardFound;
+
+  /// Used to get, modify PinPut value and more.
+  final TextEditingController? controller;
+
+  /// Defines the keyboard focus for this widget.
+  /// To give the keyboard focus to this widget, provide a [focusNode] and then
+  /// use the current [FocusScope] to request the focus:
+  final FocusNode? focusNode;
+
+  /// Widget that is displayed before field submitted.
+  final Widget? preFilledWidget;
+
+  /// Sets the positions where the separator should be shown
+  final List<int> separatorPositions;
+
+  /// Builds a PinPut separator
+  final Widget separator;
+
+  /// The style to use for PinPut
+  /// If null, defaults to the `subhead` text style from the current [Theme].
+  final TextStyle? textStyle;
+
+  ///  Box decoration of following properties of [PinPut]
+  ///  [submittedFieldDecoration] [selectedFieldDecoration] [followingFieldDecoration] [disabledDecoration]
+  ///  You can customize every pixel with it
+  ///  properties are being animated implicitly when value changes
+  ///  ```dart
+  ///  this.color,
+  ///  this.image,
+  ///  this.border,
+  ///  this.borderRadius,
+  ///  this.boxShadow,
+  ///  this.gradient,
+  ///  this.backgroundBlendMode,
+  ///  this.shape = BoxShape.rectangle,
+  ///  ```
+
+  /// The decoration of each [PinPut] submitted field
+  final BoxDecoration? submittedFieldDecoration;
+
+  /// The decoration of [PinPut] currently selected field
+  final BoxDecoration? selectedFieldDecoration;
+
+  /// The decoration of each [PinPut] following field
+  final BoxDecoration? followingFieldDecoration;
+
+  /// The decoration of each [PinPut] field when [PinPut] ise disabled
+  final BoxDecoration? disabledDecoration;
+
+  /// width of each [PinPut] field
+  final double? eachFieldWidth;
+
+  /// height of each [PinPut] field
+  final double? eachFieldHeight;
+
+  /// Defines how [PinPut] fields are being placed inside [Row]
+  final MainAxisAlignment fieldsAlignment;
+
+  /// Defines how each [PinPut] field are being placed within the container
+  final AlignmentGeometry eachFieldAlignment;
+
+  /// Empty space to surround the [PinPut] field container.
+  final EdgeInsetsGeometry? eachFieldMargin;
+
+  /// Empty space to inscribe the [PinPut] field container.
+  /// For example space between border and text
+  final EdgeInsetsGeometry? eachFieldPadding;
+
+  /// Additional constraints to apply to the each field container.
+  /// properties
+  /// ```dart
+  ///  this.minWidth = 0.0,
+  ///  this.maxWidth = double.infinity,
+  ///  this.minHeight = 0.0,
+  ///  this.maxHeight = double.infinity,
+  ///  ```
+  final BoxConstraints eachFieldConstraints;
+
+  /// The decoration to show around the text [PinPut].
+  ///
+  /// can be configured to show an icon, border,counter, label, hint text, and error text.
+  /// set counterText to '' to remove bottom padding entirely
+  final InputDecoration inputDecoration;
+
+  /// curve of every [PinPut] Animation
+  final Curve animationCurve;
+
+  /// Duration of every [PinPut] Animation
+  final Duration animationDuration;
+
+  /// Animation Type of each [PinPut] field
+  /// options:
+  /// none, scale, fade, slide, rotation
+  final PinAnimationType pinAnimationType;
+
+  /// Begin Offset of ever [PinPut] field when [pinAnimationType] is slide
+  final Offset? slideTransitionBeginOffset;
+
+  /// Defines [PinPut] state
+  final bool enabled;
+
+  /// {@macro flutter.widgets.editableText.autofocus}
+  final bool autofocus;
+
+  /// Whether we should check [Clipboard] data
+  final bool checkClipboard;
+
+  /// Whether we use Native keyboard or custom `Numpad`
+  /// when flag is set to false [PinPut] wont be focusable anymore
+  /// so you should set value of [PinPut]'s [TextEditingController] programmatically
+  final bool useNativeKeyboard;
+
+  /// If true [validator] function is called when [PinPut] value changes
+  /// alternatively you can use [GlobalKey]
+  /// ```dart
+  ///   final _formKey = GlobalKey<FormState>();
+  ///   _formKey.currentState.validate()
+  /// ```
+  final AutovalidateMode autovalidateMode;
+
+  /// If true the focused field includes fake cursor
+  final bool withCursor;
+
+  /// If [withCursor] true the focused field includes cursor widget or '|'
+  final Widget? cursor;
+
+  /// The appearance of the keyboard.
+  /// This setting is only honored on iOS devices.
+  /// If unset, defaults to the brightness of [ThemeData.primaryColorBrightness].
+  final Brightness? keyboardAppearance;
+
+  /// {@macro flutter.widgets.editableText.inputFormatters}
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// An optional method that validates an input. Returns an error string to
+  /// display if the input is invalid, or null otherwise.
+  ///
+  /// The returned value is exposed by the [FormFieldState.errorText] property.
+  /// The [TextFormField] uses this to override the [InputDecoration.errorText]
+  /// value.
+  ///
+  /// Alternating between error and normal state can cause the height of the
+  /// [TextFormField] to change if no other subtext decoration is set on the
+  /// field. To create a field whose height is fixed regardless of whether or
+  /// not an error is displayed, either wrap the  [TextFormField] in a fixed
+  /// height parent like [SizedBox], or set the [TextFormField.helperText]
+  /// parameter to a space.
+  final FormFieldValidator<String>? validator;
+
+  /// {@macro flutter.widgets.editableText.keyboardType}
+  final TextInputType keyboardType;
+
+  /// Provide any symbol to obscure each [PinPut] field
+  /// Recommended ●
+  final String? obscureText;
+
+  /// {@macro flutter.widgets.editableText.textCapitalization}
+  final TextCapitalization textCapitalization;
+
+  /// The type of action button to use for the keyboard.
+  ///
+  /// Defaults to [TextInputAction.newline] if [keyboardType] is
+  /// [TextInputType.multiline] and [TextInputAction.done] otherwise.
+  final TextInputAction? textInputAction;
+
+  /// Configuration of toolbar options.
+  ///
+  /// If not set, select all and paste will default to be enabled. Copy and cut
+  /// will be disabled if [obscureText] is true. If [readOnly] is true,
+  /// paste and cut will be disabled regardless.
+  final ToolbarOptions? toolbarOptions;
+
+  /// Maximize the amount of free space along the main axis.
+  final MainAxisSize mainAxisSize;
+
+  /// lists of auto fill hints
+  final Iterable<String>? autofillHints;
+
+  @override
+  PinPutState createState() => PinPutState();
 }
 
 ///
-// ignore: camel_case_types
-typedef CodeClick = bool Function();
-
-/// 输入框
-class PasswordVerification extends StatefulWidget {
+enum PinAnimationType {
   ///
-  const PasswordVerification({
-    Key? key,
-    this.value,
-    this.codeClick,
-    this.change,
-    this.type = PasswordVerificationType.passwordRect,
-    this.isBorder,
-    this.showPassword,
-    this.maxLength = 6,
-  }) : super(key: key);
+  none,
 
-  /// 密码/验证码长度
-  final int? maxLength;
+  ///
+  scale,
 
-  /// 文本框类型
-  final PasswordVerificationType type;
+  ///
+  fade,
 
-  /// 值
-  final String? value;
+  ///
+  slide,
 
-  /// 文字改变
-  final Function(String text)? change;
-
-  /// 验证码点击按钮回调
-  final CodeClick? codeClick;
-
-  /// 是否显示密码
-  final bool? showPassword;
-
-  /// 是否有边框
-  final bool? isBorder;
-
-  @override
-  _PasswordVerificationState createState() => _PasswordVerificationState();
+  ///
+  rotation,
 }
 
-class _PasswordVerificationState extends State<PasswordVerification> {
-  List<TextEditingController> controllerList = [];
+///
+class AlwaysDisabledFocusNode extends FocusNode {
+  @override
+  bool get hasFocus => false;
+}
 
-  List<FocusNode> focusList = [];
+///
+class PinPutState extends State<PinPut>
+    with WidgetsBindingObserver, SingleTickerProviderStateMixin {
+  TextEditingController? _controller;
+  FocusNode? _focusNode;
+  ValueNotifier<String>? _textControllerValue;
+
+  ///
+  int get selectedIndex => _controller!.value.text.length;
+
+  late Animation<double> _cursorAnimation;
+  AnimationController? _cursorAnimationController;
 
   @override
   void initState() {
-    super.initState();
+    _controller = widget.controller ?? TextEditingController();
+    _focusNode = widget.focusNode ?? FocusNode();
+    _textControllerValue = ValueNotifier<String>(_controller!.value.text);
+    _controller?.addListener(_textChangeListener);
+    _focusNode?.addListener(() {
+      if (mounted) setState(() {});
+    });
 
-    for (int i = 0; i < widget.maxLength!; i++) {
-      controllerList.add(TextEditingController());
-      focusList.add(FocusNode());
+    if (widget.withCursor) {
+      _cursorAnimationController = AnimationController(
+          vsync: this, duration: const Duration(milliseconds: 500));
+      _cursorAnimation = Tween(begin: 0.0, end: 1.0).animate(CurvedAnimation(
+          curve: Curves.linear, parent: _cursorAnimationController!));
+
+      _cursorAnimationController!.addStatusListener((AnimationStatus status) {
+        if (status == AnimationStatus.completed) {
+          _cursorAnimationController!.repeat(reverse: true);
+        }
+      });
+      _cursorAnimationController!.forward();
     }
 
-    Future.delayed(const Duration(milliseconds: 100), () {
-      FocusScope.of(context).requestFocus(focusList[0]);
-    });
+    WidgetsBinding.instance!.addObserver(this);
+    super.initState();
+  }
+
+  void _textChangeListener() {
+    final pin = _controller!.value.text;
+    if (pin != _textControllerValue!.value) {
+      try {
+        _textControllerValue!.value = pin;
+      } catch (e) {
+        _textControllerValue = ValueNotifier(_controller!.value.text);
+      }
+      if (pin.length == widget.fieldsCount) widget.onSubmit?.call(pin);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.controller == null) _controller!.dispose();
+    if (widget.focusNode == null) _focusNode!.dispose();
+
+    _cursorAnimationController?.dispose();
+    _textControllerValue?.dispose();
+    WidgetsBinding.instance!.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  // ignore: avoid_renaming_method_parameters
+  void didChangeAppLifecycleState(AppLifecycleState appLifecycleState) {
+    if (appLifecycleState == AppLifecycleState.resumed ||
+        widget.checkClipboard) {
+      _checkClipboard();
+    }
+  }
+
+  Future<void> _checkClipboard() async {
+    final ClipboardData? clipboardData = await Clipboard.getData('text/plain');
+    if (clipboardData?.text?.length == widget.fieldsCount) {
+      widget.onClipboardFound?.call(clipboardData!.text);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (BuildContext context, BoxConstraints constraints) {
-        return getPassword(constraints);
+    return Stack(
+      children: <Widget>[
+        _hiddenTextField,
+        _fields,
+      ],
+    );
+  }
+
+  void _handleTap() {
+    final focus = FocusScope.of(context);
+    if (_focusNode!.hasFocus) _focusNode!.unfocus();
+    if (focus.hasFocus) focus.unfocus();
+    focus.requestFocus(FocusNode());
+    Future.delayed(Duration.zero, () => focus.requestFocus(_focusNode));
+    if (widget.onTap != null) widget.onTap!();
+  }
+
+  Widget get _hiddenTextField {
+    return TextFormField(
+      controller: _controller,
+      onTap: widget.onTap,
+      onSaved: widget.onSaved,
+      onChanged: widget.onChanged,
+      validator: widget.validator,
+      autovalidateMode: widget.autovalidateMode,
+      textInputAction: widget.textInputAction,
+      focusNode: _focusNode,
+      enabled: widget.enabled,
+      enableSuggestions: false,
+      autofocus: widget.autofocus,
+      readOnly: !widget.useNativeKeyboard,
+      obscureText: widget.obscureText != null,
+      autocorrect: false,
+      autofillHints: widget.autofillHints,
+      keyboardAppearance: widget.keyboardAppearance,
+      keyboardType: widget.keyboardType,
+      textCapitalization: widget.textCapitalization,
+      inputFormatters: widget.inputFormatters,
+      enableInteractiveSelection: false,
+      maxLength: widget.fieldsCount,
+      showCursor: false,
+      scrollPadding: EdgeInsets.zero,
+      decoration: widget.inputDecoration,
+      style: widget.textStyle != null
+          ? widget.textStyle!.copyWith(color: Colors.transparent)
+          : const TextStyle(color: Colors.transparent),
+    );
+  }
+
+  Widget get _fields {
+    return ValueListenableBuilder<String>(
+      valueListenable: _textControllerValue!,
+      builder: (BuildContext context, value, Widget? child) {
+        return GestureDetector(
+          onTap: _handleTap,
+          child: Row(
+            mainAxisSize: widget.mainAxisSize,
+            mainAxisAlignment: widget.fieldsAlignment,
+            children: _buildFieldsWithSeparator(),
+          ),
+        );
       },
     );
   }
 
-  Widget getPassword(BoxConstraints constraints) {
-    double width = constraints.maxWidth;
-    List<Widget> inputList = [];
-    List<String> value = (widget.value ?? "").split("");
+  List<Widget> _buildFieldsWithSeparator() {
+    final fields = Iterable<int>.generate(widget.fieldsCount).map((index) {
+      return _getField(index);
+    }).toList();
 
-    double cellWidth =
-        (width - (widget.maxLength! - 1) * 10) / widget.maxLength!;
-
-    cellWidth = math.min(cellWidth, constraints.maxHeight);
-
-    for (int i = 0; i < widget.maxLength!; i++) {
-      controllerList[i].text = i < value.length ? value[i] : "";
-      inputList.add(Container(
-        width: cellWidth, //fieldThemeData.passwordSize,
-        height: cellWidth, //fieldThemeData.passwordSize,
-        decoration: BoxDecoration(
-            borderRadius: widget.type == PasswordVerificationType.passwordRect
-                ? const BorderRadius.all(Radius.circular(4))
-                : null,
-            color: widget.type == PasswordVerificationType.passwordRect
-                ? const Color(0xfff8f8f8)
-                : null,
-            border: widget.type == PasswordVerificationType.passwordRect
-                ? null
-                : const Border(
-                    bottom: BorderSide(color: Color(0xffdddddd), width: 0.5))),
-        child: Center(
-          child: TextField(
-            keyboardType: TextInputType.number,
-            focusNode: focusList[i],
-            controller: controllerList[i],
-            textAlign: TextAlign.center,
-            obscureText: (widget.showPassword ?? false),
-            decoration: const InputDecoration(
-                isDense: true,
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.zero),
-            onChanged: (details) {
-              if (details.length > 1) {
-                List<String> tempList = details.split("");
-                if (tempList.length == widget.maxLength) {
-                  for (int j = 0;
-                      j < math.min(tempList.length, controllerList.length);
-                      j++) {
-                    controllerList[j].text = tempList[j];
-                  }
-                } else {
-                  for (int j = i;
-                      j < math.min(tempList.length + i, widget.maxLength!);
-                      j++) {
-                    controllerList[j].text = tempList[j - i];
-                  }
-                  FocusScope.of(context).requestFocus(focusList[
-                      math.min(i + tempList.length - 1, widget.maxLength!)]);
-                }
-              } else if (details.length == 1 && i != (widget.maxLength! - 1)) {
-                FocusScope.of(context).requestFocus(focusList[i + 1]);
-              } else if (details.isEmpty && i != 0) {
-                FocusScope.of(context).requestFocus(focusList[i - 1]);
-              }
-              String res = "";
-              for (final TextEditingController controller in controllerList) {
-                res += controller.text;
-              }
-              if (widget.change != null) {
-                widget.change!(res);
-              }
-            },
-          ),
-        ),
-      ));
+    for (final int i in widget.separatorPositions) {
+      if (i <= widget.fieldsCount) {
+        final List<int> smaller =
+            widget.separatorPositions.where((int d) => d < i).toList();
+        fields.insert(i + smaller.length, widget.separator);
+      }
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Wrap(
-        spacing: 10,
-        children: inputList,
+    return fields;
+  }
+
+  Widget _getField(int index) {
+    final String pin = _controller!.value.text;
+    return AnimatedContainer(
+      width: widget.eachFieldWidth,
+      height: widget.eachFieldHeight,
+      alignment: widget.eachFieldAlignment,
+      duration: widget.animationDuration,
+      curve: widget.animationCurve,
+      padding: widget.eachFieldPadding,
+      margin: widget.eachFieldMargin,
+      constraints: widget.eachFieldConstraints,
+      decoration: _fieldDecoration(index),
+      child: AnimatedSwitcher(
+        switchInCurve: widget.animationCurve,
+        switchOutCurve: widget.animationCurve,
+        duration: widget.animationDuration,
+        transitionBuilder: (child, animation) {
+          return _getTransition(child, animation);
+        },
+        child: _buildFieldContent(index, pin),
       ),
+    );
+  }
+
+  Widget _buildFieldContent(int index, String pin) {
+    if (index < pin.length) {
+      return Text(
+        widget.obscureText ?? pin[index],
+        key: ValueKey<String>(index < pin.length ? pin[index] : ''),
+        style: widget.textStyle,
+      );
+    }
+
+    final isActiveField = index == pin.length;
+    final focused = _focusNode!.hasFocus || !widget.useNativeKeyboard;
+
+    if (widget.withCursor && isActiveField && focused) {
+      return _buildCursor();
+    }
+
+    if (widget.preFilledWidget != null) {
+      return SizedBox(
+        key: ValueKey<String>(index < pin.length ? pin[index] : ''),
+        child: widget.preFilledWidget,
+      );
+    }
+    return Text(
+      '',
+      key: ValueKey<String>(index < pin.length ? pin[index] : ''),
+      style: widget.textStyle,
+    );
+  }
+
+  BoxDecoration? _fieldDecoration(int index) {
+    if (!widget.enabled) return widget.disabledDecoration;
+    if (index < selectedIndex &&
+        (_focusNode!.hasFocus || !widget.useNativeKeyboard)) {
+      return widget.submittedFieldDecoration;
+    }
+    if (index == selectedIndex &&
+        (_focusNode!.hasFocus || !widget.useNativeKeyboard)) {
+      return widget.selectedFieldDecoration;
+    }
+    return widget.followingFieldDecoration;
+  }
+
+  Widget _getTransition(Widget child, Animation animation) {
+    switch (widget.pinAnimationType) {
+      case PinAnimationType.none:
+        return child;
+      case PinAnimationType.fade:
+        return FadeTransition(
+          opacity: animation as Animation<double>,
+          child: child,
+        );
+      case PinAnimationType.scale:
+        return ScaleTransition(
+          scale: animation as Animation<double>,
+          child: child,
+        );
+      case PinAnimationType.slide:
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: widget.slideTransitionBeginOffset ?? const Offset(0.8, 0),
+            end: Offset.zero,
+          ).animate(animation as Animation<double>),
+          child: child,
+        );
+      case PinAnimationType.rotation:
+        return RotationTransition(
+          turns: animation as Animation<double>,
+          child: child,
+        );
+    }
+  }
+
+  Widget _buildCursor() {
+    return AnimatedBuilder(
+      animation: _cursorAnimationController!,
+      builder: (context, child) {
+        return Center(
+          child: Opacity(
+            opacity: _cursorAnimation.value,
+            child: widget.cursor ?? Text('|', style: widget.textStyle),
+          ),
+        );
+      },
     );
   }
 }

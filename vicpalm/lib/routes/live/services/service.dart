@@ -1,16 +1,18 @@
 import 'dart:convert';
+import 'dart:convert' as convert;
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepare_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
-import 'dart:convert' as convert;
 
 /// 数据层服务
 mixin LiveService {
@@ -76,14 +78,14 @@ mixin LiveService {
 
   /// 主播端预播管理
   /// index当前页 limit页条数 chatroomId 聊天室ID
-  Future<Map<String, dynamic>?> getRecordingPrecast(
+  Future<LivePushPreparesEntity?> getRecordingPrecast(
     int index,
     int limit,
     String chatroomId,
   ) async {
     // final List<LivePushPrepareEntity> groupList = [];
     try {
-      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+      final _result = await ApiClient().getResult<LivePushPreparesEntity>(
           path: LiveApiKeys.getRecordingPrecast,
           query: <String, dynamic>{
             'index': index,
@@ -192,5 +194,103 @@ mixin LiveService {
     } on Exception catch (e) {
       Logger().debug('getEventTypeList', error: e);
     }
+  }
+
+  /// 获取资料库分页列表
+  ///
+  /// 参数：
+  /// * [userId] 类型: [String], 必填 用户id
+  /// * [index] 类型: [int], 分页
+  /// * [limit] 类型: [int], 分页
+  /// * [fileStatus] 类型: [String], 文件状态[0:正常(默认)，1:直播可见，2:私密]
+  ///
+  Future<ApiClientResult<List<LivePushGetFileListItem>>> getLivePushFileList({
+    required String userId,
+    int index = 1,
+    int limit = 10,
+    String fileStatus = '1',
+  }) async {
+    var map = <String, dynamic>{
+      'userId': userId,
+      'index': index,
+      'limit': limit,
+      'fileStatus': fileStatus,
+    };
+    try {
+      return ApiClient().getResult<List<LivePushGetFileListItem>>(
+        path: LiveApiKeys.getLivePushFileList,
+        query: map,
+      );
+    } on Exception catch (e) {
+      Logger().debug('getEventTypeList', error: e);
+    }
+    return const ApiClientResult<List<LivePushGetFileListItem>>();
+  }
+
+  /// 获取直播间录播视频
+  ///
+  /// 参数：
+  /// * [chatroomId] 类型: [String], 必填 房间id
+  /// * [index] 类型: [int], 分页
+  /// * [limit] 类型: [int], 分页
+  ///
+  Future<LivePushVideoManageEntity?> getgetVideoManage(
+    int index,
+    int limit,
+    String chatroomId,
+  ) async {
+    try {
+      final _result = await ApiClient().getResult<LivePushVideoManageEntity>(
+          path: LiveApiKeys.getRecordingHistory,
+          query: <String, dynamic>{
+            'index': index,
+            'limit': limit,
+            'chatroomId': chatroomId,
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingPrecast,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取直播间账户信息列表
+  ///
+  /// 参数：
+  /// * [index] 类型: [int], 分页
+  /// * [limit] 类型: [int], 分页
+  /// * [mode] 类型: [String], 必填 模式 order/merchant
+  /// * [pendingStatus] 类型: [bool], 必填 待入账
+  ///
+  Future<LivePushAccountManageEntity?> getAccountManage(int index, int limit,
+      {String mode = 'order', bool pendingStatus = true}) async {
+    try {
+      final _result = await ApiClient().getResult<LivePushAccountManageEntity>(
+          path: LiveApiKeys.getLiveUserSettlements,
+          query: <String, dynamic>{
+            'index': index,
+            'limit': limit,
+            'mode': mode,
+            'pendingStatus': pendingStatus
+          });
+      if (_result.isDataValid) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingPrecast,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
   }
 }

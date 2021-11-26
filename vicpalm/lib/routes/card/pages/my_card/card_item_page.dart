@@ -1,13 +1,13 @@
-import 'dart:math' as math;
-
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_test_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_bottom_bar_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_util.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 class shareListType {
   final Widget icon;
@@ -72,7 +72,10 @@ class CardItemPage extends StatefulWidget {
   _CardItemPageState createState() => _CardItemPageState();
 }
 
-class _CardItemPageState extends State<CardItemPage> with UserService {
+class _CardItemPageState extends State<CardItemPage> {
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
+
   Map<String, Object>? showData;
 
   /// 是否显示遮罩层
@@ -80,12 +83,9 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
 
   /// item左边主体
   Widget leftView(Color color) {
-    var headImg = "";
-
-    if (widget.item?.merchantBgUrls != null &&
-        widget.item?.merchantBgUrls![0] != null) {
-      headImg = widget.item!.merchantBgUrls![0];
-    }
+    var headImg = widget.item?.merchantType == "365"
+        ? widget.item?.headimg
+        : widget.item?.merchantHeadimg ?? widget.item?.merchantBgUrls?[0];
 
     final companyRoleIcon =
         showData != null && showData!["companyRoleIcon"] != null
@@ -106,27 +106,27 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
             height: 64,
             width: 64,
             decoration: BoxDecoration(
-              image: DecorationImage(
-                image: NetworkImage(
-                  headImg,
-                ),
-                fit: BoxFit.cover,
-              ),
+              // image: DecorationImage(
+              //   image: NetworkImage(
+              //     headImg ?? "",
+              //   ),
+              //   fit: BoxFit.cover,
+              // ),
               border: Border.all(
                 color: color,
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(8),
             ),
-            // child: ClipRRect(
-            //   borderRadius: BorderRadius.circular(8),
-            //   child: DSImage.network(
-            //     headImg,
-            //     // width: 50,
-            //     // height: 50,
-            //     fit: BoxFit.cover,
-            //   ),
-            // ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: DSImage.network(
+                headImg ?? "",
+                // width: 50,
+                // height: 50,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
           Positioned(
             top: 2,
@@ -137,33 +137,6 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
               height: 24,
             ),
           ),
-
-          // Positioned(
-          //   top: 0,
-          //   left: -17,
-          //   child: Transform.rotate(
-          //     angle: -math.pi / 4,
-          //     child: Container(
-          //       width: 55,
-          //       height: 20,
-          //       padding: const EdgeInsets.only(bottom: 2),
-          //       decoration: BoxDecoration(
-          //         color: color,
-          //         borderRadius: const BorderRadius.only(
-          //           topLeft: Radius.circular(8),
-          //         ),
-          //       ),
-          //       alignment: Alignment.bottomCenter,
-          //       child: const Text(
-          //         "旗舰",
-          //         style: TextStyle(
-          //           fontSize: 8,
-          //           color: Colors.white,
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
           if (widget.item?.live == "1")
             Positioned(
               bottom: 0,
@@ -192,8 +165,45 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
     );
   }
 
+  Widget merchant365LogoText() {
+    if (widget.item?.merchantType != '365') return Container();
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: context.wbSize.s8,
+        vertical: context.wbSize.s2,
+      ),
+      margin: EdgeInsets.only(
+        left: context.wbSize.s8,
+      ),
+      decoration: BoxDecoration(
+        color: context.color_ffffff.withOpacity(0.2),
+        borderRadius: BorderRadius.circular(context.wbSize.radius12),
+      ),
+      child: Text(
+        "智能名片",
+        style: context.t11.color_ffffff(context),
+      ),
+    );
+  }
+
+  bool isShowMyTeam() {
+    return (widget.item?.memberCount != null && widget.item?.role != 0) &&
+        (widget.item?.merchantType != "365" &&
+            widget.item?.merchantType != "365store");
+  }
+
   /// item右边主体
   Widget rightView(Color color) {
+    final company = widget.item?.merchantType == "365"
+        ? widget.item?.name
+        : widget.item?.merchantName ?? widget.item?.company;
+
+    final mName = widget.item?.merchantType == "365"
+        ? widget.item?.merchantName ?? widget.item?.company
+        : widget.item?.name;
+
+    final position = widget.item?.position ?? "职位";
+
     return Expanded(
       child: Container(
         height: 64,
@@ -209,7 +219,8 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
                   child: Text(
                     // "${widget.item?.name}+ id: ${widget.item?.id}",
                     // widget.item?.name ?? "",
-                    widget.item?.merchantName ?? "",
+                    // widget.item?.merchantName ?? "",
+                    company ?? "",
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
@@ -232,19 +243,35 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
                   ),
               ],
             ),
-            Text(
-              "${widget.item?.name}·${widget.item?.role == 1 ? "事业合伙人" : "共享合伙人"}",
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11,
-                color: color,
-              ),
+            Row(
+              children: [
+                Flexible(
+                  child: Text(
+                    mName ?? "公司",
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: color,
+                    ),
+                  ),
+                ),
+                if (widget.item?.role == 1 || widget.item?.role == 0)
+                  Text(
+                    widget.item?.role == 1 ? " 事业合伙人" : " 共享合伙人",
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: color,
+                    ),
+                  ),
+                merchant365LogoText(),
+              ],
             ),
             Row(
               children: [
                 Flexible(
                   child: Text(
-                    widget.item?.position ?? "--",
+                    position,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 10,
@@ -252,9 +279,7 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
                     ),
                   ),
                 ),
-                if (widget.item?.memberCount != null &&
-                    widget.item?.role != 0 &&
-                    widget.item?.merchantType != "365")
+                if (isShowMyTeam())
                   Container(
                     margin: const EdgeInsets.only(left: 10),
                     padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -303,7 +328,7 @@ class _CardItemPageState extends State<CardItemPage> with UserService {
 
   /// 旧代码,留档, 已将代码抽到CardItemBottomBarPage组件中,
 
-  
+
   /// 数据分析左边视图
   Widget dataAnalysisLeftVIew({Color color = Colors.black}) {
     return DSTouchable(

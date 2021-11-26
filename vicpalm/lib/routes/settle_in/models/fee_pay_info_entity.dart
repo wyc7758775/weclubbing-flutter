@@ -78,7 +78,7 @@ class FeePayInfoServices with JsonConvert<FeePayInfoServices> {
   String? code;
   String? name;
   int? sort;
-  int? fee;
+  String? fee;
   int? feep;
   int? timeField;
   int? timeValue;
@@ -96,12 +96,13 @@ class FeePayInfoServices with JsonConvert<FeePayInfoServices> {
   int? level;
   List<dynamic>? nodes;
   dynamic optional;
+  bool? choose;
 }
 
 class FeePayInfoList with JsonConvert<FeePayInfoList> {
   String? code;
   String? name;
-  int? fee;
+  String? fee;
   int? feeRaw;
   String? text;
   String? timeType;
@@ -110,4 +111,5 @@ class FeePayInfoList with JsonConvert<FeePayInfoList> {
   int? timeField;
   String? promoterCode;
   String? ticketCode;
+  bool? choose;
 }

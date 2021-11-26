@@ -3,22 +3,22 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 class LivePushProductsEntity with JsonConvert<LivePushProductsEntity> {
   ///
-  dynamic? orderKey;
+  // dynamic? orderKey;
 
   ///
-  dynamic? orderSort;
+  // dynamic? orderSort;
 
   ///
   String? condition;
 
   ///
-  dynamic? filterKey;
+  // dynamic? filterKey;
 
   ///
-  dynamic? filter;
+  // dynamic? filter;
 
   ///
-  dynamic? extend;
+  // dynamic? extend;
 
   ///
   int? count;
@@ -55,7 +55,7 @@ class LivePushProductsEntity with JsonConvert<LivePushProductsEntity> {
   bool? lastDisable;
 
   ///
-  dynamic? searchValue;
+  // dynamic? searchValue;
 
   ///
 }
@@ -113,13 +113,13 @@ class LivePushProductsList with JsonConvert<LivePushProductsList> {
   LivePushProductsListMerchant? merchant;
 
   ///
-  dynamic? onshelf;
+  // dynamic? onshelf;
 
   ///
   List<LivePushProductsListInRewardEventProduct>? inRewardEventProduct;
 
   ///
-  dynamic? activityInfo;
+  // dynamic? activityInfo;
 
   ///
   String? typeCodeName;

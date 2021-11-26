@@ -1,39 +1,18 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
-import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/profit/personal_cert.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/settlement_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 工作台数据层服务
 mixin UserTabService {
   /// 用户接口实例
   final _userRepository = UserRepository();
-
-  /// 登录用户详情
-  UserInfoResponseData get userInfo => _userInfo.value;
-  final _userInfo = (const ApiClientResult<UserInfoResponseData>()
-      .dataFromCache(cacheKey: UserCacheKeys.userInfoCacheKey) ??
-      UserInfoResponseData())
-      .obs;
 
   /// 获取雷达数据
   Future<OverviewUserResponseEntity?> getOverviewByMerchantCode(
@@ -61,7 +40,7 @@ mixin UserTabService {
       required String merchantCode}) async {
     try {
       final _result = await _userRepository.getManagementSas(
-          merchantCode: merchantCode, userId: userInfo.id ?? '', type: type);
+          merchantCode: merchantCode, userId: userId, type: type);
       if (_result.isDataValid) {
         return _result.data;
       }
@@ -115,11 +94,11 @@ mixin UserTabService {
     String? merchantCode,
   }) async {
     try {
-      final Map<String, String> params = <String, String>{"userId":userId};
-      if (merchantCode != null ) params["merchantCode"] = merchantCode;
+      final Map<String, String> params = <String, String>{"userId": userId};
+      if (merchantCode != null) params["merchantCode"] = merchantCode;
       final _result = await ApiClient().getResult<UserMerchantFunctionEntity>(
         path: ApiProfit.personalMerchantFunction,
-        query:params,
+        query: params,
       );
       return _result.data;
     } catch (error, stackTrace) {

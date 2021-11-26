@@ -1,40 +1,42 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
+///
+
+// var list = [
+//   '手机认证',
+//   '实名认证',
+//   '微信认证',
+//   'Apple认证',
+// ];
+var _list = ['手机认证', '实名认证', '微信认证'];
+
+///
 @GetXRouteGetPage(
     name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
-class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserService {
+class AuthenticationCenterPage extends GetView<AuthenticCenterController> {
+  ///
+  const AuthenticationCenterPage({Key? key}) : super(key: key);
+
   /// 设置控制器
-  final _authenticCenterController = Get.find<AuthenticCenterController>();
+  AuthenticCenterController get _authenticCenterController => controller;
+
+  /// 用户详情
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
   // final _login = Get.put(SignController);
-
-  // var list = [
-  //   '手机认证',
-  //   '实名认证',
-  //   '微信认证',
-  //   'Apple认证',
-  // ];
-  var list = [
-    '手机认证',
-    '实名认证',
-    '微信认证'
-  ];
 
   void _getMoreData(int index) {
     //   Future.delayed(Duration(milliseconds: 300)).then((e) {
@@ -123,7 +125,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
               // height: 46*10,
               child: ListView.separated(
                   padding: EdgeInsets.only(top: 10),
-                  itemCount: list.length,
+                  itemCount: _list.length,
                   separatorBuilder: (context, index) {
                     return Container(
                       color: Color(0xfff5f5f5),
@@ -132,7 +134,7 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                   },
                   itemBuilder: (context, index) {
                     /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                    if (index == list.length - 1 && list.length < 100) {
+                    if (index == _list.length - 1 && _list.length < 100) {
                       _getMoreData(index);
                     }
 
@@ -148,7 +150,11 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Image.asset(
-                                    index==0?"assets/images/setting/icon_phone.png":index==1?"assets/images/setting/icon_real_name.png":"assets/images/setting/icon_weixin.png",
+                                    index == 0
+                                        ? "assets/images/setting/icon_phone.png"
+                                        : index == 1
+                                            ? "assets/images/setting/icon_real_name.png"
+                                            : "assets/images/setting/icon_weixin.png",
                                     width: 20,
                                     height: 20),
                                 SizedBox(
@@ -158,7 +164,8 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                   color: Colors.white,
                                   width: MediaQuery.of(context).size.width -
                                       24 -
-                                      30-15,
+                                      30 -
+                                      15,
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
@@ -167,8 +174,9 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                             MediaQuery.of(context).size.width -
                                                 24 -
                                                 30 -
-                                                50-15,
-                                        child: Text(list[index].toString(),
+                                                50 -
+                                                15,
+                                        child: Text(_list[index].toString(),
                                             style: const TextStyle(
                                               color: Color(0xff27292B), //设置字体颜色
                                               fontSize: 16, //设置字体大小
@@ -186,53 +194,95 @@ class AuthenticationCenterPage extends GetView<dynamic> with SignService ,UserSe
                                                                 .status ==
                                                             2)
                                                     ? "已认证"
-                                                    : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 1)
+                                                    : ((_authenticCenterController.personalPhoneAcEntity != null &&
+                                                            _authenticCenterController
+                                                                    .personalPhoneAcEntity
+                                                                    .value
+                                                                    .status ==
+                                                                1)
                                                         ? "审核中"
-                                                        : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 0)
+                                                        : ((_authenticCenterController.personalPhoneAcEntity != null &&
+                                                                _authenticCenterController
+                                                                        .personalPhoneAcEntity
+                                                                        .value
+                                                                        .status ==
+                                                                    0)
                                                             ? "审核不通过"
                                                             : "去认证")))
                                                 : (index == 1
-                                                    ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
+                                                    ? ((_authenticCenterController.personalRealNameAcEntity != null &&
+                                                            _authenticCenterController
+                                                                    .personalRealNameAcEntity
+                                                                    .value
+                                                                    .status ==
+                                                                2)
                                                         ? "已认证"
-                                                        : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
+                                                        : ((_authenticCenterController.personalRealNameAcEntity != null &&
+                                                                _authenticCenterController
+                                                                        .personalRealNameAcEntity
+                                                                        .value
+                                                                        .status ==
+                                                                    1)
                                                             ? "审核中"
-                                                            : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
+                                                            : ((_authenticCenterController.personalRealNameAcEntity != null &&
+                                                                    _authenticCenterController.personalRealNameAcEntity.value.status == 0)
                                                                 ? "审核不通过"
                                                                 : "去认证")))
                                                     : (index == 2
-                                                        ?
-                                            userInfo.unionid != null && userInfo.unionid!.length > 0 ? "已认证":"未认证"
-                                                        : "去认证"
-
-                                            )),
+                                                        ? userInfo.unionid != null && userInfo.unionid!.length > 0
+                                                            ? "已认证"
+                                                            : "未认证"
+                                                        : "去认证")),
                                             style: TextStyle(
-                                              color:index == 0
-                                                  ? ((_authenticCenterController.personalPhoneAcEntity != null &&
-                                                  _authenticCenterController
-                                                      .personalPhoneAcEntity
-                                                      .value
-                                                      .status ==
-                                                      2)
-                                                  ? Color(0xff2E6DFF)
-                                                  : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 1)
-                                                  ? Color(0xffff3b30)
-                                                  : ((_authenticCenterController.personalPhoneAcEntity != null && _authenticCenterController.personalPhoneAcEntity.value.status == 0)
-                                                  ? Color(0xffff3b30)
-                                                  : Color(0xff858C96))))
+                                              color: index == 0
+                                                  ? ((_authenticCenterController
+                                                                  .personalPhoneAcEntity !=
+                                                              null &&
+                                                          _authenticCenterController
+                                                                  .personalPhoneAcEntity
+                                                                  .value
+                                                                  .status ==
+                                                              2)
+                                                      ? Color(0xff2E6DFF)
+                                                      : ((_authenticCenterController.personalPhoneAcEntity != null &&
+                                                              _authenticCenterController
+                                                                      .personalPhoneAcEntity
+                                                                      .value
+                                                                      .status ==
+                                                                  1)
+                                                          ? Color(0xffff3b30)
+                                                          : ((_authenticCenterController.personalPhoneAcEntity != null &&
+                                                                  _authenticCenterController
+                                                                          .personalPhoneAcEntity
+                                                                          .value
+                                                                          .status ==
+                                                                      0)
+                                                              ? Color(
+                                                                  0xffff3b30)
+                                                              : Color(
+                                                                  0xff858C96))))
                                                   : (index == 1
-                                                  ? ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 2)
-                                                  ? Color(0xff2E6DFF)
-                                                  : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 1)
-                                                  ? Color(0xffff3b30)
-                                                  : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0)
-                                                  ? Color(0xffff3b30)
-                                                  : Color(0xff858C96))))
-                                                  : (index == 2
-                                                  ?
-                                              userInfo.unionid != null && userInfo.unionid!.length > 0 ? Color(0xff2E6DFF):Color(0xff858C96)
-                                                  : Color(0xff858C96)
-
-                                              )), //设置字体颜色
+                                                      ? ((_authenticCenterController.personalRealNameAcEntity != null &&
+                                                              _authenticCenterController
+                                                                      .personalRealNameAcEntity
+                                                                      .value
+                                                                      .status ==
+                                                                  2)
+                                                          ? Color(0xff2E6DFF)
+                                                          : ((_authenticCenterController.personalRealNameAcEntity != null &&
+                                                                  _authenticCenterController
+                                                                          .personalRealNameAcEntity
+                                                                          .value
+                                                                          .status ==
+                                                                      1)
+                                                              ? Color(0xffff3b30)
+                                                              : ((_authenticCenterController.personalRealNameAcEntity != null && _authenticCenterController.personalRealNameAcEntity.value.status == 0) ? Color(0xffff3b30) : Color(0xff858C96))))
+                                                      : (index == 2
+                                                          ? userInfo.unionid != null && userInfo.unionid!.length > 0
+                                                              ? Color(0xff2E6DFF)
+                                                              : Color(0xff858C96)
+                                                          : Color(0xff858C96))),
+                                              //设置字体颜色
                                               fontSize: 14, //设置字体大小
                                             )),
                                       ),

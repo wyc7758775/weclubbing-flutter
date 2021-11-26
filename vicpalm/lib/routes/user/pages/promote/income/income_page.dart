@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// create by 韦斌 on 2021/8/16 16:42
@@ -21,7 +20,16 @@ class IncomePage extends StatefulWidget {
   _IncomePageState createState() => _IncomePageState();
 }
 
-class _IncomePageState extends State<IncomePage> {
+class _IncomePageState extends State<IncomePage>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
 
@@ -264,116 +272,10 @@ class _IncomePageState extends State<IncomePage> {
               ],
             ),
           ),
-          // DSTouchable(
-          //   onPress: () {
-          //     Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
-          //   },
-          //   child: Container(
-          //     height: 35,
-          //     margin: const EdgeInsets.only(
-          //       top: 16,
-          //     ),
-          //     padding: const EdgeInsets.only(
-          //       right: 16,
-          //     ),
-          //     decoration: BoxDecoration(
-          //       color: DSColors.color_F8,
-          //       borderRadius: BorderRadius.circular(5),
-          //     ),
-          //     child: Row(
-          //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //       children: [
-          //         ClipPath(
-          //           clipper: Tailoring(),
-          //           child: Container(
-          //             height: 35,
-          //             padding: const EdgeInsets.symmetric(
-          //               horizontal: 20,
-          //             ),
-          //             decoration: const BoxDecoration(
-          //               borderRadius: BorderRadius.only(
-          //                 topLeft: Radius.circular(5),
-          //                 bottomLeft: Radius.circular(5),
-          //               ),
-          //               gradient: LinearGradient(
-          //                 begin: Alignment.topCenter,
-          //                 end: Alignment.bottomCenter,
-          //                 colors: [
-          //                   Color(0xFFFFCF58),
-          //                   Color(0xFFFFE194),
-          //                 ],
-          //               ),
-          //             ),
-          //             alignment: Alignment.center,
-          //             child: const Text(
-          //               "企业银行卡",
-          //               style: TextStyle(
-          //                 fontSize: 14,
-          //                 color: Colors.white,
-          //               ),
-          //             ),
-          //           ),
-          //         ),
-          //         Obx(() {
-          //           return Flexible(
-          //             child: Text(
-          //
-          //                   "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
-          //               overflow: TextOverflow.ellipsis,
-          //               style: const TextStyle(
-          //                 fontSize: 20,
-          //               ),
-          //             ),
-          //           );
-          //         }),
-          //       ],
-          //     ),
-          //   ),
-          // ),
         ],
       ),
     );
   }
-
-  // /// 审核状态
-  // Widget approvalStatusView({
-  //   required int status,
-  // }) {
-  //   var text = "未认证";
-  //   var textColor = Colors.black;
-  //   var bgColors = DSColors.white;
-  //
-  //   if (status == 0) {
-  //     text = '审核不通过';
-  //     textColor = DSColors.color_FF3B30;
-  //     bgColors = const Color(0xE0EFFF);
-  //   } else if (status == 1) {
-  //     text = '审核中';
-  //     textColor = DSColors.color_FF3B30;
-  //     bgColors = DSColors.white;
-  //   } else if (status == 2) {
-  //     text = "已认证";
-  //     textColor = DSColors.color_2F95FB;
-  //     bgColors = DSColors.white;
-  //   }
-  //
-  //   return Container(
-  //     padding: const EdgeInsets.symmetric(
-  //       horizontal: 5,
-  //     ),
-  //     decoration: BoxDecoration(
-  //       color: bgColors,
-  //       borderRadius: BorderRadius.circular(10),
-  //     ),
-  //     child: Text(
-  //        text,
-  //       style: TextStyle(
-  //         fontSize: 10,
-  //         color: textColor,
-  //       ),
-  //     ),
-  //   );
-  // }
 
   /// 条目-item
   Widget itemView({
@@ -564,69 +466,48 @@ class _IncomePageState extends State<IncomePage> {
     //     ),
     //   ),
     // );
-    return PageWidget(
-      titleLabel: "收益提现",
-      body: DSRefresher(
-        onRefresh: () async {
-          _promoteController.incomeRequest();
-        },
-        controller: _promoteController.incomeRefresher,
-        child: Column(
-          children: [
-            amountDisplayAreaView(),
-            const SizedBox(
-              height: 12,
-            ),
-            itemDisplayAreaView(),
-          ],
-        ),
-      ),
-    );
 
     // return PageWidget(
     //   titleLabel: "收益提现",
-    //   body: DSLoader.withRefresher(
-    //     request: () async {
-    //       // await _promoteController.incomeRequest();
-    //       return const DSLoaderEvent.done();
-    //     },
+    //   body: DSRefresher(
     //     onRefresh: () async {
     //       _promoteController.incomeRequest();
     //     },
-    //     builder: (BuildContext context) {
-    //       return Column(
-    //         children: [
-    //           amountDisplayAreaView(),
-    //           const SizedBox(
-    //             height: 12,
-    //           ),
-    //           itemDisplayAreaView(),
-    //         ],
-    //       );
-    //     },
+    //     controller: _promoteController.incomeRefresher,
+    //     child: Column(
+    //       children: [
+    //         amountDisplayAreaView(),
+    //         const SizedBox(
+    //           height: 12,
+    //         ),
+    //         itemDisplayAreaView(),
+    //       ],
+    //     ),
     //   ),
     // );
+
+    return PageWidget(
+      titleLabel: "收益提现",
+      body: DSLoader.withRefresher(
+        request: () async {
+          await _promoteController.incomeRequest();
+          return const DSLoaderEvent.done();
+        },
+        onRefresh: () async {
+          _promoteController.incomeRequest();
+        },
+        builder: (BuildContext context) {
+          return Column(
+            children: [
+              amountDisplayAreaView(),
+              const SizedBox(
+                height: 12,
+              ),
+              itemDisplayAreaView(),
+            ],
+          );
+        },
+      ),
+    );
   }
-
-  // Future<bool> refresh() async{
-  //   await function();
-  //   return ture;
-  // }
-}
-
-/// 剪裁类
-class Tailoring extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final Path path = Path();
-    path.moveTo(0, 0);
-    path.lineTo(size.width - 10, 0);
-    path.lineTo(size.width, size.height);
-    path.lineTo(0, size.height);
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => true;
 }

@@ -244,4 +244,20 @@ class CompanyController extends GetxController with CompanyService {
       {required String payCode}) async {
     return await getMerchantByPayCodeService(payCode: payCode);
   }
+
+  ///  企业展示分类
+  Future<void> getType({required String code}) async {
+    //  分类列表   需要手动添加all {type:'', typeName:'全部', id:null}
+    await getNewTypeList(code: code);
+  }
+
+  ///  企业展示列表
+  Future<void> getData({required String code}) async {
+    //  分类列表   需要手动添加all {type:'', typeName:'全部', id:null}
+    await getNewList(
+      code: code,
+      type: '',
+      index: 0,
+    );
+  }
 }

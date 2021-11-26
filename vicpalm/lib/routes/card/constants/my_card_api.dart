@@ -12,7 +12,7 @@ class MyCardApi {
   static String getMyCardElite = "/remote/biz/user/merchant/clerk/user/count";
 
   /// 自己的名片详情
-  static String getMyCardInfo = "/remote/biz/user/merchant/clerk/mine/info";
+  static String getMyCardInfoUrl = "/remote/biz/user/merchant/clerk/mine/info";
 
   /// 编辑我的名片信息
   static String editMyCardInfo = "/remote/biz/user/merchant/clerk/mine/info";
@@ -48,5 +48,33 @@ class MyCardApi {
       "/remote/biz/user/merchant/clerk/getClerkTagCodeList";
 
   /// 删除名片
-  static String delClerk = "/remote/biz/user/merchant/clerk/del";
+  static String delClerkUrl = "/remote/biz/user/merchant/clerk/del";
+
+  /// 获取当前名片当前收藏的状态
+  static String getStatusInCheckFollow =
+      '/remote/biz/clerkusermerchantrel/checkFollow';
+
+  /// 更新名片收藏状态
+  static String addFollowStatus = '/remote/biz/clerkusermerchantrel/add';
+
+  /// 删除名片收藏状态
+  static String deleteFollowStatus =
+      '/remote/biz/clerkusermerchantrel/deleteByClerkIds';
+
+  /// 获取菜单的自定义名称
+  static String getMenuName = '/remote/biz/merchant/config/value/get';
+
+  /// 获取菜单的前后顺序
+  static String getMenuSort = '/remote/biz/merchant/config/value/list';
+
+  /// 获取名片详情中的动态列表
+  static String getNewsList = '/remote/biz/user/merchant/news/list';
+
+  /// 动态置顶
+  static String updateNewsStatusByTopSort =
+      '/remote/biz/user/merchant/news/top';
+
+  /// 取消在名片中展示
+  static String updateNewsStatusByShow =
+      '/remote/biz/user/merchant/news/clerk/cancel';
 }

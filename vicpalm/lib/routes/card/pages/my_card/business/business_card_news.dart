@@ -1,35 +1,72 @@
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
+import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
+import 'business_card_news_header.dart';
+
 /// 名片详情 - 动态列表
-class BusinessCardNews extends StatelessWidget {
+class BusinessCardNews extends StatefulWidget {
   ///
   const BusinessCardNews({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    return _buildBody(context);
-  }
+  State<BusinessCardNews> createState() => _BusinessCardNewsState();
+}
+
+class _BusinessCardNewsState extends State<BusinessCardNews>
+    with AutomaticKeepAliveClientMixin {
+  /// 控制器
+  final _cardDetailController = Get.find<OtherCardDetailsController>();
+
+  /// 商务名片 控制器
+  final _businessCardController = Get.find<BusinessCardController>();
+
+  @override
+  Widget build(BuildContext context) => _buildBody(context);
 
   ///
   Widget _buildBody(BuildContext context) {
-    return DSList<dynamic>.list(
+    return DSList<CompanyNewsList>.sliver(
+      listType: DSListType.listView,
       primary: true,
       refreshable: false,
+      listController: _businessCardController.newDSListController,
       padding: EdgeInsets.symmetric(
         horizontal: Get.context!.wbSize.s12,
         vertical: Get.context!.wbSize.s12,
       ),
-      requestNetworkData: (int index) async {
-        return Future.delayed(const Duration(milliseconds: 400));
-      },
+      requestNetworkData: (int index) async =>
+          _cardDetailController.getNewsListApi(index),
       firstRefresh: true,
+      frameRendering: true,
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,
+      header: BusinessCardNewsHeader(
+        cardDetails: _cardDetailController.cardDetails,
+      ),
+      sliversBuilder: (context, list) => [
+        SliverPinnedToBoxAdapter(
+          child: _pinnedHeader(),
+        ),
+        list,
+      ],
     );
+  }
+
+  Widget _header() {
+    return Container(height: 60, color: Colors.red);
+  }
+
+  Widget _pinnedHeader() {
+    return Container(height: 60, color: Colors.red);
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {
@@ -37,6 +74,21 @@ class BusinessCardNews extends StatelessWidget {
   }
 
   Widget _itemBuilder(dynamic item, int index) {
-    return Container();
+    return CompanyNewsItem(
+      dataList: _cardDetailController.newsList,
+      index: index,
+      footerType: FooterType.clerk,
+      handleCancelShow: (int index) {
+        String? newsId = _cardDetailController.newsList[index].id;
+        _businessCardController.handleNoShowNewsInClerk(newsId);
+      },
+      handleTopNews: (int index) {
+        String? newsId = _cardDetailController.newsList[index].id;
+        _businessCardController.handleTopNewsInClerk(newsId);
+      },
+    );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

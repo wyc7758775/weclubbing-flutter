@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -45,10 +46,7 @@ class _UserWrapState extends State<UserWrap> {
 
   @override
   Widget build(BuildContext context) {
-    _userController.hairBigLakeHeight = MediaQuery
-        .of(context)
-        .padding
-        .top;
+    _userController.hairBigLakeHeight = MediaQuery.of(context).padding.top;
     _userController.getFilterMerchantList();
     // _userController.initWidgetBinding();
     return SizeCacheWidget(
@@ -62,18 +60,18 @@ class _UserWrapState extends State<UserWrap> {
             showLeading: false,
             toolbarInactiveTextColor: Colors.transparent,
             toolbarActiveTextColor: DSColors.black3,
-            title: Obx(() =>
-                Text(
+            title: Obx(() => Text(
                   _userController.merchantInfo.name ?? "",
                   style: const TextStyle(fontSize: 18),
                 )),
             actionsBuilder: (
-                BuildContext context,
-                double shrinkOffset,
-                double? minExtent,
-                double maxExtent,
-                bool overlapsContent,
-                ) {
+              BuildContext context,
+              double shrinkOffset,
+              double? minExtent,
+              double maxExtent,
+              bool overlapsContent,
+              double ratio,
+            ) {
               return [_buildAction(shrinkOffset)];
             },
             background: Stack(
@@ -93,35 +91,29 @@ class _UserWrapState extends State<UserWrap> {
 
   /// 工作台和用户信息界面的切换 头部主要区域
   Widget _buildHeader(BuildContext context) {
-    final Map<int, Widget> headerMap = {
-      0: Column(
+    return Obx(() {
+      final _mode = Get.find<UserController>().isMerchantMode;
+      return Column(
         children: [
           _buildUserInfo(context),
-          _buildMyStore(context),
+          if (_mode)
+            _buildMyStore(context)
+          else ...[
+            _buildFourRoutesInUser(),
+            _buildMyOrder(context),
+          ]
         ],
-      ),
-      1: Column(
-        children: [
-          _buildUserInfo(context),
-          _buildFourRoutesInUser(),
-          _buildMyOrder(context),
-        ],
-      )
-    };
+      );
+    });
 
-    return Obx(() =>
-    headerMap[Get
-        .find<UserController>()
-        .isMerchantMode ? 0 : 1] ??
-        const SizedBox.shrink());
+    // return Obx(() =>
+    //     headerMap[Get.find<UserController>().isMerchantMode ? 0 : 1] ??
+    //     const SizedBox.shrink());
   }
 
   /// 工作台和用户信息界面的切换 下面的主要区域
   Widget _buildContainer(BuildContext context) {
-    final _safe = MediaQuery
-        .of(context)
-        .padding
-        .bottom;
+    final _safe = MediaQuery.of(context).padding.bottom;
     final Widget businessWidget = Column(
       children: [
         FrameSeparateWidget(
@@ -161,8 +153,8 @@ class _UserWrapState extends State<UserWrap> {
             )),
         FrameSeparateWidget(
             child: Column(
-              children: [_buildCheckInBtn(context), _buildFooter()],
-            )),
+          children: [_buildCheckInBtn(context), _buildFooter()],
+        )),
       ],
     );
 
@@ -170,10 +162,7 @@ class _UserWrapState extends State<UserWrap> {
       padding: EdgeInsets.only(bottom: _safe + 88),
       child: Container(
         // color: context.color_white,
-        child: Obx(() =>
-        Get
-            .find<UserController>()
-            .isMerchantMode
+        child: Obx(() => Get.find<UserController>().isMerchantMode
             ? businessWidget
             : userWidget),
       ),
@@ -192,27 +181,21 @@ class _UserWrapState extends State<UserWrap> {
           alignment: Alignment.center,
           child: Text(
             '设置',
-            style: TextStyle(color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent, fontSize: 14),
+            style: TextStyle(
+                color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent,
+                fontSize: 14),
           ),
         ));
   }
 
   /// 头顶的背景图
   Widget _buildTopBackgroundImage(BuildContext context) {
-    return Obx(() =>
-        SizedBox(
-          width: MediaQuery
-              .of(context)
-              .size
-              .width,
-          height: Get
-              .find<UserController>()
-              .isMerchantMode ? 190 : 270,
+    return Obx(() => SizedBox(
+          width: MediaQuery.of(context).size.width,
+          height: Get.find<UserController>().isMerchantMode ? 190 : 270,
           child: DSImage.asset(
             'assets/images/user/topbg.png',
-            height: Get
-                .find<UserController>()
-                .isMerchantMode ? 190 : 270,
+            height: Get.find<UserController>().isMerchantMode ? 190 : 270,
             fit: BoxFit.cover,
           ),
         ));
@@ -223,10 +206,7 @@ class _UserWrapState extends State<UserWrap> {
     return Container(
         padding: EdgeInsets.fromLTRB(
           16,
-          MediaQuery
-              .of(context)
-              .padding
-              .top + 28,
+          MediaQuery.of(context).padding.top + 28,
           16,
           0,
         ),
@@ -279,9 +259,7 @@ class _UserWrapState extends State<UserWrap> {
                   ),
                 );
               } else {
-                bool isMerchantMode = Get
-                    .find<UserController>()
-                    .isMerchantMode;
+                bool isMerchantMode = Get.find<UserController>().isMerchantMode;
                 String? headImg = isMerchantMode
                     ? _userController.merchantInfo.headimg
                     : _userController.userInfo.headimg;
@@ -367,10 +345,7 @@ class _UserWrapState extends State<UserWrap> {
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: titles
-                .asMap()
-                .keys
-                .map((index) {
+            children: titles.asMap().keys.map((index) {
               return DSTouchable(
                 onPress: () {
                   _userGripController.handlePress(titles[index]);
@@ -383,25 +358,23 @@ class _UserWrapState extends State<UserWrap> {
                           _userController.userStatisticsEntity.favoritesCount !=
                               null) {
                         count =
-                        "${_userController.userStatisticsEntity
-                            .favoritesCount}";
+                            "${_userController.userStatisticsEntity.favoritesCount}";
                       } else if (index == 1 &&
                           _userController
-                              .userStatisticsEntity.browRecordCount !=
+                                  .userStatisticsEntity.browRecordCount !=
                               null) {
                         count =
-                        "${_userController.userStatisticsEntity
-                            .browRecordCount}";
+                            "${_userController.userStatisticsEntity.browRecordCount}";
                       } else if (index == 2 &&
                           _userController.userStatisticsEntity.cartCount !=
                               null) {
                         count =
-                        "${_userController.userStatisticsEntity.cartCount}";
+                            "${_userController.userStatisticsEntity.cartCount}";
                       } else if (index == 3 &&
                           _userController.userStatisticsEntity.vipCardCount !=
                               null) {
                         count =
-                        "${_userController.userStatisticsEntity.vipCardCount}";
+                            "${_userController.userStatisticsEntity.vipCardCount}";
                       }
                       return Text(
                         count,
@@ -501,7 +474,7 @@ class _UserWrapState extends State<UserWrap> {
                     SizedBox(height: context.wbSize.s16),
                     IncomeItem(
                       contentText:
-                      "${_userController.settlementEntity.bankCards ?? 0}",
+                          "${_userController.settlementEntity.bankCards ?? 0}",
                       unitText: '',
                       contansText: '银行卡',
                     ),
@@ -680,7 +653,8 @@ class _UserWrapState extends State<UserWrap> {
                         child: IncomeItem(
                           unitText: '人',
                           column: 4,
-                          contentText: "${_userController.managementSasData.role1Count ?? 0}",
+                          contentText:
+                              "${_userController.managementSasData.role1Count ?? 0}",
                           contansText: '事业合伙人',
                         ),
                       ),
@@ -688,7 +662,8 @@ class _UserWrapState extends State<UserWrap> {
                         child: IncomeItem(
                           unitText: '人',
                           column: 4,
-                          contentText: "${_userController.managementSasData.role0Count ?? 0}",
+                          contentText:
+                              "${_userController.managementSasData.role0Count ?? 0}",
                           contansText: '共享合伙人',
                         ),
                       ),
@@ -696,7 +671,8 @@ class _UserWrapState extends State<UserWrap> {
                         child: IncomeItem(
                           unitText: '人',
                           column: 4,
-                          contentText: "${_userController.managementSasData.agent ?? 0}",
+                          contentText:
+                              "${_userController.managementSasData.agent ?? 0}",
                           contansText: '代理商',
                         ),
                       ),
@@ -737,8 +713,7 @@ class _UserWrapState extends State<UserWrap> {
             isShowTopBorder: false,
             children: _userGripController.iconInSolution(),
           )
-        ])
-    );
+        ]));
   }
 
   /// 购物环境 - 辅助功能
@@ -762,7 +737,7 @@ class _UserWrapState extends State<UserWrap> {
         margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
         child: DSTouchable(
           onPress: () {
-            Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
+            Get.toNamed<dynamic>(SettlePageKeys.settleIn);
           },
           child: DSImage.asset(
             'assets/images/merchant_enter_btn.png',
@@ -782,7 +757,7 @@ class _UserWrapState extends State<UserWrap> {
   /// 获取可提现金额
   Map<String, String> _getWatting() {
     final double watting =
-    (_userController.settlementEntity.waiting ?? 0).toDouble();
+        (_userController.settlementEntity.waiting ?? 0).toDouble();
     return Util.unitConvert(watting / 100);
   }
 

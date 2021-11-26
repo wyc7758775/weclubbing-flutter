@@ -63,7 +63,7 @@ class OrderDetails extends GetView<dynamic> {
   final _orderItemController = Get.put(OrderItemController());
 
   ///用户控制器
-  final _userController = UserController();
+  final _userController = Get.find<UserController>();
 
   final _props = Get.arguments as OrderDetailProps;
 
@@ -120,6 +120,8 @@ class OrderDetails extends GetView<dynamic> {
                         _buildOrderUser(),
                         OrderDetailAfterAddress(),
                         _buildAfter(),
+
+                        /// todo: 做到这里
                         Container(
                           margin: const EdgeInsets.symmetric(
                               vertical: 12, horizontal: 12),
@@ -388,7 +390,7 @@ class OrderDetails extends GetView<dynamic> {
           'assets/images/order/statusBg.png',
           height: 120,
           width: MediaQuery.of(context).size.width,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
         ),
         Container(
           height: 120,
