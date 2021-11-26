@@ -709,8 +709,8 @@ class OrderController extends GetxController with OrderMakeService {
   void signOrderHandle(OrderInfoEntity order,
       DSListController<OrderInfoEntity>? listController) {
     DSDialog.show(
-        titleText: '确定签收该订单',
-        messageText: '删除该订单后不会留存有记录',
+        titleText: '提示',
+        messageText: '确定签收该订单',
         onConfirm: () async {
           final loadingFn = DSToast.show(type: DSToastType.loading);
           try {
