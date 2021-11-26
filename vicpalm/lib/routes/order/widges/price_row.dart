@@ -5,17 +5,25 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 商品下面信息中的容器控件
 class PriceRow extends StatelessWidget {
   ///
-  PriceRow({Key? key, required this.name, required this.value, this.isShowUnit})
+  PriceRow(
+      {Key? key,
+      required this.name,
+      required this.value,
+      this.isShowUnit,
+      this.isShowLine = true})
       : super(key: key);
 
   /// 左边 标题
-  String name = '';
+  final String name;
 
   ///  右边值
-  String value = '';
+  final String value;
 
   /// 是否现实默认的钱分号
   bool? isShowUnit = false;
+
+  /// 是否显示默认的横线
+  final bool? isShowLine;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +31,11 @@ class PriceRow extends StatelessWidget {
     if (isShowUnit != null) {
       data = value;
     } else {
-      data = '-￥$value';
+      if (isShowLine != null && isShowLine!) {
+        data = '-￥$value';
+      } else {
+        data = '￥$value';
+      }
     }
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

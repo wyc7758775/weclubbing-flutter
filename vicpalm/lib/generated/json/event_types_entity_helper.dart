@@ -19,7 +19,7 @@ eventTypesEntityFromJson(EventTypesEntity data, Map<String, dynamic> json) {
 
 Map<String, dynamic> eventTypesEntityToJson(EventTypesEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
-	data['typeList'] =  entity.typeList.map((v) => v.toJson()).toList();
+	data['typeList'] =  entity.typeList?.map((v) => v.toJson())?.toList();
 	data['otherCount'] = entity.otherCount;
 	data['allCount'] = entity.allCount;
 	return data;

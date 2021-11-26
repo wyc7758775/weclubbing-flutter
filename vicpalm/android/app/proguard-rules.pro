@@ -19,14 +19,14 @@
 -keep class com.tencent.** { *; }
 
 # mmkv
--keepclasseswithmembers,includedescriptorclasses class com.tencent.mmkv.** {
-    native <methods>;
-    long nativeHandle;
-    private static *** onMMKVCRCCheckFail(***);
-    private static *** onMMKVFileLengthError(***);
-    private static *** mmkvLogImp(...);
-    private static *** onContentChangedByOuterProcess(***);
-}
+#-keepclasseswithmembers,includedescriptorclasses class com.tencent.mmkv.** {
+#    native <methods>;
+#    long nativeHandle;
+#    private static *** onMMKVCRCCheckFail(***);
+#    private static *** onMMKVFileLengthError(***);
+#    private static *** mmkvLogImp(...);
+#    private static *** onContentChangedByOuterProcess(***);
+#}
 
 # 高德地图
 # 3D 地图 V5.0.0之后：

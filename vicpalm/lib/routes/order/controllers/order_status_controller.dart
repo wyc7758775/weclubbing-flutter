@@ -151,6 +151,15 @@ class OrderItemController extends GetxController {
     return isTake;
   }
 
+  /// 1.3 是否显示代理或者核销
+  bool isShowAgentInfo(OrderInfoEntity order, OrderBelongToType orderBelongTo) {
+    return !hasAgentStore(
+            onshelfStoreCode: order.onshelfStoreCode ?? '',
+            storeCode: order.storeCode ?? '') &&
+        orderBelongTo == OrderBelongToType.user &&
+        (order.store != null || order.onshelfStore != null);
+  }
+
   /**
    * 一、获取订单状态描述
    */
@@ -420,8 +429,7 @@ class OrderItemController extends GetxController {
     } else {
       // 自卖
       if (orderType == OrderBelongToType.user) {
-        final String tempTime = Util.getEndTimeText(dueTime!);
-        replenishText = '自动核销截止倒计时：$tempTime';
+        replenishText = 'status2ByService';
       } else if (orderType == OrderBelongToType.business) {
         replenishText = '买家还未到店进行核销，请尽快联系买家到店进行核销！';
       }

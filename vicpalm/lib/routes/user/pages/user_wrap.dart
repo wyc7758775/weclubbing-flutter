@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -230,12 +231,12 @@ class _UserWrapState extends State<UserWrap> {
                               color: DSColors.white,
                               width: 1,
                             ),
-                            shape: BoxShape.circle,
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: DSImage.asset(
-                              'assets/images/user/user_tab_page/mine.png',
-                              width: 50,
-                              height: 50),
+                              'assets/images/user/user_tab_page/def_user_head.png',
+                              width: 60,
+                              height: 60),
                         ),
                         Expanded(
                           child: Container(
@@ -736,7 +737,7 @@ class _UserWrapState extends State<UserWrap> {
         margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
         child: DSTouchable(
           onPress: () {
-            Get.toNamed<dynamic>(CheckInPageKeys.checkInSelect);
+            Get.toNamed<dynamic>(SettlePageKeys.settleIn);
           },
           child: DSImage.asset(
             'assets/images/merchant_enter_btn.png',

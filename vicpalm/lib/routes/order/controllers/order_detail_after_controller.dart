@@ -247,7 +247,8 @@ class OrderDetailAfterController extends GetxController with OrderMakeService {
     // _createTime(afterSale?.createdTime);
     DateTime tempCreateTime =
         DateTime.fromMillisecondsSinceEpoch(afterSale?.createdTime ?? 0);
-    _createTime(tempCreateTime.format(format: "yyyy-MM-dd HH:mm").toString());
+    _createTime(
+        tempCreateTime.format(format: "yyyy-MM-dd HH:mm:ss").toString());
     if (orderItems?.typeCode == 'deposit') {
       _damagePrice(orderItems?.damagePrice);
       _finalPrice(

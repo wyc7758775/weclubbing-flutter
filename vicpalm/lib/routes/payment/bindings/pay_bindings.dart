@@ -1,5 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/third_party_pay/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 
 ///
 class PayBinding implements Bindings {

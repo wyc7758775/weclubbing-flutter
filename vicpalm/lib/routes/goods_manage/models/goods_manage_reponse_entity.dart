@@ -50,7 +50,7 @@ class GoodsManageReponseList with JsonConvert<GoodsManageReponseList> {
   GoodsManageReponseListProduct? product;
   GoodsManageReponseListMerchant? merchant;
   dynamic? onshelf;
-  dynamic? currentAuditEventSub;
+  GoodsManageAuditEventSub? currentAuditEventSub;
   int? createdUserId;
   String? createdUserName;
   int? sort;
@@ -67,6 +67,7 @@ class GoodsManageReponseList with JsonConvert<GoodsManageReponseList> {
   String? typeCodeName;
   String? maxPriceYuan;
   String? minPriceYuan;
+  String? memo;
 
   ///  wzj 2021/9/17 17:05
   ///  是否选择,发布动态选择商品用
@@ -93,4 +94,12 @@ class GoodsManageReponseListMerchant
   int? id;
   int? userId;
   double? lat;
+}
+
+class GoodsManageAuditEventSub
+    with JsonConvert<GoodsManageAuditEventSub> {
+  String? resultName;
+  String? reasonName;
+  String? suggestion;
+  int? status;
 }
