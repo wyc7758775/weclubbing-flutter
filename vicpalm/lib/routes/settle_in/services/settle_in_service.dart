@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 数据层服务
 mixin SettleInService {
@@ -60,8 +61,14 @@ mixin SettleInService {
         path: SettleInApi.feeInfo,
         query: params,
       );
-      if (result.data != null) {
+      if (result.data != null && result.data!.xList != null) {
+        if (result.resultCode ==
+            "biz.user.merchant.pay.batch.checkin.fee.info.error") {
+          DSToast.show(text: result.message);
+        }
         return result.data!;
+      } else {
+        DSToast.show(text: result.message);
       }
     } catch (e) {
       Logger().debug(
