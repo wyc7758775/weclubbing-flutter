@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -38,6 +39,7 @@ class LivePlayPage extends StatefulWidget {
 
 class _LivePlayPageState extends State<LivePlayPage>
     with WidgetsBindingObserver, RouteAware {
+  ///  控制器
   final controller = Get.find<LivePlayController>();
 
   ///  直播间id
@@ -174,14 +176,25 @@ class _LivePlayPageState extends State<LivePlayPage>
               children: [
                 ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Obx(() => controller.chatroomInfo.bgUrl != null
-                        ? DSImage.network(
-                            controller.chatroomInfo.bgUrl!,
-                            width: 32,
-                            height: 32,
-                            fit: BoxFit.fill,
-                          )
-                        : Container())),
+                    child: Obx(() {
+                      var headUrl = "";
+                      if (controller.chatroomInfo.bgUrl != null) {
+                        headUrl = controller.chatroomInfo.bgUrl!;
+                      } else {
+                        if (controller.merchantInfo.merchant != null &&
+                            controller.merchantInfo.merchant!.bgUrls != null) {
+                          headUrl =
+                              controller.merchantInfo.merchant?.bgUrls![0] ??
+                                  "";
+                        }
+                      }
+                      return DSImage.network(
+                        headUrl,
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.fill,
+                      );
+                    })),
                 Container(
                   padding: const EdgeInsets.only(left: 8, right: 24),
                   width: 140,
@@ -189,7 +202,10 @@ class _LivePlayPageState extends State<LivePlayPage>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Obx(() => Text(
-                            controller.chatroomInfo.description ?? "",
+                            (controller.chatroomInfo.description == "未设置"
+                                    ? controller.chatroomInfo.name
+                                    : controller.chatroomInfo.description) ??
+                                "",
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
                             style: context.t14.color_white(context).fw600,
@@ -231,7 +247,8 @@ class _LivePlayPageState extends State<LivePlayPage>
           Expanded(child: Container()),
           DSTouchable(
             onPress: () {
-              controller.aliPlayerController.togglePause();
+              print(controller.chatroomInfo);
+              print(controller.merchantInfo.merchant);
             },
             child: Container(
               width: 32,
@@ -315,7 +332,9 @@ class _LivePlayPageState extends State<LivePlayPage>
               Column(
                 children: [
                   DSTouchable(
-                      onPress: () {},
+                      onPress: () {
+                        showDatabase();
+                      },
                       child: littleIcon(
                           "assets/images/im/icon_database.png", "资料库")),
                   DSTouchable(
@@ -521,6 +540,87 @@ class _LivePlayPageState extends State<LivePlayPage>
             child: DSImage.asset(url),
           ),
           Text(text, style: context.t12.color_white(context)),
+        ],
+      ),
+    );
+  }
+
+  ///  资料库弹出
+  void showDatabase() {
+    Get.bottomSheet<dynamic>(
+      Container(
+        height: MediaQuery.of(Get.context!).size.height * 574 / 812,
+        decoration: BoxDecoration(
+          color: DSColors.white.withOpacity(0.4),
+          borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(12.0), topRight: Radius.circular(12.0)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              margin: const EdgeInsets.all(12.0),
+              child: Text("资料库", style: context.t17.color_white(context)),
+            ),
+            Expanded(
+              child: Container(
+                margin: const EdgeInsets.only(left: 12, right: 12, bottom: 26),
+                child: DSList<LivePushGetFileListItem>.waterfallFlow(
+                    waterfallFlowCrossAxisCount: 3,
+                    waterfallFlowCrossAxisSpacing: 12,
+                    waterfallFlowMainAxisSpacing: 12,
+                    dataToJson: (item) => item.toJson(),
+                    dataFromJson: (item) =>
+                        LivePushGetFileListItem().fromJson(item),
+                    requestNetworkData: (int index) async {
+                      return controller.getFile(index: index);
+                    },
+                    itemBuilder: _itemBuilder),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  ///  资料库item
+  Widget _itemBuilder(LivePushGetFileListItem item, int index) {
+    return Container(
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8.0), color: DSColors.white),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(
+              top: 32,
+              left: 30,
+              right: 30,
+            ),
+            child: DSImage.asset("assets/images/estate/video.png",
+                height: 48, width: 48),
+          ),
+          Container(
+            height: 45,
+            padding: const EdgeInsets.fromLTRB(6, 16, 6, 4),
+            child: Text(
+              item.title?.substring(0, item.title?.indexOf('.')) ?? "",
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: context.t12.color_27292b(context),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.only(left: 8, bottom: 5),
+            child: Text(
+              DateTime.fromMillisecondsSinceEpoch(item.modifiedTime ?? 0)
+                  .format(format: "yyyy.MM.dd"),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.t11.color_858c96(context),
+            ),
+          ),
         ],
       ),
     );

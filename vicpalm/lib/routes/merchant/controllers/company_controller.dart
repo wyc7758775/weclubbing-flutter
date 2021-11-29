@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
@@ -7,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_ne
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 
 /// 控制器
 class CompanyController extends GetxController with CompanyService {
@@ -146,8 +149,8 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取旗下精英数
-  Future<int> getMerchantElitesCount() async {
-    return await getElitesCount() ?? 0;
+  Future<int> getMerchantElitesCount({required String merchantCode}) async {
+    return await getElitesCount(merchantCode: merchantCode) ?? 0;
   }
 
   /// 获取企业是否有会员系统(显示签到)
@@ -246,18 +249,46 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   ///  企业展示分类
-  Future<void> getType({required String code}) async {
+  Future<List<TagResponse>> getType({required String code}) async {
     //  分类列表   需要手动添加all {type:'', typeName:'全部', id:null}
-    await getNewTypeList(code: code);
+    final temp = await getNewTypeList(code: code);
+    temp.insert(
+        0,
+        TagResponse()
+          ..type = ''
+          ..typeName = '全部'
+          ..id = null);
+    return temp;
   }
 
   ///  企业展示列表
-  Future<void> getData({required String code}) async {
+  Future<List<CompanyNewsList>> getMerchantNewsData({
+    required String code,
+    String? type,
+    required int page,
+  }) async {
     //  分类列表   需要手动添加all {type:'', typeName:'全部', id:null}
-    await getNewList(
+    return await getNewList(
       code: code,
-      type: '',
-      index: 0,
+      type: type ?? "",
+      index: page,
     );
+  }
+
+  /// 获取企业货源分类列表
+  Future<ProductTypeEntity> getMerchantSourceTypeList(
+      {required String merchantCode}) async {
+    return await getMerchantSourceTypeListService(merchantCode: merchantCode);
+  }
+
+  /// 获取企业货源列表
+  Future<GoodsSourceSquareData> getMerchantSourceList(
+      {required String merchantCode,
+      required int pageIndex,
+      String? categoryCode}) async {
+    return await getMerchantSourceListService(
+        merchantCode: merchantCode,
+        pageIndex: pageIndex,
+        categoryCode: categoryCode);
   }
 }

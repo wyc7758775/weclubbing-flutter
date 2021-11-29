@@ -89,7 +89,7 @@ class _BusinessPageState extends State<BusinessPage>
 
   /// 弹出窗口
   /// todo: 功能完成再加入透明度渐变的简单算法
-  Widget buildDsPopoverButtonView(double shrinkOffset) {
+  Widget buildDsPopoverButtonView(double shrinkOffset, double ratio) {
     return DSButtonTheme.merge(
       data: const DSButtonThemeData(
         buttonNormalTypeBackgroundColor: Colors.transparent,
@@ -250,7 +250,7 @@ class _BusinessPageState extends State<BusinessPage>
     final double windowWidth = MediaQuery.of(context).size.width;
     return <Widget>[
       _buildTitleBar(context),
-      // const SliverToBoxAdapter(child: BusinessCardFunctions()),
+      SliverToBoxAdapter(child: BusinessCardFunctions()),
       const SliverToBoxAdapter(child: BusinessCardCopartner()),
       const SliverToBoxAdapter(child: BusinessCardLive()),
       const SliverToBoxAdapter(child: BusinessCardSign()),
@@ -268,17 +268,15 @@ class _BusinessPageState extends State<BusinessPage>
           toolbarActiveTextColor: Colors.black87,
           toolbarInactiveIconColor: Colors.white,
           toolbarActiveIconColor: Colors.black87,
-          titleText:
-              _cardDetailController.cardDetails.merchantName.toString(),
-          // actionsBuilder: (
-          //   BuildContext context,
-          //   double shrinkOffset,
-          //   double? minExtent,
-          //   double maxExtent,
-          //   bool overlapsContent,
-          // ) {
-          //   return [buildDsPopoverButtonView(shrinkOffset)];
-          // },
+          titleText: _cardDetailController.cardDetails.merchantName.toString(),
+          actionsBuilder: (BuildContext context,
+              double shrinkOffset,
+              double? minExtent,
+              double maxExtent,
+              bool overlapsContent,
+              double ratio) {
+            return [buildDsPopoverButtonView(shrinkOffset, ratio)];
+          },
           background: Stack(
             children: [
               _buildBackgroundImageBar(context),
