@@ -245,7 +245,7 @@ class _BusinessPageState extends State<BusinessPage>
     return Stack(
       children: [
         DSRefresher.builder(builder: _buildContainer),
-        editAndSaveView(context)
+        // editAndSaveView(context)
       ],
     );
     // return DSRefresher.builder(builder: _buildContainer);

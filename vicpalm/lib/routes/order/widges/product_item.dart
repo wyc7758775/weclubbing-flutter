@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -7,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 商品动态信息
 class OrderProductItem extends StatelessWidget {
@@ -67,8 +69,8 @@ class OrderProductItem extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(8)),
               child: Image.network(
                 goodsImage,
-                width: 100,
-                height: 100,
+                width: 90,
+                height: 90,
                 fit: BoxFit.cover,
               ),
             ),
@@ -77,7 +79,7 @@ class OrderProductItem extends StatelessWidget {
               margin: const EdgeInsets.only(left: 8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Column(
                     children: [
@@ -86,9 +88,10 @@ class OrderProductItem extends StatelessWidget {
                         children: [
                           Expanded(
                               child: DSText(
-                            data: goodsName,
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
+                            data: '$goodsName时间快点发货的空间撒谎富凯大厦空间发的啥看',
+                            style: Get.context!.t14.fw500
+                                .color_27292b(context)
+                                .copyWith(height: 1.4),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           )),
@@ -102,19 +105,17 @@ class OrderProductItem extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(
-                        height: 10,
+                      SizedBox(
+                        height: Get.context!.wbSize.s4,
                       ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                             child: DSText(
-                              data: goodsSku,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  fontSize: 14, color: DSColors.black9),
-                            ),
+                                data: goodsSku,
+                                overflow: TextOverflow.ellipsis,
+                                style: Get.context!.t12.color_858c96(context)),
                           ),
                           SizedBox(
                             width: DSCommonStyles.spacingSm,
@@ -127,6 +128,9 @@ class OrderProductItem extends StatelessWidget {
                         ],
                       ),
                     ],
+                  ),
+                  SizedBox(
+                    height: Get.context!.wbSize.s10,
                   ),
                   TagTypeGoods(
                     typeCode: orderInstance.items![0].typeCode,
