@@ -20,6 +20,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 
 import 'live_start_controller.dart';
+import 'live_start_push_controller.dart';
 
 /// 美颜等级类型
 enum LivePushBeautyLevelType {
@@ -126,7 +127,7 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
-  final _liveStartController = Get.find<LiveStartController>();
+  final _liveStartController = Get.find<LiveStartPushController>();
 
   /// 用户信息控制器
   final _userController = Get.find<UserController>();

@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -161,7 +162,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
           break;
         // 推流链接
         case 6:
-          final _url = Get.find<LiveStartController>().pushUrl;
+          final _url = Get.find<LiveStartPushController>().pushUrl;
           DSDialog.show(
             titleText: '推流链接',
             messageText: _url,

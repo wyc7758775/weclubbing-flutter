@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
@@ -21,7 +22,7 @@ class LivePushHeadWidgets extends StatefulWidget {
 
 class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
   /// 开始控制器
-  final _startController = Get.find<LiveStartController>();
+  final _startController = Get.find<LiveStartPushController>();
 
   /// 推流控制器
   final _pushController = Get.find<LivePushController>();
