@@ -59,4 +59,7 @@ class LiveApiKeys {
 
   ///  设置房间私有（公有）属性
   static const String setChatroomPrivate = "/im/chatroom/setChatroomPrivate";
+
+  ///  红包列表
+  static const String giftList = "/remote/gift/giftList";
 }
