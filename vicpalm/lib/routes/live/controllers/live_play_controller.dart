@@ -7,7 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dar
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -15,7 +15,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class LivePlayController extends GetxController with CService, LiveService {
+class LivePlayController extends GetxController with CService, LivePushService {
   /// 初始化
   LivePlayController();
 
