@@ -214,4 +214,69 @@ mixin LivePushService {
     }
     return false;
   }
+
+  /// 开启录制任务
+  ///
+  /// 参数
+  ///
+  /// * [templateId] 类型: [String], 录制模板id
+  /// * [chatroomId] 类型: [String], 直播间id
+  /// - [fileName] 类型: [String], 文件名称
+  /// - [fileBg] 类型: [String], 封面
+  ///
+  /// 结果
+  ///
+  Future<ApiClientResult<void>?> startRecordingTaskService({
+    required String templateId,
+    required String chatroomId,
+    String? fileName,
+    String? fileBg,
+  }) async {
+    try {
+      return ApiClient().postResult<void>(
+        path: LiveApiKeys.startRecordingTask,
+        query: <String, dynamic>{
+          'templateId': templateId,
+          'chatroomId': chatroomId,
+          'fileName': fileName,
+          'fileBg': fileBg,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'startRecordingTaskService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 停止录制任务
+  ///
+  /// 参数
+  ///
+  /// * [chatroomId] 类型: [String], 直播间id
+  ///
+  /// 结果
+  ///
+  Future<ApiClientResult<void>?> stopRecordingTaskService({
+    required String chatroomId,
+  }) async {
+    try {
+      return ApiClient().postResult<void>(
+        path: LiveApiKeys.stopRecordingTask,
+        query: <String, dynamic>{
+          'chatroomId': chatroomId,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'stopRecordingTaskService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

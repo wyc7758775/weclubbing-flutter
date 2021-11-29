@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
@@ -368,5 +369,32 @@ mixin CService {
       );
     }
     return 0;
+  }
+
+  /// 获取红包列表
+  /// wzj 2021/11/29 9:48
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<List<GiftInfo>> getGiftList() async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<GiftInfo>>(path: LiveApiKeys.giftList);
+      if (_result.isDataValid && _result.data != null) {
+        return _result.data!;
+      }
+    } on Exception catch (e) {
+      Logger().debug(
+        'getGiftList',
+        error: e,
+      );
+    }
+    return [];
   }
 }

@@ -1,13 +1,11 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/button/button.dart';
-import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
 class LivePushHeadWidgets extends StatefulWidget {
@@ -158,6 +156,57 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                   ),
                 ],
               ),
+              Obx(() {
+                final _isStartPush = _pushController.isStartPushValue;
+                final _isRecording = _pushController.isRecording;
+                if (!_isStartPush) {
+                  return const SizedBox.shrink();
+                }
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SizedBox(height: 10),
+                    GestureDetector(
+                      onTap: _pushController.toggleRecording,
+                      child: Container(
+                        height: 26,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        clipBehavior: Clip.hardEdge,
+                        alignment: Alignment.center,
+                        child: !_isRecording
+                            ? Text(
+                                '开启录制',
+                                maxLines: 1,
+                                style: context.t13.color_white(context),
+                              )
+                            : DSCountdown(
+                                duration: Duration(
+                                  seconds: _startController
+                                      .getRecordingMP4Template()!
+                                      .duration!,
+                                ),
+                                builder: (d) {
+                                  return Text(
+                                    '${d.inHours}${d.inMinutes}:${d.inSeconds}${d.inMilliseconds}',
+                                    maxLines: 1,
+                                    style: context.t13.color_white(context),
+                                  );
+                                },
+                                onFinished: () {
+                                  _pushController.toggleRecording(
+                                    countdownFinished: true,
+                                  );
+                                },
+                              ),
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ],
           ),
         ),

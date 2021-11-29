@@ -3,8 +3,10 @@ import 'dart:convert' as convert;
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
@@ -37,7 +39,7 @@ mixin LiveStartPushService {
           query: <String, dynamic>{
             'json': jsonString,
           });
-      if (_result.isDataValid) {
+      if (_result.isDataValid && _result.data!.id != null) {
         return _result.data!;
       }
     } catch (error, stackTrace) {
@@ -65,7 +67,7 @@ mixin LiveStartPushService {
           query: <String, dynamic>{
             'chatroomId': chatroomId,
           });
-      if (_result.isDataValid) {
+      if (_result.isDataValid && _result.data!.isNotEmpty) {
         return _result.data!;
       }
     } catch (error, stackTrace) {
@@ -136,6 +138,26 @@ mixin LiveStartPushService {
       }
     } on Exception catch (e) {
       Logger().debug('getEventTypeList', error: e);
+    }
+  }
+
+  /// 获取录制模板列表
+  Future<ApiClientResult<List<LiveStartGetRecordingTemplateListEntity>>?>
+      getRecordingTemplateListService() async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<LiveStartGetRecordingTemplateListEntity>>(
+              path: LiveApiKeys.getRecordingTemplateList);
+      if (_result.isDataValid && _result.data!.isNotEmpty) {
+        return _result;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingTemplateListService',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 }

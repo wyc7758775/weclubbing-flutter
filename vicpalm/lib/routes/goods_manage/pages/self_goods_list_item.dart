@@ -11,9 +11,6 @@ import 'goods_manage_list_item.dart';
 
 /// 自卖商品列表item
 class SelfGoodsListItem extends StatelessWidget {
-  /// 商品管理控制器
-  // final _goodsManageItemController = Get.find<GoodsManageItemController>();
-
   /// 接口数据
   final GoodsManageReponseList item;
 

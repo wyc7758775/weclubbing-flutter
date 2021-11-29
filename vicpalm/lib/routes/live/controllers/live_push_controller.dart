@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orientation.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -167,14 +168,18 @@ class LivePushController extends GetxController
 
   /// 是否打开音效
   final _isOpenSound = false.obs;
+
   bool get isOpenSound => _isOpenSound.value;
+
   set isOpenSound(bool value) {
     _isOpenSound(value);
   }
 
   /// 是否发开直播间私密
   final _openPrivate = false.obs;
+
   bool get openPrivate => _openPrivate.value;
+
   set openPrivate(bool value) {
     _openPrivate(value);
     if (value) {
@@ -201,21 +206,27 @@ class LivePushController extends GetxController
 
   /// 选中订单音效
   final _selectedOrderSound = false.obs;
+
   bool get selectedOrderSound => _selectedOrderSound.value;
+
   set selectedOrderSound(bool value) {
     _selectedOrderSound(value);
   }
 
   /// 选中红包音效
   final _selectedRedSound = false.obs;
+
   bool get selectedRedSound => _selectedRedSound.value;
+
   set selectedRedSound(bool value) {
     _selectedRedSound(value);
   }
 
   /// 私密直播间密码
   final _privatePassword = ''.obs;
+
   String get privatePassword => _privatePassword.value;
+
   set privatePassword(String value) {
     _privatePassword(value);
   }
@@ -509,5 +520,87 @@ class LivePushController extends GetxController
       noMore: true,
       data: [],
     );
+  }
+
+  /// 是否录制中
+  bool get isRecording => _isRecording.value;
+  final _isRecording = false.obs;
+
+  /// 切换录制
+  Future<bool> toggleRecording({bool countdownFinished = false}) async {
+    // 倒计时结束，自动录制
+    if (countdownFinished) {
+      return false;
+    }
+    if (isRecording) {
+      await stopRecordingTask();
+    } else {
+      await startRecordingTask();
+    }
+    return isRecording;
+  }
+
+  /// 开启录制任务
+  Future<bool> startRecordingTask() async {
+    final _template = _liveStartController.getRecordingMP4Template();
+    if (_template == null || _template.templateId == null) {
+      DSToast.show(text: '录制模板错误');
+      return false;
+    }
+
+    final _chatroomData = _liveStartController.chatroomData;
+    ApiClientResult<void>? _result;
+    final _cancelToast = DSToast.show(type: DSToastType.loading);
+    try {
+      _result = await startRecordingTaskService(
+        templateId: _template.templateId.toString(),
+        chatroomId: _chatroomData.id!,
+        fileName: _chatroomData.description ?? _chatroomData.name,
+        fileBg: _chatroomData.bgUrl,
+      );
+      if (_result != null && _result.success) {
+        await _cancelToast();
+        DSToast.show(text: '开启录制成功');
+        _isRecording(true);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'startRecordingTask',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    await _cancelToast();
+    DSToast.show(text: _result?.message ?? '开启录制失败');
+    return false;
+  }
+
+  /// 停止录制任务
+  Future<bool> stopRecordingTask() async {
+    final _chatroomData = _liveStartController.chatroomData;
+    ApiClientResult<void>? _result;
+    final _cancelToast = DSToast.show(type: DSToastType.loading);
+    try {
+      _result = await stopRecordingTaskService(
+        chatroomId: _chatroomData.id!,
+      );
+      if (_result != null && _result.success) {
+        await _cancelToast();
+        _isRecording(false);
+        return true;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'stopRecordingTask',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    await _cancelToast();
+    DSToast.show(text: _result?.message ?? '停止录制失败');
+    return false;
   }
 }
