@@ -193,7 +193,7 @@ mixin LivePushService {
   /// * [chatroomId] 类型: [String], 房间ID
   /// * [password] 类型: [String], 房间ID，关闭时不需要
   ///
-  Future<bool> postSetChatroomPrivate(int isPrivate, String chatroomId,
+  Future<bool?> postSetChatroomPrivate(int isPrivate, String chatroomId,
       {String? password}) async {
     try {
       final _result = await ApiClient().postResult<Map<String, dynamic>>(
