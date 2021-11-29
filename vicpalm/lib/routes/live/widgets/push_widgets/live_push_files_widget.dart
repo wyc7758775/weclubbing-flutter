@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
@@ -221,7 +222,7 @@ class LivePushFilesWidget extends GetView<LivePushController> {
     DSOverlayFutureFunc? _cancelToast;
     bool _success = false;
     try {
-      final _groupId = Get.find<LiveStartController>().chatroomData.id;
+      final _groupId = Get.find<LiveStartPushController>().chatroomData.id;
       if (_groupId == null || _groupId.isEmpty) {
         return;
       }
