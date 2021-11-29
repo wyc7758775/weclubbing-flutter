@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_response_entity.dart';
@@ -308,6 +309,8 @@ mixin UserService {
       final _result = await ApiClient()
           .getResult<SettlementEntity>(path: ApiProfit.settlementSum);
       settlementEntity = _result.data ?? SettlementEntity();
+      // 缓存
+      _result.toCache(cacheKey: UserCacheKeys.userSettlementEntity);
     } catch (e) {
       Logger().debug('getSettlementSum', error: e);
     }

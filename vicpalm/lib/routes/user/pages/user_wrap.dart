@@ -211,6 +211,7 @@ class _UserWrapState extends State<UserWrap> {
           0,
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Obx(() {
@@ -221,6 +222,7 @@ class _UserWrapState extends State<UserWrap> {
                       Get.toNamed<dynamic>(SignPageKeys.signIn);
                     },
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
                           height: 60,
@@ -238,20 +240,35 @@ class _UserWrapState extends State<UserWrap> {
                               width: 60,
                               height: 60),
                         ),
-                        Expanded(
-                          child: Container(
-                            margin: const EdgeInsets.only(left: 8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '点击登录',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: context.t18.fw600.color_white(context),
+                        Container(
+                          margin: const EdgeInsets.only(top: 3),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: context.wbSize.s8,
+                              ),
+                              Text(
+                                '未登录',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.t18.fw600.color_white(context),
+                              ),
+                              SizedBox(
+                                width: context.wbSize.s15,
+                              ),
+                              Container(
+                                width: 80,
+                                height: 28,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    border: Border.all(width: 1, color: context.color_white),
+                                    borderRadius: BorderRadius.circular(14)),
+                                child: Text(
+                                  '立即登录',
+                                  style: context.t12.color_white(context),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -448,11 +465,13 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText: _getWatting()['num'].toString(),
-                      unitText: _getWatting()['unit'].toString(),
-                      contansText: '可提现金额',
-                    ),
+                    Obx((){
+                      return IncomeItem(
+                        contentText: _getWatting()['num'].toString(),
+                        unitText: _getWatting()['unit'].toString(),
+                        contansText: '可提现金额1',
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -460,11 +479,13 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText: _getPending()['num'].toString(),
-                      unitText: _getPending()['unit'].toString(),
-                      contansText: '未审核/未到账',
-                    ),
+                    Obx((){
+                      return IncomeItem(
+                        contentText: _getPending()['num'].toString(),
+                        unitText: _getPending()['unit'].toString(),
+                        contansText: '未审核/未到账',
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -472,12 +493,14 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText:
-                          "${_userController.settlementEntity.bankCards ?? 0}",
-                      unitText: '',
-                      contansText: '银行卡',
-                    ),
+                    Obx((){
+                      String text = "${_userController.settlementEntity.bankCards ?? 0}";
+                      return IncomeItem(
+                        contentText: text,
+                        unitText: '',
+                        contansText: '银行卡',
+                      );
+                    }),
                   ],
                 ),
               ),
