@@ -4,6 +4,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
 
@@ -402,7 +404,21 @@ class PayController extends GetxController with PayService {
         }
       });
     } else if (internalType == BuyType.checkIn) {
+      final temp = model as CheckInRequest;
+      temp.frpCode = selectPay;
+      checkInPay(model: temp).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.checkInClerk365) {
+      final temp = model as CheckInClerk365Request;
+      temp.frpCode = selectPay;
+      checkInClerk365Pay(model: temp).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.renew) {
     } else if (internalType == BuyType.upgrade) {
     } else if (internalType == BuyType.service) {

@@ -106,6 +106,12 @@ class CheckInRequest with JsonConvert<CheckInRequest> {
   /// 邀请码
   String? promoterCode;
 
+  ///联系人
+  String? incharge;
+
+  ///联系人号码
+  String? inchargePhone;
+
   /// 申请文档
   String? docs;
 
@@ -129,6 +135,9 @@ class CheckInRequest with JsonConvert<CheckInRequest> {
 
   /// 增值服务列表[{"code":"merchant.public.flow","ticketCode":""}]
   String? services;
+
+  ///是否需要营业执照
+  int? nature;
 
   /// 构造函数
   CheckInRequest({
@@ -163,11 +172,12 @@ class CheckInRequest with JsonConvert<CheckInRequest> {
     this.clerkPosition,
     this.bankCard,
     this.services,
+    this.nature,
+    this.incharge,
+    this.inchargePhone,
   })  : assert(stepType != null && stepType.isNotEmpty),
         assert(merchantType != null && merchantType.isNotEmpty),
         assert(checkInType != null && checkInType.isNotEmpty),
-        assert(openId != null && openId.isNotEmpty),
-        assert(appId != null && appId.isNotEmpty),
         assert(lng != null),
         assert(lat != null),
         assert(name != null && name.isNotEmpty),
