@@ -76,6 +76,9 @@ class DSLoader extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
+    this.backgroundColor,
+    this.textStyle,
+    this.reloadTextStyle,
     required this.builder,
     // this.eventBuilder,
   })  :
@@ -118,6 +121,9 @@ class DSLoader extends StatefulWidget {
     this.offlineWidget,
     this.errorWidget,
     this.emptyWidget,
+    this.backgroundColor,
+    this.textStyle,
+    this.reloadTextStyle,
     required this.builder,
     // this.eventBuilder,
 
@@ -167,6 +173,15 @@ class DSLoader extends StatefulWidget {
 
   /// 空组件
   final Widget? emptyWidget;
+
+  /// 背景颜色
+  final Color? backgroundColor;
+
+  /// 文字样式
+  final TextStyle? textStyle;
+
+  /// 重新加载文字样式
+  final TextStyle? reloadTextStyle;
 
   /// 成功构建器，即[DSLoaderEvent.done]时构建
   final WidgetBuilder? builder;
