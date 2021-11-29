@@ -12,7 +12,7 @@ import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: UserPageKeys.complaint)
+@GetXRouteGetPage(name: UserPageKeys.promoter)
 
 ///
 class BecomePromoter extends StatelessWidget {

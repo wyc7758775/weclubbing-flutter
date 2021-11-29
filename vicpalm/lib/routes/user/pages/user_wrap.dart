@@ -62,7 +62,7 @@ class _UserWrapState extends State<UserWrap> {
             toolbarActiveTextColor: DSColors.black3,
             title: Obx(() => Text(
                   _userController.merchantInfo.name ?? "",
-                  style: const TextStyle(fontSize: 18),
+                  // style: const TextStyle(fontSize: 18),
                 )),
             actionsBuilder: (
               BuildContext context,
@@ -72,7 +72,7 @@ class _UserWrapState extends State<UserWrap> {
               bool overlapsContent,
               double ratio,
             ) {
-              return [_buildAction(shrinkOffset)];
+              return [_buildAction(ratio)];
             },
             background: Stack(
               children: [
@@ -170,9 +170,9 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 悬浮的目录
-  Widget _buildAction(double shrinkOffset) {
-    return DSTouchable(
-        onPress: () {
+  Widget _buildAction(double ratio) {
+    return GestureDetector(
+        onTap: () {
           _userGripController.handlePress('设置');
         },
         child: Container(
@@ -182,8 +182,9 @@ class _UserWrapState extends State<UserWrap> {
           child: Text(
             '设置',
             style: TextStyle(
-                color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent,
-                fontSize: 14),
+              color: Color.lerp(Colors.transparent, DSColors.black3, ratio),
+              fontSize: 14,
+            ),
           ),
         ));
   }
@@ -192,11 +193,13 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildTopBackgroundImage(BuildContext context) {
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
-          height: Get.find<UserController>().isMerchantMode ? 190 : 270,
-          child: DSImage.asset(
-            'assets/images/user/topbg.png',
-            height: Get.find<UserController>().isMerchantMode ? 190 : 270,
-            fit: BoxFit.cover,
+          height: Get.find<UserController>().isMerchantMode ? 190 : 290,
+      child: DSImage.asset(
+            Get.find<UserController>().isMerchantMode
+                ? 'assets/images/user/user_tab_page/top_bg_b.png'
+                : 'assets/images/user/user_tab_page/top_bg_c.png',
+            height: Get.find<UserController>().isMerchantMode ? 190 : 290,
+            fit: BoxFit.fitWidth,
           ),
         ));
   }
@@ -261,7 +264,8 @@ class _UserWrapState extends State<UserWrap> {
                                 height: 28,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
-                                    border: Border.all(width: 1, color: context.color_white),
+                                    border: Border.all(
+                                        width: 1, color: context.color_white),
                                     borderRadius: BorderRadius.circular(14)),
                                 child: Text(
                                   '立即登录',
@@ -465,7 +469,7 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    Obx((){
+                    Obx(() {
                       return IncomeItem(
                         contentText: _getWatting()['num'].toString(),
                         unitText: _getWatting()['unit'].toString(),
@@ -479,7 +483,7 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    Obx((){
+                    Obx(() {
                       return IncomeItem(
                         contentText: _getPending()['num'].toString(),
                         unitText: _getPending()['unit'].toString(),
@@ -493,8 +497,9 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    Obx((){
-                      String text = "${_userController.settlementEntity.bankCards ?? 0}";
+                    Obx(() {
+                      String text =
+                          "${_userController.settlementEntity.bankCards ?? 0}";
                       return IncomeItem(
                         contentText: text,
                         unitText: '',

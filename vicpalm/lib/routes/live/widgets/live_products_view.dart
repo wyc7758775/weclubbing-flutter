@@ -26,7 +26,7 @@ class LiveProductsView extends StatelessWidget {
   ///  列表控制器
   final listController = DSListController<InreWardResponseList>();
 
-  ///
+  ///  购物车控制器
   final shoppingCartController = Get.find<ShoppingCartController>();
 
   @override
@@ -331,46 +331,52 @@ class LiveProductsView extends StatelessWidget {
       decoration: BoxDecoration(
           border:
               Border(bottom: BorderSide(width: 1, color: DSColors.black12))),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: DSImage.network(
-              Commons.getGoodsImg(item.fileJson)[0] as String,
+      child: DSTouchable(
+        onPress: () {
+          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+              parameters: {"code": item.code ?? ""});
+        },
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: DSImage.network(
+                Commons.getGoodsImg(item.fileJson)[0] as String,
+                height: 80,
+                width: 80,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+                child: SizedBox(
               height: 80,
-              width: 80,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-              child: SizedBox(
-            height: 80,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.title ?? "",
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.t14,
-                ),
-                Row(
-                  children: [
-                    Text(
-                      "¥ ${item.minPriceYuan}",
-                      style: context.t14.color_red(context),
-                    ),
-                    Expanded(child: Container()),
-                    const Icon(Icons.share),
-                    const SizedBox(width: 12),
-                    const Icon(Icons.shopping_cart_outlined),
-                  ],
-                )
-              ],
-            ),
-          )),
-        ],
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title ?? "",
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.t14,
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        "¥ ${item.minPriceYuan}",
+                        style: context.t14.color_red(context),
+                      ),
+                      Expanded(child: Container()),
+                      const Icon(Icons.share),
+                      const SizedBox(width: 12),
+                      const Icon(Icons.shopping_cart_outlined),
+                    ],
+                  )
+                ],
+              ),
+            )),
+          ],
+        ),
       ),
       // child: ,
     );

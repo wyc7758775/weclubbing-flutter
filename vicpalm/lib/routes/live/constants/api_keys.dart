@@ -68,4 +68,7 @@ class LiveApiKeys {
 
   /// 停止录制任务
   static const String stopRecordingTask = "/im/recording/task/stop";
+
+  ///  红包列表
+  static const String giftList = "/remote/gift/giftList";
 }

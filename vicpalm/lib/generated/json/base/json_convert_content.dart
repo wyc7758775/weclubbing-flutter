@@ -11,6 +11,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/profit/user_pay_all_su
 import 'package:com_weclubbing_vicpalm/generated/json/user_pay_all_sum_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/city_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/gift_info_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_prepares_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/recommend_list.dart';
@@ -471,6 +473,8 @@ class JsonConvert<T> {
 				return userPayAllSumFromJson(data as UserPayAllSum, json) as T;
 			case City:
 				return cityFromJson(data as City, json) as T;
+			case GiftInfo:
+				return giftInfoFromJson(data as GiftInfo, json) as T;
 			case LivePushPreparesEntity:
 				return livePushPreparesEntityFromJson(data as LivePushPreparesEntity, json) as T;
 			case LivePushPreparesList:
@@ -1678,6 +1682,8 @@ class JsonConvert<T> {
 				return userPayAllSumToJson(data as UserPayAllSum);
 			case City:
 				return cityToJson(data as City);
+			case GiftInfo:
+				return giftInfoToJson(data as GiftInfo);
 			case LivePushPreparesEntity:
 				return livePushPreparesEntityToJson(data as LivePushPreparesEntity);
 			case LivePushPreparesList:
@@ -2893,6 +2899,9 @@ class JsonConvert<T> {
 		}
 		if(type == (City).toString()){
 			return City().fromJson(json);
+		}
+		if(type == (GiftInfo).toString()){
+			return GiftInfo().fromJson(json);
 		}
 		if(type == (LivePushPreparesEntity).toString()){
 			return LivePushPreparesEntity().fromJson(json);
@@ -4702,6 +4711,9 @@ class JsonConvert<T> {
 		}
 		if(<City>[] is M){
 			return data.map<City>((e) => City().fromJson(e)).toList() as M;
+		}
+		if(<GiftInfo>[] is M){
+			return data.map<GiftInfo>((e) => GiftInfo().fromJson(e)).toList() as M;
 		}
 		if(<LivePushPreparesEntity>[] is M){
 			return data.map<LivePushPreparesEntity>((e) => LivePushPreparesEntity().fromJson(e)).toList() as M;
