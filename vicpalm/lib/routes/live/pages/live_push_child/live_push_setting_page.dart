@@ -196,11 +196,9 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                               const SizedBox(width: 16),
                               Expanded(
                                 child: TextField(
-                                  controller:
-                                      _livePushController.passwordController,
-                                  autofocus: true,
-                                  autocorrect: false,
-                                  enableSuggestions: false,
+                                  controller: TextEditingController(
+                                      text:
+                                          _livePushController.privatePassword),
                                   scrollPadding: EdgeInsets.zero,
                                   keyboardType: TextInputType.number,
                                   style: CustomTheme.title3
@@ -226,7 +224,7 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                                       null,
                                   maxLength: 6,
                                   onChanged: (val) {
-                                    print(val);
+                                    _livePushController.privatePassword = val;
                                   },
                                 ),
                               ),
@@ -267,7 +265,9 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                                   ),
                                 ),
                                 child: DSTouchable(
-                                  onPress: () {},
+                                  onPress: () {
+                                    _livePushController.openPrivate = true;
+                                  },
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [

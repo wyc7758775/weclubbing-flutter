@@ -56,4 +56,7 @@ class LiveApiKeys {
   ///  获取直播间账户信息列表
   static const String getLiveUserSettlements =
       "/remote/fastSettlement/userSettlements";
+
+  ///  设置房间私有（公有）属性
+  static const String setChatroomPrivate = "/im/chatroom/setChatroomPrivate";
 }

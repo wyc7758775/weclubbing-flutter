@@ -110,9 +110,6 @@ class LivePushController extends GetxController
     /// 是否是私密直播间
     if (_liveStartController.chatroomData.isPrivate == 1) {
       _privatePassword(_liveStartController.chatroomData.password);
-      passwordController.text =
-          _liveStartController.chatroomData.password.toString();
-      print(_liveStartController.chatroomData.password.toString());
       _openPrivate(true);
     }
   }
@@ -180,6 +177,26 @@ class LivePushController extends GetxController
   bool get openPrivate => _openPrivate.value;
   set openPrivate(bool value) {
     _openPrivate(value);
+    if (value) {
+      if (privatePassword != '') {
+        bool setPrivate = postSetChatroomPrivate(
+            0, _liveStartController.chatroomData.id.toString(),
+            password: privatePassword) as bool;
+        if (setPrivate) {
+          DSToast.show(text: '设置成功');
+        } else {
+          DSToast.show(text: '设置失败');
+        }
+      }
+    } else {
+      bool setPrivate = postSetChatroomPrivate(
+          0, _liveStartController.chatroomData.id.toString()) as bool;
+      if (setPrivate) {
+        DSToast.show(text: '关闭成功');
+      } else {
+        DSToast.show(text: '关闭失败');
+      }
+    }
   }
 
   /// 选中订单音效
@@ -195,8 +212,6 @@ class LivePushController extends GetxController
   set selectedRedSound(bool value) {
     _selectedRedSound(value);
   }
-
-  final TextEditingController passwordController = TextEditingController();
 
   /// 私密直播间密码
   final _privatePassword = ''.obs;
