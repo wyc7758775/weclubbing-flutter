@@ -93,7 +93,6 @@ class Util {
   static String getEndTimeText(int endTime,
       {int? nowTime, DateUnitType? hasUnitType = DateUnitType.day}) {
     nowTime ??= DateTime.now().millisecondsSinceEpoch;
-    // ignore: parameter_assignments
     endTime = endTime.toString().length < 13
         ? int.parse('${endTime.toString()}000')
         : endTime;
@@ -122,7 +121,7 @@ class Util {
       DateUnitType.day: '$days:$hours:$minutes:$seconds',
       DateUnitType.hours: '$hours:$minutes:$seconds',
       DateUnitType.minutes: '$minutes:$seconds',
-      DateUnitType.seconds: '$seconds',
+      DateUnitType.seconds: seconds,
     };
     return tempData[hasUnitType].toString();
   }
@@ -220,5 +219,15 @@ class Util {
         f.endsWith(".m4v") ||
         f.endsWith(".flv") ||
         f.endsWith(".mp3");
+  }
+
+  /// 获取视频的封面
+  static String getVideoShotImg(String uri, int? frame) {
+    if (uri == '') {
+      return '';
+    }
+    frame ??= 1;
+    final int videoImageFrame = frame * 1000;
+    return '$uri?x-oss-process=video/snapshot,t_$videoImageFrame,f_jpg,ar_auto';
   }
 }
