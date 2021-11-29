@@ -9,7 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_ent
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
-/// 数据层服务
+/// 直播数据层服务
 mixin LivePushService {
   /// 主播端预播管理
   ///
