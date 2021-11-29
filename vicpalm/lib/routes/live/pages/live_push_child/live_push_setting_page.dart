@@ -28,10 +28,17 @@ class LivePushSettingManagePage extends StatefulWidget {
       _LivePushSettingManagePageState();
 }
 
-class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
-    with WidgetsBindingObserver {
+class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
   /// 控制器
   final _livePushController = Get.find<LivePushController>();
+
+  late TextEditingController _textCtrl;
+
+  @override
+  void initState() {
+    _textCtrl =
+        TextEditingController(text: _livePushController.privatePassword);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -196,13 +203,13 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                               const SizedBox(width: 16),
                               Expanded(
                                 child: TextField(
-                                  controller:
-                                      _livePushController.passwordController,
-                                  autofocus: true,
+                                  controller: _textCtrl,
+                                  autofocus: false,
                                   autocorrect: false,
                                   enableSuggestions: false,
                                   scrollPadding: EdgeInsets.zero,
                                   keyboardType: TextInputType.number,
+                                  textInputAction: TextInputAction.done,
                                   style: CustomTheme.title3
                                       .copyWith(color: Colors.black),
                                   decoration: InputDecoration(
@@ -226,7 +233,7 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                                       null,
                                   maxLength: 6,
                                   onChanged: (val) {
-                                    print(val);
+                                    _livePushController.privatePassword = val;
                                   },
                                 ),
                               ),
@@ -267,7 +274,10 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage>
                                   ),
                                 ),
                                 child: DSTouchable(
-                                  onPress: () {},
+                                  onPress: () {
+                                    _livePushController.openPrivate = true;
+                                    FocusScope.of(context).unfocus();
+                                  },
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [

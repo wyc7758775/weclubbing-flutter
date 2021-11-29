@@ -52,6 +52,7 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
     super.build(context);
     final _safe = MediaQuery.of(context).padding.bottom;
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: DSNavBar(
         titleText: '消息',
         showLeading: false,

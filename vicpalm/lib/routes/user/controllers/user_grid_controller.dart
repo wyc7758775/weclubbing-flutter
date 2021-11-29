@@ -305,10 +305,10 @@ class UserGripController {
       }
       if (_userBaseController.userInfo.myMerchant!.template == true) {
         tempArray.add(getDSGridItem(
-          text: '运费模版',
+          text: '运费模板',
           image: 'assets/images/user/user_tab_page/icon_freight_template.png',
           onPressFunc: () {
-            _navRoutersPress('运费模版');
+            _navRoutersPress('运费模板');
           },
         ));
       }

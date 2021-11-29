@@ -225,6 +225,7 @@ class _DSSliverAppbarDelegate extends DSSliverPinnedPersistentHeaderDelegate {
           : null,
     );
     return Material(
+      color: Colors.transparent,
       child: ClipRect(
         child: Stack(
           children: <Widget>[

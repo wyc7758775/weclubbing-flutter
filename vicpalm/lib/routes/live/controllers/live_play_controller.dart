@@ -3,9 +3,12 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -13,7 +16,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class LivePlayController extends GetxController with CService {
+class LivePlayController extends GetxController with CService, LivePushService {
   /// 初始化
   LivePlayController();
 
@@ -103,6 +106,29 @@ class LivePlayController extends GetxController with CService {
     _selectType(value);
   }
 
+  ///  红包列表
+  final _gift = <GiftInfo>[].obs;
+
+  ///  红包列表
+  List<GiftInfo> get gift => _gift;
+
+  ///  红包列表
+  set gift(List<GiftInfo> value) {
+    _gift.clear();
+    _gift.addAll(value);
+  }
+
+  ///  红包下标
+  final _redBagIndex = 0.obs;
+
+  ///  红包下标
+  int get redBagIndex => _redBagIndex.value;
+
+  ///  红包下标
+  set redBagIndex(int value) {
+    _redBagIndex(value);
+  }
+
   ///  阿里播放器控制器
   final _aliPlayerController = AliPlayerController(url: '').obs;
 
@@ -128,7 +154,9 @@ class LivePlayController extends GetxController with CService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    gift = await getGiftList();
+  }
 
   ///  获取聊天室信息
   /// wzj 2021/11/15 16:38
@@ -278,6 +306,27 @@ class LivePlayController extends GetxController with CService {
           : merchantInfo.merchant?.code,
       typeCode: typeCode,
       pageIndex: pageIndex,
+    );
+  }
+
+  /// 资料库
+  /// wzj 2021/11/26 10:12
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<DSListRequestNetworkResult<LivePushGetFileListItem>> getFile(
+      {int? index}) async {
+    final _result = await getLivePushFileList(
+        userId: chatroomInfo.owner ?? "", index: index ?? 1);
+    return DSListRequestNetworkResult(
+      noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
+      data: _result.data ?? [],
     );
   }
 }

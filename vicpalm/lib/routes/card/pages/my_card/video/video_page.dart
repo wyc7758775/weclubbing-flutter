@@ -586,4 +586,10 @@ class _VideoPageState extends State<VideoPage> {
     _controller?.dispose();
     super.dispose();
   }
+
+  @override
+  void didUpdateWidget(VideoPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _controller?.setUrl(widget.item!.videoUrl!);
+  }
 }

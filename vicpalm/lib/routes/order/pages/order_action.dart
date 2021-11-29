@@ -95,8 +95,8 @@ class OrderAction extends StatelessWidget {
       OrderButtonInUser.delete: DSButton(
           onPress: () async {
             DSDialog.show(
-                titleText: '删除该订单',
-                messageText: '删除该订单后不会留存有记录',
+                titleText: '提示',
+                messageText: '是否删除该订单',
                 onConfirm: () async {
                   final loadingFn = DSToast.show(type: DSToastType.loading);
                   try {
@@ -131,8 +131,8 @@ class OrderAction extends StatelessWidget {
       OrderButtonInUser.cancel: DSButton(
           onPress: () {
             DSDialog.show(
-                titleText: '取消该订单',
-                messageText: '取消该订单后不会留存有记录',
+                titleText: '提示',
+                messageText: '是否取消该订单',
                 onConfirm: () async {
                   final loadingFn = DSToast.show(type: DSToastType.loading);
                   try {
@@ -378,6 +378,7 @@ class OrderAction extends StatelessWidget {
   }
 
   /// 截止时间
+  /// todo: 静默更新失效
   Widget _buildDeadline() {
     if (order.status != 1 || (routerKey == OrderActionRouteKeys.orderDetail)) {
       return const SizedBox();
@@ -391,11 +392,14 @@ class OrderAction extends StatelessWidget {
         ),
         DSCountdown(
           duration: Duration(milliseconds: order.endPayTime ?? 0),
-          onChange: (value) {},
           builder: (value) {
+            String time = Util.getEndTimeText(order.endPayTime ?? 0,
+                hasUnitType: DateUnitType.hours);
+            if (time == '已结束') {
+              listController.refresh();
+            }
             return Text(
-              Util.getEndTimeText(order.endPayTime ?? 0,
-                  hasUnitType: DateUnitType.hours),
+              time,
               style: TextStyle(color: DSColors.black6, fontSize: 14),
             );
           },

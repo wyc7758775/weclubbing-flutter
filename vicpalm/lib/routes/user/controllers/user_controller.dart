@@ -35,7 +35,6 @@ class UserController extends GetxController with UserService, UserTabService {
       if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
         _currentMercChantInfo(userInfo.merchants!.first);
       }
-      getCheckInSt();
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserMoney();
@@ -105,6 +104,27 @@ class UserController extends GetxController with UserService, UserTabService {
     UserCacheKeys.merchantInfoCacheKey.cacheKeyRemoveCache;
   }
 
+  /// 删除缓存用户信息统计
+  void deleteCachedUserStatistics() {
+    _userStatisticsEntity(UserStatisticsEntity());
+    UserCacheKeys.userStatisticsCacheKey.cacheKeyRemoveCache;
+  }
+
+  /// 删除缓存我的收益实体
+  void deleteCachedSettlement() {
+    _settlementEntity(SettlementEntity());
+    UserCacheKeys.userSettlementEntity.cacheKeyRemoveCache;
+  }
+
+  /// 删除缓存个人企业功能
+  void deleteUserMerchantFunctionEntity() {
+    _userMerchantFunctionEntity(UserMerchantFunctionEntity());
+  }
+  /// 删除缓存人员管理数据
+  void deleteUserManagementSasReponseEntity() {
+    _managementSasData(ManagementSasReponseEntity());
+  }
+
   /// 是否免支付
   final _payOff = false.obs;
 
@@ -140,7 +160,10 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 我的收益实体
-  final _settlementEntity = SettlementEntity().obs;
+  final _settlementEntity = (const ApiClientResult<SettlementEntity>()
+              .dataFromCache(cacheKey: UserCacheKeys.userSettlementEntity) ??
+          SettlementEntity())
+      .obs;
 
   /// 我的收益实体
   SettlementEntity get settlementEntity => _settlementEntity.value;
@@ -227,8 +250,11 @@ class UserController extends GetxController with UserService, UserTabService {
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserStatistics();
+      getUserMerchantFunction();
+      getUserMoney();
       getUserInfoByIdService(userId: userId!);
       getMerchantInfo();
+      getMainStoreRadarData();
     }
     return true;
   }
@@ -309,7 +335,6 @@ class UserController extends GetxController with UserService, UserTabService {
   /// 点击切换企业item
   void changeMerchant(UserInfoResponseDataMerchants? item) {
     _currentMercChantInfo(item);
-    getCheckInSt();
     getOverviewByMerchantCodeInUser();
     getManagementSasByMerchantCodeInUser();
     getUserMerchantFunction();
@@ -324,25 +349,6 @@ class UserController extends GetxController with UserService, UserTabService {
   ///
   set checkInETTime(String value) {
     _checkInETTime(value);
-  }
-
-  /// 过滤出入驻时间或者到期时间
-  void getCheckInSt() {
-    if (currentMerchantInfo.checkInET != null ||
-        currentMerchantInfo.checkInST != null) {
-      int? checkInET = currentMerchantInfo.checkInET;
-      int? checkInST = currentMerchantInfo.checkInST;
-
-      final String timerTypeText = checkInET != null ? '到期时间：' : '入驻时间：';
-
-      String finalText = '${timerTypeText}xxx年x月x日';
-      final int? noEmptyTime = checkInET ?? checkInST;
-      final DateTime timeText =
-          DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
-      finalText =
-          '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
-      _checkInETTime(finalText);
-    }
   }
 
   ///
@@ -414,7 +420,7 @@ class UserController extends GetxController with UserService, UserTabService {
   Future<void> getUserMoney() async {
     Future.delayed(Duration.zero, () {
       getSettlementSum().then((value) {
-        _settlementEntity(value);
+        settlementEntity = value;
       });
     });
   }
@@ -548,13 +554,22 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 登录时异步请求相关数据
-  Future<void> fetchWhenSignInSync() async {}
+  Future<void> fetchWhenSignInSync() async {
+    getUserMoney();
+    getUserStatistics();
+    getUserMerchantFunction();
+    getManagementSasByMerchantCodeInUser();
+  }
 
   /// 退出登录时清除相关数据
   Future<void> clearWhenSignOut() async {
     isMerchantMode = false;
     deleteCachedUserInfo();
     deleteCachedMerchantInfo();
+    deleteCachedUserStatistics();
+    deleteCachedSettlement();
+    deleteUserMerchantFunctionEntity();
+    deleteUserManagementSasReponseEntity();
     // _overviewData(OverviewUserResponseEntity());
     // _overviewData(OverviewUserResponseEntity());
   }
