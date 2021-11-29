@@ -2,11 +2,12 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_bg.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///资费选择
-class ServicesSelected extends StatelessWidget {
+class ServicesSelected extends StatefulWidget {
   ///
   const ServicesSelected({
     Key? key,
@@ -23,12 +24,24 @@ class ServicesSelected extends StatelessWidget {
 
   ///企业类型
   final String merchantType;
+  @override
+  _ServicesSelected createState() => _ServicesSelected();
+}
 
+class _ServicesSelected extends State<ServicesSelected> {
+  final services = <bool>[].obs;
   @override
   Widget build(BuildContext context) {
+    services.clear();
     final widgetArray = <Widget>[];
-    for (var i = 0; i < services.length; i++) {
-      final item = services[i];
+    for (var i = 0; i < widget.services.length; i++) {
+      final item = widget.services[i];
+      if (item.choose != null && item.choose == true) {
+        services.add(true);
+      } else {
+        services.add(false);
+      }
+
       final name = item.name ?? "";
       final fee = item.fee ?? "0";
       final text = item.name ?? "";
@@ -40,7 +53,7 @@ class ServicesSelected extends StatelessWidget {
         leftStyle: context.t11.light,
         check: check,
         checkCallback: (bool value) {
-          services[i].choose = value;
+          services[i] = value;
         },
       ));
     }
@@ -96,20 +109,29 @@ class ServicesSelected extends StatelessWidget {
   ///按钮图片
   Widget getButtonImage() {
     String type = "merchant";
-    if (merchantType != "") {
-      type = merchantType;
+    if (widget.merchantType != "") {
+      type = widget.merchantType;
     }
     return Container(
         padding: const EdgeInsets.only(bottom: 16, top: 16),
         child: Row(
           children: [
             if (type != "")
-              DSImage.network(
-                  "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
-                      type +
-                      "/confirm.png",
-                  width: 343,
-                  height: 44),
+              DSTouchable(
+                onPress: () {
+                  for (int i = 0; i < widget.services.length; i++) {
+                    widget.services[i].choose = services[i];
+                  }
+                  widget.callback(widget.services);
+                  Navigator.pop(context);
+                },
+                child: DSImage.network(
+                    "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                        type +
+                        "/confirm.png",
+                    width: 343,
+                    height: 44),
+              )
           ],
         ));
   }

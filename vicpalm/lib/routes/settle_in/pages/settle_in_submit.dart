@@ -9,6 +9,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_bindi
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/payment_channels.dart';
@@ -155,6 +157,53 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
         alignment: Alignment.center,
         child: Obx(() {
           final widgetArray = <Widget>[];
+
+          widgetArray.add(ImageRightLeftRow(
+            paddingLeft: 0,
+            paddingRight: 0,
+            leftStyle: context.t14.normal,
+            rightStyle: context.t12.light,
+            leftText: "入驻金额",
+            rightText: "优惠卷码",
+            arrowRight: true,
+            arrowPress: () {
+              Get.toNamed<dynamic>(
+                SettlePageKeys.inputMerchantCoupon,
+                parameters: {"ticketCode": _controller.ticketCode.value},
+                arguments: _controller.feedPayInfo.xList,
+              )!
+                  .then((dynamic value) {
+                //刷新费率
+                // if (value["ticketCode"] != null) {
+                //   _controller.ticketCode.value = value["ticketCode"] as String;
+                // }
+                //
+                // if (value["services"] != null) {
+                //   final services =
+                //       value["services"] as List<FeePayServicesEntity>;
+                // }
+                final services = value as List<FeePayServicesEntity>;
+                _controller.couponArray.clear();
+                for (int i = 0; i < services.length; i++) {
+                  final item = services[i];
+                  if (item.code != null) {
+                    final code = item.code as String;
+                    if (code.contains(".year") ||
+                        code.contains(".quarter") ||
+                        code.contains(".month")) {
+                      _controller.ticketCode.value = item.ticketCode ?? "";
+                    } else {
+                      _controller.couponArray.add(item);
+                    }
+                  }
+                }
+
+                _controller.getFeeInfo(_controller.promoterCode.value,
+                    _controller.ticketCode.value, _controller.couponArray);
+              });
+            },
+          ));
+
           final list = _controller.feedPayInfo.xList;
           int total = 0;
           if (list != null) {
@@ -303,8 +352,21 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
     final list = _controller.feedPayInfo.services;
     if (list != null) {
       final res = ServicesSelected(
-        callback: (dynamic value) {
-          if (value != null) {}
+        callback: (List<FeePayInfoServices>? value) {
+          final array = <FeePayServicesEntity>[];
+          if (value != null) {
+            for (var i = 0; i < value.length; i++) {
+              if (value[i].choose != null && value[i].choose == true) {
+                final entity = FeePayServicesEntity();
+                entity.ticketCode = value[i].ticketCode;
+                entity.code = value[i].code;
+                array.add(entity);
+              }
+            }
+            //刷新费率
+            _controller.getFeeInfo(_controller.promoterCode.value,
+                _controller.ticketCode.value, array);
+          }
         },
         services: list,
         merchantType: _controller.chooseItem.merchantType ?? "",
@@ -447,8 +509,25 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   leftStyle: context.t16.normal,
                   rightStyle: context.t12.light,
                   leftText: "行业分类",
-                  rightText: "选择行业分类",
+                  rightText: _controller.tagName.value,
                   arrowRight: true,
+                  arrowPress: () {
+                    Get.toNamed<dynamic>(
+                      GoodsManagePageKeys.businessIndustry,
+                    )!
+                        .then((dynamic value) {
+                      if (value != null &&
+                          value.code != null &&
+                          value.name != null) {
+                        String tagCode = value.code as String;
+
+                        ///重新赋值
+                        _controller.tagName.value = value.name as String;
+                        _controller.tagList.clear();
+                        _controller.tagList.add(tagCode);
+                      }
+                    });
+                  },
                 ),
               ],
             ),
