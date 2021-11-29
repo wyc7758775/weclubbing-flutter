@@ -8,7 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:flutter/foundation.dart';
@@ -36,7 +36,7 @@ enum LivePushBeautyLevelType {
 
 /// 控制器
 class LivePushController extends GetxController
-    with LiveService, WidgetsBindingObserver {
+    with LivePushService, WidgetsBindingObserver {
   /// 初始化
   LivePushController();
 
