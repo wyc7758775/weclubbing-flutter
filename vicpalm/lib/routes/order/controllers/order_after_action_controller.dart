@@ -176,8 +176,6 @@ class OrderAfterController extends GetxController with OrderMakeService {
   /// 提交售后
   void submitAfter() async {
     if (!checkEmpty()) return;
-    print('当前售后类型：${typeCode}');
-    return;
     try {
       await complainOrder(
           orderCode: orderCode,

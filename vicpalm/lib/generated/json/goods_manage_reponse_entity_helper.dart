@@ -199,7 +199,7 @@ goodsManageReponseListFromJson(GoodsManageReponseList data, Map<String, dynamic>
 		data.onshelf = json['onshelf'];
 	}
 	if (json['currentAuditEventSub'] != null) {
-		data.currentAuditEventSub = json['currentAuditEventSub'];
+		data.currentAuditEventSub = GoodsManageAuditEventSub().fromJson(json['currentAuditEventSub']);
 	}
 	if (json['createdUserId'] != null) {
 		data.createdUserId = json['createdUserId'] is String
@@ -259,6 +259,9 @@ goodsManageReponseListFromJson(GoodsManageReponseList data, Map<String, dynamic>
 	if (json['minPriceYuan'] != null) {
 		data.minPriceYuan = json['minPriceYuan'].toString();
 	}
+	if (json['memo'] != null) {
+		data.memo = json['memo'].toString();
+	}
 	if (json['isChoose'] != null) {
 		data.isChoose = json['isChoose'];
 	}
@@ -293,7 +296,7 @@ Map<String, dynamic> goodsManageReponseListToJson(GoodsManageReponseList entity)
 	data['product'] = entity.product?.toJson();
 	data['merchant'] = entity.merchant?.toJson();
 	data['onshelf'] = entity.onshelf;
-	data['currentAuditEventSub'] = entity.currentAuditEventSub;
+	data['currentAuditEventSub'] = entity.currentAuditEventSub?.toJson();
 	data['createdUserId'] = entity.createdUserId;
 	data['createdUserName'] = entity.createdUserName;
 	data['sort'] = entity.sort;
@@ -310,6 +313,7 @@ Map<String, dynamic> goodsManageReponseListToJson(GoodsManageReponseList entity)
 	data['typeCodeName'] = entity.typeCodeName;
 	data['maxPriceYuan'] = entity.maxPriceYuan;
 	data['minPriceYuan'] = entity.minPriceYuan;
+	data['memo'] = entity.memo;
 	data['isChoose'] = entity.isChoose;
 	return data;
 }
@@ -401,5 +405,32 @@ Map<String, dynamic> goodsManageReponseListMerchantToJson(GoodsManageReponseList
 	data['id'] = entity.id;
 	data['userId'] = entity.userId;
 	data['lat'] = entity.lat;
+	return data;
+}
+
+goodsManageAuditEventSubFromJson(GoodsManageAuditEventSub data, Map<String, dynamic> json) {
+	if (json['resultName'] != null) {
+		data.resultName = json['resultName'].toString();
+	}
+	if (json['reasonName'] != null) {
+		data.reasonName = json['reasonName'].toString();
+	}
+	if (json['suggestion'] != null) {
+		data.suggestion = json['suggestion'].toString();
+	}
+	if (json['status'] != null) {
+		data.status = json['status'] is String
+				? int.tryParse(json['status'])
+				: json['status'].toInt();
+	}
+	return data;
+}
+
+Map<String, dynamic> goodsManageAuditEventSubToJson(GoodsManageAuditEventSub entity) {
+	final Map<String, dynamic> data = new Map<String, dynamic>();
+	data['resultName'] = entity.resultName;
+	data['reasonName'] = entity.reasonName;
+	data['suggestion'] = entity.suggestion;
+	data['status'] = entity.status;
 	return data;
 }

@@ -938,6 +938,9 @@ class JsonConvert<T> {
       case AgentManageLogisticsTemple:
         return agentManageLogisticsTempleFromJson(
             data as AgentManageLogisticsTemple, json) as T;
+      case AgentManageAuditEventSub:
+        return agentManageAuditEventSubFromJson(
+            data as AgentManageAuditEventSub, json) as T;
       case DelegateResponse:
         return delegateResponseFromJson(data as DelegateResponse, json) as T;
       case DelegateResponseList:
@@ -976,6 +979,9 @@ class JsonConvert<T> {
       case GoodsManageReponseListMerchant:
         return goodsManageReponseListMerchantFromJson(
             data as GoodsManageReponseListMerchant, json) as T;
+      case GoodsManageAuditEventSub:
+        return goodsManageAuditEventSubFromJson(
+            data as GoodsManageAuditEventSub, json) as T;
       case ProductAgentTagListEntity:
         return productAgentTagListEntityFromJson(
             data as ProductAgentTagListEntity, json) as T;
@@ -1003,6 +1009,9 @@ class JsonConvert<T> {
       case ProductManageReponseListFileJsonObj:
         return productManageReponseListFileJsonObjFromJson(
             data as ProductManageReponseListFileJsonObj, json) as T;
+      case ProductManageAuditEventSub:
+        return productManageAuditEventSubFromJson(
+            data as ProductManageAuditEventSub, json) as T;
       case ProductTypeEntity:
         return productTypeEntityFromJson(data as ProductTypeEntity, json) as T;
       case ProductTypeTypeList:
@@ -2099,9 +2108,9 @@ class JsonConvert<T> {
       case GetUserTeamListResponseData:
         return getUserTeamListResponseDataFromJson(
             data as GetUserTeamListResponseData, json) as T;
-      case QualificationAndIdentityCertificationEntity:
-        return qualificationAndIdentityCertificationEntityFromJson(
-            data as QualificationAndIdentityCertificationEntity, json) as T;
+      case CertificationEntity:
+        return certificationEntityFromJson(data as CertificationEntity, json)
+            as T;
       case GetPersonalCertResponseData:
         return getPersonalCertResponseDataFromJson(
             data as GetPersonalCertResponseData, json) as T;
@@ -2625,6 +2634,8 @@ class JsonConvert<T> {
       case AgentManageLogisticsTemple:
         return agentManageLogisticsTempleToJson(
             data as AgentManageLogisticsTemple);
+      case AgentManageAuditEventSub:
+        return agentManageAuditEventSubToJson(data as AgentManageAuditEventSub);
       case DelegateResponse:
         return delegateResponseToJson(data as DelegateResponse);
       case DelegateResponseList:
@@ -2660,6 +2671,8 @@ class JsonConvert<T> {
       case GoodsManageReponseListMerchant:
         return goodsManageReponseListMerchantToJson(
             data as GoodsManageReponseListMerchant);
+      case GoodsManageAuditEventSub:
+        return goodsManageAuditEventSubToJson(data as GoodsManageAuditEventSub);
       case ProductAgentTagListEntity:
         return productAgentTagListEntityToJson(
             data as ProductAgentTagListEntity);
@@ -2686,6 +2699,9 @@ class JsonConvert<T> {
       case ProductManageReponseListFileJsonObj:
         return productManageReponseListFileJsonObjToJson(
             data as ProductManageReponseListFileJsonObj);
+      case ProductManageAuditEventSub:
+        return productManageAuditEventSubToJson(
+            data as ProductManageAuditEventSub);
       case ProductTypeEntity:
         return productTypeEntityToJson(data as ProductTypeEntity);
       case ProductTypeTypeList:
@@ -3655,9 +3671,8 @@ class JsonConvert<T> {
       case GetUserTeamListResponseData:
         return getUserTeamListResponseDataToJson(
             data as GetUserTeamListResponseData);
-      case QualificationAndIdentityCertificationEntity:
-        return qualificationAndIdentityCertificationEntityToJson(
-            data as QualificationAndIdentityCertificationEntity);
+      case CertificationEntity:
+        return certificationEntityToJson(data as CertificationEntity);
       case GetPersonalCertResponseData:
         return getPersonalCertResponseDataToJson(
             data as GetPersonalCertResponseData);
@@ -4266,6 +4281,9 @@ class JsonConvert<T> {
     if (type == (AgentManageLogisticsTemple).toString()) {
       return AgentManageLogisticsTemple().fromJson(json);
     }
+    if (type == (AgentManageAuditEventSub).toString()) {
+      return AgentManageAuditEventSub().fromJson(json);
+    }
     if (type == (DelegateResponse).toString()) {
       return DelegateResponse().fromJson(json);
     }
@@ -4305,6 +4323,9 @@ class JsonConvert<T> {
     if (type == (GoodsManageReponseListMerchant).toString()) {
       return GoodsManageReponseListMerchant().fromJson(json);
     }
+    if (type == (GoodsManageAuditEventSub).toString()) {
+      return GoodsManageAuditEventSub().fromJson(json);
+    }
     if (type == (ProductAgentTagListEntity).toString()) {
       return ProductAgentTagListEntity().fromJson(json);
     }
@@ -4331,6 +4352,9 @@ class JsonConvert<T> {
     }
     if (type == (ProductManageReponseListFileJsonObj).toString()) {
       return ProductManageReponseListFileJsonObj().fromJson(json);
+    }
+    if (type == (ProductManageAuditEventSub).toString()) {
+      return ProductManageAuditEventSub().fromJson(json);
     }
     if (type == (ProductTypeEntity).toString()) {
       return ProductTypeEntity().fromJson(json);
@@ -5540,8 +5564,8 @@ class JsonConvert<T> {
     if (type == (GetUserTeamListResponseData).toString()) {
       return GetUserTeamListResponseData().fromJson(json);
     }
-    if (type == (QualificationAndIdentityCertificationEntity).toString()) {
-      return QualificationAndIdentityCertificationEntity().fromJson(json);
+    if (type == (CertificationEntity).toString()) {
+      return CertificationEntity().fromJson(json);
     }
     if (type == (GetPersonalCertResponseData).toString()) {
       return GetPersonalCertResponseData().fromJson(json);
@@ -6602,6 +6626,12 @@ class JsonConvert<T> {
               (e) => AgentManageLogisticsTemple().fromJson(e))
           .toList() as M;
     }
+    if (<AgentManageAuditEventSub>[] is M) {
+      return data
+          .map<AgentManageAuditEventSub>(
+              (e) => AgentManageAuditEventSub().fromJson(e))
+          .toList() as M;
+    }
     if (<DelegateResponse>[] is M) {
       return data
           .map<DelegateResponse>((e) => DelegateResponse().fromJson(e))
@@ -6678,6 +6708,12 @@ class JsonConvert<T> {
               (e) => GoodsManageReponseListMerchant().fromJson(e))
           .toList() as M;
     }
+    if (<GoodsManageAuditEventSub>[] is M) {
+      return data
+          .map<GoodsManageAuditEventSub>(
+              (e) => GoodsManageAuditEventSub().fromJson(e))
+          .toList() as M;
+    }
     if (<ProductAgentTagListEntity>[] is M) {
       return data
           .map<ProductAgentTagListEntity>(
@@ -6730,6 +6766,12 @@ class JsonConvert<T> {
       return data
           .map<ProductManageReponseListFileJsonObj>(
               (e) => ProductManageReponseListFileJsonObj().fromJson(e))
+          .toList() as M;
+    }
+    if (<ProductManageAuditEventSub>[] is M) {
+      return data
+          .map<ProductManageAuditEventSub>(
+              (e) => ProductManageAuditEventSub().fromJson(e))
           .toList() as M;
     }
     if (<ProductTypeEntity>[] is M) {
@@ -8911,10 +8953,9 @@ class JsonConvert<T> {
               (e) => GetUserTeamListResponseData().fromJson(e))
           .toList() as M;
     }
-    if (<QualificationAndIdentityCertificationEntity>[] is M) {
+    if (<CertificationEntity>[] is M) {
       return data
-          .map<QualificationAndIdentityCertificationEntity>(
-              (e) => QualificationAndIdentityCertificationEntity().fromJson(e))
+          .map<CertificationEntity>((e) => CertificationEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetPersonalCertResponseData>[] is M) {

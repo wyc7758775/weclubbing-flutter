@@ -133,7 +133,7 @@ class _RealEstateHomeState extends State<RealEstateHome> {
     });
 
     /// 旗下精英数
-    controller.getMerchantElitesCount().then((value) {
+    controller.getMerchantElitesCount(merchantCode: merchantCode).then((value) {
       countParent(value);
     });
 

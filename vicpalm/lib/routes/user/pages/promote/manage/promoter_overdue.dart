@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/promoter_overdue_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_overdue_controller.dart';
@@ -47,7 +48,10 @@ class _PromoterOverduePageState extends State<PromoterOverduePage> {
               checkInST: item.checkInST,
               checkInET: item.checkInET,
               onPress: () {
-                print('print 09:30: ${item}');
+                Get.toNamed<dynamic>(
+                  CompanyPageKeys.companyDetailsPage,
+                  arguments: item.code,
+                );
               },
             );
           },

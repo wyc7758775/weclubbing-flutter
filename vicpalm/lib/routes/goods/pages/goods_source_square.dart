@@ -442,31 +442,6 @@ class GoodsSourceItem extends StatelessWidget {
                 ),
                 Container(
                   margin: const EdgeInsets.only(top: 4, bottom: 9),
-                  child: Row(
-                    children: [
-                      // DSTagTheme(
-                      //     data: DSTagThemeData(
-                      //       borderRadius: 3,
-                      //       padding: const EdgeInsets.symmetric(
-                      //           horizontal: 4, vertical: 1),
-                      //       color: DSColors.color_F8,
-                      //       titleStyle: TextStyle(
-                      //           fontSize: 10, color: DSColors.color_FF6300),
-                      //     ),
-                      //     child: DSTag(
-                      //       title: "物流商品",
-                      //     )),
-                      TagTypeGoods(
-                        typeCode: goods.typeCode,
-                      ),
-                      const SizedBox(
-                        width: 3,
-                      ),
-                      TagTypeGoods(
-                        typeCode: goods.typeCode,
-                      ),
-                    ],
-                  ),
                 ),
                 Row(
                   children: [

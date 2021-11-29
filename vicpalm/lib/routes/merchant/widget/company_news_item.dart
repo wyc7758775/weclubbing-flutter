@@ -137,7 +137,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
       _time = "前天${_timeService.format(format: "HH:mm")}";
     } else if (difference.inDays > 2) {
       if (_timeNow.year != _timeService.year) {
-        _time = _timeService.format(format: "YYYY年MM月dd日HH:mm");
+        _time = _timeService.format(format: "yyyy年MM月dd日HH:mm");
       } else {
         _time = _timeService.format(format: "MM月dd日HH:mm");
       }
@@ -330,7 +330,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             });
             fileUrls.add((map["value"] as Map)["image"].toString());
           } else if (map["type"] == "text") {
-            introduce = map["value"].toString();
+            introduce = (map["value"] ?? "").toString();
           }
         }
       }
@@ -529,10 +529,13 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          title,
-                          style:
-                              TextStyle(fontSize: 14, color: DSColors.black3),
+                        Expanded(
+                          child: Text(
+                            title,
+                            style:
+                                TextStyle(fontSize: 14, color: DSColors.black3),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ],
                     ),
@@ -1482,6 +1485,7 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
       },
       child: Container(
         padding: const EdgeInsets.only(right: 12),
+        margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(12)),
           color: DSColors.white,
@@ -1493,16 +1497,6 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                 Container(
                   width: 65,
                   height: 65,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.only(
-                          topRight: Radius.circular(33.5),
-                          bottomRight: Radius.circular(33.5)),
-                      gradient: LinearGradient(
-                          begin: Alignment.bottomLeft,
-                          end: Alignment.topRight,
-                          stops: const [0.0, 1.0], //[渐变起始点, 渐变结束点]
-                          //渐变颜色[始点颜色, 结束颜色]
-                          colors: [DSColors.primaryColor, DSColors.blue])),
                 ),
                 SizedBox(
                   width: 65,
@@ -1510,7 +1504,7 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                   child: Center(
                     child: ClipRRect(
                       borderRadius: const BorderRadius.all(
-                        Radius.circular(3),
+                        Radius.circular(8),
                       ),
                       child: Image.network(
                         image,
@@ -1550,7 +1544,7 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                             color: DSColors.color_F75171),
                         child: DSText(
                           data: isLive ? "直播中" : "已结束",
-                          style: TextStyle(fontSize: 14, color: DSColors.white),
+                          style: TextStyle(fontSize: 12, color: DSColors.white),
                         ),
                       ),
                     ],

@@ -16,7 +16,7 @@ class ServicesSelected extends StatelessWidget {
   }) : super(key: key);
 
   ///服务
-  final List<FeePayInfoList> services;
+  final List<FeePayInfoServices> services;
 
   ///回调函数
   final Function callback;
@@ -31,7 +31,7 @@ class ServicesSelected extends StatelessWidget {
       final item = services[i];
       final name = item.name ?? "";
       final fee = item.fee ?? "0";
-      final text = item.text ?? "";
+      final text = item.name ?? "";
       final check = item.choose ?? false;
       widgetArray.add(CheckRightLeftBg(
         rightText: name,
@@ -39,6 +39,9 @@ class ServicesSelected extends StatelessWidget {
         leftText: Util.getPriceInFen2yuan(fee) + text,
         leftStyle: context.t11.light,
         check: check,
+        checkCallback: (bool value) {
+          services[i].choose = value;
+        },
       ));
     }
 

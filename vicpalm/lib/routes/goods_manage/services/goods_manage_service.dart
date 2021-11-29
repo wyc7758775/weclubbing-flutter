@@ -16,24 +16,32 @@ mixin GoodsManageService {
   final _goodsManageRepository = GoodsManageRepository();
 
   /// 获取自卖商品列表的数据
-  Future<GoodsManageReponseData?> getStorePageByFilter(
-      int pageIndex,
-      int pageLimit,
-      String statuses,
-      String storeCode,
-      String productStoreCode,
-      int draft) async {
+  Future<GoodsManageReponseData?> getStorePageByFilter({
+    required int pageIndex,
+    required int pageLimit,
+    required String statuses,
+    required int draft,
+    String? keyword,
+    String? storeCode,
+    String? productStoreCode,
+    String? categoryCode,
+  }) async {
     try {
-      final _result = await _goodsManageRepository.getStorePage(
-        pageIndex,
-        pageLimit,
-        statuses,
-        storeCode,
-        productStoreCode,
-        draft,
+      Map<String, dynamic> params = <String, dynamic>{};
+      params["pageIndex"] = pageIndex;
+      params["pageLimit"] = pageLimit;
+      params["statuses"] = statuses;
+      params["draft"] = draft;
+      if (storeCode != null) params["storeCode"] = storeCode;
+      if (productStoreCode != null) params["productStoreCode"] = productStoreCode;
+      if (keyword != null) params["keyword"] = keyword;
+      if (categoryCode != null) params["categoryCode"] = categoryCode;
+      final _result = await ApiClient().getResult<GoodsManageReponseData>(
+        path: GoodsManageApiKeys.getFastEventStorePage,
+        query: params,
       );
-      if (_result.isDataValid) {
-        return _result.data!;
+      if (_result.data != null) {
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -56,24 +64,29 @@ mixin GoodsManageService {
     String sortType = 'store',
     String sourceType = 'agent',
     String? productStoreCodeExc,
-
+    String? keyword,
     /// 商品种类
     String? categoryCode,
   }) async {
     try {
-      final _result = await _goodsManageRepository.getAgentOnSaleStorePage(
-          pageIndex,
-          pageLimit,
-          statuses,
-          storeCode,
-          draft,
-          userId,
-          sortType,
-          sourceType,
-          productStoreCodeExc,
-          categoryCode);
-      if (_result.isDataValid) {
-        return _result.data!;
+      Map<String, dynamic> params = <String, dynamic>{};
+      params["pageIndex"] = pageIndex;
+      params["pageLimit"] = pageLimit;
+      params["statuses"] = statuses;
+      params["draft"] = draft;
+      params["storeCode"] = storeCode;
+      params["sortType"] = sortType;
+      params["sourceType"] = sourceType;
+      if (productStoreCodeExc != null) params["productStoreCodeExc"] = productStoreCodeExc;
+      if (categoryCode != null) params["categoryCode"] = categoryCode;
+      if (userId != null) params["userId"] = userId;
+      if (keyword != null) params["keyword"] = keyword;
+      final _result = await ApiClient().getResult<GoodsManageReponseData>(
+        path: GoodsManageApiKeys.getFastEventStorePage,
+        query: params,
+      );
+      if (_result.data != null) {
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -85,27 +98,35 @@ mixin GoodsManageService {
     return null;
   }
 
-  /// 获取代理商品中待审核的上皮列表
-  Future<AgentManageReponseEntityEntity?> getAgentProductMyPageByFilter(
-    int pageIndex,
-    int pageLimit,
+  /// 获取代理商品中待审核的商品列表
+  Future<AgentManageReponseEntityEntity?> getAgentProductMyPageByFilter({
+    required int pageIndex,
+    required int pageLimit,
+    required String statuses,
+    required String productStatuses,
     String? tagCodes,
     String? agentCode,
-    String statuses,
-    String productStatuses,
-  ) async {
+    String? keyword,
+    int self = 0,
+  }) async {
     try {
-      final _result = await _goodsManageRepository.getAgentProductMyPage(
-        pageIndex,
-        pageLimit,
-        tagCodes,
-        agentCode,
-        0,
-        statuses,
-        productStatuses,
+      Map<String, dynamic> params = <String, dynamic>{};
+      params["pageIndex"] = pageIndex;
+      params["pageLimit"] = pageLimit;
+      params["statuses"] = statuses;
+      params["productStatuses"] = productStatuses;
+      params["self"] = self;
+      if (keyword != null) params["keyword"] = keyword;
+      if (tagCodes != null) params["tagCodes"] = tagCodes;
+      if (agentCode != null) params["agentCode"] = agentCode;
+
+      final _result =
+          await ApiClient().getResult<AgentManageReponseEntityEntity>(
+        path: GoodsManageApiKeys.getProductAgentMyPage,
+        query: params,
       );
-      if (_result.isDataValid) {
-        return _result.data!;
+      if (_result.data != null) {
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -118,24 +139,39 @@ mixin GoodsManageService {
   }
 
   /// 获取货源列表
-  Future<ProductManageReponseEntity?> getStoreProduct(int pageIndex,
-      int pageLimit, String statuses, String storeCode, int? draft,
-      {String? categoryCode}) async {
+  Future<ProductManageReponseEntity?> getStoreProduct({
+    required int pageIndex,
+    required int pageLimit,
+    required String statuses,
+    String? storeCode,
+    String? keyword,
+    int? draft,
+    String? categoryCode,
+    int? hidden,
+  }) async {
     try {
-      final _result = await _goodsManageRepository.getStoreProduct(
-          pageIndex,
-          pageLimit,
-          statuses,
-          storeCode,
-          json.encode(['agent']),
-          draft,
-          categoryCode);
-      if (_result.isDataValid) {
-        return _result.data!;
+      Map<String, dynamic> params = <String, dynamic>{};
+      params["pageIndex"] = pageIndex;
+      params["pageLimit"] = pageLimit;
+      params["statuses"] = statuses;
+      params["sourceTypes"] = json.encode(['agent']);
+      if (storeCode != null) params["storeCode"] = storeCode;
+      if (keyword != null) params["keyword"] = keyword;
+      if (draft != null) params["draft"] = draft;
+      if (categoryCode != null) params["categoryCode"] = categoryCode;
+      if (hidden != null) params["hidden"] = hidden;
+
+      final _result =
+      await ApiClient().getResult<ProductManageReponseEntity>(
+        path: GoodsManageApiKeys.getProductStorePage,
+        query: params,
+      );
+      if (_result.data != null) {
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
-        'getAgentProductMyPageByFilter',
+        'getStoreProduct',
         error: error,
         stackTrace: stackTrace,
       );
@@ -221,30 +257,30 @@ mixin GoodsManageService {
   /// * 参数
   ///
   /// * [storeCode] 类型: [String], 必填, 用户商家code，后期加上权限管理的话就是管理的商家code
-  /// * [countEvent] 类型: [int], 是否统计数量, 1：统计， 0：不统计
+  /// * [countProduct] 类型: [int], 是否统计数量, 1：统计， 0：不统计
   /// * [excludeEmpty] 类型: [int], 是否排除统计没有商品的分类, 1：排除， 0：不排除
   /// * [statuses] 类型: [String], 状态列表转json
-  /// * [sourceType] 类型: [String], 类型，self_sell：自卖商品，agent：代理商品
-  /// * [draft] 类型: [int], 草稿箱，1,0
+  /// * [showHidden] 类型: [int], 隐藏标识 1：私密， 0：公开
   Future<ProductTypeEntity?> getProductTypeListReq({
     required String statuses,
     required String storeCode,
-    int countEvent = 0,
-    int excludeEmpty = 0,
-    String sourceType = 'self_sell',
-    int draft = 0,
+    int countProduct = 0,
+    int excludeEmpty = 1,
+    int? showHidden,
   }) async {
     try {
+      Map<String, dynamic> params = <String, dynamic>{};
+      params["storeCode"] = storeCode;
+      params["countProduct"] = countProduct;
+      params["excludeEmpty"] = excludeEmpty;
+      params["statuses"] = statuses;
+      params["typeCodes"] = json.encode(['logistics', 'service', 'deposit', 'virtual']);
+      params["agency"] = 1;
+      if (showHidden != null) params["showHidden"] = showHidden;
+
       final _result = await ApiClient().getResult<ProductTypeEntity>(
         path: GoodsManageApiKeys.getProductTypes,
-        query: <String, dynamic>{
-          "storeCode": storeCode,
-          "countEvent": countEvent,
-          "excludeEmpty": excludeEmpty,
-          "statuses": statuses,
-          "sourceType": sourceType,
-          "draft": draft,
-        },
+        query: params,
       );
       if (_result.data != null) {
         return _result.data;

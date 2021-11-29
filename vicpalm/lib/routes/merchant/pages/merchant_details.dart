@@ -24,6 +24,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_n
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_sign_in_live.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_source.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
@@ -265,7 +266,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     });
 
     /// 旗下精英数
-    controller.getMerchantElitesCount().then((value) {
+    controller.getMerchantElitesCount(merchantCode: merchantCode).then((value) {
       countParent(value);
     });
 
@@ -352,7 +353,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                         countParent: countParent.value),
                   ),
                   SliverToBoxAdapter(
-                    child: getSourceList(),
+                    child: MerchantSource(
+                      merchantInfo: merchantInfo.value,
+                    ),
                   ),
                   SliverToBoxAdapter(
                     child: MerchantProjectList(
@@ -495,27 +498,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     );
   }
 
-  /// 货源列表
-  Widget getSourceList() {
-    return DSTouchable(
-      onPress: () {},
-      child: Container(
-        margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
-        child: Row(
-          children: [
-            Expanded(
-              child: AspectRatio(
-                aspectRatio: 351 / 80,
-                child: Image.asset(
-                    "assets/images/merchant/icon_merchant_source.png"),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget getMerchant() {
     return Scaffold(
       backgroundColor: DSColors.color_F8,
@@ -540,6 +522,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               child: MerchantElite(
                   merchantInfo: merchantInfo.value,
                   countParent: countParent.value),
+            ),
+            SliverToBoxAdapter(
+              child: MerchantSource(
+                merchantInfo: merchantInfo.value,
+              ),
             ),
             SliverToBoxAdapter(
                 child: MerchantPartner(
@@ -774,6 +761,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(8)),
           color: DSColors.white),
+      child: Column(
+        children: [
+          // MapWidget(),
+        ],
+      ),
     );
   }
 

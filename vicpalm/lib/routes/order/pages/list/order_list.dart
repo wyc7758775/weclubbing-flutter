@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/list/order_search.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_finish.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -23,8 +24,13 @@ import 'orer_list_tracking.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
-@GetXRouteGetPage(name: OrderPageKeys.orderList, binding: OrderListBinding)
+@GetXRouteGetPage(
+  name: OrderPageKeys.orderList,
+  binding: OrderListBinding,
+  middlewares: [MustSignIn],
+)
 
 /// 订单列表框架
 // &index: 默认tab索引值; &orderType: 当前要查看的列表-user 用户订单 business 商家订单

@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_and_identity_certification_entity.dart';
 
-qualificationAndIdentityCertificationEntityFromJson(QualificationAndIdentityCertificationEntity data, Map<String, dynamic> json) {
+certificationEntityFromJson(CertificationEntity data, Map<String, dynamic> json) {
 	if (json['idCardCertification'] != null) {
 		data.idCardCertification = GetPersonalCertResponseData().fromJson(json['idCardCertification']);
 	}
@@ -10,7 +10,7 @@ qualificationAndIdentityCertificationEntityFromJson(QualificationAndIdentityCert
 	return data;
 }
 
-Map<String, dynamic> qualificationAndIdentityCertificationEntityToJson(QualificationAndIdentityCertificationEntity entity) {
+Map<String, dynamic> certificationEntityToJson(CertificationEntity entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['idCardCertification'] = entity.idCardCertification?.toJson();
 	data['licenseCertification'] = entity.licenseCertification?.toJson();

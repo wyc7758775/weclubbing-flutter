@@ -1,9 +1,6 @@
-import 'dart:developer';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/bindings/address_book_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -12,12 +9,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/my_card_controlle
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/side_navigation_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
-
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -347,9 +340,13 @@ class _AddressBookPageState extends State<AddressBookPage>
                               itemBuilder: (BuildContext context, int index) {
                                 return DSTouchable(
                                   onPress: () {
-                                    _addressBookController.tabIndex = index;
-                                    _addressBookController.clerkBookController
-                                        .refresh();
+                                    if (!_addressBookController
+                                        .clerkBookController
+                                        .isLoadingNetworkData) {
+                                      _addressBookController.tabIndex = index;
+                                      _addressBookController.clerkBookController
+                                          .refresh();
+                                    }
                                   },
                                   child: Obx(() {
                                     return Container(

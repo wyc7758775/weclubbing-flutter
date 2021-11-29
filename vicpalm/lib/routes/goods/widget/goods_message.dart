@@ -10,12 +10,20 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:get/get.dart';
 
 /// 商品信息
-class GoodsMessage extends StatelessWidget {
+class GoodsMessage extends StatefulWidget {
   ///
-  GoodsMessage({Key? key, required this.goods}) : super(key: key);
+  const GoodsMessage({Key? key, required this.goods}) : super(key: key);
 
   ///
   final GetGoodsInfoResponseData goods;
+
+  @override
+  _GoodsMessageState createState() => _GoodsMessageState();
+}
+
+class _GoodsMessageState extends State<GoodsMessage> {
+  ///
+  late GetGoodsInfoResponseData goods;
 
   /// 控制器
   final controller = Get.find<GoodsInfoController>();
@@ -27,9 +35,14 @@ class GoodsMessage extends StatelessWidget {
   final locationInfo = <String, Object>{}.obs;
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    goods = widget.goods;
     checkShared();
+    super.initState();
+  }
 
+  @override
+  Widget build(BuildContext context) {
     // getLocation();
 
     /// 商品名称

@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/scan/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/scan/page/scan.dart';
 import 'package:flutter/material.dart';
 
 /// 控制器
@@ -30,7 +32,6 @@ class HomeTabController extends GetxController {
   void jumpCardSearch({
     int index = 0,
   }) {
-    // print('print 10:46: ${index}');
     if (index == 0) {
       Get.toNamed<dynamic>(CardPageKeys.cardSearch);
     } else if (index == 1) {
@@ -49,5 +50,7 @@ class HomeTabController extends GetxController {
   }
 
   ///跳转到扫一扫
-  void jumpScan() {}
+  void jumpScan() {
+    Scan.show();
+  }
 }

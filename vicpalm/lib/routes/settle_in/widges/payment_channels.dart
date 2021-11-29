@@ -97,6 +97,7 @@ class PaymentChannels extends StatelessWidget {
                 width: 343,
                 height: 72),
           ),
+        if (stepOnlineMore == 1) const SizedBox(height: 12),
         if (stepOnlineMore == 1)
           DSTouchable(
             onPress: () {
@@ -136,6 +137,7 @@ class PaymentChannels extends StatelessWidget {
             child: DSImage.asset("assets/images/settlein/checkin_pay_way_b.png",
                 width: 343, height: 72),
           ),
+        if (stepOfflineOnce == 1) const SizedBox(height: 12),
         if (stepOfflineOnce == 1)
           DSTouchable(
             onPress: () {

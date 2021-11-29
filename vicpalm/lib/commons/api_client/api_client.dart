@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/log_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/widgets/loading/loading.dart';
 import 'package:dio/dio.dart' hide LogInterceptor;
 import 'package:dio/adapter.dart';
 import 'package:dio/native_imp.dart';
@@ -14,7 +13,6 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_
 import 'package:com_weclubbing_vicpalm/commons/api_client/transformer/isolate_transformer.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' show Trans;
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart' as get_x;
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -23,9 +21,6 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class ApiClient extends DioForNative {
   /// 单例
   static ApiClient? _singleton;
-
-  /// 加载组件
-  static Loading? _loading;
 
   /// 请求任务栈
   static final List<String> _requestList = [];
@@ -210,7 +205,10 @@ class ApiClient extends DioForNative {
         onSuccess?.call();
       } else {
         onError?.call();
-        _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
+        _showErrorToast(
+          text: _result.message ?? 'response_error'.tr,
+          showErrorToast: showErrorToast,
+        );
       }
       return _result;
     } catch (err) {
@@ -218,7 +216,10 @@ class ApiClient extends DioForNative {
       _hideLoading();
       onError?.call();
       final _result = _responseDioErrorHandler<T>(err);
-      _showErrorToast(text: _result.message!, showErrorToast: showErrorToast);
+      _showErrorToast(
+        text: _result.message ?? 'response_error'.tr,
+        showErrorToast: showErrorToast,
+      );
       return _result;
     }
   }
@@ -302,49 +303,57 @@ class ApiClient extends DioForNative {
     );
   }
 
-  /// 显示loading
-  void _showLoading() {
-    if (get_x.Get.context != null) {
-      try {
-        ApiClient._loading ??= Loading();
-        showDialog<dynamic>(
-          context: get_x.Get.context!,
-          barrierDismissible: false,
-          builder: (BuildContext context) {
-            return ApiClient._loading!;
-          },
-        );
-      } catch (_) {}
-    }
-  }
+  // /// 加载组件
+  // static Loading? _loading;
 
-  /// 隐藏loading
-  void _hideLoading() {
-    if (get_x.Get.context != null &&
-        ApiClient._loading != null &&
-        ApiClient._requestList.isEmpty) {
-      try {
-        ApiClient._loading!.hide(get_x.Get.context!);
-        ApiClient._loading = null;
-      } catch (_) {}
-    }
-  }
-
-  // /// toast 取消函数
-  // DSOverlayFutureFunc? _toastCancelFunc;
-
-  // /// 显示 loading，全局只能有一个 loading
-  // void _showLoading({String? text}) {
-  //   _toastCancelFunc =
-  //       DSToast.show(type: DSToastType.loading, text: text ?? 'loading'.tr);
-  // }
-  //
-  // /// 隐藏 loading
-  // Future<void> _hideLoading() async {
-  //   if (_toastCancelFunc != null) {
-  //     await _toastCancelFunc!();
+  // /// 显示loading
+  // void _showLoading() {
+  //   if (get_x.Get.context != null) {
+  //     try {
+  //       ApiClient._loading ??= Loading();
+  //       showDialog<dynamic>(
+  //         context: get_x.Get.context!,
+  //         barrierDismissible: false,
+  //         builder: (BuildContext context) {
+  //           return ApiClient._loading!;
+  //         },
+  //       );
+  //     } catch (_) {}
   //   }
   // }
+
+  // /// 隐藏loading
+  // void _hideLoading() {
+  //   if (get_x.Get.context != null &&
+  //       ApiClient._loading != null &&
+  //       ApiClient._requestList.isEmpty) {
+  //     try {
+  //       ApiClient._loading!.hide(get_x.Get.context!);
+  //       ApiClient._loading = null;
+  //     } catch (_) {}
+  //   }
+  // }
+
+  /// toast 取消函数
+  static DSOverlayFutureFunc? _toastCancelFunc;
+
+  /// 显示 loading，全局只能有一个 loading
+  void _showLoading({String? text}) {
+    try {
+      _toastCancelFunc ??=
+          DSToast.show(type: DSToastType.loading, text: text ?? 'loading'.tr);
+    } catch (_) {}
+  }
+
+  /// 隐藏 loading
+  Future<void> _hideLoading() async {
+    if (ApiClient._toastCancelFunc != null && ApiClient._requestList.isEmpty) {
+      try {
+        await _toastCancelFunc!();
+        ApiClient._toastCancelFunc = null;
+      } catch (_) {}
+    }
+  }
 
   /// 显示 toast，全局只能有一个 toast
   void _showErrorToast({
@@ -352,7 +361,7 @@ class ApiClient extends DioForNative {
     bool showErrorToast = false,
   }) {
     if (showErrorToast) {
-      DSToast.show(text: text);
+      DSToast.show(text: text, multiline: true, maxLines: 2);
     }
   }
 }

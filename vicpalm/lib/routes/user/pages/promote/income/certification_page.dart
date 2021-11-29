@@ -15,6 +15,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/certification_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -977,8 +978,8 @@ class _CertificationPageState extends State<CertificationPage> {
             ),
           ),
           Obx(() {
-            return GestureDetector(
-              onTap: () {
+            return DSTouchable(
+              onPress: () {
                 DSDatetimePicker.show(
                   defaultDate: _certificationController.authorizationDate,
                   type: DSDatetimePickerType.date,
@@ -995,20 +996,25 @@ class _CertificationPageState extends State<CertificationPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text("授权日期"),
+                    Text(
+                      "授权日期",
+                      style: context.t14,
+                    ),
                     Row(
                       children: [
                         Text(
                           _certificationController.authorizationDate
                               .format(format: "yyyy-MM-dd"),
+                          style: context.t14,
                         ),
-                        const Padding(
-                          padding: EdgeInsets.only(
+                        Padding(
+                          padding: const EdgeInsets.only(
                             left: 10,
                           ),
                           child: Icon(
                             Icons.arrow_forward_ios,
                             size: 15,
+                            color: context.color_000000,
                           ),
                         ),
                       ],

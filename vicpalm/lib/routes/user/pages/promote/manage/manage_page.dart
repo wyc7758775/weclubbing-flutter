@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
@@ -22,6 +23,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/8/16 16:44
 /// 说明: 推广管理
@@ -34,28 +36,25 @@ class ManagePage extends StatefulWidget {
 }
 
 class _ManagePageState extends State<ManagePage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
   /// 控制器
   final _promoteController = Get.find<PromoteController>();
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
-  /// 筛选菜单key
-  final GlobalKey _filterMenu = GlobalKey();
-
-  /// CustomScrollView控制器
-  final ScrollController _scrollController = ScrollController();
-
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
 
-  late TabController _tabController;
+  Offset offsetA = const Offset(15, kToolbarHeight + 100);
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _promoteController.manageRequest();
   }
 
   /// 进度条
@@ -754,6 +753,9 @@ class _ManagePageState extends State<ManagePage>
                     Expanded(
                       child: DSTouchable(
                         onPress: () {
+                          _promoteController.startDT = "";
+                          _promoteController.endDT = "";
+                          _promoteController.timeCurrentIndex = 0;
                           _promoteController.handleReset();
                         },
                         child: Container(
@@ -777,7 +779,7 @@ class _ManagePageState extends State<ManagePage>
                           if (cancels != null) {
                             cancels!();
                           }
-                          // _promoteController.getData();
+                          _promoteController.listController.silentRefresh();
                           Navigator.pop(context);
                         },
                         child: Container(
@@ -828,7 +830,6 @@ class _ManagePageState extends State<ManagePage>
       ),
       SliverPinnedToBoxAdapter(
         child: Container(
-          key: _filterMenu,
           width: MediaQuery.of(context).size.width,
           height: 50,
           color: Colors.white,
@@ -846,8 +847,20 @@ class _ManagePageState extends State<ManagePage>
       primary: true,
       // cacheable: false,
       // refreshable: false,
-      // frameRendering: true,
-      requestNetworkData: _promoteController.getDatas,
+      header: Container(
+        width: MediaQuery.of(context).size.width,
+        height: 48,
+        // color: Colors.orange,
+        alignment: Alignment.center,
+        child: Obx(() {
+          return Text(
+            "入驻${_promoteController.promoterRelationMerchantCount}家",
+            style: context.t16.color_abb1b8(context),
+          );
+        }),
+      ),
+      listController: _promoteController.listController,
+      requestNetworkData: _promoteController.getDataResult,
       itemBuilder: (GetPromoterRelationListData item, int index) {
         return MerchantItemPage(
           name: item.name,
@@ -855,16 +868,24 @@ class _ManagePageState extends State<ManagePage>
           free: item.free,
           checkInST: item.checkInST,
           checkInET: item.checkInET,
-          onPress: () {},
+          onPress: () {
+            Get.toNamed<dynamic>(
+              CompanyPageKeys.companyDetailsPage,
+              arguments: item.code,
+            );
+          },
         );
       },
     );
   }
 
-  Widget _buildContent(BuildContext context, ScrollPhysics physics,
-      Widget? header, Widget? footer) {
+  Widget _buildContent(
+    BuildContext context,
+    ScrollPhysics physics,
+    Widget? header,
+    Widget? footer,
+  ) {
     return ExtendedNestedScrollViewWithBounce(
-      controller: _scrollController,
       physics: physics,
       pinnedHeaderSliverHeightBuilder: () => 36,
       headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
@@ -903,13 +924,46 @@ class _ManagePageState extends State<ManagePage>
           ),
         )
       ],
-      body: DSRefresher.builder(
-        // scrollController: _scrollController,
-        // onRefresh: _homeController.refreshHomeTabPage,
-        // onRefresh: _promoteController.refreshs,
-        // onLoad: _promoteController.getDatas,
-        controller: _promoteController.manageRefresher,
-        builder: _buildContent,
+      body: Stack(
+        children: [
+          DSRefresher.builder(
+            onRefresh: _promoteController.manageRequest,
+            builder: _buildContent,
+          ),
+          // Positioned(
+          //   left: offsetA.dx,
+          //   top: offsetA.dy,
+          //   child: Draggable(
+          //       childWhenDragging: Container(),
+          //       feedback: Material(
+          //         color: Colors.transparent,
+          //         child: Image.asset(
+          //           "assets/images/merchant/icon_merchant_call.png",
+          //           width: 44,
+          //           height: 44,
+          //         ),
+          //       ),
+          //       child: DSTouchable(
+          //         child: Image.asset(
+          //           "assets/images/merchant/icon_merchant_call.png",
+          //           width: 44,
+          //           height: 44,
+          //         ),
+          //       ),
+          //       onDraggableCanceled: (Velocity velocity, Offset offset) {
+          //         double x;
+          //         if (offset.dx > MediaQuery.of(context).size.width / 2) {
+          //           x = MediaQuery.of(context).size.width - 44 - 15;
+          //         } else {
+          //           x = 15;
+          //         }
+          //
+          //         offsetA = Offset(x, offset.dy);
+          //
+          //         setState(() {});
+          //       }),
+          // ),
+        ],
       ),
     );
     // return PageWidget(
@@ -1007,45 +1061,5 @@ class _ManagePageState extends State<ManagePage>
   @override
   void dispose() {
     super.dispose();
-  }
-}
-
-class NewUserProgressWidget extends StatelessWidget {
-  int progress;
-  double width = 200;
-  double height = 20;
-  double radius = 5;
-
-  NewUserProgressWidget(this.progress);
-
-  @override
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: ClipRRect(
-          borderRadius: BorderRadius.all(Radius.circular(radius)),
-          child: Stack(
-            children: <Widget>[
-              Container(
-                width: width,
-                height: height,
-                decoration: BoxDecoration(color: Colors.red),
-              ),
-              Positioned(
-                left: 0,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.all(Radius.circular(radius)),
-                  child: Container(
-                    width: progress / 100 * width,
-                    height: height,
-                    decoration: BoxDecoration(color: Colors.amberAccent),
-                  ),
-                ),
-              )
-            ],
-          )),
-    );
   }
 }
