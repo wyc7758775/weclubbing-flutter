@@ -243,9 +243,9 @@ class BusinessCardController extends GetxController with BusinessCardService {
     try {
       final _result = await topNewsInClerk(id: id!);
       if (_result != null && _result) {
-        DSToast.show(text: '置顶成功');
         _cardDetailController.newsList.clear();
         newDSListController.silentRefresh();
+        DSToast.show(text: '置顶成功');
       }
     } catch (error) {
       Logger().debug(

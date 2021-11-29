@@ -1,8 +1,11 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images_preview.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:flutter/material.dart';
@@ -24,15 +27,26 @@ class BusinessCardNewsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        _buildAudio(),
         _buildSign(),
+        _buildVideo(),
         _buildAlbumUrl(context),
         _buildMerchantIntroduce()
       ],
     );
   }
 
-  /// 语音介绍
+  Widget _buildAudio() {
+    if (cardDetails.videoUrl == null || cardDetails.videoUrl == '') {
+      return const SizedBox.shrink();
+    }
+    return Container();
+  }
+
   Widget _buildSign() {
+    if (cardDetails.signature == null || cardDetails.signature == '') {
+      return const SizedBox.shrink();
+    }
     return _buildContainer(
         title: '个性签名',
         child: Row(
@@ -47,7 +61,37 @@ class BusinessCardNewsHeader extends StatelessWidget {
 
   ///
   Widget _buildVideo() {
-    return Container();
+    if (cardDetails.videoUrl == null || cardDetails.videoUrl == '') {
+      return const SizedBox.shrink();
+    }
+
+    final String shotImg = Util.getVideoShotImg(cardDetails.videoUrl ?? '', 1);
+
+    return _buildContainer(
+        title: '视频介绍',
+        child: Column(
+          children: [
+            DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(BasePageKeys.simpleVideo,
+                      arguments: SimpleVideoProps(url: cardDetails.videoUrl));
+                },
+                child: DSImage.network(shotImg,
+                    width: double.infinity,
+                    height: 200,
+                    fit: BoxFit.cover,
+                    shape: BoxShape.rectangle,
+                    borderRadius: const BorderRadius.all(Radius.circular(12)))),
+            SizedBox(
+              height: Get.context!.wbSize.s8,
+            ),
+            Row(
+              children: [
+                Text('${cardDetails.videoDesc}'),
+              ],
+            )
+          ],
+        ));
   }
 
   Widget _buildAlbumUrl(BuildContext context) {
@@ -67,8 +111,8 @@ class BusinessCardNewsHeader extends StatelessWidget {
                       backgroundColor: Colors.transparent,
                       enableDrag: false,
                       context: context,
-                      builder: (_) => SimplePhotoViewDemo(
-                            props: SimplePhotoViewDemoProps(
+                      builder: (_) => SimplePhoto(
+                            props: SimplePhotoProps(
                                 images: tempImages ?? [], index: i),
                           ));
                 },
@@ -111,7 +155,7 @@ class BusinessCardNewsHeader extends StatelessWidget {
               shape: BoxShape.rectangle,
               borderRadius: const BorderRadius.all(Radius.circular(12))),
           SizedBox(
-            height: Get.context!.wbSize.s4,
+            height: Get.context!.wbSize.s8,
           ),
           Text('这里需要胡哥新增这个字段到名片详情接口当中-${cardDetails.merchantName}')
         ]));
