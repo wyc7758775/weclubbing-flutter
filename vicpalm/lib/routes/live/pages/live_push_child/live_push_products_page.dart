@@ -120,6 +120,29 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
               _getTitle(item),
             ],
           ),
+          Row(
+            children: [
+              Expanded(
+                  child: Row(
+                children: const [
+                  DSText(
+                    type: DSTextType.title3,
+                    softWrap: false,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    data: '¥200',
+                  ),
+                  DSText(
+                    type: DSTextType.title3,
+                    softWrap: false,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    data: '3人已购',
+                  ),
+                ],
+              )),
+            ],
+          ),
         ],
       ),
     );

@@ -179,19 +179,19 @@ class LivePushController extends GetxController
     _openPrivate(value);
     if (value) {
       if (privatePassword != '') {
-        bool setPrivate = postSetChatroomPrivate(
-            0, _liveStartController.chatroomData.id.toString(),
-            password: privatePassword) as bool;
-        if (setPrivate) {
+        final setPrivate = postSetChatroomPrivate(
+            1, _liveStartController.chatroomData.id.toString(),
+            password: privatePassword);
+        if (setPrivate != null) {
           DSToast.show(text: '设置成功');
         } else {
           DSToast.show(text: '设置失败');
         }
       }
     } else {
-      bool setPrivate = postSetChatroomPrivate(
-          0, _liveStartController.chatroomData.id.toString()) as bool;
-      if (setPrivate) {
+      final setPrivate = postSetChatroomPrivate(
+          0, _liveStartController.chatroomData.id.toString());
+      if (setPrivate != null) {
         DSToast.show(text: '关闭成功');
       } else {
         DSToast.show(text: '关闭失败');
