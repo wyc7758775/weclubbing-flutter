@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -15,7 +16,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class LivePlayController extends GetxController with CService, LiveService {
+class LivePlayController extends GetxController with CService, LivePushService {
   /// 初始化
   LivePlayController();
 
@@ -105,6 +106,29 @@ class LivePlayController extends GetxController with CService, LiveService {
     _selectType(value);
   }
 
+  ///  红包列表
+  final _gift = <GiftInfo>[].obs;
+
+  ///  红包列表
+  List<GiftInfo> get gift => _gift;
+
+  ///  红包列表
+  set gift(List<GiftInfo> value) {
+    _gift.clear();
+    _gift.addAll(value);
+  }
+
+  ///  红包下标
+  final _redBagIndex = 0.obs;
+
+  ///  红包下标
+  int get redBagIndex => _redBagIndex.value;
+
+  ///  红包下标
+  set redBagIndex(int value) {
+    _redBagIndex(value);
+  }
+
   ///  阿里播放器控制器
   final _aliPlayerController = AliPlayerController(url: '').obs;
 
@@ -130,7 +154,9 @@ class LivePlayController extends GetxController with CService, LiveService {
   }
 
   /// 初始化控制器
-  Future<void> init() async {}
+  Future<void> init() async {
+    gift = await getGiftList();
+  }
 
   ///  获取聊天室信息
   /// wzj 2021/11/15 16:38

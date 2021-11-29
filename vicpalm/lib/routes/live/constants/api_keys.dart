@@ -49,11 +49,26 @@ class LiveApiKeys {
   /// 主播端录播视频管理
   static const String getRecordingHistory = "/im/recording/history/page";
 
-  ///  获取企业的关注人数
+  /// 获取企业的关注人数
   static const String getCounts =
       "/order/biz/usermerchantrel/countByMerchantCode";
 
-  ///  获取直播间账户信息列表
+  /// 获取直播间账户信息列表
   static const String getLiveUserSettlements =
       "/remote/fastSettlement/userSettlements";
+
+  /// 设置房间私有（公有）属性
+  static const String setChatroomPrivate = "/im/chatroom/setChatroomPrivate";
+
+  /// 录制模板列表
+  static const String getRecordingTemplateList = "/im/recording/template/list";
+
+  /// 开启录制任务
+  static const String startRecordingTask = "/im/recording/task/start";
+
+  /// 停止录制任务
+  static const String stopRecordingTask = "/im/recording/task/stop";
+
+  ///  红包列表
+  static const String giftList = "/remote/gift/giftList";
 }

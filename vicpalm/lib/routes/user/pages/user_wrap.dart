@@ -62,7 +62,7 @@ class _UserWrapState extends State<UserWrap> {
             toolbarActiveTextColor: DSColors.black3,
             title: Obx(() => Text(
                   _userController.merchantInfo.name ?? "",
-                  style: const TextStyle(fontSize: 18),
+                  // style: const TextStyle(fontSize: 18),
                 )),
             actionsBuilder: (
               BuildContext context,
@@ -72,7 +72,7 @@ class _UserWrapState extends State<UserWrap> {
               bool overlapsContent,
               double ratio,
             ) {
-              return [_buildAction(shrinkOffset)];
+              return [_buildAction(ratio)];
             },
             background: Stack(
               children: [
@@ -170,9 +170,9 @@ class _UserWrapState extends State<UserWrap> {
   }
 
   /// 悬浮的目录
-  Widget _buildAction(double shrinkOffset) {
-    return DSTouchable(
-        onPress: () {
+  Widget _buildAction(double ratio) {
+    return GestureDetector(
+        onTap: () {
           _userGripController.handlePress('设置');
         },
         child: Container(
@@ -182,8 +182,9 @@ class _UserWrapState extends State<UserWrap> {
           child: Text(
             '设置',
             style: TextStyle(
-                color: shrinkOffset > 10 ? DSColors.black3 : Colors.transparent,
-                fontSize: 14),
+              color: Color.lerp(Colors.transparent, DSColors.black3, ratio),
+              fontSize: 14,
+            ),
           ),
         ));
   }
@@ -192,11 +193,13 @@ class _UserWrapState extends State<UserWrap> {
   Widget _buildTopBackgroundImage(BuildContext context) {
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
-          height: Get.find<UserController>().isMerchantMode ? 190 : 270,
-          child: DSImage.asset(
-            'assets/images/user/topbg.png',
-            height: Get.find<UserController>().isMerchantMode ? 190 : 270,
-            fit: BoxFit.cover,
+          height: Get.find<UserController>().isMerchantMode ? 190 : 290,
+      child: DSImage.asset(
+            Get.find<UserController>().isMerchantMode
+                ? 'assets/images/user/user_tab_page/top_bg_b.png'
+                : 'assets/images/user/user_tab_page/top_bg_c.png',
+            height: Get.find<UserController>().isMerchantMode ? 190 : 290,
+            fit: BoxFit.fitWidth,
           ),
         ));
   }
@@ -211,6 +214,7 @@ class _UserWrapState extends State<UserWrap> {
           0,
         ),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Obx(() {
@@ -221,6 +225,7 @@ class _UserWrapState extends State<UserWrap> {
                       Get.toNamed<dynamic>(SignPageKeys.signIn);
                     },
                     child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Container(
                           height: 60,
@@ -238,20 +243,36 @@ class _UserWrapState extends State<UserWrap> {
                               width: 60,
                               height: 60),
                         ),
-                        Expanded(
-                          child: Container(
-                            margin: const EdgeInsets.only(left: 8),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '点击登录',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: context.t18.fw600.color_white(context),
+                        Container(
+                          margin: const EdgeInsets.only(top: 3),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: context.wbSize.s8,
+                              ),
+                              Text(
+                                '未登录',
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.t18.fw600.color_white(context),
+                              ),
+                              SizedBox(
+                                width: context.wbSize.s15,
+                              ),
+                              Container(
+                                width: 80,
+                                height: 28,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                        width: 1, color: context.color_white),
+                                    borderRadius: BorderRadius.circular(14)),
+                                child: Text(
+                                  '立即登录',
+                                  style: context.t12.color_white(context),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -448,11 +469,13 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText: _getWatting()['num'].toString(),
-                      unitText: _getWatting()['unit'].toString(),
-                      contansText: '可提现金额',
-                    ),
+                    Obx(() {
+                      return IncomeItem(
+                        contentText: _getWatting()['num'].toString(),
+                        unitText: _getWatting()['unit'].toString(),
+                        contansText: '可提现金额1',
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -460,11 +483,13 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText: _getPending()['num'].toString(),
-                      unitText: _getPending()['unit'].toString(),
-                      contansText: '未审核/未到账',
-                    ),
+                    Obx(() {
+                      return IncomeItem(
+                        contentText: _getPending()['num'].toString(),
+                        unitText: _getPending()['unit'].toString(),
+                        contansText: '未审核/未到账',
+                      );
+                    }),
                   ],
                 ),
               ),
@@ -472,12 +497,15 @@ class _UserWrapState extends State<UserWrap> {
                 child: Column(
                   children: [
                     SizedBox(height: context.wbSize.s16),
-                    IncomeItem(
-                      contentText:
-                          "${_userController.settlementEntity.bankCards ?? 0}",
-                      unitText: '',
-                      contansText: '银行卡',
-                    ),
+                    Obx(() {
+                      String text =
+                          "${_userController.settlementEntity.bankCards ?? 0}";
+                      return IncomeItem(
+                        contentText: text,
+                        unitText: '',
+                        contansText: '银行卡',
+                      );
+                    }),
                   ],
                 ),
               ),
