@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -10,7 +11,7 @@ import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/tabs/tabs.dart';
 
 /// 控制器
-class LiveStartPushController extends GetxController with LiveService {
+class LiveStartPushController extends GetxController with LiveStartPushService {
   /// 初始化
   LiveStartPushController();
 

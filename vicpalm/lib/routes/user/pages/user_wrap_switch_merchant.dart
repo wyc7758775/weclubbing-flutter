@@ -228,14 +228,15 @@ class SwitchMerchant extends StatelessWidget {
         DSTouchable(
             onPress: show,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(32, 32, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
               width: MediaQuery.of(context).size.width,
               color: DSColors.white,
               child: Row(
                 children: [
-                  Obx(() => DSText(
-                      data: _userBaseController.currentMerchantInfo.name,
-                      style: const TextStyle(fontWeight: FontWeight.w500))),
+                  Obx(() => Text(
+                      _userBaseController.currentMerchantInfo.name ??
+                          "",
+                      style: context.t14.color_27292b(context))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -257,6 +258,25 @@ class SwitchMerchant extends StatelessWidget {
             if (!_userBaseController.isShowUserTabMerchantType()) {
               return Container();
             }
+            String checkInETTime = "";
+            if (_userBaseController.currentMerchantInfo.checkInET != null ||
+                _userBaseController.currentMerchantInfo.checkInST != null) {
+              int? checkInET =
+                  _userBaseController.currentMerchantInfo.checkInET;
+              int? checkInST =
+                  _userBaseController.currentMerchantInfo.checkInST;
+
+              final String timerTypeText =
+                  checkInET != null ? '到期时间：' : '入驻时间：';
+
+              String finalText = '${timerTypeText}xxx年x月x日';
+              final int? noEmptyTime = checkInET ?? checkInST;
+              final DateTime timeText =
+                  DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+              finalText =
+                  '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
+              checkInETTime = finalText;
+            }
             return Expanded(
               child: Row(
                 children: [
@@ -273,7 +293,7 @@ class SwitchMerchant extends StatelessWidget {
                   const SizedBox(
                     width: 8,
                   ),
-                  Text(_userBaseController.checkInETTime,
+                  Text(checkInETTime,
                       style: context.t12.color_abb1b8(context))
                 ],
               ),
