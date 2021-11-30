@@ -1,9 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/icon/icon.dart';
@@ -12,42 +15,51 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 名片详情 - 商品列表item
 class BusinessCardProductItem extends StatelessWidget {
   ///
-  const BusinessCardProductItem({Key? key, required this.productItem})
+  BusinessCardProductItem({Key? key, required this.productItem})
       : super(key: key);
+
+  /// 商务名片 控制器
+  final _businessCardController = Get.find<BusinessCardController>();
 
   ///
   final GetCardMallGoodsListResponseDataList productItem;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        width: 158,
-        child: Column(
-          children: [
-            _buildImage(),
-            SizedBox(
-              height: Get.context!.wbSize.s4,
+    return DSTouchable(
+        onPress: () {
+          _businessCardController.currentProduct = productItem;
+          _businessCardController
+              .navRoutes<dynamic>(BusinessCardRouteKeys.goods);
+        },
+        child: Center(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
             ),
-            _buildProductTitle(),
-            SizedBox(
-              height: Get.context!.wbSize.s4,
+            width: 158,
+            child: Column(
+              children: [
+                _buildImage(),
+                SizedBox(
+                  height: Get.context!.wbSize.s4,
+                ),
+                _buildProductTitle(),
+                SizedBox(
+                  height: Get.context!.wbSize.s4,
+                ),
+                _buildTag(),
+                SizedBox(
+                  height: Get.context!.wbSize.s12,
+                ),
+                _buildPrice(context),
+                SizedBox(
+                  height: Get.context!.wbSize.s16,
+                ),
+              ],
             ),
-            _buildTag(),
-            SizedBox(
-              height: Get.context!.wbSize.s12,
-            ),
-            _buildPrice(context),
-            SizedBox(
-              height: Get.context!.wbSize.s16,
-            ),
-          ],
-        ),
-      ),
-    );
+          ),
+        ));
   }
 
   Widget _buildImage() {
@@ -79,8 +91,8 @@ class BusinessCardProductItem extends StatelessWidget {
   }
 
   Widget _buildTag() {
-    return TagTypeGoods(      addressType: productItem.addressType ?? 'merchant',
-
+    return TagTypeGoods(
+      addressType: productItem.addressType ?? 'merchant',
       typeCode: productItem.typeCode ?? 'virtual',
     );
   }

@@ -59,4 +59,8 @@ class SettleInApi {
   /// 支付信息
   static const String batchStepInfo =
       '/remote/biz/user/merchant/pay/batch/step/info';
+
+  /// 类型功能列表
+  static const String residentFilterInfo =
+      '/remote/biz/resident/function/page/filter';
 }

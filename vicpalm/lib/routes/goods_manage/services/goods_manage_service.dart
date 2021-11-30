@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/goods_manage_repository.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 商品管理数据层服务
 mixin GoodsManageService {
@@ -293,5 +294,145 @@ mixin GoodsManageService {
       );
     }
     return null;
+  }
+
+  /// 更新商品状态，上下架
+  /// * 参数
+  ///
+  /// * [eventCode] 类型: [String], 商品code
+  /// * [status] 类型: [int], 1：上架， 2：下架
+  Future<bool> eventUpdateStatus(String eventCode, int status) async {
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+        path: GoodsManageApiKeys.eventUpdateStatus,
+        showLoading: true,
+        query: <String, dynamic>{
+          "eventCode": eventCode,
+          "status": status,
+        },
+      );
+      DSToast.show(text: _result.message, multiline: true, maxLines: 2);
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'eventUpdateStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 删除商品
+  /// * 参数
+  ///
+  /// * [eventCode] 类型: [String], 商品code
+  /// * [typeCode] 类型: [String], 商品类型，typeCode
+  Future<bool> eventCancel(String eventCode, String typeCode) async {
+    try {
+      String pathStr = "";
+      if (typeCode == "original") {
+        pathStr = GoodsManageApiKeys.originalEventCancel;
+      } else if (typeCode == "inreward") {
+        pathStr = GoodsManageApiKeys.internalRewardEventCancel;
+      } else if (typeCode == "universalRebate") {
+        pathStr = GoodsManageApiKeys.rebateEventCancel;
+      }
+      if (pathStr.isNotEmpty) {
+        final _result = await ApiClient().postResult<Map<String, dynamic>>(
+          path: pathStr,
+          showLoading: true,
+          query: <String, dynamic>{
+            "eventCode": eventCode,
+          },
+        );
+        DSToast.show(text: _result.message, multiline: true, maxLines: 2);
+        return _result.result;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'eventCancel',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 取消代理
+  /// * 参数
+  ///
+  /// * [productAgentCode] 类型: [String], code
+  Future<bool> eventAgent(String productAgentCode) async {
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+        path: GoodsManageApiKeys.productCancelAgent,
+        showLoading: true,
+        query: <String, dynamic>{
+          "productAgentCode": productAgentCode,
+        },
+      );
+      DSToast.show(text: _result.message, multiline: true, maxLines: 2);
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'eventAgent',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 货源上下架
+  /// * 参数
+  ///
+  /// * [productCode] 类型: [String], 货源code
+  /// * [status] 类型: [int], 1：上架， 2：下架
+  Future<bool> productUpdateStatus(String productCode, int status) async {
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+        path: GoodsManageApiKeys.productSetOpenAndClose,
+        showLoading: true,
+        query: <String, dynamic>{
+          "productCode": productCode,
+          "status": status,
+        },
+      );
+      DSToast.show(text: _result.message, multiline: true, maxLines: 2);
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'productUpdateStatus',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 删除货源
+  /// * 参数
+  ///
+  /// * [productCode] 类型: [String], 货源code
+  Future<bool> productCancel(String productCode) async {
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+        path: GoodsManageApiKeys.productCancel,
+        showLoading: true,
+        query: <String, dynamic>{
+          "productCode": productCode,
+        },
+      );
+      DSToast.show(text: _result.message, multiline: true, maxLines: 2);
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'productCancel',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }

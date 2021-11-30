@@ -18,4 +18,24 @@ class GoodsManageApiKeys {
   /// 货源列表
   static const String getProductStorePage = '/order/product/storePage';
 
+  /// 商品上下架
+  static const String eventUpdateStatus = '/order/event/updateStatus';
+
+  /// 原价商品删除
+  static const String originalEventCancel = '/order/originalevent/cancelEvent';
+
+  /// 全民赚佣商品删除
+  static const String rebateEventCancel = '/order/rebateevent/cancelEvent';
+
+  /// 名片商城商品删除
+  static const String internalRewardEventCancel = '/order/internalrewardevent/cancelEvent';
+
+  /// 取消货源代理
+  static const String productCancelAgent = '/order/product/agent/cancelAgent';
+
+  /// 货源上下架
+  static const String productSetOpenAndClose = '/order/product/setOpenAndClose';
+
+  /// 货源删除
+  static const String productCancel = '/order/product/cancelProduct';
 }

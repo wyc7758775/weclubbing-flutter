@@ -114,7 +114,7 @@ class _InputMerchantName extends State<InputMerchantName> {
                       style: context.t16.normal,
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.zero,
-                        hintText: "请填写简称（必填）",
+                        hintText: "请填写简称（选填）",
                         counterText: '',
                         hintStyle: context.t12.light,
                         border: const OutlineInputBorder(

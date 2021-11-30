@@ -181,11 +181,6 @@ class CheckInRequest with JsonConvert<CheckInRequest> {
         assert(lng != null),
         assert(lat != null),
         assert(name != null && name.isNotEmpty),
-        assert(shortName != null && shortName.isNotEmpty),
         assert(phone != null && phone.isNotEmpty),
-        assert(addr != null && addr.isNotEmpty),
-        assert(headimg != null && headimg.isNotEmpty),
-        assert(albumBg != null && albumBg.isNotEmpty),
-        assert(clerkHeadimg != null && clerkHeadimg.isNotEmpty),
-        assert(clerkPhone != null && clerkPhone.isNotEmpty);
+        assert(addr != null && addr.isNotEmpty);
 }
