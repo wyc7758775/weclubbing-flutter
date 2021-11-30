@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -12,7 +14,11 @@ import 'package:flutter/widgets.dart';
 ///
 class MerchantMap extends StatefulWidget {
   ///
-  const MerchantMap({Key? key, required this.width, required this.height})
+  const MerchantMap(
+      {Key? key,
+      required this.width,
+      required this.height,
+      required this.dataList})
       : super(key: key);
 
   /// 宽
@@ -21,6 +27,9 @@ class MerchantMap extends StatefulWidget {
   /// 高
   final double height;
 
+  /// 地图数据
+  final List<MerchantMapItem> dataList;
+
   @override
   _MerchantMapState createState() => _MerchantMapState();
 }
@@ -28,44 +37,142 @@ class MerchantMap extends StatefulWidget {
 class _MerchantMapState extends State<MerchantMap>
     with SingleTickerProviderStateMixin {
   late Offset _lastOffset;
-  double mapScalMax = 2.0;
-  double mapScalMin = 1.0;
+  double mapScaleMax = 3.0;
+  double mapScaleMin = 1.0;
   final double _lastEndMapScale = 1.0;
   double _lastMapScale = 1.0;
   double _nowMapScale = 1.0;
 
-  String jsonData = "";
-
-  final scale = ValueNotifier<double>(1.0);
-  final offset = ValueNotifier<Offset>(Offset.zero);
+  /// 高亮索引，地图用
   final index = ValueNotifier<int>(-1);
-  final pointMsgList = ValueNotifier<List<PointInfo>>([]);
 
+  /// 缩放
+  final scale = ValueNotifier<double>(1.0);
+
+  /// 平移
+  final offset = ValueNotifier<Offset>(Offset.zero);
+
+  /// 动画
   final animation = ValueNotifier<double>(0);
+
+  /// 数据索引
+  int dataIndex = -1;
+
+  final level = "";
+
+  List<PointInfo> pointMsgList = <PointInfo>[];
+
+  final amapGeoList = <MerchantMapPoint>[];
 
   List? dataList;
 
-  double configScale = 1.0;
-  double maxScale = 2;
-
-  Offset lastOffset = Offset.zero;
-
   AnimationController? _controller;
+
+  Point start = const Point(109.1911, 22.4912);
+
+  late double sc;
+  late double _left;
+  late double _top;
 
   @override
   void initState() {
     super.initState();
     _controller = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1000))
+        vsync: this, duration: const Duration(milliseconds: 3000))
       ..addListener(() {
-        if (_controller!.status == AnimationStatus.completed) {
-          _controller!.reverse();
-        } else if (_controller!.status == AnimationStatus.dismissed) {
-          _controller!.forward();
-        }
         animation.value = _controller!.value;
       });
     loadData();
+  }
+
+  /// 初始化地图数据，分层级   第一次读取全国数据，分层级，往后每次读数据，都只更新当前地图的缩放和位移
+  void initMerchantMapData() {
+    if (amapGeoList.isEmpty) {
+      for (final temp in widget.dataList) {
+        if (temp.merchantType == "mainStore") {
+          start = Point(temp.lng ?? 0, temp.lat ?? 0);
+          start = transformationPoint(start.x.toDouble(), start.y.toDouble());
+          start = Point(
+              start.x.toDouble() * sc + _left, start.y.toDouble() * sc + _top);
+        }
+        if ((temp.amapGeo ?? "").isNotEmpty) {
+          final map = json.decode(temp.amapGeo ?? "") as Map<String, dynamic>;
+          final entity = MerchantTempEntity().fromJson(map);
+
+          int index = -1;
+          for (int i = 0; i < amapGeoList.length; i++) {
+            final data = amapGeoList[i];
+            if (data.adCode == entity.provincedata?.adcode) {
+              index = i;
+            }
+          }
+          if (index >= 0) {
+            if (entity.citydata != null) {
+              final city = entity.citydata!;
+              Point p = Point(city.center?.lng ?? 0, city.center?.lat ?? 0);
+              p = transformationPoint(p.x.toDouble(), p.y.toDouble());
+              p = Point(
+                  p.x.toDouble() * sc + _left, p.y.toDouble() * sc + _top);
+
+              final point = MerchantMapPoint()
+                ..adCode = city.adcode
+                ..name = city.name
+                ..lat = p.y.toDouble()
+                ..lng = p.x.toDouble()
+                ..adCode = city.adcode
+                ..level = "city"
+                ..sourceLat = city.center?.lat ?? 0
+                ..sourceLng = city.center?.lng ?? 0;
+              amapGeoList[index].children.add(point);
+            }
+          } else {
+            final province = entity.provincedata!;
+            Point p =
+                Point(province.center?.lng ?? 0, province.center?.lat ?? 0);
+            p = transformationPoint(p.x.toDouble(), p.y.toDouble());
+            p = Point(p.x.toDouble() * sc + _left, p.y.toDouble() * sc + _top);
+            final pointP = MerchantMapPoint()
+              ..adCode = province.adcode
+              ..name = province.name
+              ..lat = p.y.toDouble()
+              ..lng = p.x.toDouble()
+              ..adCode = province.adcode
+              ..level = "province";
+            final city = entity.citydata!;
+            final _lat = city.center?.lat ??
+                entity.provincedata?.center?.lat ??
+                entity.lnglat?.lat;
+            final _lng = city.center?.lng ??
+                entity.provincedata?.center?.lng ??
+                entity.lnglat?.lng;
+            Point cp = Point(_lng ?? 0, _lat ?? 0);
+            cp = transformationPoint(cp.x.toDouble(), cp.y.toDouble());
+            cp = Point(
+                cp.x.toDouble() * sc + _left, cp.y.toDouble() * sc + _top);
+            if (city.center == null) {}
+            final point = MerchantMapPoint()
+              ..adCode = city.adcode
+              ..name = city.name
+              ..lat = cp.y.toDouble()
+              ..lng = cp.x.toDouble()
+              ..adCode = city.adcode
+              ..level = "city"
+              ..sourceLat = _lat ?? 0
+              ..sourceLng = _lng ?? 0;
+            pointP.children.add(point);
+            amapGeoList.add(pointP);
+          }
+        }
+      }
+    } else if (dataIndex != -1) {
+      for (final temp in amapGeoList[dataIndex].children) {
+        Point p = Point(temp.sourceLng ?? 0, temp.sourceLat ?? 0);
+        p = transformationPoint(p.x.toDouble(), p.y.toDouble());
+        p = Point(p.x.toDouble() * sc + _left, p.y.toDouble() * sc + _top);
+        temp.sourceLat = p.y.toDouble();
+        temp.sourceLng = p.x.toDouble();
+      }
+    }
   }
 
   Future<void> loadData({int? code}) async {
@@ -73,10 +180,14 @@ class _MerchantMapState extends State<MerchantMap>
         code: code,
         success: (Map<String, dynamic> result) {
           dataList = result["features"] as List;
-          pointMsgList.value = [];
+          pointMsgList.clear();
           setConfig();
+          index.value = -1;
+
+          initMerchantMapData();
+
           setState(() {});
-          _controller!.forward();
+          _controller!.repeat();
         });
   }
 
@@ -87,12 +198,11 @@ class _MerchantMapState extends State<MerchantMap>
   }
 
   void setConfig() {
-    /// 东西经跨度 63°,南北跨度52
-    configScale = (widget.width) / 63;
-
     ///最西端领土73°29'59.79”E，最北端领土53°33′N，124°20′E
 
     double left = double.infinity, right = 0, top = double.infinity, bottom = 0;
+
+    final tempData = <PointInfo>[];
 
     for (int j = 0; j < dataList!.length; j++) {
       final map = dataList![j] as Map;
@@ -108,76 +218,45 @@ class _MerchantMapState extends State<MerchantMap>
           for (int j = 0; j < child.length; j++) {
             final List item = child[j] as List;
             final pointList = transformation(item);
+
             itemPoint.add(pointList);
-
-            /// 路径开始
-            final Path path = Path();
-
-            double x0 = pointList[0].x.toDouble() - offset.value.dx;
-            double y0 =
-                widget.width - pointList[0].y.toDouble() - offset.value.dy;
-
-            path.moveTo(x0, y0);
-
-            final List<Point> coordinates = [];
-            for (int i = 0; i < pointList.length; i++) {
-              final Point point = pointList[i];
-              path.lineTo(point.x.toDouble() - offset.value.dx,
-                  widget.height - point.y.toDouble() - offset.value.dy);
-
-              coordinates.add(Point(point.x.toDouble() - offset.value.dx,
-                  widget.height - point.y.toDouble() - offset.value.dy));
-            }
-            path.close();
-
-            /// 路径结束
-            secondPathList.add(path);
           }
         } else {
           final pointList = transformation(child);
 
           itemPoint.add(pointList);
-
-          /// 路径开始
-          final Path path = Path();
-
-          double x0 = pointList[0].x.toDouble() - offset.value.dx;
-          double y0 =
-              widget.width - pointList[0].y.toDouble() - offset.value.dy;
-
-          path.moveTo(x0, y0);
-
-          final List<Point> coordinates = [];
-          for (int i = 0; i < pointList.length; i++) {
-            final Point point = pointList[i];
-            path.lineTo(point.x.toDouble() - offset.value.dx,
-                widget.height - point.y.toDouble() - offset.value.dy);
-
-            coordinates.add(Point(point.x.toDouble() - offset.value.dx,
-                widget.height - point.y.toDouble() - offset.value.dy));
-          }
-          path.close();
-
-          /// 路径结束
-          secondPathList.add(path);
         }
 
         coordinatesList.add(itemPoint);
         coordinatesPathList.add(secondPathList);
       }
 
-      for (final temp in coordinatesPathList) {
-        for (final path in temp) {
-          bottom = max(path.getBounds().bottom, bottom);
-          top = min(path.getBounds().top, top);
-          left = min(path.getBounds().left, left);
-          right = max(path.getBounds().right, right);
+      for (final temp in coordinatesList) {
+        for (final t in temp) {
+          for (final point in t) {
+            bottom = max(point.y.toDouble(), bottom);
+            top = min(point.y.toDouble(), top);
+            left = min(point.x.toDouble(), left);
+            right = max(point.x.toDouble(), right);
+          }
         }
       }
 
       final properties = map["properties"] as Map;
-      final name = properties["name"] as String;
+      String name = properties["name"] as String;
+      if (name.contains("广西")) {
+        name = "广西省";
+      } else if (name.contains("宁夏")) {
+        name = "宁夏";
+      } else if (name.contains("内蒙古")) {
+        name = "内蒙古";
+      } else if (name.contains("新疆")) {
+        name = "新疆";
+      } else if (name.contains("西藏")) {
+        name = "西藏";
+      }
       Point? centerPoint;
+      final level = properties["level"].toString();
       if (properties["center"] != null) {
         final center = properties["center"] as List;
         centerPoint = transformationPoint(
@@ -193,13 +272,53 @@ class _MerchantMapState extends State<MerchantMap>
         center: centerPoint,
         parentCode: parentCode,
         adCode: adCode,
-        pathList: coordinatesPathList,
+        level: level,
+        pointList: coordinatesList,
       );
 
-      pointMsgList.value.add(info);
+      tempData.add(info);
     }
 
-    // print("$left    $top    $right    $bottom");
+    final temp = right - left;
+    sc = widget.width / temp;
+    _left = -sc * left;
+    _top = -sc * top + (widget.height - (bottom - top) * sc) / 2;
+
+    for (int i = 0; i < tempData.length; i++) {
+      final entity = tempData[i];
+      final List<List<Path>> coordinatesPathList = [];
+
+      for (final first in entity.pointList ?? <List<List<Point>>>[]) {
+        final List<Path> secondPathList = [];
+        for (final second in first) {
+          if (second.isNotEmpty) {
+            Path path = Path();
+            path.moveTo(second[0].x.toDouble() * sc + _left,
+                second[0].y.toDouble() * sc + _top);
+
+            for (int j = 0; j < second.length; j++) {
+              final point = second[j];
+              second[j] = Point(point.x * sc + _left, point.y * sc + _top);
+
+              path.lineTo(second[j].x.toDouble(), second[j].y.toDouble());
+            }
+
+            path.close();
+
+            secondPathList.add(path);
+          }
+        }
+        coordinatesPathList.add(secondPathList);
+      }
+
+      if (entity.center != null) {
+        entity.center =
+            Point(entity.center!.x * sc + _left, entity.center!.y * sc + _top);
+      }
+      entity.pathList = coordinatesPathList;
+    }
+
+    pointMsgList = tempData;
   }
 
   @override
@@ -211,7 +330,7 @@ class _MerchantMapState extends State<MerchantMap>
   void _dealClickEvent(TapUpDetails details) {
     //寻找点击范围的城市
 
-    final temp = pointMsgList.value;
+    final temp = pointMsgList;
 
     for (int i = 0; i < temp.length; i++) {
       final mapEntity = temp[i];
@@ -220,22 +339,26 @@ class _MerchantMapState extends State<MerchantMap>
           if (path.contains(Offset(
               (details.localPosition.dx - offset.value.dx) / scale.value,
               (details.localPosition.dy - offset.value.dy) / scale.value))) {
-            mapEntity.isSelected = true;
-
-            // Fluttertoast.showToast(msg: mapEntity.name);
             DSToast.show(
               text: mapEntity.name,
             );
             index.value = i;
-            loadData(code: mapEntity.adCode ?? 10000);
-          } else {
-            mapEntity.isSelected = false;
+            if (mapEntity.level == "province") {
+              for (int j = 0; j < amapGeoList.length; j++) {
+                if (amapGeoList[j].adCode == mapEntity.adCode.toString()) {
+                  dataIndex = j;
+                }
+              }
+            }
+            if (dataIndex != -1) {
+              loadData(code: mapEntity.adCode ?? 10000);
+            }
           }
         }
       }
     }
 
-    pointMsgList.value = temp;
+    pointMsgList = temp;
   }
 
   //处理地图移动、缩放事件
@@ -264,7 +387,7 @@ class _MerchantMapState extends State<MerchantMap>
           Offset(offset.value.dx + offsetX, offset.value.dy + offsetY);
       _lastOffset = details.localFocalPoint;
     } else {
-      scale.value = (_nowMapScale * _lastEndMapScale).clamp(1.0, 4.0);
+      scale.value = (_nowMapScale * _lastEndMapScale).clamp(1.0, mapScaleMax);
       double _shouldOffsetX = (scale.value - _lastMapScale) * widget.width / 2 -
           offset.value.dx * (scale.value - _lastMapScale);
       double _shouldOffsetY =
@@ -296,60 +419,178 @@ class _MerchantMapState extends State<MerchantMap>
     for (int i = 0; i < coordinates.length; i++) {
       final List temp = coordinates[i] as List;
 
-      pointList.add(Point(temp[0] as double, temp[1] as double));
+      pointList
+          .add(Point(temp[0] as double, (widget.height - (temp[1] as double))));
     }
     return pointList;
   }
 
   Point transformationPoint(double x, double y) {
-    return Point(x, MediaQuery.of(context).size.width - y);
-  }
-
-  List<Point> transformations(List<Point> pointList) {
-    List<Point> result = [];
-    for (Point point in pointList) {
-      double x = point.x.toDouble();
-      // x -= center.value.dx;
-      // x *= scale.value;
-      // x += center.value.dx;
-
-      double y = (point.y.toDouble()) * scale.value;
-      result.add(Point(x, MediaQuery.of(context).size.width - y));
-    }
-    return result;
+    return Point(x, widget.height - y);
   }
 
   Widget getMap() {
-    return ClipRect(
-      child: GestureDetector(
-        onTapUp: (value) {
-          _dealClickEvent(value);
-        },
-        onScaleStart: (value) {
-          _lastOffset = value.localFocalPoint;
-        },
-        onScaleUpdate: (value) {
-          _dealScaleEvent(value);
-        },
-        onScaleEnd: (value) {
-          _dealScaleEndEvent();
-        },
-        child: CustomPaint(
-          size: Size(
-            MediaQuery.of(context).size.width,
-            MediaQuery.of(context).size.width,
-          ),
-          painter: MapPaint(
-            offset: offset,
-            infolist: pointMsgList,
-            scale: scale,
-            index: index,
-            animation: animation,
+    return Stack(
+      children: [
+        GestureDetector(
+          onTapUp: (value) {
+            _dealClickEvent(value);
+          },
+          onScaleStart: (value) {
+            _lastOffset = value.localFocalPoint;
+          },
+          onScaleUpdate: (value) {
+            _dealScaleEvent(value);
+          },
+          onScaleEnd: (value) {
+            _dealScaleEndEvent();
+          },
+          child: Stack(
+            children: [
+              ClipRect(
+                child: CustomPaint(
+                  size: Size(
+                    MediaQuery.of(context).size.width,
+                    MediaQuery.of(context).size.width,
+                  ),
+                  painter: MapPaint(
+                    offset: offset,
+                    infoList: pointMsgList,
+                    dataList: dataIndex >= 0
+                        ? amapGeoList[dataIndex].children
+                        : amapGeoList,
+                    scale: scale,
+                    index: index,
+                    center: start,
+                    level: dataIndex >= 0 ? 1 : 0,
+                  ),
+                ),
+              ),
+              RepaintBoundary(
+                child: CustomPaint(
+                  painter: dataIndex == -1
+                      ? AnimationPaint(
+                          animation: animation,
+                          dataList: amapGeoList,
+                          scale: scale,
+                          offset: offset,
+                          center: start,
+                        )
+                      : null,
+                ),
+              ),
+            ],
           ),
         ),
-      ),
+        Positioned(
+            child: DSTouchable(
+          onPress: () {
+            _lastMapScale = 1.0;
+            _nowMapScale = 1.0;
+
+            index.value = -1;
+            scale.value = 1;
+            offset.value = Offset.zero;
+            dataIndex = -1;
+            loadData();
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: DSColors.primaryColor,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              "重置地图",
+              style: TextStyle(color: DSColors.white, fontSize: 12),
+            ),
+          ),
+        )),
+      ],
     );
   }
+}
+
+///
+class AnimationPaint extends CustomPainter {
+  /// 动画
+  final ValueNotifier<double> animation;
+
+  /// 数据
+  final List<MerchantMapPoint> dataList;
+
+  /// 缩放
+  final ValueNotifier<double> scale;
+
+  /// 位移
+  final ValueNotifier<Offset> offset;
+
+  /// 中心
+  final Point center;
+
+  ///
+  AnimationPaint({
+    required this.animation,
+    required this.dataList,
+    required this.scale,
+    required this.offset,
+    required this.center,
+  }) : super(repaint: MapListenable([animation, scale, offset]));
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(offset.value.dx, offset.value.dy);
+    canvas.scale(scale.value);
+
+    final Paint pointPaint = Paint()
+      ..color = Colors.red[400]!
+      ..style = PaintingStyle.fill;
+
+    for (int i = 0; i < dataList.length; i++) {
+      final temp = dataList[i];
+      double p0x = center.x.toDouble();
+      double p0y = center.y.toDouble();
+
+      double p2x = temp.lng!;
+      double p2y = temp.lat!;
+
+      final p1x =
+          center.x.toDouble() + (temp.lng! - center.x.toDouble()) * 0.25;
+      final p1y =
+          center.y.toDouble() + (temp.lat! - center.y.toDouble()) * 0.75;
+
+      final t = animation.value;
+
+      /// 这里是计算曲线上的x,y,下面的路径测绘更好
+      // double x = pow(1 - t, 2) * p0x + 2 * t * (1 - t) * p1x + pow(t, 2) * p2x;
+      //
+      // double y = pow(1 - t, 2) * p0y + 2 * t * (1 - t) * p1y + pow(t, 2) * p2y;
+      //
+      // canvas.drawCircle(Offset(x, y), 3, pointPaint);
+
+      Path path = Path();
+
+      path.moveTo(p0x, p0y);
+
+      path.quadraticBezierTo(p1x, p1y, p2x, p2y);
+
+      PathMetrics pms = path.computeMetrics();
+
+      pms.forEach((pm) {
+        for (int j = 0; j < 10; j++) {
+          final tangent = pm.getTangentForOffset(pm.length * (t - 0.1 * j));
+          canvas.drawCircle(tangent!.position, 5 - (j * 0.2),
+              pointPaint..color = Colors.red[400]!.withOpacity(1 - j * 0.1));
+        }
+      });
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant AnimationPaint oldDelegate) =>
+      (oldDelegate.scale != scale) ||
+      (oldDelegate.offset != offset) ||
+      (oldDelegate.animation != animation);
 }
 
 ///
@@ -358,84 +599,141 @@ class MapPaint extends CustomPainter {
   MapPaint({
     required this.scale,
     required this.offset,
-    required this.infolist,
+    required this.infoList,
     required this.index,
-    required this.animation,
-  }) : super(
-            repaint:
-                MapListenable([scale, index, offset, infolist, animation]));
+    required this.center,
+    required this.dataList,
+    required this.level,
+  }) : super(repaint: MapListenable([scale, index, offset]));
 
+  /// 缩放
   final ValueNotifier<double> scale;
+
+  /// 位移
   final ValueNotifier<Offset> offset;
+
+  /// 高亮索引
   final ValueNotifier<int> index;
-  final ValueNotifier<List<PointInfo>> infolist;
-  final ValueNotifier<double> animation;
+
+  /// 地图层级
+  final int level;
+
+  /// 数据
+  final List<PointInfo> infoList;
+
+  /// 数据
+  final List<MerchantMapPoint> dataList;
+
+  /// 中心
+  final Point center;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.translate(offset.value.dx, offset.value.dy);
     canvas.scale(scale.value);
     final Paint paint = Paint()
-      ..color = Colors.grey
+      ..color = DSColors.primaryColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+      ..strokeWidth = 2 * (1 / scale.value);
 
     final Paint paintFill = Paint()
-      ..color = Colors.red[900]!
+      ..color = Colors.blue[900]!
       ..style = PaintingStyle.fill;
 
     final paintHeight = Paint()
       ..color = Colors.yellow
       ..style = PaintingStyle.fill;
 
-    for (int i = 0; i < infolist.value.length; i++) {
-      final temp = infolist.value[i];
+    final Paint paintStock = Paint()
+      ..color = Colors.yellow
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+
+    for (int i = 0; i < infoList.length; i++) {
+      final temp = infoList[i];
       for (final temp in temp.pathList ?? <List<Path>>[]) {
         for (final path in temp) {
           if (i == index.value) {
+            /// 画高亮
             canvas.drawPath(path, paintHeight);
           }
+
+          /// 画地图
           canvas.drawPath(path, paint);
+          canvas.drawPath(path, paintFill);
         }
       }
+    }
+
+    for (final temp in infoList) {
       if (temp.center != null) {
-        canvas.drawCircle(
-            Offset(temp.center!.x.toDouble(), temp.center!.y.toDouble()),
-            (1.5 - animation.value) * 3,
-            paintFill);
+        final textPainter = TextPainter(
+          text: TextSpan(
+            text: temp.name,
+            style: const TextStyle(color: Colors.white, fontSize: 10),
+          ),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+        );
+        textPainter.layout();
+        textPainter.paint(canvas,
+            Offset(temp.center!.x.toDouble(), temp.center!.y.toDouble()));
+      }
+    }
+
+    const circle = 1;
+    for (final temp in dataList) {
+      canvas.drawCircle(
+          Offset(temp.lng!, temp.lat!),
+          3 * (1 / scale.value) +
+              (circle - 1 / temp.children.length == 0
+                  ? 1
+                  : temp.children.length),
+          paintHeight);
+
+      canvas.drawCircle(
+          Offset(temp.lng!, temp.lat!),
+          5 * (1 / scale.value) +
+              (circle - 1 / temp.children.length == 0
+                  ? 1
+                  : temp.children.length),
+          paintStock);
+
+      /// 第一层才需要画线
+      if (level == 0) {
+        Path path = Path();
+
+        double p0x = center.x.toDouble();
+        double p0y = center.y.toDouble();
+
+        double p2x = temp.lng!;
+        double p2y = temp.lat!;
+
+        final p1x =
+            center.x.toDouble() + (temp.lng! - center.x.toDouble()) * 0.25;
+        final p1y =
+            center.y.toDouble() + (temp.lat! - center.y.toDouble()) * 0.75;
+
+        path.moveTo(p0x, p0y);
+
+        path.quadraticBezierTo(p1x, p1y, p2x, p2y);
+
+        /// 画曲线
+        canvas.drawPath(path, paintStock);
       }
     }
   }
-
-  /*
-  List<Point> transformation(List<Point> pointList) {
-    List<Point> result = [];
-    for (Point point in pointList) {
-      double x = point.x.toDouble();
-      x -= center.value.dx;
-      x *= scale.value;
-      x += center.value.dx;
-
-      double y = (point.y.toDouble() - center.value.dy) * scale.value +
-          center.value.dy;
-      result.add(Point(x, y));
-    }
-    return result;
-  }
-
-   */
 
   @override
   bool shouldRepaint(covariant MapPaint oldDelegate) =>
       (oldDelegate.scale != scale) ||
       (oldDelegate.offset != offset) ||
-      (oldDelegate.infolist != infolist) ||
-      (oldDelegate.index != index) ||
-      (oldDelegate.animation != animation);
+      (oldDelegate.index != index);
 }
 
 ///
 class MapListenable extends Listenable {
+  ///
   final List<Listenable> listenables;
 
   ///
@@ -461,6 +759,7 @@ class MerchantMapController {
   ///
   static MerchantMapController? controller;
 
+  ///
   static MerchantMapController getInstance() {
     controller ??= MerchantMapController();
     return controller!;
@@ -486,11 +785,15 @@ class PointInfo {
     this.adCode,
     this.parentCode,
     this.pathList,
-    this.isSelected = false,
+    this.pointList,
+    this.level,
   });
 
   /// 名称
   late String name;
+
+  /// 层级
+  String? level;
 
   /// 地图中心
   Point? center;
@@ -501,7 +804,9 @@ class PointInfo {
   /// 父级地图编码
   int? parentCode;
 
+  /// 路径列表
   List<List<Path>>? pathList;
 
-  bool isSelected;
+  /// 点列表
+  List<List<List<Point>>>? pointList;
 }

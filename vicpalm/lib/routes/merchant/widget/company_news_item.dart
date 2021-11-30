@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -27,6 +28,7 @@ enum FooterType {
 }
 
 /// 企业动态
+// ignore: must_be_immutable
 class CompanyNewsItem extends StatefulWidget {
   ///
   CompanyNewsItem(
@@ -70,13 +72,12 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
   @override
   Widget build(BuildContext context) {
     news = widget.dataList[widget.index];
-
     if (news.action == "clerk" ||
         news.action == "clerkHot" ||
         news.action == "clerkNew") {
       return ClerkNewsItem(news: news);
     } else if (news.action == "live") {
-      return LiveNewsItem(news: news);
+      return widget.helper == null ? LiveNewsItem(news: news) : Container();
     } else if (news.action == "h5" || news.action == "news") {
       return WebNewsItem(news: news);
     } else {
@@ -226,13 +227,14 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
                       ],
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           _time,
                           style:
                               TextStyle(fontSize: 12, color: DSColors.black6),
                         ),
+                        const SizedBox(width: 12),
                         if (_type.isNotEmpty)
                           Container(
                             padding: const EdgeInsets.symmetric(
@@ -736,7 +738,6 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
         for (final temp in widget.dataList) {
           if (temp.merchantCode == news.merchantCode) {
             temp.merchant?.isFavorites = isFavorites;
-            print(temp.merchant?.isFavorites.toString());
           }
         }
         if ((news.merchant?.isFavorites == 1)) {
@@ -751,7 +752,9 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
   }
 
   /// 举报商家
-  void reportMerchant() {}
+  void reportMerchant() {
+    Get.toNamed<dynamic>(UserPageKeys.complaint);
+  }
 
   /// 喜欢
   void likeAction() async {
@@ -1494,7 +1497,7 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
           children: [
             Stack(
               children: [
-                Container(
+                const SizedBox(
                   width: 65,
                   height: 65,
                 ),

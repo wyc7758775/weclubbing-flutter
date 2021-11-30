@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
@@ -994,5 +995,26 @@ mixin CompanyService {
     }
 
     return GoodsSourceSquareData();
+  }
+
+  /// 获取企业智控地图数据
+  Future<MerchantMapInfo> getMerchantMapDataService(
+      {required String merchantCode, int? page, int? limit}) async {
+    try {
+      final result = await ApiClient().getResult<MerchantMapInfo>(
+          path: MerchantApi.merchantMapData,
+          query: <String, dynamic>{
+            "merchantCode": merchantCode,
+            "index": page ?? 1,
+            "limit": limit ?? 1000,
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantMapData", error: e);
+    }
+
+    return MerchantMapInfo();
   }
 }
