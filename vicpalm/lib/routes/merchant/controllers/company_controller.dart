@@ -201,6 +201,7 @@ class CompanyController extends GetxController with CompanyService {
     int? limit,
     int? page,
     int? radius,
+    String? region,
   }) async {
     return await getProjectMapAroundService(
         lat: lat,
@@ -210,7 +211,14 @@ class CompanyController extends GetxController with CompanyService {
         page: page,
         type: type,
         city: city,
+        region: region,
         radius: radius);
+  }
+
+  /// 逆地理位置数据获取
+  Future<Map<String, dynamic>> getGeocodeData(
+      {required double lat, required double lng}) async {
+    return getGeocodeDataService(lat: lat, lng: lng);
   }
 
   /// 获取企业资讯

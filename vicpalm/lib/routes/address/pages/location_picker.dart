@@ -40,9 +40,6 @@ class _LocationPickerState extends State<LocationPicker> {
   /// 定位管理器
   final locationManager = LocationManager();
 
-  /// 关键字
-  final keyWord = "".obs;
-
   /// 页码
   int page = 1;
 
@@ -54,6 +51,9 @@ class _LocationPickerState extends State<LocationPicker> {
 
   /// 经纬度
   final lat = 0.0.obs, lng = 0.0.obs;
+
+  /// 当前城市code
+  String adCode = "";
 
   /// 是否移动地图
   bool isMove = false;
@@ -71,6 +71,7 @@ class _LocationPickerState extends State<LocationPicker> {
   void initState() {
     super.initState();
 
+    /// 跑完这里，要么有经纬度，要么有adCode
     locationManager.checkPermission().then((value) {
       if (value) {
         if (LocationManager.locationInfo["city"] == null) {
@@ -79,14 +80,14 @@ class _LocationPickerState extends State<LocationPicker> {
               success: (loc) {
                 if (loc["city"] != null) {
                   city(loc["city"].toString());
+                  adCode = loc["cityCode"].toString();
                   if (_mapController != null) {
                     _mapController!.moveCamera(
                         CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
                   }
                   initData(loc);
                 } else {
-                  city(Get.find<UserController>().userInfo.cityName ?? "");
-                  listController.callRefresh();
+                  initDefaultData();
                 }
               });
         } else {
@@ -94,13 +95,29 @@ class _LocationPickerState extends State<LocationPicker> {
           initData(LocationManager.locationInfo);
         }
       } else {
-        city(Get.find<UserController>().userInfo.cityName ?? "");
-        listController.callRefresh();
+        initDefaultData();
       }
     });
+  }
 
-    // city("南宁");
-    // listController.callRefresh();
+  void initDefaultData() {
+    final user = Get.find<UserController>().userInfo;
+    if ((user.cityName ?? "").isNotEmpty &&
+        user.cityId != null &&
+        (user.lat ?? 0) > 0 &&
+        (user.lng ?? 0) > 0) {
+      lng(user.lng!);
+      lat(user.lat!);
+      city(Get.find<UserController>().userInfo.cityName ?? "");
+      adCode = Get.find<UserController>().userInfo.cityId.toString();
+      listController.callRefresh();
+    } else {
+      city("南宁");
+      adCode = "450000";
+      lng(108.1911);
+      lat(22.4912);
+      listController.callRefresh();
+    }
   }
 
   void initData(Map<String, Object> loc) {
@@ -256,7 +273,6 @@ class _LocationPickerState extends State<LocationPicker> {
                 hintStyle: TextStyle(color: DSColors.black9, fontSize: 14),
               ),
               onChanged: (value) {
-                keyWord(value);
                 Future.delayed(const Duration(milliseconds: 1000), () {
                   if (value == keyWordController.text) {
                     // refresh();
@@ -343,33 +359,110 @@ class _LocationPickerState extends State<LocationPicker> {
   Widget getRecord(BuildContext context) {
     return MediaQuery.removePadding(
       context: context,
-      child: DSList<AmapPoisPois>.list(
-        listController: listController,
-        requestNetworkData: (int pageIndex) async {
-          if (pageIndex == 1) {
-            mapDataList.clear();
-          }
-          List<AmapPoisPois> result;
-          if (keyWordController.text.isNotEmpty) {
-            result = await controller.getProjectMapAround(
-                page: pageIndex, key: keyWordController.text, city: city.value);
-          } else {
-            result = await controller.getProjectMapAround(
-                lat: lat.value,
-                city: city.value,
-                lng: lng.value,
-                limit: 10,
-                page: pageIndex,
-                key: tabIndex.value == 99 ? " " : titles[tabIndex.value]);
-          }
+      child: keyWordController.text.isEmpty && tabIndex.value == 99
+          ? getLocationRecord()
+          : getSearchRecord(),
+    );
+  }
 
-          mapDataList.addAll(result);
+  /// 没有关键字或者点击tab，按照逆地理编码查询当前定位附近数据
+  Widget getLocationRecord() {
+    return DSList<dynamic>.list(
+      // listController: listController,
+      requestNetworkData: (int pageIndex) async {
+        final result =
+            await controller.getGeocodeData(lat: lat.value, lng: lng.value);
 
-          return DSListRequestNetworkResult<AmapPoisPois>(
-            data: result,
-          );
-        },
-        itemBuilder: (AmapPoisPois item, int index) {
+        final temp = result["regeocode"] as Map;
+
+        final roadinters = temp["addressComponent"] as Map;
+
+        final adCode = roadinters["adcode"].toString();
+
+        final pois = temp["pois"] as List;
+
+        for (final map in pois) {
+          map["adCode"] = adCode;
+          map["cityName"] = roadinters["city"].toString();
+          map["pname"] = roadinters["province"].toString();
+          map["adName"] = roadinters["district"].toString();
+        }
+
+        return DSListRequestNetworkResult<dynamic>(
+          data: pois,
+        );
+      },
+      itemBuilder: (dynamic item, int index) {
+        return DSTouchable(
+          onPress: () {
+            final res = AmapPoisPois()
+              ..name = item["name"].toString()
+              ..adcode = item["adCode"].toString()
+              ..id = item["id"].toString()
+              ..address = item["address"].toString()
+              ..location = item["location"].toString()
+              ..cityname = item["cityName"].toString()
+              ..pname = item["pname"].toString()
+              ..adname = item["adName"].toString();
+            Get.back(result: res);
+          },
+          child: Container(
+            margin: const EdgeInsets.symmetric(
+              horizontal: 12,
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: DSColors.color_F8),
+              ),
+              color: DSColors.white,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      (item["name"] ?? "").toString(),
+                      style: TextStyle(color: DSColors.black, fontSize: 14),
+                    ),
+                  ],
+                ),
+                Text(
+                  (item["address"] ?? "").toString(),
+                  style: TextStyle(color: DSColors.black9, fontSize: 12),
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget getSearchRecord() {
+    return DSList<AmapPoisPois>.list(
+      listController: listController,
+      requestNetworkData: (int pageIndex) async {
+        if (pageIndex == 1) {
+          mapDataList.clear();
+        }
+        List<AmapPoisPois> result;
+        String key = keyWordController.text.isNotEmpty
+            ? keyWordController.text
+            : tabIndex.value != 99
+                ? titles[tabIndex.value]
+                : "";
+        result = await controller.getProjectMapAround(
+            page: pageIndex, key: key, city: city.value);
+        mapDataList.addAll(result);
+
+        return DSListRequestNetworkResult<AmapPoisPois>(
+          data: result,
+        );
+      },
+      itemBuilder: (AmapPoisPois item, int index) {
+        /*
           if (index == 0 && _mapController != null) {
             final temp = item.location.toString().split(",");
             Future.delayed(const Duration(milliseconds: 300), () {
@@ -380,104 +473,43 @@ class _LocationPickerState extends State<LocationPicker> {
                   CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
             });
           }
-          return DSTouchable(
-            onPress: () {
-              Get.back(result: item);
-            },
-            child: Container(
-              margin: const EdgeInsets.symmetric(
-                horizontal: 12,
-              ),
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: DSColors.color_F8),
-                ),
-                color: DSColors.white,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        item.name ?? "",
-                        style: TextStyle(color: DSColors.black, fontSize: 14),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    item.address ?? "",
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  )
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-      /*
-        child: Obx(
-          () {
-            return EasyRefresh(
-              onRefresh: refresh,
-              onLoad: getData,
-              child: ListView.builder(
-                itemCount: mapDataList.length,
-                itemBuilder: (BuildContext context, int index) {
-                  final item = mapDataList[index];
-                  if (index == 0 && _mapController != null) {
-                    final temp = item.location.toString().split(",");
-                    Future.delayed(const Duration(milliseconds: 300), () {
-                      lat(double.parse(temp[1]));
-                      lng(double.parse(temp[0]));
-                      isMove = true;
-                      _mapController!.moveCamera(CameraUpdate.newLatLngZoom(
-                          LatLng(lat.value, lng.value), 14));
-                    });
-                  }
-                  return DSTouchable(
-                    onPress: () {
-                      Get.back(result: item);
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                      ),
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(color: DSColors.color_F8),
-                        ),
-                        color: DSColors.white,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                item.name ?? "",
-                                style: TextStyle(
-                                    color: DSColors.black, fontSize: 14),
-                              ),
-                            ],
-                          ),
-                          Text(
-                            item.address ?? "",
-                            style: TextStyle(
-                                color: DSColors.black9, fontSize: 12),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            );
+
+           */
+        return DSTouchable(
+          onPress: () {
+            Get.back(result: item);
           },
-        ),
-         */
+          child: Container(
+            margin: const EdgeInsets.symmetric(
+              horizontal: 12,
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: DSColors.color_F8),
+              ),
+              color: DSColors.white,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      item.name ?? "",
+                      style: TextStyle(color: DSColors.black, fontSize: 14),
+                    ),
+                  ],
+                ),
+                Text(
+                  item.address ?? "",
+                  style: TextStyle(color: DSColors.black9, fontSize: 12),
+                )
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
