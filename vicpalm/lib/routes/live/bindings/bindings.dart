@@ -3,6 +3,9 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_detail_contr
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_list_controller.dart';
 
 /// 绑定类
 class LivePlayBinding implements Bindings {
@@ -28,6 +31,10 @@ class LiveStartBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<LiveStartController>(() => LiveStartController());
+    Get.lazyPut<LiveStartVideoListController>(
+        () => LiveStartVideoListController());
+    Get.lazyPut<LiveStartVideoController>(() => LiveStartVideoController());
+    Get.lazyPut<LiveStartPushController>(() => LiveStartPushController());
   }
 }
 

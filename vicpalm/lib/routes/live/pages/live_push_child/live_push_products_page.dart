@@ -120,6 +120,61 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
               _getTitle(item),
             ],
           ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Expanded(
+                  child: Row(
+                children: const [
+                  DSText(
+                    type: DSTextType.title3,
+                    softWrap: false,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    data: '¥200',
+                  ),
+                  SizedBox(width: 8),
+                  DSText(
+                    type: DSTextType.title3,
+                    softWrap: false,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    data: '3人已购',
+                  ),
+                ],
+              )),
+              DSTouchable(
+                onPress: () {},
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DSImage.asset(
+                      'assets/images/live/live_goodslist_send.png',
+                      width: 24,
+                      height: 24,
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+              DSTouchable(
+                onPress: () {},
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    DSImage.asset(
+                      'assets/images/live/live_goodslist_push.png',
+                      width: 24,
+                      height: 24,
+                    ),
+                    const SizedBox(height: 4),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 16),
+            ],
+          ),
         ],
       ),
     );

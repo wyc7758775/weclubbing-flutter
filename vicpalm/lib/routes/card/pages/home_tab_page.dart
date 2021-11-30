@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/home_tab_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/address_book_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/my_card_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/test/test.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/test/wb_test.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:flutter/material.dart';
@@ -118,6 +117,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
     return DefaultTabController(
       length: 2,
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         appBar: AppBar(
           elevation: 0,
           backgroundColor: DSColors.white,

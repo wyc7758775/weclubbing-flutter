@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_tabbar_products_class.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class LivePushButtomWidgets extends StatefulWidget {
 
 class _LivePushButtomWidgetsState extends State<LivePushButtomWidgets> {
   /// 开始控制器
-  final _startController = Get.find<LiveStartController>();
+  final _startController = Get.find<LiveStartPushController>();
 
   /// 推流控制器
   final _pushController = Get.find<LivePushController>();

@@ -14,6 +14,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'order_list_after.dart';
 import 'order_list_all.dart';
@@ -135,7 +136,7 @@ class _OrderListState extends State<OrderList>
       color: DSColors.white,
       child: TabBar(
           unselectedLabelColor: DSColors.black,
-          labelColor: DSColors.primaryColor,
+          labelColor: Get.context!.color_primary,
           indicatorSize: TabBarIndicatorSize.label,
           controller: _tabController,
           tabs: titles.asMap().keys.map((index) {

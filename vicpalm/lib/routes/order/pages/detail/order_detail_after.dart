@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images_preview.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
@@ -131,8 +131,8 @@ class OrderDetailAfter extends StatelessWidget {
                   backgroundColor: Colors.transparent,
                   enableDrag: false,
                   context: context,
-                  builder: (_) => SimplePhotoViewDemo(
-                        props: SimplePhotoViewDemoProps(
+                  builder: (_) => SimplePhoto(
+                        props: SimplePhotoProps(
                             images: _orderDetailAfter.images, index: i),
                       ));
             },

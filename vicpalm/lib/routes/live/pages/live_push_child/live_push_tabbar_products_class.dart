@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
@@ -41,7 +42,7 @@ class LivePushTabBarProductsclass extends StatefulWidget {
 class _LivePushTabBarProductsclassState
     extends State<LivePushTabBarProductsclass>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin {
-  final _liveStartController = Get.find<LiveStartController>();
+  final _liveStartController = Get.find<LiveStartPushController>();
 
   /// 控制器
   final _livePushController = Get.find<LivePushController>();

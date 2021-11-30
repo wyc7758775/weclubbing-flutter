@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
@@ -49,20 +50,18 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
       frameRendering: true,
       frameRenderingPlaceholderBuilder: _placeholderBuilder,
       itemBuilder: _itemBuilder,
-      header: BusinessCardNewsHeader(
-        cardDetails: _cardDetailController.cardDetails,
-      ),
       sliversBuilder: (context, list) => [
+        SliverToBoxAdapter(
+          child: BusinessCardNewsHeader(
+            cardDetails: _cardDetailController.cardDetails,
+          ),
+        ),
         SliverPinnedToBoxAdapter(
           child: _pinnedHeader(),
         ),
         list,
       ],
     );
-  }
-
-  Widget _header() {
-    return Container(height: 60, color: Colors.red);
   }
 
   Widget _pinnedHeader() {
@@ -74,18 +73,23 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
   }
 
   Widget _itemBuilder(dynamic item, int index) {
-    return CompanyNewsItem(
-      dataList: _cardDetailController.newsList,
-      index: index,
-      footerType: FooterType.clerk,
-      handleCancelShow: (int index) {
-        String? newsId = _cardDetailController.newsList[index].id;
-        _businessCardController.handleNoShowNewsInClerk(newsId);
-      },
-      handleTopNews: (int index) {
-        String? newsId = _cardDetailController.newsList[index].id;
-        _businessCardController.handleTopNewsInClerk(newsId);
-      },
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      child: Obx(() => CompanyNewsItem(
+            dataList: _cardDetailController.newsList,
+            index: index,
+            footerType: _cardDetailController.isMindStore
+                ? FooterType.clerk
+                : FooterType.merchant,
+            handleCancelShow: (int index) {
+              String? newsId = _cardDetailController.newsList[index].id;
+              _businessCardController.handleNoShowNewsInClerk(newsId);
+            },
+            handleTopNews: (int index) {
+              String? newsId = _cardDetailController.newsList[index].id;
+              _businessCardController.handleTopNewsInClerk(newsId);
+            },
+          )),
     );
   }
 
