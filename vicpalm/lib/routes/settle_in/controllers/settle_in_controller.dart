@@ -345,12 +345,17 @@ class SettleInController extends GetxController with SettleInService {
     for (int i = 0; i < xList.length; i++) {
       final item = xList[i];
       if (item.code != null) {
-        final serv = <String, String>{};
-        serv["code"] = item.code!;
-        if (item.ticketCode != null) {
-          serv["ticketCode"] = item.ticketCode!;
+        ///排除年费
+        if (!item.code!.contains(".year") &&
+            !item.code!.contains(".quarter") &&
+            !item.code!.contains(".mouth")) {
+          final serv = <String, String>{};
+          serv["code"] = item.code!;
+          if (item.ticketCode != null) {
+            serv["ticketCode"] = item.ticketCode!;
+          }
+          array.add(serv);
         }
-        array.add(serv);
       }
     }
 
