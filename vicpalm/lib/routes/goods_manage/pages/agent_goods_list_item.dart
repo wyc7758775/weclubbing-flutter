@@ -1,10 +1,15 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_goods_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_options.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:weclubbing_design/widgets/button/button.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -20,12 +25,29 @@ class AgentGoodsListItem extends StatelessWidget {
   /// 显示数据
   final itemData = AgentGoodsItem();
 
+  /// 商品列表控制器
+  final _goodsManageController = Get.find<GoodsManageController>();
+
   ///
   AgentGoodsListItem({
     Key? key,
     required this.item,
   }) : super(key: key){
     itemData.initData(item);
+  }
+
+  /// 退出代理
+  void exitAgentApply() {
+    if (item.code != null) {
+      DSDialog.show(
+        titleText: '提示',
+        messageText: "是否退出该商品的代理商代理",
+        confirmText: '确定',
+        onConfirm: () {
+          _goodsManageController.productCancelAgent(item.code!, _goodsManageController.agentGoodsType);
+        },
+      );
+    }
   }
 
   @override
@@ -204,6 +226,55 @@ class AgentGoodsListItem extends StatelessWidget {
 
   /// 6. 功能按钮 编辑 - 更多 - 上下架 - 销售量
   Widget _buildOptions(BuildContext context) {
-    return GoodsOptionsWidget(type: GoodsItemType.agent);
+    final Map<String, Widget> agentOptions = {
+      '代理待发布': Row(
+        children: [
+          DSButton(
+            text: "一键发布",
+            type: DSButtonType.primary,
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
+          ),
+          DSButton(
+            text: "退出代理",
+            onPress: exitAgentApply,
+          ),
+          const SizedBox(
+            width: 8,
+          )
+        ],
+      ),
+      '代理待审核': Row(
+        children: [
+          DSButton(
+            text: "查看详情",
+            onPress: () {},
+          ),
+          const SizedBox(
+            width: 8,
+          ),
+          DSButton(
+            text: "取消申请",
+            onPress: exitAgentApply,
+          ),
+          const SizedBox(
+            width: 8,
+          )
+        ],
+      )
+    };
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
+      child: Obx(() => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const SizedBox(),
+          agentOptions[_goodsManageController.agentGoodsType] ??
+              Container()
+        ],
+      )),
+    );
   }
 }

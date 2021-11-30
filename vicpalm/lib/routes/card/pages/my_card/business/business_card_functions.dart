@@ -1,3 +1,5 @@
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_box.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,7 +13,10 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 名片详情 - 主要功能按钮部分
 class BusinessCardFunctions extends StatelessWidget {
   ///
-  BusinessCardFunctions({Key? key}) : super(key: key);
+  BusinessCardFunctions({Key? key, this.editCallBack}) : super(key: key);
+
+  /// 编辑回调
+  final Function? editCallBack;
 
   /// 商务名片 控制器
   final _businessCardController = Get.put(BusinessCardController());
@@ -27,8 +32,19 @@ class BusinessCardFunctions extends StatelessWidget {
             text: iconItem['text'] as String,
             iconWidget: _buildIcon(iconItem['icon'] as String),
             onPress: () {
-              _businessCardController
-                  .handleFunction(iconItem['text'] as String);
+              if (iconItem['router'] != null) {
+                _businessCardController.navRoutes<dynamic>(
+                    iconItem['router'] as BusinessCardRouteKeys);
+              } else {
+                if (iconItem['text'] == BusinessFunctions.clerkEdit) {
+                  if (editCallBack != null) {
+                    editCallBack!();
+                  }
+                  return;
+                }
+                _businessCardController
+                    .handleFunction(iconItem['text'] as String);
+              }
             },
           ),
         );

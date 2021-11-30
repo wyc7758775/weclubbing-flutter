@@ -160,12 +160,9 @@ class _UserWrapState extends State<UserWrap> {
 
     return Padding(
       padding: EdgeInsets.only(bottom: _safe + 88),
-      child: Container(
-        // color: context.color_white,
-        child: Obx(() => Get.find<UserController>().isMerchantMode
-            ? businessWidget
-            : userWidget),
-      ),
+      child: Obx(() => Get.find<UserController>().isMerchantMode
+          ? businessWidget
+          : userWidget),
     );
   }
 
@@ -420,7 +417,6 @@ class _UserWrapState extends State<UserWrap> {
   /// 我的店铺
   Widget _buildMyStore(BuildContext context) {
     return Obx(() {
-      final userInfo = _userController.userInfo;
       List<DSGridItem> childrenMyStore = _userGripController.getIconInMyStore();
       List<DSGridItem> childrenMgr = _userGripController.iconInMerchantManage();
       if (childrenMyStore.isEmpty && childrenMgr.isEmpty) {

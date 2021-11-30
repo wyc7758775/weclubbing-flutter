@@ -68,4 +68,13 @@ class CardPageKeys {
 
   /// 编辑名片
   static const String editCard = '/editCard';
+
+  /// 每日海报
+  static const String dailyPoster = '/dailyPoster';
+
+  /// 拍名片
+  static const String takeClerk = '/takeClerk';
+
+  /// 企业同事/旗下精英
+  static const String colleagueAddress = '/colleagueAddress';
 }
