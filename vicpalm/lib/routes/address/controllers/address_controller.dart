@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/services/address_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
 class AddressController extends GetxController with AddressService {
@@ -51,6 +52,17 @@ class AddressController extends GetxController with AddressService {
   /// 客户默认地址
   late Rx<CustomerAddress> customerAddressObs;
 
+  ///  列表控制器
+  final _listController = DSListController<CustomerAddress>().obs;
+
+  ///  列表控制器
+  DSListController<CustomerAddress> get listController => _listController.value;
+
+  ///  列表控制器
+  set listController(DSListController<CustomerAddress> value) {
+    _listController(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -87,11 +99,11 @@ class AddressController extends GetxController with AddressService {
   }
 
   ///编辑地址
-  void toEditAdder(int index) async {
-    final result = Get.toNamed<dynamic>(AddressPageKeys.editAddressPage,
-        arguments: _customerAddressList[index]);
+  void toEditAdder(CustomerAddress item) async {
+    final result =
+        Get.toNamed<dynamic>(AddressPageKeys.editAddressPage, arguments: item);
     if (await result == 'refresh') {
-      refreshAddress();
+      listController.refresh();
     }
   }
 

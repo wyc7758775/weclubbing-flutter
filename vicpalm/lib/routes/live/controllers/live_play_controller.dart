@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.da
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -140,16 +141,24 @@ class LivePlayController extends GetxController with CService, LivePushService {
     _aliPlayerController(value);
   }
 
+  ///  socket 控制器
+  final socketController = Get.find<WBSocketController>();
+
   /// 初始化
   @override
   void onInit() {
     super.onInit();
+    // 开启socket
+    socketController.start();
     init();
   }
 
+  /// 销毁
   @override
   void onClose() {
     aliPlayerController.dispose();
+    // 关闭socket
+    socketController.stop();
     super.onClose();
   }
 
