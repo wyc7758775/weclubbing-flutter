@@ -48,9 +48,9 @@ class MerchantDocument extends StatelessWidget {
                 if (size < 1024) {
                   sizeStr = "$size K";
                 } else if (size > 1024 && size < 1024 * 1024) {
-                  sizeStr = "${size / 1024} M";
+                  sizeStr = "${(size / 1024).toStringAsFixed(2)} M";
                 } else {
-                  sizeStr = "${size / 1024 / 1024} G";
+                  sizeStr = "${(size / 1024 / 1024).toStringAsFixed(2)} G";
                 }
 
                 String time = DateTime.fromMillisecondsSinceEpoch(
@@ -178,10 +178,12 @@ class MerchantDocument extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              sizeStr,
-                              style: TextStyle(
-                                  color: DSColors.black9, fontSize: 10),
+                            Flexible(
+                              child: Text(
+                                sizeStr,
+                                style: TextStyle(
+                                    color: DSColors.black9, fontSize: 10),
+                              ),
                             ),
                             Text(
                               time,

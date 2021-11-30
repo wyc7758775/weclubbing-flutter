@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_co
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_type_image.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -476,6 +477,10 @@ class MerchantHeader extends StatelessWidget {
                                       fontWeight: FontWeight.bold),
                                 ),
                               ),
+                              MerchantTypeImage(
+                                  merchantType:
+                                      merchantInfo.merchant?.merchantType ??
+                                          ""),
                               /*
                               Container(
                                 padding: const EdgeInsets.symmetric(
