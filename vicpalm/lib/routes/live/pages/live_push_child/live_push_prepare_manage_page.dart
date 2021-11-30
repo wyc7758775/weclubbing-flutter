@@ -11,6 +11,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'live_push_prepare_details_page.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
@@ -25,8 +27,7 @@ class LivePushPrepareManagePage extends StatefulWidget {
       _LivePushPrepareManagePageState();
 }
 
-class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
-    with WidgetsBindingObserver {
+class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
   /// 控制器
   final _livePushController = Get.find<LivePushController>();
 
@@ -163,12 +164,11 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage>
   }
 
   void _handlePress(LivePushPreparesList item, int index) {
-    // Get.toNamed<void>(
-    //   IMPageKeys.imChatDetail,
-    //   arguments: IMChatDetailPageProps(
-    //     id: item.groupId!,
-    //     type: EMConversationType.GroupChat,
-    //   ),
-    // );
+    Get.toNamed<void>(
+      LivePageKeys.livePushPrepareDetails,
+      arguments: LivePushPrepareDetailsProps(
+        prepareItem: item,
+      ),
+    );
   }
 }

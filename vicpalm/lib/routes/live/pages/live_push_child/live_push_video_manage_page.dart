@@ -15,7 +15,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 直播-主播端-预播管理
+/// 直播-主播端-录制管理
 @GetXRouteGetPage(
     name: LivePageKeys.LiveVideoManagePage, binding: LivePushBinding)
 class LivePushVideoManagePage extends StatefulWidget {
@@ -36,7 +36,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const DSNavBar(
-        titleText: '预播管理',
+        titleText: '录制播管理',
       ),
       body: _getContent(context),
     );
