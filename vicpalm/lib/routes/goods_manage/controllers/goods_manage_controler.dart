@@ -8,8 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_tag_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -437,6 +435,14 @@ class GoodsManageController extends GetxController with GoodsManageService {
       if (result != null) {
         if (sourceType == 'self_sell') {
           selfGoodsTypeListData = result;
+          bool isFindCategoryCode = false;
+          for (int i = 0; i < selfGoodsTypeListData.length; i++) {
+            if (selfTabCategoryCode == selfGoodsTypeListData[i].code) {
+              isFindCategoryCode = true;
+              break;
+            }
+          }
+          if (!isFindCategoryCode) selfTabCategoryCode = "0";
           final allItem = EventTypesTypeList();
           allItem.code = '0';
           allItem.name = '全部';
@@ -444,6 +450,14 @@ class GoodsManageController extends GetxController with GoodsManageService {
           selfGoodsTypeListData.insert(0, allItem);
         }else {
           agentGoodsTypeListData = result;
+          bool isFindCategoryCode = false;
+          for (int i = 0; i < agentGoodsTypeListData.length; i++) {
+            if (agentTabEventCategoryCode == agentGoodsTypeListData[i].code) {
+              isFindCategoryCode = true;
+              break;
+            }
+          }
+          if (!isFindCategoryCode) agentTabEventCategoryCode = "0";
           final allItem = EventTypesTypeList();
           allItem.code = '0';
           allItem.name = '全部';
@@ -460,6 +474,14 @@ class GoodsManageController extends GetxController with GoodsManageService {
       final result = await getAgentTagListTypeListReq(statuses: json.encode(_awaitStatuses), agentCode: _userController.userInfo.merchantCode!);
       if (result != null) {
         agentTagListData = result;
+        bool isFindCategoryCode = false;
+        for (int i = 0; i < agentTagListData.length; i++) {
+          if (agentTabTagTagCodes == agentTagListData[i].code) {
+            isFindCategoryCode = true;
+            break;
+          }
+        }
+        if (!isFindCategoryCode) agentTabTagTagCodes = "0";
         final allItem = ProductAgentTagListEntity();
         allItem.code = '0';
         allItem.name = '全部';
@@ -467,5 +489,57 @@ class GoodsManageController extends GetxController with GoodsManageService {
         agentTagListData.insert(0, allItem);
       }
     }
+  }
+
+  /// 更新商品状态，上下架
+  /// * 参数
+  ///
+  /// * [eventCode] 类型: [String], 商品code
+  /// * [status] 类型: [int], 1：上架， 2：下架
+  /// * [key] 类型: [String], 当前tab页
+  Future<void> eventItemUpdateStatus(String eventCode, int status, String key) async {
+    eventUpdateStatus(eventCode, status).then((value) {
+      if (value) {
+        //重新刷新列表
+        getTestGoodsList(key: key);
+        //重新刷新分类
+        String type = agentGoodsTypeList.contains(key) ? "agent" : "self_sell";
+        getEventTypeList(type);
+      }
+    });
+  }
+
+  /// 删除商品
+  /// * 参数
+  ///
+  /// * [eventCode] 类型: [String], 商品code
+  /// * [typeCode] 类型: [String], 商品类型，typeCode
+  /// * [key] 类型: [String], 当前tab页
+  Future<void> eventItemCancel(String eventCode, String typeCode, String key) async {
+    eventCancel(eventCode, typeCode).then((value) {
+      if (value) {
+        //重新刷新列表
+        getTestGoodsList(key: key);
+        //重新刷新分类
+        String type = agentGoodsTypeList.contains(key) ? "agent" : "self_sell";
+        getEventTypeList(type);
+      }
+    });
+  }
+
+  /// 退出代理
+  /// * 参数
+  ///
+  /// * [code] 类型: [String], code
+  /// * [key] 类型: [String], 当前tab页
+  Future<void> productCancelAgent(String code, String key) async {
+    eventAgent(code).then((value) {
+      if (value) {
+        //重新刷新列表
+        getTestGoodsList(key: key);
+        //重新刷新分类
+        getAgentTagListTypeList();
+      }
+    });
   }
 }

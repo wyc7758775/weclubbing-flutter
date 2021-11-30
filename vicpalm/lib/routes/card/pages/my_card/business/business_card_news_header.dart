@@ -7,8 +7,10 @@ import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/flutter_plugin_record.dart';
@@ -23,11 +25,11 @@ class BusinessCardNewsHeader extends StatelessWidget {
   BusinessCardNewsHeader({Key? key, required this.cardDetails})
       : super(key: key);
 
-  /// 语音
-  // final _businessPartController = Get.put(BusinessPartController());
+  ///  商务名片控制器
+  final _businessCardController = Get.find<BusinessCardController>();
 
   /// 音频录制
-  FlutterPluginRecord recordPlugin = FlutterPluginRecord();
+  final FlutterPluginRecord recordPlugin = FlutterPluginRecord();
 
   ///
   final CardInfoResponseData cardDetails;
@@ -50,20 +52,22 @@ class BusinessCardNewsHeader extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    return _buildContainer(
+    // final player = AudioPlayer();
+    // final String voiceTime = recordPlugin.
+    return Obx(() => _buildContainer(
         title: '语音介绍',
         child: DSTouchable(
             onPress: () async {
-              // if (_businessPartController.isPlay) {
-              //   recordPlugin.stopPlay();
-              //   _businessPartController.isPlay = false;
-              // } else {
-              //   recordPlugin.playByPath(
-              //     cardDetails.voiceUrl ?? '',
-              //     "url",
-              //   );
-              //   _businessPartController.isPlay = true;
-              // }
+              if (_businessCardController.isPlayRecord) {
+                recordPlugin.stopPlay();
+                _businessCardController.isPlayRecord = false;
+              } else {
+                recordPlugin.playByPath(
+                  cardDetails.voiceUrl ?? '',
+                  "url",
+                );
+                _businessCardController.isPlayRecord = true;
+              }
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -95,15 +99,14 @@ class BusinessCardNewsHeader extends StatelessWidget {
                     SizedBox(
                       width: Get.context!.wbSize.s8,
                     ),
-                    DSIcon(
-                      icon: Iconfont.iconVideo,
-                      color: Colors.blue,
-                      size: Get.context!.wbSize.iconSize24,
-                    )
+                    PlayVoiceLoading(
+                      isPlays: _businessCardController.isPlayRecord,
+                      size: const Size(15, 15),
+                    ),
                   ],
                 ),
               ],
-            )));
+            ))));
   }
 
   Widget _buildSign() {

@@ -73,9 +73,6 @@ class _BusinessPageState extends State<BusinessPage>
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
-  /// 名片展示数据
-  // final _cardDetails = CardInfoResponseData().obs;
-
   /// 标题栏
   late AppBar appBar;
 
@@ -127,25 +124,6 @@ class _BusinessPageState extends State<BusinessPage>
                       );
                     }
                   });
-                },
-              ),
-              DSPopoverAction(
-                icon: Icons.star_border,
-                text: '通讯录',
-                onPress: () {
-                  Get.toNamed<dynamic>(
-                    CardPageKeys.addressBook,
-                    arguments: {"type": "cardDetails", "params": ""},
-                  );
-                },
-              ),
-              DSPopoverAction(
-                icon: Icons.edit_road,
-                text: '编辑名片',
-                onPress: () {
-                  if (widget.editCallBack != null) {
-                    widget.editCallBack!();
-                  }
                 },
               ),
               DSPopoverAction(
@@ -308,9 +286,11 @@ class _BusinessPageState extends State<BusinessPage>
                   _buildCardCover(context)
                 ],
               ),
-              BusinessCardFunctions(),
+              BusinessCardFunctions(
+                editCallBack: widget.editCallBack,
+              ),
               const BusinessCardCopartner(),
-              const BusinessCardLive(),
+              BusinessCardLive(),
               const BusinessCardSign(),
             ],
           ),

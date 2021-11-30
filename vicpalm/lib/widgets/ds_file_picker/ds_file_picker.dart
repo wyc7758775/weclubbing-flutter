@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:flutter/material.dart';
@@ -152,7 +153,8 @@ class _DSFilePickerState extends State<DSFilePicker> {
 
       String? thumbnail;
       if (checkVideo(item)) {
-        thumbnail = await getThumbnail(item);
+        thumbnail = Util.getVideoShotImg(item, 1);
+        // thumbnail = await getThumbnail(item);
         fileInfo.thumbnailImage = thumbnail;
       } else {}
     }
@@ -358,12 +360,19 @@ class _DSFilePickerState extends State<DSFilePicker> {
             child: Stack(
               children: [
                 item.thumbnailImage != null
-                    ? Image.file(
-                        File(item.thumbnailImage!),
-                        width: cellWidth,
-                        height: cellHeight,
-                        fit: BoxFit.cover,
-                      )
+                    ? item.thumbnailImage!.startsWith("http")
+                        ? Image.network(
+                            item.thumbnailImage!,
+                            width: cellWidth,
+                            height: cellHeight,
+                            fit: BoxFit.cover,
+                          )
+                        : Image.file(
+                            File(item.thumbnailImage!),
+                            width: cellWidth,
+                            height: cellHeight,
+                            fit: BoxFit.cover,
+                          )
                     : item.url != null
                         ? Image.network(
                             item.url!,
