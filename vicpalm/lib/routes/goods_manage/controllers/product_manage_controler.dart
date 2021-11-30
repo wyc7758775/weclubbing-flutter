@@ -213,11 +213,51 @@ class ProductManageController extends GetxController with GoodsManageService {
     final result = await getProductTypeListReq(storeCode: storeCode, statuses: statuses, showHidden: _hidden);
     if (result != null && result.typeList != null) {
       productTypeListData = result.typeList!;
+      bool isFindCategoryCode = false;
+      for (int i = 0; i < productTypeListData.length; i++) {
+        if (categoryCode == productTypeListData[i].code) {
+          isFindCategoryCode = true;
+          break;
+        }
+      }
+      if (!isFindCategoryCode) categoryCode = "0";
+
       final allItem = ProductTypeTypeList();
       allItem.code = '0';
       allItem.name = '全部';
       allItem.count = 0;
       productTypeListData.insert(0, allItem);
     }
+  }
+
+  /// 货源上下架
+  /// * 参数
+  ///
+  /// * [productCode] 类型: [String], 货源code
+  /// * [status] 类型: [int], 1：上架， 2：下架
+  Future<void> productItemUpdateStatus(String productCode, int status, String key) async {
+    productUpdateStatus(productCode, status).then((value) {
+      if (value) {
+        //重新刷新列表
+        getProductList(key: key);
+        //重新刷新分类
+        getProductTypeList();
+      }
+    });
+  }
+
+  /// 删除货源
+  /// * 参数
+  ///
+  /// * [productCode] 类型: [String], 货源code
+  Future<void> productItemCancel(String productCode, String key) async {
+    productCancel(productCode).then((value) {
+      if (value) {
+        //重新刷新列表
+        getProductList(key: key);
+        //重新刷新分类
+        getProductTypeList();
+      }
+    });
   }
 }
