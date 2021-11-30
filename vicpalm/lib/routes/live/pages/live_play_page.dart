@@ -1,6 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
@@ -11,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -81,6 +84,23 @@ class _LivePlayPageState extends State<LivePlayPage>
           .getUrl(chatroomId: roomId)
           .then((value) => controller.url = value);
     }
+    controller.socketController.on(WBSocketPushType.toGroupNoneResponse,
+        (old, next, json) {
+      Logger().debug(old);
+      Logger().debug(next);
+      Logger().debug(json);
+    });
+    controller.socketController.on(WBSocketPushType.toGroupNeedResponse,
+        (old, next, json) {
+      Logger().debug(old);
+      Logger().debug(next);
+      Logger().debug(json);
+    });
+    controller.socketController.on(WBSocketPushType.toUser, (old, next, json) {
+      Logger().debug(old);
+      Logger().debug(next);
+      Logger().debug(json);
+    });
   }
 
   @override
@@ -735,8 +755,8 @@ class _LivePlayPageState extends State<LivePlayPage>
     }
     return DSTouchable(
       onPress: () {
-        print(index);
-        print(item.toJson());
+        // print(index);
+        // print(item.toJson());
       },
       child: Container(
         decoration: BoxDecoration(
@@ -780,6 +800,10 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   ///  红包组件
   Widget redBagIcon(String url, String money) {
+    url.startsWith("http")
+        ? null
+        : url = "${Urls.mediaPrefix}${url.substring(url.indexOf("o") - 1)}";
+
     return SizedBox(
       height: 80,
       width: 80,

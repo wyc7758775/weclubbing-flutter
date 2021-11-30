@@ -7,8 +7,11 @@ import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_plugin_record/flutter_plugin_record.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
@@ -17,8 +20,14 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 动态列表 的 头部信息
 class BusinessCardNewsHeader extends StatelessWidget {
   ///
-  const BusinessCardNewsHeader({Key? key, required this.cardDetails})
+  BusinessCardNewsHeader({Key? key, required this.cardDetails})
       : super(key: key);
+
+  /// 语音
+  // final _businessPartController = Get.put(BusinessPartController());
+
+  /// 音频录制
+  FlutterPluginRecord recordPlugin = FlutterPluginRecord();
 
   ///
   final CardInfoResponseData cardDetails;
@@ -37,10 +46,64 @@ class BusinessCardNewsHeader extends StatelessWidget {
   }
 
   Widget _buildAudio() {
-    if (cardDetails.videoUrl == null || cardDetails.videoUrl == '') {
+    if (cardDetails.voiceUrl == null || cardDetails.voiceUrl == '') {
       return const SizedBox.shrink();
     }
-    return Container();
+
+    return _buildContainer(
+        title: '语音介绍',
+        child: DSTouchable(
+            onPress: () async {
+              // if (_businessPartController.isPlay) {
+              //   recordPlugin.stopPlay();
+              //   _businessPartController.isPlay = false;
+              // } else {
+              //   recordPlugin.playByPath(
+              //     cardDetails.voiceUrl ?? '',
+              //     "url",
+              //   );
+              //   _businessPartController.isPlay = true;
+              // }
+            },
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    DSImage.network(cardDetails.merchantHeadimg ?? '',
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.cover,
+                        shape: BoxShape.rectangle,
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(12))),
+                    SizedBox(
+                      width: Get.context!.wbSize.s8,
+                    ),
+                    Text(
+                      '语音介绍',
+                      style: Get.context!.t13,
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Text(
+                      "''3",
+                      style: Get.context!.t13,
+                    ),
+                    SizedBox(
+                      width: Get.context!.wbSize.s8,
+                    ),
+                    DSIcon(
+                      icon: Iconfont.iconVideo,
+                      color: Colors.blue,
+                      size: Get.context!.wbSize.iconSize24,
+                    )
+                  ],
+                ),
+              ],
+            )));
   }
 
   Widget _buildSign() {
@@ -64,24 +127,44 @@ class BusinessCardNewsHeader extends StatelessWidget {
     if (cardDetails.videoUrl == null || cardDetails.videoUrl == '') {
       return const SizedBox.shrink();
     }
-
     final String shotImg = Util.getVideoShotImg(cardDetails.videoUrl ?? '', 1);
 
     return _buildContainer(
         title: '视频介绍',
         child: Column(
           children: [
-            DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(BasePageKeys.simpleVideo,
-                      arguments: SimpleVideoProps(url: cardDetails.videoUrl));
-                },
-                child: DSImage.network(shotImg,
-                    width: double.infinity,
-                    height: 200,
-                    fit: BoxFit.cover,
-                    shape: BoxShape.rectangle,
-                    borderRadius: const BorderRadius.all(Radius.circular(12)))),
+            Stack(
+              children: [
+                DSTouchable(
+                    onPress: () {
+                      Get.toNamed<dynamic>(BasePageKeys.simpleVideo,
+                          arguments:
+                              SimpleVideoProps(url: cardDetails.videoUrl));
+                    },
+                    child: Stack(
+                      children: [
+                        DSImage.network(shotImg,
+                            width: double.infinity,
+                            height: 200,
+                            fit: BoxFit.cover,
+                            shape: BoxShape.rectangle,
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(12))),
+                        Center(
+                          child: SizedBox(
+                            width: double.infinity,
+                            height: 200,
+                            child: DSIcon(
+                              icon: Iconfont.iconVideo,
+                              color: Colors.white,
+                              size: Get.context!.wbSize.iconSize44,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )),
+              ],
+            ),
             SizedBox(
               height: Get.context!.wbSize.s8,
             ),
