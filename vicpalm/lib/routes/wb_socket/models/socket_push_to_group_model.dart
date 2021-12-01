@@ -18,7 +18,8 @@ class WBSocketPushToGroupModel extends WBSocketPushBaseModel {
     String? text,
     int? cid,
     int? ct,
-  })  : assert(type == WBSocketPushType.toGroupNeedResponse ||
+  })  : assert(type == WBSocketPushType.setGroup ||
+            type == WBSocketPushType.toGroupNeedResponse ||
             type == WBSocketPushType.toGroupNoneResponse),
         super(
           type: type ?? WBSocketPushType.toGroupNeedResponse,
@@ -33,8 +34,12 @@ class WBSocketPushToGroupModel extends WBSocketPushBaseModel {
     final _base = WBSocketPushBaseModel.fromJson(json);
     type = _base.type;
     text = _base.text;
+    textData = _base.textData;
     cid = _base.cid;
     ct = _base.ct;
+    sid = _base.sid;
+    st = _base.st;
+    srcUid = _base.srcUid;
   }
 
   /// 无响应
@@ -57,6 +62,14 @@ class WBSocketPushToGroupModel extends WBSocketPushBaseModel {
 
   ///
   String? groupId;
+
+  ///
+  @override
+  Map<String, dynamic> toReply() {
+    final map = super.toReply();
+    map['groupId'] = groupId;
+    return map;
+  }
 
   ///
   @override
