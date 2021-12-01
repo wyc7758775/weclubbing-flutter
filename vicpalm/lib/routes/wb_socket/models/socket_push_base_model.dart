@@ -82,9 +82,15 @@ class WBSocketPushBaseModel {
     final map = <String, dynamic>{};
     map['type'] = typeValue;
     map['typemsg'] = typeValue;
-    map['text'] = text;
-    map['_cid'] = cid;
-    map['_ct'] = ct;
+    if (text != null) {
+      map['text'] = text;
+    }
+    if (cid != null) {
+      map['_cid'] = cid;
+    }
+    if (ct != null) {
+      map['_ct'] = ct;
+    }
     return map;
   }
 

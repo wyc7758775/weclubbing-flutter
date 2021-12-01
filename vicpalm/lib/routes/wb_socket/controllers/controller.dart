@@ -269,7 +269,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       }
     }
     // 存在sid&st，代表服务端派发
-    else if (_next.sid != null && _next.st != null) {
+    if (_next.sid != null && _next.st != null) {
       // 是否需要发送回执
       bool _shouldReply = false;
       // 异步监听回调
@@ -283,6 +283,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       }
       // 若存在_sid,_st，需原路推送_sid,_st
       if (_shouldReply) {
+        _debugPrint('socket replay');
         push(_next, reply: true);
       }
     }
@@ -510,15 +511,15 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     if (!_success) {
       return _success;
     }
-    final _data = {
-      'type': WBSocketMsgPushType.liveJoinGroup,
-      'typeCode': WBSocketMsgPushType.liveJoinGroup,
-    };
-    if (data != null) {
-      data['type'] = WBSocketMsgPushType.liveJoinGroup;
-      data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
-    }
-    return pushToGroupWithData(groupId, data: data ?? _data);
+    // final _data = {
+    //   'type': WBSocketMsgPushType.liveJoinGroup,
+    //   'typeCode': WBSocketMsgPushType.liveJoinGroup,
+    // };
+    // if (data != null) {
+    //   data['type'] = WBSocketMsgPushType.liveJoinGroup;
+    //   data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
+    // }
+    return pushToGroupWithData(groupId); // , data: data ?? _data
   }
 
   /// 推送文件给群组
