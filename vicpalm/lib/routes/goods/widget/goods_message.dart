@@ -140,7 +140,7 @@ class _GoodsMessageState extends State<GoodsMessage> {
           if (goods.product?.autoFinishTime != null) {
             var temp = DateTime.now()
                 .add(Duration(days: goods.product!.autoFinishTime!));
-            finishTime = "需在${temp.format(format: "MM-dd HH:mm")}钱核销使用";
+            finishTime = "需在${temp.format(format: "MM-dd HH:mm")}前核销使用";
           }
           break;
         case "logistics":

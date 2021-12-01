@@ -16,6 +16,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/radio/radio.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单列表Item
 class OrderItem extends StatelessWidget {
@@ -61,10 +62,10 @@ class OrderItem extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildMerchantInfo(),
+          _buildMerchantInfo(context),
           _buildGoodsInfo(),
-          _buildFinalPrice(),
-          _buildAddress(),
+          _buildFinalPrice(context),
+          _buildAddress(context),
           _buildAgentInfo(),
           _buildOptions()
         ],
@@ -73,7 +74,7 @@ class OrderItem extends StatelessWidget {
   }
 
   /// 头部企业信息和订单已完成情况
-  Widget _buildMerchantInfo() {
+  Widget _buildMerchantInfo(BuildContext context) {
     if (order.items!.isEmpty) {
       return const SizedBox();
     }
@@ -129,14 +130,14 @@ class OrderItem extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: DSText(
                     data: companyName,
-                    style: TextStyle(fontSize: 15, color: DSColors.black),
+                    style: Get.context!.t13,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
               DSText(
                 data: orderStatusText,
-                style: TextStyle(color: DSColors.black9, fontSize: 14),
+                style: Get.context!.t13.color_primary(context),
               ),
             ],
           ),
@@ -166,43 +167,49 @@ class OrderItem extends StatelessWidget {
   }
 
   /// 价格 件数 总结
-  Widget _buildFinalPrice() {
+  Widget _buildFinalPrice(BuildContext context) {
     final String total = Util.getPriceInFen2yuan(order.totalPrice.toString());
     final String count = order.count.toString();
     final String carriage = order.carriage == 0
         ? "包邮"
         : (order.carriage ?? 1 / 100).toDouble().toString();
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12.5),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+        border: Border(bottom: BorderSide(color: Get.context!.color_f1f2f5)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           DSText(
             data: "共$count件",
-            style: TextStyle(fontSize: 14, color: DSColors.black9),
+            style: Get.context!.t12.fw500.color_858c96(context),
           ),
           const SizedBox(
             width: 10,
           ),
           DSText(
-            data: "运费：$carriage",
-            style: TextStyle(fontSize: 14, color: DSColors.black9),
+            data: "运费:$carriage",
+            style: Get.context!.t12.fw500.color_858c96(context),
           ),
-          const SizedBox(
-            width: 10,
+          SizedBox(
+            width: Get.context!.wbSize.s8,
           ),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               DSText(
-                data: "需付：",
-                style: TextStyle(fontSize: 14, color: DSColors.black9),
+                data: "需付:",
+                style: Get.context!.t13.fw500.color_27292b(context),
+              ),
+              Text(
+                '￥',
+                style: Get.context!.t12.fw500.color_27292b(context),
               ),
               DSText(
-                data: "￥$total",
-                style: TextStyle(fontSize: 16, color: DSColors.color_FF6300),
+                data: total,
+                style: Get.context!.t18.fw500.color_27292b(context),
               )
             ],
           )
@@ -212,7 +219,7 @@ class OrderItem extends StatelessWidget {
   }
 
   /// 核销地址
-  Widget _buildAddress() {
+  Widget _buildAddress(BuildContext context) {
     if (order.addressType != 'merchant') {
       return const SizedBox();
     }
@@ -221,7 +228,7 @@ class OrderItem extends StatelessWidget {
     final String lat = order.lat.toString();
     final String lng = order.lng.toString();
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
+      padding: EdgeInsets.only(top: context.wbSize.s12),
       child: DSTouchable(
         onPress: () {
           Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation, parameters: {
@@ -244,17 +251,19 @@ class OrderItem extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('核销地址', style: TextStyle(color: Colors.black)),
+                Text('核销地址', style: Get.context!.t14.color_27292b(context)),
                 const SizedBox(
                   height: 4,
                 ),
                 SizedBox(
                   width: 250,
-                  child: Text(address,
-                      overflow: TextOverflow.ellipsis,
-                      softWrap: false,
-                      style: const TextStyle(color: Colors.black)),
-                ),
+                  child: Text(
+                    address,
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: false,
+                    style: Get.context!.t13,
+                  ),
+                )
               ],
             )
           ],

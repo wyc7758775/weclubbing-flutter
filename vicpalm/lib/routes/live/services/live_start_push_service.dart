@@ -1,0 +1,192 @@
+import 'dart:convert';
+import 'dart:convert' as convert;
+
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
+
+/// 开始直播数据层服务
+mixin LiveStartPushService {
+  /// 创建聊天室
+  ///
+  /// 参数：
+  /// * [maxusers] 类型: [int], 最大人数（默认5000
+  /// * [name] 类型: [String], 企业昵称
+  /// * [description] 类型: [String], 描述
+  /// * [merchantCode] 类型: [String], 商家code
+  ///
+  Future<PostCreateChatroomEntity?> postRequestCreateChatroom(
+    String name,
+    String description,
+    int maxusers,
+    String merchantCode,
+  ) async {
+    try {
+      var objson = {
+        "name": name,
+        "description": description,
+        'maxusers': maxusers,
+        'merchantCode': merchantCode
+      };
+      String jsonString = convert.jsonEncode(objson);
+      final _result = await ApiClient().postResult<PostCreateChatroomEntity>(
+          path: LiveApiKeys.postCreateChatroom,
+          query: <String, dynamic>{
+            'json': jsonString,
+          });
+      if (_result.isDataValid && _result.data!.id != null) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'createChatroom,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取推流地址
+  ///
+  /// 参数：
+  /// * [chatroomId] 类型: [String], 聊天室ID
+  ///
+  Future<String?> getRequestPushUrl(
+    String chatroomId,
+  ) async {
+    try {
+      final _result = await ApiClient().getResult<String>(
+          path: LiveApiKeys.getPushUrl,
+          query: <String, dynamic>{
+            'chatroomId': chatroomId,
+          });
+      if (_result.isDataValid && _result.data!.isNotEmpty) {
+        return _result.data!;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getPushUrl,',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 修改直播间图片与标题
+  ///
+  /// 参数：
+  /// * [description] 类型: [String], 直播间标题
+  /// * [bgUrl] 类型: [String], 直播间图片
+  /// * [chatroomId] 类型: [String], 聊天室ID
+  ///
+  Future<String> postUpdateChatroomInfo(
+    String description,
+    String bgUrl,
+    String chatroomId,
+  ) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+          path: LiveApiKeys.postUpdateChatroomInfo,
+          query: <String, dynamic>{
+            'description': description,
+            'bgUrl': bgUrl,
+            'chatroomId': chatroomId,
+          });
+      if (_result.isDataValid) {
+        return 'successful';
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return 'failure';
+  }
+
+  /// 获取企业已发布商品类型
+  /// 参数：
+  /// * [merchantCode] 类型: [String], 必填 商家code   hidden
+  ///
+  Future<CompanyGoodsType?> getCompanyGoodsTypeList(
+      {required String merchantCode}) async {
+    var map = <String, dynamic>{
+      'storeCode': merchantCode,
+      'countEvent': 0,
+      'excludeEmpty': 1,
+      'statuses': json.encode([1]),
+      'productStatuses': json.encode([1]),
+      'typeCodes': json.encode(['inreward']),
+    };
+    try {
+      final _result = await ApiClient().getResult<CompanyGoodsType>(
+          path: LiveApiKeys.getEventTypeList, query: map);
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getEventTypeList', error: e);
+    }
+  }
+
+  /// 获取录制模板列表
+  Future<ApiClientResult<List<LiveStartGetRecordingTemplateListEntity>>?>
+      getRecordingTemplateListService() async {
+    try {
+      final _result = await ApiClient()
+          .getResult<List<LiveStartGetRecordingTemplateListEntity>>(
+              path: LiveApiKeys.getRecordingTemplateList);
+      if (_result.isDataValid && _result.data!.isNotEmpty) {
+        return _result;
+      }
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getRecordingTemplateListService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 新增与编辑预播
+  /// 参数：
+  ///  *  [title] 类型: [String], 必填 标题
+  ///  *  [bgUrl]类型: [String], 必填  封面
+  ///  *  [beginTime] 类型: [String], 必填 预播时间
+  ///  *  [chatroomId] 类型: [String], 必填 房间ID
+  ///  *  [id] 类型: [String], 必填 文件ID
+  ///
+  Future<CompanyGoodsType?> getAddandEditorPrepare(
+      {required String merchantCode}) async {
+    var map = <String, dynamic>{
+      'title': '',
+      'bgUrl': '',
+      'beginTime': '',
+      'chatroomId': '',
+      'id': '',
+    };
+    try {
+      final _result = await ApiClient().getResult<CompanyGoodsType>(
+          path: LiveApiKeys.postAddPrecastInsert, query: map);
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getEventTypeList', error: e);
+    }
+  }
+}

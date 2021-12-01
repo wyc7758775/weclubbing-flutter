@@ -1,10 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/start_widgets/live_start_head_widgest.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 直播-主播端直播开始界面-开直播
 class LiveStartPageLive extends StatefulWidget {
@@ -22,23 +23,19 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
 
   bool _isSecret = false;
 
-  final _controller = Get.find<LiveStartController>();
+  final _controller = Get.find<LiveStartPushController>();
 
   @override
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
+      backgroundColor: const Color(0xff252537),
       body: DSLoader(
-        request: () async {
-          await _controller.loadData();
-          if (_controller.pushUrl.isEmpty) {
-            return const DSLoaderEvent.error(message: "直播间请求错误");
-          }
-          return const DSLoaderEvent.done();
-        },
+        request: _controller.loadData,
+        textStyle: context.t15.color_white(context),
+        reloadTextStyle: context.t15.color_white(context),
         builder: (BuildContext context) {
           return Container(
-            color: Colors.black,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceAround,

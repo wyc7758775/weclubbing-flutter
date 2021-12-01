@@ -3,9 +3,9 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -40,7 +40,7 @@ class ReceivingAddressPage extends StatelessWidget {
               final result =
                   Get.toNamed<dynamic>(AddressPageKeys.addAddressPage);
               if (await result == 'refresh') {
-                _addressController.refreshAddress();
+                _addressController.listController.refresh();
               }
             },
             child: Row(
@@ -54,120 +54,100 @@ class ReceivingAddressPage extends StatelessWidget {
             ))
       ],
       backgroundColor: DSColors.color_F8,
-      body: EasyRefresh(
-        onRefresh: () async {
-          _addressController.refreshAddress();
-        },
-        firstRefresh: true,
-        child: getContent(context),
-      ),
+      body: getContent(context),
     );
   }
 
   ///body 内容
-  /// todo: @jiejiejie: items少下划线
   Widget getContent(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 13, 18, 13),
       margin: const EdgeInsets.only(top: 12),
       color: DSColors.white,
-      child: Obx(
-        () => ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _addressController.customerAddressList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return Row(
-                children: [
-                  Flexible(
-                    child: DSTouchable(
-                        onPress: () {
-                          if (Get.arguments != null) {
-                            ReceivingAddressPageProps _props =
-                                Get.arguments as ReceivingAddressPageProps;
-                            _props.callback(
-                                _addressController.customerAddressList[index]);
-                          } else {
-                            _addressController.chooseAdder(index);
-                          }
-                        },
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    _addressController
-                                            .customerAddressList[index]
-                                            .linkman ??
-                                        '',
-                                    style: TextStyle(
-                                        color: DSColors.black3, fontSize: 16),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: 15),
-                                Text(
-                                  _addressController
-                                          .customerAddressList[index].phone ??
-                                      '',
+      child: DSList<CustomerAddress>.list(
+          listController: _addressController.listController,
+          requestNetworkData: (int index) async {
+            final result = await _addressController.getCustomerAddressList();
+            return DSListRequestNetworkResult<CustomerAddress>(
+              noMore: true,
+              data: result,
+            );
+          },
+          itemBuilder: (CustomerAddress item, int index) {
+            return Row(
+              children: [
+                Flexible(
+                  child: DSTouchable(
+                      onPress: () {
+                        if (Get.arguments != null) {
+                          ReceivingAddressPageProps _props =
+                              Get.arguments as ReceivingAddressPageProps;
+                          _props.callback(item);
+                        } else {
+                          _addressController.chooseAdder(index);
+                        }
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  item.linkman ?? '',
                                   style: TextStyle(
-                                      fontSize: 14, color: DSColors.black6),
+                                      color: DSColors.black3, fontSize: 16),
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                if (_addressController
-                                        .customerAddressList[index].isDefault ==
-                                    1)
-                                  Container(
-                                      margin: const EdgeInsets.only(left: 20),
-                                      width: 47,
-                                      height: 22,
-                                      decoration: BoxDecoration(
-                                          color: DSColors.lightBlue50,
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(4.0))),
-                                      child: DSImage.asset(
-                                          "assets/images/label_moren@3x.png"))
-                              ],
-                            ),
-                            const SizedBox(height: 12),
-                            Text(
-                              (_addressController.customerAddressList[index]
-                                          .provinceName ??
-                                      '') +
-                                  (_addressController.customerAddressList[index]
-                                          .cityName ??
-                                      '') +
-                                  (_addressController.customerAddressList[index]
-                                          .areaName ??
-                                      '') +
-                                  (_addressController
-                                          .customerAddressList[index].address ??
-                                      ''),
-                              style: TextStyle(
-                                  color: DSColors.black3, fontSize: 16),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        )),
-                  ),
-                  Container(
-                    width: 20,
-                    height: 20,
-                    margin: const EdgeInsets.fromLTRB(31, 62, 6, 28),
-                    child: DSTouchable(
-                        onPress: () {
-                          _addressController.toEditAdder(index);
-                        },
-                        child: DSImage.asset("assets/images/icon_edit@3x.png")),
-                  ),
-                ],
-              );
-            }),
-      ),
+                              ),
+                              const SizedBox(width: 15),
+                              Text(
+                                item.phone ?? '',
+                                style: TextStyle(
+                                    fontSize: 14, color: DSColors.black6),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              if (item.isDefault == 1)
+                                Container(
+                                    margin: const EdgeInsets.only(left: 20),
+                                    width: 47,
+                                    height: 22,
+                                    decoration: BoxDecoration(
+                                        color: DSColors.lightBlue50,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(4.0))),
+                                    child: DSImage.asset(
+                                        "assets/images/label_moren@3x.png"))
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            (item.provinceName ?? '') +
+                                (item.cityName ?? '') +
+                                (item.areaName ?? '') +
+                                (item.address ?? ''),
+                            style:
+                                TextStyle(color: DSColors.black3, fontSize: 16),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      )),
+                ),
+                Container(
+                  width: 20,
+                  height: 20,
+                  margin: const EdgeInsets.fromLTRB(31, 62, 6, 28),
+                  child: DSTouchable(
+                      onPress: () {
+                        _addressController.toEditAdder(item);
+                      },
+                      child: DSImage.asset("assets/images/icon_edit@3x.png")),
+                ),
+              ],
+            );
+          }),
     );
   }
 }

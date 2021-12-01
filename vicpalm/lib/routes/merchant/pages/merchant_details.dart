@@ -13,12 +13,14 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_elite.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_intro.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_news.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_list.dart';
@@ -64,6 +66,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 企业详情实体
   final merchantInfo = CompanyInfo().obs;
+
+  /// 自控地图数据
+  final merchantMapData = MerchantMapInfo().obs;
 
   /// 是否显示签到
   final showSign = false.obs;
@@ -227,6 +232,15 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     });
   }
 
+  /// 获取自控地图数据
+  void getMerchantMapData() {
+    controller
+        .getMerchantMapData(merchantCode: "664726862303105221")
+        .then((value) {
+      merchantMapData(value);
+    });
+  }
+
   Future<void> getData() async {
     /// 获取企业详情
     final merchant = await controller.getCompanyInfo(merchantCode);
@@ -237,6 +251,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
       /// 商品列表
       getGoodsListData();
+
+      /// 获取自控地图数据
+      getMerchantMapData();
     } else {
       /// 项目列表
       estateController.getEstates(storeCode: merchantCode).then((projectList) {
@@ -784,6 +801,16 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       child: Column(
         children: [
           // MapWidget(),
+          Obx(() {
+            if ((merchantMapData.value.xList ?? []).isEmpty) {
+              return Container();
+            }
+            return MerchantMap(
+              dataList: merchantMapData.value.xList!,
+              width: MediaQuery.of(context).size.width - 48,
+              height: MediaQuery.of(context).size.width - 48,
+            );
+          }),
         ],
       ),
     );

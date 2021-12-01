@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
@@ -97,19 +98,30 @@ class EditAddressController extends GetxController with AddressService {
         customerAddress.cityCode != null &&
         customerAddress.cityName != null &&
         customerAddress.provinceCode != null &&
-        customerAddress.provinceName != null &&
-        customerAddress.phone != null &&
-        customerAddress.address != null &&
-        customerAddress.linkman != null) {
-      var _result = await addCustomerAddress(customerAddress: customerAddress);
-      DSToast.show(text: _result.message);
-      if (_result.result) {
-        //刷新地址列表并返回
-        Get.back<dynamic>(result: 'refresh');
-        _addressController.refreshAddress();
+        customerAddress.provinceName != null) {
+      if (customerAddress.phone != null &&
+          Regular.isChinaPhoneLegal(customerAddress.phone ?? "")) {
+        if (customerAddress.address != null) {
+          if (customerAddress.linkman != null &&
+              customerAddress.linkman != "") {
+            var _result =
+                await addCustomerAddress(customerAddress: customerAddress);
+            DSToast.show(text: _result.message);
+            if (_result.result) {
+              //刷新地址列表并返回
+              Get.back<dynamic>(result: 'refresh');
+            }
+          } else {
+            DSToast.show(text: '请填写收货人');
+          }
+        } else {
+          DSToast.show(text: '请填写详细地址');
+        }
+      } else {
+        DSToast.show(text: '请正确填写电话号码');
       }
     } else {
-      DSToast.show(text: '请将内容填写完整');
+      DSToast.show(text: '请将地址填写完整');
     }
   }
 

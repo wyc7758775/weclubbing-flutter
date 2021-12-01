@@ -273,7 +273,7 @@ class LiveDetailPage extends StatelessWidget {
   ///  列表
   Widget getList(BuildContext context, Size size) {
     return DSList<LiveDetailList>.list(requestNetworkData: (int page) async {
-      final result = await liveDetailController.getData();
+      final result = await liveDetailController.getData(index: page.toString());
       return DSListRequestNetworkResult<LiveDetailList>(
         noMore: result.page == page,
         data: result.xList ?? [],

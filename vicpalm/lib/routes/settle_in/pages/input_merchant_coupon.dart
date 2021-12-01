@@ -1,8 +1,8 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -25,17 +25,17 @@ class InputMerchantCoupon extends StatefulWidget {
 }
 
 class _InputMerchantCoupon extends State<InputMerchantCoupon> {
-  ///传递对象不好传，只能引用控制器了
-  final _controller = Get.find<SettleInController>();
+  ///短名称
+  final services = <FeePayInfoList>[].obs;
 
-  ///入驻优惠券
   final ticketCode = "".obs;
 
-  ///短名称
-  final services = <FeePayInfoServices>[].obs;
-
-  ///长名称
+  ///
   final ticketCodeController = TextEditingController();
+
+  final textControllers = <String, TextEditingController>{}.obs;
+
+  final couponArray = <FeePayServicesEntity>[];
 
   ///初始化
   @override
@@ -43,15 +43,16 @@ class _InputMerchantCoupon extends State<InputMerchantCoupon> {
     super.initState();
 
     ///赋值
-    ticketCode(_controller.ticketCode.value);
-    services(_controller.services);
+    ticketCode(Get.parameters["ticketCode"] as String);
+    services(Get.arguments as List<FeePayInfoList>);
+    ticketCodeController.text = ticketCode.value;
   }
 
   /// 初始化控制器
   @override
   Widget build(BuildContext context) {
     final widgetArray = <Widget>[];
-    final textControllers = <String, TextEditingController>{};
+    textControllers.clear();
     for (var i = 0; i < services.length; i++) {
       final item = services[i];
       final name = item.name ?? "";
@@ -59,6 +60,12 @@ class _InputMerchantCoupon extends State<InputMerchantCoupon> {
       if (name != "" && code != "") {
         final textController = TextEditingController();
         textControllers[code] = textController;
+        if (item.ticketCode != null) {
+          textController.text = item.ticketCode!;
+        }
+
+        ///couponArray[code].ticketCode = val
+
         widgetArray.add(getServiceItem(name, textController));
       }
     }
@@ -76,8 +83,8 @@ class _InputMerchantCoupon extends State<InputMerchantCoupon> {
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Column(
                       children: [
-                        getServiceItem("入驻充值券", ticketCodeController),
-                        const SizedBox(height: 12),
+                        // getServiceItem("入驻优惠券", ticketCodeController),
+                        // const SizedBox(height: 12),
                         Column(
                           children: widgetArray,
                         ),
@@ -87,7 +94,23 @@ class _InputMerchantCoupon extends State<InputMerchantCoupon> {
                           size: DSButtonSize.large,
                           mainAxisSize: MainAxisSize.max,
                           onPress: () {
+                            couponArray.clear();
+                            final map = <String, dynamic>{};
+                            for (int i = 0; i < services.length; i++) {
+                              final item = services[i];
+                              if (textControllers[item.code] != null) {
+                                final coupon = FeePayServicesEntity();
+                                coupon.code = item.code;
+                                coupon.ticketCode =
+                                    textControllers[item.code]!.text;
+                                couponArray.add(coupon);
+                              }
+                            }
+                            map["ticketCode"] = ticketCodeController.text;
+                            map["services"] = couponArray;
+
                             ///刷新控制器入驻金额
+                            Get.back<dynamic>(result: couponArray);
                           },
                         )
                       ],

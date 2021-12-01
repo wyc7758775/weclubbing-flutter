@@ -94,6 +94,18 @@ class CheckInClerk365Request with JsonConvert<CheckInClerk365Request> {
   /// 银行卡号（通联快捷支付必传）
   String? bankCard;
 
+  /// 增值服务列表[{"code":"merchant.public.flow","ticketCode":""}]
+  String? services;
+
+  ///行业
+  String? tagList;
+
+  ///企业类型
+  String? merchantType;
+
+  ///是否需要营业执照
+  int? nature;
+
   /// 构造函数
   CheckInClerk365Request({
     this.stepType,
@@ -118,10 +130,12 @@ class CheckInClerk365Request with JsonConvert<CheckInClerk365Request> {
     this.promoterCode,
     this.channel,
     this.bankCard,
+    this.nature,
+    this.services,
+    this.merchantType,
+    this.tagList,
   })  : assert(stepType != null && stepType.isNotEmpty),
         assert(checkInType != null && checkInType.isNotEmpty),
-        assert(openId != null && openId.isNotEmpty),
-        assert(appId != null && appId.isNotEmpty),
         assert(lng != null),
         assert(lat != null),
         assert(name != null && name.isNotEmpty),

@@ -1,13 +1,11 @@
-import 'dart:convert';
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -221,17 +219,14 @@ class LivePushFilesWidget extends GetView<LivePushController> {
     DSOverlayFutureFunc? _cancelToast;
     bool _success = false;
     try {
-      final _groupId = Get.find<LiveStartController>().chatroomData.id;
+      final _groupId = Get.find<LiveStartPushController>().chatroomData.id;
       if (_groupId == null || _groupId.isEmpty) {
         return;
       }
       _cancelToast = DSToast.show(type: DSToastType.loading);
-      final _text = json.encode(item.toJson());
-      _success = await Get.find<WBSocketController>().pushToGroup(
-        WBSocketPushToGroupModel.needResponse(
-          groupId: _groupId,
-          text: _text,
-        ),
+      _success = await Get.find<WBSocketController>().pushFileToGroup(
+        _groupId,
+        data: item.toJson(),
       );
     } catch (error, stackTrace) {
       Logger().error(

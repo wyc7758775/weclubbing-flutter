@@ -35,17 +35,12 @@ class AddAddressPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // id置空
+    _editAddressController.customerAddress.id = null;
     return PageWidget(
       backgroundColor: DSColors.color_F8,
       body: getContent(context),
       titleLabel: '新增地址',
-      action: [
-        DSTouchable(
-            onPress: () {
-              _editAddressController.saveAdder();
-            },
-            child: Row())
-      ],
     );
   }
 

@@ -97,6 +97,7 @@ class _HomeTabPageState extends State<HomeTabPage>
         navBarBackgroundColor: Color(0xfff6f6f6),
       ),
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         backgroundColor: const Color(0xfff6f6f6),
         appBar: _buildNavBar(),
         body: DSRefresher.builder(

@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_grid_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_wrap_switch_merchant_list.dart';
@@ -59,7 +60,8 @@ class SwitchMerchant extends StatelessWidget {
               height: context.wbSize.s12,
               decoration: BoxDecoration(
                 color: context.color_white,
-                borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
+                borderRadius:
+                    const BorderRadius.vertical(bottom: Radius.circular(16)),
               ),
             );
           }),
@@ -73,20 +75,21 @@ class SwitchMerchant extends StatelessWidget {
     return Container(
       width: MediaQuery.of(context).size.width - 32,
       color: context.color_white,
-      padding: EdgeInsets.only(top:context.wbSize.s12),
+      padding: EdgeInsets.only(top: context.wbSize.s12),
       child: DSTouchable(
         child: Stack(
           children: [
-            DSImage.asset('assets/images/user/user_tab_page/permission_enter.png',
-                width: 335, height: 44),
+            DSImage.asset(
+                'assets/images/user/user_tab_page/permission_enter.png',
+                width: 335,
+                height: 44),
             const SizedBox(height: 12),
             Positioned(
               left: 68,
               child: Container(
                 height: 44,
                 alignment: Alignment.centerLeft,
-                child: Text(
-                    "该企业的分管权限",
+                child: Text("该企业的分管权限",
                     style: context.t14.fw600.color_white(context)),
               ),
             ),
@@ -96,22 +99,27 @@ class SwitchMerchant extends StatelessWidget {
     );
   }
 
-    /// 升级企业
+  /// 升级企业
   Widget buildUpgradeMerchant(BuildContext context) {
     return Obx(() {
       if (_userBaseController.isShowUserTabMerchantUpgrade()) {
         return Container(
           width: MediaQuery.of(context).size.width - 32,
           color: context.color_white,
-          padding: EdgeInsets.symmetric(vertical:context.wbSize.s12),
+          padding: EdgeInsets.symmetric(vertical: context.wbSize.s12),
           child: DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(SettlePageKeys.settleInUpgrade,
+                  parameters: {});
+            },
             child: Column(
               children: [
-                DSImage.asset('assets/images/user/user_tab_page/icon_locking.png',
-                    width: 24, height: 24),
+                DSImage.asset(
+                    'assets/images/user/user_tab_page/icon_locking.png',
+                    width: 24,
+                    height: 24),
                 const SizedBox(height: 10),
-                Text(
-                    "升级您的店铺，解锁更多新功能哦~",
+                Text("升级您的店铺，解锁更多新功能哦~",
                     style: context.t14.color_27292b(context)),
               ],
             ),
@@ -172,8 +180,7 @@ class SwitchMerchant extends StatelessWidget {
                     children: [
                       Obx(() {
                         return Text(
-                            _userBaseController.currentMerchantInfo.name ??
-                                "",
+                            _userBaseController.currentMerchantInfo.name ?? "",
                             style: context.t14.color_27292b(context));
                       }),
                       // const SizedBox(width: 7),
@@ -228,14 +235,14 @@ class SwitchMerchant extends StatelessWidget {
         DSTouchable(
             onPress: show,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(32, 32, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
               width: MediaQuery.of(context).size.width,
               color: DSColors.white,
               child: Row(
                 children: [
-                  Obx(() => DSText(
-                      data: _userBaseController.currentMerchantInfo.name,
-                      style: const TextStyle(fontWeight: FontWeight.w500))),
+                  Obx(() => Text(
+                      _userBaseController.currentMerchantInfo.name ?? "",
+                      style: context.t14.color_27292b(context))),
                   const SizedBox(width: 7),
                   const Icon(Icons.arrow_drop_down_outlined,
                       color: Colors.black),
@@ -257,6 +264,25 @@ class SwitchMerchant extends StatelessWidget {
             if (!_userBaseController.isShowUserTabMerchantType()) {
               return Container();
             }
+            String checkInETTime = "";
+            if (_userBaseController.currentMerchantInfo.checkInET != null ||
+                _userBaseController.currentMerchantInfo.checkInST != null) {
+              int? checkInET =
+                  _userBaseController.currentMerchantInfo.checkInET;
+              int? checkInST =
+                  _userBaseController.currentMerchantInfo.checkInST;
+
+              final String timerTypeText =
+                  checkInET != null ? '到期时间：' : '入驻时间：';
+
+              String finalText = '${timerTypeText}xxx年x月x日';
+              final int? noEmptyTime = checkInET ?? checkInST;
+              final DateTime timeText =
+                  DateTime.fromMillisecondsSinceEpoch(noEmptyTime!);
+              finalText =
+                  '$timerTypeText${'${timeText.year.toString()}年${timeText.month.toString().padLeft(2, '0')}月${timeText.day.toString().padLeft(2, '0')}日'}';
+              checkInETTime = finalText;
+            }
             return Expanded(
               child: Row(
                 children: [
@@ -273,8 +299,7 @@ class SwitchMerchant extends StatelessWidget {
                   const SizedBox(
                     width: 8,
                   ),
-                  Text(_userBaseController.checkInETTime,
-                      style: context.t12.color_abb1b8(context))
+                  Text(checkInETTime, style: context.t12.color_abb1b8(context))
                 ],
               ),
             );
@@ -306,18 +331,23 @@ class SwitchMerchant extends StatelessWidget {
         isShowMarginTop: false,
         isShowTopBorder: false,
         customChildren: Obx(() => Container(
-          padding: EdgeInsets.only(left: context.wbSize.s16, right: context.wbSize.s16, top:context.wbSize.s12),
+              padding: EdgeInsets.only(
+                  left: context.wbSize.s16,
+                  right: context.wbSize.s16,
+                  top: context.wbSize.s12),
               child: Column(
                 children: [
                   Row(
                     children: [
                       buildClientItem(
                           titleData: '近七日新增客户(人)',
-                          numberData: "${_userBaseController.overviewData.customercount7 ?? 0}",
+                          numberData:
+                              "${_userBaseController.overviewData.customercount7 ?? 0}",
                           textTypeData: DSTextType.largeNumberRed),
                       buildClientItem(
                           titleData: '新增客户总数(人)',
-                          numberData: "${_userBaseController.overviewData.customernumToday ?? 0}",
+                          numberData:
+                              "${_userBaseController.overviewData.customernumToday ?? 0}",
                           textTypeData: DSTextType.largeNumberBlue),
                     ],
                   ),
@@ -328,11 +358,13 @@ class SwitchMerchant extends StatelessWidget {
                     children: [
                       buildClientItem(
                           titleData: '新增收益（元）',
-                          numberData: "${_userBaseController.overviewData.todayIncome ?? 0}",
+                          numberData:
+                              "${_userBaseController.overviewData.todayIncome ?? 0}",
                           textTypeData: DSTextType.largeNumberRed),
                       buildClientItem(
                           titleData: '累计访问量（次）',
-                          numberData: "${_userBaseController.overviewData.views ?? 0}",
+                          numberData:
+                              "${_userBaseController.overviewData.views ?? 0}",
                           textTypeData: DSTextType.largeNumberBlue),
                     ],
                   ),

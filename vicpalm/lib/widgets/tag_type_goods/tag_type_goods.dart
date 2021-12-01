@@ -165,7 +165,7 @@ class TagTypeGoods extends StatelessWidget {
 
     return DSBadge(
       content: titleName[goodsPay] ?? '',
-      textStyle: TextStyle(color: fontColor),
+      textStyle: TextStyle(color: fontColor, fontSize: 11),
       color: bgColor,
     );
   }
@@ -188,7 +188,7 @@ class TagTypeGoods extends StatelessWidget {
         ),
         DSBadge(
           content: title,
-          textStyle: TextStyle(color: fontColor),
+          textStyle: TextStyle(color: fontColor, fontSize: 11),
           color: bgColor,
         )
       ],

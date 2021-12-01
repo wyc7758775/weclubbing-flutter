@@ -27,6 +27,10 @@ class _UserHomeTabPageState extends State<UserHomeTabPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return const Scaffold(backgroundColor: Color(0xFFF6F6F6), body: UserWrap());
+    return const Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Color(0xFFF6F6F6),
+      body: UserWrap(),
+    );
   }
 }
