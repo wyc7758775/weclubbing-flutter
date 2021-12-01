@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function
 residentFunctionFilterEntityFromJson(
     ResidentFunctionFilterEntity data, Map<String, dynamic> json) {
   if (json['orderKey'] != null) {
-    data.orderKey = json['orderKey'];
+    data.orderKey = json['orderKey'].toString();
   }
   if (json['nextDisable'] != null) {
     data.nextDisable = json['nextDisable'];
@@ -58,7 +58,7 @@ residentFunctionFilterEntityFromJson(
         : json['page'].toInt();
   }
   if (json['searchValue'] != null) {
-    data.searchValue = json['searchValue'];
+    data.searchValue = json['searchValue'].toString();
   }
   if (json['firstDisable'] != null) {
     data.firstDisable = json['firstDisable'];
