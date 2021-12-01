@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
+import 'package:dio_http_cache/dio_http_cache.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
 /// 直播数据层服务
@@ -102,7 +103,7 @@ mixin LivePushService {
     int limit = 10,
     String fileStatus = '1',
   }) async {
-    var map = <String, dynamic>{
+    final _map = <String, dynamic>{
       'userId': userId,
       'index': index,
       'limit': limit,
@@ -111,7 +112,12 @@ mixin LivePushService {
     try {
       return ApiClient().getResult<List<LivePushGetFileListItem>>(
         path: LiveApiKeys.getLivePushFileList,
-        query: map,
+        query: _map,
+        options: buildCacheOptions(
+          const Duration(minutes: 5),
+          primaryKey: 'getLivePushFileList',
+          subKey: _map.toString(),
+        ),
       );
     } on Exception catch (e) {
       Logger().debug('getEventTypeList', error: e);
