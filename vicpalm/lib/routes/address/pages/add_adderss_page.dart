@@ -282,23 +282,24 @@ class AddAddressPage extends StatelessWidget {
             list.indexWhere((element) => element.txCode == value.adcode);
         temp.areaName = list[index].name;
         temp.areaCode = list[index].code;
-
-        print(list[index].toJson());
-
+        var code = "";
         // 遍历数据 拿区/县的信息获取市信息
         for (var city in list) {
           if (city.code == list[index].pcodeStr) {
             temp.cityName = city.name;
             temp.cityCode = city.code;
-            index = 1;
+            code = city.pcodeStr ?? "";
             break;
           }
         }
-        // temp.provinceName = list[aIndex].name;
-        // temp.provinceCode = list[aIndex].code;
-        // temp.cityName = list[cIndex].name;
-        // temp.cityCode = list[cIndex].code;
-
+        // 遍历数据 拿区/县的信息获取市信息
+        for (var city in list) {
+          if (city.code == code) {
+            temp.provinceName = city.name;
+            temp.provinceCode = city.code;
+            break;
+          }
+        }
         _textController.text = value.address ?? '';
         temp.address = value.address;
         _editAddressController.customerAddress = temp;
