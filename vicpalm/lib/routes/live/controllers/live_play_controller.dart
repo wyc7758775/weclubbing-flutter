@@ -144,6 +144,18 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///  socket 控制器
   final socketController = Get.find<WBSocketController>();
 
+  ///  推送内容
+  final _msg = LivePushGetFileListItem().obs;
+
+  ///  推送内容
+  LivePushGetFileListItem get msg => _msg.value;
+
+  ///  推送内容
+  set msg(LivePushGetFileListItem value) {
+    _msg(value);
+    _msg.refresh();
+  }
+
   /// 初始化
   @override
   void onInit() {
