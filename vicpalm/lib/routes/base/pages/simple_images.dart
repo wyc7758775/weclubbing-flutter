@@ -11,9 +11,9 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 // export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 
 /// 图片数组预览
-class SimplePhotoViewDemoProps {
+class SimplePhotoProps {
   ///
-  const SimplePhotoViewDemoProps({required this.images, this.index});
+  const SimplePhotoProps({required this.images, this.index});
 
   /// 图片数组
   final List<String> images;
@@ -25,19 +25,19 @@ class SimplePhotoViewDemoProps {
 // @GetXRouteGetPage(name: BasePageKeys.simpleImagesPreview, transition: 'fade')
 
 /// 图片数组预览
-class SimplePhotoViewDemo extends StatefulWidget {
+class SimplePhoto extends StatefulWidget {
   /// 初始化
-  const SimplePhotoViewDemo({Key? key, required this.props}) : super(key: key);
+  const SimplePhoto({Key? key, required this.props}) : super(key: key);
 
   ///
-  final SimplePhotoViewDemoProps props;
+  final SimplePhotoProps props;
   @override
-  _SimplePhotoViewDemoState createState() => _SimplePhotoViewDemoState();
+  _SimplePhotoState createState() => _SimplePhotoState();
 }
 
-class _SimplePhotoViewDemoState extends State<SimplePhotoViewDemo> {
+class _SimplePhotoState extends State<SimplePhoto> {
   // final _props = Get.arguments as SimplePhotoViewDemoProps;
-  SimplePhotoViewDemoProps get _props => widget.props;
+  SimplePhotoProps get _props => widget.props;
 
   Color slideBackgroundHandle(
     Offset offset,

@@ -71,4 +71,13 @@ class LiveApiKeys {
 
   ///  红包列表
   static const String giftList = "/remote/gift/giftList";
+
+  ///  新增预播
+  static const String postAddPrecastInsert = "/im/recording/precast/insert";
+
+  ///  编辑预播
+  static const String postEditorPrecastUpdate = "/im/recording/precast/update";
+
+  ///  删除预播
+  static const String postDeletePrecastUpdate = "/im/recording/precast/del";
 }

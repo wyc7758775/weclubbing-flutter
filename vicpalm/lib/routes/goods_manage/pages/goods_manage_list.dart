@@ -122,7 +122,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                   borderRadius: BorderRadius.circular(16)),
               height: 226,
             ),
-            child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
+            child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf, isAgentGoodsTab: true),
           ),
         ),
       ),
@@ -141,7 +141,7 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(agentItem: item, type: GoodsItemType.agent),
+          child: GoodsManageItem(agentItem: item, type: GoodsItemType.agent, isAgentGoodsTab: true),
         ),
       ))
     };

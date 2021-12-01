@@ -360,8 +360,9 @@ class OrderAction extends StatelessWidget {
     if (_options == null) {
       return const SizedBox();
     } else {
-      return SizedBox(
-        height: 50,
+      return Container(
+        padding: EdgeInsets.only(
+            top: context.wbSize.s16, bottom: context.wbSize.s12),
         child: Row(
           children: [
             _buildDeadline(),

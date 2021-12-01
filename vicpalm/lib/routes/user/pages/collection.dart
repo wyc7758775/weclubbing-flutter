@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -17,7 +16,6 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'dart:math';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -339,9 +337,15 @@ class _CollectionItemState extends State<CollectionItem> {
               children: [
                 DSTouchable(
                   onPress: () {
-                    // if (widget.itemInfo.info?.status != 2){
-                    //   return;
-                    // }
+                    if (widget.itemInfo.info?.status == 2) {
+                      DSDialog.show(
+                          titleText: "删除收藏",
+                          messageText: "谨慎删除，删除后无法恢复",
+                          onConfirm: () {
+                            widget.delBack();
+                          });
+                      return;
+                    }
                     if (widget.itemInfo.type == 0) {
                       /// 跳转企业
                       Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
@@ -373,7 +377,7 @@ class _CollectionItemState extends State<CollectionItem> {
                                 height: 72,
                                 fit: BoxFit.cover,
                               ),
-                              if (widget.itemInfo.info?.status != 2)
+                              if (widget.itemInfo.info?.status == 2)
                                 Container(
                                   width: 72,
                                   height: 72,

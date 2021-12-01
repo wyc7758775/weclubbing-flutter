@@ -1,14 +1,24 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../other_card_details_controller.dart';
@@ -60,6 +70,29 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _logo(value);
   }
 
+  /// 是否正在播放音频
+  final _isPlayRecord = false.obs;
+
+  ///
+  bool get isPlayRecord => _isPlayRecord.value;
+
+  ///
+  set isPlayRecord(bool value) {
+    _isPlayRecord(value);
+  }
+
+  /// 当前点击的商品数据
+  final _currentProduct = GetCardMallGoodsListResponseDataList().obs;
+
+  ///
+  GetCardMallGoodsListResponseDataList get currentProduct =>
+      _currentProduct.value;
+
+  ///
+  set currentProduct(GetCardMallGoodsListResponseDataList value) {
+    _currentProduct(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -78,24 +111,6 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _cardPhone(tempPhone);
     _cardWx(tempWx);
     _getLogo();
-  }
-
-  /// 跳转企业主页
-  void navMerchant(String merchantCode) {
-    if (merchantCode == '') return;
-    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-        arguments: merchantCode);
-  }
-
-  /// 导航
-  /// todo: 名片详情返回商家的经纬度就好了
-  void navMap(CardInfoResponseData? cardDetail) {
-    Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation, parameters: {
-      "name": cardDetail?.merchantName ?? '名片',
-      "lat": '0',
-      "lng": '0',
-      "address": cardDetail?.addr ?? ''
-    });
   }
 
   /// 是否有查看联系方式的权限
@@ -166,7 +181,8 @@ class BusinessCardController extends GetxController with BusinessCardService {
       <String, dynamic>{
         'text': BusinessFunctions.poster,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
+        'isShow': true,
+        'router': BusinessCardRouteKeys.dailyPoster
       },
       <String, dynamic>{
         'text': BusinessFunctions.share,
@@ -181,7 +197,8 @@ class BusinessCardController extends GetxController with BusinessCardService {
       <String, dynamic>{
         'text': BusinessFunctions.takeClerk,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': _cardDetailController.isMind
+        'isShow': _cardDetailController.isMind,
+        'router': BusinessCardRouteKeys.takeClerk
       },
       <String, dynamic>{
         'text': BusinessFunctions.linkPhone,
@@ -196,17 +213,20 @@ class BusinessCardController extends GetxController with BusinessCardService {
       <String, dynamic>{
         'text': BusinessFunctions.teamIm,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth()
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.teamIm
       },
       <String, dynamic>{
         'text': BusinessFunctions.myTeam,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth()
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.myTeam
       },
       <String, dynamic>{
         'text': teamText(),
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth()
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.colleagueAddressList
       },
     ];
     return tempWidgets;
@@ -243,9 +263,9 @@ class BusinessCardController extends GetxController with BusinessCardService {
     try {
       final _result = await topNewsInClerk(id: id!);
       if (_result != null && _result) {
-        DSToast.show(text: '置顶成功');
         _cardDetailController.newsList.clear();
         newDSListController.silentRefresh();
+        DSToast.show(text: '置顶成功');
       }
     } catch (error) {
       Logger().debug(
@@ -272,4 +292,98 @@ class BusinessCardController extends GetxController with BusinessCardService {
       );
     }
   }
+
+  /// 路由跳转
+  void navRoutes<T>(
+    BusinessCardRouteKeys key,
+  ) {
+    Map<BusinessCardRouteKeys, Function> routes = {
+      BusinessCardRouteKeys.merchantIndex: navMerchant,
+      BusinessCardRouteKeys.navigate: navMap,
+      BusinessCardRouteKeys.dailyPoster: navDailyPoster,
+      BusinessCardRouteKeys.teamIm: navTeamIm,
+      BusinessCardRouteKeys.liveRoom: navLiveRoom,
+      BusinessCardRouteKeys.myTeam: navMyTeam,
+      BusinessCardRouteKeys.takeClerk: navTakeClerk,
+      BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
+      BusinessCardRouteKeys.goods: navGoodsDetail,
+      BusinessCardRouteKeys.news: navNewsDetail
+    };
+    routes[key]!();
+  }
+
+  /// 跳转企业主页
+  void navMerchant() {
+    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+        arguments: _cardDetailController.cardDetails.merchantCode);
+  }
+
+  /// 导航
+  /// todo: 名片详情返回商家的经纬度就好了
+  void navMap() {
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation, parameters: {
+      "name": cardDetail.merchantName ?? '名片',
+      "lat": '0',
+      "lng": '0',
+      "address": cardDetail.addr ?? ''
+    });
+  }
+
+  /// 跳转每日海报
+  void navDailyPoster() {
+    Get.toNamed<dynamic>(CardPageKeys.dailyPoster,
+        arguments: _cardDetailController.cardDetails.merchantCode);
+  }
+
+  /// 跳转企业群聊
+  void navTeamIm() {
+    Get.toNamed<void>(
+      IMPageKeys.imChatDetail,
+      arguments: IMChatDetailPageProps(
+        id: _cardDetailController.cardDetails.userId ?? '',
+        type: EMConversationType.Chat,
+      ),
+    );
+  }
+
+  /// 跳转直播间
+  void navLiveRoom() {
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+      'id': cardDetail.liveId ?? '',
+      // "url": cardDetail.recordingUrl ?? "",
+      'userId': cardDetail.userId ?? '',
+      'code': cardDetail.merchantCode ?? ''
+    });
+  }
+
+  ///
+  void navMyTeam() {
+    Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
+  }
+
+  ///
+  void navColleagueAddressList() {
+    Get.toNamed<dynamic>(CardPageKeys.colleagueAddress);
+  }
+
+  ///
+  void navTakeClerk() {
+    Get.toNamed<dynamic>(CardPageKeys.takeClerk);
+  }
+
+  ///
+  void navGoodsDetail() {
+    final image =
+        Commons.getGoodsImg(_currentProduct.value.fileJson ?? "").isEmpty
+            ? ""
+            : Commons.getGoodsImg(_currentProduct.value.fileJson ?? "")[0]
+                .toString();
+    Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+        parameters: {"code": _currentProduct.value.code ?? '', 'image': image});
+  }
+
+  ///
+  void navNewsDetail() {}
 }

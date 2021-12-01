@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/quick_map_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
@@ -18,6 +23,9 @@ class SettleInController extends GetxController with SettleInService {
   SettleInController();
 
   final _quickMapAddressController = Get.put(QuickMapAddressController());
+
+  ///
+  final _payController = Get.put(PayController());
 
   ///用户控制器
   final _userController = Get.find<UserController>();
@@ -118,6 +126,9 @@ class SettleInController extends GetxController with SettleInService {
   ///增值服务
   final services = <FeePayInfoServices>[].obs;
 
+  ///优惠券列表
+  final couponArray = <FeePayServicesEntity>[].obs;
+
   ///增值服务
   final servicesSelected = <FeeItemDefaultSelect>[].obs;
 
@@ -174,9 +185,11 @@ class SettleInController extends GetxController with SettleInService {
     final pCode = promoterCode ?? "";
     final tCode = ticketCode ?? "";
     final service = services ?? <FeePayServicesEntity>[];
-    final result = getFeePayInfo(merchantType, pCode, tCode, service);
-    _feedPayInfo(await result);
-    setService(feedPayInfo.services);
+    final result = await getFeePayInfo(merchantType, pCode, tCode, service);
+    if (result.xList != null) {
+      _feedPayInfo(result);
+      setService(feedPayInfo.services);
+    }
   }
 
   ///
@@ -184,11 +197,11 @@ class SettleInController extends GetxController with SettleInService {
     ///赋值servicesSelected
     final sers = services ?? <FeePayInfoServices>[];
     final ndefault = <FeeItemDefaultSelect>[];
-    for (var i = 0; i < servicesSelected.length; i++) {
+    final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
+    for (var i = 0; i < xList.length; i++) {
       for (var j = 0; j < sers.length; j++) {
-        if (servicesSelected[i].code == sers[j].code) {
-          ndefault.add(servicesSelected[i]);
-          sers[i].choose = true;
+        if (xList[i].code == sers[j].code) {
+          sers[j].choose = true;
         }
       }
     }
@@ -218,7 +231,6 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请填写名称');
       return false;
     }
-
     if (merchantName.value.length > 20) {
       DSToast.show(text: '企业名称长度超过20个字符');
       return false;
@@ -228,7 +240,6 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请选择经营行业');
       return false;
     }
-
     if (phoneController.text == "") {
       DSToast.show(text: '请填写联系电话');
       return false;
@@ -243,7 +254,6 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请填写负责人姓名');
       return false;
     }
-
     if (inChargePhoneController.text == "") {
       DSToast.show(text: '请填写负责人电话');
       return false;
@@ -264,7 +274,6 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请填写详细地址');
       return false;
     }
-
     return true;
   }
 
@@ -274,14 +283,8 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请上传头像');
       return false;
     }
-
     if (nickNameController.text == "") {
       DSToast.show(text: '请填写姓名');
-      return false;
-    }
-
-    if (phoneController.text == "") {
-      DSToast.show(text: '请填写电话');
       return false;
     }
 
@@ -295,7 +298,7 @@ class SettleInController extends GetxController with SettleInService {
       return false;
     }
 
-    if (companyController.text != "") {
+    if (companyController.text == "") {
       DSToast.show(text: '请填写公司名称');
       return false;
     }
@@ -305,7 +308,7 @@ class SettleInController extends GetxController with SettleInService {
       return false;
     }
 
-    if (positionController.text != "") {
+    if (positionController.text == "") {
       DSToast.show(text: '请填写职位');
       return false;
     }
@@ -332,9 +335,28 @@ class SettleInController extends GetxController with SettleInService {
   ///提交
   void submit() {
     ///增值服务为空，就是没有购买的项目
-    if (servicesSelected.isEmpty) {
+    if (feedPayInfo.xList == null && feedPayInfo.xList!.isEmpty) {
       DSToast.show(text: '未获取到入驻费用，请重新选择');
       return;
+    }
+
+    final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
+    final array = <dynamic>[];
+    for (int i = 0; i < xList.length; i++) {
+      final item = xList[i];
+      if (item.code != null) {
+        ///排除年费
+        if (!item.code!.contains(".year") &&
+            !item.code!.contains(".quarter") &&
+            !item.code!.contains(".mouth")) {
+          final serv = <String, String>{};
+          serv["code"] = item.code!;
+          if (item.ticketCode != null) {
+            serv["ticketCode"] = item.ticketCode!;
+          }
+          array.add(serv);
+        }
+      }
     }
 
     if (chooseItem.merchantType == SettleTypeKeys.personal365) {
@@ -342,10 +364,82 @@ class SettleInController extends GetxController with SettleInService {
       if (!submitCheck365()) {
         return;
       }
+
+      final params365 = CheckInClerk365Request(
+        clerkHeadimg: headImg.value,
+        headimg: headImg.value,
+        clerkName: nickNameController.text,
+        clerkPhone: phoneController.text,
+        phone: phoneController.text,
+        name: companyController.text,
+        clerkPosition: positionController.text,
+        clerkWx: wechatController.text,
+        lat: _quickMapAddressController.lat,
+        lng: _quickMapAddressController.lng,
+        addr: _quickMapAddressController.address,
+        tagList: const JsonEncoder().convert(tagList),
+        services: const JsonEncoder().convert(array),
+        ticketCode: ticketCode.value,
+        promoterCode: promoterCode.value,
+        merchantType: chooseItem.merchantType,
+        checkInType: feedPayInfo.type,
+        stepType: selectPayType.value,
+        nature: 0,
+      );
+      if (promoterCode.value == "") {
+        DSDialog.show(
+            titleText: "提示",
+            messageText: "您还未填写邀请码，您确定入驻？",
+            onConfirm: () {
+              /// 直接调起支付
+              _payController.paySubmit(
+                  model: params365,
+                  type: BuyType.checkInClerk365,
+                  callBack: (value) {});
+            });
+      } else {
+        /// 直接调起支付
+        _payController.paySubmit(
+            model: params365,
+            type: BuyType.checkInClerk365,
+            callBack: (value) {});
+      }
     } else {
       ///校验普通企业
       if (!submitCheck()) {
         return;
+      }
+      final params = CheckInRequest(
+        name: merchantName.value,
+        services: const JsonEncoder().convert(array),
+        tagList: const JsonEncoder().convert(tagList),
+        phone: phoneController.text,
+        incharge: inChargeController.text,
+        inchargePhone: inChargePhoneController.text,
+        lat: _quickMapAddressController.lat,
+        lng: _quickMapAddressController.lng,
+        addr: _quickMapAddressController.address,
+        merchantType: chooseItem.merchantType,
+        checkInType: feedPayInfo.type,
+        ticketCode: ticketCode.value,
+        promoterCode: promoterCode.value,
+        stepType: selectPayType.value,
+        nature: 1,
+      );
+
+      if (promoterCode.value == "") {
+        DSDialog.show(
+            titleText: "提示",
+            messageText: "您还未填写邀请码，您确定入驻？",
+            onConfirm: () {
+              /// 直接调起支付
+              _payController.paySubmit(
+                  model: params, type: BuyType.checkIn, callBack: (value) {});
+            });
+      } else {
+        /// 直接调起支付
+        _payController.paySubmit(
+            model: params, type: BuyType.checkIn, callBack: (value) {});
       }
     }
 
@@ -354,16 +448,10 @@ class SettleInController extends GetxController with SettleInService {
     //     _userController.userInfo.setpInfo.stepType == SettleTypeKeys.stepOnlineOnce) {
     //
     // }
-
-    if (promoterCode.value == "") {
-      DSDialog.show(
-          titleText: "提示",
-          messageText: "您还未填写邀请码，您确定入驻？",
-          onConfirm: () {
-            ///先测试
-          });
-    }
   }
+
+  ///提交支付
+  void settlePay() {}
 
   /// 填写手机是否正确
   bool checkPhone(String input) {

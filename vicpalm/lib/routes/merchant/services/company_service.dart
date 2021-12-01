@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
@@ -851,6 +852,7 @@ mixin CompanyService {
     String? type,
     int? limit,
     int? page,
+    String? region,
   }) async {
     try {
       String url = "";
@@ -867,15 +869,21 @@ mixin CompanyService {
         data["radius"] = radius.toString();
       }
 
-      if (lat != null && lng != null && lat > 0 && lng > 0) {
-        data['location'] = "$lng,$lat";
-        url = "https://restapi.amap.com/v3/place/around";
-      } else {
-        url = "https://restapi.amap.com/v5/place/text?parameters";
-      }
+      // if (lat != null && lng != null && lat > 0 && lng > 0) {
+      //   data['location'] = "$lng,$lat";
+      //   url = "https://restapi.amap.com/v3/place/around";
+      // } else {
+      //   url = "https://restapi.amap.com/v5/place/text?parameters";
+      // }
+
+      url = "https://restapi.amap.com/v5/place/text?parameters";
 
       if (city != null) {
         data['city'] = city;
+      }
+
+      if (region != null) {
+        data["region"] = region;
       }
 
       final _result = await ApiClient().get<Map<String, dynamic>>(
@@ -887,9 +895,33 @@ mixin CompanyService {
         return aMapPois.pois ?? [];
       }
     } catch (e) {
-      Logger().debug("getEstateList", error: e);
+      Logger().debug("getProjectMapAroundService", error: e);
     }
     return [];
+  }
+
+  /// 逆地理位置数据获取
+  Future<Map<String, dynamic>> getGeocodeDataService(
+      {required double lat, required double lng}) async {
+    String url = "https://restapi.amap.com/v3/geocode/regeo?parameters";
+    final data = <String, String>{
+      'key': AppConfig.aMapWebKey,
+      "location": "$lng,$lat",
+      "radius": "3000",
+      "extensions": "all",
+    };
+    try {
+      final _result = await ApiClient().get<Map<String, dynamic>>(
+        url,
+        queryParameters: data,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getGeocodeData", error: e);
+    }
+    return <String, dynamic>{};
   }
 
   /// 获取合伙人动态
@@ -994,5 +1026,26 @@ mixin CompanyService {
     }
 
     return GoodsSourceSquareData();
+  }
+
+  /// 获取企业智控地图数据
+  Future<MerchantMapInfo> getMerchantMapDataService(
+      {required String merchantCode, int? page, int? limit}) async {
+    try {
+      final result = await ApiClient().getResult<MerchantMapInfo>(
+          path: MerchantApi.merchantMapData,
+          query: <String, dynamic>{
+            "merchantCode": merchantCode,
+            "index": page ?? 1,
+            "limit": limit ?? 1000,
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantMapData", error: e);
+    }
+
+    return MerchantMapInfo();
   }
 }

@@ -48,6 +48,9 @@ class MerchantApi {
   static const String merchantList =
       '/remote/biz/user/merchant/branch/list/all';
 
+  /// 智控地图数据
+  static const String merchantMapData = "/remote/biz/user/merchant/branch/page";
+
   /// 检查该用户是否可在该商家首页签到
   static const String signInCheckStatus =
       '/cloud/vip/system/vip/system/signInCheckStatus';

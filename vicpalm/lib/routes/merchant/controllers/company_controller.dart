@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
@@ -200,6 +201,7 @@ class CompanyController extends GetxController with CompanyService {
     int? limit,
     int? page,
     int? radius,
+    String? region,
   }) async {
     return await getProjectMapAroundService(
         lat: lat,
@@ -209,7 +211,14 @@ class CompanyController extends GetxController with CompanyService {
         page: page,
         type: type,
         city: city,
+        region: region,
         radius: radius);
+  }
+
+  /// 逆地理位置数据获取
+  Future<Map<String, dynamic>> getGeocodeData(
+      {required double lat, required double lng}) async {
+    return getGeocodeDataService(lat: lat, lng: lng);
   }
 
   /// 获取企业资讯
@@ -290,5 +299,12 @@ class CompanyController extends GetxController with CompanyService {
         merchantCode: merchantCode,
         pageIndex: pageIndex,
         categoryCode: categoryCode);
+  }
+
+  /// 获取企业智控地图数据
+  Future<MerchantMapInfo> getMerchantMapData(
+      {required String merchantCode, int? page, int? limit}) async {
+    return getMerchantMapDataService(
+        merchantCode: merchantCode, page: page, limit: limit);
   }
 }
