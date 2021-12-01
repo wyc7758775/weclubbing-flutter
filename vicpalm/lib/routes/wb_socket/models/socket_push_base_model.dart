@@ -1,18 +1,7 @@
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/util.dart';
 
 int _cid = 0;
-
-/// 客户端推送信息类型
-enum WBSocketPushType {
-  /// 给用户，3
-  toUser,
-
-  /// 给群组，无响应，1
-  toGroupNoneResponse,
-
-  /// 给群组，有响应，4
-  toGroupNeedResponse,
-}
 
 /// type : 3
 /// text : "{\"ok\":true}"
