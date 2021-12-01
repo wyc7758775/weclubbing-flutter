@@ -14,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.da
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

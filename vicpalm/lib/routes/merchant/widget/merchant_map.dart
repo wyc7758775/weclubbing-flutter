@@ -450,8 +450,8 @@ class _MerchantMapState extends State<MerchantMap>
               ClipRect(
                 child: CustomPaint(
                   size: Size(
-                    MediaQuery.of(context).size.width,
-                    MediaQuery.of(context).size.width,
+                    widget.width,
+                    widget.height,
                   ),
                   painter: MapPaint(
                     offset: offset,
@@ -675,9 +675,12 @@ class MapPaint extends CustomPainter {
           textAlign: TextAlign.center,
           textDirection: TextDirection.ltr,
         );
+
         textPainter.layout();
-        textPainter.paint(canvas,
-            Offset(temp.center!.x.toDouble(), temp.center!.y.toDouble()));
+        textPainter.paint(
+            canvas,
+            Offset(temp.center!.x.toDouble() - textPainter.width / 2,
+                temp.center!.y.toDouble() - textPainter.height / 2));
       }
     }
 

@@ -51,6 +51,10 @@ class MerchantApi {
   /// 智控地图数据
   static const String merchantMapData = "/remote/biz/user/merchant/branch/page";
 
+  /// 获取企业行业图标数据
+  static const String merchantChartData =
+      "/remote/biz/user/merchant/branch/data/show";
+
   /// 检查该用户是否可在该商家首页签到
   static const String signInCheckStatus =
       '/cloud/vip/system/vip/system/signInCheckStatus';

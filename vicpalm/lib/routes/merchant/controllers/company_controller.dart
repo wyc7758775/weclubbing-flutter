@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -321,5 +322,11 @@ class CompanyController extends GetxController with CompanyService {
       {required String merchantCode, int? page, int? limit}) async {
     return getMerchantMapDataService(
         merchantCode: merchantCode, page: page, limit: limit);
+  }
+
+  /// 获取企业经营范围图表数据
+  Future<MerchantChartEntity> getMerchantChartData(
+      {required String merchantCode}) async {
+    return getMerchantChartDataService(merchantCode: merchantCode);
   }
 }
