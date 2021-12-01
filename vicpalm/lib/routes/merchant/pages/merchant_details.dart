@@ -14,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/pages/pie_chart_sample.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
@@ -233,8 +234,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 获取自控地图数据
   void getMerchantMapData() {
-    controller
-        .getMerchantMapData(merchantCode: "664726862303105221")
+    controller.getMerchantMapData(merchantCode: merchantCode)
+        // .getMerchantMapData(merchantCode: "664726862303105221")
         .then((value) {
       merchantMapData(value);
     });
@@ -389,9 +390,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                     child: getGoodsList(),
                   ),
                   SliverToBoxAdapter(
-                    child: MerchantDocument(
-                      documentList: documentList,
-                    ),
+                    child: Obx(() {
+                      if (documentList.isEmpty) {
+                        return Container();
+                      }
+                      return MerchantDocument(
+                        documentList: documentList,
+                      );
+                    }),
                   ),
                   SliverToBoxAdapter(
                     child: getNewsListTitle(),
@@ -430,9 +436,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                   } else {
                     x = 15;
                   }
-
                   offsetA = Offset(x, offset.dy);
-
                   setState(() {});
                 }),
           )
@@ -791,6 +795,19 @@ class _MerchantDetailsState extends State<MerchantDetails> {
               height: MediaQuery.of(context).size.width - 48,
             );
           }),
+          InkWell(
+            onTap: () {
+              Navigator.push<dynamic>(
+                  context,
+                  MaterialPageRoute<dynamic>(
+                      builder: (_) => const PieChartSample2()));
+            },
+            child: Container(
+              width: 100,
+              height: 100,
+              color: Colors.red,
+            ),
+          )
         ],
       ),
     );
@@ -1045,7 +1062,7 @@ class MerchantDetailsHelper {
       for (int i = 0; i < mapDataList.length; i++) {
         final item = mapDataList[i];
         final data = item["data"] as RxList<AmapPoisPois>;
-        final result = await Get.find<CompanyController>().getProjectMapAround(
+        final result = await Get.find<CompanyController>().getEstateMapAround(
           lat: lat,
           lng: lng,
           key: item["key"].toString(),

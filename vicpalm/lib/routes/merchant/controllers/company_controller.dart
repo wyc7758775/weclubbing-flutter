@@ -192,6 +192,21 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取地图周边信息
+  Future<List<AmapPoisPois>> getEstateMapAround({
+    required double lat,
+    required double lng,
+    required String key,
+    String? city,
+    String? type,
+    int? limit,
+    int? page,
+    int? radius,
+    String? region,
+  }) async {
+    return await getEstateMapAroundService(
+        lat: lat, lng: lng, key: key, limit: limit, page: page, type: type);
+  }
+
   Future<List<AmapPoisPois>> getProjectMapAround({
     double? lat,
     double? lng,
