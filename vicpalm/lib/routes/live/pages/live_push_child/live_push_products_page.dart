@@ -16,7 +16,7 @@ import 'dart:convert';
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 直播-主播端-预播管理
+/// 直播-主播端-商品列表
 class LivePushProductsPage extends StatefulWidget {
   ///
   final String? typeCode;

@@ -29,4 +29,7 @@ class LivePageKeys {
 
   /// 直播-主播端-直播间设置
   static const String LivePushSetting = '/LivePushSetting';
+
+  /// 直播-主播端-预播详情
+  static const String livePushPrepareDetails = '/livePushPrepareDetails';
 }

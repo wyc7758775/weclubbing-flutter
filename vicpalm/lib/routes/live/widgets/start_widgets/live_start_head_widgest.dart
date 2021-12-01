@@ -39,7 +39,8 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
 
   /// 图片相册
   Widget _pictureAlbumView() {
-    print(_startController.pushUrl);
+    final liveImage = _startController.liveImage;
+    final liveText = _startController.liveText;
     return Container(
       // color: Colors.yellow,
       child: Padding(
@@ -64,7 +65,7 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
                       cellWidth: 100,
                       max: 1,
                       column: 1,
-                      fileList: [_startController.liveImage],
+                      fileList: [liveImage],
                       addBuilder:
                           (BuildContext context, Size size, Function action) {
                         return DSTouchable(
@@ -105,8 +106,7 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
                       scrollPadding: EdgeInsets.zero,
                       keyboardType: TextInputType.number,
                       style: CustomTheme.title3.copyWith(color: Colors.white),
-                      controller: TextEditingController()
-                        ..text = _startController.liveText,
+                      controller: TextEditingController()..text = liveText,
                       decoration: InputDecoration(
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 0),
