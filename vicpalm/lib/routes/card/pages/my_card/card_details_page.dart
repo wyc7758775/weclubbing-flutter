@@ -58,6 +58,11 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
   void initState() {
     super.initState();
 
+    Future.delayed(const Duration(milliseconds: 30), () {
+      offsetA(Offset(MediaQuery.of(context).size.width - 44 - 15,
+          MediaQuery.of(context).size.height * 0.7));
+    });
+
     type(Get.arguments["type"]! as CardJumpType);
 
     // if (type.value == CardJumpType.card) {
@@ -304,6 +309,127 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     // );
   }
 
+  /// 邀请合伙人item
+  Widget invitePopupItem({
+    String url = "assets/images/merchant/icon_merchant_call.png",
+    Function()? onTap,
+    String? text,
+  }) {
+    return Expanded(
+      child: DSTouchable(
+        child: Column(
+          children: [
+            DSImage.asset(
+              url,
+              width: 48,
+              height: 48,
+            ),
+            SizedBox(
+              height: context.wbSize.s6,
+            ),
+            Text(
+              text ?? "邀请",
+              style: context.t12,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 处理弹窗
+  void handleInvitePopup() {
+    showModalBottomSheet<Widget>(
+      context: context,
+      enableDrag: false,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          padding: EdgeInsets.only(
+            top: context.wbSize.s20,
+            bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s24,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  invitePopupItem(
+                    text: "共享合伙人海报",
+                    onTap: () {},
+                  ),
+                  invitePopupItem(
+                    text: "邀请共享合伙人",
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// 处理邀请
+  Widget handleInviteView() {
+    return Positioned(
+      left: offsetA.value.dx,
+      top: offsetA.value.dy,
+      child: Draggable(
+          childWhenDragging: Container(),
+          feedback: Material(
+            color: Colors.transparent,
+            child: Image.asset(
+              "assets/images/merchant/icon_merchant_call.png",
+              width: 44,
+              height: 44,
+            ),
+          ),
+          child: DSTouchable(
+            onPress: handleInvitePopup,
+            child: Image.asset(
+              "assets/images/merchant/icon_merchant_call.png",
+              width: 44,
+              height: 44,
+            ),
+          ),
+          onDraggableCanceled: (Velocity velocity, Offset offset) {
+            double x;
+            double y;
+            if (offset.dx > MediaQuery.of(context).size.width / 2) {
+              x = MediaQuery.of(context).size.width - 44 - 15;
+            } else {
+              x = 15;
+            }
+
+            double bottomRes = MediaQuery.of(context).size.height -
+                MediaQuery.of(context).padding.bottom -
+                44;
+
+            if (offset.dy < MediaQuery.of(context).size.height / 2) {
+              if (offset.dy < MediaQuery.of(context).padding.top) {
+                y = MediaQuery.of(context).padding.top + 44;
+              } else {
+                y = offset.dy;
+              }
+            } else {
+              if (offset.dy > bottomRes) {
+                y = bottomRes;
+              } else {
+                y = offset.dy;
+              }
+            }
+
+            offsetA(Offset(x, y));
+
+            // setState(() {});
+          }),
+    );
+  }
+
   /// 处理界面显示
   Widget handleInterfaceShow() {
     final styleType = _allCardData.value.styleType;
@@ -388,59 +514,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
                 return handleInterfaceShow();
               }),
               Obx(() {
-                return Positioned(
-                  left: offsetA.value.dx,
-                  top: offsetA.value.dy,
-                  child: Draggable(
-                      childWhenDragging: Container(),
-                      feedback: Material(
-                        color: Colors.transparent,
-                        child: Image.asset(
-                          "assets/images/merchant/icon_merchant_call.png",
-                          width: 44,
-                          height: 44,
-                        ),
-                      ),
-                      child: DSTouchable(
-                        child: Image.asset(
-                          "assets/images/merchant/icon_merchant_call.png",
-                          width: 44,
-                          height: 44,
-                        ),
-                      ),
-                      onDraggableCanceled: (Velocity velocity, Offset offset) {
-                        double x;
-                        double y;
-                        if (offset.dx > MediaQuery.of(context).size.width / 2) {
-                          x = MediaQuery.of(context).size.width - 44 - 15;
-                        } else {
-                          x = 15;
-                        }
-
-                        double bottomRes = MediaQuery.of(context).size.height -
-                            MediaQuery.of(context).padding.bottom -
-                            44;
-
-                        if (offset.dy <
-                            MediaQuery.of(context).size.height / 2) {
-                          if (offset.dy < MediaQuery.of(context).padding.top) {
-                            y = MediaQuery.of(context).padding.top + 44;
-                          } else {
-                            y = offset.dy;
-                          }
-                        } else {
-                          if (offset.dy > bottomRes) {
-                            y = bottomRes;
-                          } else {
-                            y = offset.dy;
-                          }
-                        }
-
-                        offsetA(Offset(x, y));
-
-                        // setState(() {});
-                      }),
-                );
+                return handleInviteView();
               }),
             ],
           );
