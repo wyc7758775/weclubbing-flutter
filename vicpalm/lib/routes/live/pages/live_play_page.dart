@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
@@ -90,12 +91,23 @@ class _LivePlayPageState extends State<LivePlayPage>
         controller.socketController.joinGroup(roomId);
       }
     });
-
+    //监听文件推送
     controller.socketController.onFileFromGroup((old, next, json) {
-      DSToast.show(text: "aaaaa");
-      print("aaaaa");
+      if (json != null) {
+        try {
+          controller.msg = LivePushGetFileListItem().fromJson(json);
+        } on Exception catch (e) {
+          Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
+              error: e);
+        }
+      }
     });
-
+    //监听文件推送
+    // controller.socketController.onProductFromGroup((old, next, json) {
+    //   if (json != null) {
+    //     LivePushGetFileListItem().fromJson(json);
+    //   }
+    // });
     // 开启socket
     controller.socketController.start();
   }
@@ -290,6 +302,7 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
+              print(controller.msg.toJson());
             },
             child: Container(
               width: 32,

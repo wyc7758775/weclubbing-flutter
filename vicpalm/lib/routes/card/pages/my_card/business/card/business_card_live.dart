@@ -23,6 +23,10 @@ class BusinessCardLive extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (_cardDetailController.cardDetails.live == null ||
+        _cardDetailController.cardDetails.live == '0') {
+      return const SizedBox.shrink();
+    }
     return Column(
       children: [
         _buildContext(context),
@@ -34,10 +38,6 @@ class BusinessCardLive extends StatelessWidget {
   }
 
   Widget _buildContext(BuildContext context) {
-    if (_cardDetailController.cardDetails.live == null ||
-        _cardDetailController.cardDetails.live == '0') {
-      return const SizedBox.shrink();
-    }
     return BusinessCardBox(
       child: DSTouchable(
           onPress: () {
