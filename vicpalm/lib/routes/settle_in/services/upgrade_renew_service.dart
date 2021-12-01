@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
 
@@ -72,6 +76,32 @@ mixin UpgradeRenewService {
       );
     }
     return ResidentFunctionFilterEntity();
+  }
+
+  ///获取资费列表
+  Future<PayRenewUpgradeInfoEntity> getRenewUpgradeInfo(
+      String merchantType,
+      String promoterCode,
+      String ticketCode,
+      List<FeePayServicesEntity> services) async {
+    try {
+      final Map<String, dynamic> params = <String, dynamic>{};
+      params["merchantType"] = merchantType;
+      params["promoterCode"] = promoterCode;
+      params["ticketCode"] = ticketCode;
+      params["services"] = const JsonEncoder().convert(services);
+      final result = await ApiClient().getResult<PayRenewUpgradeInfoEntity>(
+          path: SettleInApi.renewFeeInfo, query: params);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getRenewUpgradeInfo',
+        error: e,
+      );
+    }
+    return PayRenewUpgradeInfoEntity();
   }
 
   ///获取支付步骤
