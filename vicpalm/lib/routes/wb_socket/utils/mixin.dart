@@ -18,8 +18,8 @@ mixin WBSocketUtilMixin {
   /// 推送代码
   final pushCode = 2;
 
-  /// 注册代码
-  final registerCode = 3;
+  /// 登录代码
+  final signInCode = 3;
 
   /// 心跳数据
   List<int> get pingBytes =>
@@ -35,9 +35,9 @@ mixin WBSocketUtilMixin {
     return bytes.length > 5 && bytes[5] == pushCode;
   }
 
-  /// 是否注册
-  bool isRegister(List<int> bytes) {
-    return bytes.length > 5 && bytes[5] == registerCode;
+  /// 是否登录
+  bool isSignIn(List<int> bytes) {
+    return bytes.length > 5 && bytes[5] == signInCode;
   }
 
   /// 解析数据

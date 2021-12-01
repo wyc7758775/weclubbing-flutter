@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -39,9 +40,6 @@ class LivePushController extends GetxController
     with LivePushService, WidgetsBindingObserver {
   /// 初始化
   LivePushController();
-
-  /// 设备旋转监听器
-  late StreamSubscription _deviceOrientationListener;
 
   /// 初始化
   @override
@@ -72,9 +70,12 @@ class LivePushController extends GetxController
       DeviceOrientation.portraitUp,
     ]);
 
+    _socketStatusSubscription?.cancel();
+    _socketStatusSubscription = null;
+
     // 调试环境手动关闭socket
     if (!kReleaseMode) {
-      Get.find<WBSocketController>().stop();
+      _socketController.stop();
     }
   }
 
@@ -95,10 +96,17 @@ class LivePushController extends GetxController
 
   /// 初始化控制器
   Future<void> init() async {
-    /// 开启socket
-    Get.find<WBSocketController>().start();
+    // 开启socket状态监听
+    _socketController.onStatus((status) {
+      if (status == WBSocketStatus.signed) {
+        _socketController.joinGroup(_liveStartController.chatroomData.id!);
+      }
+    });
 
-    /// 设备方向，强制竖屏
+    // 开启socket
+    _socketController.start();
+
+    // 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
     ]);
@@ -108,12 +116,19 @@ class LivePushController extends GetxController
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
 
-    /// 是否是私密直播间
+    // 是否是私密直播间
     if (_liveStartController.chatroomData.isPrivate == 1) {
       _privatePassword(_liveStartController.chatroomData.password);
       _openPrivate(true);
     }
   }
+
+  final _socketController = Get.find<WBSocketController>();
+
+  /// 设备旋转监听器
+  late StreamSubscription _deviceOrientationListener;
+
+  WBSocketStatusSubscription? _socketStatusSubscription;
 
   /// 视图 id
   int? viewId;
@@ -565,7 +580,6 @@ class LivePushController extends GetxController
         return true;
       }
     } catch (error, stackTrace) {
-      error.printError();
       Logger().debug(
         'startRecordingTask',
         error: error,
@@ -592,7 +606,6 @@ class LivePushController extends GetxController
         return true;
       }
     } catch (error, stackTrace) {
-      error.printError();
       Logger().debug(
         'stopRecordingTask',
         error: error,
