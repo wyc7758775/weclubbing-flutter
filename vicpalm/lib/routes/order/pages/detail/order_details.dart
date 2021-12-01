@@ -465,7 +465,6 @@ class OrderDetails extends GetView<dynamic> {
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         color: DSColors.white,
-        height: 50,
         child: Column(
           children: [
             const DSDivider(),
