@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -11,6 +12,7 @@ import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单信息
 class OrderDetailOrderMessage extends StatelessWidget {
@@ -28,17 +30,11 @@ class OrderDetailOrderMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     String defaultPayMode = '未支付';
     String? finalPayMode = orderDetailEntity.payMode;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      decoration: BoxDecoration(
-        color: DSColors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-      ),
+    return ModuleBox(
       child: Column(
         children: [
           Container(
-            height: 45,
+            padding: EdgeInsets.only(bottom: context.wbSize.s12),
             decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),
@@ -46,19 +42,21 @@ class OrderDetailOrderMessage extends StatelessWidget {
               children: [
                 DSText(
                   data: "订单信息",
-                  style: TextStyle(color: DSColors.black, fontSize: 16),
+                  style: context.t16.fw500.color_27292b(context),
                 ),
               ],
             ),
           ),
           Container(
-            height: 80,
             decoration: BoxDecoration(
               border: Border(bottom: BorderSide(color: DSColors.color_F8)),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
+                SizedBox(
+                  height: context.wbSize.s12,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -101,6 +99,9 @@ class OrderDetailOrderMessage extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(
+                  height: context.wbSize.s12,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -117,11 +118,16 @@ class OrderDetailOrderMessage extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(
+                  height: context.wbSize.s12,
+                ),
               ],
             ),
           ),
           SizedBox(
-            height: 50,
+            height: context.wbSize.s12,
+          ),
+          SizedBox(
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_or
 import 'package:com_weclubbing_vicpalm/routes/order/pages/detail/order_detail_user.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_agent.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -176,13 +177,7 @@ class OrderDetails extends GetView<dynamic> {
       return const SizedBox();
     }
     final String couponCode = _orderController.getCouponCodes();
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
+    return ModuleBox(
       child: Row(
         children: [
           Expanded(
@@ -191,15 +186,13 @@ class OrderDetails extends GetView<dynamic> {
               children: [
                 Text(
                   '消费券码',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: DSColors.black),
+                  style: Get.context!.t14.fw500.color_27292b(Get.context!),
                 ),
                 const SizedBox(
                   height: 10,
                 ),
-                Text(couponCode)
+                Text(couponCode,
+                    style: Get.context!.t12.fw500.color_2e6dff(Get.context!))
               ],
             ),
           ),
@@ -213,7 +206,7 @@ class OrderDetails extends GetView<dynamic> {
             child: Icon(
               Icons.qr_code,
               color: DSColors.primaryColor,
-              size: 25,
+              size: 20,
             ),
           )
         ],
@@ -248,10 +241,7 @@ class OrderDetails extends GetView<dynamic> {
               children: [
                 Text(
                   '串号',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: DSColors.black),
+                  style: Get.context!.t14.fw500.color_27292b(Get.context!),
                 ),
                 const SizedBox(
                   height: 10,
@@ -259,10 +249,12 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: code,
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                    )),
+                      child: Text(
+                        code,
+                        style:
+                            Get.context!.t12.fw500.color_2e6dff(Get.context!),
+                      ),
+                    ),
                     DSTouchable(
                         onPress: () {
                           Clipboard.setData(ClipboardData(text: code));
@@ -287,13 +279,8 @@ class OrderDetails extends GetView<dynamic> {
     Map<String, String> data = _props.orderBelongType == OrderBelongToType.user
         ? _orderController.getLinkMan(_orderController.orderInfoEntity)
         : _orderController.getLinkManInUser(_orderController.orderInfoEntity);
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
+
+    return ModuleBox(
       child: Row(
         children: [
           Expanded(
@@ -302,10 +289,7 @@ class OrderDetails extends GetView<dynamic> {
               children: [
                 Text(
                   data['merchantName'] ?? '',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                      color: DSColors.black),
+                  style: Get.context!.t14.fw500.color_27292b(Get.context!),
                 ),
                 const SizedBox(
                   height: 10,
@@ -313,10 +297,12 @@ class OrderDetails extends GetView<dynamic> {
                 Row(
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: data['phone'] ?? '',
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                    )),
+                      child: Text(
+                        data['phone'] ?? '',
+                        style:
+                            Get.context!.t12.fw500.color_2e6dff(Get.context!),
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -329,7 +315,7 @@ class OrderDetails extends GetView<dynamic> {
             child: Icon(
               Icons.local_phone,
               color: DSColors.primaryColor,
-              size: 25,
+              size: 20,
             ),
           )
         ],
@@ -343,10 +329,11 @@ class OrderDetails extends GetView<dynamic> {
       final String tipText = _props.orderBelongType == OrderBelongToType.user
           ? '你还未支付，此订单将在 '
           : '买家还未支付，此订单将在 ';
+      final TextStyle mainFontColor =
+          Get.context!.t13.fw500.color_white(Get.context!);
       return Row(
         children: [
-          Text(tipText,
-              style: TextStyle(color: DSColors.black26, fontSize: 14)),
+          Text(tipText, style: mainFontColor),
           DSCountdown(
             duration: Duration(milliseconds: endPayTime),
             onChange: (value) {},
@@ -354,12 +341,11 @@ class OrderDetails extends GetView<dynamic> {
               return Text(
                 Util.getEndTimeText(endPayTime,
                     hasUnitType: DateUnitType.hours),
-                style: TextStyle(color: DSColors.white, fontSize: 14),
+                style: mainFontColor,
               );
             },
           ),
-          Text(' 后自动取消',
-              style: TextStyle(color: DSColors.black26, fontSize: 14)),
+          Text(' 后自动取消', style: mainFontColor),
         ],
       );
     } else if (replenishText == 'status2ByService') {
@@ -383,9 +369,9 @@ class OrderDetails extends GetView<dynamic> {
         ],
       );
     } else {
-      return DSText(
-        data: replenishText ?? '',
-        style: TextStyle(fontSize: 12, color: DSColors.white),
+      return Text(
+        replenishText ?? '',
+        style: Get.context!.t12.fw500.color_white(Get.context!),
       );
     }
   }
@@ -433,7 +419,7 @@ class OrderDetails extends GetView<dynamic> {
         ),
         Container(
           height: 120,
-          padding: const EdgeInsets.only(left: 30),
+          padding: EdgeInsets.only(left: context.wbSize.s12),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -441,7 +427,7 @@ class OrderDetails extends GetView<dynamic> {
                 children: [
                   Text(
                     tagText,
-                    style: context.t16.color_white(context),
+                    style: context.t16.color_white(context).fw500,
                   )
                 ],
               ),
