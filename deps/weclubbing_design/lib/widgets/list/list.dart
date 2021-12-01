@@ -894,19 +894,29 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   /// 空列表渲染
   Widget _emptyListBuilder() {
     final _itemCount = _getItemCount();
-    return CustomScrollView(
-      slivers: List<Widget>.generate(
-        _itemCount,
-        (index) {
-          if (!hasHeader && !hasFooter) {
-            return DSLoaderSliverFillRemaining(
-              child: _itemBuilder(context, index),
-            );
-          }
-          return SliverToBoxAdapter(child: _itemBuilder(context, index));
-        },
-      ),
+    final _slivers = List<Widget>.generate(
+      _itemCount,
+      (index) {
+        if (!hasHeader && !hasFooter) {
+          return DSLoaderSliverFillRemaining(
+            child: _itemBuilder(context, index),
+          );
+        }
+        return SliverToBoxAdapter(child: _itemBuilder(context, index));
+      },
     );
+    if (widget.isSliver && widget.sliversBuilder != null) {
+      _slivers.insertAll(
+        0,
+        widget.sliversBuilder!(
+          context,
+          const SliverToBoxAdapter(
+            child: SizedBox.shrink(),
+          ),
+        ),
+      );
+    }
+    return CustomScrollView(slivers: _slivers);
   }
 
   /// 列表渲染
