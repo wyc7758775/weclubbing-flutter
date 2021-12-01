@@ -7,14 +7,10 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 class PlayMusicItemPage extends StatefulWidget {
   /// 构造函数
   PlayMusicItemPage({
-    required this.url,
     this.isPlays = true,
     this.callBack,
     Key? key,
   }) : super(key: key);
-
-  /// 音频url
-  final String url;
 
   /// 是否播放
   final bool isPlays;
@@ -33,9 +29,6 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
   /// 是否播放
   late bool isPlay;
 
-  /// 音频录制
-  FlutterPluginRecord recordPlugin = FlutterPluginRecord();
-
   @override
   void initState() {
     super.initState();
@@ -48,28 +41,12 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
     );
 
     _animationController.repeat();
-
-    recordPlugin.initRecordMp3();
-
-    recordPlugin.responsePlayStateController.listen((data) {
-      // print("播放路径   " + data.playPath);
-      // print("播放状态   " + data.playState);
-      if (data.playState == 'complete') {
-        // _businessPartController.isPlay = false;
-        // globalKey.currentState!.handlePress();
-      }
-    });
-    recordPlugin.playByPath(
-      widget.url,
-      "url",
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (widget.isPlays != isPlay) {
       isPlay = widget.isPlays;
-      recordPlugin.pausePlay();
       if (!isPlay) {
         _animationController.stop();
       } else {
@@ -84,7 +61,6 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
         } else {
           _animationController.repeat();
         }
-        recordPlugin.pausePlay();
         isPlay = !isPlay;
         if (widget.callBack != null) {
           widget.callBack!(isPlay);
@@ -114,8 +90,6 @@ class _PlayMusicItemPageState extends State<PlayMusicItemPage>
   @override
   void dispose() {
     _animationController.dispose();
-    recordPlugin.stopPlay();
-    recordPlugin.dispose();
     super.dispose();
   }
 }

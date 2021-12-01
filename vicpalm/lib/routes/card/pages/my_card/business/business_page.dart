@@ -45,6 +45,15 @@ class BusinessPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 打电话回调
+  final Function? callUpCallBack;
+
+  /// 分享回调
+  final Function? shareCallBack;
+
+  /// 企业回调
+  final Function? companyCallBack;
+
   /// 名片商城回调
   final Function? clerkMallCallBack;
 
@@ -54,6 +63,9 @@ class BusinessPage extends StatefulWidget {
     this.type = CardJumpType.card,
     this.editCallBack,
     this.delCallBack,
+    this.callUpCallBack,
+    this.shareCallBack,
+    this.companyCallBack,
     this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);

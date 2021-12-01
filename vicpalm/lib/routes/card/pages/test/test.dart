@@ -1,66 +1,136 @@
-import 'package:com_weclubbing_vicpalm/routes/card/pages/test/modal_fit.dart';
-import 'package:flutter/cupertino.dart';
+/*
+ * Copyright 2018, 2019, 2020, 2021 Dooboolab.
+ *
+ * This file is part of Flutter-Sound.
+ *
+ * Flutter-Sound is free software: you can redistribute it and/or modify
+ * it under the terms of the Mozilla Public License version 2 (MPL2.0),
+ * as published by the Mozilla organization.
+ *
+ * Flutter-Sound is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * MPL General Public License for more details.
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:flutter_sound_lite/flutter_sound.dart';
+import 'package:flutter_sound_lite/public/flutter_sound_player.dart';
 
-void main() => runApp(MyApp());
+const _exampleAudioFilePathMP3 =
+    'https://file-examples-com.github.io/uploads/2017/11/file_example_MP3_700KB.mp3';
 
-class MyApp extends StatelessWidget {
+///
+typedef Fn = void Function();
+
+/// Example app.
+class SimplePlayback extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(platform: TargetPlatform.iOS),
-      title: 'BottomSheet Modals',
-      // builder: (context, Widget? child) => child!,
-      onGenerateRoute: (RouteSettings settings) {
-        return MaterialWithModalsPageRoute<dynamic>(
-          builder: (_) => const test(),
-        );
-      },
-      debugShowCheckedModeBanner: false,
-      // home: test(),
-    );
+  _SimplePlaybackState createState() => _SimplePlaybackState();
+}
+
+class _SimplePlaybackState extends State<SimplePlayback> {
+  FlutterSoundPlayer? _mPlayer = FlutterSoundPlayer();
+  bool _mPlayerIsInited = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _mPlayer!.openAudioSession().then((value) {
+      setState(() {
+        _mPlayerIsInited = true;
+      });
+    });
   }
-}
-
-class test extends StatefulWidget {
-  const test({Key? key}) : super(key: key);
 
   @override
-  _testState createState() => _testState();
-}
+  void dispose() {
+    stopPlayer();
+    _mPlayer!.closeAudioSession();
+    _mPlayer = null;
 
-class _testState extends State<test> {
+    super.dispose();
+  }
+
+  // -------  Here is the code to playback a remote file -----------------------
+
+  void play() async {
+    await _mPlayer!.startPlayer(
+        fromURI: _exampleAudioFilePathMP3,
+        codec: Codec.mp3,
+        whenFinished: () {
+          setState(() {});
+        });
+    setState(() {});
+  }
+
+  Future<void> stopPlayer() async {
+    if (_mPlayer != null) {
+      await _mPlayer!.stopPlayer();
+    }
+  }
+
+  // --------------------- UI -------------------
+
+  Fn? getPlaybackFn() {
+    if (!_mPlayerIsInited) {
+      return null;
+    }
+    return _mPlayer!.isStopped
+        ? play
+        : () {
+            stopPlayer().then((value) => setState(() {}));
+          };
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        primary: true,
-        child: SafeArea(
-          bottom: false,
-          child: InkWell(
-            onTap: () {
-              showBottomSheet<dynamic>(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return Container(
-                      width: 100,
-                      height: 100,
-                      color: Colors.red,
-                    );
-                  });
-            },
-            child: ListTile(
-                title: Text('Cupertino Small Modal forced to expand'),
-                onTap: () => showCupertinoModalBottomSheet<dynamic>(
-                      expand: true,
-                      context: context,
-                      backgroundColor: Colors.transparent,
-                      builder: (context) => ModalFit(),
-                    )),
+    Widget makeBody() {
+      return Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.all(3),
+            padding: const EdgeInsets.all(3),
+            height: 80,
+            width: double.infinity,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: Color(0xFFFAF0E6),
+              border: Border.all(
+                color: Colors.indigo,
+                width: 3,
+              ),
+            ),
+            child: Row(children: [
+              ElevatedButton(
+                onPressed: getPlaybackFn(),
+                //color: Colors.white,
+                //disabledColor: Colors.grey,
+                child: Text(_mPlayer!.isPlaying ? 'Stop' : 'Play'),
+              ),
+              SizedBox(
+                width: 20,
+              ),
+              Text(_mPlayer!.isPlaying
+                  ? 'Playback in progress'
+                  : 'Player is stopped'),
+            ]),
           ),
-        ),
+        ],
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: Colors.blue,
+      appBar: AppBar(
+        title: const Text('Simple Playback'),
       ),
+      body: makeBody(),
     );
   }
 }

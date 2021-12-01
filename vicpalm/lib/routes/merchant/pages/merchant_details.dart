@@ -119,7 +119,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 工具类
   final helper = MerchantDetailsHelper();
 
-  Offset offsetA = const Offset(15, kToolbarHeight + 100);
+  // Offset offsetA = const Offset(15, kToolbarHeight + 100);
+  final offsetA = const Offset(15, kToolbarHeight + 100).obs;
 
   /// 初始化tabBar
   void initTitleBarData() {
@@ -387,8 +388,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             ),
           ),
           Positioned(
-            left: offsetA.dx,
-            top: offsetA.dy,
+            left: offsetA.value.dx,
+            top: offsetA.value.dy,
             child: Draggable(
                 childWhenDragging: Container(),
                 feedback: Material(
@@ -408,15 +409,34 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                 ),
                 onDraggableCanceled: (Velocity velocity, Offset offset) {
                   double x;
+                  double y;
                   if (offset.dx > MediaQuery.of(context).size.width / 2) {
                     x = MediaQuery.of(context).size.width - 44 - 15;
                   } else {
                     x = 15;
                   }
 
-                  offsetA = Offset(x, offset.dy);
+                  double bottomRes = MediaQuery.of(context).size.height -
+                      MediaQuery.of(context).padding.bottom -
+                      44;
 
-                  setState(() {});
+                  if (offset.dy < MediaQuery.of(context).size.height / 2) {
+                    if (offset.dy < MediaQuery.of(context).padding.top) {
+                      y = MediaQuery.of(context).padding.top + 44;
+                    } else {
+                      y = offset.dy;
+                    }
+                  } else {
+                    if (offset.dy > bottomRes) {
+                      y = bottomRes;
+                    } else {
+                      y = offset.dy;
+                    }
+                  }
+
+                  offsetA(Offset(x, y));
+
+                  // setState(() {});
                 }),
           )
         ],
