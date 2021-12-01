@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/util.dart';
 
 /// _cid : 100

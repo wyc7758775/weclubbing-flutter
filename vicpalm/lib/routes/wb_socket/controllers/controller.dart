@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -9,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_user_model.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/mixin.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -283,6 +285,32 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     }
   }
 
+  /// 注册
+  Future<bool> register() async {
+    if (_hasSocketAndAuthAndConnect) {
+      final _data = <String, dynamic>{
+        "ver": "1.1",
+        "platform": Platform.operatingSystem.toLowerCase(),
+        "userId": _signController.userId
+      };
+      _debugPrint('socket register: $_data');
+      try {
+        final _bytes = packageData(registerCode, data: _data);
+        if (_bytes != null) {
+          _socket!.add(_bytes);
+          return true;
+        }
+      } catch (error, stackTrace) {
+        Logger().error(
+          'socket register error',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+    return false;
+  }
+
   /// 心跳
   Future<bool> ping() async {
     if (_hasSocketAndAuthAndConnectAndRegister) {
@@ -370,7 +398,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 
   /// 推送给群组
   /// [forceNeedResponse] 强制需要响应
-  Future<bool> pushToGroup(
+  Future<bool> pushToGroupWithModel(
     WBSocketPushToGroupModel model, {
     bool forceNeedResponse = true,
   }) async {
@@ -385,63 +413,182 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     return false;
   }
 
-  /// 注册
-  Future<bool> register() async {
-    if (_hasSocketAndAuthAndConnect) {
-      final _data = <String, dynamic>{
-        "ver": "1.1",
-        "platform": Platform.operatingSystem.toLowerCase(),
-        "userId": _signController.userId
-      };
-      _debugPrint('socket register: $_data');
-      try {
-        final _bytes = packageData(registerCode, data: _data);
-        if (_bytes != null) {
-          _socket!.add(_bytes);
-          return true;
-        }
-      } catch (error, stackTrace) {
-        Logger().error(
-          'socket register error',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
-    }
+  /// 推送给群组
+  /// [forceNeedResponse] 强制需要响应
+  Future<bool> pushToGroupWithData(
+    String groupId, {
+    Map<String, dynamic>? data,
+    WBSocketPushType? type,
+    bool forceNeedResponse = true,
+  }) async {
+    try {
+      String? _json = json.encode(data);
+      return pushToGroupWithModel(
+        WBSocketPushToGroupModel(
+          groupId: groupId,
+          type: type,
+          text: _json,
+        ),
+        forceNeedResponse: forceNeedResponse,
+      );
+    } catch (_) {}
     return false;
   }
 
+  /// 加入群组
+  Future<bool> joinGroup(
+    String groupId, {
+    Map<String, dynamic>? data,
+  }) async {
+    if (data != null) {
+      data['type'] = WBSocketMsgPushType.liveJoinGroup;
+      data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
+    }
+    return pushToGroupWithData(groupId, data: data);
+  }
+
+  /// 推送文件给群组
+  /// [forceNeedResponse] 强制需要响应
+  Future<bool> pushFileToGroup(
+    String groupId, {
+    Map<String, dynamic>? data,
+  }) async {
+    if (data != null) {
+      data['type'] = WBSocketMsgPushType.liveFile;
+      data['typeCode'] = WBSocketMsgPushType.liveFile;
+    }
+    return pushToGroupWithData(groupId, data: data);
+  }
+
+  /// 推送文件给群组
+  /// [forceNeedResponse] 强制需要响应
+  Future<bool> pushProductToGroup(
+    String groupId, {
+    Map<String, dynamic>? data,
+  }) async {
+    if (data != null) {
+      data['type'] = WBSocketMsgPushType.liveProduct;
+      data['typeCode'] = WBSocketMsgPushType.liveProduct;
+    }
+    return pushToGroupWithData(groupId, data: data);
+  }
+
   /// 添加监听
-  WBSocketSubscription? on(
+  WBSocketSubscription on(
       WBSocketPushType type, WBSocketListenerCallback listener) {
-    final _find = _listeners
+    WBSocketSubscription? _subscription = _listeners
         .lastWhereOrNull((e) => e.type == type && e.listener == listener);
-    if (_find == null) {
+    if (_subscription == null) {
       void _worker() {
         _listeners.removeWhere((e) => e.listener == listener);
       }
 
-      final _subscription = WBSocketSubscription(
-        type,
-        _worker,
-        listener,
+      _subscription = WBSocketSubscription(
+        type: type,
+        worker: _worker,
+        listener: listener,
       );
       _listeners.add(_subscription);
       return _subscription;
     }
+    return _subscription;
   }
 
   /// 添加个人监听
-  WBSocketSubscription? onSelf(WBSocketListenerCallback listener) {
+  WBSocketSubscription onUser(WBSocketListenerCallback listener) {
     return on(WBSocketPushType.toUser, listener);
   }
 
   /// 添加群组监听
-  List<WBSocketSubscription?> onGroup(WBSocketListenerCallback listener) {
+  WBSocketSubscription onGroup(WBSocketListenerCallback listener) {
     final _workers = <WBSocketSubscription?>[];
-    _workers.add(on(WBSocketPushType.toGroupNoneResponse, listener));
-    _workers.add(on(WBSocketPushType.toGroupNeedResponse, listener));
-    return _workers;
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNoneResponse,
+        listener,
+      ),
+    );
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNeedResponse,
+        listener,
+      ),
+    );
+    return WBSocketSubscription(
+      type: WBSocketPushType.toGroupNeedResponse,
+      worker: () {
+        _workers.map((e) => e?.cancel());
+      },
+      listener: listener,
+    );
+  }
+
+  /// 添加群组文件监听
+  WBSocketSubscription onFileFromGroup(WBSocketListenerCallback listener) {
+    final _workers = <WBSocketSubscription?>[];
+    void _listener(
+      WBSocketPushBaseModel old,
+      WBSocketPushBaseModel next,
+      Map<String, dynamic>? json,
+    ) {
+      if (json != null && json['type'] == WBSocketMsgPushType.liveFile) {
+        listener(old, next, json);
+      }
+    }
+
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNoneResponse,
+        _listener,
+      ),
+    );
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNeedResponse,
+        _listener,
+      ),
+    );
+    return WBSocketSubscription(
+      type: WBSocketPushType.toGroupNeedResponse,
+      worker: () {
+        _workers.map((e) => e?.cancel());
+      },
+      listener: listener,
+    );
+  }
+
+  /// 添加群组商品监听
+  WBSocketSubscription onProductFromGroup(WBSocketListenerCallback listener) {
+    final _workers = <WBSocketSubscription>[];
+    void _listener(
+      WBSocketPushBaseModel old,
+      WBSocketPushBaseModel next,
+      Map<String, dynamic>? json,
+    ) {
+      if (json != null && json['type'] == WBSocketMsgPushType.liveProduct) {
+        listener(old, next, json);
+      }
+    }
+
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNoneResponse,
+        _listener,
+      ),
+    );
+    _workers.add(
+      on(
+        WBSocketPushType.toGroupNeedResponse,
+        _listener,
+      ),
+    );
+    return WBSocketSubscription(
+      type: WBSocketPushType.toGroupNeedResponse,
+      worker: () {
+        _workers.map((e) => e.cancel());
+      },
+      listener: listener,
+    );
   }
 
   /// 打印
@@ -455,11 +602,11 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 /// 监听订阅器
 class WBSocketSubscription {
   /// 构造
-  WBSocketSubscription(
-    this.type,
-    this.worker,
-    this.listener,
-  );
+  WBSocketSubscription({
+    required this.type,
+    required this.worker,
+    required this.listener,
+  });
 
   /// 类型
   final WBSocketPushType type;
