@@ -50,8 +50,8 @@ mixin WBSocketUtilMixin {
       _reader.readInt32();
       final _bytes = _reader.read(_len);
       if (_bytes.isNotEmpty) {
-        return json.decode(String.fromCharCodes(_bytes))
-            as Map<String, dynamic>?;
+        final _jsonString = utf8.decode(_bytes);
+        return json.decode(_jsonString) as Map<String, dynamic>?;
       }
     } catch (error, stackTrace) {
       Logger().error(
