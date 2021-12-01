@@ -14,8 +14,11 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// 回调函数类型
-typedef WBSocketListenerCallback = void Function(
+/// 装填回调函数类型
+typedef WBSocketStatusListenerCallback = void Function(WBSocketStatus status);
+
+/// 推送消息回调函数类型
+typedef WBSocketMessageListenerCallback = void Function(
   WBSocketPushBaseModel old,
   WBSocketPushBaseModel next,
   Map<String, dynamic>? json,
@@ -56,8 +59,8 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 是否重连中
   bool _isReconnectingSocket = false;
 
-  /// 是否已注册
-  bool _isRegister = false;
+  /// 是否已登录
+  bool _isSign = false;
 
   /// 是否已开启连接
   bool get _hasSocket => _socket != null;
@@ -72,9 +75,9 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 是否已开启连接且有权限且已连接
   bool get _hasSocketAndAuthAndConnect => _hasSocketAndAuth && _isConnectSocket;
 
-  /// 是否已开启连接且有权限且已连接且已注册
-  bool get _hasSocketAndAuthAndConnectAndRegister =>
-      _hasSocketAndAuthAndConnect && _isRegister;
+  /// 是否已开启连接且有权限且已连接且已登录
+  bool get _hasSocketAndAuthAndConnectAndSign =>
+      _hasSocketAndAuthAndConnect && _isSign;
 
   /// 客户端推送事件
   final _pushEventsOfTypeFromClient = <WBSocketPushBaseModel>[].obs;
@@ -82,8 +85,17 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 服务器推送返回事件
   final _pushEventsOfTypeFromServer = <WBSocketPushBaseModel>[].obs;
 
-  ///
-  final _listeners = <WBSocketSubscription>[];
+  /// 消息推送监听事件
+  final _messageListeners = <WBSocketMessageSubscription>[];
+
+  /// 连接状态事件
+  final _statusListeners = <WBSocketStatusSubscription>[];
+
+  /// 连接状态
+  WBSocketStatus get status => _status.value;
+  final _status = WBSocketStatus.none.obs;
+
+  Worker? _statusWorker;
 
   /// 初始化
   @override
@@ -110,6 +122,13 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 
   /// 启动、登录监听
   void start() {
+    _statusWorker ??= ever<WBSocketStatus>(_status, (value) {
+      _debugPrint('socket status: $value ${_statusListeners.length}');
+      for (final e in _statusListeners) {
+        e.listener(value);
+      }
+    });
+
     final _isSignIn = _signController.signInNotifier.value;
     if (_isSignIn) {
       _shouldReconnectSocket = true;
@@ -125,7 +144,11 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     _shouldReconnectSocket = false;
     disconnectSocket();
     _pushEventsOfTypeFromServer.clear();
-    _listeners.clear();
+    _messageListeners.clear();
+    _status(WBSocketStatus.none);
+    _statusWorker?.call();
+    _statusWorker = null;
+    _statusListeners.clear();
   }
 
   /// 开启心跳任务
@@ -147,18 +170,22 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     if (!_hasSocket && _hasAuth) {
       _debugPrint('socket connect');
       try {
+        _status(WBSocketStatus.connecting);
         _socket = await Socket.connect(
           socketConnectUrl,
           socketConnectPort,
           timeout: _timeoutDuration,
         );
+        _status(WBSocketStatus.connected);
         _isConnectSocket = true;
         _socket!.listen(
           _handleSocketEvent,
           onError: _handleSocketError,
           onDone: _handleSocketDone,
         );
-        register();
+        _status(WBSocketStatus.notSign);
+        _status(WBSocketStatus.signIn);
+        signIn();
         startPingTask();
         return;
       } catch (error, stackTrace) {
@@ -189,10 +216,11 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
           _handleSocketPushEventOfType(_json, _json['type'] as int?);
         }
       }
-      // 注册回执
-      if (isRegister(message)) {
-        _debugPrint('socket register done: ${parseData(message)}');
-        _isRegister = true;
+      // 登录回执
+      if (isSignIn(message)) {
+        _debugPrint('socket signIn done: ${parseData(message)}');
+        _status(WBSocketStatus.signed);
+        _isSign = true;
       }
     }
   }
@@ -227,12 +255,12 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
         _pushEventsOfTypeFromServer.add(_next);
         bool _whetherHandel = false;
         // 异步监听回调
-        _listeners.map((e) {
+        for (final e in _messageListeners) {
           if (e.type == _old.type) {
             e.listener(_old, _next, data);
             _whetherHandel = true;
           }
-        });
+        }
         // 删除客户端缓存
         if (_whetherHandel) {
           _pushEventsOfTypeFromClient
@@ -250,6 +278,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
       error: error,
       stackTrace: stackTrace,
     );
+    _status(WBSocketStatus.none);
     _isConnectSocket = false;
     reconnectSocket();
   }
@@ -257,6 +286,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 中断重连
   void _handleSocketDone() {
     _debugPrint('socket done');
+    _status(WBSocketStatus.none);
     _isConnectSocket = false;
     reconnectSocket();
   }
@@ -279,30 +309,31 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   Future<void> disconnectSocket() async {
     if (_hasSocket) {
       _debugPrint('socket disconnect');
+      _status(WBSocketStatus.none);
       _socket!.close();
       _socket = null;
       stopPingTask();
     }
   }
 
-  /// 注册
-  Future<bool> register() async {
+  /// 登录
+  Future<bool> signIn() async {
     if (_hasSocketAndAuthAndConnect) {
       final _data = <String, dynamic>{
         "ver": "1.1",
         "platform": Platform.operatingSystem.toLowerCase(),
         "userId": _signController.userId
       };
-      _debugPrint('socket register: $_data');
+      _debugPrint('socket signIn: $_data');
       try {
-        final _bytes = packageData(registerCode, data: _data);
+        final _bytes = packageData(signInCode, data: _data);
         if (_bytes != null) {
           _socket!.add(_bytes);
           return true;
         }
       } catch (error, stackTrace) {
         Logger().error(
-          'socket register error',
+          'socket signIn error',
           error: error,
           stackTrace: stackTrace,
         );
@@ -313,7 +344,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
 
   /// 心跳
   Future<bool> ping() async {
-    if (_hasSocketAndAuthAndConnectAndRegister) {
+    if (_hasSocketAndAuthAndConnectAndSign) {
       _debugPrint('socket ping');
       try {
         _socket!.add(pingBytes);
@@ -332,9 +363,9 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   /// 推送
   Future<bool> push(WBSocketPushBaseModel data) async {
     _debugPrint('socket push no auth',
-        enable: !_hasSocketAndAuthAndConnectAndRegister);
-    if (_hasSocketAndAuthAndConnectAndRegister) {
-      _debugPrint('socket push: $data');
+        enable: !_hasSocketAndAuthAndConnectAndSign);
+    if (_hasSocketAndAuthAndConnectAndSign) {
+      _debugPrint('socket push: ${data.toJson()}');
       Worker? _worker;
       try {
         final _bytes = packageData(pushCode, data: data.toJson());
@@ -405,7 +436,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     if (model.type == WBSocketPushType.toGroupNeedResponse ||
         model.type == WBSocketPushType.toGroupNoneResponse) {
       if (forceNeedResponse) {
-        model.type = WBSocketPushType.toGroupNoneResponse;
+        model.type = WBSocketPushType.toGroupNeedResponse;
       }
       await Future<void>.delayed(const Duration(milliseconds: 250));
       return push(model);
@@ -418,11 +449,14 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   Future<bool> pushToGroupWithData(
     String groupId, {
     Map<String, dynamic>? data,
-    WBSocketPushType? type,
+    WBSocketPushType type = WBSocketPushType.toGroupNeedResponse,
     bool forceNeedResponse = true,
   }) async {
     try {
-      String? _json = json.encode(data);
+      String? _json;
+      if (data != null) {
+        _json = json.encode(data);
+      }
       return pushToGroupWithModel(
         WBSocketPushToGroupModel(
           groupId: groupId,
@@ -440,11 +474,15 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     String groupId, {
     Map<String, dynamic>? data,
   }) async {
+    final _data = {
+      'type': WBSocketMsgPushType.liveJoinGroup,
+      'typeCode': WBSocketMsgPushType.liveJoinGroup,
+    };
     if (data != null) {
       data['type'] = WBSocketMsgPushType.liveJoinGroup;
       data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
     }
-    return pushToGroupWithData(groupId, data: data);
+    return pushToGroupWithData(groupId, data: data ?? _data);
   }
 
   /// 推送文件给群组
@@ -460,7 +498,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     return pushToGroupWithData(groupId, data: data);
   }
 
-  /// 推送文件给群组
+  /// 推送商品给群组
   /// [forceNeedResponse] 强制需要响应
   Future<bool> pushProductToGroup(
     String groupId, {
@@ -474,34 +512,35 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   }
 
   /// 添加监听
-  WBSocketSubscription on(
-      WBSocketPushType type, WBSocketListenerCallback listener) {
-    WBSocketSubscription? _subscription = _listeners
+  WBSocketMessageSubscription on(
+      WBSocketPushType type, WBSocketMessageListenerCallback listener) {
+    WBSocketMessageSubscription? _subscription = _messageListeners
         .lastWhereOrNull((e) => e.type == type && e.listener == listener);
     if (_subscription == null) {
       void _worker() {
-        _listeners.removeWhere((e) => e.listener == listener);
+        _messageListeners.removeWhere((e) => e.listener == listener);
       }
 
-      _subscription = WBSocketSubscription(
+      _subscription = WBSocketMessageSubscription(
         type: type,
         worker: _worker,
         listener: listener,
       );
-      _listeners.add(_subscription);
+      _messageListeners.add(_subscription);
       return _subscription;
     }
     return _subscription;
   }
 
   /// 添加个人监听
-  WBSocketSubscription onUser(WBSocketListenerCallback listener) {
+  WBSocketMessageSubscription onUser(WBSocketMessageListenerCallback listener) {
     return on(WBSocketPushType.toUser, listener);
   }
 
   /// 添加群组监听
-  WBSocketSubscription onGroup(WBSocketListenerCallback listener) {
-    final _workers = <WBSocketSubscription?>[];
+  WBSocketMessageSubscription onGroup(
+      WBSocketMessageListenerCallback listener) {
+    final _workers = <WBSocketMessageSubscription>[];
     _workers.add(
       on(
         WBSocketPushType.toGroupNoneResponse,
@@ -514,18 +553,21 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
         listener,
       ),
     );
-    return WBSocketSubscription(
+    return WBSocketMessageSubscription(
       type: WBSocketPushType.toGroupNeedResponse,
       worker: () {
-        _workers.map((e) => e?.cancel());
+        for (final e in _workers) {
+          e.cancel();
+        }
       },
       listener: listener,
     );
   }
 
   /// 添加群组文件监听
-  WBSocketSubscription onFileFromGroup(WBSocketListenerCallback listener) {
-    final _workers = <WBSocketSubscription?>[];
+  WBSocketMessageSubscription onFileFromGroup(
+      WBSocketMessageListenerCallback listener) {
+    final _workers = <WBSocketMessageSubscription>[];
     void _listener(
       WBSocketPushBaseModel old,
       WBSocketPushBaseModel next,
@@ -548,18 +590,21 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
         _listener,
       ),
     );
-    return WBSocketSubscription(
+    return WBSocketMessageSubscription(
       type: WBSocketPushType.toGroupNeedResponse,
       worker: () {
-        _workers.map((e) => e?.cancel());
+        for (final e in _workers) {
+          e.cancel();
+        }
       },
       listener: listener,
     );
   }
 
   /// 添加群组商品监听
-  WBSocketSubscription onProductFromGroup(WBSocketListenerCallback listener) {
-    final _workers = <WBSocketSubscription>[];
+  WBSocketMessageSubscription onProductFromGroup(
+      WBSocketMessageListenerCallback listener) {
+    final _workers = <WBSocketMessageSubscription>[];
     void _listener(
       WBSocketPushBaseModel old,
       WBSocketPushBaseModel next,
@@ -582,13 +627,34 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
         _listener,
       ),
     );
-    return WBSocketSubscription(
+    return WBSocketMessageSubscription(
       type: WBSocketPushType.toGroupNeedResponse,
       worker: () {
-        _workers.map((e) => e.cancel());
+        for (final e in _workers) {
+          e.cancel();
+        }
       },
       listener: listener,
     );
+  }
+
+  /// 连接状态监听
+  WBSocketStatusSubscription onStatus(WBSocketStatusListenerCallback listener) {
+    WBSocketStatusSubscription? _subscription =
+        _statusListeners.lastWhereOrNull((e) => e.listener == listener);
+    if (_subscription == null) {
+      void _worker() {
+        _statusListeners.removeWhere((e) => e.listener == listener);
+      }
+
+      _subscription = WBSocketStatusSubscription(
+        worker: _worker,
+        listener: listener,
+      );
+      _statusListeners.add(_subscription);
+      return _subscription;
+    }
+    return _subscription;
   }
 
   /// 打印
@@ -599,10 +665,38 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
   }
 }
 
-/// 监听订阅器
-class WBSocketSubscription {
+/// 状态监听订阅器
+class WBSocketStatusSubscription {
   /// 构造
-  WBSocketSubscription({
+  WBSocketStatusSubscription({
+    required this.worker,
+    required this.listener,
+  });
+
+  /// 调度
+  final VoidCallback worker;
+
+  /// 监听
+  WBSocketStatusListenerCallback listener;
+
+  /// 是否已取消
+  bool get isCancel => _isCancel;
+  bool _isCancel = false;
+
+  /// 取消订阅
+  void cancel() {
+    if (_isCancel) {
+      return;
+    }
+    _isCancel = true;
+    worker();
+  }
+}
+
+/// 推送消息监听订阅器
+class WBSocketMessageSubscription {
+  /// 构造
+  WBSocketMessageSubscription({
     required this.type,
     required this.worker,
     required this.listener,
@@ -615,7 +709,7 @@ class WBSocketSubscription {
   final VoidCallback worker;
 
   /// 监听
-  WBSocketListenerCallback listener;
+  WBSocketMessageListenerCallback listener;
 
   /// 是否已取消
   bool get isCancel => _isCancel;

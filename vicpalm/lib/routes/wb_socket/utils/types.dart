@@ -1,3 +1,24 @@
+/// 客户端状态
+enum WBSocketStatus {
+  /// 无
+  none,
+
+  /// 连接中
+  connecting,
+
+  /// 已连接
+  connected,
+
+  /// 未登录
+  notSign,
+
+  /// 登录中
+  signIn,
+
+  /// 已登录
+  signed,
+}
+
 /// 客户端推送类型
 enum WBSocketPushType {
   /// 给用户，3

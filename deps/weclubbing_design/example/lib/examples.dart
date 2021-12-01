@@ -223,4 +223,6 @@ const List<ExampleModel> examples = [
     'Loader 数据加载',
     DesignWidgetExamplePageKeys.designWidgetLoaderExample,
   ),
+  ExampleModel('TextInputFormatter 文字输入格式化',
+      DesignWidgetExamplePageKeys.designWidgetTextInputFormatterExample),
 ];

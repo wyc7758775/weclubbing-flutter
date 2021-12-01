@@ -193,4 +193,8 @@ class DesignWidgetExamplePageKeys {
 
   /// Loader 数据加载
   static const String designWidgetLoaderExample = '/designWidgetLoaderExample';
+
+  /// 文字输入格式化
+  static const String designWidgetTextInputFormatterExample =
+      '/designWidgetTextInputFormatterExample';
 }
