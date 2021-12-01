@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/util.dart';
 
 /// _cid : 100
@@ -32,12 +33,24 @@ class WBSocketPushToUserModel extends WBSocketPushBaseModel {
     final _base = WBSocketPushBaseModel.fromJson(json);
     type = _base.type;
     text = _base.text;
+    textData = _base.textData;
     cid = _base.cid;
     ct = _base.ct;
+    sid = _base.sid;
+    st = _base.st;
+    srcUid = _base.srcUid;
   }
 
   ///
   String? recvUid;
+
+  ///
+  @override
+  Map<String, dynamic> toReply() {
+    final map = super.toReply();
+    map['recvUid'] = recvUid;
+    return map;
+  }
 
   ///
   @override

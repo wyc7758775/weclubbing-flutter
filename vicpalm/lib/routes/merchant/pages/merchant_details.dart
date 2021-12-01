@@ -13,7 +13,9 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_chart.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
@@ -70,6 +72,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 自控地图数据
   final merchantMapData = MerchantMapInfo().obs;
 
+  /// 行业图表数据
+  final merchantChartData = MerchantChartEntity().obs;
+
   /// 是否显示签到
   final showSign = false.obs;
 
@@ -124,7 +129,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 工具类
   final helper = MerchantDetailsHelper();
 
-  Offset offsetA = const Offset(15, kToolbarHeight + 100);
+  // Offset offsetA = const Offset(15, kToolbarHeight + 100);
+  final offsetA = const Offset(15, kToolbarHeight + 100).obs;
 
   /// 初始化tabBar
   void initTitleBarData() {
@@ -233,10 +239,17 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
   /// 获取自控地图数据
   void getMerchantMapData() {
-    controller
-        .getMerchantMapData(merchantCode: "664726862303105221")
+    controller.getMerchantMapData(merchantCode: merchantCode)
+        // .getMerchantMapData(merchantCode: "664726862303105221")
         .then((value) {
       merchantMapData(value);
+    });
+  }
+
+  /// 获取经营行业图表数据
+  void getMerchantChartData() {
+    controller.getMerchantChartData(merchantCode: merchantCode).then((value) {
+      merchantChartData(value);
     });
   }
 
@@ -253,6 +266,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
 
       /// 获取自控地图数据
       getMerchantMapData();
+
+      /// 获取经营行业图表数据
+      getMerchantChartData();
     } else {
       /// 项目列表
       estateController.getEstates(storeCode: merchantCode).then((projectList) {
@@ -389,9 +405,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                     child: getGoodsList(),
                   ),
                   SliverToBoxAdapter(
-                    child: MerchantDocument(
-                      documentList: documentList,
-                    ),
+                    child: Obx(() {
+                      if (documentList.isEmpty) {
+                        return Container();
+                      }
+                      return MerchantDocument(
+                        documentList: documentList,
+                      );
+                    }),
                   ),
                   SliverToBoxAdapter(
                     child: getNewsListTitle(),
@@ -404,8 +425,8 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             ),
           ),
           Positioned(
-            left: offsetA.dx,
-            top: offsetA.dy,
+            left: offsetA.value.dx,
+            top: offsetA.value.dy,
             child: Draggable(
                 childWhenDragging: Container(),
                 feedback: Material(
@@ -425,15 +446,34 @@ class _MerchantDetailsState extends State<MerchantDetails> {
                 ),
                 onDraggableCanceled: (Velocity velocity, Offset offset) {
                   double x;
+                  double y;
                   if (offset.dx > MediaQuery.of(context).size.width / 2) {
                     x = MediaQuery.of(context).size.width - 44 - 15;
                   } else {
                     x = 15;
                   }
 
-                  offsetA = Offset(x, offset.dy);
+                  double bottomRes = MediaQuery.of(context).size.height -
+                      MediaQuery.of(context).padding.bottom -
+                      44;
 
-                  setState(() {});
+                  if (offset.dy < MediaQuery.of(context).size.height / 2) {
+                    if (offset.dy < MediaQuery.of(context).padding.top) {
+                      y = MediaQuery.of(context).padding.top + 44;
+                    } else {
+                      y = offset.dy;
+                    }
+                  } else {
+                    if (offset.dy > bottomRes) {
+                      y = bottomRes;
+                    } else {
+                      y = offset.dy;
+                    }
+                  }
+
+                  offsetA(Offset(x, y));
+
+                  // setState(() {});
                 }),
           )
         ],
@@ -773,7 +813,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   Widget getCompanyChart() {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-      height: 660,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -788,8 +827,14 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             return MerchantMap(
               dataList: merchantMapData.value.xList!,
               width: MediaQuery.of(context).size.width - 48,
-              height: MediaQuery.of(context).size.width - 48,
+              height: MediaQuery.of(context).size.width - 48 - 30,
             );
+          }),
+          Obx(() {
+            if (merchantChartData.value.value == null) {
+              return Container();
+            }
+            return MerchantChartCircular(data: merchantChartData.value);
           }),
         ],
       ),
@@ -1045,7 +1090,7 @@ class MerchantDetailsHelper {
       for (int i = 0; i < mapDataList.length; i++) {
         final item = mapDataList[i];
         final data = item["data"] as RxList<AmapPoisPois>;
-        final result = await Get.find<CompanyController>().getProjectMapAround(
+        final result = await Get.find<CompanyController>().getEstateMapAround(
           lat: lat,
           lng: lng,
           key: item["key"].toString(),

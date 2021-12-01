@@ -67,6 +67,12 @@ class _LocationPickerState extends State<LocationPicker> {
   /// 列表控制器
   final listController = DSListController<AmapPoisPois>();
 
+  /// 定位列表控制器
+  final locationListController = DSListController<dynamic>();
+
+  /// 展示列表
+  final showKeyList = false.obs;
+
   @override
   void initState() {
     super.initState();
@@ -81,10 +87,6 @@ class _LocationPickerState extends State<LocationPicker> {
                 if (loc["city"] != null) {
                   city(loc["city"].toString());
                   adCode = loc["cityCode"].toString();
-                  if (_mapController != null) {
-                    _mapController!.moveCamera(
-                        CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
-                  }
                   initData(loc);
                 } else {
                   initDefaultData();
@@ -118,6 +120,10 @@ class _LocationPickerState extends State<LocationPicker> {
       lat(22.4912);
       listController.callRefresh();
     }
+    if (_mapController != null) {
+      _mapController!
+          .moveCamera(CameraUpdate.newLatLng(LatLng(lat.value, lng.value)));
+    }
   }
 
   void initData(Map<String, Object> loc) {
@@ -131,7 +137,7 @@ class _LocationPickerState extends State<LocationPicker> {
       listController.callRefresh();
 
       _mapController?.moveCamera(
-          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
+          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 18));
     }
   }
 
@@ -165,7 +171,7 @@ class _LocationPickerState extends State<LocationPicker> {
     if (lat.value > 0 && lng.value > 0) {
       isMove = true;
       _mapController!.moveCamera(
-          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 14));
+          CameraUpdate.newLatLngZoom(LatLng(lat.value, lng.value), 18));
     }
   }
 
@@ -178,7 +184,9 @@ class _LocationPickerState extends State<LocationPicker> {
       lat(cameraPosition.target.latitude);
       lng(cameraPosition.target.longitude);
       // refresh();
-      listController.callRefresh();
+      locationListController.callRefresh();
+      keyWordController.text = "";
+      showKeyList(false);
     } else {
       isMove = false;
     }
@@ -190,35 +198,6 @@ class _LocationPickerState extends State<LocationPicker> {
       return;
     }
   }
-
-  /*
-  /// 刷新
-  Future<bool> refresh() async {
-    await getData(refresh: true);
-    return true;
-  }
-
-  /// 获取数据
-  Future<void> getData({bool refresh = false}) async {
-    if (refresh) {
-      page = 1;
-      mapDataList.clear();
-    }
-    if (keyWordController.text.isNotEmpty) {
-      controller.getProjectMapAround(
-          key: keyWordController.text, city: city.value, backList: mapDataList);
-    } else {
-      controller.getProjectMapAround(
-          lat: lat.value,
-          city: city.value,
-          lng: lng.value,
-          limit: 10,
-          key: tabIndex.value == 99 ? " " : titles[tabIndex.value],
-          backList: mapDataList);
-    }
-  }
-
-   */
 
   /// 搜索条
   Widget getSearch() {
@@ -233,6 +212,15 @@ class _LocationPickerState extends State<LocationPicker> {
                   .then((dynamic value) {
                 if (value != null) {
                   city(value["name"].toString());
+                  adCode = value["cityCode"].toString();
+                  lat(value["lat"] as double);
+                  lng(value["lng"] as double);
+
+                  _mapController?.moveCamera(CameraUpdate.newLatLngZoom(
+                      LatLng(lat.value, lng.value), 18));
+
+                  showKeyList(false);
+                  locationListController.callRefresh();
                 }
               });
             },
@@ -326,6 +314,7 @@ class _LocationPickerState extends State<LocationPicker> {
                 return DSTouchable(
                   onPress: () {
                     tabIndex(index);
+                    showKeyList(true);
                     listController.callRefresh();
                   },
                   child: Container(
@@ -357,18 +346,18 @@ class _LocationPickerState extends State<LocationPicker> {
 
   /// 记录
   Widget getRecord(BuildContext context) {
-    return MediaQuery.removePadding(
-      context: context,
-      child: keyWordController.text.isEmpty && tabIndex.value == 99
-          ? getLocationRecord()
-          : getSearchRecord(),
-    );
+    return Obx(() {
+      return MediaQuery.removePadding(
+        context: context,
+        child: !showKeyList.value ? getLocationRecord() : getSearchRecord(),
+      );
+    });
   }
 
   /// 没有关键字或者点击tab，按照逆地理编码查询当前定位附近数据
   Widget getLocationRecord() {
     return DSList<dynamic>.list(
-      // listController: listController,
+      listController: locationListController,
       requestNetworkData: (int pageIndex) async {
         final result =
             await controller.getGeocodeData(lat: lat.value, lng: lng.value);
@@ -393,6 +382,9 @@ class _LocationPickerState extends State<LocationPicker> {
         );
       },
       itemBuilder: (dynamic item, int index) {
+        if (item["address"] is! String) {
+          return Container();
+        }
         return DSTouchable(
           onPress: () {
             final res = AmapPoisPois()
@@ -475,6 +467,9 @@ class _LocationPickerState extends State<LocationPicker> {
           }
 
            */
+        if (item.address is! String) {
+          return Container();
+        }
         return DSTouchable(
           onPress: () {
             Get.back(result: item);

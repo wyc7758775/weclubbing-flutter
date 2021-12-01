@@ -50,7 +50,8 @@ class _CityProvinceListPageState extends State<CityProvinceListPage> {
                   "name": tempList[index].name,
                   "lat": tempList[index].lat,
                   "lng": tempList[index].lng,
-                  "code": tempList[index].code
+                  "code": tempList[index].code,
+                  "cityCode": tempList[index].cityCode,
                 });
 
                 log('print 10:25: ${tempList[index]}');
