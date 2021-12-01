@@ -303,9 +303,10 @@ class NewsDetails extends GetView<CompanyController> {
                               return Column(
                                 children: [
                                   isLike.value
-                                      ? Icon(Icons.star,
-                                          size: 20,
-                                          color: DSColors.color_FF6300)
+                                      ? DSImage.asset(
+                                          "assets/images/icon_collect_p.png",
+                                          width: 20,
+                                        )
                                       : DSImage.asset(
                                           "assets/images/icon_collect.png",
                                           width: 20,

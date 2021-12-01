@@ -1,0 +1,636 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/upgrade_renew_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_bg.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/payment_channels.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:weclubbing_design/widgets/image/image.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+
+///
+@GetXRouteGetPage(
+    name: SettlePageKeys.settleInUpgrade,
+    binding: SettleInBinding,
+    middlewares: [MustSignIn])
+
+///续费升级
+class UpgradeRenew extends StatefulWidget {
+  ///
+  const UpgradeRenew({Key? key}) : super(key: key);
+
+  @override
+  _UpgradeRenewState createState() => _UpgradeRenewState();
+}
+
+class _UpgradeRenewState extends State<UpgradeRenew> {
+  ///
+  final _controller = Get.find<UpgradeRenewController>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+        titleLabel: "升级",
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Container(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        getTitleImage(),
+                        merchantTypeSelect(context),
+                        merchantPayTypeSelect(context),
+                        merchantServices(context),
+                        merchantPayServices(context),
+                        getButtonImage(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ));
+  }
+
+  ///企业续费选择页面
+  Widget merchantTypeSelect(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+
+      ///margin: const EdgeInsets.only(top: -50, bottom: 12, right: 16, left: 16),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+          color: context.color_ffffff,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(12),
+          )),
+      child: Column(
+        children: [
+          chooseTypeList(context),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Text("获得服务功能", style: context.t12.black),
+              const Expanded(
+                  child: SizedBox(
+                height: 40,
+              )),
+              Text("全部专享功能", style: context.t11.light),
+            ],
+          ),
+          showTypeList(context),
+        ],
+      ),
+    );
+  }
+
+  ///类型选择列表
+  Widget chooseTypeList(BuildContext context) {
+    return Obx(() {
+      final list = _controller.feeRenewList;
+      String merchantType = "";
+      final widgets = <Widget>[];
+      if (_controller.chooseMerchantType.value == "") {
+        if (list.isNotEmpty) {
+          merchantType = list[0].merchantType!;
+        }
+      } else {
+        merchantType = _controller.chooseMerchantType.value;
+      }
+
+      for (int i = 0; i < list.length; i++) {
+        final item = list[i];
+        final title = item.title ?? "";
+        if (merchantType == item.merchantType) {
+          widgets.add(DSTouchable(
+            onPress: () {
+              _controller.getResidentInfo(item.merchantType);
+            },
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Text(title, style: context.t14.bold),
+                    const SizedBox(width: 20, height: 30),
+                  ],
+                )
+              ],
+            ),
+          ));
+        } else {
+          widgets.add(DSTouchable(
+            onPress: () {
+              _controller.getResidentInfo(item.merchantType);
+            },
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Text(title, style: context.t12.normal),
+                    const SizedBox(width: 20, height: 30),
+                  ],
+                )
+              ],
+            ),
+          ));
+        }
+      }
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: widgets,
+        ),
+      );
+    });
+  }
+
+  ///类型展示列表
+  Widget showTypeList(BuildContext context) {
+    return Obx(() {
+      final list = _controller.feeRenewList;
+      final resident = _controller.residentFunctionFilter;
+      String merchantType = "";
+      final widgets = <Widget>[];
+      if (_controller.chooseMerchantType.value == "") {
+        if (list.isNotEmpty) {
+          merchantType = list[0].merchantType!;
+        }
+      } else {
+        merchantType = _controller.chooseMerchantType.value;
+      }
+      final obj = resident[merchantType];
+      if (obj != null) {
+        final listShow = obj.xList ?? [];
+        final length = listShow.length;
+        int num = 0;
+        for (int i = 0; i < listShow.length; i++) {
+          final item = listShow[i];
+          final title = item.title ?? "";
+          final image = item.icon ?? "";
+          final count = item.countCate ?? 0;
+          final isNew = item.isNew ?? false;
+          if (length > 4 && i > 2) {
+            num++;
+          } else {
+            widgets.add(Row(
+              children: [
+                DSImage.network(image, width: 16, height: 16),
+                const SizedBox(width: 8),
+                Text(title, style: context.t12.normal),
+                if (isNew == true)
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                        color: context.color_red,
+                        borderRadius: BorderRadius.circular(8.0)),
+                    child: Text(
+                      "New",
+                      style: context.t11.color_ffffff(context),
+                    ),
+                  ),
+                const Expanded(
+                    child: SizedBox(
+                  height: 30,
+                )),
+                Text("$count项新功能", style: context.t11.light),
+              ],
+            ));
+          }
+        }
+        if (num > 0) {
+          widgets.add(Row(
+            children: [
+              DSImage.asset("assets/images/settlein/more.png",
+                  width: 16, height: 16),
+              const SizedBox(width: 8),
+              Text("其他功能", style: context.t12.normal),
+              const Expanded(
+                  child: SizedBox(
+                height: 30,
+              )),
+              Text("$num项新功能", style: context.t11.light),
+            ],
+          ));
+        }
+      }
+
+      return SingleChildScrollView(
+        child: Column(
+          children: widgets,
+        ),
+      );
+    });
+  }
+
+  ///背景图
+  Widget getTitleImage() {
+    return Obx(() {
+      final merchantType = _controller.chooseMerchantType.value;
+      return Container(
+          padding: EdgeInsets.zero,
+          child: Row(
+            children: [
+              if (merchantType != "")
+                DSImage.network(
+                    "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                        merchantType +
+                        "/upgrade_header.png",
+                    width: 375,
+                    height: 240),
+              if (merchantType == "") const SizedBox(width: 375, height: 240)
+            ],
+          ));
+    });
+  }
+
+  ///已经购买分类
+  Widget merchantPayTypeSelect(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+
+      ///margin: const EdgeInsets.only(top: -50, bottom: 12, right: 16, left: 16),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+          color: context.color_ffffff,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(12),
+          )),
+      child: Column(
+        children: [
+          choosePayTypeList(context),
+          showPayTypeList(context),
+        ],
+      ),
+    );
+  }
+
+  ///购买的分类列表
+  Widget choosePayTypeList(BuildContext context) {
+    return Obx(() {
+      final list = _controller.payServiceInfoList;
+      final payIndex = _controller.choosePayMerchantIndex.value;
+      final widgets = <Widget>[];
+
+      for (int i = 0; i < list.length; i++) {
+        final item = list[i];
+        final title = item.serviceName ?? "";
+        final index = i;
+        if (payIndex == i) {
+          widgets.add(DSTouchable(
+            onPress: () {
+              _controller.choosePayMerchantIndex.value = index;
+            },
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Text(title, style: context.t14.bold),
+                    const SizedBox(width: 20, height: 30),
+                  ],
+                )
+              ],
+            ),
+          ));
+        } else {
+          widgets.add(DSTouchable(
+            onPress: () {
+              _controller.choosePayMerchantIndex.value = index;
+            },
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Text(title, style: context.t12.normal),
+                    const SizedBox(width: 20, height: 30),
+                  ],
+                )
+              ],
+            ),
+          ));
+        }
+      }
+      return Row(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: widgets,
+            ),
+          )
+        ],
+      );
+    });
+  }
+
+  ///购买列表战法his
+  Widget showPayTypeList(BuildContext context) {
+    return Obx(() {
+      final payIndex = _controller.choosePayMerchantIndex.value;
+      final list = _controller.payServiceInfoList;
+      final widgets = <Widget>[];
+      if (list.isNotEmpty) {
+        final obj = list[payIndex];
+        final timeCheck = obj.timeCheck ?? 0;
+        if (timeCheck == 1) {
+          final timeST = obj.timeST ?? 0;
+          final timeET = obj.timeET ?? 0;
+          final timeLT = timeET - timeST;
+          final formatST =
+              DateTime.fromMicrosecondsSinceEpoch(timeST).toLocal().toString();
+          final formatET =
+              DateTime.fromMicrosecondsSinceEpoch(timeET).toLocal().toString();
+          final formatLT =
+              DateTime.fromMicrosecondsSinceEpoch(timeLT).toLocal().toString();
+          if (timeST > 0) {
+            widgets.add(Row(
+              children: [
+                Text("购买时间", style: context.t12.normal),
+                const Expanded(
+                    child: SizedBox(
+                  height: 30,
+                )),
+                Text(formatST, style: context.t11.light),
+              ],
+            ));
+          }
+
+          if (timeET > 0) {
+            widgets.add(Row(
+              children: [
+                Text("到期时间", style: context.t12.normal),
+                const Expanded(
+                    child: SizedBox(
+                  height: 30,
+                )),
+                Text(formatET, style: context.t11.light),
+              ],
+            ));
+          }
+
+          if (timeLT > 0) {
+            widgets.add(Row(
+              children: [
+                Text("剩余时间", style: context.t12.normal),
+                const Expanded(
+                    child: SizedBox(
+                  height: 30,
+                )),
+                Text(formatLT, style: context.t11.light),
+              ],
+            ));
+          }
+        } else {
+          final timeSum = obj.timeSum ?? 0;
+          final timeUnit = obj.timeUnit ?? "";
+          final timeUsed = obj.timeUsed ?? 0;
+          final timeRest = obj.timeRest ?? 0;
+          final timeSumStr =
+              timeSum > 0 ? (timeSum as String) + timeUnit : "无限制";
+          final timeUsedStr =
+              timeSum > 0 ? (timeUsed as String) + timeUnit : "无限制";
+          final timeRestStr =
+              timeSum > 0 ? (timeRest as String) + timeUnit : "无限制";
+          widgets.add(Column(
+            children: [
+              Row(
+                children: [
+                  Text("时间总数", style: context.t12.normal),
+                  const Expanded(
+                      child: SizedBox(
+                    height: 30,
+                  )),
+                  Text(timeSumStr, style: context.t11.light),
+                ],
+              ),
+              Row(
+                children: [
+                  Text("已使用", style: context.t12.normal),
+                  const Expanded(
+                      child: SizedBox(
+                    height: 30,
+                  )),
+                  Text(timeUsedStr, style: context.t11.light),
+                ],
+              ),
+              Row(
+                children: [
+                  Text("剩余时间", style: context.t12.normal),
+                  const Expanded(
+                      child: SizedBox(
+                    height: 30,
+                  )),
+                  Text(timeRestStr, style: context.t11.light),
+                ],
+              )
+            ],
+          ));
+        }
+      }
+
+      return SingleChildScrollView(
+        child: Column(
+          children: widgets,
+        ),
+      );
+    });
+  }
+
+  ///增值服务
+  Widget merchantServices(BuildContext context) {
+    return Obx(() {
+      final merchantType = _controller.chooseMerchantType.value;
+      final feeType = _controller.feeRenewListMap[merchantType];
+      String feeStr = "";
+      if (feeType != null) {
+        final fee = "100"; //Util.getPriceInFen2yuan(feeType.fee as String);
+        feeStr = feeType.timeText != null ? fee + feeType.timeText! : fee;
+      }
+      return Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+
+        ///margin: const EdgeInsets.only(top: -50, bottom: 12, right: 16, left: 16),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+            color: context.color_ffffff,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(12),
+            )),
+        child: Column(
+          children: [
+            DSTouchable(
+              child: ImageRightLeftRow(
+                height: 30,
+                rightStyle: context.t11.light,
+                rightText: "详情",
+                leftStyle: context.t14.bold,
+                leftText: "增值服务",
+                arrowRight: true,
+              ),
+            ),
+            if (feeType != null)
+              CheckRightLeftBg(
+                check: feeType.choose,
+                height: 40,
+                leftText: feeStr,
+                leftStyle: context.t11.normal,
+                rightText: feeType.name,
+                rightStyle: context.t11.normal,
+              )
+          ],
+        ),
+      );
+    });
+  }
+
+  ///资费
+  Widget merchantPayServices(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+
+      ///margin: const EdgeInsets.only(top: -50, bottom: 12, right: 16, left: 16),
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+          color: context.color_ffffff,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(12),
+          )),
+      child: Column(
+        children: [
+          DSTouchable(
+            child: ImageRightLeftRow(
+              height: 30,
+              leftStyle: context.t14.bold,
+              leftText: "企业信息",
+              rightText: "",
+            ),
+          ),
+          ImageRightLeftFill(
+              paddingLeft: 0,
+              paddingRight: 0,
+              imagePath: "assets/images/settlein/icon_name.png",
+              textController: _controller.promoterController,
+              leftText: "邀请码",
+              leftStyle: context.t16.normal,
+              hintStyle: context.t12.light,
+              textInputType: TextInputType.visiblePassword,
+              hintText: "您的推邀请码"),
+          Obx(() {
+            String payWayStr = "";
+            if (_controller.selectPayType.value != "") {
+              if (_controller.selectPayType.value == 'stepOnlineOnce') {
+                payWayStr = '单次缴纳';
+              } else if (_controller.selectPayType.value == 'stepOnlineMore') {
+                payWayStr = '分次缴纳';
+              } else if (_controller.selectPayType.value == 'stepOfflineOnce') {
+                payWayStr = '对公转账';
+              } else if (_controller.selectPayType.value == 'stepDeposit') {
+                payWayStr = '优先定金';
+              }
+            }
+            return Column(
+              children: [
+                ImageRightLeftRow(
+                  paddingLeft: 0,
+                  paddingRight: 0,
+                  imagePath: "assets/images/settlein/icon_name.png",
+                  leftText: "缴费途径",
+                  leftStyle: context.t16.normal,
+                  rightText: payWayStr,
+                  rightStyle: context.t12.light,
+                  arrowRight: true,
+                  arrowPress: () {
+                    showPayWay();
+                  },
+                ),
+                if (_controller.selectPayType.value == 'stepOnlineOnce' ||
+                    _controller.selectPayType.value == 'stepOnlineMore')
+                  const ThirdPartyPayPopups(),
+                if (_controller.selectPayType.value == 'stepOfflineOnce' ||
+                    _controller.selectPayType.value == 'stepDeposit')
+                  SizedBox(
+                    height: 26,
+                    child: Text("请在7日内完成转账",
+                        style: context.t12.color_red(context)),
+                  )
+              ],
+            );
+          })
+        ],
+      ),
+    );
+  }
+
+  ///选择支付类型
+  void showPayWay() {
+    final res = PaymentChannels(
+      callback: (String value) {
+        if (value != "") {
+          _controller.selectPayType.value = value;
+        }
+      },
+      stepDeposit: _controller.renewUpgradePayInfo.stepDeposit ?? 0,
+      stepOnlineOnce: _controller.renewUpgradePayInfo.stepOnlineOnce ?? 0,
+      stepOfflineOnce: _controller.renewUpgradePayInfo.stepOfflineOnce ?? 0,
+      stepOnlineMore: _controller.renewUpgradePayInfo.stepOnlineMore ?? 0,
+    );
+    showMaterialModalBottomSheet<dynamic>(
+      context: context,
+      enableDrag: false,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return res;
+      },
+    );
+  }
+
+  ///按钮图片
+  Widget getButtonImage() {
+    return Obx(() {
+      final merchantType = _controller.chooseMerchantType.value;
+      return Container(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              if (merchantType != "")
+                DSTouchable(
+                    onPress: () {
+                      //提交
+                    },
+                    child: DSImage.network(
+                        "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                            merchantType +
+                            "/renew.png",
+                        width: 343,
+                        height: 44)),
+            ],
+          ));
+    });
+  }
+}

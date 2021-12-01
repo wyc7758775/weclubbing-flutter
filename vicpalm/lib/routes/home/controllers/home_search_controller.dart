@@ -119,18 +119,21 @@ class HomeSearchController extends GetxController
       historyList.remove(keyword);
     }
     historyList.insert(0, keyword);
+    saveHistory();
   }
 
   /// 保存历史记录
   void saveHistory() {
-    MMKVStorage().setString("searchKeywordList", historyList.toString());
+    MMKVStorage().setString("searchKeywordList", json.encode(historyList));
   }
 
   /// 获取历史记录
   void getHistory() {
     final String str = MMKVStorage().getString("searchKeywordList") ?? "";
     if (str.isNotEmpty) {
-      historyList = json.decode(str) as List<String>;
+      historyList.addAll((json.decode(str) as List<dynamic>)
+          .map((dynamic item) => item.toString())
+          .toList());
     }
   }
 

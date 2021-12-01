@@ -239,6 +239,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_ne
 import 'package:com_weclubbing_vicpalm/generated/json/company_partner_news_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/map_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_chart_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_map_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
@@ -341,8 +343,16 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_item_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_renew_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_services_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/pay_renew_upgrade_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/pay_service_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/resident_function_filter_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -1324,6 +1334,9 @@ class JsonConvert<T> {
       case MapInfoFeaturesGeometry:
         return mapInfoFeaturesGeometryFromJson(
             data as MapInfoFeaturesGeometry, json) as T;
+      case MerchantChartEntity:
+        return merchantChartEntityFromJson(data as MerchantChartEntity, json)
+            as T;
       case MerchantMapInfo:
         return merchantMapInfoFromJson(data as MerchantMapInfo, json) as T;
       case MerchantMapItem:
@@ -1864,9 +1877,41 @@ class JsonConvert<T> {
             as T;
       case FeePayInfoList:
         return feePayInfoListFromJson(data as FeePayInfoList, json) as T;
+      case FeePayRenewEntity:
+        return feePayRenewEntityFromJson(data as FeePayRenewEntity, json) as T;
+      case FeePayRenewDefaultSelect:
+        return feePayRenewDefaultSelectFromJson(
+            data as FeePayRenewDefaultSelect, json) as T;
       case FeePayServicesEntity:
         return feePayServicesEntityFromJson(data as FeePayServicesEntity, json)
             as T;
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityFromJson(
+            data as PayRenewUpgradeInfoEntity, json) as T;
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesFromJson(
+            data as PayRenewUpgradeInfoServices, json) as T;
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListFromJson(
+            data as PayRenewUpgradeInfoList, json) as T;
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailFromJson(
+            data as PayRenewUpgradeInfoPayDetail, json) as T;
+      case PayServiceInfoEntity:
+        return payServiceInfoEntityFromJson(data as PayServiceInfoEntity, json)
+            as T;
+      case ResidentFunctionFilterEntity:
+        return residentFunctionFilterEntityFromJson(
+            data as ResidentFunctionFilterEntity, json) as T;
+      case ResidentFunctionFilterList:
+        return residentFunctionFilterListFromJson(
+            data as ResidentFunctionFilterList, json) as T;
+      case ResidentFunctionFilterListCateArray:
+        return residentFunctionFilterListCateArrayFromJson(
+            data as ResidentFunctionFilterListCateArray, json) as T;
+      case ResidentFunctionFilterListCateList:
+        return residentFunctionFilterListCateListFromJson(
+            data as ResidentFunctionFilterListCateList, json) as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
             data as GetWechatOpenIdResponseData, json) as T;
@@ -3017,6 +3062,8 @@ class JsonConvert<T> {
             data as MapInfoFeaturesPropertiesParent);
       case MapInfoFeaturesGeometry:
         return mapInfoFeaturesGeometryToJson(data as MapInfoFeaturesGeometry);
+      case MerchantChartEntity:
+        return merchantChartEntityToJson(data as MerchantChartEntity);
       case MerchantMapInfo:
         return merchantMapInfoToJson(data as MerchantMapInfo);
       case MerchantMapItem:
@@ -3480,8 +3527,37 @@ class JsonConvert<T> {
         return feePayInfoServicesToJson(data as FeePayInfoServices);
       case FeePayInfoList:
         return feePayInfoListToJson(data as FeePayInfoList);
+      case FeePayRenewEntity:
+        return feePayRenewEntityToJson(data as FeePayRenewEntity);
+      case FeePayRenewDefaultSelect:
+        return feePayRenewDefaultSelectToJson(data as FeePayRenewDefaultSelect);
       case FeePayServicesEntity:
         return feePayServicesEntityToJson(data as FeePayServicesEntity);
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityToJson(
+            data as PayRenewUpgradeInfoEntity);
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesToJson(
+            data as PayRenewUpgradeInfoServices);
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListToJson(data as PayRenewUpgradeInfoList);
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailToJson(
+            data as PayRenewUpgradeInfoPayDetail);
+      case PayServiceInfoEntity:
+        return payServiceInfoEntityToJson(data as PayServiceInfoEntity);
+      case ResidentFunctionFilterEntity:
+        return residentFunctionFilterEntityToJson(
+            data as ResidentFunctionFilterEntity);
+      case ResidentFunctionFilterList:
+        return residentFunctionFilterListToJson(
+            data as ResidentFunctionFilterList);
+      case ResidentFunctionFilterListCateArray:
+        return residentFunctionFilterListCateArrayToJson(
+            data as ResidentFunctionFilterListCateArray);
+      case ResidentFunctionFilterListCateList:
+        return residentFunctionFilterListCateListToJson(
+            data as ResidentFunctionFilterListCateList);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -4767,6 +4843,9 @@ class JsonConvert<T> {
     if (type == (MapInfoFeaturesGeometry).toString()) {
       return MapInfoFeaturesGeometry().fromJson(json);
     }
+    if (type == (MerchantChartEntity).toString()) {
+      return MerchantChartEntity().fromJson(json);
+    }
     if (type == (MerchantMapInfo).toString()) {
       return MerchantMapInfo().fromJson(json);
     }
@@ -5362,8 +5441,41 @@ class JsonConvert<T> {
     if (type == (FeePayInfoList).toString()) {
       return FeePayInfoList().fromJson(json);
     }
+    if (type == (FeePayRenewEntity).toString()) {
+      return FeePayRenewEntity().fromJson(json);
+    }
+    if (type == (FeePayRenewDefaultSelect).toString()) {
+      return FeePayRenewDefaultSelect().fromJson(json);
+    }
     if (type == (FeePayServicesEntity).toString()) {
       return FeePayServicesEntity().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoEntity).toString()) {
+      return PayRenewUpgradeInfoEntity().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoServices).toString()) {
+      return PayRenewUpgradeInfoServices().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoList).toString()) {
+      return PayRenewUpgradeInfoList().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoPayDetail).toString()) {
+      return PayRenewUpgradeInfoPayDetail().fromJson(json);
+    }
+    if (type == (PayServiceInfoEntity).toString()) {
+      return PayServiceInfoEntity().fromJson(json);
+    }
+    if (type == (ResidentFunctionFilterEntity).toString()) {
+      return ResidentFunctionFilterEntity().fromJson(json);
+    }
+    if (type == (ResidentFunctionFilterList).toString()) {
+      return ResidentFunctionFilterList().fromJson(json);
+    }
+    if (type == (ResidentFunctionFilterListCateArray).toString()) {
+      return ResidentFunctionFilterListCateArray().fromJson(json);
+    }
+    if (type == (ResidentFunctionFilterListCateList).toString()) {
+      return ResidentFunctionFilterListCateList().fromJson(json);
     }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
@@ -7504,6 +7616,11 @@ class JsonConvert<T> {
               (e) => MapInfoFeaturesGeometry().fromJson(e))
           .toList() as M;
     }
+    if (<MerchantChartEntity>[] is M) {
+      return data
+          .map<MerchantChartEntity>((e) => MerchantChartEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<MerchantMapInfo>[] is M) {
       return data
           .map<MerchantMapInfo>((e) => MerchantMapInfo().fromJson(e))
@@ -8564,9 +8681,73 @@ class JsonConvert<T> {
           .map<FeePayInfoList>((e) => FeePayInfoList().fromJson(e))
           .toList() as M;
     }
+    if (<FeePayRenewEntity>[] is M) {
+      return data
+          .map<FeePayRenewEntity>((e) => FeePayRenewEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayRenewDefaultSelect>[] is M) {
+      return data
+          .map<FeePayRenewDefaultSelect>(
+              (e) => FeePayRenewDefaultSelect().fromJson(e))
+          .toList() as M;
+    }
     if (<FeePayServicesEntity>[] is M) {
       return data
           .map<FeePayServicesEntity>((e) => FeePayServicesEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoEntity>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoEntity>(
+              (e) => PayRenewUpgradeInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoServices>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoServices>(
+              (e) => PayRenewUpgradeInfoServices().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoList>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoList>(
+              (e) => PayRenewUpgradeInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoPayDetail>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoPayDetail>(
+              (e) => PayRenewUpgradeInfoPayDetail().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayServiceInfoEntity>[] is M) {
+      return data
+          .map<PayServiceInfoEntity>((e) => PayServiceInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<ResidentFunctionFilterEntity>[] is M) {
+      return data
+          .map<ResidentFunctionFilterEntity>(
+              (e) => ResidentFunctionFilterEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<ResidentFunctionFilterList>[] is M) {
+      return data
+          .map<ResidentFunctionFilterList>(
+              (e) => ResidentFunctionFilterList().fromJson(e))
+          .toList() as M;
+    }
+    if (<ResidentFunctionFilterListCateArray>[] is M) {
+      return data
+          .map<ResidentFunctionFilterListCateArray>(
+              (e) => ResidentFunctionFilterListCateArray().fromJson(e))
+          .toList() as M;
+    }
+    if (<ResidentFunctionFilterListCateList>[] is M) {
+      return data
+          .map<ResidentFunctionFilterListCateList>(
+              (e) => ResidentFunctionFilterListCateList().fromJson(e))
           .toList() as M;
     }
     if (<GetWechatOpenIdResponseData>[] is M) {

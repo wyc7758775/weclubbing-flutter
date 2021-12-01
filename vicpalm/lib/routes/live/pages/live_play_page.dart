@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
@@ -13,7 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -84,27 +83,26 @@ class _LivePlayPageState extends State<LivePlayPage>
           .getUrl(chatroomId: roomId)
           .then((value) => controller.url = value);
     }
-    controller.socketController.on(WBSocketPushType.toGroupNoneResponse,
-        (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
+
+    // 开启socket状态监听
+    controller.socketController.onStatus((status) {
+      if (status == WBSocketStatus.signed) {
+        controller.socketController.joinGroup(roomId);
+      }
     });
-    controller.socketController.on(WBSocketPushType.toGroupNeedResponse,
-        (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
+
+    controller.socketController.onFileFromGroup((old, next, json) {
+      DSToast.show(text: "aaaaa");
+      print("aaaaa");
     });
-    controller.socketController.on(WBSocketPushType.toUser, (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
-    });
+
+    // 开启socket
+    controller.socketController.start();
   }
 
   @override
   void dispose() {
+    //路由监听
     routerObserver.unsubscribe(this);
     super.dispose();
   }
