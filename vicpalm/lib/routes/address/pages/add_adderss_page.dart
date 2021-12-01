@@ -274,20 +274,31 @@ class AddAddressPage extends StatelessWidget {
         .then((dynamic value) async {
       final list = _editAddressController.allCity;
       if (value != null) {
+        //选回来的数据
         value = value as AmapPoisPois;
-        var pIndex =
-            list.indexWhere((element) => element.txCode == value.adcode);
-        var aIndex =
-            list.indexWhere((element) => element.txCode == value.pcode);
-        var cIndex =
-            list.indexWhere((element) => element.name == value.cityname);
         var temp = _editAddressController.customerAddress;
-        temp.provinceName = list[aIndex].name;
-        temp.provinceCode = list[aIndex].code;
-        temp.cityName = list[cIndex].name;
-        temp.cityCode = list[cIndex].code;
-        temp.areaName = list[pIndex].name;
-        temp.areaCode = list[pIndex].code;
+        //根据回来的txcode 拿区/县的信息
+        var index =
+            list.indexWhere((element) => element.txCode == value.adcode);
+        temp.areaName = list[index].name;
+        temp.areaCode = list[index].code;
+
+        print(list[index].toJson());
+
+        // 遍历数据 拿区/县的信息获取市信息
+        for (var city in list) {
+          if (city.code == list[index].pcodeStr) {
+            temp.cityName = city.name;
+            temp.cityCode = city.code;
+            index = 1;
+            break;
+          }
+        }
+        // temp.provinceName = list[aIndex].name;
+        // temp.provinceCode = list[aIndex].code;
+        // temp.cityName = list[cIndex].name;
+        // temp.cityCode = list[cIndex].code;
+
         _textController.text = value.address ?? '';
         temp.address = value.address;
         _editAddressController.customerAddress = temp;
