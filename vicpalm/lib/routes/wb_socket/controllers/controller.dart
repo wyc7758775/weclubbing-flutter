@@ -365,7 +365,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     _debugPrint('socket push no auth',
         enable: !_hasSocketAndAuthAndConnectAndSign);
     if (_hasSocketAndAuthAndConnectAndSign) {
-      _debugPrint('socket push: $data');
+      _debugPrint('socket push: ${data.toJson()}');
       Worker? _worker;
       try {
         final _bytes = packageData(pushCode, data: data.toJson());
@@ -436,7 +436,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     if (model.type == WBSocketPushType.toGroupNeedResponse ||
         model.type == WBSocketPushType.toGroupNoneResponse) {
       if (forceNeedResponse) {
-        model.type = WBSocketPushType.toGroupNoneResponse;
+        model.type = WBSocketPushType.toGroupNeedResponse;
       }
       await Future<void>.delayed(const Duration(milliseconds: 250));
       return push(model);
@@ -453,7 +453,10 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     bool forceNeedResponse = true,
   }) async {
     try {
-      String? _json = json.encode(data);
+      String? _json;
+      if (data != null) {
+        _json = json.encode(data);
+      }
       return pushToGroupWithModel(
         WBSocketPushToGroupModel(
           groupId: groupId,
@@ -471,11 +474,15 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     String groupId, {
     Map<String, dynamic>? data,
   }) async {
+    final _data = {
+      'type': WBSocketMsgPushType.liveJoinGroup,
+      'typeCode': WBSocketMsgPushType.liveJoinGroup,
+    };
     if (data != null) {
       data['type'] = WBSocketMsgPushType.liveJoinGroup;
       data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
     }
-    return pushToGroupWithData(groupId, data: data);
+    return pushToGroupWithData(groupId, data: data ?? _data);
   }
 
   /// 推送文件给群组
