@@ -1,69 +1,72 @@
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
 
-residentFunctionFilterEntityFromJson(ResidentFunctionFilterEntity data, Map<String, dynamic> json) {
-	if (json['orderKey'] != null) {
-		data.orderKey = json['orderKey'].toString();
-	}
-	if (json['nextDisable'] != null) {
-		data.nextDisable = json['nextDisable'];
-	}
-	if (json['orderSort'] != null) {
-		data.orderSort = json['orderSort'];
-	}
-	if (json['count'] != null) {
-		data.count = json['count'] is String
-				? int.tryParse(json['count'])
-				: json['count'].toInt();
-	}
-	if (json['index'] != null) {
-		data.index = json['index'] is String
-				? int.tryParse(json['index'])
-				: json['index'].toInt();
-	}
-	if (json['list'] != null) {
-		data.xList = (json['list'] as List).map((v) => ResidentFunctionFilterList().fromJson(v)).toList();
-	}
-	if (json['extend'] != null) {
-		data.extend = json['extend'];
-	}
-	if (json['filter'] != null) {
-		data.filter = json['filter'];
-	}
-	if (json['filterKey'] != null) {
-		data.filterKey = json['filterKey'];
-	}
-	if (json['condition'] != null) {
-		data.condition = json['condition'].toString();
-	}
-	if (json['jumpEnable'] != null) {
-		data.jumpEnable = json['jumpEnable'];
-	}
-	if (json['prevDisable'] != null) {
-		data.prevDisable = json['prevDisable'];
-	}
-	if (json['limit'] != null) {
-		data.limit = json['limit'] is String
-				? int.tryParse(json['limit'])
-				: json['limit'].toInt();
-	}
-	if (json['jumpDisable'] != null) {
-		data.jumpDisable = json['jumpDisable'];
-	}
-	if (json['page'] != null) {
-		data.page = json['page'] is String
-				? int.tryParse(json['page'])
-				: json['page'].toInt();
-	}
-	if (json['searchValue'] != null) {
-		data.searchValue = json['searchValue'].toString();
-	}
-	if (json['firstDisable'] != null) {
-		data.firstDisable = json['firstDisable'];
-	}
-	if (json['lastDisable'] != null) {
-		data.lastDisable = json['lastDisable'];
-	}
-	return data;
+residentFunctionFilterEntityFromJson(
+    ResidentFunctionFilterEntity data, Map<String, dynamic> json) {
+  if (json['orderKey'] != null) {
+    data.orderKey = json['orderKey'].toString();
+  }
+  if (json['nextDisable'] != null) {
+    data.nextDisable = json['nextDisable'];
+  }
+  if (json['orderSort'] != null) {
+    data.orderSort = json['orderSort'];
+  }
+  if (json['count'] != null) {
+    data.count = json['count'] is String
+        ? int.tryParse(json['count'])
+        : json['count'].toInt();
+  }
+  if (json['index'] != null) {
+    data.index = json['index'] is String
+        ? int.tryParse(json['index'])
+        : json['index'].toInt();
+  }
+  if (json['list'] != null) {
+    data.xList = (json['list'] as List)
+        .map((v) => ResidentFunctionFilterList().fromJson(v))
+        .toList();
+  }
+  if (json['extend'] != null) {
+    data.extend = json['extend'];
+  }
+  if (json['filter'] != null) {
+    data.filter = json['filter'];
+  }
+  if (json['filterKey'] != null) {
+    data.filterKey = json['filterKey'];
+  }
+  if (json['condition'] != null) {
+    data.condition = json['condition'].toString();
+  }
+  if (json['jumpEnable'] != null) {
+    data.jumpEnable = json['jumpEnable'];
+  }
+  if (json['prevDisable'] != null) {
+    data.prevDisable = json['prevDisable'];
+  }
+  if (json['limit'] != null) {
+    data.limit = json['limit'] is String
+        ? int.tryParse(json['limit'])
+        : json['limit'].toInt();
+  }
+  if (json['jumpDisable'] != null) {
+    data.jumpDisable = json['jumpDisable'];
+  }
+  if (json['page'] != null) {
+    data.page = json['page'] is String
+        ? int.tryParse(json['page'])
+        : json['page'].toInt();
+  }
+  if (json['searchValue'] != null) {
+    data.searchValue = json['searchValue'].toString();
+  }
+  if (json['firstDisable'] != null) {
+    data.firstDisable = json['firstDisable'];
+  }
+  if (json['lastDisable'] != null) {
+    data.lastDisable = json['lastDisable'];
+  }
+  return data;
 }
 
 Map<String, dynamic> residentFunctionFilterEntityToJson(ResidentFunctionFilterEntity entity) {
