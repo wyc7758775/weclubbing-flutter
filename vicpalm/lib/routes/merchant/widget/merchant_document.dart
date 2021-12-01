@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class MerchantDocument extends StatelessWidget {
                 switch (item.typeId) {
                   case "1": // 视频类型
                     content = Image.network(
-                      item.url ?? "",
+                      Util.getVideoShotImg(item.url ?? "", 1),
                       fit: BoxFit.cover,
                       width: 48,
                       height: 48,

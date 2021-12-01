@@ -19,17 +19,11 @@ class MerchantProjectMap extends StatelessWidget {
     required this.helper,
   }) : super(key: key);
 
-  /// 项目列表
-  // final List<EstateListList> estateList;
-
   /// 企业工具类
   final MerchantDetailsHelper helper;
 
   /// 企业详情数据控制器
   final controller = Get.find<CompanyController>();
-
-  /// 数据表
-  // final dataList = <Map>[].obs;
 
   /// 地图控制器
   AMapController? _mapController;
@@ -45,7 +39,8 @@ class MerchantProjectMap extends StatelessWidget {
   /// 地图创建回调
   void onMapCreated(AMapController controller) {
     _mapController = controller;
-    _mapController!.moveCamera(CameraUpdate.newLatLng(LatLng(lat, lng)));
+    _mapController!
+        .moveCamera(CameraUpdate.newLatLngZoom(LatLng(lat, lng), 18));
   }
 
   @override
