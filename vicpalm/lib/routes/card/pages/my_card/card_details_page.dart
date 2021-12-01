@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
@@ -11,11 +13,15 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -45,6 +51,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 名片展示数据
   final _allCardData = CardInfoResponseData().obs;
+
+  final offsetA = const Offset(15, kToolbarHeight + 100).obs;
 
   @override
   void initState() {
@@ -84,6 +92,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
     if (result != null) {
       _allCardData(result);
+
       _otherCardDetailsController.cardDetails = result;
       _otherCardDetailsController.initDate();
       _otherCardDetailsController.initService();
@@ -107,10 +116,16 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理编辑
   void handleEdit() async {
+    if (_allCardData.value.styleType == "festival") {
+      MusicController.stop();
+    }
+
     Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
-        .then((dynamic value) {
+        .then((dynamic value) async {
       if (value == "refresh") {
-        loadData();
+        await loadData();
+      } else if (_allCardData.value.styleType == "festival") {
+        MusicController.play(url: _allCardData.value.bgmUrl!);
       }
     });
   }
@@ -139,33 +154,163 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     );
   }
 
+  /// 处理分享
+  void handleShare() {
+    late DSOverlayFutureFunc cancel;
+    cancel = DSActionSheet.show(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          DSGrid(
+            scrollable: true,
+            showScrollBar: false,
+            scrollableLineNum: 10,
+            children: List<DSGridItem>.filled(
+              10,
+              DSGridItem(
+                text: "文字",
+                icon: DSIcons.photoO,
+                onPress: () {
+                  cancel();
+                },
+                onLongPress: () {
+                  cancel();
+                },
+              ),
+            ),
+          ),
+          const DSDivider(),
+          DSGrid(
+            scrollable: true,
+            showScrollBar: false,
+            scrollableLineNum: 10,
+            children: List<DSGridItem>.filled(
+              10,
+              DSGridItem(
+                text: "文字",
+                icon: DSIcons.photoO,
+                onPress: () {},
+                onLongPress: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+      titleText: '分享名片',
+      cancelText: '取消',
+      fullWidth: true,
+    );
+  }
+
+  /// 电话面板
+  void handleCallPhone() {
+    DSActionSheet.show(
+      actions: <DSActionSheetItem>[
+        DSActionSheetItem(
+          name: '呼叫 ${_allCardData.value.phone}',
+          color: DSColors.blue,
+        ),
+      ],
+      onSelect: (item, index) async {
+        if (index == 0) {
+          String url = 'tel:${_allCardData.value.phone}';
+          if (await canLaunch(url)) {
+            await launch(url);
+          } else {
+            DSToast.show(text: "无法访问");
+          }
+        }
+      },
+      cancelText: '取消',
+      fullWidth: true,
+    );
+  }
+
+  /// 处理进入企业
+  void handleCompany({
+    int index = 0,
+  }) {
+    if ((_allCardData.value.merchantCode ?? "").isNotEmpty) {
+      if (index == 1) {
+        Navigator.of(context).pop();
+      }
+      Get.toNamed<dynamic>(
+        CompanyPageKeys.companyDetailsPage,
+        arguments: _allCardData.value.merchantCode,
+      );
+    }
+  }
+
   /// 处理商品弹出
   void handleMallGoods() {
-    if (_shoppingPanelController.cardMallGoodsList.isEmpty) {
-      DSToast.show(text: "该商家没有发布商品!");
-      return;
-    }
-    CustomizePopUpsPage.popUps(
-      builder: (DSOverlayFutureFunc cancel) {
-        return SafeArea(
-          bottom: false,
+    // if (_shoppingPanelController.cardMallGoodsList.isEmpty) {
+    //   DSToast.show(text: "该商家没有发布商品!");
+    //   return;
+    // }
+
+    showModalBottomSheet<Widget>(
+      context: context,
+      enableDrag: false,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      builder: (BuildContext context) {
+        return SizedBox(
+          height: MediaQuery.of(context).size.height / 1.5,
           child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(context.wbSize.s12),
+              topRight: Radius.circular(context.wbSize.s12),
             ),
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height / 1.5,
-              child: const ShoppingPanelPage(),
+            child: ShoppingPanelPage(
+              companyCallBack: () {
+                handleCompany(index: 1);
+              },
+              goodsCallBack: (value) {
+                if (value.code != null) {
+                  Navigator.of(context).pop();
+                  Get.toNamed<dynamic>(
+                    GoodsPageKeys.goodsDetailsPage,
+                    parameters: {
+                      "code": value.code!,
+                      // "image": _image,
+                    },
+                  );
+                }
+              },
             ),
           ),
         );
       },
     );
+
+    // CustomizePopUpsPage.popUps(
+    //   builder: (DSOverlayFutureFunc cancel) {
+    //     return SafeArea(
+    //       bottom: false,
+    //       child: ClipRRect(
+    //         borderRadius: const BorderRadius.only(
+    //           topLeft: Radius.circular(10),
+    //           topRight: Radius.circular(10),
+    //         ),
+    //         child: SizedBox(
+    //           height: MediaQuery.of(context).size.height / 1.5,
+    //           child: const ShoppingPanelPage(),
+    //         ),
+    //       ),
+    //     );
+    //   },
+    // );
   }
 
   /// 处理界面显示
-  Widget handleInterfaceShow({String? styleType}) {
+  Widget handleInterfaceShow() {
+    final styleType = _allCardData.value.styleType;
+    final temp = _allCardData.value;
+    if ((temp.id ?? "").isEmpty) {
+      return Container();
+    }
     switch (styleType) {
       case "business":
         return BusinessPage(
@@ -173,14 +318,21 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          shareCallBack: handleShare,
+          callUpCallBack: handleCallPhone,
+          companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
         );
       case "festival":
+        MusicController.play(url: _allCardData.value.bgmUrl!);
         return FestivalPage(
           type: type.value,
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          shareCallBack: handleShare,
+          callUpCallBack: handleCallPhone,
+          companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
         );
       case "video":
@@ -188,6 +340,9 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          shareCallBack: handleShare,
+          callUpCallBack: handleCallPhone,
+          companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
         );
       case "placard":
@@ -195,12 +350,12 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           item: _allCardData.value,
           editCallBack: handleEdit,
           delCallBack: handleDel,
+          shareCallBack: handleShare,
+          callUpCallBack: handleCallPhone,
+          companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
         );
       default:
-        // return Container(
-        //   color: Colors.white,
-        // );
         return BusinessPage(
           type: type.value,
           item: _allCardData.value,
@@ -227,16 +382,71 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
-          return Obx(() {
-            final styleType = _allCardData.value.styleType;
-            final temp = _allCardData.value;
-            if ((temp.id ?? "").isEmpty) {
-              return Container();
-            }
-            return handleInterfaceShow(
-              styleType: styleType,
-            );
-          });
+          return Stack(
+            children: [
+              Obx(() {
+                return handleInterfaceShow();
+              }),
+              Obx(() {
+                return Positioned(
+                  left: offsetA.value.dx,
+                  top: offsetA.value.dy,
+                  child: Draggable(
+                      childWhenDragging: Container(),
+                      feedback: Material(
+                        color: Colors.transparent,
+                        child: Image.asset(
+                          "assets/images/merchant/icon_merchant_call.png",
+                          width: 44,
+                          height: 44,
+                        ),
+                      ),
+                      child: DSTouchable(
+                        child: Image.asset(
+                          "assets/images/merchant/icon_merchant_call.png",
+                          width: 44,
+                          height: 44,
+                        ),
+                      ),
+                      onDraggableCanceled: (Velocity velocity, Offset offset) {
+                        double x;
+                        double y;
+                        if (offset.dx > MediaQuery.of(context).size.width / 2) {
+                          x = MediaQuery.of(context).size.width - 44 - 15;
+                        } else {
+                          x = 15;
+                        }
+
+                        double bottomRes = MediaQuery.of(context).size.height -
+                            MediaQuery.of(context).padding.bottom -
+                            44;
+
+                        if (offset.dy <
+                            MediaQuery.of(context).size.height / 2) {
+                          if (offset.dy < MediaQuery.of(context).padding.top) {
+                            y = MediaQuery.of(context).padding.top + 44;
+                          } else {
+                            y = offset.dy;
+                          }
+                        } else {
+                          if (offset.dy > bottomRes) {
+                            y = bottomRes;
+                          } else {
+                            y = offset.dy;
+                          }
+                        }
+
+                        offsetA(Offset(x, y));
+
+                        // setState(() {});
+                      }),
+                );
+              }),
+            ],
+          );
+          // return Obx(() {
+          //
+          // });
         },
       ),
     );
@@ -244,6 +454,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   void dispose() {
+    MusicController.dispose();
     super.dispose();
   }
 }

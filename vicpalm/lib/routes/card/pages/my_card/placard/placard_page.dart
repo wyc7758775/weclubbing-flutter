@@ -39,6 +39,15 @@ class PlacardPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 打电话回调
+  final Function? callUpCallBack;
+
+  /// 分享回调
+  final Function? shareCallBack;
+
+  /// 企业回调
+  final Function()? companyCallBack;
+
   /// 名片商城回调
   final Function? clerkMallCallBack;
 
@@ -47,6 +56,9 @@ class PlacardPage extends StatefulWidget {
     this.item,
     this.editCallBack,
     this.delCallBack,
+    this.callUpCallBack,
+    this.shareCallBack,
+    this.companyCallBack,
     this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);
@@ -152,7 +164,11 @@ class _PlacardPageState extends State<PlacardPage> {
         wx: widget.item?.wx,
         merchantName: widget.item?.merchantName,
         merchantAddr: widget.item?.merchantAddr,
-        onPhonePress: handlePhonePanel,
+        onPhonePress: () {
+          if (widget.callUpCallBack != null) {
+            widget.callUpCallBack!();
+          }
+        },
         onShareCard: () async {
           await cancel();
         },
@@ -188,8 +204,14 @@ class _PlacardPageState extends State<PlacardPage> {
     } else if (index == 1) {
       CustomizePopUpsPage.popUps(builder: shareCardView);
     } else if (index == 2) {
-      handlePhonePanel();
-    } else if (index == 3) {}
+      if (widget.callUpCallBack != null) {
+        widget.callUpCallBack!();
+      }
+    } else if (index == 3) {
+      if (widget.shareCallBack != null) {
+        widget.shareCallBack!();
+      }
+    }
   }
 
   /// icon列表
@@ -392,31 +414,34 @@ class _PlacardPageState extends State<PlacardPage> {
                                 ),
                               ),
                             ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 5,
-                              ),
-                              decoration: const BoxDecoration(
-                                color: Colors.black,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(100),
-                                  bottomLeft: Radius.circular(100),
+                            DSTouchable(
+                              onPress: widget.companyCallBack,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
                                 ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(
-                                    Icons.account_balance_wallet_outlined,
-                                    color: DSColors.white,
+                                decoration: const BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(100),
+                                    bottomLeft: Radius.circular(100),
                                   ),
-                                  Text(
-                                    "进入企业",
-                                    style: TextStyle(
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.account_balance_wallet_outlined,
                                       color: DSColors.white,
                                     ),
-                                  ),
-                                ],
+                                    Text(
+                                      "进入企业",
+                                      style: TextStyle(
+                                        color: DSColors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
@@ -528,20 +553,6 @@ class _PlacardPageState extends State<PlacardPage> {
           }
         }
       },
-    );
-  }
-
-  /// 电话面板
-  void handlePhonePanel() {
-    DSActionSheet.show(
-      actions: <DSActionSheetItem>[
-        DSActionSheetItem(
-          name: '呼叫 ${widget.item?.phone}',
-          color: DSColors.blue,
-        ),
-      ],
-      cancelText: '取消',
-      fullWidth: true,
     );
   }
 

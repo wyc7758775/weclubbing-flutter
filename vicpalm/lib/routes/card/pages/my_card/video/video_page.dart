@@ -22,6 +22,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -39,6 +40,15 @@ class VideoPage extends StatefulWidget {
   /// 删除回调
   final Function? delCallBack;
 
+  /// 打电话回调
+  final Function? callUpCallBack;
+
+  /// 分享回调
+  final Function? shareCallBack;
+
+  /// 企业回调
+  final Function? companyCallBack;
+
   /// 名片商城回调
   final Function? clerkMallCallBack;
 
@@ -47,6 +57,9 @@ class VideoPage extends StatefulWidget {
     this.item,
     this.editCallBack,
     this.delCallBack,
+    this.callUpCallBack,
+    this.shareCallBack,
+    this.companyCallBack,
     this.clerkMallCallBack,
     Key? key,
   }) : super(key: key);
@@ -149,7 +162,11 @@ class _VideoPageState extends State<VideoPage> {
         wx: widget.item?.wx,
         merchantName: widget.item?.merchantName,
         merchantAddr: widget.item?.merchantAddr,
-        onPhonePress: handlePhonePanel,
+        onPhonePress: () {
+          if (widget.callUpCallBack != null) {
+            widget.callUpCallBack!();
+          }
+        },
         onShareCard: () async {
           await cancel();
         },
@@ -219,13 +236,21 @@ class _VideoPageState extends State<VideoPage> {
 
   /// 处理icon点击事件
   void handleIconTap({int? index}) {
+    /// 暂停播放
+    _controller!.pause();
     if (index == 0) {
       handleEditOrDelete();
     } else if (index == 1) {
       CustomizePopUpsPage.popUps(builder: shareCardView);
     } else if (index == 2) {
-      handlePhonePanel();
-    } else if (index == 3) {}
+      if (widget.callUpCallBack != null) {
+        widget.callUpCallBack!();
+      }
+    } else if (index == 3) {
+      if (widget.shareCallBack != null) {
+        widget.shareCallBack!();
+      }
+    }
   }
 
   /// icon列表
@@ -261,28 +286,6 @@ class _VideoPageState extends State<VideoPage> {
     );
   }
 
-  /// 处理商品弹出
-  void handleMallGoods() {
-    CardMallPopup.show();
-    // CustomizePopUpsPage.popUps(
-    //   builder: (DSOverlayFutureFunc cancel) {
-    //     return SafeArea(
-    //       bottom: false,
-    //       child: ClipRRect(
-    //         borderRadius: const BorderRadius.only(
-    //           topLeft: Radius.circular(10),
-    //           topRight: Radius.circular(10),
-    //         ),
-    //         child: SizedBox(
-    //           height: MediaQuery.of(context).size.height / 1.5,
-    //           child: const ShoppingPanelPage(),
-    //         ),
-    //       ),
-    //     );
-    //   },
-    // );
-  }
-
   /// 操作层
   Widget operationLayer() {
     return Container(
@@ -295,30 +298,6 @@ class _VideoPageState extends State<VideoPage> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Container(
-          //   height: 45,
-          //   // color: Colors.orange,
-          //   color: Colors.black.withAlpha(22),
-          //   child: Row(
-          //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //     children: [
-          //       Icon(
-          //         Icons.arrow_back_ios,
-          //         color: DSColors.white,
-          //       ),
-          //       DSText(
-          //         data: "视频名片",
-          //         style: TextStyle(
-          //           color: DSColors.white,
-          //         ),
-          //       ),
-          //       const Icon(
-          //         Icons.arrow_back_ios,
-          //         color: Colors.transparent,
-          //       ),
-          //     ],
-          //   ),
-          // ),
           Column(
             children: [
               Row(
@@ -401,7 +380,6 @@ class _VideoPageState extends State<VideoPage> {
                         _shoppingPanelController.cardMallGoodsList.isNotEmpty
                     ? DSTouchable(
                         onPress: () {
-                          // handleMallGoods();
                           if (widget.clerkMallCallBack != null) {
                             widget.clerkMallCallBack!();
                           }
@@ -470,7 +448,6 @@ class _VideoPageState extends State<VideoPage> {
           if (widget.editCallBack != null) {
             widget.editCallBack!();
           }
-          _controller!.pause();
         } else if (index == 1) {
           if (widget.delCallBack != null) {
             widget.delCallBack!();
@@ -480,24 +457,8 @@ class _VideoPageState extends State<VideoPage> {
     );
   }
 
-  /// 电话面板
-  void handlePhonePanel() {
-    DSActionSheet.show(
-      actions: <DSActionSheetItem>[
-        DSActionSheetItem(
-          name: '呼叫 ${widget.item?.phone}',
-          color: DSColors.blue,
-        ),
-      ],
-      cancelText: '取消',
-      fullWidth: true,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    print('print 16:20: ${widget.item?.videoUrl}');
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: PageWidget(
@@ -505,46 +466,28 @@ class _VideoPageState extends State<VideoPage> {
         showAppBar: false,
         body: Stack(
           children: [
-            DSTouchable(
-              onPress: () {
-                if (_videoPlayerController != null) {
-                  _videoPlayerController!.value.isPlaying
-                      ? _videoPlayerController!.pause()
-                      : _videoPlayerController!.play();
-                  setState(() {});
-                }
-              },
-              child: AliPlayer(
-                controller: _controller!,
-                allowFullScreen: false,
-                showControlsBottomBar: false,
-                deviceOrientationsOnEnterFullScreen: const [
-                  DeviceOrientation.landscapeLeft,
-                  DeviceOrientation.landscapeRight,
-                ],
-                deviceOrientationsAfterFullScreen: const [
-                  DeviceOrientation.portraitUp,
-                ],
-                firstFrameImage: _snapshot,
-              ),
-              // child: _videoPlayerController == null
-              //     ? Container()
-              //     : Center(
-              //         child: _videoPlayerController!.value.isInitialized
-              //             ? AliPlayer(
-              //                 controller: _controller!,
-              //                 allowFullScreen: false,
-              //                 deviceOrientationsOnEnterFullScreen: const [
-              //                   DeviceOrientation.landscapeLeft,
-              //                   DeviceOrientation.landscapeRight,
-              //                 ],
-              //                 deviceOrientationsAfterFullScreen: const [
-              //                   DeviceOrientation.portraitUp,
-              //                 ],
-              //                 firstFrameImage: _snapshot,
-              //               )
-              //             : Container(),
-              //       ),
+            Container(
+              child: _controller != null
+                  ? AliPlayer(
+                      controller: _controller!,
+                      allowFullScreen: false,
+                      showControlsBottomBar: false,
+                      deviceOrientationsOnEnterFullScreen: const [
+                        DeviceOrientation.landscapeLeft,
+                        DeviceOrientation.landscapeRight,
+                      ],
+                      deviceOrientationsAfterFullScreen: const [
+                        DeviceOrientation.portraitUp,
+                      ],
+                      firstFrameImage: _snapshot,
+                    )
+                  : Container(
+                      alignment: Alignment.center,
+                      child: Text(
+                        "视频加载失败",
+                        style: context.t14.color_ffffff(context),
+                      ),
+                    ),
             ),
             operationLayer(),
             // Positioned(
@@ -590,6 +533,8 @@ class _VideoPageState extends State<VideoPage> {
   @override
   void didUpdateWidget(VideoPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _controller?.setUrl(widget.item!.videoUrl!);
+    if (widget.item?.videoUrl != null) {
+      _controller?.setUrl(widget.item!.videoUrl!);
+    }
   }
 }
