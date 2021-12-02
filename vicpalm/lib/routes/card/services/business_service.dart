@@ -53,7 +53,7 @@ mixin BusinessCardService {
       );
 
       if (result != null) {
-        return result as bool;
+        return result as bool; // 这样写会死的。但是对实体好麻烦。swager上面没有显示返回值，坑
       }
     } catch (e) {
       Logger().debug(e);
@@ -91,15 +91,14 @@ mixin BusinessCardService {
   /// @categoryCode: 商品种类Code
   /// @excludedProductTypeCodes: 要屏蔽的商品类型，和hidden一起使用
   /// @hidden: 是否隐藏你要隐藏的商品，和excludedProductTypeCodes一起使用
-  Future<List<GetCardMallGoodsListResponseDataList>>
-      // params.excludedProductTypeCodes = JSON.stringify(['virtual'])
-      // params.hidden = 1
-      getPrivateProducts(
-          {required int pageIndex,
-          required String storeCode,
-          String sortType = 'customize',
-          String sortOrder = 'asc',
-          String? categoryCode}) async {
+  Future<List<GetCardMallGoodsListResponseDataList>> getPrivateProducts({
+    required int pageIndex,
+    required String storeCode,
+    String sortType = 'customize',
+    String sortOrder = 'asc',
+    String? categoryCode,
+    String? keyword,
+  }) async {
     try {
       int? hidden;
       String? excludedProductTypeCodes;
@@ -118,7 +117,8 @@ mixin BusinessCardService {
           'sortOrder ': 'asc',
           'categoryCode': categoryCode,
           'hidden': hidden,
-          'excludedProductTypeCodes': excludedProductTypeCodes
+          'excludedProductTypeCodes': excludedProductTypeCodes,
+          'keyword': keyword ?? ''
         },
       );
       if (result.data != null &&
@@ -266,6 +266,33 @@ mixin BusinessCardService {
           },
           showLoading: true);
 
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取旗下精英人数
+  /// @merchantCode：名片上面的merchantCode
+  /// @userId: 名片上面的userId
+  /// @countType: 计算方式，如果是按照角色来计算就传role
+  Future<int?> countByParentUserIdAndCode({
+    required String merchantCode,
+    required String userId,
+  }) async {
+    try {
+      final result = await ApiClient().getResult<int?>(
+          path: MyCardApi.countByParentUserIdAndCode,
+          query: <String, String>{
+            'merchantCode': merchantCode,
+            'userId': userId,
+            'countType': 'role'
+          });
       if (result.data != null) {
         return result.data!;
       }

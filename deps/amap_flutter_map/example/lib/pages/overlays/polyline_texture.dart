@@ -59,7 +59,6 @@ class _State extends State<_Body> {
     super.initState();
   }
 
-  @override
   void dispose() {
     super.dispose();
   }
@@ -87,7 +86,8 @@ class _State extends State<_Body> {
               child: TextButton(
                 onPressed: _add,
                 style: ButtonStyle(
-                  shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                  shape: MaterialStateProperty.all(RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10))),
                   //文字颜色
                   foregroundColor: MaterialStateProperty.all(Colors.white),
                   //水波纹颜色

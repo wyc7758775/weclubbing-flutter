@@ -14,7 +14,11 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class OrderProductItem extends StatelessWidget {
   ///
   const OrderProductItem(
-      {Key? key, required this.orderInstance, this.isMerge, this.index})
+      {Key? key,
+      required this.orderInstance,
+      this.isMerge,
+      this.index,
+      this.buttons})
       : super(key: key);
 
   ///
@@ -25,6 +29,9 @@ class OrderProductItem extends StatelessWidget {
 
   /// 不是合并订单商品的的索引值
   final int? index;
+
+  /// 按钮里面的的功能
+  final Widget Function(OrderInfoItems item, int index)? buttons;
 
   @override
   Widget build(BuildContext context) {
@@ -132,11 +139,17 @@ class OrderProductItem extends StatelessWidget {
                   SizedBox(
                     height: Get.context!.wbSize.s10,
                   ),
-                  TagTypeGoods(
-                    typeCode: orderInstance.items![0].typeCode,
-                    addressType: orderInstance.addressType,
-                    goodsPay: orderInstance.items![0].eventTypeCode,
-                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      TagTypeGoods(
+                        typeCode: orderInstance.items![0].typeCode,
+                        addressType: orderInstance.addressType,
+                        goodsPay: orderInstance.items![0].eventTypeCode,
+                      ),
+                      afterButtons(items, index),
+                    ],
+                  )
                 ],
               ),
             )),
@@ -147,5 +160,13 @@ class OrderProductItem extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// 订单详情中的售后列表
+  Widget afterButtons(OrderInfoItems item, int index) {
+    if (buttons == null) {
+      return const SizedBox();
+    }
+    return buttons!(item, index);
   }
 }

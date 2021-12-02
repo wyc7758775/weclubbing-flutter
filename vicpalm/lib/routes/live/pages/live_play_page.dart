@@ -13,7 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_lis
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_base_model.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -84,27 +84,37 @@ class _LivePlayPageState extends State<LivePlayPage>
           .getUrl(chatroomId: roomId)
           .then((value) => controller.url = value);
     }
-    controller.socketController.on(WBSocketPushType.toGroupNoneResponse,
-        (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
+
+    // 开启socket状态监听
+    controller.socketController.onStatus((status) {
+      if (status == WBSocketStatus.signed) {
+        controller.socketController.joinGroup(roomId);
+      }
     });
-    controller.socketController.on(WBSocketPushType.toGroupNeedResponse,
-        (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
+    //监听文件推送
+    controller.socketController.onFileFromGroup((old, next, json) {
+      if (json != null) {
+        try {
+          controller.msg = LivePushGetFileListItem().fromJson(json);
+        } on Exception catch (e) {
+          Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
+              error: e);
+        }
+      }
     });
-    controller.socketController.on(WBSocketPushType.toUser, (old, next, json) {
-      Logger().debug(old);
-      Logger().debug(next);
-      Logger().debug(json);
-    });
+    //监听文件推送
+    // controller.socketController.onProductFromGroup((old, next, json) {
+    //   if (json != null) {
+    //     LivePushGetFileListItem().fromJson(json);
+    //   }
+    // });
+    // 开启socket
+    controller.socketController.start();
   }
 
   @override
   void dispose() {
+    //路由监听
     routerObserver.unsubscribe(this);
     super.dispose();
   }
@@ -292,6 +302,7 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
+              print(controller.msg.toJson());
             },
             child: Container(
               width: 32,

@@ -65,7 +65,7 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
   }
 
   Widget _pinnedHeader() {
-    return Container(height: 60, color: Colors.red);
+    return Container(height: 60, color: Colors.white);
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

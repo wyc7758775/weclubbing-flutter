@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 支付密码弹窗
 class CardMallPopup {
@@ -29,7 +30,17 @@ class CardMallPopup {
 /// 说明: 购物面板
 class ShoppingPanelPage extends StatefulWidget {
   /// 构造函数
-  const ShoppingPanelPage({Key? key}) : super(key: key);
+  const ShoppingPanelPage({
+    this.companyCallBack,
+    this.goodsCallBack,
+    Key? key,
+  }) : super(key: key);
+
+  /// 企业回调
+  final Function()? companyCallBack;
+
+  /// 商品点击回调
+  final Function(GetCardMallGoodsListResponseDataList item)? goodsCallBack;
 
   @override
   _ShoppingPanelPageState createState() => _ShoppingPanelPageState();
@@ -61,8 +72,10 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
               ),
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
+          DSTouchable(
+            onPress: widget.companyCallBack,
+            child: Container(
+              decoration: BoxDecoration(
                 color: Colors.blue.withOpacity(.6),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(120),
@@ -75,48 +88,50 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                     blurRadius: 5.0, //阴影模糊程度
                     // spreadRadius: 1.0 //阴影扩散程度
                   )
-                ]),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.blue,
-                    borderRadius: BorderRadius.all(
-                      Radius.circular(120),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.blue,
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(120),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(2),
+                      child: Container(
+                        padding: EdgeInsets.all(1),
+                        decoration: BoxDecoration(
+                          // color: Colors.deepOrangeAccent,
+                          border: Border.all(
+                            color: DSColors.white,
+                            width: 2,
+                          ),
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: const Icon(
+                          Icons.arrow_forward_ios_outlined,
+                          size: 12,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Container(
-                      padding: EdgeInsets.all(1),
-                      decoration: BoxDecoration(
-                        // color: Colors.deepOrangeAccent,
-                        border: Border.all(
-                          color: DSColors.white,
-                          width: 2,
-                        ),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: const Icon(
-                        Icons.arrow_forward_ios_outlined,
-                        size: 12,
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    child: Text(
+                      "进入店铺",
+                      style: TextStyle(
+                        fontSize: 10,
                         color: Colors.white,
                       ),
                     ),
                   ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    "进入店铺",
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           )
         ],
@@ -127,7 +142,10 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: DSColors.white,
+      color: context.color_ffffff,
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).padding.bottom,
+      ),
       child: Column(
         children: [
           headView(),
@@ -145,9 +163,7 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                   ),
                   child: ShoppingPanelItemPage(
                     item: _shoppingPanelController.cardMallGoodsList[index],
-                    onItem: (value) {
-                      print('print 09:38: ${value.toJson()}');
-                    },
+                    onItem: widget.goodsCallBack,
                   ),
                 );
               },

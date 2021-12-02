@@ -45,7 +45,7 @@ class FeePayRenewDefaultSelect with JsonConvert<FeePayRenewDefaultSelect> {
   dynamic products;
   int? createdTime;
   String? id;
-  dynamic ticketCode;
+  String? ticketCode;
   int? timeCheck;
   int? level;
   int? timeField;
@@ -55,4 +55,5 @@ class FeePayRenewDefaultSelect with JsonConvert<FeePayRenewDefaultSelect> {
   dynamic nodes;
   String? timeText;
   String? name;
+  bool? choose;
 }

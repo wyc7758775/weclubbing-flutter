@@ -239,6 +239,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_ne
 import 'package:com_weclubbing_vicpalm/generated/json/company_partner_news_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/map_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_chart_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_map_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
@@ -345,6 +347,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_ent
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_renew_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_services_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/pay_renew_upgrade_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_service_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
@@ -1330,6 +1334,9 @@ class JsonConvert<T> {
       case MapInfoFeaturesGeometry:
         return mapInfoFeaturesGeometryFromJson(
             data as MapInfoFeaturesGeometry, json) as T;
+      case MerchantChartEntity:
+        return merchantChartEntityFromJson(data as MerchantChartEntity, json)
+            as T;
       case MerchantMapInfo:
         return merchantMapInfoFromJson(data as MerchantMapInfo, json) as T;
       case MerchantMapItem:
@@ -1878,6 +1885,18 @@ class JsonConvert<T> {
       case FeePayServicesEntity:
         return feePayServicesEntityFromJson(data as FeePayServicesEntity, json)
             as T;
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityFromJson(
+            data as PayRenewUpgradeInfoEntity, json) as T;
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesFromJson(
+            data as PayRenewUpgradeInfoServices, json) as T;
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListFromJson(
+            data as PayRenewUpgradeInfoList, json) as T;
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailFromJson(
+            data as PayRenewUpgradeInfoPayDetail, json) as T;
       case PayServiceInfoEntity:
         return payServiceInfoEntityFromJson(data as PayServiceInfoEntity, json)
             as T;
@@ -3043,6 +3062,8 @@ class JsonConvert<T> {
             data as MapInfoFeaturesPropertiesParent);
       case MapInfoFeaturesGeometry:
         return mapInfoFeaturesGeometryToJson(data as MapInfoFeaturesGeometry);
+      case MerchantChartEntity:
+        return merchantChartEntityToJson(data as MerchantChartEntity);
       case MerchantMapInfo:
         return merchantMapInfoToJson(data as MerchantMapInfo);
       case MerchantMapItem:
@@ -3512,6 +3533,17 @@ class JsonConvert<T> {
         return feePayRenewDefaultSelectToJson(data as FeePayRenewDefaultSelect);
       case FeePayServicesEntity:
         return feePayServicesEntityToJson(data as FeePayServicesEntity);
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityToJson(
+            data as PayRenewUpgradeInfoEntity);
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesToJson(
+            data as PayRenewUpgradeInfoServices);
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListToJson(data as PayRenewUpgradeInfoList);
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailToJson(
+            data as PayRenewUpgradeInfoPayDetail);
       case PayServiceInfoEntity:
         return payServiceInfoEntityToJson(data as PayServiceInfoEntity);
       case ResidentFunctionFilterEntity:
@@ -4811,6 +4843,9 @@ class JsonConvert<T> {
     if (type == (MapInfoFeaturesGeometry).toString()) {
       return MapInfoFeaturesGeometry().fromJson(json);
     }
+    if (type == (MerchantChartEntity).toString()) {
+      return MerchantChartEntity().fromJson(json);
+    }
     if (type == (MerchantMapInfo).toString()) {
       return MerchantMapInfo().fromJson(json);
     }
@@ -5414,6 +5449,18 @@ class JsonConvert<T> {
     }
     if (type == (FeePayServicesEntity).toString()) {
       return FeePayServicesEntity().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoEntity).toString()) {
+      return PayRenewUpgradeInfoEntity().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoServices).toString()) {
+      return PayRenewUpgradeInfoServices().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoList).toString()) {
+      return PayRenewUpgradeInfoList().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoPayDetail).toString()) {
+      return PayRenewUpgradeInfoPayDetail().fromJson(json);
     }
     if (type == (PayServiceInfoEntity).toString()) {
       return PayServiceInfoEntity().fromJson(json);
@@ -7569,6 +7616,11 @@ class JsonConvert<T> {
               (e) => MapInfoFeaturesGeometry().fromJson(e))
           .toList() as M;
     }
+    if (<MerchantChartEntity>[] is M) {
+      return data
+          .map<MerchantChartEntity>((e) => MerchantChartEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<MerchantMapInfo>[] is M) {
       return data
           .map<MerchantMapInfo>((e) => MerchantMapInfo().fromJson(e))
@@ -8643,6 +8695,30 @@ class JsonConvert<T> {
     if (<FeePayServicesEntity>[] is M) {
       return data
           .map<FeePayServicesEntity>((e) => FeePayServicesEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoEntity>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoEntity>(
+              (e) => PayRenewUpgradeInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoServices>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoServices>(
+              (e) => PayRenewUpgradeInfoServices().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoList>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoList>(
+              (e) => PayRenewUpgradeInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoPayDetail>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoPayDetail>(
+              (e) => PayRenewUpgradeInfoPayDetail().fromJson(e))
           .toList() as M;
     }
     if (<PayServiceInfoEntity>[] is M) {

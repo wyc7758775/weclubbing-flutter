@@ -181,7 +181,7 @@ feePayRenewDefaultSelectFromJson(
     data.id = json['id'].toString();
   }
   if (json['ticketCode'] != null) {
-    data.ticketCode = json['ticketCode'];
+    data.ticketCode = json['ticketCode'].toString();
   }
   if (json['timeCheck'] != null) {
     data.timeCheck = json['timeCheck'] is String
@@ -218,6 +218,9 @@ feePayRenewDefaultSelectFromJson(
   if (json['name'] != null) {
     data.name = json['name'].toString();
   }
+  if (json['choose'] != null) {
+    data.choose = json['choose'];
+  }
   return data;
 }
 
@@ -250,5 +253,6 @@ Map<String, dynamic> feePayRenewDefaultSelectToJson(
   data['nodes'] = entity.nodes;
   data['timeText'] = entity.timeText;
   data['name'] = entity.name;
+  data['choose'] = entity.choose;
   return data;
 }

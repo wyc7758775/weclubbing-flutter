@@ -258,12 +258,9 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
         return;
       }
       _cancelToast = DSToast.show(type: DSToastType.loading);
-      final _text = json.encode(item.toJson());
-      _success = await Get.find<WBSocketController>().pushToGroup(
-        WBSocketPushToGroupModel.needResponse(
-          groupId: _groupId,
-          text: _text,
-        ),
+      _success = await Get.find<WBSocketController>().pushFileToGroup(
+        _groupId,
+        data: item.toJson(),
       );
     } catch (error, stackTrace) {
       Logger().error(

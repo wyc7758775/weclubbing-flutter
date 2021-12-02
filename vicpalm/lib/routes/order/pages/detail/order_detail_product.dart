@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_aft
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 商品详情
 class OrderDetailProduct extends StatelessWidget {
@@ -53,6 +55,9 @@ class OrderDetailProduct extends StatelessWidget {
         children: [
           _buildMerchantInfo(),
           _buildBacthBaseInfo(),
+          SizedBox(
+            height: Get.context!.wbSize.s24,
+          ),
           _buildOderPriceInfo()
         ],
       ),
@@ -100,6 +105,10 @@ class OrderDetailProduct extends StatelessWidget {
   }
 
   Widget _buildBacthBaseInfo() {
+    return OrderProductItem(
+      orderInstance: _orderController.orderInfoEntity,
+      buttons: _buildProductButton,
+    );
     List<Widget> tempBaseInfo = [];
     if (_orderController.orderInfoEntity.items!.isEmpty) {
       return const SizedBox();
@@ -138,8 +147,8 @@ class OrderDetailProduct extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(8)),
                 child: Image.network(
                   eventImage,
-                  width: 100,
-                  height: 100,
+                  width: 90,
+                  height: 90,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -252,6 +261,7 @@ class OrderDetailProduct extends StatelessWidget {
     final String discountsCoupons = _orderController.getDiscountsCoupons();
     final String vipCoupons = _orderController.getVipCoupons();
     final String balance = _orderController.getBalance();
+    final double spacing = Get.context!.wbSize.s12;
     return Column(
       children: [
         Container(
@@ -269,19 +279,19 @@ class OrderDetailProduct extends StatelessWidget {
                 isShowLine: false,
               ),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '商品运费', value: carriage, isShowUnit: true),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '分享优惠', value: discountsCoupons),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '使用券', value: vipCoupons),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '预充值抵扣', value: balance),
             ],
@@ -295,27 +305,47 @@ class OrderDetailProduct extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "实付金额",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  Text(
+                    '实付金额',
+                    style: Get.context!.t14.fw500.color_27292b(Get.context!),
                   ),
-                  DSText(
-                    data: "￥$payTotalPrice",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
-                  ),
+                  Row(
+                    children: [
+                      Text(
+                        '￥',
+                        style:
+                            Get.context!.t12.fw500.color_27292b(Get.context!),
+                      ),
+                      Text(
+                        payTotalPrice,
+                        style:
+                            Get.context!.t14.fw500.color_27292b(Get.context!),
+                      ),
+                    ],
+                  )
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "订单总额",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  Text(
+                    '订单总额',
+                    style: Get.context!.t14.fw500.color_27292b(Get.context!),
                   ),
-                  DSText(
-                    data: "￥$orderTotalPrice",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
-                  ),
+                  Row(
+                    children: [
+                      Text(
+                        '￥',
+                        style:
+                            Get.context!.t12.fw500.color_27292b(Get.context!),
+                      ),
+                      Text(
+                        orderTotalPrice,
+                        style:
+                            Get.context!.t14.fw500.color_27292b(Get.context!),
+                      ),
+                    ],
+                  )
                 ],
               ),
             ],

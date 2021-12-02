@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
@@ -17,10 +18,12 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_plugin_record/flutter_plugin_record.dart';
+import 'package:flutter_sound_lite/public/flutter_sound_player.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:logger/logger.dart' as logger;
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -39,10 +42,19 @@ class FestivalPage extends StatefulWidget {
   final CardJumpType type;
 
   /// 编辑回调
-  final Function? editCallBack;
+  final Function()? editCallBack;
 
   /// 删除回调
   final Function? delCallBack;
+
+  /// 打电话回调
+  final Function? callUpCallBack;
+
+  /// 分享回调
+  final Function? shareCallBack;
+
+  /// 企业回调
+  final Function? companyCallBack;
 
   /// 名片商城回调
   final Function? clerkMallCallBack;
@@ -54,6 +66,9 @@ class FestivalPage extends StatefulWidget {
     this.type = CardJumpType.card,
     this.editCallBack,
     this.delCallBack,
+    this.callUpCallBack,
+    this.shareCallBack,
+    this.companyCallBack,
     this.clerkMallCallBack,
   }) : super(key: key);
 
@@ -67,9 +82,6 @@ class _FestivalPageState extends State<FestivalPage>
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
-
-  /// 音频录制
-  FlutterPluginRecord recordPlugin = FlutterPluginRecord();
 
   /// 动画控制器
   late AnimationController _animationController;
@@ -115,23 +127,7 @@ class _FestivalPageState extends State<FestivalPage>
       duration: const Duration(seconds: 5),
     )..repeat();
 
-    recordPlugin.initRecordMp3();
-
-    recordPlugin.responsePlayStateController.listen((data) {
-      if (data.playState == "complete") {
-        recordPlugin.playByPath(
-          widget.item!.bgmUrl!,
-          "url",
-        );
-      }
-    });
-
-    if (widget.item?.bgmUrl != null) {
-      recordPlugin.playByPath(
-        widget.item!.bgmUrl!,
-        "url",
-      );
-    }
+    MusicController.init();
   }
 
   /// icon点击处理栏
@@ -151,15 +147,20 @@ class _FestivalPageState extends State<FestivalPage>
             if (index == 0) {
               _isBack(!_isBack.value);
             } else if (index == 1) {
-              handlePhonePanel();
+              if (widget.callUpCallBack != null) {
+                widget.callUpCallBack!();
+              }
+              MusicController.stop();
             } else if (index == 2) {
-              handleSharingPanelView();
+              if (widget.shareCallBack != null) {
+                widget.shareCallBack!();
+              }
+              MusicController.stop();
             } else if (index == 3) {
-              // handleShoppingPanel();
-              // handleMallGoods();
               if (widget.clerkMallCallBack != null) {
                 widget.clerkMallCallBack!();
               }
+              MusicController.stop();
             }
           },
           child: Padding(
@@ -251,117 +252,16 @@ class _FestivalPageState extends State<FestivalPage>
       fullWidth: true,
       onSelect: (item, index) {
         if (index == 0) {
-          // if (widget.editCallBack != null) {
-          //   widget.editCallBack!();
-          // }
-          _animationController.stop();
-          recordPlugin.stopPlay();
-          Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
-              .then((dynamic value) {
-            recordPlugin.playByPath(
-              widget.item!.bgmUrl!,
-              "url",
-            );
-            _animationController.repeat();
-          });
+          if (widget.editCallBack != null) {
+            // _animationController.stop();
+            // recordPlugin.stopPlay();
+            widget.editCallBack!();
+          }
         } else if (index == 1) {
           if (widget.delCallBack != null) {
             widget.delCallBack!();
           }
         }
-      },
-    );
-  }
-
-  /// 电话面板
-  void handlePhonePanel() {
-    DSActionSheet.show(
-      actions: <DSActionSheetItem>[
-        DSActionSheetItem(
-          name: '呼叫 ${widget.item?.phone}',
-          color: DSColors.blue,
-        ),
-      ],
-      cancelText: '取消',
-      fullWidth: true,
-    );
-  }
-
-  /// 分享面板
-  void handleSharingPanelView() {
-    late DSOverlayFutureFunc cancel;
-    cancel = DSActionSheet.show(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          DSGrid(
-            scrollable: true,
-            showScrollBar: false,
-            scrollableLineNum: 10,
-            children: List<DSGridItem>.filled(
-              10,
-              DSGridItem(
-                text: "文字",
-                icon: DSIcons.photoO,
-                onPress: () {
-                  cancel();
-                },
-                onLongPress: () {
-                  cancel();
-                },
-              ),
-            ),
-          ),
-          const DSDivider(),
-          DSGrid(
-            scrollable: true,
-            showScrollBar: false,
-            scrollableLineNum: 10,
-            children: List<DSGridItem>.filled(
-              10,
-              DSGridItem(
-                text: "文字",
-                icon: DSIcons.photoO,
-                onPress: () {},
-                onLongPress: () {},
-              ),
-            ),
-          ),
-        ],
-      ),
-      titleText: '分享名片',
-      cancelText: '取消',
-      fullWidth: true,
-    );
-  }
-
-  /// 购物面板
-  void handleShoppingPanel() {
-    showBarModalBottomSheet<dynamic>(
-      expand: true,
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => const ShoppingPanelPage(),
-    );
-  }
-
-  /// 处理商品弹出
-  void handleMallGoods() {
-    CustomizePopUpsPage.popUps(
-      builder: (DSOverlayFutureFunc cancel) {
-        return SafeArea(
-          bottom: false,
-          child: ClipRRect(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
-            ),
-            child: SizedBox(
-              height: MediaQuery.of(context).size.height / 1.5,
-              child: const ShoppingPanelPage(),
-            ),
-          ),
-        );
       },
     );
   }
@@ -376,7 +276,7 @@ class _FestivalPageState extends State<FestivalPage>
         children: [
           DSTouchable(
             onPress: () {
-              Navigator.pop(context);
+              Get.back<dynamic>();
             },
             child: Container(
               height: 45,
@@ -407,6 +307,15 @@ class _FestivalPageState extends State<FestivalPage>
                     Get.back<dynamic>();
                     Get.back<dynamic>();
                     Get.back<dynamic>(result: "refresh");
+
+                    // final cardInfoResponseData = CardInfoResponseData();
+                    //
+                    // cardInfoResponseData.id = widget.item!.id;
+                    //
+                    // Get.offNamed<dynamic>(CardPageKeys.cardDetails, arguments: {
+                    //   "type": CardJumpType.card,
+                    //   "params": cardInfoResponseData,
+                    // });
                   }
                 });
               },
@@ -854,7 +763,8 @@ class _FestivalPageState extends State<FestivalPage>
                       } else {
                         _animationController.repeat();
                       }
-                      recordPlugin.pausePlay();
+                      // recordPlugin.pausePlay();
+                      MusicController.pause();
                     },
                     child: RotationTransition(
                       turns: _animationController,
@@ -884,8 +794,10 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void dispose() {
-    recordPlugin.stopPlay();
-    recordPlugin.dispose();
+    // recordPlugin.stopPlay();
+    // recordPlugin.dispose();
+
+    MusicController.dispose();
     _animationController.dispose();
     super.dispose();
   }

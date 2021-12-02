@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_enti
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/service_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_api.dart';
@@ -831,6 +832,53 @@ mixin CompanyService {
     return RealSourceInfo();
   }
 
+  /// 获取定位点周边数据
+  Future<List<AmapPoisPois>> getEstateMapAroundService({
+    required double lat,
+    required double lng,
+    required String key,
+    String? city,
+    int? radius,
+    String? type,
+    int? limit,
+    int? page,
+    String? region,
+  }) async {
+    try {
+      String url = "";
+
+      final data = <String, String>{
+        'key': AppConfig.aMapWebKey,
+        "keywords": key,
+        "location": "$lng,$lat",
+        "types": type ?? "",
+        "offset": (limit ?? 5).toString(),
+        "page": (page ?? 1).toString(),
+      };
+
+      if (radius != null) {
+        data["radius"] = radius.toString();
+      }
+      url = "https://restapi.amap.com/v3/place/around";
+
+      if (region != null) {
+        data["region"] = region;
+      }
+
+      final _result = await ApiClient().get<Map<String, dynamic>>(
+        url,
+        queryParameters: data,
+      );
+      if (_result.data != null) {
+        final aMapPois = AmapPoisEntity().fromJson(_result.data!);
+        return aMapPois.pois ?? [];
+      }
+    } catch (e) {
+      Logger().debug("getEstateMapAroundService", error: e);
+    }
+    return [];
+  }
+
   /// 获取地图周边信息
   /// msh 2021/10/20 10:23
   ///
@@ -1047,5 +1095,24 @@ mixin CompanyService {
     }
 
     return MerchantMapInfo();
+  }
+
+  /// 获取企业经营范围图表数据
+  Future<MerchantChartEntity> getMerchantChartDataService(
+      {required String merchantCode}) async {
+    try {
+      final result = await ApiClient().getResult<MerchantChartEntity>(
+          path: MerchantApi.merchantChartData,
+          query: <String, dynamic>{
+            "merchantCode": merchantCode,
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantChartDataService", error: e);
+    }
+
+    return MerchantChartEntity();
   }
 }
