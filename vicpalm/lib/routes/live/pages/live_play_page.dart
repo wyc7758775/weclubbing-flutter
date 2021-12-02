@@ -93,9 +93,9 @@ class _LivePlayPageState extends State<LivePlayPage>
     });
     //监听文件推送
     controller.socketController.onFileFromGroup((old, next, json) {
-      if (json != null) {
+      if (next.textData != null) {
         try {
-          controller.msg = LivePushGetFileListItem().fromJson(json);
+          controller.msg = LivePushGetFileListItem().fromJson(next.textData!);
         } on Exception catch (e) {
           Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
               error: e);
@@ -302,6 +302,7 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
+              DSToast.show(text: controller.msg.toJson().toString());
               print(controller.msg.toJson());
             },
             child: Container(
