@@ -69,6 +69,5 @@ class RenewRequest with JsonConvert<RenewRequest> {
     this.services,
   })  : assert(stepType != null && stepType.isNotEmpty),
         assert(merchantType != null && merchantType.isNotEmpty),
-        assert(type != null && type.isNotEmpty),
-        assert(online != null);
+        assert(type != null && type.isNotEmpty);
 }
