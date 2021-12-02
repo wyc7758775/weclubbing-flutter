@@ -9,7 +9,7 @@ class PayServiceInfoEntity with JsonConvert<PayServiceInfoEntity> {
   String? accountType;
   String? serviceName;
   double? timeRest;
-  String? timeET;
+  int? timeET;
   double? timeSum;
   String? id;
   String? account;

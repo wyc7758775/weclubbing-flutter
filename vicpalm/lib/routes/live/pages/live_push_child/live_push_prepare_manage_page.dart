@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
@@ -34,10 +35,33 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(
+      appBar: DSNavBar(
         titleText: '预播管理',
+        actions: [
+          _actions(),
+          SizedBox(
+            width: 16,
+          )
+        ],
       ),
       body: _getContent(context),
+    );
+  }
+
+  Widget _actions() {
+    return DSTouchable(
+      onPress: () {
+        Get.toNamed<void>(
+          LivePageKeys.livePushPrepareDetails,
+          arguments: LivePushPrepareDetailsProps(
+            pageType: 'add',
+          ),
+        );
+      },
+      child: Text(
+        "新增",
+        style: TextStyle(color: DSColors.blue, fontSize: 14),
+      ),
     );
   }
 
@@ -167,6 +191,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
     Get.toNamed<void>(
       LivePageKeys.livePushPrepareDetails,
       arguments: LivePushPrepareDetailsProps(
+        pageType: 'editor',
         prepareItem: item,
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
@@ -16,7 +17,6 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_aliplayer/flutter_aliplayer.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -65,15 +65,16 @@ class _LivePlayPageState extends State<LivePlayPage>
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    FlutterAliplayer.enableConsoleLog(true);
     super.initState();
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
-        controller.aliPlayerController = AliPlayerController(
-          url: controller.url,
-          autoPlay: true,
-          looping: true,
-        );
+        Future.delayed(const Duration(milliseconds: 300), () {
+          controller.aliPlayerController = AliPlayerController(
+            url: controller.url,
+            autoPlay: true,
+            looping: true,
+          );
+        });
       }
     });
     controller.url =
@@ -90,12 +91,26 @@ class _LivePlayPageState extends State<LivePlayPage>
         controller.socketController.joinGroup(roomId);
       }
     });
-
+    //监听文件推送  sid唯一 与上一次不一样才处理
+    var sid = 0;
     controller.socketController.onFileFromGroup((old, next, json) {
-      DSToast.show(text: "aaaaa");
-      print("aaaaa");
+      if (next.textData != null && next.sid != sid) {
+        sid = next.sid ?? 0;
+        try {
+          controller.msg = LivePushGetFileListItem().fromJson(next.textData!);
+        } on Exception catch (e) {
+          Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
+              error: e);
+        }
+      }
     });
-
+    // 监听商品推送
+    controller.socketController.onProductFromGroup((old, next, json) {
+      if (json != null) {
+        print(old);
+        print(next.textData);
+      }
+    });
     // 开启socket
     controller.socketController.start();
   }
@@ -290,6 +305,7 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
+              DSToast.show(text: controller.msg.toJson().toString());
             },
             child: Container(
               width: 32,
@@ -310,6 +326,73 @@ class _LivePlayPageState extends State<LivePlayPage>
         ],
       ),
     );
+  }
+
+  ///  展示文件
+  Widget showFile() {
+    if (controller.msg.typeId != null) {
+      String url = "";
+      switch (controller.msg.typeId) {
+        case "1": //视频类型
+          url = "assets/images/estate/video.png";
+          break;
+        case "2": //图片类型
+          url = "assets/images/estate/picture.png";
+          break;
+        case "3": //文档类型
+          controller.msg.suffix == "txt" || controller.msg.suffix == "rtf"
+              ? url = "assets/images/estate/word.png"
+              : controller.msg.suffix == "pptx"
+                  ? url = "assets/images/estate/ppt.png"
+                  : url = "assets/images/estate/${controller.msg.suffix}.png";
+          break;
+        case "4": //音乐类型
+          url = "assets/images/estate/music.png";
+          break;
+        case "5": //3D类型
+          url = "assets/images/estate/panorama.png";
+          break;
+      }
+      return DSTouchable(
+        onPress: () {},
+        child: Container(
+            height: 61,
+            width: 192,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8.0),
+              color: DSColors.white,
+            ),
+            child: Stack(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(6, 0, 6, 0),
+                        child: DSImage.asset(url, width: 48, height: 48)),
+                    Flexible(
+                      child: Text(
+                          controller.msg.title?.substring(
+                                  0, controller.msg.title?.indexOf(".")) ??
+                              "",
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
+                ),
+                Positioned(
+                    right: 0,
+                    top: 0,
+                    child: DSTouchable(
+                        onPress: () {
+                          controller.msg = LivePushGetFileListItem();
+                        },
+                        child: const Icon(Icons.close)))
+              ],
+            )),
+      );
+    }
+    return Container();
   }
 
   ///  展示商品
@@ -379,8 +462,10 @@ class _LivePlayPageState extends State<LivePlayPage>
         children: [
           Row(
             children: [
+              //聊天室
               chatroom(),
               Expanded(child: Container()),
+              //右侧按钮
               Container(
                 margin: const EdgeInsets.only(right: 12),
                 child: Column(
@@ -437,6 +522,7 @@ class _LivePlayPageState extends State<LivePlayPage>
             ],
           ),
           const SizedBox(height: 16),
+          // 底部功能
           Row(
             children: [
               DSTouchable(
@@ -545,9 +631,13 @@ class _LivePlayPageState extends State<LivePlayPage>
   ///  聊天室
   Widget chatroom() {
     return Container(
-      height: 258,
       width: 208,
       color: DSColors.white.withOpacity(0),
+      child: Column(
+        children: [
+          Obx(() => showFile()),
+        ],
+      ),
     );
   }
 
@@ -801,7 +891,6 @@ class _LivePlayPageState extends State<LivePlayPage>
     url.startsWith("http")
         ? null
         : url = "${Urls.mediaPrefix}${url.substring(url.indexOf("o") - 1)}";
-
     return SizedBox(
       height: 80,
       width: 80,

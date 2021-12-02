@@ -27,8 +27,14 @@ enum WBSocketPushType {
   /// 给群组，无响应，1
   toGroupNoneResponse,
 
+  /// 设置群组，2
+  setGroup,
+
   /// 给群组，有响应，4
   toGroupNeedResponse,
+
+  /// 回复服务端已收到，有响应，16
+  reply,
 }
 
 /// 客户端推送消息类型

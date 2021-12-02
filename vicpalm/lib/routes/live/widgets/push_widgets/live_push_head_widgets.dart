@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_c
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
@@ -65,12 +66,17 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                         borderRadius: BorderRadius.circular(16),
                       ),
                       clipBehavior: Clip.hardEdge,
-                      child: DSImage.asset(_startController.liveImage,
-                          width: 32, height: 32),
+                      child: DSImage.network(
+                        OssHelper.resizeImage(_startController.liveImage),
+                        width: 32,
+                        height: 32,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             _startController.liveText,
@@ -79,7 +85,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                                 .copyWith(color: Colors.white),
                           ),
                           Text(
-                            '2365热度 | 南宁',
+                            'xxx人观看',
                             maxLines: 1,
                             style: CustomTheme.caption1
                                 .copyWith(color: Colors.white),
@@ -90,7 +96,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                     DSButton(
                       type: DSButtonType.primary,
                       size: DSButtonSize.small,
-                      text: '进入店铺',
+                      text: '编辑',
                       onPress: () {},
                     )
                   ],
