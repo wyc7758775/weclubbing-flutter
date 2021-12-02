@@ -205,64 +205,70 @@ class BusinessCardController extends GetxController with BusinessCardService {
   }
 
   /// 获取功能按钮的权限
+  /// router 代表该按钮的功能是跳转路由
   List<Map<String, dynamic>> getFunctions() {
     List<Map<String, dynamic>> tempWidgets = [
+      <String, dynamic>{
+        'text': BusinessFunctions.jumpMiniProgram,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+      },
       <String, dynamic>{
         'text': BusinessFunctions.clerkEdit,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow':
             (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
-                _cardDetailController.isMind
+                _cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.poster,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
-        'router': BusinessCardRouteKeys.dailyPoster
+        'router': BusinessCardRouteKeys.dailyPoster,
       },
       <String, dynamic>{
         'text': BusinessFunctions.share,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
+        'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.market,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
+        'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.takeClerk,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': _cardDetailController.isMind,
-        'router': BusinessCardRouteKeys.takeClerk
+        'router': BusinessCardRouteKeys.takeClerk,
       },
       <String, dynamic>{
         'text': BusinessFunctions.linkPhone,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
+        'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.exchange,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': !_cardDetailController.isMind
+        'isShow': !_cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.teamIm,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.teamIm
+        'router': BusinessCardRouteKeys.teamIm,
       },
       <String, dynamic>{
         'text': BusinessFunctions.myTeam,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.myTeam
+        'router': BusinessCardRouteKeys.myTeam,
       },
       <String, dynamic>{
         'text': teamText(),
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.colleagueAddressList
+        'router': BusinessCardRouteKeys.colleagueAddressList,
       },
     ];
     return tempWidgets;
@@ -270,6 +276,8 @@ class BusinessCardController extends GetxController with BusinessCardService {
 
   /// 功能按钮的主要操作
   void handleFunction(String type) {
+    // ignore: avoid_print
+    print(type);
     if (type == BusinessFunctions.share) {
       share();
     }

@@ -1,9 +1,10 @@
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
-import 'package:flutter/material.dart';
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 直播-主播端-预播管理
@@ -73,7 +74,7 @@ class _LivePushTabBarProductsclassState
 
   Widget _getContent() {
     return Container(
-      height: 500,
+      height: min(500, MediaQuery.of(context).size.height * 2 / 3),
       color: Colors.white,
       child: Scaffold(
         resizeToAvoidBottomInset: false,
