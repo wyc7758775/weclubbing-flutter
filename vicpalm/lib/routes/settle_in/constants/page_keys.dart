@@ -15,6 +15,9 @@ class SettlePageKeys {
   /// 入驻提交页面
   static const String settleInUpgrade = '/settleInUpgrade';
 
+  /// 入驻提交页面
+  static const String settleInServices = '/settleInServices';
+
   /// 企业名称输入
   static const String inputMerchantName = '/inputMerchantName';
 
