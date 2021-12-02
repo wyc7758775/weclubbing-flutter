@@ -55,8 +55,7 @@ class GetProductListResponseData with JsonConvert<GetProductListResponseData> {
 }
 
 ///
-class HomeProductModel
-    with JsonConvert<HomeProductModel> {
+class HomeProductModel with JsonConvert<HomeProductModel> {
   ///
   int? id;
 
@@ -184,6 +183,9 @@ class HomeProductModel
 
   ///
   int? weightTotal;
+
+  /// 为选择海报商品增加字段，是否选中
+  bool? isChoose = false;
 }
 
 ///

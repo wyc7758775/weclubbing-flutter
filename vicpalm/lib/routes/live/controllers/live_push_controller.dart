@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/device_orientation/device_orienta
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -37,7 +38,7 @@ enum LivePushBeautyLevelType {
 
 /// 控制器
 class LivePushController extends GetxController
-    with LivePushService, WidgetsBindingObserver {
+    with LivePushService, WidgetsBindingObserver, RouteAware {
   /// 初始化
   LivePushController();
 
@@ -46,7 +47,7 @@ class LivePushController extends GetxController
   void onInit() {
     WidgetsBinding.instance!.addObserver(this);
     _deviceOrientationListener = deviceOrientationListener.listen((event) {
-      if (!isPortrait.value) {
+      if (!_isPortrait.value) {
         if (event == DeviceOrientation.landscapeRight) {
           pushController.setRenderRotation(270);
         } else if (event == DeviceOrientation.landscapeLeft) {
@@ -62,6 +63,7 @@ class LivePushController extends GetxController
   @override
   void onClose() {
     WidgetsBinding.instance!.removeObserver(this);
+    unsubscribeRouter();
     _deviceOrientationListener.cancel();
     stopPreview();
     super.onClose();
@@ -94,6 +96,36 @@ class LivePushController extends GetxController
     }
   }
 
+  /// 是否已绑定路由
+  bool _isSubscribeRouter = false;
+
+  /// 绑定路由
+  void subscribeRouter(BuildContext context) {
+    if (_isSubscribeRouter) {
+      return;
+    }
+    _isSubscribeRouter = true;
+    routerObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  /// 解绑路由
+  void unsubscribeRouter() {
+    routerObserver.unsubscribe(this);
+  }
+
+  /// 跳转到下一页
+  @override
+  void didPushNext() {
+    if (!_isPortrait.value) {
+      toggleFullScreen();
+      return;
+    }
+  }
+
+  /// 跳转当前页
+  @override
+  void didPopNext() {}
+
   /// 初始化控制器
   Future<void> init() async {
     // 开启socket状态监听
@@ -115,12 +147,6 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
-
-    // 是否是私密直播间
-    if (_liveStartController.chatroomData.isPrivate == 1) {
-      _privatePassword(_liveStartController.chatroomData.password);
-      _openPrivate(true);
-    }
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -181,71 +207,6 @@ class LivePushController extends GetxController
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
 
-  /// 是否打开音效
-  final _isOpenSound = false.obs;
-
-  bool get isOpenSound => _isOpenSound.value;
-
-  set isOpenSound(bool value) {
-    _isOpenSound(value);
-  }
-
-  /// 是否发开直播间私密
-  final _openPrivate = false.obs;
-
-  bool get openPrivate => _openPrivate.value;
-
-  set openPrivate(bool value) {
-    _openPrivate(value);
-    if (value) {
-      if (privatePassword != '') {
-        final setPrivate = postSetChatroomPrivate(
-            1, _liveStartController.chatroomData.id.toString(),
-            password: privatePassword);
-        if (setPrivate != null) {
-          DSToast.show(text: '设置成功');
-        } else {
-          DSToast.show(text: '设置失败');
-        }
-      }
-    } else {
-      final setPrivate = postSetChatroomPrivate(
-          0, _liveStartController.chatroomData.id.toString());
-      if (setPrivate != null) {
-        DSToast.show(text: '关闭成功');
-      } else {
-        DSToast.show(text: '关闭失败');
-      }
-    }
-  }
-
-  /// 选中订单音效
-  final _selectedOrderSound = false.obs;
-
-  bool get selectedOrderSound => _selectedOrderSound.value;
-
-  set selectedOrderSound(bool value) {
-    _selectedOrderSound(value);
-  }
-
-  /// 选中红包音效
-  final _selectedRedSound = false.obs;
-
-  bool get selectedRedSound => _selectedRedSound.value;
-
-  set selectedRedSound(bool value) {
-    _selectedRedSound(value);
-  }
-
-  /// 私密直播间密码
-  final _privatePassword = ''.obs;
-
-  String get privatePassword => _privatePassword.value;
-
-  set privatePassword(String value) {
-    _privatePassword(value);
-  }
-
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
   final _pushFile = LivePushGetFileListItem().obs;
@@ -305,12 +266,56 @@ class LivePushController extends GetxController
     pushController.stopPreview();
   }
 
-  /// 开始推流
-  void startPush(String pushUrl) {
+  /// 开始/暂停推流
+  void togglePush() {
     if (!isInitView) {
       return;
     }
-    pushController.startPush(pushUrl);
+
+    // 已开始推流
+    if (isStartPushValue) {
+      // 推流中，暂停推流，否则恢复推流
+      if (isPushValue) {
+        pausePush();
+      } else {
+        resumePush();
+      }
+      isPushValue = !isPushValue;
+    }
+    // 未开始推流
+    else {
+      void _start() {
+        // 开始推流
+        startPush();
+        isStartPushValue = true;
+        isPushValue = true;
+      }
+
+      if (_liveStartController.chatroomData.timePack == -1) {
+        DSDialog.show(
+          titleText: '直播开始提示',
+          messageText: '是否开始直播?',
+          confirmText: '开始直播',
+          onConfirm: _start,
+        );
+      } else {
+        DSDialog.show(
+          titleText: '直播时长通知',
+          messageText:
+              "当前您的直播时长总计${_liveStartController.liveTotaTimeStr}已使用时长${_liveStartController.liveUseTimeStr},剩余时长${_liveStartController.liveRemaiTimeStr}",
+          confirmText: '继续开播',
+          onConfirm: _start,
+        );
+      }
+    }
+  }
+
+  /// 开始推流
+  void startPush() {
+    if (!isInitView) {
+      return;
+    }
+    pushController.startPush(_liveStartController.pushUrl);
   }
 
   /// 停止推流
@@ -319,14 +324,6 @@ class LivePushController extends GetxController
       return;
     }
     pushController.stopPush();
-  }
-
-  /// 切换前后摄像头
-  void switchCamera() {
-    if (!isInitView) {
-      return;
-    }
-    pushController.switchCamera();
   }
 
   /// 暂停推流
@@ -343,6 +340,14 @@ class LivePushController extends GetxController
       return;
     }
     pushController.resumePush();
+  }
+
+  /// 切换前后摄像头
+  void switchCamera() {
+    if (!isInitView) {
+      return;
+    }
+    pushController.switchCamera();
   }
 
   /// 请求预播列表
@@ -393,11 +398,12 @@ class LivePushController extends GetxController
   }
 
   /// 是否竖屏
-  final isPortrait = true.obs;
+  bool get isPortrait => _isPortrait.value;
+  final _isPortrait = true.obs;
 
   /// 切换横竖屏
   Future<void> toggleFullScreen() async {
-    if (!isPortrait.value) {
+    if (!_isPortrait.value) {
       /// 设备方向，强制竖屏
       SystemChrome.setPreferredOrientations([
         DeviceOrientation.portraitUp,
@@ -411,20 +417,25 @@ class LivePushController extends GetxController
       ]);
       pushController.setRenderRotation(90);
     }
-    isPortrait(!isPortrait.value);
+    _isPortrait(!_isPortrait.value);
   }
 
   /// 关闭直播间
   Future<void> closePushRoom() async {
+    if (!_isPortrait.value) {
+      toggleFullScreen();
+      return;
+    }
+    if (!_isStartPush.value) {
+      Get.back<void>();
+      return;
+    }
+    final _text = _isRecording.value ? '您正在录制视频中，' : '';
     DSDialog.show(
-      titleText: '提示',
-      messageText: "是否关闭直播间",
+      titleText: '关闭直播提示',
+      messageText: "$_text是否关闭直播?",
       confirmText: '确定',
       onConfirm: () {
-        if (!isPortrait.value) {
-          toggleFullScreen();
-          return;
-        }
         stopPreview();
         stopPush();
         Get.back<void>();

@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_type_image.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -162,19 +163,25 @@ class MerchantHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-                Container(
-                  margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(50)),
-                      color: opacity == 1
-                          ? DSColors.white
-                          : DSColors.black.withOpacity(0.5)),
-                  child: DSIcon(
-                    icon: Iconfont.iconShareBack,
-                    size: 20,
-                    color: opacity == 1 ? DSColors.black : DSColors.white,
+                DSTouchable(
+                  onPress: () {
+                    Share.shareMerchant(merchantData: merchantInfo.merchant!);
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(left: 10, right: 12),
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(50)),
+                        color: opacity == 1
+                            ? DSColors.white
+                            : DSColors.black.withOpacity(0.5)),
+                    child: DSIcon(
+                      icon: Iconfont.iconShareBack,
+                      size: 20,
+                      color: opacity == 1 ? DSColors.black : DSColors.white,
+                    ),
                   ),
                 ),
               ],

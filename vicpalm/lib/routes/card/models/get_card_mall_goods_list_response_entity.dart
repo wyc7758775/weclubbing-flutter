@@ -49,6 +49,9 @@ class GetCardMallGoodsListResponseDataList
   String? typeCodeName;
   String? maxPriceYuan;
   String? minPriceYuan;
+
+  /// 为选择海报商品增加字段，是否选中
+  bool? isChoose = false;
 }
 
 class GetCardMallGoodsListResponseDataListProduct

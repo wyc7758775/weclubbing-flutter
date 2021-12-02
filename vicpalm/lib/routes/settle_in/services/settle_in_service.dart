@@ -21,8 +21,8 @@ mixin SettleInService {
   ///
   Future<List<FeeItem>> getFeeList() async {
     try {
-      final result =
-          await ApiClient().getResult<List<FeeItem>>(path: SettleInApi.feeList);
+      final result = await ApiClient().getResult<List<FeeItem>>(
+          path: SettleInApi.feeList, showLoading: true);
       if (result.data != null) {
         return result.data!;
       }
