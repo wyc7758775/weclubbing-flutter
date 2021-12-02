@@ -70,9 +70,10 @@ class PayRenewUpgradeInfoList with JsonConvert<PayRenewUpgradeInfoList> {
   String? timeTypeName;
   String? text;
   int? timeValue;
-  dynamic ticketCode;
+  String? ticketCode;
   int? feeRaw;
   String? promoterCode;
+  bool? choose;
 }
 
 class PayRenewUpgradeInfoPayDetail

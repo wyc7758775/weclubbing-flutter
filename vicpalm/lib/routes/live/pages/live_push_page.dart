@@ -21,11 +21,13 @@ class LivePushPage extends GetView<LivePushController> {
   const LivePushPage({Key? key}) : super(key: key);
 
   Future<bool> _onWillPop() async {
+    controller.closePushRoom();
     return false;
   }
 
   @override
   Widget build(BuildContext context) {
+    controller.subscribeRouter(context);
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(
@@ -36,7 +38,7 @@ class LivePushPage extends GetView<LivePushController> {
             const LivePushStartWidgets(),
             const LivePushHeadWidgets(),
             _buildClose(),
-            const LivePushButtomWidgets(),
+            const LivePushBottomWidgets(),
             const LivePushRightWidget(),
           ],
         ),
@@ -54,29 +56,35 @@ class LivePushPage extends GetView<LivePushController> {
   }
 
   Widget _buildClose() {
-    return Positioned(
-      top: 0,
-      right: 0,
-      child: SafeArea(
-        left: false,
-        top: true,
-        right: false,
-        bottom: false,
-        child: Container(
-          margin: const EdgeInsets.only(top: 5, right: 10),
-          child: DSTouchable(
-            onPress: controller.closePushRoom,
-            child: const Padding(
-              padding: EdgeInsets.all(10),
-              child: Icon(
-                Icons.close,
-                size: 24,
-                color: Colors.white,
+    return Obx(() {
+      final _isPortrait = controller.isPortrait;
+      if (!_isPortrait) {
+        return const SizedBox.shrink();
+      }
+      return Positioned(
+        top: 0,
+        right: 0,
+        child: SafeArea(
+          left: false,
+          top: true,
+          right: false,
+          bottom: false,
+          child: Container(
+            margin: const EdgeInsets.only(top: 5, right: 10),
+            child: DSTouchable(
+              onPress: controller.closePushRoom,
+              child: const Padding(
+                padding: EdgeInsets.all(10),
+                child: Icon(
+                  Icons.close,
+                  size: 24,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
