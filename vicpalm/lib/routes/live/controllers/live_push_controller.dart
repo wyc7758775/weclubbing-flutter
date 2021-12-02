@@ -147,12 +147,6 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
-
-    // 是否是私密直播间
-    if (_liveStartController.chatroomData.isPrivate == 1) {
-      _privatePassword(_liveStartController.chatroomData.password);
-      _openPrivate(true);
-    }
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -212,71 +206,6 @@ class LivePushController extends GetxController
 
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
-
-  /// 是否打开音效
-  final _isOpenSound = false.obs;
-
-  bool get isOpenSound => _isOpenSound.value;
-
-  set isOpenSound(bool value) {
-    _isOpenSound(value);
-  }
-
-  /// 是否发开直播间私密
-  final _openPrivate = false.obs;
-
-  bool get openPrivate => _openPrivate.value;
-
-  set openPrivate(bool value) {
-    _openPrivate(value);
-    if (value) {
-      if (privatePassword != '') {
-        final setPrivate = postSetChatroomPrivate(
-            1, _liveStartController.chatroomData.id.toString(),
-            password: privatePassword);
-        if (setPrivate != null) {
-          DSToast.show(text: '设置成功');
-        } else {
-          DSToast.show(text: '设置失败');
-        }
-      }
-    } else {
-      final setPrivate = postSetChatroomPrivate(
-          0, _liveStartController.chatroomData.id.toString());
-      if (setPrivate != null) {
-        DSToast.show(text: '关闭成功');
-      } else {
-        DSToast.show(text: '关闭失败');
-      }
-    }
-  }
-
-  /// 选中订单音效
-  final _selectedOrderSound = false.obs;
-
-  bool get selectedOrderSound => _selectedOrderSound.value;
-
-  set selectedOrderSound(bool value) {
-    _selectedOrderSound(value);
-  }
-
-  /// 选中红包音效
-  final _selectedRedSound = false.obs;
-
-  bool get selectedRedSound => _selectedRedSound.value;
-
-  set selectedRedSound(bool value) {
-    _selectedRedSound(value);
-  }
-
-  /// 私密直播间密码
-  final _privatePassword = ''.obs;
-
-  String get privatePassword => _privatePassword.value;
-
-  set privatePassword(String value) {
-    _privatePassword(value);
-  }
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -495,6 +424,10 @@ class LivePushController extends GetxController
   Future<void> closePushRoom() async {
     if (!_isPortrait.value) {
       toggleFullScreen();
+      return;
+    }
+    if (!_isStartPush.value) {
+      Get.back<void>();
       return;
     }
     final _text = _isRecording.value ? '您正在录制视频中，' : '';

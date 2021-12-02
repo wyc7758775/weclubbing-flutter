@@ -180,7 +180,7 @@ class PageWidget extends StatelessWidget {
               onPress: willPop,
               child: Icon(
                 Icons.arrow_back_ios,
-                color: DSColors.black3,
+                color: leadingColor ?? DSColors.black3,
               )),
       iconTheme: IconThemeData(color: leadingColor),
       actions: temp,

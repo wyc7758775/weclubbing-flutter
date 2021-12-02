@@ -167,7 +167,7 @@ class ShareDialog extends StatelessWidget {
               children: [
                 const SizedBox(height: 8),
                 Text(
-                  "分享商品",
+                  action == 0 ? "分享商品" : "分享企业",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
                 const SizedBox(height: 24),
@@ -209,6 +209,7 @@ class ShareDialog extends StatelessWidget {
 
   ///
   void click(ShareTypes types) {
+    Get.back<dynamic>();
     switch (types) {
       case ShareTypes.post:
         if (action == 0) {
@@ -270,14 +271,14 @@ class ShareDialog extends StatelessWidget {
 
   /// 商品海报
   void showGoodsPost() {
-    Get.toNamed<dynamic>(SharePageKeys.sharePost,
+    Get.toNamed<dynamic>(SharePageKeys.goodsPost,
         arguments: {"action": 0, "data": goodsData});
   }
 
   /// 企业海报
   void showMerchantPost() {
-    Get.toNamed<dynamic>(SharePageKeys.sharePost,
-        arguments: {"action": 1, "data": merchantData});
+    Get.toNamed<dynamic>(SharePageKeys.merchantPost,
+        arguments: {"action": 1, "data": merchantData?.code ?? ""});
   }
 
   /// 直播海报

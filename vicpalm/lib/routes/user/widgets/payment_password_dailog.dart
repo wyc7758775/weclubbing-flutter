@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/widgets/password_verification
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 支付密码弹窗
 class PaymentPassword {
@@ -169,5 +170,102 @@ class PaymentPasswordView extends GetView<BankCardController> {
   /// 跳转重置
   void toReset() {
     Get.toNamed<dynamic>(UserPageKeys.resetPaymentPassword);
+  }
+}
+
+class MText {
+  /// 文字
+  late String text;
+
+  Color? _color;
+
+  FontWeight? _weight;
+
+  double? _size;
+
+  TextBaseline? _textBaseline;
+
+  Color? _backGroundColor;
+
+  double? _lineHeight;
+
+  int? _maxLine;
+
+  TextOverflow? _overflow;
+
+  late BuildContext context;
+
+  ///
+  MText(this.context, this.text);
+
+  /// 颜色
+  MText color(Color color) {
+    _color = color;
+    return this;
+  }
+
+  /// 粗细
+  MText weight(int weight) {
+    _weight = FontWeight.values[weight ~/ 100];
+    return this;
+  }
+
+  /// 粗体
+  MText bold() {
+    _weight = FontWeight.bold;
+    return this;
+  }
+
+  /// 文字大小
+  MText size(double size) {
+    _size = size;
+    return this;
+  }
+
+  /// 基准线
+  MText textBaseline(TextBaseline textBaseline) {
+    _textBaseline = textBaseline;
+    return this;
+  }
+
+  /// 背景颜色
+  MText backGroundColor(Color color) {
+    _backGroundColor = color;
+    return this;
+  }
+
+  /// 行高
+  MText lineHeight(double lineHeight) {
+    _lineHeight = lineHeight;
+    return this;
+  }
+
+  /// 最大行
+  MText maxLine(int maxLine) {
+    _maxLine = maxLine;
+    return this;
+  }
+
+  /// 溢出
+  MText overflow(TextOverflow overflow) {
+    _overflow = overflow;
+    return this;
+  }
+
+  /// 构建
+  Widget build() {
+    final style = TextStyle(
+        color: _color,
+        fontSize: _size,
+        fontWeight: _weight,
+        height: _lineHeight,
+        backgroundColor: _backGroundColor,
+        textBaseline: _textBaseline);
+    return Text(
+      text,
+      style: style,
+      maxLines: _maxLine,
+      overflow: _overflow,
+    );
   }
 }
