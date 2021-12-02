@@ -1,4 +1,11 @@
+import 'dart:convert';
+import 'dart:core';
+import 'dart:core';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
@@ -7,11 +14,15 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/upgrade_renew_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 升级续费控制器
 class UpgradeRenewController extends GetxController with UpgradeRenewService {
   ///
   UpgradeRenewController();
+
+  ///
+  final _payController = Get.put(PayController());
 
   ///
   final _userController = Get.find<UserController>();
@@ -22,8 +33,8 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
   ///续费资费列表
   final feeRenewList = <FeePayRenewEntity>[].obs;
 
-  ///续费资费列表
-  final feeRenewListMap = <String, FeePayRenewDefaultSelect>{}.obs;
+  ///增值服务
+  final feeRenewListMap = <String, List<FeePayRenewDefaultSelect>>{}.obs;
 
   ///获取已经购买的增值服务
   final payServiceInfoList = <PayServiceInfoEntity>[].obs;
@@ -43,15 +54,13 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
   ///
   final ticketCode = "".obs;
 
-  ///
-  final feePayServicesList = <FeePayServicesEntity>[].obs;
-
-  ///
-  final _renewUpgradePayInfo = PayRenewUpgradeInfoEntity().obs;
+  ///增值服务
+  final feePayServicesList = <String, List<FeePayServicesEntity>>{}.obs;
 
   /// get
-  PayRenewUpgradeInfoEntity get renewUpgradePayInfo =>
-      _renewUpgradePayInfo.value;
+
+  ///
+  final renewUpgradePayInfo = <String, FeePayInfoEntity>{}.obs;
 
   ///
   final selectPayType = "stepOnlineOnce".obs;
@@ -68,6 +77,39 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
   void init() {
     getRenewFee();
     getPayService();
+    getPromoterCode();
+  }
+
+  ///提交支付
+  void submit() {
+    if (_userController.merchantInfo.code == null) {
+      DSToast.show(text: '企业信息为空');
+      return;
+    }
+    if (feeRenewList.isEmpty) {
+      DSToast.show(text: '资费信息为空，请退出后重新打开刷新页面');
+      return;
+    }
+
+    final merchantType = chooseMerchantType.value;
+    final service =
+        feePayServicesList[merchantType] ?? <FeePayServicesEntity>[];
+    final feeInfo = renewUpgradePayInfo[merchantType] ?? FeePayInfoEntity();
+    String promoter = promoterCode.value;
+    if (promoter == "") {
+      promoter = promoterController.text;
+    }
+    final params = RenewRequest(
+      services: const JsonEncoder().convert(service),
+      ticketCode: ticketCode.value,
+      promoterCode: promoter,
+      type: feeInfo.type,
+      merchantType: merchantType,
+      stepType: selectPayType.value,
+    );
+
+    _payController.paySubmit(
+        model: params, type: BuyType.renew, callBack: (value) {});
   }
 
   ///
@@ -79,24 +121,34 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
 
       final mineMerchantType = _userController.merchantInfo.merchantType;
 
-      final map = <String, FeePayRenewDefaultSelect>{};
-      feePayServicesList.clear();
+      final map = <String, List<FeePayRenewDefaultSelect>>{};
+
       for (int i = 0; i < result.length; i++) {
         final item = result[i];
         final type = item.merchantType ?? "";
         if (type != "") {
+          final mapService =
+              feePayServicesList[type] ?? <FeePayServicesEntity>[];
+          mapService.clear();
           if (type == mineMerchantType) {}
           final defaultSelect = item.defaultSelect;
           if (defaultSelect != null) {
-            map[type] = defaultSelect;
-            map[type]?.choose = true;
+            final entity = defaultSelect;
+            entity.choose = true;
+            final entityArray = <FeePayRenewDefaultSelect>[];
+            entityArray.add(entity);
+            map[type] = entityArray;
             final payfee = FeePayServicesEntity();
             payfee.code = defaultSelect.code;
             payfee.ticketCode = defaultSelect.ticketCode;
-            feePayServicesList.add(payfee);
+            mapService.add(payfee);
+          }
+          if (type != "") {
+            feePayServicesList[type] = mapService;
           }
         }
       }
+
       feeRenewListMap(map);
       final merchantType = result[0].merchantType;
       chooseMerchantType(merchantType);
@@ -130,9 +182,16 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
 
   ///获取资费
   void getRenewUpgradePayInfo() async {
-    final result = await getRenewUpgradeInfo(chooseMerchantType.value,
-        promoterCode.value, ticketCode.value, feePayServicesList);
-    _renewUpgradePayInfo(result);
+    final result = await getRenewUpgradeInfo(
+        chooseMerchantType.value,
+        promoterCode.value,
+        ticketCode.value,
+        feePayServicesList[chooseMerchantType.value] ?? []);
+    if (chooseMerchantType.value != "") {
+      renewUpgradePayInfo[chooseMerchantType.value] = result;
+    }
+
+    ///_renewUpgradePayInfo(result);
   }
 
   ///获取企业类型信息
@@ -144,6 +203,19 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
       if (payService.xList != null && payService.xList!.isNotEmpty) {
         residentFunctionFilter[merchantType] = payService;
       }
+      getRenewUpgradePayInfo();
+    }
+  }
+
+  ///获取推广员code
+  void getPromoterCode() async {
+    final userId = _userController.merchantInfo.promoterId;
+    final _result =
+        await _userController.getUserInfoByIdService(userId: userId!);
+    if (_result != null &&
+        _result.data != null &&
+        _result.data!.promoterCode != null) {
+      promoterCode(_result.data!.promoterCode);
     }
   }
 }
