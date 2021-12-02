@@ -625,7 +625,7 @@ class LivePushController extends GetxController
   }
 
   /// 新增与编辑预播
-  Future<void> getLoadAddandEditorPrepare(
+  Future<bool?> getLoadAddandEditorPrepare(
       {required String title,
       required String bgUrl,
       required int beginTime,
@@ -638,9 +638,22 @@ class LivePushController extends GetxController
           beginTime: beginTime,
           chatroomId: chatroomId,
           id: id);
-      print(_result);
+      if (_result) {
+        return true;
+      }
+      return false;
     } on Exception catch (e) {
       Logger().debug('getEventTypeList', error: e);
+    }
+  }
+
+  /// 分转元
+  String fen2Yuan(int fen, {bool ellipsis = true}) {
+    final num res = fen / 100;
+    if (ellipsis) {
+      return res.toString();
+    } else {
+      return res.toString();
     }
   }
 }

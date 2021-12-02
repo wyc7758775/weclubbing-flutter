@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 
@@ -56,12 +57,10 @@ class _LivePushPrepareDetailsPageState
   late String livePushPrepareImage = '';
 
   /// 预播详情时间
-  late int livePushPrepareTime = 0;
+  late Duration livePushPrepareTime =
+      DateTime.now().millisecondsSinceEpoch.milliseconds;
 
   late String pageType = '';
-
-  late String livePushPrepareStartTime =
-      DateTime(2017, 1, 1).format(format: "yyyy-MM-dd HH:mm:ss");
 
   @override
   void initState() {
@@ -70,13 +69,14 @@ class _LivePushPrepareDetailsPageState
     if (pageType == 'editor' && _props.prepareItem != null) {
       livePushPrepareTitle = _props.prepareItem!.title.toString();
       livePushPrepareImage = _props.prepareItem!.bgUrl.toString();
-      livePushPrepareTime = _props.prepareItem!.beginTime!;
+      if (_props.prepareItem!.beginTime != null) {
+        livePushPrepareTime = Duration(seconds: _props.prepareItem!.beginTime!);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final _props = Get.arguments as LivePushPrepareDetailsProps;
     return Scaffold(
       appBar: DSNavBar(
         titleText: pageType == 'add' ? '新增预播' : '编辑预播',
@@ -86,7 +86,8 @@ class _LivePushPrepareDetailsPageState
   }
 
   Widget _getContent(BuildContext context) {
-    return Padding(
+    return SingleChildScrollView(
+        child: Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: 16,
       ),
@@ -113,16 +114,42 @@ class _LivePushPrepareDetailsPageState
               size: DSButtonSize.large,
               mainAxisSize: MainAxisSize.max,
               onPress: () {
-                _livePushController.getLoadAddandEditorPrepare(
-                    title: livePushPrepareTitle,
-                    bgUrl: livePushPrepareImage,
-                    beginTime: livePushPrepareTime);
+                if (pageType == 'add') {
+                  final _liveStartController =
+                      Get.find<LiveStartPushController>();
+                  final getAddPrepare =
+                      _livePushController.getLoadAddandEditorPrepare(
+                          title: livePushPrepareTitle,
+                          bgUrl: livePushPrepareImage,
+                          beginTime: livePushPrepareTime.inSeconds,
+                          chatroomId: _liveStartController.chatroomData.id);
+                  if (getAddPrepare != null) {
+                    Get.back<void>();
+                    _livePushController.getRequestRecordingPrecast(1);
+                  }
+                } else {
+                  final _props = Get.arguments as LivePushPrepareDetailsProps;
+                  if (_props.prepareItem != null &&
+                      _props.prepareItem!.id != null) {
+                    final getEditorPrepare =
+                        _livePushController.getLoadAddandEditorPrepare(
+                            title: livePushPrepareTitle,
+                            bgUrl: livePushPrepareImage,
+                            beginTime: livePushPrepareTime.inSeconds,
+                            id: _props.prepareItem!.id.toString());
+                    if (getEditorPrepare != null) {
+                      print('编辑成功');
+                      Get.back<void>();
+                      _livePushController.getRequestRecordingPrecast(1);
+                    }
+                  }
+                }
               },
             ),
           ),
         ],
       ),
-    );
+    ));
   }
 
   Widget livePushPrepareTitleWidget() {
@@ -224,10 +251,8 @@ class _LivePushPrepareDetailsPageState
               );
             },
             callBack: (value) {
-              print('print 19:45: ${value}');
-              // _startController.liveImage = value.toString();
-              // _startController.auditUrl = value.toString();
-              // _startController.textOrImgChange = true;
+              print('print 4:30: ${value.first.url}');
+              livePushPrepareImage = value.first.url.toString();
             },
           ),
         ),
@@ -307,13 +332,13 @@ class _LivePushPrepareDetailsPageState
             onPress: () {
               DSDatetimePicker.show(
                   visibleItemCount: 6,
+                  defaultDate: livePushPrepareTime.dateTime,
                   type: DSDatetimePickerType.dateTime,
-                  onConfirm: (str) {
-                    // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
-                    livePushPrepareStartTime =
-                        str.format(format: "yyyy-MM-dd HH:mm:ss").toString();
-                    print(DateTime.parse(livePushPrepareStartTime)
-                        .format(format: "yyyyMMdd"));
+                  onConfirm: (value) {
+                    setState(() {
+                      livePushPrepareTime =
+                          value.millisecondsSinceEpoch.milliseconds;
+                    });
                   });
             },
             child: Row(
@@ -325,7 +350,8 @@ class _LivePushPrepareDetailsPageState
                         width: 12,
                       ),
                       Text(
-                        livePushPrepareStartTime,
+                        livePushPrepareTime.dateTime
+                            .format(format: 'yyyy-MM-dd HH:mm'),
                         style: TextStyle(
                           color: DSColors.black,
                         ),

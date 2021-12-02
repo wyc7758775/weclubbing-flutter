@@ -80,10 +80,6 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
     );
   }
 
-  Widget _placeholderBuilder(LivePushPreparesList item, int index) {
-    return const SizedBox.shrink();
-  }
-
   Widget _itemBuilder(LivePushPreparesList item, int index) {
     return Container(
       // color: Colors.yellow,
