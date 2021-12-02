@@ -198,6 +198,10 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
               const SizedBox(width: 16),
               DSTouchable(
                 onPress: () {
+                  if (fromHeader) {
+                    _livePushController.pushProducts = LivePushProductsList();
+                    return;
+                  }
                   _pushToGroup(item);
                 },
                 child: Column(
@@ -258,7 +262,7 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
         return;
       }
       _cancelToast = DSToast.show(type: DSToastType.loading);
-      _success = await Get.find<WBSocketController>().pushFileToGroup(
+      _success = await Get.find<WBSocketController>().pushProductToGroup(
         _groupId,
         data: item.toJson(),
       );
