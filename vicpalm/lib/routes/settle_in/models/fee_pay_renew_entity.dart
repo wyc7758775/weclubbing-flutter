@@ -34,7 +34,7 @@ class FeePayRenewDefaultSelect with JsonConvert<FeePayRenewDefaultSelect> {
   String? code;
   int? hidden;
   int? feep;
-  int? fee;
+  String? fee;
   String? promoterSettleIncomeId;
   String? description;
   String? timeType;

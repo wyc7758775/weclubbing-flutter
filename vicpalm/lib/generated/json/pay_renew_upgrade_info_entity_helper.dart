@@ -302,7 +302,7 @@ payRenewUpgradeInfoListFromJson(
         : json['timeValue'].toInt();
   }
   if (json['ticketCode'] != null) {
-    data.ticketCode = json['ticketCode'];
+    data.ticketCode = json['ticketCode'].toString();
   }
   if (json['feeRaw'] != null) {
     data.feeRaw = json['feeRaw'] is String
@@ -311,6 +311,9 @@ payRenewUpgradeInfoListFromJson(
   }
   if (json['promoterCode'] != null) {
     data.promoterCode = json['promoterCode'].toString();
+  }
+  if (json['choose'] != null) {
+    data.choose = json['choose'];
   }
   return data;
 }
@@ -329,6 +332,7 @@ Map<String, dynamic> payRenewUpgradeInfoListToJson(
   data['ticketCode'] = entity.ticketCode;
   data['feeRaw'] = entity.feeRaw;
   data['promoterCode'] = entity.promoterCode;
+  data['choose'] = entity.choose;
   return data;
 }
 

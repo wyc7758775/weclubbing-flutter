@@ -143,8 +143,7 @@ feePayRenewDefaultSelectFromJson(
         : json['feep'].toInt();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['promoterSettleIncomeId'] != null) {
     data.promoterSettleIncomeId = json['promoterSettleIncomeId'].toString();

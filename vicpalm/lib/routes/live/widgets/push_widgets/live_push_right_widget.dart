@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -64,7 +65,7 @@ class LivePushRightWidget extends GetView<LivePushController> {
     }
 
     return Positioned(
-      bottom: 72 + 56,
+      bottom: 72,
       right: 0,
       child: SafeArea(
         left: false,
@@ -95,6 +96,7 @@ class LivePushRightWidget extends GetView<LivePushController> {
           break;
         // 分享
         case 2:
+          Share.shareLive(liveCode: '');
           break;
         // 更多功能
         case 3:

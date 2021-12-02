@@ -77,7 +77,7 @@ class OrderDetails extends GetView<dynamic> {
         DSTouchable(
             child: Icon(
           Icons.headset_mic_outlined,
-          size: 25,
+          size: context.wbSize.iconSize20,
           color: DSColors.black3,
         ))
       ],
@@ -205,8 +205,8 @@ class OrderDetails extends GetView<dynamic> {
             },
             child: Icon(
               Icons.qr_code,
-              color: DSColors.primaryColor,
-              size: 20,
+              color: Get.context!.color_primary,
+              size: Get.context!.wbSize.iconSize20,
             ),
           )
         ],
@@ -314,8 +314,8 @@ class OrderDetails extends GetView<dynamic> {
             },
             child: Icon(
               Icons.local_phone,
-              color: DSColors.primaryColor,
-              size: 20,
+              color: Get.context!.color_primary,
+              size: Get.context!.wbSize.iconSize20,
             ),
           )
         ],
