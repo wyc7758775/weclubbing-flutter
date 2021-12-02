@@ -106,6 +106,10 @@ class DSColors {
       !isDark() ? const Color(0xff2F95FB) : const Color(0xff2F95FB);
 
   ///
+  static Color get color_323a42 =>
+      !isDark() ? const Color(0xff323a42) : const Color(0xff323a42);
+
+  ///
   static Color get red => !isDark() ? Colors.red : Colors.red;
 
   ///
@@ -168,6 +172,10 @@ class DSColors {
 
   ///
   static Color get green => !isDark() ? Colors.green : Colors.green;
+
+  ///
+  static Color get color_21282f =>
+      !isDark() ? const Color(0xff21282f) : const Color(0xff21282f);
 
   ///
   static Color get color_F75171 =>
