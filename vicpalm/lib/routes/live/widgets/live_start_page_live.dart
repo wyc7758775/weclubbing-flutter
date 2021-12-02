@@ -29,6 +29,7 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
   Widget build(BuildContext context) {
     super.build(context);
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xff252537),
       body: DSLoader(
         request: _controller.loadData,
