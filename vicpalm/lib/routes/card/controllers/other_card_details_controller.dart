@@ -110,6 +110,10 @@ class OtherCardDetailsController extends GetxController
     _productName(value);
   }
 
+  /// 商品列表控制器
+  final productSListController =
+      DSListController<GetCardMallGoodsListResponseDataList>();
+
   /// 菜单栏是在正在加载中
   final _isLoadingInMenu = true.obs;
 
@@ -154,6 +158,17 @@ class OtherCardDetailsController extends GetxController
     _clerkStatusText(value);
   }
 
+  /// 搜索关键字
+  final _keyword = ''.obs;
+
+  ///
+  String get keyword => _keyword.value;
+
+  ///
+  set keyword(String value) {
+    _keyword(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -194,9 +209,13 @@ class OtherCardDetailsController extends GetxController
   Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
       getProduct(int index) async {
     List<GetCardMallGoodsListResponseDataList>? result;
+    print('关键字${_keyword.value}');
     try {
       result = await getPrivateProducts(
-          pageIndex: index, storeCode: _cardDetails.value.merchantCode ?? '');
+        pageIndex: index,
+        storeCode: _cardDetails.value.merchantCode ?? '',
+        keyword: _keyword.value,
+      );
     } catch (error) {
       Logger().debug('getProduct', error: error);
     }

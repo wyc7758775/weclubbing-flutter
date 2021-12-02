@@ -160,13 +160,19 @@ class LiveGoodsView extends StatelessWidget {
                                           width: 54,
                                           height: 18,
                                         ),
-                                        Row(
-                                          children: [
-                                            const Icon(Icons.camera, size: 10),
-                                            Text("直播中",
-                                                style: context.t12
-                                                    .color_white(context)),
-                                          ],
+                                        Container(
+                                          margin: const EdgeInsets.only(top: 2),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              const Icon(Icons.camera,
+                                                  size: 10),
+                                              Text("直播中",
+                                                  style: context.t12
+                                                      .color_white(context)),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     )),

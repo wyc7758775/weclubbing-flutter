@@ -77,4 +77,8 @@ class MyCardApi {
   /// 取消在名片中展示
   static String updateNewsStatusByShow =
       '/remote/biz/user/merchant/news/clerk/cancel';
+
+  /// 获取名片中旗下精英人数
+  static String countByParentUserIdAndCode =
+      '/remote/biz/user/merchant/clerk/mine/countByParentUserIdAndCode';
 }

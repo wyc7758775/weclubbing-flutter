@@ -136,9 +136,12 @@ class LivePushFilesWidget extends GetView<LivePushController> {
                     children: [
                       Row(
                         children: [
-                          Text(
-                            item.title ?? '',
-                            style: context.t16,
+                          Expanded(
+                            child: Text(
+                              item.title ?? '',
+                              style: context.t16,
+                              maxLines: 1,
+                            ),
                           ),
                         ],
                       ),

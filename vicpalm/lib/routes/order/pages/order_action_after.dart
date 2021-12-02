@@ -20,6 +20,7 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/radio/radio.dart';
 import 'package:weclubbing_design/widgets/radio/radio_group.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
@@ -145,11 +146,8 @@ class OrderAfterActive extends GetView<dynamic> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: DSCommonStyles.spacingXs),
-          const Text('售后类型',
-              style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 14,
-                  color: Colors.black)),
+          Text('售后类型',
+              style: Get.context!.t14.fw500.color_27292b(Get.context!)),
           SizedBox(height: DSCommonStyles.spacingXs),
           DSRadioGroup(
               index: _orderAfterController.getOptionsList().length > 1 ? -1 : 0,
@@ -197,9 +195,14 @@ class OrderAfterActive extends GetView<dynamic> {
   }
 
   Widget _reasonView() {
+    BuildContext context = Get.context!;
+    final titleFont = context.t14.color_27292b(context);
+    final valueFont = context.t14.color_858c96(context);
     return Obx(() => DSCell(
         title: '选择理由',
         value: _orderAfterController.title,
+        titleTextStyle: titleFont,
+        valueTextStyle: valueFont,
         arrowDirection: DSCellArrowDirection.right,
         onPress: () {
           late DSOverlayFutureFunc cancel;
@@ -222,19 +225,28 @@ class OrderAfterActive extends GetView<dynamic> {
   }
 
   Widget _priceView() {
+    BuildContext context = Get.context!;
+    final titleFont = context.t14.color_27292b(context);
+    final valueFont = context.t14.fw500.color_27292b(context);
     return Obx(() => Column(
           children: [
             DSCell(
               title: '实付金额',
               value: '¥${_orderAfterController.finalPrice}',
+              titleTextStyle: titleFont,
+              valueTextStyle: valueFont,
             ),
             DSCell(
               title: '退款金额',
               value: '¥${_orderAfterController.finalPrice}',
+              titleTextStyle: titleFont,
+              valueTextStyle: valueFont,
             ),
             if (_orderAfterController.damagePrice != '0')
               DSCell(
                 title: '扣除违约金',
+                titleTextStyle: titleFont,
+                valueTextStyle: valueFont,
                 value:
                     '¥${Util.getPriceInFen2yuan((_orderAfterController.damagePrice))}',
               )
@@ -248,11 +260,16 @@ class OrderAfterActive extends GetView<dynamic> {
     return Container(
       color: Colors.white,
       child: DSFieldTheme(
-          data: DSFieldThemeData(titleWidth: 70, paddingContent: 10),
+          data: DSFieldThemeData(
+            titleWidth: 70,
+            paddingContent: 10,
+            titleColor: Get.context!.color_27292b,
+            titleSize: 13,
+          ),
           child: Column(children: [
             DSField(
               hint: '请填写说明（选填）',
-              title: "说明",
+              title: "退款说明",
               value: "",
               showError: true,
               showMax: true,
@@ -268,31 +285,59 @@ class OrderAfterActive extends GetView<dynamic> {
   }
 
   Widget _buildPick() {
+    BuildContext context = Get.context!;
+    final titleFont = context.t14.color_27292b(context);
     return Column(
       children: [
-        const DSCell(title: '上传凭证'),
-        DSFilePicker(
-          // fileType: FileType.all,
-          cellWidth: 100,
-          max: 6,
-          addBuilder: (BuildContext context, Size size, Function action) {
-            return DSTouchable(
-              onPress: () {
-                action();
-              },
-              child: const Icon(
-                Icons.image_outlined,
-                size: 100,
-                color: Colors.blue,
-              ),
-            );
-          },
-          fileList: _orderAfterController.albumUrlList.isEmpty
-              ? []
-              : _orderAfterController.albumUrlList,
-          callBack: (value) {
-            _orderAfterController.saveImagesByOss(value);
-          },
+        DSCell(
+          title: '上传凭证(选填)',
+          titleTextStyle: titleFont,
+          border: false,
+        ),
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
+          child: DSFilePicker(
+            // fileType: FileType.all,
+            cellWidth: 90,
+            max: 6,
+            addBuilder: (BuildContext context, Size size, Function action) {
+              return DSTouchable(
+                onPress: () {
+                  action();
+                },
+                child: Container(
+                  width: 90,
+                  height: 90,
+                  decoration: BoxDecoration(
+                    color: context.color_f1f2f5,
+                    borderRadius:
+                        BorderRadius.circular(context.wbSize.radius12),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.image_outlined,
+                        size: 39,
+                        color: context.color_858c96,
+                      ),
+                      SizedBox(
+                        height: context.wbSize.s8,
+                      ),
+                      Text('图片/视频',
+                          style: context.t14.fw500.color_858c96(context))
+                    ],
+                  ),
+                ),
+              );
+            },
+            fileList: _orderAfterController.albumUrlList.isEmpty
+                ? []
+                : _orderAfterController.albumUrlList,
+            callBack: (value) {
+              _orderAfterController.saveImagesByOss(value);
+            },
+          ),
         )
       ],
     );
@@ -308,7 +353,7 @@ class OrderAfterActive extends GetView<dynamic> {
         type: DSButtonType.primary,
         size: DSButtonSize.large,
         mainAxisSize: MainAxisSize.max,
-        text: '提交',
+        text: '提交申请',
       ),
     );
   }

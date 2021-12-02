@@ -5,11 +5,13 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 地址
 class OrderDetailAddress extends StatelessWidget {
@@ -36,10 +38,10 @@ class OrderDetailAddress extends StatelessWidget {
     final String currentTypeCode =
         Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
 
-    return _buildAddress();
+    return _buildAddress(context);
   }
 
-  Widget _buildAddress() {
+  Widget _buildAddress(BuildContext context) {
     String currentType =
         Util.getGoodsTypeText(orderDetailEntity.items![0].typeCode ?? '');
     bool isOnline = orderDetailEntity.items![0].typeCode == 'logistics' &&
@@ -47,32 +49,28 @@ class OrderDetailAddress extends StatelessWidget {
     if (currentType == 'VirtualProduct' || !isOnline) {
       return _buildSeriveAddress();
     }
-    return _buildLogisticsAddress();
+    return _buildLogisticsAddress(context);
   }
 
   /// 物流地址
-  Widget _buildLogisticsAddress() {
+  Widget _buildLogisticsAddress(BuildContext context) {
     Map<String, String> data = _orderController.getAddressByEntityLogistics();
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
+    return ModuleBox(
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: EdgeInsets.symmetric(vertical: context.wbSize.s12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(
+                bottom: BorderSide(color: context.color_f1f2f5),
+              ),
             ),
             child: Row(
               children: [
                 Icon(
                   Icons.location_on_outlined,
-                  color: DSColors.primaryColor,
-                  size: 20,
+                  color: context.color_primary,
+                  size: context.wbSize.iconSize20,
                 ),
                 const SizedBox(
                   width: 10,
@@ -83,22 +81,20 @@ class OrderDetailAddress extends StatelessWidget {
                     children: [
                       DSText(
                         data: "${data['name']} ${data['phone']}",
-                        style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                            color: DSColors.black),
+                        style: context.t14.fw700.color_27292b(context),
                       ),
-                      const SizedBox(
-                        height: 10,
+                      SizedBox(
+                        height: context.wbSize.s10,
                       ),
                       Row(
                         children: [
                           Expanded(
-                              child: DSText(
-                            data: data['addr'],
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black),
-                          ))
+                            child: DSText(
+                              data: data['addr'],
+                              style: Get.context!.t13.fw500
+                                  .color_27292b(Get.context!),
+                            ),
+                          )
                         ],
                       )
                     ],
@@ -122,17 +118,15 @@ class OrderDetailAddress extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.library_add_outlined,
-                      color: DSColors.primaryColor,
-                      size: 25,
+                      color: context.color_primary,
+                      size: context.wbSize.iconSize20,
                     ),
-                    const SizedBox(
-                      width: 6,
+                    SizedBox(
+                      width: context.wbSize.s6,
                     ),
                     DSText(
-                      data: "一键复制",
-                      style:
-                          TextStyle(fontSize: 14, color: DSColors.primaryColor),
-                    )
+                        data: "一键复制",
+                        style: context.t14.fw500.color_primary(context))
                   ],
                 ),
               ),
@@ -155,19 +149,13 @@ class OrderDetailAddress extends StatelessWidget {
     Map<String, String> currentData =
         currentGoodsType == 'VirtualProduct' ? virtualAddress : entityData;
     String finalName = currentGoodsType == 'VirtualProduct' ? '活动地址' : '核销地址';
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
+    return ModuleBox(
       child: Row(
         children: [
           Icon(
             Icons.location_on_outlined,
-            color: DSColors.primaryColor,
-            size: 20,
+            color: Get.context!.color_primary,
+            size: Get.context!.wbSize.iconSize20,
           ),
           const SizedBox(
             width: 10,
@@ -183,16 +171,22 @@ class OrderDetailAddress extends StatelessWidget {
                       fontSize: 14,
                       color: DSColors.black),
                 ),
-                const SizedBox(
-                  height: 10,
+                SizedBox(
+                  height: Get.context!.wbSize.s8,
                 ),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: currentData['addr'],
-                      style: TextStyle(fontSize: 12, color: DSColors.black),
-                    )),
+                      child: Text(
+                        currentData['addr'] ?? '',
+                        style:
+                            Get.context!.t13.fw500.color_27292b(Get.context!),
+                      ),
+                    ),
+                    SizedBox(
+                      width: Get.context!.wbSize.s24,
+                    ),
                     DSTouchable(
                         onPress: () {
                           Get.toNamed<dynamic>(
