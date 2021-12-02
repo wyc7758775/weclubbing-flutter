@@ -565,7 +565,7 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
         height: 40,
         paddingLeft: 0,
         paddingRight: 0,
-        imagePath: "assets/images/settlein/icon_name.png",
+        imagePath: "assets/images/settlein/icon_price.png",
         leftStyle: context.t16.normal,
         rightStyle: context.t12.light,
         leftText: "总计",
@@ -597,7 +597,7 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                     ImageRightLeftFill(
                         paddingLeft: 0,
                         paddingRight: 0,
-                        imagePath: "assets/images/settlein/icon_name.png",
+                        imagePath: "assets/images/settlein/channelReferees.png",
                         textController: _controller.promoterController,
                         leftText: "推广人编码",
                         leftStyle: context.t16.normal,
@@ -608,7 +608,7 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                     ImageRightLeftRow(
                       paddingLeft: 0,
                       paddingRight: 0,
-                      imagePath: "assets/images/settlein/icon_name.png",
+                      imagePath: "assets/images/settlein/channelReferees.png",
                       leftText: "推广人编码",
                       leftStyle: context.t16.normal,
                       rightText: promoterCode,
@@ -620,9 +620,9 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
             ImageRightLeftRow(
               paddingLeft: 0,
               paddingRight: 0,
-              imagePath: "assets/images/settlein/icon_name.png",
+              imagePath: "assets/images/settlein/pastDuePay.png",
               leftStyle: context.t16.normal,
-              leftText: "使用优惠券",
+              leftText: "使用充值券",
               rightText: "",
               arrowRight: true,
               arrowPress: () {
@@ -679,7 +679,7 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                   ImageRightLeftRow(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_payment.png",
                     leftText: "缴费途径",
                     leftStyle: context.t16.normal,
                     rightText: payWayStr,
