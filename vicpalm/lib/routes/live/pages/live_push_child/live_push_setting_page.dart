@@ -1,15 +1,13 @@
-import 'dart:convert';
-
-import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
@@ -30,14 +28,11 @@ class LivePushSettingManagePage extends StatefulWidget {
 
 class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
   /// 控制器
-  final _livePushController = Get.find<LivePushController>();
-
-  late TextEditingController _textCtrl;
+  final _liveStartPushController = Get.find<LiveStartPushController>();
 
   @override
   void initState() {
-    _textCtrl =
-        TextEditingController(text: _livePushController.privatePassword);
+    super.initState();
   }
 
   @override
@@ -55,10 +50,11 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
       children: [
         Expanded(
           child: Obx(() {
-            final _isOpenSound = _livePushController.isOpenSound;
-            final _selectedOrderSound = _livePushController.selectedOrderSound;
-            final _selectedRedSound = _livePushController.selectedRedSound;
-            final _openPrivate = _livePushController.openPrivate;
+            final _isOpenSound = _liveStartPushController.isOpenSound;
+            final _selectedOrderSound =
+                _liveStartPushController.selectedOrderSound;
+            final _selectedRedSound = _liveStartPushController.selectedRedSound;
+            final _openPrivate = _liveStartPushController.openPrivate;
             return Container(
               color: Colors.white,
               child: Column(
@@ -73,16 +69,20 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                           value: _isOpenSound,
                           onChange: ({required bool value}) {
                             setState(() {
-                              _livePushController.isOpenSound =
-                                  !_livePushController.isOpenSound;
+                              _liveStartPushController.isOpenSound =
+                                  !_liveStartPushController.isOpenSound;
 
                               /// 音效打开，两个自动选中，反之关闭都不选中
-                              if (_livePushController.isOpenSound) {
-                                _livePushController.selectedOrderSound = true;
-                                _livePushController.selectedRedSound = true;
+                              if (_liveStartPushController.isOpenSound) {
+                                _liveStartPushController.selectedOrderSound =
+                                    true;
+                                _liveStartPushController.selectedRedSound =
+                                    true;
                               } else {
-                                _livePushController.selectedOrderSound = false;
-                                _livePushController.selectedRedSound = false;
+                                _liveStartPushController.selectedOrderSound =
+                                    false;
+                                _liveStartPushController.selectedRedSound =
+                                    false;
                               }
                             });
                           },
@@ -131,16 +131,18 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                     ),
                                     title: '订单音效',
                                     onPress: () {
-                                      _livePushController.selectedOrderSound =
-                                          !_livePushController
+                                      _liveStartPushController
+                                              .selectedOrderSound =
+                                          !_liveStartPushController
                                               .selectedOrderSound;
 
                                       /// 两个都不选中，音效自动关闭
-                                      if (!_livePushController
+                                      if (!_liveStartPushController
                                               .selectedRedSound &&
-                                          !_livePushController
+                                          !_liveStartPushController
                                               .selectedOrderSound) {
-                                        _livePushController.isOpenSound = false;
+                                        _liveStartPushController.isOpenSound =
+                                            false;
                                       }
                                     },
                                   ),
@@ -165,15 +167,18 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                     ),
                                     title: '红包音效',
                                     onPress: () {
-                                      _livePushController.selectedRedSound =
-                                          !_livePushController.selectedRedSound;
+                                      _liveStartPushController
+                                              .selectedRedSound =
+                                          !_liveStartPushController
+                                              .selectedRedSound;
 
                                       /// 两个都不选中，音效自动关闭
-                                      if (!_livePushController
+                                      if (!_liveStartPushController
                                               .selectedRedSound &&
-                                          !_livePushController
+                                          !_liveStartPushController
                                               .selectedOrderSound) {
-                                        _livePushController.isOpenSound = false;
+                                        _liveStartPushController.isOpenSound =
+                                            false;
                                       }
                                     },
                                   ),
@@ -188,8 +193,8 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                           value: _openPrivate,
                           onChange: ({required bool value}) {
                             setState(() {
-                              _livePushController.openPrivate =
-                                  !_livePushController.openPrivate;
+                              _liveStartPushController.openPrivate =
+                                  !_liveStartPushController.openPrivate;
                             });
                           },
                         ),
@@ -203,12 +208,15 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                               const SizedBox(width: 16),
                               Expanded(
                                 child: TextField(
-                                  controller: _textCtrl,
+                                  controller: _liveStartPushController
+                                      .privatePasswordCtrl,
+                                  inputFormatters: [
+                                    _liveStartPushController.privatePasswordFt
+                                  ],
                                   autofocus: false,
                                   autocorrect: false,
                                   enableSuggestions: false,
                                   scrollPadding: EdgeInsets.zero,
-                                  keyboardType: TextInputType.number,
                                   textInputAction: TextInputAction.done,
                                   style: CustomTheme.title3
                                       .copyWith(color: Colors.black),
@@ -220,8 +228,8 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                         .copyWith(color: Colors.grey),
                                     enabledBorder: InputBorder.none,
                                     focusedBorder: InputBorder.none,
-                                    fillColor: Colors
-                                        .white, //背景颜色，必须结合filled: true,才有效
+                                    fillColor: Colors.white,
+                                    //背景颜色，必须结合filled: true,才有效
                                     filled: true, //重点，必须设置为true，fillColor才有效
                                   ),
                                   buildCounter: (
@@ -233,7 +241,12 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                       null,
                                   maxLength: 6,
                                   onChanged: (val) {
-                                    _livePushController.privatePassword = val;
+                                    _liveStartPushController.privatePassword =
+                                        val;
+                                  },
+                                  onSubmitted: (_) {
+                                    _liveStartPushController.openPrivate =
+                                        _liveStartPushController.openPrivate;
                                   },
                                 ),
                               ),
@@ -249,7 +262,13 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                   ),
                                 ),
                                 child: DSTouchable(
-                                  onPress: () {},
+                                  onPress: () {
+                                    final _data = ClipboardData(
+                                        text: _liveStartPushController
+                                            .privatePassword);
+                                    Clipboard.setData(_data);
+                                    DSToast.show(text: "复制成功");
+                                  },
                                   child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
@@ -275,7 +294,7 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                 ),
                                 child: DSTouchable(
                                   onPress: () {
-                                    _livePushController.openPrivate = true;
+                                    _liveStartPushController.openPrivate = true;
                                     FocusScope.of(context).unfocus();
                                   },
                                   child: Column(
@@ -304,15 +323,5 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
         // const IMChatSendWidget(),
       ],
     );
-  }
-
-  void _handlePress() {
-    // Get.toNamed<void>(
-    //   IMPageKeys.imChatDetail,
-    //   arguments: IMChatDetailPageProps(
-    //     id: item.groupId!,
-    //     type: EMConversationType.GroupChat,
-    //   ),
-    // );
   }
 }
