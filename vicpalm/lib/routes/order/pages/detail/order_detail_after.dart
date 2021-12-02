@@ -94,7 +94,11 @@ class OrderDetailAfter extends StatelessWidget {
   Widget afterInfoView() {
     final BuildContext context = Get.context!;
     final TextStyle titleFont = context.t14.fw500.color_27292b(context);
-    return Obx(() => Column(
+    return Obx(() => DSCellTheme.merge(
+        data: DSCellThemeData(
+          cellBorderColor: context.color_f1f2f5,
+        ),
+        child: Column(
           children: [
             DSCell(
               title: '退款金额',
@@ -123,7 +127,7 @@ class OrderDetailAfter extends StatelessWidget {
                   valueText(_orderDetailAfter.describe, TextAlign.left),
             ),
           ],
-        ));
+        )));
   }
 
   Widget _buildImageList(BuildContext context) {
@@ -162,6 +166,7 @@ class OrderDetailAfter extends StatelessWidget {
         DSCell(
           title: '退款凭证',
           titleTextStyle: titleFont,
+          border: false,
         ),
         Container(
           padding: EdgeInsets.fromLTRB(

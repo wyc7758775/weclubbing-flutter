@@ -46,6 +46,7 @@ class _OrderSearchState extends State<OrderSearch> {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+        titleSpacing: 0,
         title: _buildSearch(context),
         action: [_buildActive()],
         body: _buildList(context));

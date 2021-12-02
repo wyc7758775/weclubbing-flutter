@@ -30,9 +30,9 @@ class OrderDetailExpress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!isShowExpress()) {
-      return const SizedBox();
-    }
+    // if (!isShowExpress()) {
+    //   return const SizedBox();
+    // }
     // if (_orderController.orerLogisticsEntity.xList.isEmpty) {
     //   return const SizedBox();
     // }

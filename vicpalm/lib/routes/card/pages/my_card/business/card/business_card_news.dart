@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -65,7 +66,31 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
   }
 
   Widget _pinnedHeader() {
-    return Container(height: 60, color: Colors.white);
+    return Obx(() {
+      final tempArray = <Widget>[];
+      for (var i in _cardDetailController.newsTypeList) {
+        tempArray.add(DSButton(
+          text: i.typeName,
+        ));
+      }
+
+      return DSLoader(
+        request: () async {
+          await _cardDetailController.getNewsTypeList();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) => Container(
+          height: 60,
+          color: context.color_f8f8f8,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: tempArray,
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

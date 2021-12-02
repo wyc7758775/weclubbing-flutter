@@ -20,6 +20,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dar
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -350,18 +351,20 @@ class BusinessCardController extends GetxController with BusinessCardService {
   void navRoutes<T>(
     BusinessCardRouteKeys key,
   ) {
-    Map<BusinessCardRouteKeys, Function> routes = {
-      BusinessCardRouteKeys.merchantIndex: navMerchant,
-      BusinessCardRouteKeys.navigate: navMap,
-      BusinessCardRouteKeys.dailyPoster: navDailyPoster,
-      BusinessCardRouteKeys.teamIm: navTeamIm,
-      BusinessCardRouteKeys.liveRoom: navLiveRoom,
-      BusinessCardRouteKeys.myTeam: navMyTeam,
-      BusinessCardRouteKeys.takeClerk: navTakeClerk,
-      BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
-      BusinessCardRouteKeys.goods: navGoodsDetail,
-    };
-    routes[key]!();
+    ThrottleHelper.throttle('clerk_nav', () {
+      Map<BusinessCardRouteKeys, Function> routes = {
+        BusinessCardRouteKeys.merchantIndex: navMerchant,
+        BusinessCardRouteKeys.navigate: navMap,
+        BusinessCardRouteKeys.dailyPoster: navDailyPoster,
+        BusinessCardRouteKeys.teamIm: navTeamIm,
+        BusinessCardRouteKeys.liveRoom: navLiveRoom,
+        BusinessCardRouteKeys.myTeam: navMyTeam,
+        BusinessCardRouteKeys.takeClerk: navTakeClerk,
+        BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
+        BusinessCardRouteKeys.goods: navGoodsDetail,
+      };
+      routes[key]!();
+    });
   }
 
   /// 跳转企业主页

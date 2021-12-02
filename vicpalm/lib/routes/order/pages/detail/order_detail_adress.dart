@@ -62,7 +62,7 @@ class OrderDetailAddress extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: context.wbSize.s12),
             decoration: BoxDecoration(
               border: Border(
-                bottom: BorderSide(color: context.color_f1f2f5),
+                bottom: BorderSide(width: 0.5, color: context.color_f1f2f5),
               ),
             ),
             child: Row(
@@ -104,7 +104,9 @@ class OrderDetailAddress extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 45,
+            height: context.wbSize.s12,
+          ),
+          SizedBox(
             child: Center(
               child: DSTouchable(
                 onPress: () {
@@ -157,8 +159,8 @@ class OrderDetailAddress extends StatelessWidget {
             color: Get.context!.color_primary,
             size: Get.context!.wbSize.iconSize20,
           ),
-          const SizedBox(
-            width: 10,
+          SizedBox(
+            width: Get.context!.wbSize.s10,
           ),
           Expanded(
             child: Column(
