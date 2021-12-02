@@ -80,6 +80,7 @@ class OrderProductItem extends StatelessWidget {
                   Column(
                     children: [
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
@@ -92,12 +93,13 @@ class OrderProductItem extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           )),
                           SizedBox(
-                            width: DSCommonStyles.spacingSm,
+                            width: context.wbSize.s12,
                           ),
                           DSText(
                             data: "￥$price",
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
+                            style: context.t12.fw500
+                                .color_27292b(context)
+                                .copyWith(height: 1.4),
                           ),
                         ],
                       ),
@@ -114,13 +116,11 @@ class OrderProductItem extends StatelessWidget {
                                 style: Get.context!.t12.color_858c96(context)),
                           ),
                           SizedBox(
-                            width: DSCommonStyles.spacingSm,
+                            width: context.wbSize.s12,
                           ),
                           DSText(
-                            data: "X$num",
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black9),
-                          ),
+                              data: "X$num",
+                              style: context.t11.fw500.color_abb1b8(context)),
                         ],
                       ),
                     ],

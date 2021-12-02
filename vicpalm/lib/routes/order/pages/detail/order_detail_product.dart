@@ -122,7 +122,6 @@ class OrderDetailProduct extends StatelessWidget {
               arguments: OrderAfterActiveProps(
                   orderInfo: orderDetailEntity, index: index));
         },
-        type: DSButtonType.primary,
         size: DSButtonSize.small,
         text: '发起售后',
       );
@@ -131,7 +130,6 @@ class OrderDetailProduct extends StatelessWidget {
         onPress: () {
           _orderDetailAfter.cancelAfter();
         },
-        type: DSButtonType.primary,
         size: DSButtonSize.small,
         text: '取消申请',
       );
