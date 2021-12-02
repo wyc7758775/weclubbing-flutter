@@ -59,9 +59,11 @@ class OrderDetailAddress extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
+            padding: EdgeInsets.symmetric(vertical: context.wbSize.s12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+              border: Border(
+                bottom: BorderSide(color: context.color_f1f2f5),
+              ),
             ),
             child: Row(
               children: [

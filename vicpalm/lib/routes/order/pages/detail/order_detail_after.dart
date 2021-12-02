@@ -5,12 +5,14 @@ import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_after_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 售后模块
 class OrderDetailAfter extends StatelessWidget {
@@ -39,12 +41,8 @@ class OrderDetailAfter extends StatelessWidget {
       return const SizedBox();
     }
 
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      decoration: const BoxDecoration(
-        borderRadius: BorderRadius.all(Radius.circular(12)),
-        color: Colors.white,
-      ),
+    return ModuleBox(
+      isShowPadding: false,
       child: Column(
         children: [
           titleView(),
@@ -58,8 +56,10 @@ class OrderDetailAfter extends StatelessWidget {
 
   /// 售后标题
   Widget titleView() {
+    final BuildContext context = Get.context!;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: EdgeInsets.symmetric(
+          horizontal: context.wbSize.s12, vertical: context.wbSize.s12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -68,23 +68,23 @@ class OrderDetailAfter extends StatelessWidget {
               Obx(() => _orderDetailAfter.title == '退货退款'
                   ? DSImage.asset(
                       'assets/images/order/backGood.png',
-                      height: 20,
+                      height: context.wbSize.iconSize20,
                       fit: BoxFit.cover,
                     )
                   : DSImage.asset(
                       'assets/images/order/backMoney.png',
-                      height: 20,
+                      height: context.wbSize.iconSize20,
                       fit: BoxFit.cover,
                     )),
-              const SizedBox(width: 8),
+              SizedBox(width: context.wbSize.s8),
               Obx(() => Text(
                     _orderDetailAfter.title,
-                    style: const TextStyle(
-                        fontSize: 14, fontWeight: FontWeight.bold),
+                    style: context.t16.fw500.color_27292b(context),
                   )),
             ],
           ),
-          Obx(() => Text(_orderDetailAfter.afterStatusText))
+          Obx(() => Text(_orderDetailAfter.afterStatusText,
+              style: context.t14.fw500.color_primary(context)))
         ],
       ),
     );
@@ -92,28 +92,33 @@ class OrderDetailAfter extends StatelessWidget {
 
   /// 售后模块
   Widget afterInfoView() {
+    final BuildContext context = Get.context!;
+    final TextStyle titleFont = context.t14.fw500.color_27292b(context);
     return Obx(() => Column(
           children: [
             DSCell(
               title: '退款金额',
+              titleTextStyle: titleFont,
               valueWidget: valueText(
                   '¥${Util.getPriceInFen2yuan(_orderDetailAfter.finalPrice.toString())}'),
-              // value:
-              //     '¥${Util.getPriceInFen2yuan(_orderDetailAfter.finalPrice.toString())}',
             ),
             if (_orderDetailAfter.damagePrice != 0)
               DSCell(
                   title: '违约金',
+                  titleTextStyle: titleFont,
                   valueWidget: valueText(
                       '¥${Util.getPriceInFen2yuan(_orderDetailAfter.damagePrice.toString())}')),
             DSCell(
                 title: '申请时间',
+                titleTextStyle: titleFont,
                 valueWidget: valueText(_orderDetailAfter.createTime)),
             DSCell(
                 title: _orderDetailAfter.reasonTitle,
+                titleTextStyle: titleFont,
                 valueWidget: valueText(_orderDetailAfter.reason)),
             DSCell(
               title: '退款说明',
+              titleTextStyle: titleFont,
               labelWidget:
                   valueText(_orderDetailAfter.describe, TextAlign.left),
             ),
@@ -122,6 +127,8 @@ class OrderDetailAfter extends StatelessWidget {
   }
 
   Widget _buildImageList(BuildContext context) {
+    final BuildContext context = Get.context!;
+    final TextStyle titleFont = context.t14.fw500.color_27292b(context);
     List<Widget> imagesWidget = [];
     for (int i = 0; i < _orderDetailAfter.images.length; i++) {
       imagesWidget.add(
@@ -138,9 +145,12 @@ class OrderDetailAfter extends StatelessWidget {
             },
             child: DSImage.network(
               _orderDetailAfter.images[i],
-              width: 56,
-              height: 56,
+              width: 60,
+              height: 60,
               fit: BoxFit.fill,
+              shape: BoxShape.rectangle,
+              borderRadius:
+                  BorderRadius.all(Radius.circular(context.wbSize.s12)),
             )),
       );
     }
@@ -149,15 +159,17 @@ class OrderDetailAfter extends StatelessWidget {
     }
     return Column(
       children: [
-        const DSCell(
+        DSCell(
           title: '退款凭证',
+          titleTextStyle: titleFont,
         ),
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: EdgeInsets.fromLTRB(
+              context.wbSize.s12, 0, 16, context.wbSize.s12),
           width: MediaQuery.of(context).size.width,
           child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: context.wbSize.s8,
+            runSpacing: context.wbSize.s8,
             children: imagesWidget,
           ),
         )

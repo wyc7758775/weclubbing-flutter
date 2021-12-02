@@ -109,119 +109,6 @@ class OrderDetailProduct extends StatelessWidget {
       orderInstance: _orderController.orderInfoEntity,
       buttons: _buildProductButton,
     );
-    List<Widget> tempBaseInfo = [];
-    if (_orderController.orderInfoEntity.items!.isEmpty) {
-      return const SizedBox();
-    }
-    for (int i = 0; i < _orderController.orderInfoEntity.items!.length; i++) {
-      tempBaseInfo.add(
-          _buildOrderBaseInfo(_orderController.orderInfoEntity.items![i], i));
-    }
-    return Column(
-      children: tempBaseInfo,
-    );
-  }
-
-  /// 商品基本信息
-  Widget _buildOrderBaseInfo(OrderInfoItems orderItem, int index) {
-    final String fileJson = orderItem.eventFileUrls![0];
-    final Map<String, dynamic> file =
-        json.decode(fileJson) as Map<String, dynamic>;
-    final String eventImage = file['illustration'][0] as String;
-
-    final String price = Util.getPriceInFen2yuan(orderItem.price.toString());
-    final String skuName = orderItem.skuName ?? '';
-    return Container(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: DSTouchable(
-        onPress: () {
-          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
-            "code": orderItem.eventCode.toString(),
-            'image': eventImage
-          });
-        },
-        child: IntrinsicHeight(
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Image.network(
-                  eventImage,
-                  width: 90,
-                  height: 90,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Expanded(
-                  child: Container(
-                margin: const EdgeInsets.only(left: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                                child: DSText(
-                              data: orderItem.eventTitle,
-                              style: TextStyle(
-                                  fontSize: 13, color: DSColors.black3),
-                            )),
-                            const SizedBox(
-                              width: 40,
-                            ),
-                            DSText(
-                              data: "￥$price",
-                              style: TextStyle(
-                                  fontSize: 13, color: DSColors.black3),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: DSText(
-                                data: skuName,
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.black9),
-                              ),
-                            ),
-                            DSText(
-                              data: "X${orderItem.num}",
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.black9),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        TagTypeGoods(
-                          typeCode: orderDetailEntity.items?.first.typeCode,
-                          addressType: orderDetailEntity.addressType,
-                          goodsPay:
-                              orderDetailEntity.items?.first.eventTypeCode,
-                        ),
-                        _buildProductButton(orderItem, index),
-                      ],
-                    )
-                  ],
-                ),
-              ))
-            ],
-          ),
-        ),
-      ),
-    );
   }
 
   ///  商品按钮
@@ -236,6 +123,7 @@ class OrderDetailProduct extends StatelessWidget {
                   orderInfo: orderDetailEntity, index: index));
         },
         type: DSButtonType.primary,
+        size: DSButtonSize.small,
         text: '发起售后',
       );
     } else if (tempButton == OrderDetailProductButton.cancle) {
@@ -244,6 +132,7 @@ class OrderDetailProduct extends StatelessWidget {
           _orderDetailAfter.cancelAfter();
         },
         type: DSButtonType.primary,
+        size: DSButtonSize.small,
         text: '取消申请',
       );
     }
