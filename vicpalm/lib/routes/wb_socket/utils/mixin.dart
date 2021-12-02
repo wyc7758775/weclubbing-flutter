@@ -46,8 +46,8 @@ mixin WBSocketUtilMixin {
     int _len = 0;
     try {
       _reader.add(data);
-      _len = _reader.readUint16() - 4;
-      _reader.readInt32();
+      _len = _reader.readUint16(Endian.big) - 4;
+      _reader.readInt32(Endian.big);
       final _bytes = _reader.read(_len);
       if (_bytes.isNotEmpty) {
         final _jsonString = utf8.decode(_bytes);
