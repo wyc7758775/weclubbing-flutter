@@ -477,7 +477,7 @@ mixin PayService {
   /// * [model] 类型: [RenewRequest], 选填, 是否显示loading
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> renewPay({
+  Future<PayResponseData?> renewPay({
     // required String stepType,
     // required String merchantType,
     // required String type,
@@ -499,7 +499,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.renewPayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
