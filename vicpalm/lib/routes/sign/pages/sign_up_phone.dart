@@ -67,6 +67,9 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
               child: Padding(
                 padding: const EdgeInsets.only(top: 20),
                 child: TextField(
+                  inputFormatters: [
+                    DSTextInputMaskFormatter(mask: '[00000000000]'),
+                  ],
                   autocorrect: false,
                   enableSuggestions: false,
                   scrollPadding: EdgeInsets.zero,
@@ -105,6 +108,9 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 20),
                   child: TextField(
+                    inputFormatters: [
+                      DSTextInputMaskFormatter(mask: '[000099]'),
+                    ],
                     autocorrect: false,
                     enableSuggestions: false,
                     scrollPadding: EdgeInsets.zero,

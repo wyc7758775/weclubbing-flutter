@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_ent
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_income_and_business_page.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
 /// 开始直播数据层服务
@@ -158,35 +159,6 @@ mixin LiveStartPushService {
         error: error,
         stackTrace: stackTrace,
       );
-    }
-  }
-
-  /// 新增与编辑预播
-  /// 参数：
-  ///  *  [title] 类型: [String], 必填 标题
-  ///  *  [bgUrl]类型: [String], 必填  封面
-  ///  *  [beginTime] 类型: [String], 必填 预播时间
-  ///  *  [chatroomId] 类型: [String], 必填 房间ID
-  ///  *  [id] 类型: [String], 必填 文件ID
-  ///
-  Future<CompanyGoodsType?> getAddandEditorPrepare(
-      {required String merchantCode}) async {
-    var map = <String, dynamic>{
-      'title': '',
-      'bgUrl': '',
-      'beginTime': '',
-      'chatroomId': '',
-      'id': '',
-    };
-    try {
-      final _result = await ApiClient().getResult<CompanyGoodsType>(
-          path: LiveApiKeys.postAddPrecastInsert, query: map);
-
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
     }
   }
 }

@@ -12,6 +12,7 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
@@ -20,11 +21,15 @@ export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 class LivePushPrepareDetailsProps {
   /// 构造
   LivePushPrepareDetailsProps({
-    required this.prepareItem,
+    required this.pageType,
+    this.prepareItem,
   });
 
   /// 会话id
-  final LivePushPreparesList prepareItem;
+  final LivePushPreparesList? prepareItem;
+
+  /// 页面类型
+  final String pageType;
 }
 
 /// 直播-主播端-预播详情
@@ -51,21 +56,30 @@ class _LivePushPrepareDetailsPageState
   late String livePushPrepareImage = '';
 
   /// 预播详情时间
-  late String livePushPrepareTime = '';
+  late int livePushPrepareTime = 0;
+
+  late String pageType = '';
+
+  late String livePushPrepareStartTime =
+      DateTime(2017, 1, 1).format(format: "yyyy-MM-dd HH:mm:ss");
 
   @override
   void initState() {
     final _props = Get.arguments as LivePushPrepareDetailsProps;
-    livePushPrepareTitle = _props.prepareItem.title.toString();
-    livePushPrepareImage = _props.prepareItem.bgUrl.toString();
-    livePushPrepareTime = _props.prepareItem.beginTime.toString();
+    pageType = _props.pageType;
+    if (pageType == 'editor' && _props.prepareItem != null) {
+      livePushPrepareTitle = _props.prepareItem!.title.toString();
+      livePushPrepareImage = _props.prepareItem!.bgUrl.toString();
+      livePushPrepareTime = _props.prepareItem!.beginTime!;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final _props = Get.arguments as LivePushPrepareDetailsProps;
     return Scaffold(
-      appBar: const DSNavBar(
-        titleText: '预播详情',
+      appBar: DSNavBar(
+        titleText: pageType == 'add' ? '新增预播' : '编辑预播',
       ),
       body: _getContent(context),
     );
@@ -98,7 +112,12 @@ class _LivePushPrepareDetailsPageState
               type: DSButtonType.primary,
               size: DSButtonSize.large,
               mainAxisSize: MainAxisSize.max,
-              onPress: () {},
+              onPress: () {
+                _livePushController.getLoadAddandEditorPrepare(
+                    title: livePushPrepareTitle,
+                    bgUrl: livePushPrepareImage,
+                    beginTime: livePushPrepareTime);
+              },
             ),
           ),
         ],
@@ -195,7 +214,7 @@ class _LivePushPrepareDetailsPageState
             cellWidth: 100,
             max: 1,
             column: 1,
-            fileList: [livePushPrepareImage],
+            fileList: livePushPrepareImage != '' ? [livePushPrepareImage] : [],
             addBuilder: (BuildContext context, Size size, Function action) {
               return DSTouchable(
                 onPress: () {
@@ -286,7 +305,16 @@ class _LivePushPrepareDetailsPageState
           ),
           child: DSTouchable(
             onPress: () {
-              print('啦啦啦德玛西亚');
+              DSDatetimePicker.show(
+                  visibleItemCount: 6,
+                  type: DSDatetimePickerType.dateTime,
+                  onConfirm: (str) {
+                    // String dateString = DateFormat("yyyy-MM-dd").format(str).toString()+" 00:00:00";
+                    livePushPrepareStartTime =
+                        str.format(format: "yyyy-MM-dd HH:mm:ss").toString();
+                    print(DateTime.parse(livePushPrepareStartTime)
+                        .format(format: "yyyyMMdd"));
+                  });
             },
             child: Row(
               children: [
@@ -297,7 +325,7 @@ class _LivePushPrepareDetailsPageState
                         width: 12,
                       ),
                       Text(
-                        livePushPrepareTime,
+                        livePushPrepareStartTime,
                         style: TextStyle(
                           color: DSColors.black,
                         ),
