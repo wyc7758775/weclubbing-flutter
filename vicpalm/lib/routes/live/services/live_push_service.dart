@@ -279,4 +279,37 @@ mixin LivePushService {
       );
     }
   }
+
+  /// 新增与编辑预播
+  /// 参数：
+  ///  *  [title] 类型: [String], 必填 标题
+  ///  *  [bgUrl]类型: [String], 必填  封面
+  ///  *  [beginTime] 类型: [String], 必填 预播时间
+  ///  *  [chatroomId] 类型: [String], 新增必填，编辑不填 房间ID
+  ///  *  [id] 类型: [String], 新增不填，编辑必填 文件ID
+  ///
+  Future<Map<String, dynamic>?> getAddandEditorPrepare(
+      {required String title,
+      required String bgUrl,
+      required int beginTime,
+      String? chatroomId,
+      String? id}) async {
+    var map = <String, dynamic>{
+      'title': title,
+      'bgUrl': bgUrl,
+      'beginTime': beginTime,
+      'chatroomId': chatroomId,
+      'id': id,
+    };
+    try {
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postAddPrecastInsert, query: map);
+
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } on Exception catch (e) {
+      Logger().debug('getEventTypeList', error: e);
+    }
+  }
 }

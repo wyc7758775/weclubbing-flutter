@@ -1,17 +1,17 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
 import 'package:flutter/material.dart';
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 // json
 import 'dart:convert';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
@@ -41,19 +41,21 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return _getContent();
+    return _getContent(context);
   }
 
-  Widget _getContent() {
+  Widget _getContent(BuildContext context) {
     return Container(
       child: Column(
         children: [
           // getPushTab(),
           Expanded(
             child: DSList<LivePushProductsList>.list(
-              itemBuilder: _itemBuilder,
+              header: _headerBuilder(context),
+              // itemBuilder: _itemBuilder,
               requestNetworkData: (index) => _livePushController
                   .getRequestInrewardPage(index, widget.typeCode),
+              itemBuilder: (item, index) => _itemBuilder(context, item, index),
             ),
           ),
           // const IMChatSendWidget(),
@@ -62,13 +64,48 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
     );
   }
 
-  Widget _itemBuilder(LivePushProductsList item, int index) {
+  Widget? _headerBuilder(BuildContext context) {
+    return Obx(() {
+      final _item = _livePushController.pushProducts;
+      if (_item.id == null) {
+        return const SizedBox.shrink();
+      }
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            height: 36,
+            padding: EdgeInsets.only(left: context.wbSize.iconSize12),
+            alignment: Alignment.centerLeft,
+            child: Text('首页展示', style: context.t16),
+          ),
+          _itemBuilder(context, _item, 0, fromHeader: true),
+          Container(height: 4, color: context.color_grey5),
+          Container(
+            height: 36,
+            padding: EdgeInsets.only(left: context.wbSize.iconSize12),
+            alignment: Alignment.centerLeft,
+            child: Text('商品列表', style: context.t16),
+          ),
+        ],
+      );
+    });
+  }
+
+  Widget _itemBuilder(
+    BuildContext context,
+    LivePushProductsList item,
+    int index, {
+    bool fromHeader = false,
+  }) {
     return Container(
       child: Column(
         children: <Widget>[
           DSCell(
             leftIconWidget: _imageLeft(item),
-            titleWidget: _titleContent(item),
+            titleWidget: _titleContent(item, fromHeader),
             onPress: () => _handlePress(item, index),
           ),
         ],
@@ -109,7 +146,7 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
     return _image;
   }
 
-  Widget _titleContent(LivePushProductsList item) {
+  Widget _titleContent(LivePushProductsList item, bool fromHeader) {
     return Padding(
       padding: const EdgeInsets.only(left: CustomTheme.space8),
       child: Column(
@@ -143,31 +180,40 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
                   ),
                 ],
               )),
-              DSTouchable(
-                onPress: () {},
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    DSImage.asset(
-                      'assets/images/live/live_goodslist_send.png',
-                      width: 24,
-                      height: 24,
-                    ),
-                    const SizedBox(height: 4),
-                  ],
+              if (!fromHeader)
+                DSTouchable(
+                  onPress: () {},
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      DSImage.asset(
+                        'assets/images/live/live_goodslist_send.png',
+                        width: 24,
+                        height: 24,
+                      ),
+                      const SizedBox(height: 4),
+                    ],
+                  ),
                 ),
-              ),
               const SizedBox(width: 16),
               DSTouchable(
-                onPress: () {},
+                onPress: () {
+                  _pushToGroup(item);
+                },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    DSImage.asset(
-                      'assets/images/live/live_goodslist_push.png',
-                      width: 24,
-                      height: 24,
-                    ),
+                    fromHeader
+                        ? DSImage.asset(
+                            'assets/images/live/live_socket_push_close.png',
+                            width: 24,
+                            height: 24,
+                          )
+                        : DSImage.asset(
+                            'assets/images/live/live_goodslist_push.png',
+                            width: 24,
+                            height: 24,
+                          ),
                     const SizedBox(height: 4),
                   ],
                 ),
@@ -200,5 +246,36 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
     //     type: EMConversationType.GroupChat,
     //   ),
     // );
+  }
+
+  /// [WBSocketController] 推送
+  Future<void> _pushToGroup(LivePushProductsList item) async {
+    DSOverlayFutureFunc? _cancelToast;
+    bool _success = false;
+    try {
+      final _groupId = Get.find<LiveStartPushController>().chatroomData.id;
+      if (_groupId == null || _groupId.isEmpty) {
+        return;
+      }
+      _cancelToast = DSToast.show(type: DSToastType.loading);
+      final _text = json.encode(item.toJson());
+      _success = await Get.find<WBSocketController>().pushToGroup(
+        WBSocketPushToGroupModel.needResponse(
+          groupId: _groupId,
+          text: _text,
+        ),
+      );
+    } catch (error, stackTrace) {
+      Logger().error(
+        'live push file error',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    if (_success) {
+      _livePushController.pushProducts = item;
+    }
+    await _cancelToast?.call();
+    DSToast.show(text: '推送${_success ? '成功' : '失败'}');
   }
 }

@@ -238,6 +238,13 @@ class LivePushController extends GetxController
   /// 设置当前资料库推送文件
   set pushFile(LivePushGetFileListItem value) => _pushFile(value);
 
+  /// 当前商品推送文件
+  LivePushProductsList get pushProducts => _pushProducts.value;
+  final _pushProducts = LivePushProductsList().obs;
+
+  /// 设置当前商品推送文件
+  set pushProducts(LivePushProductsList value) => _pushProducts(value);
+
   /// 当前清晰度
   int get quality => _quality.value;
   final _quality =
@@ -602,5 +609,25 @@ class LivePushController extends GetxController
     await _cancelToast();
     DSToast.show(text: _result?.message ?? '停止录制失败');
     return false;
+  }
+
+  /// 新增与编辑预播
+  Future<void> getLoadAddandEditorPrepare(
+      {required String title,
+      required String bgUrl,
+      required int beginTime,
+      String? chatroomId,
+      String? id}) async {
+    try {
+      final _result = await getAddandEditorPrepare(
+          title: title,
+          bgUrl: bgUrl,
+          beginTime: beginTime,
+          chatroomId: chatroomId,
+          id: id);
+      print(_result);
+    } on Exception catch (e) {
+      Logger().debug('getEventTypeList', error: e);
+    }
   }
 }
