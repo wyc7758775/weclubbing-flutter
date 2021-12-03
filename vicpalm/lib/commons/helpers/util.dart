@@ -1,9 +1,15 @@
 import 'dart:math';
 
+import 'dart:typed_data';
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:crypton/crypton.dart';
+import 'package:flutter/material.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 时间单位类型
 enum DateUnitType {
@@ -231,6 +237,23 @@ class Util {
     frame ??= 1;
     final int videoImageFrame = frame * 1000;
     return '$uri?x-oss-process=video/snapshot,t_$videoImageFrame,f_jpg,ar_auto';
+  }
+
+  /// 保存图片
+  static Future<void> save({required String url}) async {
+    final Image image = Image.network(url);
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(ImageStreamListener(
+      (ImageInfo info, bool _) async {
+        ByteData? byteData =
+            await info.image.toByteData(format: ImageByteFormat.png);
+        if (byteData != null) {
+          await ImageGallerySaver.saveImage(byteData.buffer.asUint8List());
+          DSToast.show(text: "保存成功");
+        }
+      },
+    ));
   }
 
   /// create by 韦斌 on 2021/12/2 19:13

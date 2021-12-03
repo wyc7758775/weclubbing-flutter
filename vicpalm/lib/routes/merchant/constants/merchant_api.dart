@@ -51,6 +51,10 @@ class MerchantApi {
   /// 智控地图数据
   static const String merchantMapData = "/remote/biz/user/merchant/branch/page";
 
+  /// 获取企业行业图标数据
+  static const String merchantChartData =
+      "/remote/biz/user/merchant/branch/data/show";
+
   /// 检查该用户是否可在该商家首页签到
   static const String signInCheckStatus =
       '/cloud/vip/system/vip/system/signInCheckStatus';
@@ -71,4 +75,17 @@ class MerchantApi {
 
   /// 获取企业货源列表
   static const String merchantSourceList = "/order/product/page";
+
+  /// 获取企业海报模板列表
+  static const String merchantPostTemplate =
+      "/remote/poster/template/list/group";
+
+  /// 根据模板获取企业海报
+  static const String merchantPostByTemplate = "/remote/poster/template/data";
+
+  /// 获取企业分享商品列表
+  static const String merchantGoods = "/order/fastevent/homePage";
+
+  /// 获取名片商城分享商品列表
+  static const String cardShopGoods = "/order/fastevent/inrewardPage";
 }

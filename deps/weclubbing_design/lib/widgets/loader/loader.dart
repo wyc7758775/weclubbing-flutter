@@ -46,14 +46,8 @@ final _connectivity = Connectivity();
 /// 数据加载组件
 class DSLoader extends StatefulWidget {
   /// 上下文
-  static _InheritedDSLoader of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<_InheritedDSLoader>();
-    if (scope == null) {
-      throw 'None DSLoader';
-    }
-    return scope;
-  }
+  static _InheritedDSLoader? of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_InheritedDSLoader>();
 
   /// 数据加载组件
   ///

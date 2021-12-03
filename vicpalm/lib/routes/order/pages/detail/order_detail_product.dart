@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_detail_aft
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/pages/order_action_after.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/widges/price_row.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/product_item.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 商品详情
 class OrderDetailProduct extends StatelessWidget {
@@ -53,6 +55,9 @@ class OrderDetailProduct extends StatelessWidget {
         children: [
           _buildMerchantInfo(),
           _buildBacthBaseInfo(),
+          SizedBox(
+            height: Get.context!.wbSize.s24,
+          ),
           _buildOderPriceInfo()
         ],
       ),
@@ -100,118 +105,9 @@ class OrderDetailProduct extends StatelessWidget {
   }
 
   Widget _buildBacthBaseInfo() {
-    List<Widget> tempBaseInfo = [];
-    if (_orderController.orderInfoEntity.items!.isEmpty) {
-      return const SizedBox();
-    }
-    for (int i = 0; i < _orderController.orderInfoEntity.items!.length; i++) {
-      tempBaseInfo.add(
-          _buildOrderBaseInfo(_orderController.orderInfoEntity.items![i], i));
-    }
-    return Column(
-      children: tempBaseInfo,
-    );
-  }
-
-  /// 商品基本信息
-  Widget _buildOrderBaseInfo(OrderInfoItems orderItem, int index) {
-    final String fileJson = orderItem.eventFileUrls![0];
-    final Map<String, dynamic> file =
-        json.decode(fileJson) as Map<String, dynamic>;
-    final String eventImage = file['illustration'][0] as String;
-
-    final String price = Util.getPriceInFen2yuan(orderItem.price.toString());
-    final String skuName = orderItem.skuName ?? '';
-    return Container(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: DSTouchable(
-        onPress: () {
-          Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage, parameters: {
-            "code": orderItem.eventCode.toString(),
-            'image': eventImage
-          });
-        },
-        child: IntrinsicHeight(
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(8)),
-                child: Image.network(
-                  eventImage,
-                  width: 100,
-                  height: 100,
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Expanded(
-                  child: Container(
-                margin: const EdgeInsets.only(left: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                                child: DSText(
-                              data: orderItem.eventTitle,
-                              style: TextStyle(
-                                  fontSize: 13, color: DSColors.black3),
-                            )),
-                            const SizedBox(
-                              width: 40,
-                            ),
-                            DSText(
-                              data: "￥$price",
-                              style: TextStyle(
-                                  fontSize: 13, color: DSColors.black3),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: DSText(
-                                data: skuName,
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.black9),
-                              ),
-                            ),
-                            DSText(
-                              data: "X${orderItem.num}",
-                              style: TextStyle(
-                                  fontSize: 12, color: DSColors.black9),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        TagTypeGoods(
-                          typeCode: orderDetailEntity.items?.first.typeCode,
-                          addressType: orderDetailEntity.addressType,
-                          goodsPay:
-                              orderDetailEntity.items?.first.eventTypeCode,
-                        ),
-                        _buildProductButton(orderItem, index),
-                      ],
-                    )
-                  ],
-                ),
-              ))
-            ],
-          ),
-        ),
-      ),
+    return OrderProductItem(
+      orderInstance: _orderController.orderInfoEntity,
+      buttons: _buildProductButton,
     );
   }
 
@@ -226,7 +122,7 @@ class OrderDetailProduct extends StatelessWidget {
               arguments: OrderAfterActiveProps(
                   orderInfo: orderDetailEntity, index: index));
         },
-        type: DSButtonType.primary,
+        size: DSButtonSize.small,
         text: '发起售后',
       );
     } else if (tempButton == OrderDetailProductButton.cancle) {
@@ -234,7 +130,7 @@ class OrderDetailProduct extends StatelessWidget {
         onPress: () {
           _orderDetailAfter.cancelAfter();
         },
-        type: DSButtonType.primary,
+        size: DSButtonSize.small,
         text: '取消申请',
       );
     }
@@ -252,6 +148,7 @@ class OrderDetailProduct extends StatelessWidget {
     final String discountsCoupons = _orderController.getDiscountsCoupons();
     final String vipCoupons = _orderController.getVipCoupons();
     final String balance = _orderController.getBalance();
+    final double spacing = Get.context!.wbSize.s12;
     return Column(
       children: [
         Container(
@@ -269,19 +166,19 @@ class OrderDetailProduct extends StatelessWidget {
                 isShowLine: false,
               ),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
-              PriceRow(name: '商品运费', value: carriage, isShowUnit: true),
+              PriceRow(name: '运费', value: carriage, isShowUnit: true),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '分享优惠', value: discountsCoupons),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '使用券', value: vipCoupons),
               SizedBox(
-                height: DSCommonStyles.spacingXs,
+                height: spacing,
               ),
               PriceRow(name: '预充值抵扣', value: balance),
             ],
@@ -295,27 +192,47 @@ class OrderDetailProduct extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "实付金额",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  Text(
+                    '实付金额',
+                    style: Get.context!.t14.fw500.color_27292b(Get.context!),
                   ),
-                  DSText(
-                    data: "￥$payTotalPrice",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
-                  ),
+                  Row(
+                    children: [
+                      Text(
+                        '￥',
+                        style:
+                            Get.context!.t12.fw500.color_27292b(Get.context!),
+                      ),
+                      Text(
+                        payTotalPrice,
+                        style:
+                            Get.context!.t16.fw500.color_27292b(Get.context!),
+                      ),
+                    ],
+                  )
                 ],
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "订单总额",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
+                  Text(
+                    '订单总额',
+                    style: Get.context!.t14.fw500.color_27292b(Get.context!),
                   ),
-                  DSText(
-                    data: "￥$orderTotalPrice",
-                    style: TextStyle(fontSize: 14, color: DSColors.black3),
-                  ),
+                  Row(
+                    children: [
+                      Text(
+                        '￥',
+                        style:
+                            Get.context!.t12.fw500.color_27292b(Get.context!),
+                      ),
+                      Text(
+                        orderTotalPrice,
+                        style:
+                            Get.context!.t16.fw500.color_27292b(Get.context!),
+                      ),
+                    ],
+                  )
                 ],
               ),
             ],

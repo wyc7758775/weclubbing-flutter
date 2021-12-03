@@ -32,6 +32,8 @@ class _SearchState extends State<Search> {
   @override
   void initState() {
     super.initState();
+    // _homeSearchController.clearHistory();
+    _homeSearchController.getHistory();
     _homeSearchController.getHistoryLists();
   }
 

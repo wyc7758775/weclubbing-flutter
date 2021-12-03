@@ -18,8 +18,10 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -93,6 +95,17 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _currentProduct(value);
   }
 
+  /// 旗下精英数
+  final _countByParent = 0.obs;
+
+  ///
+  int get countByParent => _countByParent.value;
+
+  ///
+  set countByParent(int value) {
+    _countByParent(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -111,6 +124,7 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _cardPhone(tempPhone);
     _cardWx(tempWx);
     _getLogo();
+    getCountByParentUserIdAndCode();
   }
 
   /// 是否有查看联系方式的权限
@@ -136,7 +150,7 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _logo(tempLogo);
   }
 
-  ///
+  /// 获取旗下精英和企业同事
   String teamText() {
     String teamText = BusinessFunctions.colleagues;
     int? merchantTypeStatus = _userController.userInfo.merchantTypeStatus;
@@ -168,71 +182,21 @@ class BusinessCardController extends GetxController with BusinessCardService {
         SettleTypeKeys.official;
   }
 
-  /// 获取功能按钮的权限
-  List<Map<String, dynamic>> getFunctions() {
-    List<Map<String, dynamic>> tempWidgets = [
-      <String, dynamic>{
-        'text': BusinessFunctions.clerkEdit,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow':
-            (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
-                _cardDetailController.isMind
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.poster,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true,
-        'router': BusinessCardRouteKeys.dailyPoster
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.share,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.market,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.takeClerk,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': _cardDetailController.isMind,
-        'router': BusinessCardRouteKeys.takeClerk
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.linkPhone,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': true
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.exchange,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': !_cardDetailController.isMind
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.teamIm,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.teamIm
-      },
-      <String, dynamic>{
-        'text': BusinessFunctions.myTeam,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.myTeam
-      },
-      <String, dynamic>{
-        'text': teamText(),
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
-        'isShow': hasTeamAuth(),
-        'router': BusinessCardRouteKeys.colleagueAddressList
-      },
+  /// 是否显示旗下精英
+  bool isShowCopartner() {
+    bool isShow = false;
+
+    List<String> auths = [
+      SettleTypeKeys.personal365,
+      SettleTypeKeys.personal365store,
+      SettleTypeKeys.mainStore,
+      SettleTypeKeys.branchStore
     ];
-    return tempWidgets;
+    isShow = auths.contains(_cardDetailController.cardDetails.merchantType);
+    return isShow;
   }
 
-  ///
+  /// 是否有我的团队的权限
   bool hasTeamAuth() {
     bool auth = _cardDetailController.isMind &&
         !is365() &&
@@ -242,8 +206,80 @@ class BusinessCardController extends GetxController with BusinessCardService {
     return auth;
   }
 
+  /// 获取功能按钮的权限
+  /// router 代表该按钮的功能是跳转路由
+  List<Map<String, dynamic>> getFunctions() {
+    List<Map<String, dynamic>> tempWidgets = [
+      <String, dynamic>{
+        'text': BusinessFunctions.jumpMiniProgram,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.clerkEdit,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow':
+            (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
+                _cardDetailController.isMind,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.poster,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+        'router': BusinessCardRouteKeys.dailyPoster,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.share,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.market,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.takeClerk,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': _cardDetailController.isMind,
+        'router': BusinessCardRouteKeys.takeClerk,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.linkPhone,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': true,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.exchange,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': !_cardDetailController.isMind,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.teamIm,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.teamIm,
+      },
+      <String, dynamic>{
+        'text': BusinessFunctions.myTeam,
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.myTeam,
+      },
+      <String, dynamic>{
+        'text': teamText(),
+        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'isShow': hasTeamAuth(),
+        'router': BusinessCardRouteKeys.colleagueAddressList,
+      },
+    ];
+    return tempWidgets;
+  }
+
   /// 功能按钮的主要操作
   void handleFunction(String type) {
+    // ignore: avoid_print
+    print(type);
     if (type == BusinessFunctions.share) {
       share();
     }
@@ -255,6 +291,29 @@ class BusinessCardController extends GetxController with BusinessCardService {
       DSToast.show(text: '该企业设置了不可分享');
       return;
     }
+  }
+
+  ///
+  ScrollController newsTypeScrollController = ScrollController();
+
+  /// 点击动态item
+  void handleNewsType(String? type, String typeName, int index) async {
+    var _toastCancelFunc =
+        DSToast.show(type: DSToastType.loading, text: 'loading'.tr);
+    _cardDetailController.curNewsType = type ?? '';
+    _cardDetailController.newsList.clear();
+    await newDSListController.silentRefresh();
+    _toastCancelFunc();
+
+    double offset = 68 * (index.toDouble() + 1);
+    if (type == '') {
+      offset = 0;
+    }
+    newsTypeScrollController.animateTo(
+      offset,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.decelerate,
+    );
   }
 
   /// 置顶
@@ -275,7 +334,7 @@ class BusinessCardController extends GetxController with BusinessCardService {
     }
   }
 
-  /// 隐藏
+  /// 隐藏动态
   void handleNoShowNewsInClerk(String? id) async {
     assert(id != null || id != '');
     try {
@@ -293,23 +352,43 @@ class BusinessCardController extends GetxController with BusinessCardService {
     }
   }
 
+  /// 获取旗下精英人数
+  void getCountByParentUserIdAndCode() async {
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    try {
+      final _result = await countByParentUserIdAndCode(
+          merchantCode: cardDetail.merchantCode ?? '',
+          userId: cardDetail.userId ?? '');
+      if (_result != null) {
+        _countByParent(_result);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'checkFollow',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
   /// 路由跳转
   void navRoutes<T>(
     BusinessCardRouteKeys key,
   ) {
-    Map<BusinessCardRouteKeys, Function> routes = {
-      BusinessCardRouteKeys.merchantIndex: navMerchant,
-      BusinessCardRouteKeys.navigate: navMap,
-      BusinessCardRouteKeys.dailyPoster: navDailyPoster,
-      BusinessCardRouteKeys.teamIm: navTeamIm,
-      BusinessCardRouteKeys.liveRoom: navLiveRoom,
-      BusinessCardRouteKeys.myTeam: navMyTeam,
-      BusinessCardRouteKeys.takeClerk: navTakeClerk,
-      BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
-      BusinessCardRouteKeys.goods: navGoodsDetail,
-      BusinessCardRouteKeys.news: navNewsDetail
-    };
-    routes[key]!();
+    ThrottleHelper.throttle('clerk_nav', () {
+      Map<BusinessCardRouteKeys, Function> routes = {
+        BusinessCardRouteKeys.merchantIndex: navMerchant,
+        BusinessCardRouteKeys.navigate: navMap,
+        BusinessCardRouteKeys.dailyPoster: navDailyPoster,
+        BusinessCardRouteKeys.teamIm: navTeamIm,
+        BusinessCardRouteKeys.liveRoom: navLiveRoom,
+        BusinessCardRouteKeys.myTeam: navMyTeam,
+        BusinessCardRouteKeys.takeClerk: navTakeClerk,
+        BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
+        BusinessCardRouteKeys.goods: navGoodsDetail,
+      };
+      routes[key]!();
+    });
   }
 
   /// 跳转企业主页
@@ -383,7 +462,4 @@ class BusinessCardController extends GetxController with BusinessCardService {
     Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
         parameters: {"code": _currentProduct.value.code ?? '', 'image': image});
   }
-
-  ///
-  void navNewsDetail() {}
 }

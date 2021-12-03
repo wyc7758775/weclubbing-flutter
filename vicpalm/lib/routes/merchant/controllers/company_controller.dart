@@ -1,14 +1,19 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_partner_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 
@@ -192,6 +197,21 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取地图周边信息
+  Future<List<AmapPoisPois>> getEstateMapAround({
+    required double lat,
+    required double lng,
+    required String key,
+    String? city,
+    String? type,
+    int? limit,
+    int? page,
+    int? radius,
+    String? region,
+  }) async {
+    return await getEstateMapAroundService(
+        lat: lat, lng: lng, key: key, limit: limit, page: page, type: type);
+  }
+
   Future<List<AmapPoisPois>> getProjectMapAround({
     double? lat,
     double? lng,
@@ -306,5 +326,51 @@ class CompanyController extends GetxController with CompanyService {
       {required String merchantCode, int? page, int? limit}) async {
     return getMerchantMapDataService(
         merchantCode: merchantCode, page: page, limit: limit);
+  }
+
+  /// 获取企业经营范围图表数据
+  Future<MerchantChartEntity> getMerchantChartData(
+      {required String merchantCode}) async {
+    return getMerchantChartDataService(merchantCode: merchantCode);
+  }
+
+  /// 企业海报模板
+  Future<List<MerchantPosterTemplateEntity>> getMerchantPostTemplate() async {
+    return await getMerchantPostTemplateService();
+  }
+
+  /// 企业海报
+  Future<MerchantPosterEntity> getMerchantPoster({
+    required String templateCode,
+    String? merchantCode,
+    List<String>? eventCodes,
+    String? clerkId,
+    String? showName,
+    String? showPhone,
+    String? onlyGoods,
+  }) async {
+    return getMerchantPosterService(
+      templateCode: templateCode,
+      merchantCode: merchantCode,
+      eventCodes: eventCodes,
+      clerkId: clerkId,
+      showName: showName,
+      showPhone: showPhone,
+      onlyGoods: onlyGoods,
+    );
+  }
+
+  /// 获取企业海报商品列表
+  Future<GetProductListResponseData> getMerchantShareGoods(
+      {required String storeCode, int? index, int? limit}) async {
+    return await getMerchantShareGoodsService(
+        storeCode: storeCode, index: index, limit: limit);
+  }
+
+  /// 获取名片商城海报商品列表
+  Future<GetCardMallGoodsListResponseData> getCardShopShareGoods(
+      {required String storeCode, int? index, int? limit}) async {
+    return await getCardShopShareGoodsService(
+        storeCode: storeCode, index: index, limit: limit);
   }
 }

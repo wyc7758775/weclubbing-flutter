@@ -14,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.da
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
+import 'package:dio_http_cache/dio_http_cache.dart';
 
 /// C端数据层服务
 mixin CService {
@@ -332,7 +333,14 @@ mixin CService {
         //ios相关代码
       }
       final _result = await ApiClient().getResult<InreWardResponse>(
-          path: LiveApiKeys.eventList, query: queryParameters);
+        path: LiveApiKeys.eventList,
+        query: queryParameters,
+        options: buildCacheOptions(
+          const Duration(minutes: 5),
+          primaryKey: 'internalRewardEventPage',
+          subKey: queryParameters.toString(),
+        ),
+      );
       return _result.data != null ? _result.data! : InreWardResponse();
     } on Exception catch (e) {
       Logger().debug(

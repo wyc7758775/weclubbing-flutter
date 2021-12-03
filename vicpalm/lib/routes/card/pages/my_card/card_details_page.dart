@@ -102,8 +102,10 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       _allCardData(result);
 
       _otherCardDetailsController.cardDetails = result;
-      _otherCardDetailsController.initDate();
-      _otherCardDetailsController.initService();
+      if (result.styleType == 'business') {
+        _otherCardDetailsController.initDate();
+        _otherCardDetailsController.initService();
+      }
     }
 
     // _otherCardDetailsController.getCardInfo(id: id).then(

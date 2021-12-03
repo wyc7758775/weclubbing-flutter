@@ -10,6 +10,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 代销 还是 代理的区别
 class OrderAgent extends StatelessWidget {
@@ -62,7 +63,7 @@ class OrderAgent extends StatelessWidget {
       return const SizedBox();
     }
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 0),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: const BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(12)),
         color: Colors.white,
@@ -71,13 +72,14 @@ class OrderAgent extends StatelessWidget {
         children: [
           Container(
             color: boxColor,
+            padding: EdgeInsets.symmetric(horizontal: context.wbSize.s4),
             child: Text(
               name,
-              style: TextStyle(color: textColor),
+              style: TextStyle(color: textColor, fontSize: 13),
             ),
           ),
           SizedBox(
-            width: DSCommonStyles.spacingXs,
+            width: context.wbSize.s8,
           ),
           DSTouchable(
               onPress: () => {
@@ -86,7 +88,7 @@ class OrderAgent extends StatelessWidget {
                   },
               child: Text(
                 value,
-                style: const TextStyle(color: Colors.black),
+                style: context.t13.color_27292b(context),
               ))
         ],
       ),

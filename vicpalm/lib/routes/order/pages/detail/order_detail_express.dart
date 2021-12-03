@@ -2,12 +2,14 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/controllers/order_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 物流控件
 class OrderDetailExpress extends StatelessWidget {
@@ -28,12 +30,12 @@ class OrderDetailExpress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!isShowExpress()) {
-      return const SizedBox();
-    }
-    if (_orderController.orerLogisticsEntity.xList.isEmpty) {
-      return const SizedBox();
-    }
+    // if (!isShowExpress()) {
+    //   return const SizedBox();
+    // }
+    // if (_orderController.orerLogisticsEntity.xList.isEmpty) {
+    //   return const SizedBox();
+    // }
 
     String detail = '暂无物流信息';
     bool isNavLogistics = false;
@@ -41,33 +43,27 @@ class OrderDetailExpress extends StatelessWidget {
       detail = _orderController.orerLogisticsEntity.xList[0].description ?? '';
       isNavLogistics = true;
     }
-    return Container(
-        height: 55,
-        margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(12)),
-          color: DSColors.white,
-        ),
-        child: DSTouchable(
-          onPress: () {
-            if (isNavLogistics) {
-              Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
-            }
-          },
+    return ModuleBox(
+      child: DSTouchable(
+        onPress: () {
+          if (isNavLogistics) {
+            Get.toNamed<dynamic>(OrderPageKeys.orderLogistics);
+          }
+        },
+        child: SizedBox(
           child: Row(
             children: [
               Icon(
                 Icons.local_shipping_outlined,
-                color: DSColors.primaryColor,
-                size: 20,
+                size: context.wbSize.iconSize20,
+                color: context.color_primary,
               ),
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: DSText(
                     data: detail,
-                    style: TextStyle(color: DSColors.black, fontSize: 14),
+                    style: context.t13.fw500.color_27292b(context),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -75,11 +71,13 @@ class OrderDetailExpress extends StatelessWidget {
               ),
               Icon(
                 Icons.keyboard_arrow_right,
-                size: 20,
-                color: DSColors.color_E5,
+                size: context.wbSize.iconSize20,
+                color: context.color_black_50,
               ),
             ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }

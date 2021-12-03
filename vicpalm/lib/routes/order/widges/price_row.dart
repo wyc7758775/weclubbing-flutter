@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 商品下面信息中的容器控件
 class PriceRow extends StatelessWidget {
@@ -40,13 +41,13 @@ class PriceRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        DSText(
-          data: name,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
+        Text(
+          name,
+          style: context.t13.fw500.color_858c96(context),
         ),
-        DSText(
-          data: data,
-          style: TextStyle(fontSize: 12, color: DSColors.black9),
+        Text(
+          data,
+          style: context.t13.fw500.color_858c96(context),
         ),
       ],
     );

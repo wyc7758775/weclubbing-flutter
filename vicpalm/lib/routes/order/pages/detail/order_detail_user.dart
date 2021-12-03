@@ -2,12 +2,16 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
 class OrderDetailUserInfo extends StatelessWidget {
@@ -48,30 +52,26 @@ class OrderDetailUserInfo extends StatelessWidget {
     if (!isShowUserInfo) {
       return const SizedBox();
     }
-    return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(12)),
-        color: DSColors.white,
-      ),
+    return ModuleBox(
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              children: [
-                DSText(
-                  data: "订单用户",
-                  style: TextStyle(color: DSColors.black, fontSize: 14),
-                ),
-              ],
-            ),
+          Row(
+            children: [
+              DSText(
+                data: "订单用户",
+                style: Get.context!.t14.color_27292b(context).fw500,
+              ),
+            ],
+          ),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
           ),
           Container(
             padding: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_F8)),
+              border: Border(
+                  bottom:
+                      BorderSide(width: 0.5, color: Get.context!.color_f1f2f5)),
             ),
             child: Row(
               children: [
@@ -82,11 +82,9 @@ class OrderDetailUserInfo extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                              child: DSText(
-                            data: '$linkman $phone',
-                            style:
-                                TextStyle(fontSize: 12, color: DSColors.black),
-                          ))
+                              child: Text('$linkman $phone',
+                                  style: Get.context!.t13.fw500
+                                      .color_27292b(context)))
                         ],
                       )
                     ],
@@ -95,8 +93,8 @@ class OrderDetailUserInfo extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
-              height: 45,
+          Container(
+              padding: EdgeInsets.only(top: Get.context!.wbSize.s12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
@@ -109,16 +107,15 @@ class OrderDetailUserInfo extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.local_phone,
-                          color: DSColors.primaryColor,
-                          size: 25,
+                          color: context.color_primary,
+                          size: context.wbSize.iconSize20,
                         ),
-                        const SizedBox(
-                          width: 6,
+                        SizedBox(
+                          width: context.wbSize.s8,
                         ),
                         DSText(
                           data: "电话联系",
-                          style: TextStyle(
-                              fontSize: 14, color: DSColors.primaryColor),
+                          style: context.t14.fw500.color_primary(context),
                         )
                       ],
                     ),
@@ -133,16 +130,15 @@ class OrderDetailUserInfo extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.library_add_outlined,
-                          color: DSColors.primaryColor,
-                          size: 25,
+                          color: context.color_primary,
+                          size: context.wbSize.iconSize20,
                         ),
-                        const SizedBox(
-                          width: 6,
+                        SizedBox(
+                          width: context.wbSize.s8,
                         ),
                         DSText(
                           data: "一键复制",
-                          style: TextStyle(
-                              fontSize: 14, color: DSColors.primaryColor),
+                          style: context.t14.fw500.color_primary(context),
                         )
                       ],
                     ),

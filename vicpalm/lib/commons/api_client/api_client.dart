@@ -1,10 +1,5 @@
-import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/log_interceptor.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:dio/dio.dart' hide LogInterceptor;
-import 'package:dio/adapter.dart';
-import 'package:dio/native_imp.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/errors/errors.dart';
+import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/log_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_authorized_common_options_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_bad_network_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/request_common_headers_interceptor.dart';
@@ -12,7 +7,12 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_unauthorized_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/transformer/isolate_transformer.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' show Trans;
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:dio/adapter.dart';
+import 'package:dio/dio.dart' hide LogInterceptor;
+import 'package:dio/native_imp.dart';
+import 'package:dio_http_cache/dio_http_cache.dart';
 import 'package:get/get.dart' as get_x;
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -83,16 +83,19 @@ class ApiClient extends DioForNative {
     interceptors.add(RequestAuthorizedCommonOptionsInterceptor());
     interceptors.add(RequestBadNetworkErrorInterceptor());
 
+    /// 网络请求缓存
+    interceptors.add(
+      DioCacheManager(
+        CacheConfig(
+          baseUrl: options.baseUrl,
+          defaultMaxAge: const Duration(hours: 1),
+        ),
+      ).interceptor as Interceptor,
+    );
+
     /// 设置 response 拦截器(请注意顺序)
     interceptors.add(ResponseInternalServerErrorInterceptor());
     interceptors.add(ResponseUnauthorizedErrorInterceptor());
-
-    /// TODO 网络请求缓存
-    // interceptors.add(
-    //   DioCacheManager(
-    //     CacheConfig(baseUrl: Env.data.apiBaseUrl),
-    //   ).interceptor,
-    // );
 
     /// 开发模式下，设置打印拦截器
     if (Env().data.debugApiClient) {

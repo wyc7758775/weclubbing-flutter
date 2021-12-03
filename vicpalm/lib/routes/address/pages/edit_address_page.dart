@@ -76,8 +76,10 @@ class _EditAddressPageState extends State<EditAddressPage> {
               ],
             ))
       ],
-      body: Container(
-          margin: const EdgeInsets.only(top: 12), child: getContent(context)),
+      body: SingleChildScrollView(
+        child: Container(
+            margin: const EdgeInsets.only(top: 12), child: getContent(context)),
+      ),
     );
   }
 

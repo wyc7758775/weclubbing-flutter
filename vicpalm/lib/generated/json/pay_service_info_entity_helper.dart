@@ -32,7 +32,9 @@ payServiceInfoEntityFromJson(
         : json['timeRest'].toDouble();
   }
   if (json['timeET'] != null) {
-    data.timeET = json['timeET'].toString();
+    data.timeET = json['timeET'] is String
+        ? int.tryParse(json['timeET'])
+        : json['timeET'].toInt();
   }
   if (json['timeSum'] != null) {
     data.timeSum = json['timeSum'] is String

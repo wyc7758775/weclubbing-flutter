@@ -8,8 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_cover.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_card_product.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_product.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -17,11 +16,12 @@ import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'business_card_copartner.dart';
-import 'business_card_functions.dart';
-import 'business_card_live.dart';
-import 'business_card_news.dart';
-import 'business_card_sign.dart';
+import 'card/business_card_copartner.dart';
+import 'card/business_card_cover.dart';
+import 'card/business_card_functions.dart';
+import 'card/business_card_live.dart';
+import 'card/business_card_news.dart';
+import 'card/business_card_sign.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -238,7 +238,6 @@ class _BusinessPageState extends State<BusinessPage>
         // editAndSaveView(context)
       ],
     );
-    // return DSRefresher.builder(builder: _buildContainer);
   }
 
   Widget _buildContainer(
@@ -301,7 +300,7 @@ class _BusinessPageState extends State<BusinessPage>
               BusinessCardFunctions(
                 editCallBack: widget.editCallBack,
               ),
-              const BusinessCardCopartner(),
+              BusinessCardCopartner(),
               BusinessCardLive(),
               const BusinessCardSign(),
             ],
@@ -377,7 +376,6 @@ class _BusinessPageState extends State<BusinessPage>
     return DSLoader(
         request: () async {
           await _cardDetailController.getMenuNames();
-
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) => _buildTabList(context));
@@ -388,12 +386,12 @@ class _BusinessPageState extends State<BusinessPage>
         controller: _tabController,
         children: _cardDetailController.menuSort == '0'
             ? [
-                BusinessCardProduct(),
-                BusinessCardNews(),
+                const BusinessCardProduct(),
+                const BusinessCardNews(),
               ]
             : [
-                BusinessCardNews(),
-                BusinessCardProduct(),
+                const BusinessCardNews(),
+                const BusinessCardProduct(),
               ]);
   }
 

@@ -39,10 +39,10 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_respons
 import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_merchant_function_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_clerk_list_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_clerk_list_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_get_tracking_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/order_get_tracking_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_lower_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_lower_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_fee_list_entity.dart';
@@ -329,10 +329,10 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_result_wechat_e
 import 'package:com_weclubbing_vicpalm/generated/json/pay_result_wechat_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_vip_counpons_response_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/goods_vip_counpons_response_entity_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_push_get_file_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_cancel_coomplain_entity.dart';
@@ -357,6 +357,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entit
 import 'package:com_weclubbing_vicpalm/generated/json/company_news_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/check_in_clerk_365_request_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/pay_renew_upgrade_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/user_info_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
@@ -385,6 +387,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_enti
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_sources_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_sources_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_poster_template_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
@@ -429,6 +433,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_
 import 'package:com_weclubbing_vicpalm/generated/json/convert_image_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_promoter_relation_merchant_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_poster_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_source_array_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/customer_source_array_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
@@ -449,6 +455,8 @@ import 'package:com_weclubbing_vicpalm/routes/app/models/get_rsa_response_entity
 import 'package:com_weclubbing_vicpalm/generated/json/get_rsa_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/management_sas_reponse_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_chart_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_self_im_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_self_im_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_selected_merchants_entity.dart';
@@ -679,15 +687,15 @@ class JsonConvert<T> {
       case PermissionsListItem:
         return permissionsListItemFromJson(data as PermissionsListItem, json)
             as T;
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityFromJson(
-            data as OrderGetTrackingEntity, json) as T;
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityFromJson(
             data as CustomerClerkListModelEntity, json) as T;
       case CustomerClerkListModelList:
         return customerClerkListModelListFromJson(
             data as CustomerClerkListModelList, json) as T;
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityFromJson(
+            data as OrderGetTrackingEntity, json) as T;
       case GetUserLowerInfoResponseData:
         return getUserLowerInfoResponseDataFromJson(
             data as GetUserLowerInfoResponseData, json) as T;
@@ -1837,12 +1845,12 @@ class JsonConvert<T> {
       case DynamicNewsTypeModelEntity:
         return dynamicNewsTypeModelEntityFromJson(
             data as DynamicNewsTypeModelEntity, json) as T;
-      case LivePushGetFileListItem:
-        return livePushGetFileListItemFromJson(
-            data as LivePushGetFileListItem, json) as T;
       case GoodsVipCounponsResponseEntityEntity:
         return goodsVipCounponsResponseEntityEntityFromJson(
             data as GoodsVipCounponsResponseEntityEntity, json) as T;
+      case LivePushGetFileListItem:
+        return livePushGetFileListItemFromJson(
+            data as LivePushGetFileListItem, json) as T;
       case ShoppingRequest:
         return shoppingRequestFromJson(data as ShoppingRequest, json) as T;
       case OrderCancelCoomplainEntity:
@@ -1995,6 +2003,18 @@ class JsonConvert<T> {
       case CheckInClerk365Request:
         return checkInClerk365RequestFromJson(
             data as CheckInClerk365Request, json) as T;
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityFromJson(
+            data as PayRenewUpgradeInfoEntity, json) as T;
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesFromJson(
+            data as PayRenewUpgradeInfoServices, json) as T;
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListFromJson(
+            data as PayRenewUpgradeInfoList, json) as T;
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailFromJson(
+            data as PayRenewUpgradeInfoPayDetail, json) as T;
       case UserInfoResponseData:
         return userInfoResponseDataFromJson(data as UserInfoResponseData, json)
             as T;
@@ -2090,6 +2110,42 @@ class JsonConvert<T> {
       case CustomerSourcesListEntity:
         return customerSourcesListEntityFromJson(
             data as CustomerSourcesListEntity, json) as T;
+      case MerchantPosterTemplateEntity:
+        return merchantPosterTemplateEntityFromJson(
+            data as MerchantPosterTemplateEntity, json) as T;
+      case MerchantPosterTemplateMediaImg:
+        return merchantPosterTemplateMediaImgFromJson(
+            data as MerchantPosterTemplateMediaImg, json) as T;
+      case MerchantPosterTemplateList:
+        return merchantPosterTemplateListFromJson(
+            data as MerchantPosterTemplateList, json) as T;
+      case MerchantPosterTemplateListData:
+        return merchantPosterTemplateListDataFromJson(
+            data as MerchantPosterTemplateListData, json) as T;
+      case MerchantPosterTemplateListDataBackground:
+        return merchantPosterTemplateListDataBackgroundFromJson(
+            data as MerchantPosterTemplateListDataBackground, json) as T;
+      case MerchantPosterTemplateListDataImages:
+        return merchantPosterTemplateListDataImagesFromJson(
+            data as MerchantPosterTemplateListDataImages, json) as T;
+      case MerchantPosterTemplateListDataTexts:
+        return merchantPosterTemplateListDataTextsFromJson(
+            data as MerchantPosterTemplateListDataTexts, json) as T;
+      case MerchantPosterTemplateListDataImageLoops:
+        return merchantPosterTemplateListDataImageLoopsFromJson(
+            data as MerchantPosterTemplateListDataImageLoops, json) as T;
+      case MerchantPosterTemplateListDataMediaImg:
+        return merchantPosterTemplateListDataMediaImgFromJson(
+            data as MerchantPosterTemplateListDataMediaImg, json) as T;
+      case MerchantPosterTemplateListDataBgPreview:
+        return merchantPosterTemplateListDataBgPreviewFromJson(
+            data as MerchantPosterTemplateListDataBgPreview, json) as T;
+      case MerchantPosterTemplateListDataTextLoops:
+        return merchantPosterTemplateListDataTextLoopsFromJson(
+            data as MerchantPosterTemplateListDataTextLoops, json) as T;
+      case MerchantPosterTemplateBgPreview:
+        return merchantPosterTemplateBgPreviewFromJson(
+            data as MerchantPosterTemplateBgPreview, json) as T;
       case BalanceRecordListEntity:
         return balanceRecordListEntityFromJson(
             data as BalanceRecordListEntity, json) as T;
@@ -2224,6 +2280,21 @@ class JsonConvert<T> {
       case GetPromoterRelationListData:
         return getPromoterRelationListDataFromJson(
             data as GetPromoterRelationListData, json) as T;
+      case MerchantPosterEntity:
+        return merchantPosterEntityFromJson(data as MerchantPosterEntity, json)
+            as T;
+      case MerchantPosterBackground:
+        return merchantPosterBackgroundFromJson(
+            data as MerchantPosterBackground, json) as T;
+      case MerchantPosterImages:
+        return merchantPosterImagesFromJson(data as MerchantPosterImages, json)
+            as T;
+      case MerchantPosterTexts:
+        return merchantPosterTextsFromJson(data as MerchantPosterTexts, json)
+            as T;
+      case MerchantPosterBgPreview:
+        return merchantPosterBgPreviewFromJson(
+            data as MerchantPosterBgPreview, json) as T;
       case CustomerSourceArrayEntity:
         return customerSourceArrayEntityFromJson(
             data as CustomerSourceArrayEntity, json) as T;
@@ -2273,6 +2344,9 @@ class JsonConvert<T> {
       case ManagementSasReponseEntity:
         return managementSasReponseEntityFromJson(
             data as ManagementSasReponseEntity, json) as T;
+      case MerchantChartEntity:
+        return merchantChartEntityFromJson(data as MerchantChartEntity, json)
+            as T;
       case GetSelfImInfoData:
         return getSelfImInfoDataFromJson(data as GetSelfImInfoData, json) as T;
       case GetImSelectedMerchantsEntity:
@@ -2481,14 +2555,14 @@ class JsonConvert<T> {
             data as UserMerchantFunctionEntity);
       case PermissionsListItem:
         return permissionsListItemToJson(data as PermissionsListItem);
-      case OrderGetTrackingEntity:
-        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case CustomerClerkListModelEntity:
         return customerClerkListModelEntityToJson(
             data as CustomerClerkListModelEntity);
       case CustomerClerkListModelList:
         return customerClerkListModelListToJson(
             data as CustomerClerkListModelList);
+      case OrderGetTrackingEntity:
+        return orderGetTrackingEntityToJson(data as OrderGetTrackingEntity);
       case GetUserLowerInfoResponseData:
         return getUserLowerInfoResponseDataToJson(
             data as GetUserLowerInfoResponseData);
@@ -3491,11 +3565,11 @@ class JsonConvert<T> {
       case DynamicNewsTypeModelEntity:
         return dynamicNewsTypeModelEntityToJson(
             data as DynamicNewsTypeModelEntity);
-      case LivePushGetFileListItem:
-        return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
       case GoodsVipCounponsResponseEntityEntity:
         return goodsVipCounponsResponseEntityEntityToJson(
             data as GoodsVipCounponsResponseEntityEntity);
+      case LivePushGetFileListItem:
+        return livePushGetFileListItemToJson(data as LivePushGetFileListItem);
       case ShoppingRequest:
         return shoppingRequestToJson(data as ShoppingRequest);
       case OrderCancelCoomplainEntity:
@@ -3636,6 +3710,17 @@ class JsonConvert<T> {
             data as CompanyNewsListEventListMerchant);
       case CheckInClerk365Request:
         return checkInClerk365RequestToJson(data as CheckInClerk365Request);
+      case PayRenewUpgradeInfoEntity:
+        return payRenewUpgradeInfoEntityToJson(
+            data as PayRenewUpgradeInfoEntity);
+      case PayRenewUpgradeInfoServices:
+        return payRenewUpgradeInfoServicesToJson(
+            data as PayRenewUpgradeInfoServices);
+      case PayRenewUpgradeInfoList:
+        return payRenewUpgradeInfoListToJson(data as PayRenewUpgradeInfoList);
+      case PayRenewUpgradeInfoPayDetail:
+        return payRenewUpgradeInfoPayDetailToJson(
+            data as PayRenewUpgradeInfoPayDetail);
       case UserInfoResponseData:
         return userInfoResponseDataToJson(data as UserInfoResponseData);
       case UserInfoResponseDataCertList:
@@ -3721,6 +3806,42 @@ class JsonConvert<T> {
       case CustomerSourcesListEntity:
         return customerSourcesListEntityToJson(
             data as CustomerSourcesListEntity);
+      case MerchantPosterTemplateEntity:
+        return merchantPosterTemplateEntityToJson(
+            data as MerchantPosterTemplateEntity);
+      case MerchantPosterTemplateMediaImg:
+        return merchantPosterTemplateMediaImgToJson(
+            data as MerchantPosterTemplateMediaImg);
+      case MerchantPosterTemplateList:
+        return merchantPosterTemplateListToJson(
+            data as MerchantPosterTemplateList);
+      case MerchantPosterTemplateListData:
+        return merchantPosterTemplateListDataToJson(
+            data as MerchantPosterTemplateListData);
+      case MerchantPosterTemplateListDataBackground:
+        return merchantPosterTemplateListDataBackgroundToJson(
+            data as MerchantPosterTemplateListDataBackground);
+      case MerchantPosterTemplateListDataImages:
+        return merchantPosterTemplateListDataImagesToJson(
+            data as MerchantPosterTemplateListDataImages);
+      case MerchantPosterTemplateListDataTexts:
+        return merchantPosterTemplateListDataTextsToJson(
+            data as MerchantPosterTemplateListDataTexts);
+      case MerchantPosterTemplateListDataImageLoops:
+        return merchantPosterTemplateListDataImageLoopsToJson(
+            data as MerchantPosterTemplateListDataImageLoops);
+      case MerchantPosterTemplateListDataMediaImg:
+        return merchantPosterTemplateListDataMediaImgToJson(
+            data as MerchantPosterTemplateListDataMediaImg);
+      case MerchantPosterTemplateListDataBgPreview:
+        return merchantPosterTemplateListDataBgPreviewToJson(
+            data as MerchantPosterTemplateListDataBgPreview);
+      case MerchantPosterTemplateListDataTextLoops:
+        return merchantPosterTemplateListDataTextLoopsToJson(
+            data as MerchantPosterTemplateListDataTextLoops);
+      case MerchantPosterTemplateBgPreview:
+        return merchantPosterTemplateBgPreviewToJson(
+            data as MerchantPosterTemplateBgPreview);
       case BalanceRecordListEntity:
         return balanceRecordListEntityToJson(data as BalanceRecordListEntity);
       case BalanceRecordListList:
@@ -3836,6 +3957,16 @@ class JsonConvert<T> {
       case GetPromoterRelationListData:
         return getPromoterRelationListDataToJson(
             data as GetPromoterRelationListData);
+      case MerchantPosterEntity:
+        return merchantPosterEntityToJson(data as MerchantPosterEntity);
+      case MerchantPosterBackground:
+        return merchantPosterBackgroundToJson(data as MerchantPosterBackground);
+      case MerchantPosterImages:
+        return merchantPosterImagesToJson(data as MerchantPosterImages);
+      case MerchantPosterTexts:
+        return merchantPosterTextsToJson(data as MerchantPosterTexts);
+      case MerchantPosterBgPreview:
+        return merchantPosterBgPreviewToJson(data as MerchantPosterBgPreview);
       case CustomerSourceArrayEntity:
         return customerSourceArrayEntityToJson(
             data as CustomerSourceArrayEntity);
@@ -3876,6 +4007,8 @@ class JsonConvert<T> {
       case ManagementSasReponseEntity:
         return managementSasReponseEntityToJson(
             data as ManagementSasReponseEntity);
+      case MerchantChartEntity:
+        return merchantChartEntityToJson(data as MerchantChartEntity);
       case GetSelfImInfoData:
         return getSelfImInfoDataToJson(data as GetSelfImInfoData);
       case GetImSelectedMerchantsEntity:
@@ -4130,14 +4263,14 @@ class JsonConvert<T> {
     if (type == (PermissionsListItem).toString()) {
       return PermissionsListItem().fromJson(json);
     }
-    if (type == (OrderGetTrackingEntity).toString()) {
-      return OrderGetTrackingEntity().fromJson(json);
-    }
     if (type == (CustomerClerkListModelEntity).toString()) {
       return CustomerClerkListModelEntity().fromJson(json);
     }
     if (type == (CustomerClerkListModelList).toString()) {
       return CustomerClerkListModelList().fromJson(json);
+    }
+    if (type == (OrderGetTrackingEntity).toString()) {
+      return OrderGetTrackingEntity().fromJson(json);
     }
     if (type == (GetUserLowerInfoResponseData).toString()) {
       return GetUserLowerInfoResponseData().fromJson(json);
@@ -5377,11 +5510,11 @@ class JsonConvert<T> {
     if (type == (DynamicNewsTypeModelEntity).toString()) {
       return DynamicNewsTypeModelEntity().fromJson(json);
     }
-    if (type == (LivePushGetFileListItem).toString()) {
-      return LivePushGetFileListItem().fromJson(json);
-    }
     if (type == (GoodsVipCounponsResponseEntityEntity).toString()) {
       return GoodsVipCounponsResponseEntityEntity().fromJson(json);
+    }
+    if (type == (LivePushGetFileListItem).toString()) {
+      return LivePushGetFileListItem().fromJson(json);
     }
     if (type == (ShoppingRequest).toString()) {
       return ShoppingRequest().fromJson(json);
@@ -5543,6 +5676,18 @@ class JsonConvert<T> {
     if (type == (CheckInClerk365Request).toString()) {
       return CheckInClerk365Request().fromJson(json);
     }
+    if (type == (PayRenewUpgradeInfoEntity).toString()) {
+      return PayRenewUpgradeInfoEntity().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoServices).toString()) {
+      return PayRenewUpgradeInfoServices().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoList).toString()) {
+      return PayRenewUpgradeInfoList().fromJson(json);
+    }
+    if (type == (PayRenewUpgradeInfoPayDetail).toString()) {
+      return PayRenewUpgradeInfoPayDetail().fromJson(json);
+    }
     if (type == (UserInfoResponseData).toString()) {
       return UserInfoResponseData().fromJson(json);
     }
@@ -5647,6 +5792,42 @@ class JsonConvert<T> {
     }
     if (type == (CustomerSourcesListEntity).toString()) {
       return CustomerSourcesListEntity().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateEntity).toString()) {
+      return MerchantPosterTemplateEntity().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateMediaImg).toString()) {
+      return MerchantPosterTemplateMediaImg().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateList).toString()) {
+      return MerchantPosterTemplateList().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListData).toString()) {
+      return MerchantPosterTemplateListData().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataBackground).toString()) {
+      return MerchantPosterTemplateListDataBackground().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataImages).toString()) {
+      return MerchantPosterTemplateListDataImages().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataTexts).toString()) {
+      return MerchantPosterTemplateListDataTexts().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataImageLoops).toString()) {
+      return MerchantPosterTemplateListDataImageLoops().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataMediaImg).toString()) {
+      return MerchantPosterTemplateListDataMediaImg().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataBgPreview).toString()) {
+      return MerchantPosterTemplateListDataBgPreview().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataTextLoops).toString()) {
+      return MerchantPosterTemplateListDataTextLoops().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateBgPreview).toString()) {
+      return MerchantPosterTemplateBgPreview().fromJson(json);
     }
     if (type == (BalanceRecordListEntity).toString()) {
       return BalanceRecordListEntity().fromJson(json);
@@ -5798,6 +5979,21 @@ class JsonConvert<T> {
     if (type == (GetPromoterRelationListData).toString()) {
       return GetPromoterRelationListData().fromJson(json);
     }
+    if (type == (MerchantPosterEntity).toString()) {
+      return MerchantPosterEntity().fromJson(json);
+    }
+    if (type == (MerchantPosterBackground).toString()) {
+      return MerchantPosterBackground().fromJson(json);
+    }
+    if (type == (MerchantPosterImages).toString()) {
+      return MerchantPosterImages().fromJson(json);
+    }
+    if (type == (MerchantPosterTexts).toString()) {
+      return MerchantPosterTexts().fromJson(json);
+    }
+    if (type == (MerchantPosterBgPreview).toString()) {
+      return MerchantPosterBgPreview().fromJson(json);
+    }
     if (type == (CustomerSourceArrayEntity).toString()) {
       return CustomerSourceArrayEntity().fromJson(json);
     }
@@ -5848,6 +6044,9 @@ class JsonConvert<T> {
     }
     if (type == (ManagementSasReponseEntity).toString()) {
       return ManagementSasReponseEntity().fromJson(json);
+    }
+    if (type == (MerchantChartEntity).toString()) {
+      return MerchantChartEntity().fromJson(json);
     }
     if (type == (GetSelfImInfoData).toString()) {
       return GetSelfImInfoData().fromJson(json);
@@ -6276,12 +6475,6 @@ class JsonConvert<T> {
           .map<PermissionsListItem>((e) => PermissionsListItem().fromJson(e))
           .toList() as M;
     }
-    if (<OrderGetTrackingEntity>[] is M) {
-      return data
-          .map<OrderGetTrackingEntity>(
-              (e) => OrderGetTrackingEntity().fromJson(e))
-          .toList() as M;
-    }
     if (<CustomerClerkListModelEntity>[] is M) {
       return data
           .map<CustomerClerkListModelEntity>(
@@ -6292,6 +6485,12 @@ class JsonConvert<T> {
       return data
           .map<CustomerClerkListModelList>(
               (e) => CustomerClerkListModelList().fromJson(e))
+          .toList() as M;
+    }
+    if (<OrderGetTrackingEntity>[] is M) {
+      return data
+          .map<OrderGetTrackingEntity>(
+              (e) => OrderGetTrackingEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetUserLowerInfoResponseData>[] is M) {
@@ -8561,16 +8760,16 @@ class JsonConvert<T> {
               (e) => DynamicNewsTypeModelEntity().fromJson(e))
           .toList() as M;
     }
-    if (<LivePushGetFileListItem>[] is M) {
-      return data
-          .map<LivePushGetFileListItem>(
-              (e) => LivePushGetFileListItem().fromJson(e))
-          .toList() as M;
-    }
     if (<GoodsVipCounponsResponseEntityEntity>[] is M) {
       return data
           .map<GoodsVipCounponsResponseEntityEntity>(
               (e) => GoodsVipCounponsResponseEntityEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LivePushGetFileListItem>[] is M) {
+      return data
+          .map<LivePushGetFileListItem>(
+              (e) => LivePushGetFileListItem().fromJson(e))
           .toList() as M;
     }
     if (<ShoppingRequest>[] is M) {
@@ -8878,6 +9077,30 @@ class JsonConvert<T> {
               (e) => CheckInClerk365Request().fromJson(e))
           .toList() as M;
     }
+    if (<PayRenewUpgradeInfoEntity>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoEntity>(
+              (e) => PayRenewUpgradeInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoServices>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoServices>(
+              (e) => PayRenewUpgradeInfoServices().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoList>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoList>(
+              (e) => PayRenewUpgradeInfoList().fromJson(e))
+          .toList() as M;
+    }
+    if (<PayRenewUpgradeInfoPayDetail>[] is M) {
+      return data
+          .map<PayRenewUpgradeInfoPayDetail>(
+              (e) => PayRenewUpgradeInfoPayDetail().fromJson(e))
+          .toList() as M;
+    }
     if (<UserInfoResponseData>[] is M) {
       return data
           .map<UserInfoResponseData>((e) => UserInfoResponseData().fromJson(e))
@@ -9065,6 +9288,78 @@ class JsonConvert<T> {
       return data
           .map<CustomerSourcesListEntity>(
               (e) => CustomerSourcesListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateEntity>[] is M) {
+      return data
+          .map<MerchantPosterTemplateEntity>(
+              (e) => MerchantPosterTemplateEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateMediaImg>[] is M) {
+      return data
+          .map<MerchantPosterTemplateMediaImg>(
+              (e) => MerchantPosterTemplateMediaImg().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateList>[] is M) {
+      return data
+          .map<MerchantPosterTemplateList>(
+              (e) => MerchantPosterTemplateList().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListData>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListData>(
+              (e) => MerchantPosterTemplateListData().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataBackground>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataBackground>(
+              (e) => MerchantPosterTemplateListDataBackground().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataImages>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataImages>(
+              (e) => MerchantPosterTemplateListDataImages().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataTexts>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataTexts>(
+              (e) => MerchantPosterTemplateListDataTexts().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataImageLoops>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataImageLoops>(
+              (e) => MerchantPosterTemplateListDataImageLoops().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataMediaImg>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataMediaImg>(
+              (e) => MerchantPosterTemplateListDataMediaImg().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataBgPreview>(
+              (e) => MerchantPosterTemplateListDataBgPreview().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataTextLoops>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataTextLoops>(
+              (e) => MerchantPosterTemplateListDataTextLoops().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterTemplateBgPreview>(
+              (e) => MerchantPosterTemplateBgPreview().fromJson(e))
           .toList() as M;
     }
     if (<BalanceRecordListEntity>[] is M) {
@@ -9342,6 +9637,33 @@ class JsonConvert<T> {
               (e) => GetPromoterRelationListData().fromJson(e))
           .toList() as M;
     }
+    if (<MerchantPosterEntity>[] is M) {
+      return data
+          .map<MerchantPosterEntity>((e) => MerchantPosterEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterBackground>[] is M) {
+      return data
+          .map<MerchantPosterBackground>(
+              (e) => MerchantPosterBackground().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterImages>[] is M) {
+      return data
+          .map<MerchantPosterImages>((e) => MerchantPosterImages().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTexts>[] is M) {
+      return data
+          .map<MerchantPosterTexts>((e) => MerchantPosterTexts().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterBgPreview>(
+              (e) => MerchantPosterBgPreview().fromJson(e))
+          .toList() as M;
+    }
     if (<CustomerSourceArrayEntity>[] is M) {
       return data
           .map<CustomerSourceArrayEntity>(
@@ -9436,6 +9758,11 @@ class JsonConvert<T> {
       return data
           .map<ManagementSasReponseEntity>(
               (e) => ManagementSasReponseEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantChartEntity>[] is M) {
+      return data
+          .map<MerchantChartEntity>((e) => MerchantChartEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetSelfImInfoData>[] is M) {

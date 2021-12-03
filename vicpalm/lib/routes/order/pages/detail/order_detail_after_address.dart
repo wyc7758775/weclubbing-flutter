@@ -9,6 +9,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 退货地址
 class OrderDetailAfterAddress extends StatelessWidget {
@@ -43,7 +44,8 @@ class OrderDetailAfterAddress extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_E5)),
+        border: Border(
+            bottom: BorderSide(width: 0.5, color: Get.context!.color_f1f2f5)),
       ),
       child: Row(
         children: [

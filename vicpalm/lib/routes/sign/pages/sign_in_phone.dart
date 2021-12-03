@@ -68,6 +68,9 @@ class SignInPhonePage extends GetView<SignController> {
             ],
           ),
           TextField(
+            inputFormatters: [
+              DSTextInputMaskFormatter(mask: '[00000000000]'),
+            ],
             autofocus: true,
             autocorrect: false,
             enableSuggestions: false,

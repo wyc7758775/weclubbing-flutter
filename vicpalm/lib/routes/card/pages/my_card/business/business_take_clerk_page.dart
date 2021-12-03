@@ -7,7 +7,7 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 
 @GetXRouteGetPage(name: CardPageKeys.takeClerk)
 
-/// 每日海报
+///  拍名片
 class BusinessTakeClerkPage extends StatefulWidget {
   ///
   const BusinessTakeClerkPage({Key? key}) : super(key: key);

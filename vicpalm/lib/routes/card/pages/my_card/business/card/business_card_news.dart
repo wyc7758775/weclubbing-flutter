@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -65,7 +66,48 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
   }
 
   Widget _pinnedHeader() {
-    return Container(height: 60, color: Colors.red);
+    return Obx(() {
+      final tempArray = <Widget>[
+        DSButton(
+          text: '全部',
+          onPress: () => _businessCardController.handleNewsType('', '全部', 0),
+          type: _cardDetailController.curNewsType == ''
+              ? DSButtonType.primary
+              : DSButtonType.normal,
+        )
+      ];
+      for (int i = 0; i < _cardDetailController.newsTypeList.length; i++) {
+        var item = _cardDetailController.newsTypeList[i];
+        tempArray.add(DSButton(
+          text: item.typeName,
+          onPress: () => _businessCardController.handleNewsType(
+              item.type, item.typeName!, i),
+          type: _cardDetailController.curNewsType == item.type
+              ? DSButtonType.primary
+              : DSButtonType.normal,
+        ));
+      }
+
+      return DSLoader(
+        request: () async {
+          await _cardDetailController.getNewsTypeList();
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) => Container(
+          // height: 60,
+          padding: EdgeInsets.all(Get.context!.wbSize.s12),
+          color: context.color_f8f8f8,
+          child: SingleChildScrollView(
+            controller: _businessCardController.newsTypeScrollController,
+            scrollDirection: Axis.horizontal,
+            child: Wrap(
+              spacing: context.wbSize.s12,
+              children: tempArray,
+            ),
+          ),
+        ),
+      );
+    });
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

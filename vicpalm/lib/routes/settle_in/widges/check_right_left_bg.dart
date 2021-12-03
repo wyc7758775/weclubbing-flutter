@@ -84,7 +84,7 @@ class CheckRightLeftBg extends StatelessWidget {
     if (imagePath != null && imagePath != "") {
       boxDecoration = BoxDecoration(
           image: DecorationImage(
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         image: AssetImage(imagePath!),
       ));
     }
@@ -130,7 +130,6 @@ class CheckRightLeftBg extends StatelessWidget {
             children: [
               SizedBox(
                 ///限制宽度
-                width: 176,
                 child: Text("$leftText", style: rStyle),
               ),
               if (arrowRight == true)

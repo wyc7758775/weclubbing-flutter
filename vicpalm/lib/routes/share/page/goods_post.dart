@@ -22,7 +22,7 @@ import 'dart:math';
 export 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 
 /// 商品海报
-@GetXRouteGetPage(name: SharePageKeys.sharePost)
+@GetXRouteGetPage(name: SharePageKeys.goodsPost)
 class SharePost extends StatelessWidget {
   ///
   SharePost({Key? key}) : super(key: key);

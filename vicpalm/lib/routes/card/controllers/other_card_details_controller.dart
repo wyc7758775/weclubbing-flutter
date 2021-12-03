@@ -5,14 +5,17 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 控制器
 class OtherCardDetailsController extends GetxController
-    with BusinessCardService, CardService {
+    with BusinessCardService, CardService, CompanyService {
   /// 初始化
   OtherCardDetailsController();
 
@@ -110,6 +113,10 @@ class OtherCardDetailsController extends GetxController
     _productName(value);
   }
 
+  /// 商品列表控制器
+  final productSListController =
+      DSListController<GetCardMallGoodsListResponseDataList>();
+
   /// 菜单栏是在正在加载中
   final _isLoadingInMenu = true.obs;
 
@@ -154,6 +161,39 @@ class OtherCardDetailsController extends GetxController
     _clerkStatusText(value);
   }
 
+  /// 搜索关键字
+  final _keyword = ''.obs;
+
+  ///
+  String get keyword => _keyword.value;
+
+  ///
+  set keyword(String value) {
+    _keyword(value);
+  }
+
+  /// 动态菜单列表
+  final _newsTypeList = <CompanyNewsType>[].obs;
+
+  ///
+  List<CompanyNewsType> get newsTypeList => _newsTypeList;
+
+  ///
+  set newsTypeList(List<CompanyNewsType> value) {
+    _newsTypeList(value);
+  }
+
+  /// 当前选择动态类型
+  final _curNewsType = ''.obs;
+
+  ///
+  String get curNewsType => _curNewsType.value;
+
+  ///
+  set curNewsType(String value) {
+    _curNewsType(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -196,7 +236,10 @@ class OtherCardDetailsController extends GetxController
     List<GetCardMallGoodsListResponseDataList>? result;
     try {
       result = await getPrivateProducts(
-          pageIndex: index, storeCode: _cardDetails.value.merchantCode ?? '');
+        pageIndex: index,
+        storeCode: _cardDetails.value.merchantCode ?? '',
+        keyword: _keyword.value,
+      );
     } catch (error) {
       Logger().debug('getProduct', error: error);
     }
@@ -222,8 +265,10 @@ class OtherCardDetailsController extends GetxController
     List<CompanyNewsList>? result;
     try {
       result = await getNewsList(
-          index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
-      // newsList.addAll(result ?? <CompanyNewsList>[]);
+        index: index,
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+        type: _curNewsType.value,
+      );
       _newsList.addAll(result ?? <CompanyNewsList>[]);
     } catch (error) {
       Logger().debug('getProduct', error: error);
@@ -249,21 +294,22 @@ class OtherCardDetailsController extends GetxController
   /// 获取菜单名片顺序
   Future<void> getMenuNames() async {
     try {
+      final merchantCode = _cardDetails.value.merchantCode ?? '';
       final _resultSort = await getMenuSort(
-        merchantCode: _cardDetails.value.merchantCode ?? '',
+        merchantCode: merchantCode,
       );
       _menuSort(_resultSort?.first.value ?? '0');
+
       final _resultProductName = await getMenuName(
-          merchantCode: _cardDetails.value.merchantCode ?? '',
+          merchantCode: merchantCode,
           type: 'clerkProductName',
           code: 'clerk.product.name');
-
       _productName(_resultProductName?.value ?? '商品列表');
+
       final _resultNewsName = await getMenuName(
-          merchantCode: _cardDetails.value.merchantCode ?? '',
+          merchantCode: merchantCode,
           type: 'clerkNewsName',
           code: 'clerk.news.name');
-
       _newName(_resultNewsName?.value ?? '动态列表');
     } catch (error) {
       Logger().debug('getMenuName', error: error);
@@ -272,15 +318,20 @@ class OtherCardDetailsController extends GetxController
     }
   }
 
-  /// 获取菜单的顺序
-  Future<void> getMenuSortApi() async {
+  /// 获取动态类别列表
+  Future<void> getNewsTypeList() async {
     try {
-      final _resultProductName = await getMenuSort(
-        merchantCode: _cardDetails.value.merchantCode ?? '',
-      );
-      _menuSort(_resultProductName?.first.value ?? '0');
+      final _resultNewsTags = await getCompanyNewsTypeList(
+          merchantCode: _cardDetails.value.merchantCode ?? '', hidden: 1);
+      if (_resultNewsTags != null && _resultNewsTags.isDataValid) {
+        final _newsTags = _resultNewsTags.data;
+        _newsTypeList(_newsTags);
+
+        final List<GlobalKey> _key =
+            List.generate(_newsTags!.length, (index) => GlobalKey());
+      }
     } catch (error) {
-      Logger().debug('getMenuSortApi', error: error);
+      Logger().debug('_resultNewsTags', error: error);
     }
   }
 
