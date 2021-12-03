@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_detail_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,10 @@ class LiveDetailPageProps {
 )
 class LiveDetailPage extends GetView<LiveDetailController> {
   /// 构造
-  const LiveDetailPage({Key? key}) : super(key: key);
+  LiveDetailPage({Key? key}) : super(key: key);
+
+  ///  控制器
+  final playController = Get.find<LivePlayController>();
 
   @override
   Widget build(BuildContext context) {
@@ -90,12 +94,17 @@ class LiveDetailPage extends GetView<LiveDetailController> {
                           width: size.width,
                           height: 200,
                           color: DSColors.green,
-                          child: _headImg.isNotEmpty
-                              ? DSImage.network(
-                                  _headImg,
-                                  fit: BoxFit.fill,
-                                )
-                              : const SizedBox.shrink(),
+                          child: Obx(() {
+                            return controller.info.merchant?.headimg != null ||
+                                    controller.info.merchant?.bgUrls![0] != null
+                                ? DSImage.network(
+                                    controller.info.merchant?.headimg ??
+                                        controller.info.merchant?.bgUrls![0] ??
+                                        "",
+                                    fit: BoxFit.fill,
+                                  )
+                                : const SizedBox.shrink();
+                          }),
                         ),
                         Positioned.fill(
                           child: ClipRect(
@@ -124,21 +133,30 @@ class LiveDetailPage extends GetView<LiveDetailController> {
                     left: (size.width - 68) / 2,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8.0),
-                      child: _headImg.isNotEmpty
-                          ? Image.network(
-                              _headImg,
-                              width: 68,
-                              height: 68,
-                              fit: BoxFit.fill,
-                            )
-                          : const SizedBox.shrink(),
+                      child: Obx(() {
+                        return controller.info.merchant?.headimg != null ||
+                                controller.info.merchant?.bgUrls![0] != null
+                            ? DSImage.network(
+                                controller.info.merchant?.headimg ??
+                                    controller.info.merchant?.bgUrls![0] ??
+                                    "",
+                                width: 68,
+                                height: 68,
+                                fit: BoxFit.fill,
+                              )
+                            : const SizedBox.shrink();
+                      }),
                     ),
                   ),
                 ],
               ),
             ),
             SliverToBoxAdapter(
-              child: _itemBuilder(context, size, _liveItem, 0, isLive: true),
+              child: Obx(() {
+                _liveItem.fileBg = controller.info.merchant?.headimg ??
+                    controller.info.merchant?.bgUrls![0];
+                return _itemBuilder(context, size, _liveItem, 0, isLive: true);
+              }),
             ),
             list,
           ];
@@ -328,7 +346,9 @@ class LiveDetailPage extends GetView<LiveDetailController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item.fileName ?? "",
+                  isLive
+                      ? controller.info.merchant?.name ?? ""
+                      : item.fileName ?? "",
                   style: context.t14.color_black(context),
                   maxLines: 1,
                 ),
@@ -339,7 +359,7 @@ class LiveDetailPage extends GetView<LiveDetailController> {
                     Expanded(
                       child: Text(
                         isLive
-                            ? "xx人观看"
+                            ? "${playController.chatroomInfo.affiliationsCount ?? 0}人观看"
                             : "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
                         style: context.t12.color_black_50(context),
                         maxLines: 1,
