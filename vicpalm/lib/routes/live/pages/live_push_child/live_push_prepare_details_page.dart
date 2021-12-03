@@ -124,8 +124,8 @@ class _LivePushPrepareDetailsPageState
                           beginTime: livePushPrepareTime.inSeconds,
                           chatroomId: _liveStartController.chatroomData.id);
                   if (getAddPrepare != null) {
+                    /// 新增成功
                     Get.back<void>();
-                    _livePushController.getRequestRecordingPrecast(1);
                   }
                 } else {
                   final _props = Get.arguments as LivePushPrepareDetailsProps;
@@ -138,9 +138,8 @@ class _LivePushPrepareDetailsPageState
                             beginTime: livePushPrepareTime.inSeconds,
                             id: _props.prepareItem!.id.toString());
                     if (getEditorPrepare != null) {
-                      print('编辑成功');
+                      /// 编辑成功
                       Get.back<void>();
-                      _livePushController.getRequestRecordingPrecast(1);
                     }
                   }
                 }

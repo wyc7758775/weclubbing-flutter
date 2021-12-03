@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import 'live_push_prepare_details_page.dart';
 
@@ -39,7 +41,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
         titleText: '预播管理',
         actions: [
           _actions(),
-          SizedBox(
+          const SizedBox(
             width: 16,
           )
         ],
@@ -71,6 +73,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
         Expanded(
           child: DSList<LivePushPreparesList>.list(
             refreshable: true,
+            listController: _livePushController.livePushPreparesController,
             itemBuilder: _itemBuilder,
             requestNetworkData: _livePushController.getRequestRecordingPrecast,
           ),
@@ -112,7 +115,6 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
                     border: false,
                     children: [
                       DSCell(
-                        leftIconWidget: _imageLeft(item),
                         titleWidget: _titleContent(item),
                         onPress: () => _handlePress(item, index),
                       ),
@@ -156,30 +158,121 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
   }
 
   Widget _titleContent(LivePushPreparesList item) {
-    return Padding(
-      padding: const EdgeInsets.only(left: CustomTheme.space8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    /// 预播详情时间
+    late Duration livePushPrepareTime =
+        DateTime.now().millisecondsSinceEpoch.milliseconds;
+    if (item.beginTime != null) {
+      livePushPrepareTime = Duration(seconds: item.beginTime!);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            _imageLeft(item),
+            const SizedBox(
+              width: 12,
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DSText(
+                  type: DSTextType.title3,
+                  softWrap: false,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  data: item.title ?? '',
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                DSText(
+                  type: DSTextType.title3,
+                  softWrap: false,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  data: livePushPrepareTime.dateTime
+                      .format(format: 'yyyy-MM-dd HH:mm'),
+                ),
+              ],
+            ),
+          ],
+        ),
+        Container(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              _getTitle(item),
+              DSTouchable(
+                child: Container(
+                  width: 36,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    // color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '查看',
+                        textAlign: TextAlign.center,
+                        style:
+                            CustomTheme.caption1.copyWith(color: Colors.blue),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(
+                width: 16,
+              ),
+              DSTouchable(
+                onPress: () {
+                  DSDialog.show(
+                    titleText: '提示',
+                    messageText: '是否删除该预播?',
+                    confirmText: '删除',
+                    onConfirm: () {
+                      print('删除');
+                      if (item.id != null) {
+                        _livePushController
+                            .getLoadDeletePrepare(item.id.toString());
+                      }
+                    },
+                  );
+                },
+                child: Container(
+                  width: 36,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    // color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '删除',
+                        textAlign: TextAlign.center,
+                        style:
+                            CustomTheme.caption1.copyWith(color: Colors.blue),
+                      )
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _getTitle(LivePushPreparesList item) {
-    return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
-        softWrap: false,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        data: item.title ?? '',
-      ),
+        ),
+      ],
     );
   }
 

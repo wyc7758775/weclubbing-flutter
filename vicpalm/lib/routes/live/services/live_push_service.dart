@@ -285,7 +285,9 @@ mixin LivePushService {
           : LiveApiKeys.postEditorPrecastUpdate;
       final _result = await ApiClient()
           .postResult<Map<String, dynamic>>(path: apiKeys, query: map);
-      DSToast.show(text: _result.message);
+      if (_result.message != null) {
+        DSToast.show(text: _result.message);
+      }
       if (_result.isDataValid) {
         return true;
       }
@@ -306,7 +308,9 @@ mixin LivePushService {
     try {
       final _result = await ApiClient().postResult<Map<String, dynamic>>(
           path: LiveApiKeys.postDeletePrecastUpdate, query: map);
-      DSToast.show(text: _result.message);
+      if (_result.message != null) {
+        DSToast.show(text: _result.message);
+      }
       if (_result.isDataValid) {
         return true;
       }

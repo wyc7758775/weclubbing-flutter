@@ -168,6 +168,9 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
+  ///  预播列表控制器
+  final livePushPreparesController = DSListController<LivePushPreparesList>();
+
   final _liveStartController = Get.find<LiveStartPushController>();
 
   /// 用户信息控制器
@@ -654,7 +657,7 @@ class LivePushController extends GetxController
       }
       return false;
     } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
+      Logger().debug('getAddandEditorPrepare', error: e);
     }
   }
 
@@ -665,6 +668,19 @@ class LivePushController extends GetxController
       return res.toString();
     } else {
       return res.toString();
+    }
+  }
+
+  /// 删除预播
+  Future<bool?> getLoadDeletePrepare(String id) async {
+    try {
+      final _result = await getDeletePrepare(id: id);
+      if (_result) {
+        return true;
+      }
+      return false;
+    } on Exception catch (e) {
+      Logger().debug('getDeletePrepare', error: e);
     }
   }
 }
