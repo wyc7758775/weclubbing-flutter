@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -182,6 +183,17 @@ class OtherCardDetailsController extends GetxController
     _newsTypeList(value);
   }
 
+  /// 当前选择动态类型
+  final _curNewsType = ''.obs;
+
+  ///
+  String get curNewsType => _curNewsType.value;
+
+  ///
+  set curNewsType(String value) {
+    _curNewsType(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -222,7 +234,6 @@ class OtherCardDetailsController extends GetxController
   Future<DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>>
       getProduct(int index) async {
     List<GetCardMallGoodsListResponseDataList>? result;
-    print('关键字${_keyword.value}');
     try {
       result = await getPrivateProducts(
         pageIndex: index,
@@ -254,8 +265,10 @@ class OtherCardDetailsController extends GetxController
     List<CompanyNewsList>? result;
     try {
       result = await getNewsList(
-          index: index, merchantCode: _cardDetails.value.merchantCode ?? '');
-      // newsList.addAll(result ?? <CompanyNewsList>[]);
+        index: index,
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+        type: _curNewsType.value,
+      );
       _newsList.addAll(result ?? <CompanyNewsList>[]);
     } catch (error) {
       Logger().debug('getProduct', error: error);
@@ -311,21 +324,11 @@ class OtherCardDetailsController extends GetxController
       final _resultNewsTags = await getCompanyNewsTypeList(
           merchantCode: _cardDetails.value.merchantCode ?? '', hidden: 1);
       if (_resultNewsTags != null && _resultNewsTags.isDataValid) {
-        var tempNewsTypes = <CompanyNewsType>[];
         final _newsTags = _resultNewsTags.data;
-        // final _defaultTags = <CompanyNewsType>[
-        //   {id: '0', typeName: '全部'}
-        // ];
-        final _defaultTags = [
-          CompanyNewsType()
-          // <CompanyNewsType> {
-          //   'id': '',
-          //   'typeName': ''
-          // }
-        ];
-        tempNewsTypes =
-            [..._defaultTags, ..._newsTags!] as List<CompanyNewsType>;
-        _newsTypeList(tempNewsTypes);
+        _newsTypeList(_newsTags);
+
+        final List<GlobalKey> _key =
+            List.generate(_newsTags!.length, (index) => GlobalKey());
       }
     } catch (error) {
       Logger().debug('_resultNewsTags', error: error);

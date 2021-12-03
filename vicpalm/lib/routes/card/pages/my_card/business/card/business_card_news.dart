@@ -67,10 +67,24 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
 
   Widget _pinnedHeader() {
     return Obx(() {
-      final tempArray = <Widget>[];
-      for (var i in _cardDetailController.newsTypeList) {
+      final tempArray = <Widget>[
+        DSButton(
+          text: '全部',
+          onPress: () => _businessCardController.handleNewsType('', '全部', 0),
+          type: _cardDetailController.curNewsType == ''
+              ? DSButtonType.primary
+              : DSButtonType.normal,
+        )
+      ];
+      for (int i = 0; i < _cardDetailController.newsTypeList.length; i++) {
+        var item = _cardDetailController.newsTypeList[i];
         tempArray.add(DSButton(
-          text: i.typeName,
+          text: item.typeName,
+          onPress: () => _businessCardController.handleNewsType(
+              item.type, item.typeName!, i),
+          type: _cardDetailController.curNewsType == item.type
+              ? DSButtonType.primary
+              : DSButtonType.normal,
         ));
       }
 
@@ -80,11 +94,14 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) => Container(
-          height: 60,
+          // height: 60,
+          padding: EdgeInsets.all(Get.context!.wbSize.s12),
           color: context.color_f8f8f8,
           child: SingleChildScrollView(
+            controller: _businessCardController.newsTypeScrollController,
             scrollDirection: Axis.horizontal,
-            child: Row(
+            child: Wrap(
+              spacing: context.wbSize.s12,
               children: tempArray,
             ),
           ),

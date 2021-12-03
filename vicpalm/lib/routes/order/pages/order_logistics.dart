@@ -71,7 +71,7 @@ class OrderLogistics extends StatelessWidget {
           Obx(() => _logisticsController.dataList.comName == null
               ? const SizedBox.shrink()
               : Container(
-                  // height: 3300,
+                  height: 3600,
                   width: MediaQuery.of(context).size.width,
                   padding: EdgeInsets.only(
                       bottom: MediaQuery.of(context).padding.bottom),

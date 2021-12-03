@@ -353,6 +353,10 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_
 import 'package:com_weclubbing_vicpalm/generated/json/pay_service_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/resident_function_filter_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_poster_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/merchant_poster_template_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/get_wechat_open_id_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_wechat_open_id_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -1912,6 +1916,57 @@ class JsonConvert<T> {
       case ResidentFunctionFilterListCateList:
         return residentFunctionFilterListCateListFromJson(
             data as ResidentFunctionFilterListCateList, json) as T;
+      case MerchantPosterEntity:
+        return merchantPosterEntityFromJson(data as MerchantPosterEntity, json)
+            as T;
+      case MerchantPosterBackground:
+        return merchantPosterBackgroundFromJson(
+            data as MerchantPosterBackground, json) as T;
+      case MerchantPosterImages:
+        return merchantPosterImagesFromJson(data as MerchantPosterImages, json)
+            as T;
+      case MerchantPosterTexts:
+        return merchantPosterTextsFromJson(data as MerchantPosterTexts, json)
+            as T;
+      case MerchantPosterBgPreview:
+        return merchantPosterBgPreviewFromJson(
+            data as MerchantPosterBgPreview, json) as T;
+      case MerchantPosterTemplateEntity:
+        return merchantPosterTemplateEntityFromJson(
+            data as MerchantPosterTemplateEntity, json) as T;
+      case MerchantPosterTemplateMediaImg:
+        return merchantPosterTemplateMediaImgFromJson(
+            data as MerchantPosterTemplateMediaImg, json) as T;
+      case MerchantPosterTemplateList:
+        return merchantPosterTemplateListFromJson(
+            data as MerchantPosterTemplateList, json) as T;
+      case MerchantPosterTemplateListData:
+        return merchantPosterTemplateListDataFromJson(
+            data as MerchantPosterTemplateListData, json) as T;
+      case MerchantPosterTemplateListDataBackground:
+        return merchantPosterTemplateListDataBackgroundFromJson(
+            data as MerchantPosterTemplateListDataBackground, json) as T;
+      case MerchantPosterTemplateListDataImages:
+        return merchantPosterTemplateListDataImagesFromJson(
+            data as MerchantPosterTemplateListDataImages, json) as T;
+      case MerchantPosterTemplateListDataTexts:
+        return merchantPosterTemplateListDataTextsFromJson(
+            data as MerchantPosterTemplateListDataTexts, json) as T;
+      case MerchantPosterTemplateListDataImageLoops:
+        return merchantPosterTemplateListDataImageLoopsFromJson(
+            data as MerchantPosterTemplateListDataImageLoops, json) as T;
+      case MerchantPosterTemplateListDataMediaImg:
+        return merchantPosterTemplateListDataMediaImgFromJson(
+            data as MerchantPosterTemplateListDataMediaImg, json) as T;
+      case MerchantPosterTemplateListDataBgPreview:
+        return merchantPosterTemplateListDataBgPreviewFromJson(
+            data as MerchantPosterTemplateListDataBgPreview, json) as T;
+      case MerchantPosterTemplateListDataTextLoops:
+        return merchantPosterTemplateListDataTextLoopsFromJson(
+            data as MerchantPosterTemplateListDataTextLoops, json) as T;
+      case MerchantPosterTemplateBgPreview:
+        return merchantPosterTemplateBgPreviewFromJson(
+            data as MerchantPosterTemplateBgPreview, json) as T;
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataFromJson(
             data as GetWechatOpenIdResponseData, json) as T;
@@ -3558,6 +3613,52 @@ class JsonConvert<T> {
       case ResidentFunctionFilterListCateList:
         return residentFunctionFilterListCateListToJson(
             data as ResidentFunctionFilterListCateList);
+      case MerchantPosterEntity:
+        return merchantPosterEntityToJson(data as MerchantPosterEntity);
+      case MerchantPosterBackground:
+        return merchantPosterBackgroundToJson(data as MerchantPosterBackground);
+      case MerchantPosterImages:
+        return merchantPosterImagesToJson(data as MerchantPosterImages);
+      case MerchantPosterTexts:
+        return merchantPosterTextsToJson(data as MerchantPosterTexts);
+      case MerchantPosterBgPreview:
+        return merchantPosterBgPreviewToJson(data as MerchantPosterBgPreview);
+      case MerchantPosterTemplateEntity:
+        return merchantPosterTemplateEntityToJson(
+            data as MerchantPosterTemplateEntity);
+      case MerchantPosterTemplateMediaImg:
+        return merchantPosterTemplateMediaImgToJson(
+            data as MerchantPosterTemplateMediaImg);
+      case MerchantPosterTemplateList:
+        return merchantPosterTemplateListToJson(
+            data as MerchantPosterTemplateList);
+      case MerchantPosterTemplateListData:
+        return merchantPosterTemplateListDataToJson(
+            data as MerchantPosterTemplateListData);
+      case MerchantPosterTemplateListDataBackground:
+        return merchantPosterTemplateListDataBackgroundToJson(
+            data as MerchantPosterTemplateListDataBackground);
+      case MerchantPosterTemplateListDataImages:
+        return merchantPosterTemplateListDataImagesToJson(
+            data as MerchantPosterTemplateListDataImages);
+      case MerchantPosterTemplateListDataTexts:
+        return merchantPosterTemplateListDataTextsToJson(
+            data as MerchantPosterTemplateListDataTexts);
+      case MerchantPosterTemplateListDataImageLoops:
+        return merchantPosterTemplateListDataImageLoopsToJson(
+            data as MerchantPosterTemplateListDataImageLoops);
+      case MerchantPosterTemplateListDataMediaImg:
+        return merchantPosterTemplateListDataMediaImgToJson(
+            data as MerchantPosterTemplateListDataMediaImg);
+      case MerchantPosterTemplateListDataBgPreview:
+        return merchantPosterTemplateListDataBgPreviewToJson(
+            data as MerchantPosterTemplateListDataBgPreview);
+      case MerchantPosterTemplateListDataTextLoops:
+        return merchantPosterTemplateListDataTextLoopsToJson(
+            data as MerchantPosterTemplateListDataTextLoops);
+      case MerchantPosterTemplateBgPreview:
+        return merchantPosterTemplateBgPreviewToJson(
+            data as MerchantPosterTemplateBgPreview);
       case GetWechatOpenIdResponseData:
         return getWechatOpenIdResponseDataToJson(
             data as GetWechatOpenIdResponseData);
@@ -5476,6 +5577,57 @@ class JsonConvert<T> {
     }
     if (type == (ResidentFunctionFilterListCateList).toString()) {
       return ResidentFunctionFilterListCateList().fromJson(json);
+    }
+    if (type == (MerchantPosterEntity).toString()) {
+      return MerchantPosterEntity().fromJson(json);
+    }
+    if (type == (MerchantPosterBackground).toString()) {
+      return MerchantPosterBackground().fromJson(json);
+    }
+    if (type == (MerchantPosterImages).toString()) {
+      return MerchantPosterImages().fromJson(json);
+    }
+    if (type == (MerchantPosterTexts).toString()) {
+      return MerchantPosterTexts().fromJson(json);
+    }
+    if (type == (MerchantPosterBgPreview).toString()) {
+      return MerchantPosterBgPreview().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateEntity).toString()) {
+      return MerchantPosterTemplateEntity().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateMediaImg).toString()) {
+      return MerchantPosterTemplateMediaImg().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateList).toString()) {
+      return MerchantPosterTemplateList().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListData).toString()) {
+      return MerchantPosterTemplateListData().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataBackground).toString()) {
+      return MerchantPosterTemplateListDataBackground().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataImages).toString()) {
+      return MerchantPosterTemplateListDataImages().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataTexts).toString()) {
+      return MerchantPosterTemplateListDataTexts().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataImageLoops).toString()) {
+      return MerchantPosterTemplateListDataImageLoops().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataMediaImg).toString()) {
+      return MerchantPosterTemplateListDataMediaImg().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataBgPreview).toString()) {
+      return MerchantPosterTemplateListDataBgPreview().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateListDataTextLoops).toString()) {
+      return MerchantPosterTemplateListDataTextLoops().fromJson(json);
+    }
+    if (type == (MerchantPosterTemplateBgPreview).toString()) {
+      return MerchantPosterTemplateBgPreview().fromJson(json);
     }
     if (type == (GetWechatOpenIdResponseData).toString()) {
       return GetWechatOpenIdResponseData().fromJson(json);
@@ -8748,6 +8900,105 @@ class JsonConvert<T> {
       return data
           .map<ResidentFunctionFilterListCateList>(
               (e) => ResidentFunctionFilterListCateList().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterEntity>[] is M) {
+      return data
+          .map<MerchantPosterEntity>((e) => MerchantPosterEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterBackground>[] is M) {
+      return data
+          .map<MerchantPosterBackground>(
+              (e) => MerchantPosterBackground().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterImages>[] is M) {
+      return data
+          .map<MerchantPosterImages>((e) => MerchantPosterImages().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTexts>[] is M) {
+      return data
+          .map<MerchantPosterTexts>((e) => MerchantPosterTexts().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterBgPreview>(
+              (e) => MerchantPosterBgPreview().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateEntity>[] is M) {
+      return data
+          .map<MerchantPosterTemplateEntity>(
+              (e) => MerchantPosterTemplateEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateMediaImg>[] is M) {
+      return data
+          .map<MerchantPosterTemplateMediaImg>(
+              (e) => MerchantPosterTemplateMediaImg().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateList>[] is M) {
+      return data
+          .map<MerchantPosterTemplateList>(
+              (e) => MerchantPosterTemplateList().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListData>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListData>(
+              (e) => MerchantPosterTemplateListData().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataBackground>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataBackground>(
+              (e) => MerchantPosterTemplateListDataBackground().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataImages>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataImages>(
+              (e) => MerchantPosterTemplateListDataImages().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataTexts>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataTexts>(
+              (e) => MerchantPosterTemplateListDataTexts().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataImageLoops>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataImageLoops>(
+              (e) => MerchantPosterTemplateListDataImageLoops().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataMediaImg>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataMediaImg>(
+              (e) => MerchantPosterTemplateListDataMediaImg().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataBgPreview>(
+              (e) => MerchantPosterTemplateListDataBgPreview().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateListDataTextLoops>[] is M) {
+      return data
+          .map<MerchantPosterTemplateListDataTextLoops>(
+              (e) => MerchantPosterTemplateListDataTextLoops().fromJson(e))
+          .toList() as M;
+    }
+    if (<MerchantPosterTemplateBgPreview>[] is M) {
+      return data
+          .map<MerchantPosterTemplateBgPreview>(
+              (e) => MerchantPosterTemplateBgPreview().fromJson(e))
           .toList() as M;
     }
     if (<GetWechatOpenIdResponseData>[] is M) {

@@ -18,6 +18,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -290,6 +291,29 @@ class BusinessCardController extends GetxController with BusinessCardService {
       DSToast.show(text: '该企业设置了不可分享');
       return;
     }
+  }
+
+  ///
+  ScrollController newsTypeScrollController = ScrollController();
+
+  /// 点击动态item
+  void handleNewsType(String? type, String typeName, int index) async {
+    var _toastCancelFunc =
+        DSToast.show(type: DSToastType.loading, text: 'loading'.tr);
+    _cardDetailController.curNewsType = type ?? '';
+    _cardDetailController.newsList.clear();
+    await newDSListController.silentRefresh();
+    _toastCancelFunc();
+
+    double offset = 68 * (index.toDouble() + 1);
+    if (type == '') {
+      offset = 0;
+    }
+    newsTypeScrollController.animateTo(
+      offset,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.decelerate,
+    );
   }
 
   /// 置顶
