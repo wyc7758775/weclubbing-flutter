@@ -22,6 +22,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
+import 'live_detail_page.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
@@ -219,7 +221,13 @@ class _LivePlayPageState extends State<LivePlayPage>
   Widget head() {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
+        Get.toNamed<dynamic>(
+          LivePageKeys.LiveDetailPage,
+          arguments: LiveDetailPageProps(
+            roomId: controller.chatroomInfo.id!,
+            merchantCode: controller.merchantInfo.merchant!.code!,
+          ),
+        );
       },
       child: Row(
         children: [
@@ -280,7 +288,14 @@ class _LivePlayPageState extends State<LivePlayPage>
                     onPress: () {
                       controller.merchantInfo.merchant?.isFavorites == 0
                           ? controller.collect()
-                          : Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
+                          : Get.toNamed<dynamic>(
+                              LivePageKeys.LiveDetailPage,
+                              arguments: LiveDetailPageProps(
+                                roomId: controller.chatroomInfo.id!,
+                                merchantCode:
+                                    controller.merchantInfo.merchant!.code!,
+                              ),
+                            );
                     },
                     child: Container(
                       width: 48,

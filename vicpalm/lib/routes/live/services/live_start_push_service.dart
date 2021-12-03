@@ -8,7 +8,6 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_ent
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_income_and_business_page.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
 /// 开始直播数据层服务
@@ -160,5 +159,34 @@ mixin LiveStartPushService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 设置房间私有（公有）属性
+  ///
+  /// 参数：
+  /// * [isPrivate] 类型: [int], 0关闭，1打开
+  /// * [chatroomId] 类型: [String], 房间ID
+  /// * [password] 类型: [String], 房间ID，关闭时不需要
+  ///
+  Future<bool> postSetChatroomPrivate(int isPrivate, String chatroomId,
+      {String? password}) async {
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.setChatroomPrivate,
+          query: <String, dynamic>{
+            'isPrivate': isPrivate,
+            'chatroomId': chatroomId,
+            'password': password
+          });
+      return _result.result;
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'setChatroomPrivate',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
   }
 }

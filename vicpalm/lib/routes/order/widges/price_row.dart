@@ -43,11 +43,11 @@ class PriceRow extends StatelessWidget {
       children: [
         Text(
           name,
-          style: context.t12.fw500.color_858c96(context),
+          style: context.t13.fw500.color_858c96(context),
         ),
         Text(
           data,
-          style: context.t12.fw500.color_858c96(context),
+          style: context.t13.fw500.color_858c96(context),
         ),
       ],
     );

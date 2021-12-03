@@ -1,11 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
@@ -15,12 +13,16 @@ class SimpleVideoProps {
   /// 构造
   const SimpleVideoProps({
     this.url,
+    this.splashUrl,
     this.autoPlay = true,
     this.looping = true,
   });
 
   ///
   final String? url;
+
+  ///
+  final String? splashUrl;
 
   ///
   final bool autoPlay;
@@ -43,6 +45,8 @@ class SimpleVideo extends StatefulWidget {
 class _SimpleVideoState extends State<SimpleVideo> {
   AliPlayerController? _controller;
 
+  String? _splashUrl;
+
   @override
   void initState() {
     initializePlayer();
@@ -57,6 +61,7 @@ class _SimpleVideoState extends State<SimpleVideo> {
 
   Future<void> initializePlayer() async {
     final _props = Get.arguments as SimpleVideoProps;
+    _splashUrl = _props.splashUrl;
     if (_props.url == null) {
       return;
     }
@@ -73,10 +78,11 @@ class _SimpleVideoState extends State<SimpleVideo> {
     if (_controller == null) {
       return const SizedBox.shrink();
     }
-    final _snapshot = OssHelper.snapshotVideo(_controller!.url);
+    final _snapshot = _splashUrl ?? OssHelper.snapshotVideo(_controller!.url);
     return OrientationBuilder(
       builder: (BuildContext context, Orientation orientation) {
         return Scaffold(
+          backgroundColor: Colors.black,
           body: Column(
             children: [
               if (_controller != null)

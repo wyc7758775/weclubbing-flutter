@@ -349,15 +349,11 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
           ));
         }
       }
-      return Row(
-        children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: widgets,
-            ),
-          )
-        ],
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: widgets,
+        ),
       );
     });
   }
@@ -516,6 +512,10 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
         child: Column(
           children: [
             DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(SettlePageKeys.settleInServices,
+                    parameters: {"addServiceListFunc": "addServiceListFunc"});
+              },
               child: ImageRightLeftRow(
                 height: 30,
                 rightStyle: context.t11.light,

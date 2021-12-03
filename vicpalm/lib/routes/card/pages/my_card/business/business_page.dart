@@ -376,7 +376,6 @@ class _BusinessPageState extends State<BusinessPage>
     return DSLoader(
         request: () async {
           await _cardDetailController.getMenuNames();
-
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) => _buildTabList(context));
