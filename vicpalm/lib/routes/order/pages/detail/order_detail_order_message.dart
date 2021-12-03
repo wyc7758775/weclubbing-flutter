@@ -63,13 +63,13 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   children: [
                     DSText(
                       data: "订单编号：",
-                      style: context.t12.fw500.color_858c96(context),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                     Row(
                       children: [
                         DSText(
                           data: orderDetailEntity.code,
-                          style: context.t12.fw500.color_858c96(context),
+                          style: context.t13.fw500.color_858c96(context),
                         ),
                         SizedBox(
                           width: context.wbSize.s12,
@@ -95,14 +95,14 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   children: [
                     DSText(
                       data: "购买时间：",
-                      style: context.t12.fw500.color_858c96(context),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                     DSText(
                       data: DateTime.fromMillisecondsSinceEpoch(
                               orderDetailEntity.createdTime!)
                           .format(format: "yyyy-MM-dd HH:mm")
                           .toString(),
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                   ],
                 ),
@@ -121,11 +121,11 @@ class OrderDetailOrderMessage extends StatelessWidget {
               children: [
                 DSText(
                   data: "支付方式：",
-                  style: context.t12.fw500.color_858c96(context),
+                  style: context.t13.fw500.color_858c96(context),
                 ),
                 DSText(
                   data: finalPayMode,
-                  style: context.t12.fw500.color_858c96(context),
+                  style: context.t13.fw500.color_858c96(context),
                 )
               ],
             ),

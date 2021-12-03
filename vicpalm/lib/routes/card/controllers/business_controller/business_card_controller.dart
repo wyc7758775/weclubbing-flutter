@@ -18,8 +18,10 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -291,6 +293,29 @@ class BusinessCardController extends GetxController with BusinessCardService {
     }
   }
 
+  ///
+  ScrollController newsTypeScrollController = ScrollController();
+
+  /// 点击动态item
+  void handleNewsType(String? type, String typeName, int index) async {
+    var _toastCancelFunc =
+        DSToast.show(type: DSToastType.loading, text: 'loading'.tr);
+    _cardDetailController.curNewsType = type ?? '';
+    _cardDetailController.newsList.clear();
+    await newDSListController.silentRefresh();
+    _toastCancelFunc();
+
+    double offset = 68 * (index.toDouble() + 1);
+    if (type == '') {
+      offset = 0;
+    }
+    newsTypeScrollController.animateTo(
+      offset,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.decelerate,
+    );
+  }
+
   /// 置顶
   void handleTopNewsInClerk(String? id) async {
     assert(id != null || id != '');
@@ -350,18 +375,20 @@ class BusinessCardController extends GetxController with BusinessCardService {
   void navRoutes<T>(
     BusinessCardRouteKeys key,
   ) {
-    Map<BusinessCardRouteKeys, Function> routes = {
-      BusinessCardRouteKeys.merchantIndex: navMerchant,
-      BusinessCardRouteKeys.navigate: navMap,
-      BusinessCardRouteKeys.dailyPoster: navDailyPoster,
-      BusinessCardRouteKeys.teamIm: navTeamIm,
-      BusinessCardRouteKeys.liveRoom: navLiveRoom,
-      BusinessCardRouteKeys.myTeam: navMyTeam,
-      BusinessCardRouteKeys.takeClerk: navTakeClerk,
-      BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
-      BusinessCardRouteKeys.goods: navGoodsDetail,
-    };
-    routes[key]!();
+    ThrottleHelper.throttle('clerk_nav', () {
+      Map<BusinessCardRouteKeys, Function> routes = {
+        BusinessCardRouteKeys.merchantIndex: navMerchant,
+        BusinessCardRouteKeys.navigate: navMap,
+        BusinessCardRouteKeys.dailyPoster: navDailyPoster,
+        BusinessCardRouteKeys.teamIm: navTeamIm,
+        BusinessCardRouteKeys.liveRoom: navLiveRoom,
+        BusinessCardRouteKeys.myTeam: navMyTeam,
+        BusinessCardRouteKeys.takeClerk: navTakeClerk,
+        BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
+        BusinessCardRouteKeys.goods: navGoodsDetail,
+      };
+      routes[key]!();
+    });
   }
 
   /// 跳转企业主页

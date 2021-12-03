@@ -362,7 +362,7 @@ class OrderAction extends StatelessWidget {
     } else {
       return Container(
         padding: EdgeInsets.only(
-            top: context.wbSize.s16, bottom: context.wbSize.s12),
+            top: context.wbSize.s12, bottom: context.wbSize.s12),
         child: Row(
           children: [
             _buildDeadline(),

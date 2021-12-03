@@ -72,13 +72,14 @@ class OrderAgent extends StatelessWidget {
         children: [
           Container(
             color: boxColor,
+            padding: EdgeInsets.symmetric(horizontal: context.wbSize.s4),
             child: Text(
               name,
               style: TextStyle(color: textColor, fontSize: 13),
             ),
           ),
           SizedBox(
-            width: DSCommonStyles.spacingXs,
+            width: context.wbSize.s8,
           ),
           DSTouchable(
               onPress: () => {
