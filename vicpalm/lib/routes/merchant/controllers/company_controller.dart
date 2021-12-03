@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
@@ -10,6 +12,8 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_ent
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/company_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
 
@@ -328,5 +332,45 @@ class CompanyController extends GetxController with CompanyService {
   Future<MerchantChartEntity> getMerchantChartData(
       {required String merchantCode}) async {
     return getMerchantChartDataService(merchantCode: merchantCode);
+  }
+
+  /// 企业海报模板
+  Future<List<MerchantPosterTemplateEntity>> getMerchantPostTemplate() async {
+    return await getMerchantPostTemplateService();
+  }
+
+  /// 企业海报
+  Future<MerchantPosterEntity> getMerchantPoster({
+    required String templateCode,
+    String? merchantCode,
+    List<String>? eventCodes,
+    String? clerkId,
+    String? showName,
+    String? showPhone,
+    String? onlyGoods,
+  }) async {
+    return getMerchantPosterService(
+      templateCode: templateCode,
+      merchantCode: merchantCode,
+      eventCodes: eventCodes,
+      clerkId: clerkId,
+      showName: showName,
+      showPhone: showPhone,
+      onlyGoods: onlyGoods,
+    );
+  }
+
+  /// 获取企业海报商品列表
+  Future<GetProductListResponseData> getMerchantShareGoods(
+      {required String storeCode, int? index, int? limit}) async {
+    return await getMerchantShareGoodsService(
+        storeCode: storeCode, index: index, limit: limit);
+  }
+
+  /// 获取名片商城海报商品列表
+  Future<GetCardMallGoodsListResponseData> getCardShopShareGoods(
+      {required String storeCode, int? index, int? limit}) async {
+    return await getCardShopShareGoodsService(
+        storeCode: storeCode, index: index, limit: limit);
   }
 }

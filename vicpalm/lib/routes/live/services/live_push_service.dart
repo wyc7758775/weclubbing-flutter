@@ -193,35 +193,6 @@ mixin LivePushService {
     return null;
   }
 
-  /// 设置房间私有（公有）属性
-  ///
-  /// 参数：
-  /// * [isPrivate] 类型: [int], 0关闭，1打开
-  /// * [chatroomId] 类型: [String], 房间ID
-  /// * [password] 类型: [String], 房间ID，关闭时不需要
-  ///
-  Future<bool?> postSetChatroomPrivate(int isPrivate, String chatroomId,
-      {String? password}) async {
-    try {
-      final _result = await ApiClient().postResult<Map<String, dynamic>>(
-          path: LiveApiKeys.setChatroomPrivate,
-          query: <String, dynamic>{
-            'isPrivate': isPrivate,
-            'chatroomId': chatroomId,
-            'password': password
-          });
-      return _result.result;
-    } catch (error, stackTrace) {
-      error.printError();
-      Logger().debug(
-        'setChatroomPrivate',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return false;
-  }
-
   /// 开启录制任务
   ///
   /// 参数

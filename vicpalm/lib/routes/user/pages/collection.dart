@@ -371,7 +371,7 @@ class _CollectionItemState extends State<CollectionItem> {
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
-                              Image.network(
+                              DSImage.network(
                                 _picture,
                                 width: 72,
                                 height: 72,

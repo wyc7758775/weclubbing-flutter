@@ -54,6 +54,18 @@ class SettleInController extends GetxController with SettleInService {
   }
 
   ///
+  final _touchItem = FeeItem().obs;
+
+  /// get
+  FeeItem get touchItem => _touchItem.value;
+
+  /// set
+  set touchItem(FeeItem val) {
+    _touchItem(val);
+    _touchItem.refresh();
+  }
+
+  ///
   final _chooseItem = FeeItem().obs;
 
   /// get

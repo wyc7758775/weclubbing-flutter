@@ -247,7 +247,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
           widgetArray.add(ImageRightLeftRow(
             paddingLeft: 0,
             paddingRight: 0,
-            imagePath: "assets/images/settlein/icon_name.png",
+            imagePath: "assets/images/settlein/icon_price.png",
             leftStyle: context.t16.normal,
             rightStyle: context.t12.light,
             leftText: "总计",
@@ -269,7 +269,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
           ImageRightLeftFill(
               paddingLeft: 0,
               paddingRight: 0,
-              imagePath: "assets/images/settlein/icon_name.png",
+              imagePath: "assets/images/settlein/channelReferees.png",
               textController: _controller.promoterController,
               leftText: "邀请码",
               leftStyle: context.t16.normal,

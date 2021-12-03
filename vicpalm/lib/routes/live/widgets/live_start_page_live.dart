@@ -21,9 +21,12 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
   @override
   bool get wantKeepAlive => true;
 
-  bool _isSecret = false;
-
   final _controller = Get.find<LiveStartPushController>();
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,24 +76,31 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                                     color: Colors.white, fontSize: 14),
                               ),
                             ),
-                          DSCell(
-                            title: '直播间私密房间',
-                            rightIconWidget: DSSwitch(
-                              value: _isSecret,
-                              onChange: ({required bool value}) {
-                                setState(() {
-                                  _isSecret = !_isSecret;
-                                });
-                              },
-                            ),
-                          ),
-                          if (_isSecret)
-                            TextField(
-                              autofocus: true,
+                          Obx(() {
+                            final _isPrivate = _controller.openPrivate;
+                            return DSCell(
+                              title: '直播间私密房间',
+                              rightIconWidget: DSSwitch(
+                                value: _isPrivate,
+                                onChange: ({required bool value}) {
+                                  _controller.openPrivate = value;
+                                },
+                              ),
+                            );
+                          }),
+                          Obx(() {
+                            final _isPrivate = _controller.openPrivate;
+                            if (!_isPrivate) {
+                              return const SizedBox.shrink();
+                            }
+                            return TextField(
+                              controller: _controller.privatePasswordCtrl,
+                              inputFormatters: [_controller.privatePasswordFt],
+                              autofocus: false,
                               autocorrect: false,
                               enableSuggestions: false,
                               scrollPadding: EdgeInsets.zero,
-                              keyboardType: TextInputType.number,
+                              textInputAction: TextInputAction.done,
                               style: CustomTheme.title3
                                   .copyWith(color: Colors.white),
                               decoration: InputDecoration(
@@ -109,9 +119,16 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                                 required bool isFocused,
                               }) =>
                                   null,
-                              maxLength: 11,
-                              // onChanged: _handlePhoneChange,
-                            ),
+                              maxLength: 6,
+                              onChanged: (val) {
+                                _controller.privatePassword = val;
+                              },
+                              onSubmitted: (_) {
+                                _controller.openPrivate =
+                                    _controller.openPrivate;
+                              },
+                            );
+                          }),
                           const Padding(
                             padding: EdgeInsets.only(left: 12),
                             child: DSDivider(),
