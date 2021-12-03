@@ -1,16 +1,22 @@
+import 'dart:typed_data';
 import 'dart:ui';
+import 'dart:ui' as ui;
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
@@ -45,6 +51,15 @@ class _MerchantPostState extends State<MerchantPost> {
 
   /// 类型索引
   final typeIndex = 0.obs;
+
+  /// 二维码索引
+  final qrCodeIndex = 0.obs;
+
+  /// 显示合伙人姓名
+  final showPartnerName = true.obs;
+
+  /// 显示合伙人电话
+  final showPartnerPhone = true.obs;
 
   /// 海报模板数据
   final templateList = <MerchantPosterTemplateEntity>[].obs;
@@ -82,10 +97,21 @@ class _MerchantPostState extends State<MerchantPost> {
               .templateCode ??
           "";
       final poster = await controller.getMerchantPoster(
-          templateCode: templateCode,
-          merchantCode: merchantCode,
-          eventCodes: eventCodes);
-      Future.delayed(const Duration(seconds: 1), () {
+        templateCode: templateCode,
+        merchantCode: merchantCode,
+        eventCodes: eventCodes,
+        clerkId: clerkId.isNotEmpty ? clerkId : null,
+        showPhone: showPartnerPhone.value ? "1" : "0",
+        showName: showPartnerName.value ? "1" : "0",
+      );
+
+      final temp = DSToast.show(
+          type: DSToastType.loading,
+          text: "正在制作...",
+          duration: const Duration(seconds: 5));
+
+      Future.delayed(const Duration(seconds: 5), () {
+        temp();
         posterUrl(poster.url ?? "");
       });
     }
@@ -100,9 +126,27 @@ class _MerchantPostState extends State<MerchantPost> {
           child: Column(
             children: [
               getAppBar(),
-              Expanded(child: getGoods()),
+              Expanded(
+                  child: Stack(
+                children: [
+                  getGoods(),
+                  DSTouchable(
+                      onPress: () {
+                        toolType(0);
+                      },
+                      child: Container())
+                ],
+              )),
               Obx(() {
-                return toolType.value == 0 ? getTool() : getModel();
+                return toolType.value == 0
+                    ? getTool()
+                    : toolType.value == 1
+                        ? getModel()
+                        : toolType.value == 2
+                            ? getQRCode()
+                            : toolType.value == 3
+                                ? getPartner()
+                                : getShareView();
               }),
             ],
           ),
@@ -154,11 +198,18 @@ class _MerchantPostState extends State<MerchantPost> {
               )),
           const SizedBox(width: 26),
           DSTouchable(
+              onPress: () {
+                if (templateList.isEmpty || posterUrl.isEmpty) {
+                  DSToast.show(text: "正在制作海报，请稍等");
+                  return;
+                }
+                toolType(9);
+              },
               child: DSIcon(
-            icon: Iconfont.iconShareBack,
-            size: 25,
-            color: DSColors.white,
-          )),
+                icon: Iconfont.iconShareBack,
+                size: 25,
+                color: DSColors.white,
+              )),
         ],
       ),
     );
@@ -178,7 +229,7 @@ class _MerchantPostState extends State<MerchantPost> {
             "模板工具",
             style: TextStyle(fontSize: 14, color: DSColors.black3),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 24),
           Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -218,6 +269,44 @@ class _MerchantPostState extends State<MerchantPost> {
                       )
                     ],
                   )),
+              if (clerkId.isNotEmpty)
+                DSTouchable(
+                    onPress: () {
+                      toolType(2);
+                    },
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          "assets/images/merchant/icon_merchant_class_more.png",
+                          width: 20,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          "二维码",
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 14),
+                        )
+                      ],
+                    )),
+              if (clerkId.isNotEmpty)
+                DSTouchable(
+                    onPress: () {
+                      toolType(3);
+                    },
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          "assets/images/merchant/icon_merchant_class_more.png",
+                          width: 20,
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          "合伙人信息",
+                          style:
+                              TextStyle(color: DSColors.black3, fontSize: 14),
+                        )
+                      ],
+                    )),
             ],
           )),
           Text(
@@ -262,7 +351,7 @@ class _MerchantPostState extends State<MerchantPost> {
                 padding: const EdgeInsets.only(left: 24),
                 child: Icon(
                   Icons.keyboard_arrow_left_outlined,
-                  size: 20,
+                  size: 25,
                   color: DSColors.black3,
                 ),
               )),
@@ -373,12 +462,306 @@ class _MerchantPostState extends State<MerchantPost> {
     );
   }
 
+  /// 二维码
+  Widget getQRCode() {
+    return Container(
+      height: 180,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Obx(() {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DSTouchable(
+                    onPress: () {
+                      toolType(0);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 24),
+                      child: Icon(
+                        Icons.keyboard_arrow_left_outlined,
+                        size: 25,
+                        color: DSColors.black3,
+                      ),
+                    )),
+                DSTouchable(
+                    onPress: () {
+                      toolType(0);
+                      getPoster();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: Text(
+                        "确定",
+                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      ),
+                    ))
+              ],
+            ),
+            const SizedBox(height: 12),
+            DSTouchable(
+                onPress: () {
+                  qrCodeIndex(0);
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            color: DSColors.borderColor, width: 0.5)),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        qrCodeIndex.value == 0
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        size: 20,
+                        color: DSColors.primaryColor,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        "显示名片二维码",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                )),
+            DSTouchable(
+                onPress: () {
+                  qrCodeIndex(1);
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            color: DSColors.borderColor, width: 0.5)),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        qrCodeIndex.value == 1
+                            ? Icons.radio_button_checked
+                            : Icons.radio_button_off,
+                        size: 20,
+                        color: DSColors.primaryColor,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        "只显示商城二维码",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ))
+          ],
+        );
+      }),
+    );
+  }
+
+  /// 合伙人
+  Widget getPartner() {
+    return Container(
+      height: 180,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Obx(() {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                DSTouchable(
+                    onPress: () {
+                      toolType(0);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(left: 24),
+                      child: Icon(
+                        Icons.keyboard_arrow_left_outlined,
+                        size: 25,
+                        color: DSColors.black3,
+                      ),
+                    )),
+                DSTouchable(
+                    onPress: () {
+                      toolType(0);
+                      getPoster();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: 12),
+                      child: Text(
+                        "确定",
+                        style: TextStyle(color: DSColors.black3, fontSize: 12),
+                      ),
+                    ))
+              ],
+            ),
+            const SizedBox(height: 12),
+            DSTouchable(
+                onPress: () {
+                  qrCodeIndex(0);
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            color: DSColors.borderColor, width: 0.5)),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "显示合伙人姓名",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                      CupertinoSwitch(
+                          activeColor: DSColors.primaryColor,
+                          value: showPartnerName.value,
+                          onChanged: (value) {
+                            showPartnerName(value);
+                          })
+                    ],
+                  ),
+                )),
+            DSTouchable(
+                onPress: () {
+                  qrCodeIndex(1);
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            color: DSColors.borderColor, width: 0.5)),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "只显示商城二维码",
+                        style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      ),
+                      CupertinoSwitch(
+                          activeColor: DSColors.primaryColor,
+                          value: showPartnerPhone.value,
+                          onChanged: (value) {
+                            showPartnerPhone(value);
+                          })
+                    ],
+                  ),
+                ))
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget getShareView() {
+    const shareData = [
+      {"title": "微信", "icon": "assets/images/share/wfriend@3x.png"},
+      {"title": "朋友圈", "icon": "assets/images/share/pengyouquan@3x.png"},
+      {"title": "保存到本地", "icon": "assets/images/share/share_link@3x.png"}
+    ];
+
+    return Container(
+      height: 180,
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+        color: DSColors.white,
+      ),
+      child: Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              color: DSColors.white,
+            ),
+            child: Column(
+              children: [
+                const SizedBox(height: 8),
+                Text(
+                  "分享海报",
+                  style: TextStyle(color: DSColors.black3, fontSize: 14),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: shareData.asMap().keys.map((index) {
+                    return DSTouchable(
+                        onPress: () {
+                          click(index);
+                        },
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              shareData[index]["icon"].toString(),
+                              width: 30,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              shareData[index]["title"].toString(),
+                              style: TextStyle(
+                                  color: DSColors.black3, fontSize: 12),
+                            ),
+                          ],
+                        ));
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+          Container(
+            height: 12,
+            color: DSColors.color_F2,
+          ),
+          DSTouchable(
+            onPress: () {
+              toolType(0);
+            },
+            child: Container(
+              height: 45,
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(4),
+                  color: DSColors.white),
+              child: Text(
+                "取消",
+                style: TextStyle(color: DSColors.black6, fontSize: 14),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
   Widget getGoods() {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 48),
       child: Center(
         child: Obx(() {
-          print(posterUrl.value);
+          print(posterUrl);
           if (posterUrl.isEmpty) {
             return Container();
           }
@@ -432,5 +815,19 @@ class _MerchantPostState extends State<MerchantPost> {
         children: list,
       ),
     );
+  }
+
+  ///
+  Future<void> click(int index) async {
+    if (index == 0) {
+      ShareUtil().shareImage(image: posterUrl.value);
+    } else if (index == 1) {
+      ShareUtil().shareImage(image: posterUrl.value, scene: WXScene.TIMELINE);
+    } else if (index == 2) {
+      await Util.save(url: posterUrl.value);
+      DSToast.show(
+        text: '海报已保存到相册',
+      );
+    }
   }
 }

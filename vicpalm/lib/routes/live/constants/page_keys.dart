@@ -32,4 +32,7 @@ class LivePageKeys {
 
   /// 直播-主播端-预播详情
   static const String livePushPrepareDetails = '/livePushPrepareDetails';
+
+  /// 直播-主播端-编辑直播间信息
+  static const String livePushEditorInfoPage = '/livePushEditorInfoPage';
 }
