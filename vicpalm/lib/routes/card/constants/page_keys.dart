@@ -77,4 +77,7 @@ class CardPageKeys {
 
   /// 企业同事/旗下精英
   static const String colleagueAddress = '/colleagueAddress';
+
+  /// 邀请海报
+  static const String invitePartners = "/invitePartners";
 }

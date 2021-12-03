@@ -135,6 +135,7 @@ flutter:
     - assets/images/emoji/
     - assets/images/card/
     - assets/images/card/tempCard/
+    - assets/images/card/invite_partners/
     - assets/images/card/business/
     - assets/images/e_sign/
     - assets/images/goods_manage/

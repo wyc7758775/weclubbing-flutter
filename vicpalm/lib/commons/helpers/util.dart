@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
@@ -229,5 +231,15 @@ class Util {
     frame ??= 1;
     final int videoImageFrame = frame * 1000;
     return '$uri?x-oss-process=video/snapshot,t_$videoImageFrame,f_jpg,ar_auto';
+  }
+
+  /// create by 韦斌 on 2021/12/2 19:13
+  /// 说明: 获取分享的随机数: 随机数是1 -8 位的随机数，不是固定8位
+  static String getBatchShare({required String userId}) {
+    final startTimestamp = DateTime.now().millisecondsSinceEpoch; // 时间戳
+    final randomNum = Random().nextInt(100000000); // 随机数
+    final batchShare = "app_${userId}_${startTimestamp}_$randomNum";
+
+    return batchShare;
   }
 }

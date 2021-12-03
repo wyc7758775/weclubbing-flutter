@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
@@ -63,7 +64,9 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           MediaQuery.of(context).size.height * 0.7));
     });
 
-    type(Get.arguments["type"]! as CardJumpType);
+    if (Get.arguments["type"] != null) {
+      type(Get.arguments["type"]! as CardJumpType);
+    }
 
     // if (type.value == CardJumpType.card) {
     //   Future.delayed(Duration.zero, loadData);
@@ -316,7 +319,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     String? text,
   }) {
     return Expanded(
-      child: DSTouchable(
+      child: InkWell(
+        onTap: onTap,
         child: Column(
           children: [
             DSImage.asset(
@@ -329,6 +333,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
             ),
             Text(
               text ?? "邀请",
+              maxLines: 1,
               style: context.t12,
             ),
           ],
@@ -358,6 +363,36 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
                 children: [
                   invitePopupItem(
                     text: "共享合伙人海报",
+                    onTap: () {
+                      Get.back<dynamic>();
+                      Get.toNamed<dynamic>(
+                        CardPageKeys.invitePartners,
+                        arguments: {
+                          "role": _allCardData.value.role,
+                          "merchantCode": _allCardData.value.merchantCode,
+                          "isShowRolesStatus": 2,
+                        },
+                      );
+                    },
+                  ),
+                  invitePopupItem(
+                    text: "共享合伙人海报",
+                    onTap: () {
+                      Get.back<dynamic>();
+                      Get.toNamed<dynamic>(
+                        CardPageKeys.invitePartners,
+                        arguments: {
+                          "item": InvitePartnersRequest(
+                            role: _allCardData.value.role,
+                            merchantCode: _allCardData.value.merchantCode,
+                            isShowRolesStatus: 2,
+                          ),
+                        },
+                      );
+                    },
+                  ),
+                  invitePopupItem(
+                    text: "邀请共享合伙人邀请共享合伙人邀请共享合伙人",
                     onTap: () {},
                   ),
                   invitePopupItem(
