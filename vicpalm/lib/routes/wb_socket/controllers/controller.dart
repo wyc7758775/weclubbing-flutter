@@ -511,15 +511,7 @@ class WBSocketController extends GetxController with WBSocketUtilMixin {
     if (!_success) {
       return _success;
     }
-    // final _data = {
-    //   'type': WBSocketMsgPushType.liveJoinGroup,
-    //   'typeCode': WBSocketMsgPushType.liveJoinGroup,
-    // };
-    // if (data != null) {
-    //   data['type'] = WBSocketMsgPushType.liveJoinGroup;
-    //   data['typeCode'] = WBSocketMsgPushType.liveJoinGroup;
-    // }
-    return pushToGroupWithData(groupId); // , data: data ?? _data
+    return pushToGroupWithData(groupId);
   }
 
   /// 推送文件给群组
