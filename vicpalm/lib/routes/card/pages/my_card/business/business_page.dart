@@ -302,7 +302,7 @@ class _BusinessPageState extends State<BusinessPage>
               ),
               BusinessCardCopartner(),
               BusinessCardLive(),
-              const BusinessCardSign(),
+              BusinessCardSign(),
             ],
           ),
         ));

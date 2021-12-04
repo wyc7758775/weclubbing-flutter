@@ -77,4 +77,7 @@ class CardPageKeys {
 
   /// 企业同事/旗下精英
   static const String colleagueAddress = '/colleagueAddress';
+
+  /// 名片签名列表
+  static const String signContext = '/signContext';
 }

@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
@@ -299,6 +300,29 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getOrderList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取最新的名片模版
+  /// @clerkId: 名片id
+  Future<BusinessCardSignLatestEntity?> getLastSignContext({
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<BusinessCardSignLatestEntity>(
+        path: MyCardApi.signContextLatest,
+        query: <String, String>{
+          'clerkId': clerkId,
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getLastSignContext',
         error: error,
       );
     }

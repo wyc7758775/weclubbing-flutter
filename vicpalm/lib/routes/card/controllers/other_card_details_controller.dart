@@ -194,6 +194,17 @@ class OtherCardDetailsController extends GetxController
     _curNewsType(value);
   }
 
+  /// 最新的选择的名片签名
+  final _signContextLast = ''.obs;
+
+  ///
+  String get signContextLast => _signContextLast.value;
+
+  ///
+  set signContextLast(String value) {
+    _signContextLast(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -331,7 +342,21 @@ class OtherCardDetailsController extends GetxController
             List.generate(_newsTags!.length, (index) => GlobalKey());
       }
     } catch (error) {
-      Logger().debug('_resultNewsTags', error: error);
+      Logger().debug('getNewsTypeList', error: error);
+    }
+  }
+
+  /// 获取最新的名片签名
+  // Future<BusinessCardSignLatestEntity?> getLastSignContext({
+  Future<void> getSignLast() async {
+    try {
+      final _result =
+          await getLastSignContext(clerkId: _cardDetails.value.clerkId ?? '');
+      if (_result != null && _result.content != null) {
+        _signContextLast(_result.content);
+      }
+    } catch (error) {
+      Logger().debug('getSignLast', error: error);
     }
   }
 
