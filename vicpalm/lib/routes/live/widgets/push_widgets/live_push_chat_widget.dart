@@ -62,10 +62,11 @@ class LivePushChatWidget extends GetView<LiveChatController> {
               () {
                 final _messages = controller.messages;
                 return DSListView.builder(
-                  reverse: true,
+                  controller: controller.scrollController,
+                  physics: const ClampingScrollPhysics(),
                   itemCount: _messages.length,
                   itemBuilder: _messageItemBuilder,
-                  listDelegate: const DSListDelegate(closeToTrailing: true),
+                  listDelegate: const DSListDelegate(),
                 );
               },
             )),

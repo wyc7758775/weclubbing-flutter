@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 
 /// 控制器
@@ -28,6 +29,10 @@ class LiveChatController extends GetxController
 
   /// 是否初始化
   final isInit = false.obs;
+
+  /// 是否滚动到底部
+  bool get isScrollEnd => _isScrollEnd.value;
+  final _isScrollEnd = true.obs;
 
   /// 聊天记录
   List<EMMessage> get messages => _messages;
@@ -60,6 +65,20 @@ class LiveChatController extends GetxController
   @override
   void onInit() {
     super.onInit();
+    scrollController.addListener(() {
+      final _nextIsScrollEnd =
+          scrollController.position.maxScrollExtent == scrollController.offset;
+      if (_nextIsScrollEnd != isScrollEnd) {
+        _isScrollEnd(_nextIsScrollEnd);
+      }
+    });
+    focusNode.addListener(() {
+      print(isScrollEnd);
+      // 若滚动视图处于最底部并且键盘弹起，则滚动到底部
+      if (focusNode.hasFocus && isScrollEnd) {
+        scrollToEnd();
+      }
+    });
   }
 
   /// 初始化
@@ -93,10 +112,17 @@ class LiveChatController extends GetxController
     }
   }
 
+  /// 滚动到最底部
+  void scrollToEnd() {
+    SchedulerBinding.instance!.addPostFrameCallback((_) {
+      scrollController.jumpTo(scrollController.position.maxScrollExtent);
+    });
+  }
+
   /// 发送消息
   Future<void> _sendMessages(List<EMMessage> messages) async {
     if (messages.isNotEmpty) {
-      _setMessages(messages);
+      _setMessages(messages, isSend: true);
       await Future<void>.delayed(const Duration(milliseconds: 100));
       for (final e in messages) {
         await EMClient().chatManager.sendMessage(e);
@@ -105,7 +131,10 @@ class LiveChatController extends GetxController
   }
 
   /// 更新消息记录及排序
-  void _setMessages(List<EMMessage> messages) {
+  void _setMessages(
+    List<EMMessage> messages, {
+    bool isSend = false,
+  }) {
     final _nextMessages = [...messages, ..._messages];
     // 去除无用消息
     _nextMessages.removeWhere((e) =>
@@ -116,9 +145,13 @@ class LiveChatController extends GetxController
         e.body == null ||
         e.chatType != EMMessageChatType.ChatRoom);
     // 排序
-    _nextMessages.sort((a, b) => b.localTime.compareTo(a.localTime));
+    _nextMessages.sort((a, b) => a.localTime.compareTo(b.localTime));
     // 重置
     _messages.assignAll(_nextMessages);
+    // 若滚动视图处于最底部或者发送，则滚动到底部
+    if (isScrollEnd || isSend) {
+      scrollToEnd();
+    }
   }
 
   /// 收到消息[messages]
