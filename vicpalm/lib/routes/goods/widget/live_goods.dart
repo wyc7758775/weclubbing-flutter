@@ -191,7 +191,7 @@ class LiveGoodsView extends StatelessWidget {
                                       Text(
                                         item.affiliationsCount! < 10000
                                             ? "${item.affiliationsCount}人"
-                                            : "${item.affiliationsCount! / 10000}万人",
+                                            : "${(item.affiliationsCount! / 10000).toString().substring(0, 4)}万人",
                                         style: context.t12.color_white(context),
                                       )
                                   ],
