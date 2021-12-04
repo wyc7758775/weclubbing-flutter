@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_color_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/material.dart';
@@ -32,17 +31,15 @@ class BusinessCardCoverShare extends StatelessWidget {
         ),
         color: Colors.blue,
       ),
-      child: Container(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: Get.context!.wbSize.s20,
-            ),
-            _buildProfileInfo(),
-            _buildCardInfo(),
-          ],
-        ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: Get.context!.wbSize.s20,
+          ),
+          _buildProfileInfo(),
+          _buildCardInfo(),
+        ],
       ),
     );
   }

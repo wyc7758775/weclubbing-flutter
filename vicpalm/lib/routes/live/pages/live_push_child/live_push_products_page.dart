@@ -3,7 +3,6 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_control
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
 import 'package:flutter/material.dart';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -162,21 +161,28 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
             children: [
               Expanded(
                   child: Row(
-                children: const [
+                children: [
                   DSText(
-                    type: DSTextType.title3,
+                    style: const TextStyle(
+                      color: Colors.red,
+                      fontSize: 16,
+                    ),
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data: '¥200',
+                    data:
+                        '¥${_livePushController.fen2Yuan(item.minPrice as int)}',
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   DSText(
-                    type: DSTextType.title3,
+                    style: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 10,
+                    ),
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data: '3人已购',
+                    data: '${item.totalNum}人已购',
                   ),
                 ],
               )),

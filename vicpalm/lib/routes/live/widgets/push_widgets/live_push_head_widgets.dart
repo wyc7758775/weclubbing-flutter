@@ -113,7 +113,10 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                         type: DSButtonType.primary,
                         size: DSButtonSize.small,
                         text: '编辑',
-                        onPress: () {},
+                        onPress: () {
+                          Get.toNamed<void>(
+                              LivePageKeys.livePushEditorInfoPage);
+                        },
                       )
                     ],
                   ),

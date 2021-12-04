@@ -42,9 +42,9 @@ mixin WBSocketUtilMixin {
 
   /// 解析数据
   Map<String, dynamic>? parseData(List<int> data) {
-    final _reader = ByteDataReader();
-    int _len = 0;
     try {
+      final _reader = ByteDataReader();
+      int _len = 0;
       _reader.add(data);
       _len = _reader.readUint16(Endian.big) - 4;
       _reader.readInt32(Endian.big);
@@ -64,8 +64,8 @@ mixin WBSocketUtilMixin {
 
   /// 打包数据
   List<int>? packageData(int code, {Map<String, dynamic>? data}) {
-    final _writer = ByteDataWriter();
     try {
+      final _writer = ByteDataWriter();
       final _json = json.encode(data);
       final _jsonBytes = utf8.encode(_json);
       final _len = _jsonBytes.length + 4;
