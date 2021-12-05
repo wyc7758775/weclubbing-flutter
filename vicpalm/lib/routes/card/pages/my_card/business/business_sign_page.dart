@@ -5,11 +5,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_cover_sh
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get_connect/http/src/status/http_status.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -152,7 +155,130 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     return Container(
       color: Get.context!.color_white,
       width: double.infinity,
-      height: 100,
+      child: Column(
+        children: [
+          SizedBox(
+            height: Get.context!.wbSize.s8,
+          ),
+          _packTitle('名片签名', _buildSaveSignButton()),
+          DSField(
+            hint: '请文明填写，勿含任何涉及政治、暴力、色情、侮辱等信息',
+            value: "",
+            showError: true,
+            showMax: true,
+            maxLength: 30,
+            maxLine: 3,
+            change: (text) {},
+          ),
+          const DSDivider(),
+          SizedBox(
+            height: Get.context!.wbSize.s12,
+          ),
+          _packTitle('签名模版', null),
+          _packCellItem(value: '董事长早上好，各位领导同事们早上好！'),
+          SizedBox(
+            height: Get.context!.wbSize.s12,
+          ),
+          _packCellItem(value: '董事长早上好，各位领导同事们早上好！'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSaveSignButton() {
+    return DSTouchable(
+      onPress: () {},
+      child: Text(
+        '保存签名，并存入模版',
+        style: Get.context!.t12.fw500.color_primary(context),
+      ),
+    );
+  }
+
+  Widget _packTitle(String name, Widget? rightWidget) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      height: 38,
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              name,
+              style: Get.context!.t15.fw500.color_27292b(context),
+            ),
+            if (rightWidget != null) rightWidget
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _packCellItem({String? value}) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      margin: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      decoration: BoxDecoration(
+        color: Get.context!.color_f8f8f8,
+        borderRadius: BorderRadius.circular(Get.context!.wbSize.radius12),
+      ),
+      child: Column(
+        children: [
+          SizedBox(
+            height: Get.context!.wbSize.s12,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 300,
+                child: Text(
+                  value ?? '',
+                  style: Get.context!.t14.fw400.color_27292b(context),
+                ),
+              ),
+              const DSIcon(
+                icon: DSIcons.musicO,
+              ),
+            ],
+          ),
+          SizedBox(
+            height: Get.context!.wbSize.s16,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                decoration: BoxDecoration(
+                  borderRadius:
+                      BorderRadius.circular(Get.context!.wbSize.radius12),
+                  border: Border.all(
+                      color: Get.context!.color_primary,
+                      width: 1,
+                      style: BorderStyle.solid),
+                ),
+                child: Text(
+                  '当前使用中',
+                  style: Get.context!.t12.fw400.color_2e6dff(context),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  vertical: Get.context!.wbSize.s12,
+                ),
+                child: Center(
+                  child: Text(
+                    '删除',
+                    style: Get.context!.t12.fw400.color_858c96(context),
+                  ),
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
     );
   }
 

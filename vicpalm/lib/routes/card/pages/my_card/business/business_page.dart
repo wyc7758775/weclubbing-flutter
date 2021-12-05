@@ -232,11 +232,9 @@ class _BusinessPageState extends State<BusinessPage>
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        DSRefresher.builder(builder: _buildContainer),
-        // editAndSaveView(context)
-      ],
+    return DSRefresher.builder(
+      scrollController: _cardDetailController.scrollController,
+      builder: _buildContainer,
     );
   }
 
@@ -341,6 +339,7 @@ class _BusinessPageState extends State<BusinessPage>
     return Obx(() => Container(
         color: Colors.white,
         child: DSTabBar(
+            key: _cardDetailController.keyByMenu,
             controller: _tabController,
             labelPadding: EdgeInsets.zero,
             indicator: DSTabBarBoxIndicator(

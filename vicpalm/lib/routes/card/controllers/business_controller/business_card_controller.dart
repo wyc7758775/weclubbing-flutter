@@ -296,6 +296,8 @@ class BusinessCardController extends GetxController with BusinessCardService {
   void handleFunction(String type) {
     if (type == BusinessFunctions.share) {
       share();
+    } else if (type == BusinessFunctions.market) {
+      scrollMarket();
     }
   }
 
@@ -305,6 +307,16 @@ class BusinessCardController extends GetxController with BusinessCardService {
       DSToast.show(text: '该企业设置了不可分享');
       return;
     }
+  }
+
+  /// 名片商城
+  /// todo: 说是拿不到可以滑动的views？？？不理解
+  void scrollMarket() {
+    _cardDetailController.scrollController.animateTo(
+      400,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.decelerate,
+    );
   }
 
   ///

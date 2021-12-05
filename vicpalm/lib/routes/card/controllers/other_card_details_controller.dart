@@ -205,6 +205,23 @@ class OtherCardDetailsController extends GetxController
     _signContextLast(value);
   }
 
+  /// 菜单
+  static final _keyByMenu = GlobalKey().obs;
+
+  ///
+  GlobalKey get keyByMenu => _keyByMenu.value;
+
+  ///
+  set keyByMenu(GlobalKey value) {
+    _keyByMenu(value);
+  }
+
+  /// 滑动构造函数实例化
+  final scrollController = ScrollController();
+
+  // /// 滑动控制器
+  // ScrollController get scrollController => _scrollController;
+
   /// 初始化
   @override
   void onInit() {
