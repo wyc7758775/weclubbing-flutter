@@ -249,8 +249,17 @@ class Util {
         ByteData? byteData =
             await info.image.toByteData(format: ImageByteFormat.png);
         if (byteData != null) {
-          await ImageGallerySaver.saveImage(byteData.buffer.asUint8List());
-          DSToast.show(text: "保存成功");
+          dynamic result =
+              await ImageGallerySaver.saveImage(byteData.buffer.asUint8List());
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       },
     ));

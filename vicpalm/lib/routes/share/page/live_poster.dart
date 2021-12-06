@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -18,15 +20,15 @@ export 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: SharePageKeys.livePoster)
-class CardPoster extends StatefulWidget {
+class LivePoster extends StatefulWidget {
   ///
-  const CardPoster({Key? key}) : super(key: key);
+  const LivePoster({Key? key}) : super(key: key);
 
   @override
-  _CardPosterState createState() => _CardPosterState();
+  _LivePosterState createState() => _LivePosterState();
 }
 
-class _CardPosterState extends State<CardPoster> {
+class _LivePosterState extends State<LivePoster> {
   final showShare = false.obs;
 
   /// 截图key
@@ -40,6 +42,10 @@ class _CardPosterState extends State<CardPoster> {
     "assets/images/live/icon_live_poster_bg_blue.png",
     "assets/images/live/icon_live_poster_bg_purple.png"
   ];
+
+  final roomInfo = Get.arguments["data"] as ChatroomInfo;
+
+  final merchantInfo = Get.arguments["merchant"] as MerchantInfo;
 
   final dataList = <Map<String, dynamic>>[];
 
@@ -283,8 +289,8 @@ class _CardPosterState extends State<CardPoster> {
                   IntrinsicHeight(
                     child: Row(
                       children: [
-                        Image.network(
-                          CardCommon.squareImage,
+                        DSImage.network(
+                          roomInfo.bgUrl ?? "",
                           width: imgHead,
                           height: imgHead,
                         ),
@@ -294,12 +300,12 @@ class _CardPosterState extends State<CardPoster> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "掌创客服",
+                              roomInfo.name ?? "",
                               style: TextStyle(
                                   color: DSColors.black3, fontSize: 14),
                             ),
                             Text(
-                              "软件",
+                              merchantInfo.merchant?.tagName ?? "",
                               style: TextStyle(
                                   color: DSColors.primaryColor, fontSize: 10),
                             )
@@ -308,21 +314,18 @@ class _CardPosterState extends State<CardPoster> {
                       ],
                     ),
                   ),
-                  Container(
-                    child: Column(
-                      children: [
-                        Image.network(
-                          CardCommon.squareImage,
-                          width: qrCodeImg,
-                          height: qrCodeImg,
-                        ),
-                        Text(
-                          "【扫码看直播】",
-                          style:
-                              TextStyle(color: DSColors.black6, fontSize: 11),
-                        )
-                      ],
-                    ),
+                  Column(
+                    children: [
+                      Image.network(
+                        CardCommon.squareImage,
+                        width: qrCodeImg,
+                        height: qrCodeImg,
+                      ),
+                      Text(
+                        "【扫码看直播】",
+                        style: TextStyle(color: DSColors.black6, fontSize: 11),
+                      )
+                    ],
                   )
                 ],
               ),
@@ -409,15 +412,27 @@ class _CardPosterState extends State<CardPoster> {
           /// 朋友圈
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
         } else if (index == 2) {
-          await ImageGallerySaver.saveImage(pngBytes);
-          DSToast.show(
-            text: '海报已保存到相册',
-          );
+          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '海报已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         } else if (index == 3) {
-          await ImageGallerySaver.saveImage(pngBytes);
-          DSToast.show(
-            text: '海报已保存到相册',
-          );
+          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '海报已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       }
     } catch (e) {

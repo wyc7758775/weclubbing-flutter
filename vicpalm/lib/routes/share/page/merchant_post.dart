@@ -827,9 +827,9 @@ class _MerchantPostState extends State<MerchantPost> {
       ShareUtil().shareImage(image: posterUrl.value, scene: WXScene.TIMELINE);
     } else if (index == 2) {
       await Util.save(url: posterUrl.value);
-      DSToast.show(
-        text: '海报已保存到相册',
-      );
+      // DSToast.show(
+      //   text: '海报已保存到相册',
+      // );
     }
   }
 }
