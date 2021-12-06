@@ -286,32 +286,50 @@ class _LivePosterState extends State<LivePoster> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  IntrinsicHeight(
-                    child: Row(
-                      children: [
-                        DSImage.network(
-                          roomInfo.bgUrl ?? "",
-                          width: imgHead,
-                          height: imgHead,
-                        ),
-                        const SizedBox(width: 4),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              roomInfo.name ?? "",
-                              style: TextStyle(
-                                  color: DSColors.black3, fontSize: 14),
+                  Expanded(
+                    child: IntrinsicHeight(
+                      child: Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: DSImage.network(
+                              roomInfo.bgUrl ?? "",
+                              width: imgHead,
+                              height: imgHead,
+                              fit: BoxFit.cover,
                             ),
-                            Text(
-                              merchantInfo.merchant?.tagName ?? "",
-                              style: TextStyle(
-                                  color: DSColors.primaryColor, fontSize: 10),
-                            )
-                          ],
-                        )
-                      ],
+                          ),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        roomInfo.name ?? "",
+                                        style: TextStyle(
+                                            color: DSColors.black3,
+                                            fontSize: 13),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  merchantInfo.merchant?.tagName ?? "",
+                                  style: TextStyle(
+                                      color: DSColors.primaryColor,
+                                      fontSize: 10),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                   Column(

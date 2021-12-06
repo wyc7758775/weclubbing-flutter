@@ -1,14 +1,11 @@
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui';
-import 'dart:ui' as ui;
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -97,6 +94,9 @@ class _MerchantMapState extends State<MerchantMap>
           start = transformationPoint(start.x.toDouble(), start.y.toDouble());
           start = Point(
               start.x.toDouble() * sc + _left, start.y.toDouble() * sc + _top);
+
+          /// 如果是主店，它作为起点，就不添加进数据列表了
+          continue;
         }
         if ((temp.amapGeo ?? "").isNotEmpty) {
           final map = json.decode(temp.amapGeo ?? "") as Map<String, dynamic>;
@@ -105,7 +105,11 @@ class _MerchantMapState extends State<MerchantMap>
           int index = -1;
           for (int i = 0; i < amapGeoList.length; i++) {
             final data = amapGeoList[i];
-            if (data.adCode == entity.provincedata?.adcode) {
+            // if (data.adCode == entity.provincedata?.adcode) {
+            //   index = i;
+            // }
+            /// 发现有时候adCode，是""的，无奈之下，只好用name来比较
+            if (data.name == entity.provincedata?.name) {
               index = i;
             }
           }
@@ -479,8 +483,12 @@ class _MerchantMapState extends State<MerchantMap>
                   ),
                 ),
               ),
-              RepaintBoundary(
+              ClipRect(
                 child: CustomPaint(
+                  size: Size(
+                    widget.width,
+                    widget.height,
+                  ),
                   painter: dataIndex == -1
                       ? AnimationPaint(
                           animation: animation,
@@ -536,14 +544,11 @@ class TestPaint extends CustomPainter {
   void paint(Canvas canvas, Size size) async {
     Path path = Path();
 
-    Offset p1 = Offset(100, 100);
-    Offset p2 = Offset(300, 100);
-    Offset p3 = Offset(500, 300);
+    Offset p1 = const Offset(100, 100);
+    Offset p2 = const Offset(300, 100);
+    Offset p3 = const Offset(500, 300);
 
-    List<Offset> points = [p1, p2];
-
-    double p2x = 100;
-    double p2y = 100;
+    List<Offset> points = [p1, p2, p3];
 
     double p0x = 200;
     double p0y = 200;
@@ -571,45 +576,31 @@ class TestPaint extends CustomPainter {
 
       PathMetrics pms = path.computeMetrics();
 
-      pms.forEach((pm) {
+      for (var pm in pms) {
         final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-        print(tangent!.angle);
+        if (tangent != null) {
+          Path plane = Path();
 
-        Path plane = Path();
+          plane.moveTo(0, 0);
+          // plane.moveTo(tangent.position.dx, tangent.position.dy);
 
-        plane.moveTo(0, 0);
-        // plane.moveTo(tangent.position.dx, tangent.position.dy);
+          double a = 10;
+          double b = 20;
 
-        double a = 10;
-        double b = 20;
+          plane.relativeLineTo(-a, -b);
+          plane.relativeLineTo(b, 0);
+          plane.relativeLineTo(-a, b);
 
-        plane.relativeLineTo(-a, -b);
-        plane.relativeLineTo(b, 0);
-        plane.relativeLineTo(-a, b);
+          plane.close();
 
-        plane.close();
-
-        canvas.translate(tangent.position.dx, tangent.position.dy);
-        canvas.rotate(3 * pi / 2 - tangent.angle);
-        canvas.drawPath(plane, paint);
-        canvas.rotate(-(3 * pi / 2 - tangent.angle));
-        canvas.translate(-tangent.position.dx, -tangent.position.dy);
-      });
+          canvas.translate(tangent.position.dx, tangent.position.dy);
+          canvas.rotate(3 * pi / 2 - tangent.angle);
+          canvas.drawPath(plane, paint);
+          canvas.rotate(-(3 * pi / 2 - tangent.angle));
+          canvas.translate(-tangent.position.dx, -tangent.position.dy);
+        }
+      }
     }
-  }
-
-  Future<ui.Image> load(String asset) async {
-    ByteData data = await rootBundle.load(asset);
-    ui.Codec codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-    ui.FrameInfo fi = await codec.getNextFrame();
-    return fi.image;
-  }
-
-  Future<ui.Image> _loadImage(String path) async {
-    var data = await rootBundle.load(path);
-    var codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-    var info = await codec.getNextFrame();
-    return info.image;
   }
 
   @override
@@ -650,109 +641,20 @@ class AnimationPaint extends CustomPainter {
     canvas.scale(scale.value);
 
     draw(canvas);
-
-    /*
-
-    final Paint pointPaint = Paint()
-      ..color = Colors.red[400]!
-      ..style = PaintingStyle.fill;
-
-    for (int i = 0; i < dataList.length; i++) {
-      final temp = dataList[i];
-      double p0x = center.x.toDouble();
-      double p0y = center.y.toDouble();
-
-      double p2x = temp.lng!;
-      double p2y = temp.lat!;
-
-      final p1x =
-          center.x.toDouble() + (temp.lng! - center.x.toDouble()) * 0.25;
-      final p1y =
-          center.y.toDouble() + (temp.lat! - center.y.toDouble()) * 0.75;
-
-      final t = animation.value;
-
-      /// 这里是计算曲线上的x,y,下面的路径测绘更好
-      // double x = pow(1 - t, 2) * p0x + 2 * t * (1 - t) * p1x + pow(t, 2) * p2x;
-      //
-      // double y = pow(1 - t, 2) * p0y + 2 * t * (1 - t) * p1y + pow(t, 2) * p2y;
-      //
-      // canvas.drawCircle(Offset(x, y), 3, pointPaint);
-
-      Path path = Path();
-
-      path.moveTo(p0x, p0y);
-
-      path.quadraticBezierTo(p1x, p1y, p2x, p2y);
-
-      PathMetrics pms = path.computeMetrics();
-
-      pms.forEach((pm) {
-        // final tangent = pm.getTangentForOffset(pm.length * t);
-        //
-        // print(tangent!.angle);
-        //
-        // Path plane = Path();
-        //
-        // // plane.moveTo(0, 0);
-        // plane.moveTo(tangent.position.dx, tangent.position.dy);
-        //
-        // double a = 10;
-        // double b = 20;
-        //
-        // plane.relativeLineTo(-a, -b);
-        // plane.relativeLineTo(b, 0);
-        // plane.relativeLineTo(-a, b);
-        //
-        // plane.close();
-        // canvas.translate(tangent.position.dx, tangent.position.dy);
-        // canvas.rotate(3 * pi / 2 - tangent.angle);
-        // canvas.drawPath(plane, pointPaint);
-        // canvas.translate(-tangent.position.dx, -tangent.position.dy);
-
-        for (int j = 0; j < 10; j++) {
-          final tangent = pm.getTangentForOffset(pm.length * (t - 0.1 * j));
-
-          // canvas.rotate(tangent?.angle ?? 0);
-
-          canvas.drawCircle(tangent!.position, 5 - (j * 0.2),
-              pointPaint..color = Colors.red[400]!.withOpacity(1 - j * 0.1));
-        }
-      });
-    }
-
-     */
   }
 
+  /// 绘画
   void draw(Canvas canvas) {
-    /*
-    Path path = Path();
-
-    double p0x = 176;
-    double p0y = 187;
-
-    double p2x = 175;
-    double p2y = 142;
-
-    final p1x = p0x * 1.25;
-    final p1y = p2y * 1.75;
-
-    path.moveTo(p0x, p0y);
-
-    path.quadraticBezierTo(p1x, p1y, p2x, p2y);
-
-     */
-
     final paint = Paint()
       ..color = Colors.red[400]!
-      ..style = PaintingStyle.stroke
+      ..style = PaintingStyle.fill
       ..strokeWidth = 2;
 
     for (final temp in dataList) {
       double p0x = center.x.toDouble();
       double p0y = center.y.toDouble();
 
-      // final temp = dataList[1];
+      // final temp = dataList[0];
 
       double p2x = temp.lng!;
       double p2y = temp.lat!;
@@ -769,7 +671,7 @@ class AnimationPaint extends CustomPainter {
       //
       // double y = pow(1 - t, 2) * p0y + 2 * t * (1 - t) * p1y + pow(t, 2) * p2y;
       //
-      // canvas.drawCircle(Offset(x, y), 3, pointPaint);
+      // canvas.drawCircle(Offset(x, y), 3, paint);
 
       Path path = Path();
 
@@ -777,39 +679,64 @@ class AnimationPaint extends CustomPainter {
 
       path.quadraticBezierTo(p1x, p1y, p2x, p2y);
 
-      /// 画曲线
-      // canvas.drawPath(
-      //     path,
-      //     Paint()
-      //       ..color = Colors.red[400]!
-      //       ..style = PaintingStyle.stroke
-      //       ..strokeWidth = 2);
-
       PathMetrics pms = path.computeMetrics();
 
-      pms.forEach((pm) {
-        final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-        print(tangent!.angle);
+      /// 画飞机
+      for (var pm in pms) {
+        /*
+        final tangent = pm.getTangentForOffset(pm.length * (t));
 
-        Path plane = Path();
+        canvas.drawCircle(
+            tangent!.position, 5, paint..style = PaintingStyle.fill);
 
-        plane.moveTo(tangent.position.dx, tangent.position.dy);
+         */
 
-        // plane.moveTo(0, 0);
+        final tangent = pm.getTangentForOffset(pm.length * (t));
 
-        double a = 10;
-        double b = 20;
+        if (tangent != null) {
+          Path plane = Path();
 
-        plane.relativeLineTo(-a, -b);
-        plane.relativeLineTo(b, 0);
-        plane.relativeLineTo(-a, b);
-        plane.close();
-        canvas.translate(tangent.position.dx, tangent.position.dy);
-        canvas.rotate(3 * pi / 2 - tangent.angle);
-        canvas.drawPath(plane, paint..style = PaintingStyle.fill);
-        canvas.rotate(-(3 * pi / 2 - tangent.angle));
-        canvas.translate(-tangent.position.dx, -tangent.position.dy);
-      });
+          // plane.moveTo(tangent.position.dx, tangent.position.dy);
+
+          plane.moveTo(0, 0);
+
+          // double a = 10;
+          // double b = 20;
+
+          double c = 0 * 3;
+          double d = 1 * 3;
+          double e = 2 * 3;
+          double f = 3 * 3;
+          double g = 4 * 3;
+          double h = 5 * 3;
+
+          /// 三角形
+          // plane.relativeLineTo(-a, -b);
+          // plane.relativeLineTo(b, 0);
+          // plane.relativeLineTo(-a, b);
+
+          /// 小飞机
+          plane.relativeLineTo(-g, e);
+          plane.relativeLineTo(e, e);
+          plane.relativeLineTo(e, -g);
+          plane.relativeLineTo(-d, g);
+          plane.relativeLineTo(d, d);
+          plane.relativeLineTo(c, -h);
+          plane.relativeMoveTo(-g, f);
+          plane.relativeLineTo(-d, e);
+          plane.relativeLineTo(e, -d);
+          plane.relativeMoveTo(-g, h);
+          plane.relativeLineTo(f, -d);
+
+          plane.close();
+
+          canvas.translate(tangent.position.dx, tangent.position.dy);
+          canvas.rotate(1 * pi / 2 - tangent.angle - 0.8);
+          canvas.drawPath(plane, paint..style = PaintingStyle.fill);
+          canvas.rotate(-(1 * pi / 2 - tangent.angle - 0.8));
+          canvas.translate(-tangent.position.dx, -tangent.position.dy);
+        }
+      }
     }
   }
 
@@ -910,6 +837,13 @@ class MapPaint extends CustomPainter {
                 temp.center!.y.toDouble() - textPainter.height / 2));
       }
     }
+
+    /// 起点
+    canvas.drawCircle(
+        Offset(center.x.toDouble(), center.y.toDouble()), 3, paintHeight);
+
+    canvas.drawCircle(
+        Offset(center.x.toDouble(), center.y.toDouble()), 5, paintStock);
 
     const circle = 1;
     for (final temp in dataList) {
