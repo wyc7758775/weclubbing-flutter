@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_control
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
@@ -321,7 +322,6 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
-
               DSToast.show(text: controller.products.title);
             },
             child: Container(
@@ -573,8 +573,8 @@ class _LivePlayPageState extends State<LivePlayPage>
                     DSTouchable(
                         onPress: () {
                           Share.shareLive(
-                              liveCode:
-                                  controller.merchantInfo.merchant?.code ?? "");
+                              liveMerchantInfo: controller.merchantInfo,
+                              chatroomInfo: controller.chatroomInfo);
                         },
                         child: littleIcon(
                             "assets/images/im/icon_videotape.png", "分享")),
@@ -776,7 +776,7 @@ class _LivePlayPageState extends State<LivePlayPage>
   void showRedBag() {
     DSPopup.show(
       child: Container(
-        height: 276,
+        height: 300,
         width: MediaQuery.of(Get.context!).size.width,
         decoration: BoxDecoration(
           color: DSColors.white,
@@ -820,12 +820,15 @@ class _LivePlayPageState extends State<LivePlayPage>
                               })))
                           .toList());
                 })),
+            Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: const ThirdPartyPayPopups()),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 DSTouchable(
                   onPress: () {
-                    //  赠送
+                    controller.sendGift();
                   },
                   child: Container(
                     height: 28,

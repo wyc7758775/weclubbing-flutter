@@ -10,6 +10,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_ent
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/gift_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -339,5 +341,32 @@ class LivePlayController extends GetxController with CService, LivePushService {
       noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
       data: _result.data ?? [],
     );
+  }
+
+  /// 直播间赠送红包
+  /// wzj 2021/12/6 9:37
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> sendGift() async {
+    //  赠送
+
+    final payController = PayController();
+
+    // 提交实体
+    var model = GiftRequest();
+    // 数量
+    model.num = 1;
+    // 礼物code
+    model.giftCode = gift[redBagIndex].code;
+    // 直播间code
+    model.relationCode = merchantInfo.merchant?.code;
+    payController.paySubmit(type: BuyType.gift, model: model);
   }
 }
