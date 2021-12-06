@@ -1,0 +1,427 @@
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:get/get.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:logger/logger.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+
+///
+@GetXRouteGetPage(name: SharePageKeys.livePoster)
+class CardPoster extends StatefulWidget {
+  ///
+  const CardPoster({Key? key}) : super(key: key);
+
+  @override
+  _CardPosterState createState() => _CardPosterState();
+}
+
+class _CardPosterState extends State<CardPoster> {
+  final showShare = false.obs;
+
+  /// 截图key
+  GlobalKey repaint = GlobalKey();
+
+  late PageController pageController;
+
+  final indicatorIndex = 0.obs;
+
+  final bgPreviews = [
+    "assets/images/live/icon_live_poster_bg_blue.png",
+    "assets/images/live/icon_live_poster_bg_purple.png"
+  ];
+
+  final dataList = <Map<String, dynamic>>[];
+
+  List<Size> sizeList = [];
+
+  List<GlobalKey> keysList = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    pageController = PageController(
+      initialPage: 0,
+      keepPage: true,
+    );
+
+    for (final temp in bgPreviews) {
+      loadImage(temp, (String path, ImageInfo info) {
+        dataList.add(<String, dynamic>{
+          "bg": path,
+          "key": GlobalKey(),
+          "size":
+              Size(info.image.width.toDouble(), info.image.height.toDouble()),
+        });
+
+        if (dataList.length == bgPreviews.length) {
+          setState(() {});
+        }
+      });
+    }
+  }
+
+  void loadImage(String path, Function loadBack) {
+    final Image image = Image.asset(path);
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(ImageStreamListener(
+      (ImageInfo info, bool _) {
+        loadBack(path, info);
+      },
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+        titleLabel: "邀请海报",
+        backgroundColor: DSColors.color_F8,
+        body: Stack(
+          children: [
+            getVisible(),
+            Container(
+              color: DSColors.color_F8,
+              child: Column(
+                children: [
+                  Expanded(child: getContent()),
+                  Obx(() {
+                    return Column(
+                      children: [
+                        const SizedBox(height: 12),
+                        if (showShare.value) getShareView(),
+                        showShare.value
+                            ? DSTouchable(
+                                onPress: () {
+                                  showShare(false);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.only(
+                                      top: 12,
+                                      bottom: 12 +
+                                          (MediaQueryData.fromWindow(window)
+                                                      .padding
+                                                      .bottom ==
+                                                  0
+                                              ? 12
+                                              : MediaQueryData.fromWindow(
+                                                      window)
+                                                  .padding
+                                                  .bottom)),
+                                  color: DSColors.white,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "取消",
+                                        style: TextStyle(
+                                            color: DSColors.black6,
+                                            fontSize: 16),
+                                      ),
+                                    ],
+                                  ),
+                                ))
+                            : DSTouchable(
+                                onPress: () {
+                                  showShare(true);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.only(
+                                      top: 12,
+                                      bottom: 12 +
+                                          (MediaQueryData.fromWindow(window)
+                                                      .padding
+                                                      .bottom ==
+                                                  0
+                                              ? 12
+                                              : MediaQueryData.fromWindow(
+                                                      window)
+                                                  .padding
+                                                  .bottom)),
+                                  color: DSColors.white,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "分享",
+                                        style: TextStyle(
+                                            color: DSColors.primaryColor,
+                                            fontSize: 16),
+                                      ),
+                                    ],
+                                  ),
+                                ))
+                      ],
+                    );
+                  })
+                ],
+              ),
+            )
+          ],
+        ));
+  }
+
+  Widget getVisible() {
+    return Obx(() {
+      return RepaintBoundary(
+        key: repaint,
+        child: IndexedStack(
+          children: dataList.map((item) {
+            final size = item["size"] as Size;
+            final width = MediaQuery.of(context).size.width;
+            final height = width * size.height / size.width;
+
+            final imgHead = 74 * width / 430;
+            final qrCodeImg = 90 * width / 430;
+
+            final margin = 28 * width / 430;
+
+            final bottom = 15 * height / 760;
+            return getShare(
+                item, width, height, margin, bottom, imgHead, qrCodeImg);
+          }).toList(),
+          index: indicatorIndex.value,
+        ),
+      );
+    });
+  }
+
+  Widget getContent() {
+    return Column(
+      children: [
+        Expanded(
+          child: PageView.builder(
+            controller: pageController,
+            itemCount: dataList.length,
+            onPageChanged: (index) {
+              indicatorIndex(index);
+            },
+            itemBuilder: (BuildContext context, int index) {
+              final item = dataList[index];
+              return LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final size = item["size"] as Size;
+                  final height = constraints.maxHeight;
+                  final width = height * size.width / size.height;
+
+                  final imgHead = 74 * width / 430;
+                  final qrCodeImg = 90 * width / 430;
+
+                  final margin = 28 * width / 430;
+
+                  final bottom = 15 * height / 760;
+
+                  return getShare(
+                      item, width, height, margin, bottom, imgHead, qrCodeImg);
+                },
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        Center(
+          child: Obx(() {
+            return Wrap(
+              spacing: 12,
+              children: bgPreviews.asMap().keys.map((index) {
+                return Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: index == indicatorIndex.value
+                          ? DSColors.white
+                          : DSColors.black6),
+                );
+              }).toList(),
+            );
+          }),
+        )
+      ],
+    );
+  }
+
+  Widget getShare(
+    Map<String, dynamic> item,
+    double width,
+    double height,
+    double margin,
+    double bottom,
+    double imgHead,
+    double qrCodeImg,
+  ) {
+    return SizedBox(
+      width: width,
+      height: height,
+      child: Center(
+        child: Stack(
+          children: [
+            Image.asset(
+              item["bg"].toString(),
+              width: width,
+              height: height,
+              fit: BoxFit.fill,
+            ),
+            Positioned(
+              left: margin,
+              right: margin,
+              bottom: bottom,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IntrinsicHeight(
+                    child: Row(
+                      children: [
+                        Image.network(
+                          CardCommon.squareImage,
+                          width: imgHead,
+                          height: imgHead,
+                        ),
+                        const SizedBox(width: 4),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              "掌创客服",
+                              style: TextStyle(
+                                  color: DSColors.black3, fontSize: 14),
+                            ),
+                            Text(
+                              "软件",
+                              style: TextStyle(
+                                  color: DSColors.primaryColor, fontSize: 10),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
+                  Container(
+                    child: Column(
+                      children: [
+                        Image.network(
+                          CardCommon.squareImage,
+                          width: qrCodeImg,
+                          height: qrCodeImg,
+                        ),
+                        Text(
+                          "【扫码看直播】",
+                          style:
+                              TextStyle(color: DSColors.black6, fontSize: 11),
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget getShareView() {
+    const shareData = [
+      {"title": "微信", "icon": "assets/images/share/wfriend@3x.png"},
+      {"title": "朋友圈", "icon": "assets/images/share/pengyouquan@3x.png"},
+      {"title": "保存海报", "icon": "assets/images/share/share_link@3x.png"},
+      {"title": "保存二维码", "icon": "assets/images/share/share_link@3x.png"}
+    ];
+
+    return Container(
+      color: DSColors.white,
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+              color: DSColors.white,
+            ),
+            child: Column(
+              children: [
+                const SizedBox(height: 12),
+                Text(
+                  "分享",
+                  style: TextStyle(color: DSColors.primaryColor, fontSize: 14),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: shareData.asMap().keys.map((index) {
+                    return DSTouchable(
+                        onPress: () {
+                          click(index);
+                        },
+                        child: Column(
+                          children: [
+                            Image.asset(
+                              shareData[index]["icon"].toString(),
+                              width: 30,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              shareData[index]["title"].toString(),
+                              style: TextStyle(
+                                  color: DSColors.black3, fontSize: 12),
+                            ),
+                          ],
+                        ));
+                  }).toList(),
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  ///
+  Future<void> click(int index) async {
+    //TODO 大帝，在这里写分享直播
+    try {
+      RenderRepaintBoundary boundary =
+          repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      var image = await boundary.toImage(pixelRatio: 3.0);
+      final byteData = await image.toByteData(format: ImageByteFormat.png);
+      if (byteData != null) {
+        Uint8List pngBytes = byteData.buffer.asUint8List();
+        if (index == 0) {
+          /// 会话
+          ShareUtil().shareImage(source: pngBytes);
+        } else if (index == 1) {
+          /// 朋友圈
+          ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
+        } else if (index == 2) {
+          await ImageGallerySaver.saveImage(pngBytes);
+          DSToast.show(
+            text: '海报已保存到相册',
+          );
+        } else if (index == 3) {
+          await ImageGallerySaver.saveImage(pngBytes);
+          DSToast.show(
+            text: '海报已保存到相册',
+          );
+        }
+      }
+    } catch (e) {
+      Logger().i(e.toString());
+    }
+  }
+}

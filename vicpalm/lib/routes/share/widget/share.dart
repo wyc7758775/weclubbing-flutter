@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -22,6 +24,9 @@ enum ShareTypes {
 
   /// 企业群
   team,
+
+  /// 短信
+  msg,
 }
 
 /// 分享对话框
@@ -39,7 +44,7 @@ class Share {
       ShareTypes.wechat,
       ShareTypes.moments,
       ShareTypes.link,
-      ShareTypes.team
+      ShareTypes.team,
     ];
     Get.bottomSheet<dynamic>(ShareDialog(
       types: types,
@@ -66,7 +71,13 @@ class Share {
 
   /// 分享直播间
   static void shareLive({required String liveCode}) {
-    show(action: 3);
+    show(action: 2, types: [
+      ShareTypes.post,
+      ShareTypes.wechat,
+      ShareTypes.moments,
+      ShareTypes.link,
+      ShareTypes.team,
+    ]);
   }
 
   /// 分享图片
@@ -119,10 +130,20 @@ class ShareDialog extends StatelessWidget {
         "title": "企业群",
         "icon": "assets/images/share/share_chat@3x.png"
       },
+      ShareTypes.msg: {
+        "title": "短信",
+        "icon": "assets/images/share/share_chat@3x.png"
+      }
     };
 
+    final isVertical =
+        MediaQuery.of(context).size.height > MediaQuery.of(context).size.width;
+
     List<Widget> item = [];
-    final count = types.length > 4 ? 4 : types.length;
+    int count = types.length;
+    if (isVertical) {
+      count = types.length > 4 ? 4 : types.length;
+    }
     final cellWidth = (MediaQuery.of(context).size.width - 24) / count;
     for (int i = 0; i < types.length; i++) {
       item.add(DSTouchable(
@@ -282,7 +303,10 @@ class ShareDialog extends StatelessWidget {
   }
 
   /// 直播海报
-  void showLivePost() {}
+  void showLivePost() {
+    Get.toNamed<dynamic>(SharePageKeys.livePoster,
+        arguments: {"action": 1, "data": merchantData?.code ?? ""});
+  }
 
   /// 名片海报
   void showCardPost() {}
