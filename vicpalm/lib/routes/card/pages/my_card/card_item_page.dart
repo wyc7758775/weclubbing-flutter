@@ -478,39 +478,56 @@ class _CardItemPageState extends State<CardItemPage> {
       right: 0,
       child: Container(
         color: Colors.black.withOpacity(0.5),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Center(
-          child: GridView.builder(
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 5,
-              childAspectRatio: 1.5,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return DSTouchable(
-                onPress: () {
-                  if (widget.onShareItem != null) {
-                    widget.onShareItem!(index);
-                  }
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    widget.shareList![index].icon,
-                    Text(
-                      widget.shareList![index].text,
-                      style: const TextStyle(
-                        color: Colors.white,
+        // color: Colors.orange,
+        padding: EdgeInsets.only(left: context.wbSize.s12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                color: Colors.transparent,
+                alignment: Alignment.center,
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    // crossAxisSpacing: 20,
+                    mainAxisSpacing: context.wbSize.s12,
+                    // childAspectRatio: 1.5,
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    return DSTouchable(
+                      onPress: () {
+                        if (widget.onShareItem != null) {
+                          widget.onShareItem!(index);
+                        }
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          widget.shareList![index].icon,
+                          SizedBox(
+                            height: context.wbSize.s4,
+                          ),
+                          Text(
+                            widget.shareList![index].text,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                    );
+                  },
+                  itemCount: widget.shareList!.length,
                 ),
-              );
-            },
-            itemCount: widget.shareList!.length,
-          ),
+              ),
+            ),
+            handleCloseBtnView(),
+          ],
         ),
       ),
     );
@@ -518,9 +535,9 @@ class _CardItemPageState extends State<CardItemPage> {
 
   /// 处理遮罩关闭按钮显示视图
   Widget handleCloseBtnView() {
-    return Positioned(
-      right: 10,
-      top: 10,
+    return Container(
+      // color: Colors.white,
+      padding: const EdgeInsets.all(8.0),
       child: DSTouchable(
         onPress: () {
           if (isShowMask) {
@@ -531,6 +548,7 @@ class _CardItemPageState extends State<CardItemPage> {
         child: const Icon(
           Icons.close,
           color: Colors.white,
+          size: 24,
         ),
       ),
     );
@@ -658,7 +676,7 @@ class _CardItemPageState extends State<CardItemPage> {
               ),
             ),
             if (isShowMask) handleIsShowMaskView(),
-            if (isShowMask) handleCloseBtnView(),
+            // if (isShowMask) handleCloseBtnView(),
             if (widget.isFail!) handleCardFailMaskView(),
             // if (widget.isVerify!) underReview(),
           ],

@@ -761,7 +761,6 @@ class _MerchantPostState extends State<MerchantPost> {
       padding: const EdgeInsets.symmetric(vertical: 48),
       child: Center(
         child: Obx(() {
-          print(posterUrl);
           if (posterUrl.isEmpty) {
             return Container();
           }
@@ -819,15 +818,18 @@ class _MerchantPostState extends State<MerchantPost> {
 
   ///
   Future<void> click(int index) async {
+    //TODO 大帝，在这里写分享商品
     if (index == 0) {
+      /// 会话
       ShareUtil().shareImage(image: posterUrl.value);
     } else if (index == 1) {
+      /// 朋友圈
       ShareUtil().shareImage(image: posterUrl.value, scene: WXScene.TIMELINE);
     } else if (index == 2) {
       await Util.save(url: posterUrl.value);
-      DSToast.show(
-        text: '海报已保存到相册',
-      );
+      // DSToast.show(
+      //   text: '海报已保存到相册',
+      // );
     }
   }
 }
