@@ -207,6 +207,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> initChatroomInfo({required String id}) async {
     chatroomInfo = await getChatroomInfo(id: id);
+    url = await getUrl(chatroomId: chatroomInfo.id ?? "");
   }
 
   /// 获取商家信息

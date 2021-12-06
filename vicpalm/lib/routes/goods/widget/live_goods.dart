@@ -90,10 +90,6 @@ class LiveGoodsView extends StatelessWidget {
                                             Get.toNamed<void>(
                                                 LivePageKeys.livePlay,
                                                 parameters: {
-                                                  "id": item.chatroomId
-                                                      .toString(),
-                                                  "url":
-                                                      item.recordingUrl ?? "",
                                                   "userId": item.userId ?? "",
                                                   "code": item.code ?? ""
                                                 });
@@ -110,8 +106,6 @@ class LiveGoodsView extends StatelessWidget {
                         ));
                   })
               : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
-                  "id": item.chatroomId ?? "",
-                  "url": item.recordingUrl ?? "",
                   "userId": item.userId ?? "",
                   "code": item.code ?? ""
                 });
