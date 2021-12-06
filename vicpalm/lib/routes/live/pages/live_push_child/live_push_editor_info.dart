@@ -98,7 +98,6 @@ class _LivePushEditorInfoPageState extends State<LivePushEditorInfoPage> {
           autocorrect: false,
           enableSuggestions: false,
           scrollPadding: EdgeInsets.zero,
-          keyboardType: TextInputType.number,
           style: CustomTheme.title3.copyWith(color: Colors.black),
           controller: TextEditingController()
             ..text = _liveStartPushController.liveText,

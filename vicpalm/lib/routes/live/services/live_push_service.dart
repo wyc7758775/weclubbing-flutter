@@ -319,4 +319,29 @@ mixin LivePushService {
     }
     return false;
   }
+
+  /// 获取直播间人数
+  ///
+  /// 参数：
+  /// * [chatroomId] 类型: [String], 聊天室ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> getLivePeopleCount(
+    String chatroomId,
+  ) async {
+    try {
+      return ApiClient().getResult<Map<String, dynamic>>(
+        path: LiveApiKeys.getLivePeopleCount,
+        query: <String, dynamic>{
+          'chatroomId': chatroomId,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getLivePeopleCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }
