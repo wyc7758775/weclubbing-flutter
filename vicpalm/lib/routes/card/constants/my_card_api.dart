@@ -81,4 +81,7 @@ class MyCardApi {
   /// 获取名片中旗下精英人数
   static String countByParentUserIdAndCode =
       '/remote/biz/user/merchant/clerk/mine/countByParentUserIdAndCode';
+
+  /// 最新选择的名片签名
+  static String signContextLatest = '/cloud/clerk/message/template/getNew';
 }

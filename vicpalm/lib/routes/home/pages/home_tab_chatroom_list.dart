@@ -33,12 +33,24 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
         _listController.silentRefresh();
       }
     });
+    refList();
   }
 
   @override
   void dispose() {
     super.dispose();
     _refreshWorker.dispose();
+  }
+
+  ///
+  void refList() {
+    Future.delayed(
+      const Duration(seconds: 30),
+      () {
+        _listController.silentRefresh();
+        refList();
+      },
+    );
   }
 
   @override

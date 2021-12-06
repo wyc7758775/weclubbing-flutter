@@ -1,5 +1,8 @@
 /// 路由字段
 class BasePageKeys {
+  /// 无路由
+  static const String notFind = '/notFind';
+
   /// 简单浏览器
   static const String simpleWebview = '/simpleWebview';
 

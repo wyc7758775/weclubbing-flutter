@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -41,6 +42,8 @@ class LivePushController extends GetxController
     with LivePushService, WidgetsBindingObserver, RouteAware {
   /// 初始化
   LivePushController();
+
+  final chatController = Get.find<LiveChatController>();
 
   /// 初始化
   @override
@@ -149,6 +152,9 @@ class LivePushController extends GetxController
     pushListener.addListener(_listener);
 
     getLoadLivePeopleCount();
+
+    // 初始化IM聊天控制器
+    chatController.init(_liveStartController.chatroomData.id!);
   }
 
   final _socketController = Get.find<WBSocketController>();

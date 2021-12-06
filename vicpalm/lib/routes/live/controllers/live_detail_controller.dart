@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_detail_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -47,6 +48,7 @@ class LiveDetailController extends GetxController with CService {
       getCounts(code: props.merchantCode),
     ]).then((value) {
       _info(value[0] as MerchantInfo);
+      _info.refresh();
       count = value[1] as int;
     });
   }
@@ -87,6 +89,7 @@ class LiveDetailController extends GetxController with CService {
 
     // TODO 加入/取消收藏
     // _isFavorites = true;
+    _isFavorites ? noCollect() : collect();
 
     // 再次获取详情
     await getInfo();
@@ -98,5 +101,51 @@ class LiveDetailController extends GetxController with CService {
     }
     // 取消加载
     await _cancelToast();
+  }
+
+  /// 收藏
+  /// wzj 2021/11/16 10:17
+  ///
+  /// 参数：
+  ///
+  /// 结果：
+  ///
+  void collect() async {
+    var temp = MerchantInfo();
+    temp = info;
+    bool tag =
+        await addCollection(info.merchant?.code ?? "", CollectionType.company);
+    if (tag) {
+      DSToast.show(text: "收藏成功");
+      temp.merchant!.isFavorites = 1;
+    } else {
+      DSToast.show(text: "收藏失败");
+      temp.merchant!.isFavorites = 0;
+    }
+    _info(temp);
+    _info.refresh();
+  }
+
+  /// 取消收藏
+  /// wzj 2021年11月24日14:36:25
+  ///
+  /// 参数：
+  ///
+  /// 结果：
+  ///
+  void noCollect() async {
+    var temp = MerchantInfo();
+    temp = info;
+    bool tag = await cancelCollection(
+        contentCode: info.merchant?.code ?? "", type: CollectionType.company);
+    if (tag) {
+      DSToast.show(text: "取消收藏");
+      temp.merchant!.isFavorites = 0;
+    } else {
+      DSToast.show(text: "取消收藏失败");
+      temp.merchant!.isFavorites = 1;
+    }
+    _info(temp);
+    _info.refresh();
   }
 }

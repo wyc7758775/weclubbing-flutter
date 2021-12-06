@@ -9,6 +9,7 @@ class BusinessFunctions {
   ///
   static String poster = '每日海报';
 
+  ///
   static String share = '分享名片';
 
   ///

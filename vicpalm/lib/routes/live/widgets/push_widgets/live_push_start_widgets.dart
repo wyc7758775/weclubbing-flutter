@@ -21,11 +21,15 @@ class LivePushStartWidgets extends GetView<LivePushController> {
       if (_isStartPush && _isPush) {
         return const SizedBox.shrink();
       }
-      return ClipRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 13.0, sigmaY: -29.0),
-          child: _content,
-        ),
+      return Stack(
+        children: [
+          ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 13.0, sigmaY: -29.0),
+            ),
+          ),
+          _content
+        ],
       );
     });
   }

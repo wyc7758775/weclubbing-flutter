@@ -111,37 +111,33 @@ class WBTheme extends StatelessWidget {
               }
             }
 
-            EdgeInsets viewInsets = MediaQuery.of(context).viewInsets;
-            EdgeInsets padding = MediaQuery.of(context).padding;
-            EdgeInsets viewPadding = MediaQuery.of(context).viewPadding;
+            final padding = EdgeInsets.fromWindowPadding(
+              window.padding,
+              _adapter.adaptScreenDevicePixelRatio,
+            );
+            final viewPadding = EdgeInsets.fromWindowPadding(
+              window.viewPadding,
+              _adapter.adaptScreenDevicePixelRatio,
+            );
+            final viewInsets = EdgeInsets.fromWindowPadding(
+              window.viewInsets,
+              _adapter.adaptScreenDevicePixelRatio,
+            );
+            final systemGestureInsets = EdgeInsets.fromWindowPadding(
+              window.systemGestureInsets,
+              _adapter.adaptScreenDevicePixelRatio,
+            );
             final adapterTextScaleFactor =
                 autoTextSize ? MediaQuery.of(context).textScaleFactor : 1.0;
-            final adapterViewInsets = EdgeInsets.fromLTRB(
-              viewInsets.left,
-              _adapter.getRealSize(viewInsets.top),
-              viewInsets.right,
-              _adapter.getRealSize(viewInsets.bottom),
-            );
-            final adapterPadding = EdgeInsets.fromLTRB(
-              padding.left,
-              _adapter.getRealSize(padding.top),
-              padding.right,
-              _adapter.getRealSize(padding.bottom),
-            );
-            final adapterViewPadding = EdgeInsets.fromLTRB(
-              viewPadding.left,
-              _adapter.getRealSize(viewPadding.top),
-              viewPadding.right,
-              _adapter.getRealSize(viewPadding.bottom),
-            );
             return MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                size: WBAdapter().adaptScreenSize,
-                devicePixelRatio: WBAdapter().adaptScreenDevicePixelRatio,
+                size: _adapter.adaptScreenSize,
+                devicePixelRatio: _adapter.adaptScreenDevicePixelRatio,
                 textScaleFactor: adapterTextScaleFactor,
-                viewInsets: adapterViewInsets,
-                padding: adapterPadding,
-                viewPadding: adapterViewPadding,
+                viewInsets: viewInsets,
+                padding: padding,
+                viewPadding: viewPadding,
+                systemGestureInsets: systemGestureInsets,
               ),
               child: _InheritedTheme(
                 theme: this,
