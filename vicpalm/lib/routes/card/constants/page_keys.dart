@@ -70,7 +70,7 @@ class CardPageKeys {
   static const String editCard = '/editCard';
 
   /// 每日海报
-  static const String dailyPoster = '/dailyPoster';
+  static const String dailyPoster = '/dailyPsoster';
 
   /// 拍名片
   static const String takeClerk = '/takeClerk';
@@ -80,4 +80,7 @@ class CardPageKeys {
 
   /// 邀请海报
   static const String invitePartners = "/invitePartners";
+
+  /// 名片签名列表
+  static const String signContext = '/signContext';
 }
