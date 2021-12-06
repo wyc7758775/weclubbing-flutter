@@ -29,6 +29,9 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
   /// 推流控制器
   // final _pushController = Get.find<LivePushController>();
 
+  /// 直播间标题控制器
+  final _liveTextCtrl = TextEditingController();
+
   ///
   @override
   Widget build(BuildContext context) {
@@ -37,10 +40,17 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
     });
   }
 
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    _liveTextCtrl.text = _startController.liveText;
+  }
+
   /// 图片相册
   Widget _pictureAlbumView() {
+    final TextEditingController nameController = TextEditingController();
     final liveImage = _startController.liveImage;
-    final liveText = _startController.liveText;
     return Container(
       // color: Colors.yellow,
       child: Padding(
@@ -105,7 +115,7 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
                       enableSuggestions: false,
                       scrollPadding: EdgeInsets.zero,
                       style: CustomTheme.title3.copyWith(color: Colors.white),
-                      controller: TextEditingController()..text = liveText,
+                      controller: _liveTextCtrl,
                       decoration: InputDecoration(
                         contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 0),

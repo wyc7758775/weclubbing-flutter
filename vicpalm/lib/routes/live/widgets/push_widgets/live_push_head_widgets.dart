@@ -43,6 +43,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
   Widget _buildCompanyBar() {
     final liveText = _startController.liveText;
     final liveImage = _startController.liveImage;
+    final livePeopleCount = _pushController.livePeopleCountValue;
     return Positioned(
       top: 0,
       left: 0,
@@ -105,7 +106,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                                   .copyWith(color: Colors.white),
                             ),
                             Text(
-                              'xxx人观看',
+                              '$livePeopleCount人观看',
                               maxLines: 1,
                               style: CustomTheme.caption1
                                   .copyWith(color: Colors.white),

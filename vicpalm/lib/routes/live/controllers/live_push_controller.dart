@@ -151,10 +151,12 @@ class LivePushController extends GetxController
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
 
-    getLoadLivePeopleCount();
-
     // 初始化IM聊天控制器
     chatController.init(_liveStartController.chatroomData.id!);
+
+    // 计时器，获取直播间人数
+    getLoadLivePeopleCount();
+    startRequestTask();
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -245,6 +247,20 @@ class LivePushController extends GetxController
 
   /// 设置清晰度
   set quality(int value) => _quality(value);
+
+  /// 直播间人数
+  final _livePeopleCount = 0.obs;
+
+  ///
+  int get livePeopleCountValue => _livePeopleCount.value;
+
+  ///
+  set livePeopleCountValue(int value) {
+    _livePeopleCount(value);
+  }
+
+  ///
+  bool loadLivePeopleStatus = true;
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -371,7 +387,9 @@ class LivePushController extends GetxController
   Future<void> startRequestTask() async {
     stopRequestTask();
     _timer = Timer.periodic(_requestInterval, (_) {
-      print('嘻嘻嘻哈哈哈');
+      if (loadLivePeopleStatus) {
+        getLoadLivePeopleCount();
+      }
     });
   }
 
@@ -455,9 +473,11 @@ class LivePushController extends GetxController
   Future<void> closePushRoom() async {
     if (!_isPortrait.value) {
       toggleFullScreen();
+      stopRequestTask();
       return;
     }
     if (!_isStartPush.value) {
+      stopRequestTask();
       Get.back<void>();
       return;
     }
@@ -469,6 +489,7 @@ class LivePushController extends GetxController
       onConfirm: () {
         stopPreview();
         stopPush();
+        stopRequestTask();
         Get.back<void>();
       },
     );
@@ -749,19 +770,38 @@ class LivePushController extends GetxController
     try {
       if (_liveStartController.chatroomData != null &&
           _liveStartController.chatroomData.id != null) {
+        loadLivePeopleStatus = false;
         final _result = await getLivePeopleCount(
             _liveStartController.chatroomData.id.toString());
-        print('8888888888888');
         if (_result != null && _result.result && _result.data != null) {
-          /// 获取成功
-          print('成功成功成功成功成功成功成功成功');
-          print(_result.data);
-        } else {
-          // DSToast.show(text: _result?.message ?? "保存失败失败!");
+          _livePeopleCount(_result.data as int);
+        }
+        if (_result != null) {
+          loadLivePeopleStatus = true;
+          print('直播间人数=========${_result.data}');
         }
       }
     } on Exception catch (e) {
       Logger().debug('getLivePeopleCount', error: e);
+    }
+  }
+
+  /// 修改录播头像昵称
+  void requestLiveRecordingFile(
+      String fileId, String fileName, String fileBg) async {
+    try {
+      final _result = await postLiveRecordingFile(
+        fileId,
+        fileName,
+        fileBg,
+      );
+      DSToast.show(text: _result?.message ?? "保存失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 }
