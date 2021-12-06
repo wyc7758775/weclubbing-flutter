@@ -104,7 +104,6 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
                       autocorrect: false,
                       enableSuggestions: false,
                       scrollPadding: EdgeInsets.zero,
-                      keyboardType: TextInputType.number,
                       style: CustomTheme.title3.copyWith(color: Colors.white),
                       controller: TextEditingController()..text = liveText,
                       decoration: InputDecoration(

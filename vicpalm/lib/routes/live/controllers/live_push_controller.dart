@@ -147,6 +147,8 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
+
+    getLoadLivePeopleCount();
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -209,6 +211,12 @@ class LivePushController extends GetxController
 
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
+
+  /// 群人数任务定时器
+  Timer? _timer;
+
+  /// 请求间隔时间，5s一次
+  final _requestInterval = const Duration(seconds: 5);
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -351,6 +359,20 @@ class LivePushController extends GetxController
       return;
     }
     pushController.switchCamera();
+  }
+
+  /// 开启心跳任务
+  Future<void> startRequestTask() async {
+    stopRequestTask();
+    _timer = Timer.periodic(_requestInterval, (_) {
+      print('嘻嘻嘻哈哈哈');
+    });
+  }
+
+  /// 停止心跳任务
+  Future<void> stopRequestTask() async {
+    _timer?.cancel();
+    _timer = null;
   }
 
   /// 请求预播列表
@@ -713,6 +735,27 @@ class LivePushController extends GetxController
       return false;
     } on Exception catch (e) {
       Logger().debug('getDeletePrepare', error: e);
+    }
+  }
+
+  /// 获取直播间人数
+  void getLoadLivePeopleCount() async {
+    try {
+      if (_liveStartController.chatroomData != null &&
+          _liveStartController.chatroomData.id != null) {
+        final _result = await getLivePeopleCount(
+            _liveStartController.chatroomData.id.toString());
+        print('8888888888888');
+        if (_result != null && _result.result && _result.data != null) {
+          /// 获取成功
+          print('成功成功成功成功成功成功成功成功');
+          print(_result.data);
+        } else {
+          // DSToast.show(text: _result?.message ?? "保存失败失败!");
+        }
+      }
+    } on Exception catch (e) {
+      Logger().debug('getLivePeopleCount', error: e);
     }
   }
 }

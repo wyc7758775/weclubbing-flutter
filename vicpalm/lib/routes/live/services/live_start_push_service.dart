@@ -89,25 +89,20 @@ mixin LiveStartPushService {
   /// * [bgUrl] 类型: [String], 直播间图片
   /// * [chatroomId] 类型: [String], 聊天室ID
   ///
-  Future<String> postUpdateChatroomInfo(
+  Future<ApiClientResult<Map<String, dynamic>>?> postUpdateChatroomInfo(
     String description,
     String bgUrl,
     String chatroomId,
   ) async {
     try {
-      final _result = await ApiClient().postResult<String>(
-          path: LiveApiKeys.postUpdateChatroomInfo,
-          query: <String, dynamic>{
-            'description': description,
-            'bgUrl': bgUrl,
-            'chatroomId': chatroomId,
-          });
-      if (_result.message != null) {
-        DSToast.show(text: _result.message);
-      }
-      if (_result.isDataValid) {
-        return 'successful';
-      }
+      return ApiClient().postResult<Map<String, dynamic>>(
+        path: LiveApiKeys.postUpdateChatroomInfo,
+        query: <String, dynamic>{
+          'description': description,
+          'bgUrl': bgUrl,
+          'chatroomId': chatroomId,
+        },
+      );
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
@@ -116,7 +111,6 @@ mixin LiveStartPushService {
         stackTrace: stackTrace,
       );
     }
-    return 'failure';
   }
 
   /// 获取企业已发布商品类型
