@@ -121,9 +121,11 @@ class WBAdapter with Diagnosticable {
   /// 设备高度(pt/dp)
   double get adaptScreenHeight => adaptScreenSize.height;
 
+  /// 转换比例
+  double get scaleRatio => design.devicePixelRatio / _screenDevicePixelRatio;
+
   /// 获取真正的大小，比如 kToolbarHeight kBottomNavigationBarHeight
-  double getRealSize(double size) =>
-      size / (design.devicePixelRatio / _screenDevicePixelRatio);
+  double getRealSize(double size) => size / scaleRatio;
 
   /// 字体大小按像素比例适配
   double adaptFontSize(num value) {

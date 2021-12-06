@@ -35,10 +35,14 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
   ///
   @override
   Widget build(BuildContext context) {
-    return _buildCompanyBar();
+    return Obx(() {
+      return _buildCompanyBar();
+    });
   }
 
   Widget _buildCompanyBar() {
+    final liveText = _startController.liveText;
+    final liveImage = _startController.liveImage;
     return Positioned(
       top: 0,
       left: 0,
@@ -83,7 +87,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                         ),
                         clipBehavior: Clip.hardEdge,
                         child: DSImage.network(
-                          OssHelper.resizeImage(_startController.liveImage),
+                          OssHelper.resizeImage(liveImage),
                           width: 32,
                           height: 32,
                           fit: BoxFit.cover,
@@ -95,7 +99,7 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              _startController.liveText,
+                              liveText,
                               maxLines: 1,
                               style: CustomTheme.title4
                                   .copyWith(color: Colors.white),
@@ -113,7 +117,10 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                         type: DSButtonType.primary,
                         size: DSButtonSize.small,
                         text: '编辑',
-                        onPress: () {},
+                        onPress: () {
+                          Get.toNamed<void>(
+                              LivePageKeys.livePushEditorInfoPage);
+                        },
                       )
                     ],
                   ),

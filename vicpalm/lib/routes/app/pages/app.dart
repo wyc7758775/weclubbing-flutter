@@ -6,6 +6,9 @@ import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/not_find.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -71,6 +74,16 @@ class _AppState extends State<App> {
             // initialBinding: AppBinding(),
             // 路由
             getPages: _appRouter.pages,
+            initialRoute: HomePageKeys.home,
+            unknownRoute: GetPage<void>(
+              name: BasePageKeys.notFind,
+              page: () => const NotFindPage(),
+              popGesture: true,
+              transition: Transition.cupertino,
+              maintainState: true,
+              opaque: true,
+              fullscreenDialog: false,
+            ),
             // 国际化
             translations: L10NTranslations(),
             // 当前国际化语言

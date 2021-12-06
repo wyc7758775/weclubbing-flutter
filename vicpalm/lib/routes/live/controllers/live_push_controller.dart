@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -41,6 +42,8 @@ class LivePushController extends GetxController
     with LivePushService, WidgetsBindingObserver, RouteAware {
   /// 初始化
   LivePushController();
+
+  final chatController = Get.find<LiveChatController>();
 
   /// 初始化
   @override
@@ -147,6 +150,11 @@ class LivePushController extends GetxController
     String licenceKey = '077b65c298b050aa6a239854deb689a9';
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
+
+    getLoadLivePeopleCount();
+
+    // 初始化IM聊天控制器
+    chatController.init(_liveStartController.chatroomData.id!);
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -167,6 +175,9 @@ class LivePushController extends GetxController
 
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
+
+  ///  预播列表控制器
+  final livePushPreparesController = DSListController<LivePushPreparesList>();
 
   final _liveStartController = Get.find<LiveStartPushController>();
 
@@ -206,6 +217,12 @@ class LivePushController extends GetxController
 
   /// 美颜红润效果
   final ruddyLevel = 6.obs;
+
+  /// 群人数任务定时器
+  Timer? _timer;
+
+  /// 请求间隔时间，5s一次
+  final _requestInterval = const Duration(seconds: 5);
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -348,6 +365,20 @@ class LivePushController extends GetxController
       return;
     }
     pushController.switchCamera();
+  }
+
+  /// 开启心跳任务
+  Future<void> startRequestTask() async {
+    stopRequestTask();
+    _timer = Timer.periodic(_requestInterval, (_) {
+      print('嘻嘻嘻哈哈哈');
+    });
+  }
+
+  /// 停止心跳任务
+  Future<void> stopRequestTask() async {
+    _timer?.cancel();
+    _timer = null;
   }
 
   /// 请求预播列表
@@ -559,22 +590,52 @@ class LivePushController extends GetxController
   bool get isRecording => _isRecording.value;
   final _isRecording = false.obs;
 
+  /// 开始录制时间戳
+  int _startRecordingTimeOffset = DateTime.now().millisecondsSinceEpoch;
+
+  /// 录制此时，最大5次
+  // int _recordingCount = 0;
+
   /// 切换录制
-  Future<bool> toggleRecording({bool countdownFinished = false}) async {
+  Future<void> toggleRecording({
+    bool countdownFinished = false,
+    bool forceStop = false,
+  }) async {
     // 倒计时结束，自动录制
     if (countdownFinished) {
-      return false;
+      await stopRecordingTask();
+      await startRecordingTask();
+      return;
     }
     if (isRecording) {
+      /// 小于10s
+      if (!forceStop &&
+          DateTime.now().isBefore(
+              DateTime.fromMillisecondsSinceEpoch(_startRecordingTimeOffset)
+                  .add(const Duration(seconds: 10)))) {
+        DSDialog.show(
+          titleText: '直播录制提示',
+          messageText: '录制时长必须大于10s，否则无法生成视频文件，是否结束录制?',
+          cancelText: '继续录制',
+          confirmText: '确定结束',
+          onConfirm: stopRecordingTask,
+        );
+        return;
+      }
       await stopRecordingTask();
     } else {
       await startRecordingTask();
     }
-    return isRecording;
+    return;
   }
 
   /// 开启录制任务
   Future<bool> startRecordingTask() async {
+    // if (_recordingCount >= 5) {
+    //   DSToast.show(text: '您的视频录制已达上限');
+    //   return false;
+    // }
+
     final _template = _liveStartController.getRecordingMP4Template();
     if (_template == null || _template.templateId == null) {
       DSToast.show(text: '录制模板错误');
@@ -595,6 +656,8 @@ class LivePushController extends GetxController
         await _cancelToast();
         DSToast.show(text: '开启录制成功');
         _isRecording(true);
+        _startRecordingTimeOffset = DateTime.now().millisecondsSinceEpoch;
+        // _recordingCount += 1;
         return true;
       }
     } catch (error, stackTrace) {
@@ -636,7 +699,7 @@ class LivePushController extends GetxController
   }
 
   /// 新增与编辑预播
-  Future<void> getLoadAddandEditorPrepare(
+  Future<bool?> getLoadAddandEditorPrepare(
       {required String title,
       required String bgUrl,
       required int beginTime,
@@ -649,9 +712,56 @@ class LivePushController extends GetxController
           beginTime: beginTime,
           chatroomId: chatroomId,
           id: id);
-      print(_result);
+      if (_result) {
+        return true;
+      }
+      return false;
     } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
+      Logger().debug('getAddandEditorPrepare', error: e);
+    }
+  }
+
+  /// 分转元
+  String fen2Yuan(int fen, {bool ellipsis = true}) {
+    final num res = fen / 100;
+    if (ellipsis) {
+      return res.toString();
+    } else {
+      return res.toString();
+    }
+  }
+
+  /// 删除预播
+  Future<bool?> getLoadDeletePrepare(String id) async {
+    try {
+      final _result = await getDeletePrepare(id: id);
+      if (_result) {
+        return true;
+      }
+      return false;
+    } on Exception catch (e) {
+      Logger().debug('getDeletePrepare', error: e);
+    }
+  }
+
+  /// 获取直播间人数
+  void getLoadLivePeopleCount() async {
+    try {
+      if (_liveStartController.chatroomData != null &&
+          _liveStartController.chatroomData.id != null) {
+        final _result = await getLivePeopleCount(
+            _liveStartController.chatroomData.id.toString());
+        print('8888888888888');
+        if (_result != null && _result.result && _result.data != null) {
+          /// 获取成功
+          print('成功成功成功成功成功成功成功成功');
+          print(_result.data);
+        } else {
+          // DSToast.show(text: _result?.message ?? "保存失败失败!");
+        }
+      }
+    } on Exception catch (e) {
+      Logger().debug('getLivePeopleCount', error: e);
     }
   }
 }

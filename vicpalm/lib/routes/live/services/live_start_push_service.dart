@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 开始直播数据层服务
 mixin LiveStartPushService {
@@ -88,22 +89,20 @@ mixin LiveStartPushService {
   /// * [bgUrl] 类型: [String], 直播间图片
   /// * [chatroomId] 类型: [String], 聊天室ID
   ///
-  Future<String> postUpdateChatroomInfo(
+  Future<ApiClientResult<Map<String, dynamic>>?> postUpdateChatroomInfo(
     String description,
     String bgUrl,
     String chatroomId,
   ) async {
     try {
-      final _result = await ApiClient().postResult<String>(
-          path: LiveApiKeys.postUpdateChatroomInfo,
-          query: <String, dynamic>{
-            'description': description,
-            'bgUrl': bgUrl,
-            'chatroomId': chatroomId,
-          });
-      if (_result.isDataValid) {
-        return 'successful';
-      }
+      return ApiClient().postResult<Map<String, dynamic>>(
+        path: LiveApiKeys.postUpdateChatroomInfo,
+        query: <String, dynamic>{
+          'description': description,
+          'bgUrl': bgUrl,
+          'chatroomId': chatroomId,
+        },
+      );
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
@@ -112,7 +111,6 @@ mixin LiveStartPushService {
         stackTrace: stackTrace,
       );
     }
-    return 'failure';
   }
 
   /// 获取企业已发布商品类型

@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/gift_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
@@ -156,6 +157,18 @@ class LivePlayController extends GetxController with CService, LivePushService {
     _msg.refresh();
   }
 
+  ///  推送商品
+  final _products = LivePushProductsList().obs;
+
+  ///  推送商品
+  LivePushProductsList get products => _products.value;
+
+  ///  推送商品
+  set products(LivePushProductsList value) {
+    _products(value);
+    _products.refresh();
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -267,29 +280,6 @@ class LivePlayController extends GetxController with CService, LivePushService {
     } else {
       DSToast.show(text: "收藏失败");
       temp.merchant!.isFavorites = 0;
-    }
-    merchantInfo = temp;
-  }
-
-  /// 取消收藏
-  /// wzj 2021年11月24日14:36:25
-  ///
-  /// 参数：
-  ///
-  /// 结果：
-  ///
-  void noCollect() async {
-    var temp = MerchantInfo();
-    temp = merchantInfo;
-    bool tag = await cancelCollection(
-        contentCode: merchantInfo.merchant?.code ?? "",
-        type: CollectionType.company);
-    if (tag) {
-      DSToast.show(text: "取消收藏");
-      temp.merchant!.isFavorites = 0;
-    } else {
-      DSToast.show(text: "取消收藏失败");
-      temp.merchant!.isFavorites = 1;
     }
     merchantInfo = temp;
   }
