@@ -79,6 +79,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_menu_name_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_latest_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_sort_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
@@ -656,6 +658,12 @@ class JsonConvert<T> {
       case BusinessCardSignLatestEntity:
         return businessCardSignLatestEntityFromJson(
             data as BusinessCardSignLatestEntity, json) as T;
+      case BusinessCardSignListEntity:
+        return businessCardSignListEntityFromJson(
+            data as BusinessCardSignListEntity, json) as T;
+      case BusinessCardSignListList:
+        return businessCardSignListListFromJson(
+            data as BusinessCardSignListList, json) as T;
       case BusinessSortResponseEntity:
         return businessSortResponseEntityFromJson(
             data as BusinessSortResponseEntity, json) as T;
@@ -2524,6 +2532,11 @@ class JsonConvert<T> {
       case BusinessCardSignLatestEntity:
         return businessCardSignLatestEntityToJson(
             data as BusinessCardSignLatestEntity);
+      case BusinessCardSignListEntity:
+        return businessCardSignListEntityToJson(
+            data as BusinessCardSignListEntity);
+      case BusinessCardSignListList:
+        return businessCardSignListListToJson(data as BusinessCardSignListList);
       case BusinessSortResponseEntity:
         return businessSortResponseEntityToJson(
             data as BusinessSortResponseEntity);
@@ -4216,6 +4229,12 @@ class JsonConvert<T> {
     }
     if (type == (BusinessCardSignLatestEntity).toString()) {
       return BusinessCardSignLatestEntity().fromJson(json);
+    }
+    if (type == (BusinessCardSignListEntity).toString()) {
+      return BusinessCardSignListEntity().fromJson(json);
+    }
+    if (type == (BusinessCardSignListList).toString()) {
+      return BusinessCardSignListList().fromJson(json);
     }
     if (type == (BusinessSortResponseEntity).toString()) {
       return BusinessSortResponseEntity().fromJson(json);
@@ -6429,6 +6448,18 @@ class JsonConvert<T> {
       return data
           .map<BusinessCardSignLatestEntity>(
               (e) => BusinessCardSignLatestEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessCardSignListEntity>[] is M) {
+      return data
+          .map<BusinessCardSignListEntity>(
+              (e) => BusinessCardSignListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessCardSignListList>[] is M) {
+      return data
+          .map<BusinessCardSignListList>(
+              (e) => BusinessCardSignListList().fromJson(e))
           .toList() as M;
     }
     if (<BusinessSortResponseEntity>[] is M) {

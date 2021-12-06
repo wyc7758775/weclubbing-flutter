@@ -205,6 +205,17 @@ class OtherCardDetailsController extends GetxController
     _signContextLast(value);
   }
 
+  ///
+  final _signContextSelfTableId = ''.obs;
+
+  ///
+  String get signContextSelfTableId => _signContextSelfTableId.value;
+
+  ///
+  set signContextSelfTableId(String value) {
+    _signContextSelfTableId(value);
+  }
+
   /// 菜单
   static final _keyByMenu = GlobalKey().obs;
 
@@ -273,7 +284,9 @@ class OtherCardDetailsController extends GetxController
     }
 
     return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        data: result, noMore: result == null || result.isEmpty);
+      data: result,
+      noMore: result == null || result.isEmpty,
+    );
   }
 
   ///
@@ -371,6 +384,7 @@ class OtherCardDetailsController extends GetxController
           await getLastSignContext(clerkId: _cardDetails.value.clerkId ?? '');
       if (_result != null && _result.content != null) {
         _signContextLast(_result.content);
+        _signContextSelfTableId(_result.selfTableId);
       }
     } catch (error) {
       Logger().debug('getSignLast', error: error);

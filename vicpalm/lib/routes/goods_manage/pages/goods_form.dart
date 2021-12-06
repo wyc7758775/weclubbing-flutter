@@ -46,16 +46,17 @@ class _GoodsFormState extends State<GoodsForm> {
         actions: [_buildActions()],
       ),
       body: SingleChildScrollView(
-          child: Column(
-        children: [
-          _buildSort(),
-          _buildContext(),
-          _buildMedia(),
-          _buildSku(context),
-          _buildPropertyConfig(),
-          _buildMainButton(context),
-        ],
-      )),
+        child: Column(
+          children: [
+            _buildSort(),
+            _buildContext(),
+            _buildMedia(),
+            _buildSku(context),
+            _buildPropertyConfig(),
+            _buildMainButton(context),
+          ],
+        ),
+      ),
     );
   }
 

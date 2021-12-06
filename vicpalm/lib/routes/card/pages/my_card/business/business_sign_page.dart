@@ -1,12 +1,15 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_cover_share.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_connect/http/src/status/http_status.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
@@ -16,8 +19,12 @@ import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 
-@GetXRouteGetPage(name: CardPageKeys.signContext)
+@GetXRouteGetPage(
+  name: CardPageKeys.signContext,
+  binding: AllDetailsBinding,
+)
 
 /// 名片签名
 class BusinessSignPage extends StatefulWidget {
@@ -32,17 +39,33 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
+  /// 签名控制器
+  final _signContextController = Get.put(BusinessSignController());
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+      resizeToAvoidBottomInset: false,
       titleLabel: '名片签名',
       body: Stack(
         children: [
-          Column(
-            children: [
-              _buildPreviewCover(),
-              _buildSignContainer(),
-            ],
+          Container(
+            color: Colors.white,
+            child: DSList<BusinessCardSignListList>.list(
+              requestNetworkData: (int index) async =>
+                  _signContextController.getList(index),
+              header: Column(
+                children: [
+                  _buildPreviewCover(),
+                  _buildSignContainer(),
+                  _packCellItem(null, null, {
+                    'content': _signContextController.defaultSign,
+                    'id': '0'
+                  }),
+                ],
+              ),
+              itemBuilder: _packCellItem,
+            ),
           ),
           _buildSaveButton(),
         ],
@@ -175,11 +198,6 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
             height: Get.context!.wbSize.s12,
           ),
           _packTitle('签名模版', null),
-          _packCellItem(value: '董事长早上好，各位领导同事们早上好！'),
-          SizedBox(
-            height: Get.context!.wbSize.s12,
-          ),
-          _packCellItem(value: '董事长早上好，各位领导同事们早上好！'),
         ],
       ),
     );
@@ -214,71 +232,114 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     );
   }
 
-  Widget _packCellItem({String? value}) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
-      margin: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
-      decoration: BoxDecoration(
-        color: Get.context!.color_f8f8f8,
-        borderRadius: BorderRadius.circular(Get.context!.wbSize.radius12),
-      ),
-      child: Column(
-        children: [
-          SizedBox(
-            height: Get.context!.wbSize.s12,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: 300,
-                child: Text(
-                  value ?? '',
-                  style: Get.context!.t14.fw400.color_27292b(context),
+  Widget _packCellItem([
+    BusinessCardSignListList? item,
+    int? index,
+    Map<String, String>? extraData,
+  ]) {
+    String? value = item?.content ?? extraData?['content'] ?? '';
+    String? id = item?.id ?? extraData?['id'] ?? '';
+
+    return DSTouchable(
+      onPress: () => _signContextController.handleChange(id),
+      child: Obx(() => Container(
+            padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+            margin: EdgeInsets.symmetric(
+              horizontal: Get.context!.wbSize.s12,
+              vertical: Get.context!.wbSize.s8,
+            ),
+            decoration: BoxDecoration(
+              color: _signContextController.currentSignId == id
+                  ? const Color.fromARGB(18, 46, 109, 255)
+                  : Get.context!.color_f8f8f8,
+              borderRadius: BorderRadius.circular(Get.context!.wbSize.radius12),
+            ),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: Get.context!.wbSize.s12,
                 ),
-              ),
-              const DSIcon(
-                icon: DSIcons.musicO,
-              ),
-            ],
-          ),
-          SizedBox(
-            height: Get.context!.wbSize.s16,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                  borderRadius:
-                      BorderRadius.circular(Get.context!.wbSize.radius12),
-                  border: Border.all(
-                      color: Get.context!.color_primary,
-                      width: 1,
-                      style: BorderStyle.solid),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 300,
+                      child: Text(
+                        value,
+                        style: TextStyle(
+                            fontSize: 14,
+                            color: _signContextController.currentSignId == id
+                                ? Get.context!.color_primary
+                                : Get.context!.color_27292b),
+                        // style: Get.context!.t14.fw400.color_27292b(context),
+                      ),
+                    ),
+                    const DSIcon(
+                      icon: DSIcons.musicO,
+                    ),
+                  ],
                 ),
-                child: Text(
-                  '当前使用中',
-                  style: Get.context!.t12.fw400.color_2e6dff(context),
+                SizedBox(
+                  height: Get.context!.wbSize.s16,
                 ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  vertical: Get.context!.wbSize.s12,
-                ),
-                child: Center(
-                  child: Text(
-                    '删除',
-                    style: Get.context!.t12.fw400.color_858c96(context),
-                  ),
-                ),
-              ),
-            ],
-          )
-        ],
-      ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    if (id == _cardDetailController.signContextSelfTableId)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                              Get.context!.wbSize.radius12),
+                          border: Border.all(
+                              color: Get.context!.color_primary,
+                              width: 1,
+                              style: BorderStyle.solid),
+                        ),
+                        child: Text(
+                          '当前使用中',
+                          style: Get.context!.t12.fw400.color_2e6dff(context),
+                        ),
+                      ),
+                    if (id != '0')
+                      DSTouchable(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: Get.context!.wbSize.s12,
+                          ),
+                          child: Center(
+                            child: Text(
+                              '删除',
+                              style:
+                                  Get.context!.t12.fw400.color_858c96(context),
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (id == '0')
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                              Get.context!.wbSize.radius12),
+                          border: Border.all(
+                              color: Get.context!.color_27292b,
+                              width: 1,
+                              style: BorderStyle.solid),
+                        ),
+                        child: Text(
+                          '默认模版',
+                          style: Get.context!.t12.fw400.color_27292b(context),
+                        ),
+                      )
+                  ],
+                )
+              ],
+            ),
+          )),
     );
   }
 
@@ -287,17 +348,19 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     final double width = MediaQuery.of(Get.context!).size.width;
     final double bottom = MediaQuery.of(Get.context!).padding.bottom;
     return Positioned(
-        bottom: bottom,
-        child: Container(
-          width: width,
-          padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
-          child: DSButton(
-            type: DSButtonType.primary,
-            size: DSButtonSize.large,
-            mainAxisSize: MainAxisSize.max,
-            text: '保存',
-            onPress: () {},
-          ),
-        ));
+      bottom: bottom,
+      child: Container(
+        width: width,
+        padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+        // margin: EdgeInsets.only(bottom: bottom),
+        child: DSButton(
+          type: DSButtonType.primary,
+          size: DSButtonSize.large,
+          mainAxisSize: MainAxisSize.max,
+          text: '保存',
+          onPress: () {},
+        ),
+      ),
+    );
   }
 }

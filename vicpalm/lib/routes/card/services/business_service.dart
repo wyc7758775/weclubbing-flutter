@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
@@ -319,6 +320,34 @@ mixin BusinessCardService {
       );
       if (_result.data != null) {
         return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getLastSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取名片模版列表
+  ///
+  Future<List<BusinessCardSignListList>?> getSignContextList({
+    required String clerkId,
+    String type = 'public',
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<BusinessCardSignListEntity>(
+        path: MyCardApi.signContextList,
+        query: <String, String>{
+          'clerkId': clerkId,
+          'type': type,
+        },
+      );
+
+      if (_result.data != null &&
+          _result.data!.xList != null &&
+          _result.data!.xList!.isNotEmpty) {
+        return _result.data!.xList!;
       }
     } catch (error) {
       Logger().debug(
