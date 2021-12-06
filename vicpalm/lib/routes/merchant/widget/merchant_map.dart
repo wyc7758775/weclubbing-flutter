@@ -437,22 +437,23 @@ class _MerchantMapState extends State<MerchantMap>
   }
 
   Widget getMap() {
-    return Stack(
-      children: [
-        GestureDetector(
-          onTapUp: (value) {
-            _dealClickEvent(value);
-          },
-          onScaleStart: (value) {
-            _lastOffset = value.localFocalPoint;
-          },
-          onScaleUpdate: (value) {
-            _dealScaleEvent(value);
-          },
-          onScaleEnd: (value) {
-            _dealScaleEndEvent();
-          },
-          /*
+    return amapGeoList.isNotEmpty
+        ? Stack(
+            children: [
+              GestureDetector(
+                onTapUp: (value) {
+                  _dealClickEvent(value);
+                },
+                onScaleStart: (value) {
+                  _lastOffset = value.localFocalPoint;
+                },
+                onScaleUpdate: (value) {
+                  _dealScaleEvent(value);
+                },
+                onScaleEnd: (value) {
+                  _dealScaleEndEvent();
+                },
+                /*
           child: CustomPaint(
             size: Size(
               widget.width,
@@ -462,73 +463,75 @@ class _MerchantMapState extends State<MerchantMap>
           ),
 
            */
-          child: Stack(
-            children: [
-              ClipRect(
-                child: CustomPaint(
-                  size: Size(
-                    widget.width,
-                    widget.height,
-                  ),
-                  painter: MapPaint(
-                    offset: offset,
-                    infoList: pointMsgList,
-                    dataList: dataIndex >= 0
-                        ? amapGeoList[dataIndex].children
-                        : amapGeoList,
-                    scale: scale,
-                    index: index,
-                    center: start,
-                    level: dataIndex >= 0 ? 1 : 0,
-                  ),
-                ),
-              ),
-              ClipRect(
-                child: CustomPaint(
-                  size: Size(
-                    widget.width,
-                    widget.height,
-                  ),
-                  painter: dataIndex == -1
-                      ? AnimationPaint(
-                          animation: animation,
-                          dataList: amapGeoList,
-                          scale: scale,
+                child: Stack(
+                  children: [
+                    ClipRect(
+                      child: CustomPaint(
+                        size: Size(
+                          widget.width,
+                          widget.height,
+                        ),
+                        painter: MapPaint(
                           offset: offset,
+                          infoList: pointMsgList,
+                          dataList: dataIndex >= 0
+                              ? amapGeoList[dataIndex].children
+                              : amapGeoList,
+                          scale: scale,
+                          index: index,
                           center: start,
-                        )
-                      : null,
+                          level: dataIndex >= 0 ? 1 : 0,
+                        ),
+                      ),
+                    ),
+                    ClipRect(
+                      child: CustomPaint(
+                        size: Size(
+                          widget.width,
+                          widget.height,
+                        ),
+                        painter: dataIndex == -1
+                            ? AnimationPaint(
+                                animation: animation,
+                                dataList: amapGeoList,
+                                scale: scale,
+                                offset: offset,
+                                center: start,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-        Positioned(
-            child: DSTouchable(
-          onPress: () {
-            _lastMapScale = 1.0;
-            _nowMapScale = 1.0;
+              Positioned(
+                  child: DSTouchable(
+                onPress: () {
+                  _lastMapScale = 1.0;
+                  _nowMapScale = 1.0;
 
-            index.value = -1;
-            scale.value = 1;
-            offset.value = Offset.zero;
-            dataIndex = -1;
-            loadData();
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: DSColors.primaryColor,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              "重置地图",
-              style: TextStyle(color: DSColors.white, fontSize: 12),
-            ),
-          ),
-        )),
-      ],
-    );
+                  index.value = -1;
+                  scale.value = 1;
+                  offset.value = Offset.zero;
+                  dataIndex = -1;
+                  loadData();
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: DSColors.primaryColor,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    "重置地图",
+                    style: TextStyle(color: DSColors.white, fontSize: 12),
+                  ),
+                ),
+              )),
+            ],
+          )
+        : Container();
   }
 }
 
