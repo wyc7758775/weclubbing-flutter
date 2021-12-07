@@ -21,8 +21,11 @@ class AppConfig {
   /// 应用名称
   static const String appName = 'weclubbing';
 
-  /// 应用中文
+  /// 应用中文名称
   static const String appNameCN = '掌创人生';
+
+  /// 应用icon
+  static const String appLogo = 'assets/images/ic_launcher_android.png';
 
   /// 应用描述
   static const String appDescription = 'weclubbing';

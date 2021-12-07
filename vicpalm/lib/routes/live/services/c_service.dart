@@ -278,7 +278,7 @@ mixin CService {
     try {
       final queryParameters = <String, dynamic>{
         'storeCode': code,
-        'countEvent': '0',
+        'countEvent': '1',
         'excludeEmpty': '1',
         'statuses': '[1]',
         "productStatuses": "[1]",

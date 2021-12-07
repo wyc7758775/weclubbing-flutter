@@ -60,15 +60,18 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
+    final cancel = DSToast.show(type: DSToastType.loading);
     //URL监听
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
-        Future.delayed(const Duration(milliseconds: 300), () {
+        Future.delayed(const Duration(milliseconds: 500), () {
           controller.aliPlayerController = AliPlayerController(
             url: controller.url,
             autoPlay: true,
             looping: true,
           );
+          // 关闭loading
+          cancel();
         });
       }
     });
@@ -146,6 +149,7 @@ class _LivePlayPageState extends State<LivePlayPage>
         return OrientationBuilder(
           builder: (BuildContext context, Orientation orientation) {
             return Scaffold(
+              backgroundColor: DSColors.black,
               resizeToAvoidBottomInset: false,
               body: AliPlayer(
                 controller: controller.aliPlayerController,

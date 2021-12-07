@@ -84,4 +84,16 @@ class MyCardApi {
 
   /// 最新选择的名片签名
   static String signContextLatest = '/cloud/clerk/message/template/getNew';
+
+  /// 获取最新的名片模版列表
+  static String signContextList = '/remote/biz/user/clerk/template/list/page';
+
+  /// 删除名片
+  static String signDelete = '/remote/biz/user/clerk/template/del';
+
+  /// 新增名片模版
+  static String signAdd = '/remote/biz/user/clerk/template/add';
+
+  /// 更新最新的名片签名
+  static String saveSign = '/cloud/clerk/message/template/edit/status';
 }
