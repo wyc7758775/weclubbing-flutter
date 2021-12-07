@@ -91,8 +91,8 @@ class MerchantHeader extends StatelessWidget {
                 ),
               ),
             ),
-            if (merchantInfo.merchant?.template?.templateCode == "estate")
-              getTabBar(context),
+            // if (merchantInfo.merchant?.template?.templateCode == "estate")
+            //   getTabBar(context),
             Row(
               children: [
                 if (merchantInfo.merchant?.template?.templateCode == "estate")
