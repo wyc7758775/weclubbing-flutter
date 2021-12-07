@@ -146,9 +146,9 @@ mixin GoodsSourceSquareService {
       agentCode = _userController.userInfo.merchantCode!;
     }
     //判断公共事务  判断是否公共事务的方法
-    // merchantType=='official' || (merchantType = ='merchat' && official == 1)
+    // merchantType=='official' || (merchantType = ='merchant' && official == 1)
     if (_userController.userInfo.merchantType == 'official' ||
-        (_userController.userInfo.merchantType == 'merchat' &&
+        (_userController.userInfo.merchantType == 'merchant' &&
             _userController.userInfo.official == 1)) {
       DSToast.show(text: '当前角色不适用');
       return false;

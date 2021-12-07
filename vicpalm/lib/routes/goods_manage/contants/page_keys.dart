@@ -9,6 +9,9 @@ class GoodsManagePageKeys {
   /// 编辑商品选择玩法
   static const String goodsPlayTypeSelect = '/goodsPlayTypeSelect';
 
+  /// 商品、货源分类选择
+  static const String categorySelectList = '/categorySelectList';
+
   /// 商品编辑表单
   static const String goodsForm = '/goodsForm';
 
@@ -21,7 +24,7 @@ class GoodsManagePageKeys {
   static const String shelfGoodsManage = '/goodsFormSkuCustom';
 
   /// 物流模版
-  /// 运费模版
+  /// 运费模板
 
   /// 经营行业
   static const String businessIndustry = "/businessIndustry";

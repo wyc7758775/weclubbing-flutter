@@ -1,9 +1,11 @@
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/widgets/protocol/protocol_page.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -324,19 +326,31 @@ class _GoodsMessageState extends State<GoodsMessage> {
                         ),
                     ],
                   )),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.help_outline,
-                        size: 14,
-                        color: DSColors.black9,
-                      ),
-                      const SizedBox(width: 4),
-                      DSText(
-                        data: "玩法说明",
-                        style: TextStyle(fontSize: 12, color: DSColors.black6),
-                      ),
-                    ],
+                  DSTouchable(
+                    onPress: () {
+                      Get.toNamed<dynamic>(
+                        ProtocolPageKeys.protocolPage,
+                        arguments: {
+                          "title": "玩法说明", // 标题
+                          "url": IndustryConstant.link_playIntroduce // url
+                        },
+                      );
+                    },
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.help_outline,
+                          size: 14,
+                          color: DSColors.black9,
+                        ),
+                        const SizedBox(width: 4),
+                        DSText(
+                          data: "玩法说明",
+                          style:
+                              TextStyle(fontSize: 12, color: DSColors.black6),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

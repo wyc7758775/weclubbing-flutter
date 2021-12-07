@@ -297,7 +297,7 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
       if (_result != null && _result.result && _result.data != null) {
         DSToast.show(text: "保存成功!");
       } else {
-        DSToast.show(text: _result?.message ?? "保存失败失败!");
+        DSToast.show(text: _result?.message ?? "保存失败!");
       }
     } catch (error, stackTrace) {
       Logger().debug(

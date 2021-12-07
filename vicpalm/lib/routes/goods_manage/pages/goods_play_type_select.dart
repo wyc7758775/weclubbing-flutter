@@ -1,8 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/goods_play_type.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_play_typeSelect_controler.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -20,7 +22,7 @@ export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 // ignore: must_be_immutable
 class GoodsPlayTypeSelect extends GetView<dynamic> {
   ///
-  final _goodsPlayTypeSelectControler = Get.put(GoodsPlayTypeSelectControler());
+  final _goodsManageTypeSelectController = Get.put(GoodsManageTypeSelectController());
 
   /// 当前标题的名称
   late String _currentTitle;
@@ -29,19 +31,20 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   Widget build(BuildContext context) {
     _currentTitle = Get.parameters["goodsTypeTitle"] ?? '玩法选择';
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: DSColors.white,
-        leading: BackButton(
-          color: DSColors.color_27292B,
-        ),
-        title: DSText(data: _currentTitle, type: DSTextType.title1),
+      appBar: DSNavBar(
+        title: Text(_currentTitle,
+            style: const TextStyle(
+                color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                fontSize: CustomTheme.fontSize18,
+                fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                )),
         actions: [_buildActions()],
       ),
       body: Column(children: [
         _buildNotionBar(),
-        _buildPlayContainer('orginal'),
-        _buildPlayContainer('universalRebate'),
-        _buildPlayContainer('inreward'),
+        _buildPlayContainer(EventType.orginal),
+        _buildPlayContainer(EventType.universalRebate),
+        _buildPlayContainer(EventType.inreward),
       ]),
     );
   }
@@ -53,7 +56,8 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
         ),
         onPress: () {},
         child: Container(
-          padding: const EdgeInsets.all(16),
+          height: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
           child: DSIcon(
             icon: Iconfont.iconQuestion,
             color: DSColors.color_27292B,
@@ -81,13 +85,13 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   }
 
   /// 三个入口的布局容器控件
-  Widget _buildPlayContainer(String type) {
+  Widget _buildPlayContainer(EventType type) {
     return DSTouchable(
         style: ButtonStyle(
           overlayColor: MaterialStateProperty.all(DSColors.black26),
         ),
         onPress: () {
-          _goodsPlayTypeSelectControler.navRoutes(type);
+          _goodsManageTypeSelectController.navRoutes(type);
         },
         child: Container(
           width: double.infinity,
@@ -113,16 +117,16 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   }
 
   /// item 左边icon
-  Widget _buildPlayContainerLeftIcon(String type) {
+  Widget _buildPlayContainerLeftIcon(EventType type) {
     return DSIcon(
       icon: Iconfont.iconSaleValume,
-      color: _goodsPlayTypeSelectControler.titleColors[type]! as Color,
+      color: _goodsManageTypeSelectController.titleColors[type]! as Color,
       sizeType: DSIconSizeTypes.size24,
     );
   }
 
   /// item中间主要信息
-  Widget _buildPlayContainerMiddleInfo(String type) {
+  Widget _buildPlayContainerMiddleInfo(EventType type) {
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,11 +135,11 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           Row(
             children: [
               DSText(
-                data: _goodsPlayTypeSelectControler.titles[type] ??
+                data: _goodsManageTypeSelectController.titles[type] ??
                     GoodsManageCopywriting.orginalText,
                 type: DSTextType.title3,
                 style: TextStyle(
-                    color: _goodsPlayTypeSelectControler.titleColors[type]!
+                    color: _goodsManageTypeSelectController.titleColors[type]!
                         as Color),
               ),
               const SizedBox(
@@ -146,14 +150,14 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   border: Border.all(
-                      color: _goodsPlayTypeSelectControler.tagsColors[type]!
+                      color: _goodsManageTypeSelectController.tagsColors[type]!
                           as Color),
                 ),
                 child: DSText(
                   style: TextStyle(
-                      color: _goodsPlayTypeSelectControler.tagsColors[type]!
+                      color: _goodsManageTypeSelectController.tagsColors[type]!
                           as Color),
-                  data: _goodsPlayTypeSelectControler.tags[type],
+                  data: _goodsManageTypeSelectController.tags[type],
                 ),
               )
             ],
@@ -163,7 +167,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           ),
           DSText(
             style: TextStyle(color: DSColors.black6),
-            data: _goodsPlayTypeSelectControler.subNames[type] ??
+            data: _goodsManageTypeSelectController.subNames[type] ??
                 GoodsManageCopywriting.originalSubhead,
           )
         ],
@@ -172,13 +176,13 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   }
 
   /// item右边示例
-  Widget _buildPlayContainerRightSub(String type) {
+  Widget _buildPlayContainerRightSub(EventType type) {
     return DSTouchable(
         style: ButtonStyle(
           overlayColor: MaterialStateProperty.all(DSColors.black26),
         ),
         onPress: () {
-          _goodsPlayTypeSelectControler.navRoutes(type);
+          _goodsManageTypeSelectController.navRoutes(type);
         },
         child: Container(
           padding: const EdgeInsets.all(16),

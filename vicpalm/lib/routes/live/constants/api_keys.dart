@@ -84,4 +84,7 @@ class LiveApiKeys {
   ///  获取直播间人数
   static const String getLivePeopleCount =
       "/im/chatroom/chatroomAffiliationsCount";
+
+  ///  编辑录播封面与标题
+  static const String getLiveRecordingFile = "/im/recording/history/updateFile";
 }

@@ -35,4 +35,7 @@ class LivePageKeys {
 
   /// 直播-主播端-编辑直播间信息
   static const String livePushEditorInfoPage = '/livePushEditorInfoPage';
+
+  /// 直播-主播端-编辑录播信息
+  static const String livePushEditorVideo = '/livePushEditorVideo';
 }

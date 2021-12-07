@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_control
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
@@ -48,9 +49,6 @@ class _LivePlayPageState extends State<LivePlayPage>
   ///  控制器
   final controller = Get.find<LivePlayController>();
 
-  ///  直播间id
-  final roomId = Get.parameters["id"] == null ? "" : Get.parameters["id"]!;
-
   ///  专注模式
   final focusModel = false.obs;
 
@@ -62,11 +60,6 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
-    controller.initChatroomInfo(
-        id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
-    controller.initMerchantInfo(
-        code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    super.initState();
     //URL监听
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
@@ -81,16 +74,18 @@ class _LivePlayPageState extends State<LivePlayPage>
     });
     controller.url =
         Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
-    if (controller.url == "") {
-      controller
-          .getUrl(chatroomId: roomId)
-          .then((value) => controller.url = value);
-    }
+    //初始化直播间信息 url
+    controller.initChatroomInfo(
+        id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
+    //初始化商家信息
+    controller.initMerchantInfo(
+        code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
+    super.initState();
 
     // socket 加入群组
     controller.socketController.onStatus((status) {
       if (status == WBSocketStatus.signed) {
-        controller.socketController.joinGroup(roomId);
+        controller.socketController.joinGroup(controller.chatroomInfo.id ?? "");
       }
     });
     //监听文件推送  sid唯一 与上一次不一样才处理 置空商品
@@ -321,7 +316,6 @@ class _LivePlayPageState extends State<LivePlayPage>
           DSTouchable(
             onPress: () {
               //  刷新
-
               DSToast.show(text: controller.products.title);
             },
             child: Container(
@@ -573,8 +567,8 @@ class _LivePlayPageState extends State<LivePlayPage>
                     DSTouchable(
                         onPress: () {
                           Share.shareLive(
-                              liveCode:
-                                  controller.merchantInfo.merchant?.code ?? "");
+                              liveMerchantInfo: controller.merchantInfo,
+                              chatroomInfo: controller.chatroomInfo);
                         },
                         child: littleIcon(
                             "assets/images/im/icon_videotape.png", "分享")),
@@ -776,7 +770,7 @@ class _LivePlayPageState extends State<LivePlayPage>
   void showRedBag() {
     DSPopup.show(
       child: Container(
-        height: 276,
+        height: 300,
         width: MediaQuery.of(Get.context!).size.width,
         decoration: BoxDecoration(
           color: DSColors.white,
@@ -820,12 +814,15 @@ class _LivePlayPageState extends State<LivePlayPage>
                               })))
                           .toList());
                 })),
+            Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: const ThirdPartyPayPopups()),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 DSTouchable(
                   onPress: () {
-                    //  赠送
+                    controller.sendGift();
                   },
                   child: Container(
                     height: 28,

@@ -1,8 +1,12 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
+import 'package:weclubbing_design/widgets/divider/divider.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_design/widgets/text_input_formatter/text_input_formatter.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 // todo: 没有嵌入主题，没有相应的规范，只能等待设计出完之后再加入主题当中吧
 /// sku输入框类型
@@ -16,6 +20,8 @@ enum SKUFieldType {
   /// 一条线
   line
 }
+
+
 
 /// sku输入框
 // ignore: must_be_immutable
@@ -62,29 +68,60 @@ class _SKUFieldState extends State<SKUField> {
       return _buildLineBox(context);
     }
     return SizedBox(
-      width: MediaQuery.of(context).size.width / 2 - 16,
+      width: 160,
       child: wraps[widget.type] ?? const SizedBox.shrink(),
     );
   }
 
   /// 占据一行
   Widget _buildLineBox(BuildContext context) {
-    return SizedBox(
-        width: MediaQuery.of(context).size.width - 16,
+    return Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(context.wbSize.s10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: DSColors.color_EE, width: 1),
+        ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
-              children: [
-                DSText(data: widget.title),
-                DSBadge(
-                  content: widget.laberText.toString(),
-                  textStyle: const TextStyle(color: Color(0xff2E6DFF)),
-                  color: const Color(0x112E6DFF),
-                ),
-              ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(widget.title ?? "", style: context.t13.color_27292b(context)),
+                  SizedBox(height: context.wbSize.s8),
+                  Text(widget.laberText ?? "", style: context.t13.color_2e6dff(context)),
+                ],
+              ),
             ),
-            _buildInput(context)
+            Expanded(
+              child: Row(
+                children: [
+                  Text("¥", style: context.t13.color_27292b(context)),
+                  SizedBox(width: context.wbSize.s8),
+                  Expanded(
+                    child: TextField(
+                      keyboardType: TextInputType.number,
+                      style: context.t13.color_27292b(context),
+                      decoration: InputDecoration(
+                        fillColor: Colors.white,
+                        filled: true,
+                        hintText: widget.placeholdText,
+                        hintStyle: context.t13.color_grey3(context),
+                        enabledBorder: InputBorder.none,
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: EdgeInsets.all(context.wbSize.s10),
+                      ),
+                      onChanged: (details) {},
+                      inputFormatters: [
+                        DSTextInputMaskFormatter(mask: '[999999].[99]')
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ));
   }
@@ -93,17 +130,57 @@ class _SKUFieldState extends State<SKUField> {
   Widget _buildLeftRightBox(BuildContext context) {
     return Column(
       children: [
-        Row(
-          children: [
-            SizedBox(
-              width: 40,
-              child: DSText(
-                data: widget.title,
+        Container(
+          width: 160,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            border: Border.all(color: DSColors.color_EE, width: 1),
+          ),
+          child: Row(
+            children: [
+              Container(
+                alignment: Alignment.center,
+                padding: EdgeInsets.symmetric(horizontal: context.wbSize.s10),
+                child: Text(
+                  widget.title ?? "",
+                  style: context.t13.color_27292b(context),
+                ),
               ),
-            ),
-            const SizedBox(width: 4),
-            _buildInput(context)
-          ],
+              Container(
+                width: 1,
+                height: context.wbSize.s16,
+                color: context.color_grey3,
+              ),
+              Expanded(
+                child: TextField(
+                  keyboardType: TextInputType.number,
+                  style: context.t13.color_27292b(context),
+                  decoration: InputDecoration(
+                      fillColor: Colors.white,
+                      filled: true,
+                      hintText: widget.placeholdText,
+                      hintStyle: context.t13.color_grey3(context),
+                      enabledBorder: InputBorder.none,
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.all(context.wbSize.s10),
+                  ),
+                  onChanged: (details) {},
+                  inputFormatters: [
+                    DSTextInputMaskFormatter(mask: '[999999].[99]')
+                  ],
+                //   inputFormatters: <TextInputFormatter>[
+                //     // LengthLimitingTextInputFormatter(18),
+                //     // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
+                //     FilteringTextInputFormatter(
+                //       RegExp("^([1-9]\d{0,9}|0)([.]?|(\.\d{1,2})?)$"),
+                //       allow: true,
+                //     ), //只允许输入数字，字母
+                //   ],
+                ),
+              ),
+            ],
+          ),
         ),
         if (widget.isShowLaber)
           Container(
@@ -123,47 +200,47 @@ class _SKUFieldState extends State<SKUField> {
   Widget _buildTopBottomBox(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-          border: Border.all(color: DSColors.black12, width: 0.1),
+          borderRadius: BorderRadius.circular(4),
+          border: Border.all(color: DSColors.color_EE, width: 1),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 16),
+        padding: EdgeInsets.all(context.wbSize.s10),
         child: Column(
           children: [
-            DSText(
-              data: widget.title,
+            Text(
+              widget.title ?? "",
+              style: context.t13.color_27292b(context),
             ),
             const SizedBox(
               height: 4,
             ),
-            _buildInput(context)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("¥", style: context.t13.color_27292b(context)),
+                SizedBox(
+                  width: 100,
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    style: context.t13.color_27292b(context),
+                    decoration: InputDecoration(
+                      fillColor: Colors.white,
+                      filled: true,
+                      hintText: widget.placeholdText,
+                      hintStyle: context.t13.color_grey3(context),
+                      enabledBorder: InputBorder.none,
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.all(context.wbSize.s10),
+                    ),
+                    onChanged: (details) {},
+                    inputFormatters: [
+                      DSTextInputMaskFormatter(mask: '[999999].[99]')
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ],
         ));
-  }
-
-  /// 输入框
-  Widget _buildInput(BuildContext context) {
-    return Container(
-      width: MediaQuery.of(context).size.width / 2 - 60,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4),
-          border: Border.all(
-            color: DSColors.black12,
-            width: 0.5,
-          )),
-      child: TextField(
-        keyboardType: TextInputType.number,
-        decoration: InputDecoration(
-            fillColor: Colors.white,
-            filled: true,
-            hintText: widget.placeholdText,
-            enabledBorder: InputBorder.none,
-            isDense: true,
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
-            hintStyle: const TextStyle(fontSize: 13),
-            focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: DSColors.primaryColor))),
-        onChanged: (details) {},
-      ),
-    );
   }
 }

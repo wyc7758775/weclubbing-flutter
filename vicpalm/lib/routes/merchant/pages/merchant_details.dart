@@ -303,7 +303,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       countParent(value);
     });
 
-    getNewsDataList();
+    // getNewsDataList();
   }
 
   /// 资讯
@@ -559,97 +559,120 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     return Scaffold(
       backgroundColor: DSColors.color_F8,
       body: Obx(() {
-        return CustomScrollView(
-          slivers: [
-            MerchantHeader(merchantInfo: merchantInfo.value, helper: helper),
-            SliverToBoxAdapter(
-                child: MerchantIntro(merchantInfo: merchantInfo.value)),
-            SliverToBoxAdapter(
-              child: Obx(() {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: MerchantSignInLive(
-                      merchantInfo: merchantInfo.value,
-                      isSign: isSign.value,
-                      showSign: showSign.value),
-                );
-              }),
-            ),
-            SliverToBoxAdapter(
-              child: MerchantElite(
-                  merchantInfo: merchantInfo.value,
-                  countParent: countParent.value),
-            ),
-            SliverToBoxAdapter(
-              child: MerchantSource(
-                merchantInfo: merchantInfo.value,
-              ),
-            ),
-            SliverToBoxAdapter(
-                child: MerchantPartner(
-              merchantInfo: merchantInfo.value,
-            )),
-            SliverToBoxAdapter(
-                child: MerchantPartnerNews(
-              merchantInfo: merchantInfo.value,
-            )),
-            SliverToBoxAdapter(
-              child: getCompanyChart(),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 12)),
-            SliverPersistentHeader(
-              pinned: true,
-              delegate: CustomSliverDelegate(
-                child: getTabBar(context),
-                minHeight: 50,
-                maxHeight: 50,
-              ),
-            ),
-            if (showGoodsList.value)
-              SliverPersistentHeader(
-                  pinned: true,
-                  delegate: CustomSliverDelegate(
-                      minHeight: 60, maxHeight: 60, child: getTypeView())),
-            if (showGoodsList.value)
-              SliverToBoxAdapter(child: getGoods(context)),
-            if (showGoodsList.value && newsDataList.isNotEmpty)
+        return EasyRefresh(
+          onRefresh: getData,
+          onLoad: () async {
+            newsPageIndex++;
+            getNewsDataList();
+          },
+          child: CustomScrollView(
+            slivers: [
+              MerchantHeader(merchantInfo: merchantInfo.value, helper: helper),
               SliverToBoxAdapter(
-                child: Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 80, vertical: 30),
-                  child: DSTouchable(
-                    onPress: () {
-                      showNewsList(true);
-                      showGoodsList(false);
-                    },
-                    child: Container(
-                      height: 32,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: DSColors.primaryColor),
-                        borderRadius:
-                            const BorderRadius.all(Radius.circular(20)),
-                      ),
-                      child: Center(
-                        child: Text(
-                          "点击查看企业动态",
-                          style: TextStyle(
-                              color: DSColors.primaryColor, fontSize: 15),
+                  child: MerchantIntro(merchantInfo: merchantInfo.value)),
+              SliverToBoxAdapter(
+                child: Obx(() {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: MerchantSignInLive(
+                        merchantInfo: merchantInfo.value,
+                        isSign: isSign.value,
+                        showSign: showSign.value),
+                  );
+                }),
+              ),
+              SliverToBoxAdapter(
+                child: MerchantElite(
+                    merchantInfo: merchantInfo.value,
+                    countParent: countParent.value),
+              ),
+              SliverToBoxAdapter(
+                child: MerchantSource(
+                  merchantInfo: merchantInfo.value,
+                ),
+              ),
+              SliverToBoxAdapter(
+                  child: MerchantPartner(
+                merchantInfo: merchantInfo.value,
+              )),
+              SliverToBoxAdapter(
+                  child: MerchantPartnerNews(
+                merchantInfo: merchantInfo.value,
+              )),
+              if (merchantChartData.value.value != null ||
+                  (merchantMapData.value.xList ?? []).length > 1)
+                SliverToBoxAdapter(
+                  child: getCompanyChart(),
+                ),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: CustomSliverDelegate(
+                  child: getTabBar(context),
+                  minHeight: 50,
+                  maxHeight: 50,
+                ),
+              ),
+              if (showGoodsList.value)
+                SliverPersistentHeader(
+                    pinned: true,
+                    delegate: CustomSliverDelegate(
+                        minHeight:
+                            (merchantInfo.value.companyGoodsType?.typeList ??
+                                            [])
+                                        .length >
+                                    1
+                                ? 60
+                                : 12,
+                        maxHeight:
+                            (merchantInfo.value.companyGoodsType?.typeList ??
+                                            [])
+                                        .length >
+                                    1
+                                ? 60
+                                : 12,
+                        child: getTypeView())),
+              if (showGoodsList.value)
+                SliverToBoxAdapter(child: getGoods(context)),
+              if (showGoodsList.value && newsDataList.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 80, vertical: 30),
+                    child: DSTouchable(
+                      onPress: () {
+                        showNewsList(true);
+                        showGoodsList(false);
+                      },
+                      child: Container(
+                        height: 32,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: DSColors.primaryColor),
+                          borderRadius:
+                              const BorderRadius.all(Radius.circular(20)),
+                        ),
+                        child: Center(
+                          child: Text(
+                            "点击查看企业动态",
+                            style: TextStyle(
+                                color: DSColors.primaryColor, fontSize: 15),
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            if (showNewsList.value)
-              SliverPersistentHeader(
-                  pinned: true,
-                  delegate: CustomSliverDelegate(
-                      minHeight: 60, maxHeight: 60, child: getNewsType())),
-            if (showNewsList.value)
-              SliverToBoxAdapter(
-                child: getMerchantNewsList(),
-              )
-          ],
+              if (showNewsList.value)
+                SliverPersistentHeader(
+                    pinned: true,
+                    delegate: CustomSliverDelegate(
+                        minHeight: 60, maxHeight: 60, child: getNewsType())),
+              if (showNewsList.value)
+                SliverToBoxAdapter(
+                  child: getMerchantNewsList(),
+                )
+            ],
+          ),
         );
       }),
     );
@@ -743,44 +766,46 @@ class _MerchantDetailsState extends State<MerchantDetails> {
         }).toList();
       }
 
-      return Container(
-        height: 60,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        color: DSColors.color_F8,
-        child: Row(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Wrap(
-                  spacing: 15,
-                  children: list,
-                ),
+      return list.length > 1
+          ? Container(
+              height: 60,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              color: DSColors.color_F8,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Wrap(
+                        spacing: 15,
+                        children: list,
+                      ),
+                    ),
+                  ),
+                  if (showGoodsList.value)
+                    DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
+                                arguments: merchantInfo
+                                        .value.companyGoodsType?.typeList ??
+                                    [])!
+                            .then((dynamic value) {
+                          if (value != null) {
+                            classIndex.value = value as int;
+                            goodsPageIndex = 1;
+                            getGoodsListData();
+                          }
+                        });
+                      },
+                      child: Image.asset(
+                        "assets/images/merchant/icon_merchant_class_more.png",
+                        width: 20,
+                      ),
+                    ),
+                ],
               ),
-            ),
-            if (showGoodsList.value)
-              DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
-                          arguments:
-                              merchantInfo.value.companyGoodsType?.typeList ??
-                                  [])!
-                      .then((dynamic value) {
-                    if (value != null) {
-                      classIndex.value = value as int;
-                      goodsPageIndex = 1;
-                      getGoodsListData();
-                    }
-                  });
-                },
-                child: Image.asset(
-                  "assets/images/merchant/icon_merchant_class_more.png",
-                  width: 20,
-                ),
-              ),
-          ],
-        ),
-      );
+            )
+          : Container();
     });
   }
 
@@ -791,6 +816,34 @@ class _MerchantDetailsState extends State<MerchantDetails> {
         context: context,
         removeTop: true,
         removeBottom: true,
+        /*
+        child:
+            DSList<CompanyNewsList>.list(requestNetworkData: (int page) async {
+          final type = (merchantInfo.value.companyNewsTypes ?? []).isNotEmpty
+              ? merchantInfo.value.companyNewsTypes![typeIndex.value].type ?? ""
+              : "";
+
+          final value = await controller.getCompanyNewsList(
+              merchantCode: merchantCode, page: page, type: type);
+          if (newsPageIndex == 1) {
+            newsDataList.clear();
+          }
+          if (value.xList != null) {
+            newsDataList.addAll(value.xList!);
+          }
+
+          return DSListRequestNetworkResult(
+            noMore: value.page == page,
+            data: value.xList!,
+          );
+        }, itemBuilder: (CompanyNewsList item, int index) {
+          return CompanyNewsItem(
+            dataList: newsDataList,
+            index: index,
+            helper: helper,
+          );
+        }),
+        */
         child: Obx(() {
           return ListView.builder(
             physics: const NeverScrollableScrollPhysics(),

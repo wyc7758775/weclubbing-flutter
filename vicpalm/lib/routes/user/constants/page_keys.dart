@@ -13,7 +13,7 @@ class UserPageKeys {
   /// 企业展示
   /// 发布动态
   /// 企业信息
-  /// 运费模版
+  /// 运费模板
   /// 订单核销
   /// 我的收藏
   static const String collectionPage = '/collectionPage';
