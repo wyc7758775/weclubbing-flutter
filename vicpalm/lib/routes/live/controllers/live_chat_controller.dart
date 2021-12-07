@@ -88,14 +88,17 @@ class LiveChatController extends GetxController
     scrollController.dispose();
     textController.dispose();
     focusNode.dispose();
-    EMClient().chatManager.removeListener(this);
-    EMClient().chatRoomManager.removeChatRoomListener(this);
+    if (conversation.id != null) {
+      EMClient().chatRoomManager.leaveChatRoom(conversation.id!);
+      EMClient().chatManager.removeListener(this);
+      EMClient().chatRoomManager.removeChatRoomListener(this);
+    }
   }
 
   /// 发送文本消息
   Future<void> sendTextMessage() async {
     final _text = textController.text.trim();
-    if (_text.isNotEmpty && _imController.isSignIn) {
+    if (conversation.id != null && _text.isNotEmpty && _imController.isSignIn) {
       textController.clear();
       try {
         final _textMessage = EMMessage.createTxtSendMessage(
