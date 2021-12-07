@@ -206,7 +206,7 @@ class OtherCardDetailsController extends GetxController
   }
 
   ///
-  final _signContextSelfTableId = ''.obs;
+  final _signContextSelfTableId = '0'.obs;
 
   ///
   String get signContextSelfTableId => _signContextSelfTableId.value;
@@ -377,7 +377,6 @@ class OtherCardDetailsController extends GetxController
   }
 
   /// 获取最新的名片签名
-  // Future<BusinessCardSignLatestEntity?> getLastSignContext({
   Future<void> getSignLast() async {
     try {
       final _result =
@@ -385,10 +384,28 @@ class OtherCardDetailsController extends GetxController
       if (_result != null && _result.content != null) {
         _signContextLast(_result.content);
         _signContextSelfTableId(_result.selfTableId);
+      } else {
+        _signContextLast(signContextDefault());
+        _signContextSelfTableId('0');
       }
     } catch (error) {
       Logger().debug('getSignLast', error: error);
     }
+  }
+
+  /// 默认模版
+  String signContextDefault() {
+    CardInfoResponseData cardDetails = _cardDetails.value;
+    String text = '这是我的名片，请惠存';
+    String name = cardDetails.merchantShortName ??
+        cardDetails.merchantName ??
+        cardDetails.company ??
+        '';
+    if (name != '') {
+      text = '$name ${cardDetails.name ?? ''}的名片，请惠存';
+    }
+
+    return text;
   }
 
   /// 手操 收藏

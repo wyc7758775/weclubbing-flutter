@@ -240,11 +240,12 @@ mixin BusinessCardService {
   Future<bool?> topNewsInClerk({required String id}) async {
     try {
       final result = await ApiClient().postResult<bool>(
-          path: MyCardApi.updateNewsStatusByTopSort,
-          query: <String, String>{
-            'id': id,
-          },
-          showLoading: true);
+        path: MyCardApi.updateNewsStatusByTopSort,
+        query: <String, String>{
+          'id': id,
+        },
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data;
@@ -262,11 +263,12 @@ mixin BusinessCardService {
   Future<bool?> isShowNewsInClerk({required String id}) async {
     try {
       final result = await ApiClient().postResult<bool>(
-          path: MyCardApi.updateNewsStatusByShow,
-          query: <String, String>{
-            'id': id,
-          },
-          showLoading: true);
+        path: MyCardApi.updateNewsStatusByShow,
+        query: <String, String>{
+          'id': id,
+        },
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data!;
@@ -352,6 +354,79 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getLastSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 添加新的名片模版
+  /// @content: 模版内容
+  /// @clerkId: 当前名片的ID
+  Future<String?> addSignContext({
+    required String content,
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.signAdd,
+        query: <String, String>{
+          "content": content,
+          "clerkId": clerkId,
+          "title": content,
+          "type": "public",
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'addSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 删除名片
+  Future<String?> deleteSignContext({required String id}) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.signDelete,
+        query: <String, String>{
+          "id": id,
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'addSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 更新最新的使用模版
+  Future<String?> updateLatestSignContext({
+    required String id,
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.saveSign,
+        query: <String, String>{
+          "id": id,
+          "clerkId": clerkId,
+        },
+        showLoading: true,
+      );
+      return _result.data;
+    } catch (error) {
+      Logger().debug(
+        'updateLatestSignContext',
         error: error,
       );
     }

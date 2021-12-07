@@ -51,20 +51,23 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
         children: [
           Container(
             color: Colors.white,
-            child: DSList<BusinessCardSignListList>.list(
-              requestNetworkData: (int index) async =>
-                  _signContextController.getList(index),
-              header: Column(
-                children: [
-                  _buildPreviewCover(),
-                  _buildSignContainer(),
-                  _packCellItem(null, null, {
-                    'content': _signContextController.defaultSign,
-                    'id': '0'
-                  }),
-                ],
+            child: Obx(
+              () => DSList<BusinessCardSignListList>.list(
+                listController: _signContextController.listScrollController,
+                requestNetworkData: (int index) async =>
+                    _signContextController.getList(index),
+                header: Column(
+                  children: [
+                    _buildPreviewCover(),
+                    _buildSignContainer(),
+                    _packCellItem(null, null, {
+                      'content': _signContextController.defaultSign,
+                      'id': '0',
+                    }),
+                  ],
+                ),
+                itemBuilder: _packCellItem,
               ),
-              itemBuilder: _packCellItem,
             ),
           ),
           _buildSaveButton(),
@@ -136,15 +139,16 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
       children: [
         Row(
           children: [
-            Container(
-              width: 18,
-              height: 18,
-              decoration: BoxDecoration(
-                borderRadius:
-                    BorderRadius.circular(Get.context!.wbSize.radius12),
-                color: Get.context!.color_primary,
-              ),
-            ),
+            // Container(
+            //   width: 18,
+            //   height: 18,
+            //   decoration: BoxDecoration(
+            //     borderRadius:
+            //         BorderRadius.circular(Get.context!.wbSize.radius12),
+            //     color: Get.context!.color_primary,
+            //   ),
+            // ),
+            DSImage.asset(AppConfig.appLogo, width: 18, height: 18),
             SizedBox(
               width: Get.context!.wbSize.s12,
             ),
@@ -157,13 +161,15 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
         SizedBox(
           height: Get.context!.wbSize.s8,
         ),
-        SizedBox(
-          width: 210,
-          child: Text(
-            '董事长早上好，各位领导同事早上好！',
-            style: Get.context!.t16.fw500
-                .color_27292b(context)
-                .copyWith(height: 1.4),
+        Obx(
+          () => SizedBox(
+            width: 210,
+            child: Text(
+              _signContextController.currentSignContext,
+              style: Get.context!.t16.fw500
+                  .color_27292b(context)
+                  .copyWith(height: 1.4),
+            ),
           ),
         ),
         SizedBox(
@@ -184,14 +190,18 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
             height: Get.context!.wbSize.s8,
           ),
           _packTitle('名片签名', _buildSaveSignButton()),
-          DSField(
-            hint: '请文明填写，勿含任何涉及政治、暴力、色情、侮辱等信息',
-            value: "",
-            showError: true,
-            showMax: true,
-            maxLength: 30,
-            maxLine: 3,
-            change: (text) {},
+          Obx(
+            () => DSField(
+              hint: '请文明填写，勿含任何涉及政治、暴力、色情、侮辱等信息',
+              value: _signContextController.inputSignContext,
+              showError: true,
+              showMax: true,
+              maxLength: 30,
+              maxLine: 3,
+              change: (text) {
+                _signContextController.inputSignContext = text;
+              },
+            ),
           ),
           const DSDivider(),
           SizedBox(
@@ -205,7 +215,9 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
 
   Widget _buildSaveSignButton() {
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        _signContextController.handleAddSign();
+      },
       child: Text(
         '保存签名，并存入模版',
         style: Get.context!.t12.fw500.color_primary(context),
@@ -232,6 +244,24 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     );
   }
 
+  // /// 启用视图
+  // Widget _activeView() {
+  //   return widget.activeView ??
+  //       const Icon(
+  //         Icons.radio_button_checked,
+  //         color: Color(0xFF2E6DFF),
+  //       );
+  // }
+  //
+  // /// 未启用视图
+  // Widget _unActiveView() {
+  //   return widget.unActiveView ??
+  //       const Icon(
+  //         Icons.radio_button_unchecked,
+  //         color: Color(0xFFABB1B8),
+  //       );
+  // }
+  //
   Widget _packCellItem([
     BusinessCardSignListList? item,
     int? index,
@@ -241,7 +271,7 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     String? id = item?.id ?? extraData?['id'] ?? '';
 
     return DSTouchable(
-      onPress: () => _signContextController.handleChange(id),
+      onPress: () => _signContextController.handleChange(item, id),
       child: Obx(() => Container(
             padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
             margin: EdgeInsets.symmetric(
@@ -275,8 +305,10 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
                         // style: Get.context!.t14.fw400.color_27292b(context),
                       ),
                     ),
-                    const DSIcon(
-                      icon: DSIcons.musicO,
+                    DSIcon(
+                      icon: _signContextController.currentSignId == id
+                          ? Icons.radio_button_checked
+                          : Icons.radio_button_unchecked,
                     ),
                   ],
                 ),
@@ -286,25 +318,31 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    if (id == _cardDetailController.signContextSelfTableId)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                              Get.context!.wbSize.radius12),
-                          border: Border.all(
-                              color: Get.context!.color_primary,
-                              width: 1,
-                              style: BorderStyle.solid),
-                        ),
-                        child: Text(
-                          '当前使用中',
-                          style: Get.context!.t12.fw400.color_2e6dff(context),
-                        ),
-                      ),
+                    id == _cardDetailController.signContextSelfTableId
+                        ? Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 4, vertical: 2),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                  Get.context!.wbSize.radius12),
+                              border: Border.all(
+                                  color: Get.context!.color_primary,
+                                  width: 1,
+                                  style: BorderStyle.solid),
+                            ),
+                            child: Text(
+                              '当前使用中',
+                              style:
+                                  Get.context!.t12.fw400.color_2e6dff(context),
+                            ),
+                          )
+                        : Container(),
                     if (id != '0')
                       DSTouchable(
+                        onPress: () {
+                          _signContextController
+                              .handleDeleteSign(item?.id ?? '');
+                        },
                         child: Container(
                           padding: EdgeInsets.symmetric(
                             vertical: Get.context!.wbSize.s12,
@@ -357,8 +395,8 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
           type: DSButtonType.primary,
           size: DSButtonSize.large,
           mainAxisSize: MainAxisSize.max,
-          text: '保存',
-          onPress: () {},
+          text: '确定模版',
+          onPress: _signContextController.handleSaveLatestSignContext,
         ),
       ),
     );
