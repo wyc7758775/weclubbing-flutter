@@ -230,115 +230,153 @@ class _LivePlayPageState extends State<LivePlayPage>
           ),
         );
       },
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            height: 40,
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.0),
-                color: Colors.black.withOpacity(0.5)),
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-            child: Row(
-              children: [
-                ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Obx(() {
-                      var headUrl = "";
-                      if (controller.chatroomInfo.bgUrl != null) {
-                        headUrl = controller.chatroomInfo.bgUrl!;
-                      } else {
-                        if (controller.merchantInfo.merchant != null &&
-                            controller.merchantInfo.merchant!.bgUrls != null) {
-                          headUrl =
-                              controller.merchantInfo.merchant?.bgUrls![0] ??
+          Row(
+            children: [
+              Container(
+                height: 40,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.black.withOpacity(0.5)),
+                padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Obx(() {
+                          var headUrl = "";
+                          if (controller.chatroomInfo.bgUrl != null) {
+                            headUrl = controller.chatroomInfo.bgUrl!;
+                          } else {
+                            if (controller.merchantInfo.merchant != null &&
+                                controller.merchantInfo.merchant!.bgUrls !=
+                                    null) {
+                              headUrl = controller
+                                      .merchantInfo.merchant?.bgUrls![0] ??
                                   "";
-                        }
-                      }
-                      return DSImage.network(
-                        headUrl,
-                        width: 32,
-                        height: 32,
-                        fit: BoxFit.fill,
-                      );
-                    })),
-                Container(
-                  padding: const EdgeInsets.only(left: 8, right: 24),
-                  width: 140,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Obx(() => Text(
-                            (controller.chatroomInfo.description == "未设置"
-                                    ? controller.chatroomInfo.name
-                                    : controller.chatroomInfo.description) ??
-                                "",
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: context.t14.color_white(context).fw600,
-                          )),
-                      Obx(() => Text(
-                            "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
-                            maxLines: 1,
-                            overflow: TextOverflow.clip,
-                            style: context.t11.color_white(context),
-                          )),
-                    ],
+                            }
+                          }
+                          return DSImage.network(
+                            headUrl,
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.fill,
+                          );
+                        })),
+                    Container(
+                      padding: const EdgeInsets.only(left: 8, right: 24),
+                      width: 140,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(() => Text(
+                                (controller.chatroomInfo.description == "未设置"
+                                        ? controller.chatroomInfo.name
+                                        : controller
+                                            .chatroomInfo.description) ??
+                                    "",
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                style: context.t14.color_white(context).fw600,
+                              )),
+                          Obx(() => Text(
+                                "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
+                                maxLines: 1,
+                                overflow: TextOverflow.clip,
+                                style: context.t11.color_white(context),
+                              )),
+                        ],
+                      ),
+                    ),
+                    DSTouchable(
+                        onPress: () {
+                          controller.merchantInfo.merchant?.isFavorites == 0
+                              ? controller.collect()
+                              : Get.toNamed<dynamic>(
+                                  LivePageKeys.LiveDetailPage,
+                                  arguments: LiveDetailPageProps(
+                                    roomId: controller.chatroomInfo.id!,
+                                    merchantCode:
+                                        controller.merchantInfo.merchant!.code!,
+                                  ),
+                                );
+                        },
+                        child: Container(
+                          width: 48,
+                          height: 24,
+                          padding: const EdgeInsets.only(top: 4, bottom: 3),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.0),
+                            color: DSColors.main_color_blue,
+                          ),
+                          alignment: Alignment.center,
+                          child: Obx(() => Text(
+                                controller.merchantInfo.merchant?.isFavorites ==
+                                        0
+                                    ? "收藏"
+                                    : "店铺",
+                                style: context.t12.color_white(context),
+                              )),
+                        )),
+                  ],
+                ),
+              ),
+              Expanded(child: Container()),
+              DSTouchable(
+                onPress: () {
+                  //  刷新
+                  DSToast.show(text: controller.products.title);
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: Colors.black.withOpacity(0.5)),
+                  padding: const EdgeInsets.all(6),
+                  margin: EdgeInsets.only(
+                      right:
+                          controller.aliPlayerController.isFullScreen ? 50 : 0),
+                  child: DSImage.asset(
+                    "assets/images/im/iconReflash@3x.png",
+                    width: 20,
+                    height: 20,
                   ),
                 ),
-                DSTouchable(
-                    onPress: () {
-                      controller.merchantInfo.merchant?.isFavorites == 0
-                          ? controller.collect()
-                          : Get.toNamed<dynamic>(
-                              LivePageKeys.LiveDetailPage,
-                              arguments: LiveDetailPageProps(
-                                roomId: controller.chatroomInfo.id!,
-                                merchantCode:
-                                    controller.merchantInfo.merchant!.code!,
-                              ),
-                            );
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 24,
-                      padding: const EdgeInsets.only(top: 4, bottom: 3),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                        color: DSColors.main_color_blue,
-                      ),
-                      alignment: Alignment.center,
-                      child: Obx(() => Text(
-                            controller.merchantInfo.merchant?.isFavorites == 0
-                                ? "收藏"
-                                : "店铺",
-                            style: context.t12.color_white(context),
-                          )),
-                    )),
-              ],
-            ),
-          ),
-          Expanded(child: Container()),
-          DSTouchable(
-            onPress: () {
-              //  刷新
-              DSToast.show(text: controller.products.title);
-            },
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: Colors.black.withOpacity(0.5)),
-              padding: const EdgeInsets.all(6),
-              margin: EdgeInsets.only(
-                  right: controller.aliPlayerController.isFullScreen ? 50 : 0),
-              child: DSImage.asset(
-                "assets/images/im/iconReflash@3x.png",
-                width: 20,
-                height: 20,
               ),
-            ),
+            ],
           ),
+          SizedBox(
+            height: 40,
+            width: 100,
+            child: Obx(() {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  if (controller.url.endsWith('mp4'))
+                    Container(
+                      height: 18,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        color: DSColors.color_FF6300,
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
+                      child: Text(
+                        '回放中',
+                        style: context.t11.color_white(context),
+                      ),
+                    ),
+                  if (controller.chatroomInfo.isPrivate == 1)
+                    DSImage.asset("assets/images/live/icon_private.png",
+                        height: 18, width: 43),
+                ],
+              );
+            }),
+          )
         ],
       ),
     );
