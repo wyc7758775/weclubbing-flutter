@@ -125,9 +125,6 @@ class EsignSubmit extends StatelessWidget {
                 onPress: () async {
                   Get.offNamedUntil<dynamic>(EsignPageKeys.underreview,
                       (route) {
-                    print(Get.currentRoute);
-                    print(EsignPageKeys.protocolDetail);
-                    print(Get.currentRoute == EsignPageKeys.protocolDetail);
                     return Get.currentRoute == EsignPageKeys.protocolDetail;
                   });
                   // controller.submitData(signIde, protocolData);

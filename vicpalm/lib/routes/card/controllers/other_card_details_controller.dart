@@ -205,6 +205,17 @@ class OtherCardDetailsController extends GetxController
     _signContextLast(value);
   }
 
+  ///
+  final _signContextSelfTableId = '0'.obs;
+
+  ///
+  String get signContextSelfTableId => _signContextSelfTableId.value;
+
+  ///
+  set signContextSelfTableId(String value) {
+    _signContextSelfTableId(value);
+  }
+
   /// 菜单
   static final _keyByMenu = GlobalKey().obs;
 
@@ -273,7 +284,9 @@ class OtherCardDetailsController extends GetxController
     }
 
     return DSListRequestNetworkResult<GetCardMallGoodsListResponseDataList>(
-        data: result, noMore: result == null || result.isEmpty);
+      data: result,
+      noMore: result == null || result.isEmpty,
+    );
   }
 
   ///
@@ -364,17 +377,35 @@ class OtherCardDetailsController extends GetxController
   }
 
   /// 获取最新的名片签名
-  // Future<BusinessCardSignLatestEntity?> getLastSignContext({
   Future<void> getSignLast() async {
     try {
       final _result =
           await getLastSignContext(clerkId: _cardDetails.value.clerkId ?? '');
       if (_result != null && _result.content != null) {
         _signContextLast(_result.content);
+        _signContextSelfTableId(_result.selfTableId);
+      } else {
+        _signContextLast(signContextDefault());
+        _signContextSelfTableId('0');
       }
     } catch (error) {
       Logger().debug('getSignLast', error: error);
     }
+  }
+
+  /// 默认模版
+  String signContextDefault() {
+    CardInfoResponseData cardDetails = _cardDetails.value;
+    String text = '这是我的名片，请惠存';
+    String name = cardDetails.merchantShortName ??
+        cardDetails.merchantName ??
+        cardDetails.company ??
+        '';
+    if (name != '') {
+      text = '$name ${cardDetails.name ?? ''}的名片，请惠存';
+    }
+
+    return text;
   }
 
   /// 手操 收藏

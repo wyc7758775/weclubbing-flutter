@@ -258,10 +258,15 @@ class LivePlayController extends GetxController with CService, LivePushService {
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
     if ((type.typeList ?? []).isNotEmpty) {
-      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.insert(
+          0,
+          EventTypesTypeList()
+            ..name = "全部商品"
+            ..count = type.allCount);
       type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
-        ..code = "0");
+        ..code = "0"
+        ..count = type.otherCount);
     }
   }
 

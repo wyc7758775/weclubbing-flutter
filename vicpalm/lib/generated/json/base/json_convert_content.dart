@@ -79,6 +79,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_menu_name_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_latest_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_sort_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
@@ -143,6 +145,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/models/shopping_cart_entity.
 import 'package:com_weclubbing_vicpalm/generated/json/shopping_cart_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/agent_manage_reponse_entity_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/category_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/delegate_response_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -656,6 +660,12 @@ class JsonConvert<T> {
       case BusinessCardSignLatestEntity:
         return businessCardSignLatestEntityFromJson(
             data as BusinessCardSignLatestEntity, json) as T;
+      case BusinessCardSignListEntity:
+        return businessCardSignListEntityFromJson(
+            data as BusinessCardSignListEntity, json) as T;
+      case BusinessCardSignListList:
+        return businessCardSignListListFromJson(
+            data as BusinessCardSignListList, json) as T;
       case BusinessSortResponseEntity:
         return businessSortResponseEntityFromJson(
             data as BusinessSortResponseEntity, json) as T;
@@ -966,6 +976,12 @@ class JsonConvert<T> {
       case AgentManageAuditEventSub:
         return agentManageAuditEventSubFromJson(
             data as AgentManageAuditEventSub, json) as T;
+      case CategoryListEntity:
+        return categoryListEntityFromJson(data as CategoryListEntity, json)
+            as T;
+      case CategoryListItemEntity:
+        return categoryListItemEntityFromJson(
+            data as CategoryListItemEntity, json) as T;
       case DelegateResponse:
         return delegateResponseFromJson(data as DelegateResponse, json) as T;
       case DelegateResponseList:
@@ -2524,6 +2540,11 @@ class JsonConvert<T> {
       case BusinessCardSignLatestEntity:
         return businessCardSignLatestEntityToJson(
             data as BusinessCardSignLatestEntity);
+      case BusinessCardSignListEntity:
+        return businessCardSignListEntityToJson(
+            data as BusinessCardSignListEntity);
+      case BusinessCardSignListList:
+        return businessCardSignListListToJson(data as BusinessCardSignListList);
       case BusinessSortResponseEntity:
         return businessSortResponseEntityToJson(
             data as BusinessSortResponseEntity);
@@ -2787,6 +2808,10 @@ class JsonConvert<T> {
             data as AgentManageLogisticsTemple);
       case AgentManageAuditEventSub:
         return agentManageAuditEventSubToJson(data as AgentManageAuditEventSub);
+      case CategoryListEntity:
+        return categoryListEntityToJson(data as CategoryListEntity);
+      case CategoryListItemEntity:
+        return categoryListItemEntityToJson(data as CategoryListItemEntity);
       case DelegateResponse:
         return delegateResponseToJson(data as DelegateResponse);
       case DelegateResponseList:
@@ -4217,6 +4242,12 @@ class JsonConvert<T> {
     if (type == (BusinessCardSignLatestEntity).toString()) {
       return BusinessCardSignLatestEntity().fromJson(json);
     }
+    if (type == (BusinessCardSignListEntity).toString()) {
+      return BusinessCardSignListEntity().fromJson(json);
+    }
+    if (type == (BusinessCardSignListList).toString()) {
+      return BusinessCardSignListList().fromJson(json);
+    }
     if (type == (BusinessSortResponseEntity).toString()) {
       return BusinessSortResponseEntity().fromJson(json);
     }
@@ -4546,6 +4577,12 @@ class JsonConvert<T> {
     }
     if (type == (AgentManageAuditEventSub).toString()) {
       return AgentManageAuditEventSub().fromJson(json);
+    }
+    if (type == (CategoryListEntity).toString()) {
+      return CategoryListEntity().fromJson(json);
+    }
+    if (type == (CategoryListItemEntity).toString()) {
+      return CategoryListItemEntity().fromJson(json);
     }
     if (type == (DelegateResponse).toString()) {
       return DelegateResponse().fromJson(json);
@@ -6431,6 +6468,18 @@ class JsonConvert<T> {
               (e) => BusinessCardSignLatestEntity().fromJson(e))
           .toList() as M;
     }
+    if (<BusinessCardSignListEntity>[] is M) {
+      return data
+          .map<BusinessCardSignListEntity>(
+              (e) => BusinessCardSignListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessCardSignListList>[] is M) {
+      return data
+          .map<BusinessCardSignListList>(
+              (e) => BusinessCardSignListList().fromJson(e))
+          .toList() as M;
+    }
     if (<BusinessSortResponseEntity>[] is M) {
       return data
           .map<BusinessSortResponseEntity>(
@@ -7026,6 +7075,17 @@ class JsonConvert<T> {
       return data
           .map<AgentManageAuditEventSub>(
               (e) => AgentManageAuditEventSub().fromJson(e))
+          .toList() as M;
+    }
+    if (<CategoryListEntity>[] is M) {
+      return data
+          .map<CategoryListEntity>((e) => CategoryListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<CategoryListItemEntity>[] is M) {
+      return data
+          .map<CategoryListItemEntity>(
+              (e) => CategoryListItemEntity().fromJson(e))
           .toList() as M;
     }
     if (<DelegateResponse>[] is M) {
