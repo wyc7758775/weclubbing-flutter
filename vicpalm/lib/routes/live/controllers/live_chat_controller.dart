@@ -1,9 +1,16 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+
+/// 自定义消息类型
+class LiveChatCustomMessageEvent {
+  /// 商品消息
+  static const product = 'product';
+}
 
 /// 控制器
 class LiveChatController extends GetxController
@@ -101,15 +108,39 @@ class LiveChatController extends GetxController
     if (conversation.id != null && _text.isNotEmpty && _imController.isSignIn) {
       textController.clear();
       try {
-        final _textMessage = EMMessage.createTxtSendMessage(
+        final _message = EMMessage.createTxtSendMessage(
           username: conversation.id!,
           content: _text,
           chatType: EMMessageChatType.ChatRoom,
         );
-        _sendMessages([_textMessage]);
+        _sendMessages([_message]);
       } catch (error, stackTrace) {
         Logger().debug(
           'sendTextMessage',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+    }
+  }
+
+  /// 发送商品消息
+  Future<void> sendProductMessage(LiveChatSendProductEntity value) async {
+    if (conversation.id != null &&
+        _imController.isSignIn &&
+        value.id != null &&
+        value.code != null) {
+      try {
+        final _message = EMMessage.createCustomSendMessage(
+          username: conversation.id!,
+          event: LiveChatCustomMessageEvent.product,
+          params: value.toJson(),
+          chatType: EMMessageChatType.ChatRoom,
+        );
+        _sendMessages([_message]);
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'sendProductMessage',
           error: error,
           stackTrace: stackTrace,
         );
