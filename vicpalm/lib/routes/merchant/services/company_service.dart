@@ -83,6 +83,7 @@ mixin CompanyService {
           }
 
           if (_companyGoodsType.isDataValid) {
+            // if (_resultData.companyGoodsType!.typeList.isNotEmpty) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
 
@@ -94,6 +95,7 @@ mixin CompanyService {
             all.name = "全部商品";
             all.count = count;
             _resultData.companyGoodsType!.typeList.insert(0, all);
+            // }
           }
 
           if (_tempMap.isDataValid) {

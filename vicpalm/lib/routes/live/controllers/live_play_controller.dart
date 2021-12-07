@@ -10,6 +10,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_ent
 import 'package:com_weclubbing_vicpalm/routes/live/models/merchant_clerk.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/c_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_push_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/gift_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_collection_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -205,6 +207,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> initChatroomInfo({required String id}) async {
     chatroomInfo = await getChatroomInfo(id: id);
+    url = await getUrl(chatroomId: chatroomInfo.id ?? "");
   }
 
   /// 获取商家信息
@@ -339,5 +342,38 @@ class LivePlayController extends GetxController with CService, LivePushService {
       noMore: !(_result.isDataValid && _result.data!.isNotEmpty),
       data: _result.data ?? [],
     );
+  }
+
+  /// 直播间赠送红包
+  /// wzj 2021/12/6 9:37
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> sendGift() async {
+    //  赠送
+
+    final payController = Get.find<PayController>();
+
+    print(merchantInfo.toJson());
+    print(chatroomInfo.toJson());
+    // 提交实体      数量 礼物code 直播间code
+    var model = GiftRequest(
+      num: 1,
+      giftCode: gift[redBagIndex].code,
+      relationCode: chatroomInfo.id,
+    );
+    payController.paySubmit(
+        type: BuyType.gift,
+        model: model,
+        callBack: (_) {
+          DSToast.show(text: "支付回调了");
+          DSToast.show(text: "$_");
+        });
   }
 }

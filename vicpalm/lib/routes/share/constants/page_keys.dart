@@ -11,4 +11,7 @@ class SharePageKeys {
 
   /// 企业海报展示
   static const String merchantPosterShow = "/merchantPosterShow";
+
+  /// 直播海报展示
+  static const String livePoster = "/livePoster";
 }

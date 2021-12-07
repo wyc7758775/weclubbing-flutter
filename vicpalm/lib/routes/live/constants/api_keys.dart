@@ -80,4 +80,11 @@ class LiveApiKeys {
 
   ///  删除预播
   static const String postDeletePrecastUpdate = "/im/recording/precast/del";
+
+  ///  获取直播间人数
+  static const String getLivePeopleCount =
+      "/im/chatroom/chatroomAffiliationsCount";
+
+  ///  编辑录播封面与标题
+  static const String getLiveRecordingFile = "/im/recording/history/updateFile";
 }

@@ -47,6 +47,25 @@ android {
         }
     }
 
+    dexOptions {
+        incremental true
+        preDexLibraries true
+        maxProcessCount 8
+        javaMaxHeapSize "4g"
+    }
+
+//    afterEvaluate {
+//        tasks.matching {
+//            it.name.startsWith('dex')
+//        }.each { dx ->
+//            if (dx.additionalParameters == null) {
+//                dx.additionalParameters = ['--multi-dex']
+//            } else {
+//                dx.additionalParameters += '--multi-dex'
+//            }
+//        }
+//    }
+
     splits {
 
         // Configures multiple APKs based on ABI.
@@ -66,9 +85,6 @@ android {
 
             // Enables building multiple APKs per ABI.
             enable isReleaseBuild
-
-            // Enables building multiple APKs per ABI.
-            enable true
 
             // By default all ABIs are included, so use reset() and include to specify that we only
             // want APKs for x86 and x86_64.

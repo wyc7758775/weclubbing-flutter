@@ -1,9 +1,9 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
-import 'package:moor/moor.dart';
 
 ///[WXScene.SESSION]会话
 ///[WXScene.TIMELINE]朋友圈

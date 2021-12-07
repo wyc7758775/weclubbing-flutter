@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -247,10 +249,29 @@ class Util {
         ByteData? byteData =
             await info.image.toByteData(format: ImageByteFormat.png);
         if (byteData != null) {
-          await ImageGallerySaver.saveImage(byteData.buffer.asUint8List());
-          DSToast.show(text: "保存成功");
+          dynamic result =
+              await ImageGallerySaver.saveImage(byteData.buffer.asUint8List());
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       },
     ));
+  }
+
+  /// create by 韦斌 on 2021/12/2 19:13
+  /// 说明: 获取分享的随机数: 随机数是1 -8 位的随机数，不是固定8位
+  static String getBatchShare({required String userId}) {
+    final startTimestamp = DateTime.now().millisecondsSinceEpoch; // 时间戳
+    final randomNum = Random().nextInt(100000000); // 随机数
+    final batchShare = "app_${userId}_${startTimestamp}_$randomNum";
+
+    return batchShare;
   }
 }

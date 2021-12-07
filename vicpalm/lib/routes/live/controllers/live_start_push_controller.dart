@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
@@ -285,13 +286,26 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   }
 
   /// 修改直播间头像昵称
-  void requestUpdateChatroomInfo() {
-    String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
-    postUpdateChatroomInfo(
-      liveText,
-      liveBgUrl,
-      chatroomData.id.toString(),
-    );
+  void requestUpdateChatroomInfo() async {
+    try {
+      String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
+      final _result = await postUpdateChatroomInfo(
+        liveText,
+        liveBgUrl,
+        chatroomData.id.toString(),
+      );
+      if (_result != null && _result.result && _result.data != null) {
+        DSToast.show(text: "保存成功!");
+      } else {
+        DSToast.show(text: _result?.message ?? "保存失败!");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 计算直播间剩余直播时长

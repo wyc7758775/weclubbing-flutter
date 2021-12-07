@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:flutter/material.dart';
@@ -158,7 +159,13 @@ class _MerchantSignInLiveState extends State<MerchantSignInLive> {
   ///
   Widget getLive() {
     return DSTouchable(
-      onPress: () {},
+      onPress: () {
+        Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+          // "id": widget.merchantInfo.companyStatus.live ?? "",
+          "userId": widget.merchantInfo.merchant?.userId ?? "",
+          "code": widget.merchantInfo.merchant?.code ?? ""
+        });
+      },
       child: Container(
         height: 48,
         padding: const EdgeInsets.symmetric(horizontal: 12),

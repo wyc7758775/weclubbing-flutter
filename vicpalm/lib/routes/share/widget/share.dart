@@ -1,6 +1,10 @@
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,6 +26,9 @@ enum ShareTypes {
 
   /// 企业群
   team,
+
+  /// 短信
+  msg,
 }
 
 /// 分享对话框
@@ -33,19 +40,23 @@ class Share {
     String? code,
     GetGoodsInfoResponseData? goodsData,
     CompanyInfoMerchant? merchantData,
+    ChatroomInfo? chatroomInfo,
+    MerchantInfo? liveMerchantInfo,
   }) {
     types ??= [
       ShareTypes.post,
       ShareTypes.wechat,
       ShareTypes.moments,
       ShareTypes.link,
-      ShareTypes.team
+      ShareTypes.team,
     ];
     Get.bottomSheet<dynamic>(ShareDialog(
       types: types,
       action: action,
       goodsData: goodsData,
       merchantData: merchantData,
+      chatroomInfo: chatroomInfo,
+      liveMerchantInfo: liveMerchantInfo,
     ));
   }
 
@@ -65,8 +76,21 @@ class Share {
   }
 
   /// 分享直播间
-  static void shareLive({required String liveCode}) {
-    show(action: 3);
+  static void shareLive(
+      {required ChatroomInfo chatroomInfo,
+      required MerchantInfo liveMerchantInfo}) {
+    show(
+      action: 2,
+      types: [
+        ShareTypes.post,
+        ShareTypes.wechat,
+        ShareTypes.moments,
+        ShareTypes.link,
+        ShareTypes.team,
+      ],
+      chatroomInfo: chatroomInfo,
+      liveMerchantInfo: liveMerchantInfo,
+    );
   }
 
   /// 分享图片
@@ -80,6 +104,8 @@ class ShareDialog extends StatelessWidget {
     Key? key,
     this.goodsData,
     this.merchantData,
+    this.chatroomInfo,
+    this.liveMerchantInfo,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -95,6 +121,12 @@ class ShareDialog extends StatelessWidget {
 
   /// 企业数据
   final CompanyInfoMerchant? merchantData;
+
+  /// 直播间数据
+  final ChatroomInfo? chatroomInfo;
+
+  /// 直播间的企业数据
+  final MerchantInfo? liveMerchantInfo;
 
   @override
   Widget build(BuildContext context) {
@@ -119,10 +151,20 @@ class ShareDialog extends StatelessWidget {
         "title": "企业群",
         "icon": "assets/images/share/share_chat@3x.png"
       },
+      ShareTypes.msg: {
+        "title": "短信",
+        "icon": "assets/images/share/share_chat@3x.png"
+      }
     };
 
+    final isVertical =
+        MediaQuery.of(context).size.height > MediaQuery.of(context).size.width;
+
     List<Widget> item = [];
-    final count = types.length > 4 ? 4 : types.length;
+    int count = types.length;
+    if (isVertical) {
+      count = types.length > 4 ? 4 : types.length;
+    }
     final cellWidth = (MediaQuery.of(context).size.width - 24) / count;
     for (int i = 0; i < types.length; i++) {
       item.add(DSTouchable(
@@ -282,7 +324,10 @@ class ShareDialog extends StatelessWidget {
   }
 
   /// 直播海报
-  void showLivePost() {}
+  void showLivePost() {
+    Get.toNamed<dynamic>(SharePageKeys.livePoster,
+        arguments: {"data": chatroomInfo, "merchant": liveMerchantInfo});
+  }
 
   /// 名片海报
   void showCardPost() {}

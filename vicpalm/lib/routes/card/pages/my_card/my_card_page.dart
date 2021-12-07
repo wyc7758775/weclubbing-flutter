@@ -484,23 +484,41 @@ class _MyCartPageState extends State<MyCartPage>
       ),
       child: CardItemPage(
         item: item,
-        shareList: List.generate(
-          4,
-          (index) {
-            return shareListType(
-              icon: Icon(
-                Icons.access_time,
-                color: DSColors.white,
-              ),
-              text: "微信",
-            );
-          },
-        ),
+        shareList: [
+          shareListType(
+            icon: Icon(
+              Icons.access_time,
+              color: DSColors.white,
+            ),
+            text: "名片商城",
+          ),
+          shareListType(
+            icon: Icon(
+              Icons.access_time,
+              color: DSColors.white,
+            ),
+            text: "微信",
+          ),
+          shareListType(
+            icon: Icon(
+              Icons.access_time,
+              color: DSColors.white,
+            ),
+            text: "朋友圈",
+          ),
+          shareListType(
+            icon: Icon(
+              Icons.access_time,
+              color: DSColors.white,
+            ),
+            text: "链接",
+          ),
+        ],
         isFail: item?.merchantStatus == "0",
         isIntelligentControl: true,
         isVerify: item?.merchantCode != "temporary" && item?.status == 2,
         onShareItem: (index) {
-          // print('print 10:57:点击了第 $index分享名片');
+          print('print 10:57:点击了第 $index分享名片');
         },
         onFail: () {
           DSDialog.show(
@@ -516,12 +534,9 @@ class _MyCartPageState extends State<MyCartPage>
           }
         },
         onDataAnalysis: (index) {
-          // print('print 10:59: 点击了数据分析}');
-          // _myCardController.jumpDataAnalysis();
-          Get.toNamed<dynamic>(CardPageKeys.cardDetails);
+          _myCardController.jumpDataAnalysis();
         },
         onOperatingPoint: () {
-          // print('print 10:59: 点击了经营点}');
           _myCardController.jumpOperatingPoint(item: item);
         },
       ),
