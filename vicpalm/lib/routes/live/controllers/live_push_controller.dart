@@ -225,7 +225,7 @@ class LivePushController extends GetxController
   Timer? _timer;
 
   /// 请求间隔时间，5s一次
-  final _requestInterval = const Duration(seconds: 5);
+  final _requestInterval = const Duration(seconds: 30);
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
