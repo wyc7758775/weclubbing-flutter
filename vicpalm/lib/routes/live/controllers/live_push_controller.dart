@@ -70,6 +70,8 @@ class LivePushController extends GetxController
     unsubscribeRouter();
     _deviceOrientationListener.cancel();
     stopPreview();
+    stopPush();
+    stopGetLoadLivePeopleCountTask();
     super.onClose();
     // 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
@@ -157,7 +159,7 @@ class LivePushController extends GetxController
 
     // 计时器，获取直播间人数
     getLoadLivePeopleCount();
-    startRequestTask();
+    startGetLoadLivePeopleCountTask();
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -222,7 +224,7 @@ class LivePushController extends GetxController
   final ruddyLevel = 6.obs;
 
   /// 群人数任务定时器
-  Timer? _timer;
+  Timer? _getLoadLivePeopleCountTimer;
 
   /// 请求间隔时间，5s一次
   final _requestInterval = const Duration(seconds: 30);
@@ -259,9 +261,6 @@ class LivePushController extends GetxController
   set livePeopleCountValue(int value) {
     _livePeopleCount(value);
   }
-
-  ///
-  bool loadLivePeopleStatus = true;
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -384,20 +383,26 @@ class LivePushController extends GetxController
     pushController.switchCamera();
   }
 
-  /// 开启心跳任务
-  Future<void> startRequestTask() async {
-    stopRequestTask();
-    _timer = Timer.periodic(_requestInterval, (_) {
-      if (loadLivePeopleStatus) {
-        getLoadLivePeopleCount();
+  /// 是否开启获取观看人数任务
+  bool _startGetLoadLivePeopleCountTaskLock = false;
+
+  /// 开启获取观看人数任务
+  Future<void> startGetLoadLivePeopleCountTask() async {
+    stopGetLoadLivePeopleCountTask();
+    _getLoadLivePeopleCountTimer = Timer.periodic(_requestInterval, (_) {
+      if (!_startGetLoadLivePeopleCountTaskLock) {
+        getLoadLivePeopleCount().then((_) {
+          _startGetLoadLivePeopleCountTaskLock = true;
+        });
       }
     });
   }
 
-  /// 停止心跳任务
-  Future<void> stopRequestTask() async {
-    _timer?.cancel();
-    _timer = null;
+  /// 停止获取观看人数任务
+  Future<void> stopGetLoadLivePeopleCountTask() async {
+    _getLoadLivePeopleCountTimer?.cancel();
+    _getLoadLivePeopleCountTimer = null;
+    _startGetLoadLivePeopleCountTaskLock = false;
   }
 
   /// 请求预播列表
@@ -474,11 +479,9 @@ class LivePushController extends GetxController
   Future<void> closePushRoom() async {
     if (!_isPortrait.value) {
       toggleFullScreen();
-      stopRequestTask();
       return;
     }
     if (!_isStartPush.value) {
-      stopRequestTask();
       Get.back<void>();
       return;
     }
@@ -490,7 +493,6 @@ class LivePushController extends GetxController
       onConfirm: () {
         stopPreview();
         stopPush();
-        stopRequestTask();
         Get.back<void>();
       },
     );
@@ -526,10 +528,11 @@ class LivePushController extends GetxController
         whiteningLevel: _whiteningLevel,
         ruddyLevel: _ruddyLevel,
       );
-    } on Exception catch (e) {
+    } catch (error, stackTrace) {
       Logger().debug(
-        'getEventTypes',
-        error: e,
+        'changeBeauty',
+        error: error,
+        stackTrace: stackTrace,
       );
     }
   }
@@ -738,8 +741,12 @@ class LivePushController extends GetxController
         return true;
       }
       return false;
-    } on Exception catch (e) {
-      Logger().debug('getAddandEditorPrepare', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadAddandEditorPrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -761,29 +768,31 @@ class LivePushController extends GetxController
         return true;
       }
       return false;
-    } on Exception catch (e) {
-      Logger().debug('getDeletePrepare', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadDeletePrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
   /// 获取直播间人数
-  void getLoadLivePeopleCount() async {
+  Future<void> getLoadLivePeopleCount() async {
     try {
-      if (_liveStartController.chatroomData != null &&
-          _liveStartController.chatroomData.id != null) {
-        loadLivePeopleStatus = false;
+      if (_liveStartController.chatroomData.id != null) {
         final _result = await getLivePeopleCount(
             _liveStartController.chatroomData.id.toString());
         if (_result != null && _result.result && _result.data != null) {
           _livePeopleCount(_result.data as int);
         }
-        if (_result != null) {
-          loadLivePeopleStatus = true;
-          print('直播间人数=========${_result.data}');
-        }
       }
-    } on Exception catch (e) {
-      Logger().debug('getLivePeopleCount', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadLivePeopleCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

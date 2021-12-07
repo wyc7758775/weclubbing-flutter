@@ -56,39 +56,59 @@ class LivePushChatWidget extends GetView<LiveChatController> {
         maxWidth: _width,
         maxHeight: _height,
       ),
-      child: Scaffold(
-        backgroundColor: context.color_black_70,
-        body: Column(
-          children: [
-            Expanded(child: Obx(
-              () {
-                final _messages = controller.messages;
-                return DSListView.builder(
-                  controller: controller.scrollController,
-                  physics: const ClampingScrollPhysics(),
-                  itemCount: _messages.length,
-                  itemBuilder: _messageItemBuilder,
-                  listDelegate: const DSListDelegate(),
-                );
-              },
-            )),
-            Container(
-              color: context.color_white,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _getTextField(context),
+      child: Material(
+        color: Colors.transparent,
+        child: Scaffold(
+          backgroundColor: context.color_black_70,
+          body: Column(
+            children: [
+              Expanded(
+                child: Listener(
+                  behavior: HitTestBehavior.translucent,
+                  onPointerDown: (PointerDownEvent value) {
+                    controller.focusNode.unfocus();
+                  },
+                  onPointerMove: (PointerMoveEvent value) {
+                    controller.focusNode.unfocus();
+                  },
+                  child: Obx(
+                    () {
+                      final _messages = controller.messages;
+                      return DSListView.builder(
+                        controller: controller.scrollController,
+                        physics: const ClampingScrollPhysics(),
+                        itemCount: _messages.length,
+                        itemBuilder: _messageItemBuilder,
+                        listDelegate: const DSListDelegate(),
+                      );
+                    },
                   ),
-                  DSButton(
-                    text: '发送',
-                    type: DSButtonType.primary,
-                    onPress: controller.sendTextMessage,
-                  ),
-                  const SizedBox(width: 10),
-                ],
+                ),
               ),
-            ),
-          ],
+              Container(
+                color: context.color_white,
+                child: SafeArea(
+                  left: false,
+                  top: false,
+                  right: false,
+                  bottom: true,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _getTextField(context),
+                      ),
+                      DSButton(
+                        text: '发送',
+                        type: DSButtonType.primary,
+                        onPress: controller.sendTextMessage,
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -148,7 +168,7 @@ class LivePushChatWidget extends GetView<LiveChatController> {
       final _redEnvelope = LiveChatSendRedEnvelopeEntity().fromJson(_params);
       return Container(
         child: Text(
-          '🧧${_redEnvelope.fromUserName}赠送了${_redEnvelope.giftPrice}红包',
+          '🧧${_redEnvelope.fromUserName}赠送了${_redEnvelope.giftName}红包',
           style: context.t13.color_white(context),
         ),
       );
