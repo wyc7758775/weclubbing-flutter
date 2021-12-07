@@ -2,12 +2,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'business_card_product_item.dart';
@@ -65,18 +67,23 @@ class _BusinessCardProductState extends State<BusinessCardProduct>
   }
 
   Widget _header() {
-    return Container(
-      padding: EdgeInsets.only(bottom: Get.context!.wbSize.s12),
-      child: DSSearch(
-        placeholder: "输入搜索商品",
-        value: '',
-        showClear: true,
-        onChange: (value) {
-          _cardDetailController.keyword = value;
-          _cardDetailController.productSListController.silentRefresh();
-        },
-      ),
-    );
+    return Obx(() => Container(
+          padding: EdgeInsets.only(bottom: Get.context!.wbSize.s12),
+          child: DSSearch(
+            placeholder: "输入搜索商品",
+            value: _cardDetailController.keyword,
+            showClear: true,
+            onChange: (value) {
+              _cardDetailController.keyword = value;
+              DebounceHelper.debounce(
+                'search keyword',
+                () => _cardDetailController.productSListController
+                    .silentRefresh(),
+                wait: const Duration(seconds: 1),
+              );
+            },
+          ),
+        ));
   }
 
   Widget _placeholderBuilder(dynamic item, int index) {

@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,7 +17,7 @@ import 'live_push_switch_quality_widget.dart';
 final List<Map<String, dynamic>> _controlsArr = [
   <String, dynamic>{
     'index': 0,
-    'text': '预播管理',
+    'text': '录播管理',
     'image': 'assets/images/live/live_more_audio.png',
     'enable': true,
   },
@@ -128,7 +127,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
       }
     }
     return DSGrid(
-      columnNum: 5,
+      columnNum: 4,
       children: _slivers,
     );
   }

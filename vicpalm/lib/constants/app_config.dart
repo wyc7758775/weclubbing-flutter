@@ -21,6 +21,9 @@ class AppConfig {
   /// 应用名称
   static const String appName = 'weclubbing';
 
+  /// 应用中文
+  static const String appNameCN = '掌创人生';
+
   /// 应用描述
   static const String appDescription = 'weclubbing';
 

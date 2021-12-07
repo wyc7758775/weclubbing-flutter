@@ -264,6 +264,7 @@ Map<String, dynamic> payRenewUpgradeInfoServicesToJson(PayRenewUpgradeInfoServic
 	return data;
 }
 
+<<<<<<< HEAD
 payRenewUpgradeInfoListFromJson(PayRenewUpgradeInfoList data, Map<String, dynamic> json) {
 	if (json['code'] != null) {
 		data.code = json['code'].toString();
@@ -323,6 +324,72 @@ Map<String, dynamic> payRenewUpgradeInfoListToJson(PayRenewUpgradeInfoList entit
 	data['feeRaw'] = entity.feeRaw;
 	data['promoterCode'] = entity.promoterCode;
 	return data;
+=======
+payRenewUpgradeInfoListFromJson(
+    PayRenewUpgradeInfoList data, Map<String, dynamic> json) {
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['fee'] != null) {
+    data.fee =
+        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+  }
+  if (json['timeField'] != null) {
+    data.timeField = json['timeField'] is String
+        ? int.tryParse(json['timeField'])
+        : json['timeField'].toInt();
+  }
+  if (json['name'] != null) {
+    data.name = json['name'].toString();
+  }
+  if (json['timeType'] != null) {
+    data.timeType = json['timeType'].toString();
+  }
+  if (json['timeTypeName'] != null) {
+    data.timeTypeName = json['timeTypeName'].toString();
+  }
+  if (json['text'] != null) {
+    data.text = json['text'].toString();
+  }
+  if (json['timeValue'] != null) {
+    data.timeValue = json['timeValue'] is String
+        ? int.tryParse(json['timeValue'])
+        : json['timeValue'].toInt();
+  }
+  if (json['ticketCode'] != null) {
+    data.ticketCode = json['ticketCode'].toString();
+  }
+  if (json['feeRaw'] != null) {
+    data.feeRaw = json['feeRaw'] is String
+        ? int.tryParse(json['feeRaw'])
+        : json['feeRaw'].toInt();
+  }
+  if (json['promoterCode'] != null) {
+    data.promoterCode = json['promoterCode'].toString();
+  }
+  if (json['choose'] != null) {
+    data.choose = json['choose'];
+  }
+  return data;
+}
+
+Map<String, dynamic> payRenewUpgradeInfoListToJson(
+    PayRenewUpgradeInfoList entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['code'] = entity.code;
+  data['fee'] = entity.fee;
+  data['timeField'] = entity.timeField;
+  data['name'] = entity.name;
+  data['timeType'] = entity.timeType;
+  data['timeTypeName'] = entity.timeTypeName;
+  data['text'] = entity.text;
+  data['timeValue'] = entity.timeValue;
+  data['ticketCode'] = entity.ticketCode;
+  data['feeRaw'] = entity.feeRaw;
+  data['promoterCode'] = entity.promoterCode;
+  data['choose'] = entity.choose;
+  return data;
+>>>>>>> 698a6b84ef706f7cc4d7c6aeea19574b3add0964
 }
 
 payRenewUpgradeInfoPayDetailFromJson(PayRenewUpgradeInfoPayDetail data, Map<String, dynamic> json) {

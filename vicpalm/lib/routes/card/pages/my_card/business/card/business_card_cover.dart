@@ -50,9 +50,7 @@ class BusinessCardCover extends StatelessWidget {
             ),
             color: Colors.blue,
           ),
-          child: Stack(
-            children: [_buildCard()],
-          ),
+          child: _buildCard(),
         ),
       ),
     );

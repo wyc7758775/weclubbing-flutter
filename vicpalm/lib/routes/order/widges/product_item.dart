@@ -14,18 +14,11 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class OrderProductItem extends StatelessWidget {
   ///
   const OrderProductItem(
-      {Key? key,
-      required this.orderInstance,
-      this.isMerge,
-      this.index,
-      this.buttons})
+      {Key? key, required this.orderInstance, this.index, this.buttons})
       : super(key: key);
 
   ///
   final OrderInfoEntity orderInstance;
-
-  /// 是否是合并订单商品
-  final bool? isMerge;
 
   /// 不是合并订单商品的的索引值
   final int? index;
@@ -39,13 +32,9 @@ class OrderProductItem extends StatelessWidget {
     if (orderInstance.items!.isEmpty) {
       return const SizedBox();
     }
-    if (isMerge != null && isMerge == false) {
-      currentProduct.add(_buildItems(context, 0, orderInstance.items!.length));
-    } else {
-      for (int i = 0; i < orderInstance.items!.length; i++) {
-        currentProduct
-            .add(_buildItems(context, i, orderInstance.items!.length));
-      }
+
+    for (int i = 0; i < orderInstance.items!.length; i++) {
+      currentProduct.add(_buildItems(context, i, orderInstance.items!.length));
     }
 
     return Column(children: currentProduct);
@@ -57,7 +46,7 @@ class OrderProductItem extends StatelessWidget {
     if (orderInstance.items!.isEmpty) {
       return const SizedBox();
     }
-    final OrderInfoItems items = orderInstance.items![0];
+    final OrderInfoItems items = orderInstance.items![index];
     final Map _goodsImages = json.decode(
       items.productFileUrls![0].toString(),
     ) as Map;
@@ -91,11 +80,12 @@ class OrderProductItem extends StatelessWidget {
                   Column(
                     children: [
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
                               child: DSText(
-                            data: '$goodsName时间快点发货的空间撒谎富凯大厦空间发的啥看',
+                            data: '$goodsName - 这里是测试商品名称超出两行的问题',
                             style: Get.context!.t14.fw500
                                 .color_27292b(context)
                                 .copyWith(height: 1.4),
@@ -103,12 +93,13 @@ class OrderProductItem extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           )),
                           SizedBox(
-                            width: DSCommonStyles.spacingSm,
+                            width: context.wbSize.s12,
                           ),
                           DSText(
                             data: "￥$price",
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black3),
+                            style: context.t12.fw500
+                                .color_27292b(context)
+                                .copyWith(height: 1.4),
                           ),
                         ],
                       ),
@@ -125,13 +116,11 @@ class OrderProductItem extends StatelessWidget {
                                 style: Get.context!.t12.color_858c96(context)),
                           ),
                           SizedBox(
-                            width: DSCommonStyles.spacingSm,
+                            width: context.wbSize.s12,
                           ),
                           DSText(
-                            data: "X$num",
-                            style:
-                                TextStyle(fontSize: 14, color: DSColors.black9),
-                          ),
+                              data: "X$num",
+                              style: context.t11.fw500.color_abb1b8(context)),
                         ],
                       ),
                     ],

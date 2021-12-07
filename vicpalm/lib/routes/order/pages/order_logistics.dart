@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/controllers/logistics_contro
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
@@ -18,7 +19,8 @@ class OrderLogistics extends StatelessWidget {
   final _logisticsController = Get.find<LogisticsController>();
 
   ///body字体样式
-  TextStyle get sty => TextStyle(fontSize: 12, color: DSColors.black9);
+  TextStyle get sty =>
+      Get.context!.t12.fw500.color_858c96(Get.context!).copyWith(height: 1.4);
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,6 @@ class OrderLogistics extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 20),
-                //Something went wrong with the file upload operation. Please try again later!
                 Expanded(
                   child: Obx(
                     () => _logisticsController.dataList.comName == null
@@ -57,44 +58,44 @@ class OrderLogistics extends StatelessWidget {
                           ),
                   ),
                 ),
-                Container(
-                    decoration: BoxDecoration(
-                        border: Border.all(color: DSColors.black9)),
-                    padding: const EdgeInsets.fromLTRB(5, 0, 5, 0),
-                    child: DSTouchable(
-                      onPress: () {
-                        _logisticsController.copy();
-                      },
-                      child: DSText(
-                        data: '复制',
-                        style: TextStyle(fontSize: 15, color: DSColors.black9),
-                      ),
-                    )),
-                const SizedBox(width: 10),
+                DSButton(
+                  text: '复制',
+                  onPress: () {
+                    _logisticsController.copy();
+                  },
+                ),
+                SizedBox(width: context.wbSize.s12),
               ],
             ),
           ),
           Obx(() => _logisticsController.dataList.comName == null
-              ? Container()
+              ? const SizedBox.shrink()
               : Container(
-                  height: 3000,
+                  height: 3600,
                   width: MediaQuery.of(context).size.width,
+                  padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).padding.bottom),
                   color: DSColors.white,
                   child: ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: _logisticsController.dataList.xList.length,
                       itemBuilder: (context, index) {
                         return Container(
-                          margin: const EdgeInsets.fromLTRB(0, 5, 0, 5),
-                          height: 40,
+                          margin: EdgeInsets.symmetric(
+                              horizontal: context.wbSize.s12,
+                              vertical: context.wbSize.s10),
                           color: DSColors.white,
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const SizedBox(width: 15),
-                              DSText(
-                                data:
-                                    '${_logisticsController.dataList.xList[index].time!.substring(0, 11)}\n${_logisticsController.dataList.xList[index].time!.substring(11)}',
-                                style: sty,
+                              const SizedBox(width: 16),
+                              Container(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: DSText(
+                                  data:
+                                      '${_logisticsController.dataList.xList[index].time!.substring(0, 11)}\n${_logisticsController.dataList.xList[index].time!.substring(11)}',
+                                  style: sty,
+                                ),
                               ),
                               const SizedBox(width: 15),
                               Column(
@@ -113,12 +114,17 @@ class OrderLogistics extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              const SizedBox(width: 5),
+                              SizedBox(width: context.wbSize.s12),
                               Flexible(
-                                  child: DSText(
-                                data: _logisticsController
-                                    .dataList.xList[index].description,
-                                style: sty,
+                                  child: Container(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: DSText(
+                                  data: _logisticsController
+                                      .dataList.xList[index].description,
+                                  style: context.t14.fw500
+                                      .color_27292b(context)
+                                      .copyWith(height: 1.4),
+                                ),
                               ))
                             ],
                           ),

@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_detail_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
@@ -7,25 +8,27 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_c
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_list_controller.dart';
 
-/// 绑定类
+/// C端直播用户端播放页面绑定类
 class LivePlayBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
+    Get.lazyPut<LiveChatController>(() => LiveChatController());
     Get.lazyPut<LivePlayController>(() => LivePlayController());
   }
 }
 
-/// 绑定类
-class LivePushBinding implements Bindings {
+/// C/B端直播详情页面绑定类
+class LiveDetailBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<LivePushController>(() => LivePushController());
+    Get.lazyPut<LiveDetailController>(() => LiveDetailController());
+    Get.lazyPut<LivePlayController>(() => LivePlayController());
   }
 }
 
-/// 绑定类
+/// B端直播主播端视频直播页面绑定类
 class LiveStartBinding implements Bindings {
   /// 绑定控制器
   @override
@@ -38,12 +41,12 @@ class LiveStartBinding implements Bindings {
   }
 }
 
-/// 绑定类
-class LiveDetailBinding implements Bindings {
+/// B端直播主播端推流页面绑定类
+class LivePushBinding implements Bindings {
   /// 绑定控制器
   @override
   void dependencies() {
-    Get.lazyPut<LiveDetailController>(() => LiveDetailController());
-    Get.lazyPut<LivePlayController>(() => LivePlayController());
+    Get.lazyPut<LiveChatController>(() => LiveChatController());
+    Get.lazyPut<LivePushController>(() => LivePushController());
   }
 }

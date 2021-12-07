@@ -64,7 +64,7 @@ class LivePushRightWidget extends GetView<LivePushController> {
     }
 
     return Positioned(
-      bottom: 72 + 56,
+      bottom: 72,
       right: 0,
       child: SafeArea(
         left: false,
@@ -95,6 +95,9 @@ class LivePushRightWidget extends GetView<LivePushController> {
           break;
         // 分享
         case 2:
+          // Share.shareLive(
+          //     liveMerchantInfo: controller.merchantInfo,
+          //     chatroomInfo: controller.chatroomInfo);
           break;
         // 更多功能
         case 3:

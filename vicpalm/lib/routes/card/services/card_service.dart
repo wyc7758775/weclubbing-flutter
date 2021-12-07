@@ -735,7 +735,6 @@ mixin CardService {
     //
     // if (_result?.result != null && _result!.result!) {
     //   return true;
-    // }
     //
     // return false;
   }

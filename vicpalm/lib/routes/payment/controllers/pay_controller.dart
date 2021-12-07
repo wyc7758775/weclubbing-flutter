@@ -2,16 +2,15 @@ import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/constants/pay_api.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/bankcark_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/gift_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member_recharge_request.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
@@ -20,7 +19,6 @@ import 'package:com_weclubbing_vicpalm/routes/payment/services/pay_service.dart'
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluwx/fluwx.dart';
-import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 购买类型
@@ -420,12 +418,36 @@ class PayController extends GetxController with PayService {
         }
       });
     } else if (internalType == BuyType.renew) {
+      final temp = model as RenewRequest;
+      temp.frpCode = selectPay;
+      renewPay(model: temp).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.upgrade) {
     } else if (internalType == BuyType.service) {
     } else if (internalType == BuyType.merchantStep) {
     } else if (internalType == BuyType.userPay) {
     } else if (internalType == BuyType.merchantTypeBuy) {
     } else if (internalType == BuyType.gift) {
+      final temp = internalModel as GiftRequest;
+      temp.frpCode = selectPay;
+
+      /// 判断支付通道是否存在
+      assert(temp.frpCode != null && temp.frpCode!.isNotEmpty);
+
+      if ((temp.frpCode ?? "").isEmpty) {
+        DSToast.show(text: "frpCode为空, 暂无可用支付通道");
+        return;
+      }
+      giftPay(
+        model: temp,
+      ).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.agentLevel) {
     } else if (internalType == BuyType.memberRecharge) {
 // <<<<<<< HEAD

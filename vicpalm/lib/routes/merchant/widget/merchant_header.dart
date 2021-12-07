@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_type_image.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -162,19 +163,25 @@ class MerchantHeader extends StatelessWidget {
                       ),
                     ),
                   ),
-                Container(
-                  margin: const EdgeInsets.only(left: 10, right: 12),
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(50)),
-                      color: opacity == 1
-                          ? DSColors.white
-                          : DSColors.black.withOpacity(0.5)),
-                  child: DSIcon(
-                    icon: Iconfont.iconShareBack,
-                    size: 20,
-                    color: opacity == 1 ? DSColors.black : DSColors.white,
+                DSTouchable(
+                  onPress: () {
+                    Share.shareMerchant(merchantData: merchantInfo.merchant!);
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(left: 10, right: 12),
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                        borderRadius:
+                            const BorderRadius.all(Radius.circular(50)),
+                        color: opacity == 1
+                            ? DSColors.white
+                            : DSColors.black.withOpacity(0.5)),
+                    child: DSIcon(
+                      icon: Iconfont.iconShareBack,
+                      size: 20,
+                      color: opacity == 1 ? DSColors.black : DSColors.white,
+                    ),
                   ),
                 ),
               ],
@@ -443,170 +450,176 @@ class MerchantHeader extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         color: DSColors.white,
       ),
-      child: Column(
+      child: Stack(
+        alignment: Alignment.topRight,
         children: [
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 12),
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-                border: Border(
-                    bottom:
-                        BorderSide(width: 0.5, color: DSColors.borderColor))),
-            child: IntrinsicHeight(
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: Image.network(headImage,
-                        width: 40, height: 40, fit: BoxFit.cover),
-                  ),
-                  Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.only(left: 6),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(
+          Column(
+            children: [
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(
+                            width: 0.5, color: DSColors.borderColor))),
+                child: IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: Image.network(headImage,
+                            width: 40, height: 40, fit: BoxFit.cover),
+                      ),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.only(left: 6),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Flexible(
-                                child: Text(
-                                  name,
-                                  style: TextStyle(
-                                      fontSize: 16,
-                                      color: DSColors.black3,
-                                      fontWeight: FontWeight.bold),
-                                ),
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      name,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: DSColors.black3,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                  Opacity(
+                                    opacity: 0,
+                                    child: MerchantTypeImage(
+                                        merchantType: (merchantInfo
+                                                        .companyStatus
+                                                        ?.official ==
+                                                    1 &&
+                                                merchantInfo.merchant
+                                                        ?.merchantType ==
+                                                    "merchant")
+                                            ? "official"
+                                            : merchantInfo
+                                                    .merchant?.merchantType ??
+                                                ""),
+                                  ),
+                                ],
                               ),
-                              MerchantTypeImage(
-                                  merchantType:
-                                      merchantInfo.merchant?.merchantType ??
-                                          ""),
-                              /*
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 2, horizontal: 3),
-                                decoration: BoxDecoration(
-                                    color: DSColors.color_FFB74D,
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(20))),
-                                child: const DSText(
-                                  data: "智控",
-                                  style: TextStyle(fontSize: 8),
-                                ),
+                              const SizedBox(height: 2),
+                              Row(
+                                children: [
+                                  Text(
+                                    tagName,
+                                    style: TextStyle(
+                                        fontSize: 12, color: DSColors.black6),
+                                  ),
+                                  const SizedBox(width: 16),
+                                  Text(
+                                    follow,
+                                    style: TextStyle(
+                                        fontSize: 12, color: DSColors.black6),
+                                  ),
+                                ],
                               )
-
-                               */
                             ],
                           ),
-                          const SizedBox(height: 2),
-                          Row(
-                            children: [
-                              Text(
-                                tagName,
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.black6),
-                              ),
-                              const SizedBox(width: 16),
-                              Text(
-                                follow,
-                                style: TextStyle(
-                                    fontSize: 12, color: DSColors.black6),
-                              ),
-                            ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    DSTouchable(
+                      onPress: () {
+                        controller
+                            .collectionMerchant(
+                                merchantCode: merchantInfo.merchant?.code ?? "",
+                                collection: !helper.isFavorites.value)
+                            .then((value) {
+                          if (value) {
+                            helper.isFavorites(!helper.isFavorites.value);
+                            if (helper.isFavorites.value) {
+                              DSToast.show(text: "已收藏");
+                            } else {
+                              DSToast.show(text: "已取消收藏");
+                            }
+                          }
+                        });
+                      },
+                      child: Row(
+                        children: [
+                          helper.isFavorites.value
+                              ? Image.asset(
+                                  "assets/images/merchant/icon_merchant_favorites.png",
+                                  width: 20,
+                                )
+                              : Image.asset(
+                                  "assets/images/icon_like.png",
+                                  width: 20,
+                                ),
+                          const SizedBox(width: 4),
+                          Text(
+                            helper.isFavorites.value ? "已收藏" : "收藏企业",
+                            style: TextStyle(
+                                color: helper.isFavorites.value
+                                    ? DSColors.red
+                                    : DSColors.black6,
+                                fontSize: 13),
                           )
                         ],
                       ),
                     ),
-                  )
-                ],
+                    DSTouchable(
+                      onPress: () async {
+                        launch("tel:${merchantInfo.merchant?.phone ?? ''}");
+                      },
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            "assets/images/icon_call.png",
+                            width: 20,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            "致电联系",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 13),
+                          )
+                        ],
+                      ),
+                    ),
+                    DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsList,
+                            arguments: merchantInfo.merchant?.code ?? "");
+                      },
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            "assets/images/icon_earth.png",
+                            width: 20,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            "企业展示",
+                            style:
+                                TextStyle(color: DSColors.black6, fontSize: 13),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                DSTouchable(
-                  onPress: () {
-                    controller
-                        .collectionMerchant(
-                            merchantCode: merchantInfo.merchant?.code ?? "",
-                            collection: !helper.isFavorites.value)
-                        .then((value) {
-                      if (value) {
-                        helper.isFavorites(!helper.isFavorites.value);
-                        if (helper.isFavorites.value) {
-                          DSToast.show(text: "已收藏");
-                        } else {
-                          DSToast.show(text: "已取消收藏");
-                        }
-                      }
-                    });
-                  },
-                  child: Row(
-                    children: [
-                      helper.isFavorites.value
-                          ? Image.asset(
-                              "assets/images/merchant/icon_merchant_favorites.png",
-                              width: 20,
-                            )
-                          : Image.asset(
-                              "assets/images/icon_like.png",
-                              width: 20,
-                            ),
-                      const SizedBox(width: 4),
-                      Text(
-                        helper.isFavorites.value ? "已收藏" : "收藏企业",
-                        style: TextStyle(
-                            color: helper.isFavorites.value
-                                ? DSColors.red
-                                : DSColors.black6,
-                            fontSize: 13),
-                      )
-                    ],
-                  ),
-                ),
-                DSTouchable(
-                  onPress: () async {
-                    launch("tel://${merchantInfo.merchant?.phone ?? ''}");
-                  },
-                  child: Row(
-                    children: [
-                      Image.asset(
-                        "assets/images/icon_call.png",
-                        width: 20,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        "致电联系",
-                        style: TextStyle(color: DSColors.black6, fontSize: 13),
-                      )
-                    ],
-                  ),
-                ),
-                DSTouchable(
-                  onPress: () {
-                    Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsList,
-                        arguments: merchantInfo.merchant?.code ?? "");
-                  },
-                  child: Row(
-                    children: [
-                      Image.asset(
-                        "assets/images/icon_earth.png",
-                        width: 20,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        "企业展示",
-                        style: TextStyle(color: DSColors.black6, fontSize: 13),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          MerchantTypeImage(
+              merchantType: merchantInfo.merchant?.merchantType ?? ""),
         ],
       ),
     );

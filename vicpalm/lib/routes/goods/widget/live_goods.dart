@@ -90,10 +90,6 @@ class LiveGoodsView extends StatelessWidget {
                                             Get.toNamed<void>(
                                                 LivePageKeys.livePlay,
                                                 parameters: {
-                                                  "id": item.chatroomId
-                                                      .toString(),
-                                                  "url":
-                                                      item.recordingUrl ?? "",
                                                   "userId": item.userId ?? "",
                                                   "code": item.code ?? ""
                                                 });
@@ -110,8 +106,6 @@ class LiveGoodsView extends StatelessWidget {
                         ));
                   })
               : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
-                  "id": item.chatroomId ?? "",
-                  "url": item.recordingUrl ?? "",
                   "userId": item.userId ?? "",
                   "code": item.code ?? ""
                 });
@@ -160,13 +154,19 @@ class LiveGoodsView extends StatelessWidget {
                                           width: 54,
                                           height: 18,
                                         ),
-                                        Row(
-                                          children: [
-                                            const Icon(Icons.camera, size: 10),
-                                            Text("直播中",
-                                                style: context.t12
-                                                    .color_white(context)),
-                                          ],
+                                        Container(
+                                          margin: const EdgeInsets.only(top: 2),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              const Icon(Icons.camera,
+                                                  size: 10),
+                                              Text("直播中",
+                                                  style: context.t12
+                                                      .color_white(context)),
+                                            ],
+                                          ),
                                         ),
                                       ],
                                     )),
@@ -185,7 +185,7 @@ class LiveGoodsView extends StatelessWidget {
                                       Text(
                                         item.affiliationsCount! < 10000
                                             ? "${item.affiliationsCount}人"
-                                            : "${item.affiliationsCount! / 10000}万人",
+                                            : "${(item.affiliationsCount! / 10000).toString().substring(0, 4)}万人",
                                         style: context.t12.color_white(context),
                                       )
                                   ],

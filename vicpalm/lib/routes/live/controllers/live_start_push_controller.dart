@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
@@ -90,6 +91,87 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     _liveRemaiTimeStr(value);
   }
 
+  /// 是否打开音效
+  final _isOpenSound = false.obs;
+
+  /// 是否打开音效
+  bool get isOpenSound => _isOpenSound.value;
+
+  /// 设置是否打开音效
+  set isOpenSound(bool value) {
+    _isOpenSound(value);
+  }
+
+  /// 是否私密房间
+  final _openPrivate = false.obs;
+
+  /// 是否私密房间
+  bool get openPrivate => _openPrivate.value;
+
+  set openPrivate(bool value) {
+    _openPrivate(value);
+    final _id = chatroomData.id.toString();
+    final isPrivate = value ? 1 : 0;
+    if (!value || (value && privatePassword.isNotEmpty)) {
+      if (value && privatePassword.isNotEmpty && privatePassword.length != 6) {
+        DSToast.show(text: '请输入六位数字密码');
+        return;
+      }
+      final _cancelToast = DSToast.show(type: DSToastType.loading);
+      postSetChatroomPrivate(
+        isPrivate,
+        _id,
+        password: !value ? null : privatePassword,
+      ).then((value) async {
+        await _cancelToast();
+        if (value) {
+          DSToast.show(text: '设置成功');
+        } else {
+          DSToast.show(text: '设置失败');
+        }
+      });
+    }
+  }
+
+  /// 是否选中订单音效
+  final _selectedOrderSound = false.obs;
+
+  /// 是否选中订单音效
+  bool get selectedOrderSound => _selectedOrderSound.value;
+
+  /// 设置是否选中订单音效
+  set selectedOrderSound(bool value) {
+    _selectedOrderSound(value);
+  }
+
+  /// 是否选中红包音效
+  final _selectedRedSound = false.obs;
+
+  /// 是否选中红包音效
+  bool get selectedRedSound => _selectedRedSound.value;
+
+  /// 设置是否选中红包音效
+  set selectedRedSound(bool value) {
+    _selectedRedSound(value);
+  }
+
+  /// 私密直播间密码输入控制器
+  final privatePasswordCtrl = TextEditingController();
+
+  /// 私密直播间密码格式化器
+  final privatePasswordFt = DSTextInputMaskFormatter(mask: '[000000]');
+
+  /// 私密直播间密码
+  final _privatePassword = ''.obs;
+
+  /// 私密直播间密码
+  String get privatePassword => _privatePassword.value;
+
+  /// 设置私密直播间密码
+  set privatePassword(String value) {
+    _privatePassword(value);
+  }
+
   /// 直播间商品列表分类标签数组
   final _tabList = <CompanyGoodsTypeList>[].obs;
 
@@ -119,15 +201,6 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
 
   set tabBarViewList(List<Widget> list) {
     _tabBarViewList(list);
-  }
-
-  /// 私密直播间密码
-  final _privatePassword = ''.obs;
-
-  String get privatePassword => _privatePassword.value;
-
-  set privatePassword(String value) {
-    _privatePassword(value);
   }
 
   /// 初始化
@@ -198,6 +271,14 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
       if (_data.auditUrl != '') {
         _auditUrl(_data.auditUrl);
       }
+      // 是否私密直播间
+      if (_data.isPrivate == 1) {
+        _openPrivate(true);
+      }
+      // 私密直播间密码
+      if (_data.password != null) {
+        _privatePassword(_data.password);
+      }
       // 统计直播时长
       remainingTime(chatroomData.timePack ?? 0, chatroomData.liveDuration ?? 0);
     }
@@ -205,13 +286,26 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   }
 
   /// 修改直播间头像昵称
-  void requestUpdateChatroomInfo() {
-    String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
-    postUpdateChatroomInfo(
-      liveText,
-      liveBgUrl,
-      chatroomData.id.toString(),
-    );
+  void requestUpdateChatroomInfo() async {
+    try {
+      String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
+      final _result = await postUpdateChatroomInfo(
+        liveText,
+        liveBgUrl,
+        chatroomData.id.toString(),
+      );
+      if (_result != null && _result.result && _result.data != null) {
+        DSToast.show(text: "保存成功!");
+      } else {
+        DSToast.show(text: _result?.message ?? "保存失败!");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 计算直播间剩余直播时长

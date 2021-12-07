@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -42,7 +43,7 @@ class OrderDetailOrderMessage extends StatelessWidget {
               children: [
                 DSText(
                   data: "订单信息",
-                  style: context.t16.fw500.color_27292b(context),
+                  style: context.t14.fw500.color_27292b(context),
                 ),
               ],
             ),
@@ -62,39 +63,26 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   children: [
                     DSText(
                       data: "订单编号：",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                     Row(
                       children: [
                         DSText(
                           data: orderDetailEntity.code,
-                          style:
-                              TextStyle(fontSize: 12, color: DSColors.black9),
+                          style: context.t13.fw500.color_858c96(context),
                         ),
-                        const SizedBox(
-                          width: 10,
+                        SizedBox(
+                          width: context.wbSize.s12,
                         ),
-                        DSTouchable(
-                            onPress: () {
-                              Clipboard.setData(ClipboardData(
-                                  text: '${orderDetailEntity.code}'));
-                              DSToast.show(text: "复制成功");
-                            },
-                            child: Container(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
-                              decoration: BoxDecoration(
-                                borderRadius:
-                                    const BorderRadius.all(Radius.circular(20)),
-                                border: Border.all(color: DSColors.black9),
-                              ),
-                              child: DSText(
-                                data: "复制",
-                                style: TextStyle(
-                                    color: DSColors.black9,
-                                    fontSize: DSCommonStyles.fontSizePrimary),
-                              ),
-                            ))
+                        DSButton(
+                          size: DSButtonSize.small,
+                          onPress: () {
+                            Clipboard.setData(ClipboardData(
+                                text: '${orderDetailEntity.code}'));
+                            DSToast.show(text: "复制成功");
+                          },
+                          text: '复制',
+                        ),
                       ],
                     ),
                   ],
@@ -107,14 +95,14 @@ class OrderDetailOrderMessage extends StatelessWidget {
                   children: [
                     DSText(
                       data: "购买时间：",
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                     DSText(
                       data: DateTime.fromMillisecondsSinceEpoch(
                               orderDetailEntity.createdTime!)
                           .format(format: "yyyy-MM-dd HH:mm")
                           .toString(),
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.fw500.color_858c96(context),
                     ),
                   ],
                 ),
@@ -133,11 +121,11 @@ class OrderDetailOrderMessage extends StatelessWidget {
               children: [
                 DSText(
                   data: "支付方式：",
-                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                  style: context.t13.fw500.color_858c96(context),
                 ),
                 DSText(
                   data: finalPayMode,
-                  style: TextStyle(fontSize: 12, color: DSColors.black9),
+                  style: context.t13.fw500.color_858c96(context),
                 )
               ],
             ),

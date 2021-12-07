@@ -121,11 +121,11 @@ class DSLoaderWidget extends StatelessWidget {
     assert(loading || _hasContent || _hasBuilder);
     final _loader = DSLoader.of(context);
     final _textStyle = const TextStyle(color: Color(0xff323232), fontSize: 13)
-        .merge(_loader.parent.textStyle)
+        .merge(_loader?.parent.textStyle)
         .merge(textStyle);
     final _reloadTextStyle =
         const TextStyle(color: Color(0xFF2E6DFF), fontSize: 13)
-            .merge(_loader.parent.reloadTextStyle)
+            .merge(_loader?.parent.reloadTextStyle)
             .merge(reloadTextStyle);
     Widget? _widget;
     if (loading) {
@@ -138,7 +138,7 @@ class DSLoaderWidget extends StatelessWidget {
       style: _textStyle,
       child: Container(
         padding: padding ?? const EdgeInsets.symmetric(vertical: 50),
-        color: _loader.parent.backgroundColor ?? Colors.transparent,
+        color: _loader?.parent.backgroundColor ?? Colors.transparent,
         alignment: Alignment.center,
         child: _widget ??
             Column(
@@ -173,6 +173,6 @@ class DSLoaderWidget extends StatelessWidget {
       onReload!();
       return;
     }
-    DSLoader.of(context).state._reset();
+    DSLoader.of(context)?.state._reset();
   }
 }

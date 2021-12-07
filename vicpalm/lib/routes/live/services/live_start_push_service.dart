@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 开始直播数据层服务
 mixin LiveStartPushService {
@@ -88,22 +89,20 @@ mixin LiveStartPushService {
   /// * [bgUrl] 类型: [String], 直播间图片
   /// * [chatroomId] 类型: [String], 聊天室ID
   ///
-  Future<String> postUpdateChatroomInfo(
+  Future<ApiClientResult<Map<String, dynamic>>?> postUpdateChatroomInfo(
     String description,
     String bgUrl,
     String chatroomId,
   ) async {
     try {
-      final _result = await ApiClient().postResult<String>(
-          path: LiveApiKeys.postUpdateChatroomInfo,
-          query: <String, dynamic>{
-            'description': description,
-            'bgUrl': bgUrl,
-            'chatroomId': chatroomId,
-          });
-      if (_result.isDataValid) {
-        return 'successful';
-      }
+      return ApiClient().postResult<Map<String, dynamic>>(
+        path: LiveApiKeys.postUpdateChatroomInfo,
+        query: <String, dynamic>{
+          'description': description,
+          'bgUrl': bgUrl,
+          'chatroomId': chatroomId,
+        },
+      );
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
@@ -112,7 +111,6 @@ mixin LiveStartPushService {
         stackTrace: stackTrace,
       );
     }
-    return 'failure';
   }
 
   /// 获取企业已发布商品类型
@@ -161,32 +159,32 @@ mixin LiveStartPushService {
     }
   }
 
-  /// 新增与编辑预播
-  /// 参数：
-  ///  *  [title] 类型: [String], 必填 标题
-  ///  *  [bgUrl]类型: [String], 必填  封面
-  ///  *  [beginTime] 类型: [String], 必填 预播时间
-  ///  *  [chatroomId] 类型: [String], 必填 房间ID
-  ///  *  [id] 类型: [String], 必填 文件ID
+  /// 设置房间私有（公有）属性
   ///
-  Future<CompanyGoodsType?> getAddandEditorPrepare(
-      {required String merchantCode}) async {
-    var map = <String, dynamic>{
-      'title': '',
-      'bgUrl': '',
-      'beginTime': '',
-      'chatroomId': '',
-      'id': '',
-    };
+  /// 参数：
+  /// * [isPrivate] 类型: [int], 0关闭，1打开
+  /// * [chatroomId] 类型: [String], 房间ID
+  /// * [password] 类型: [String], 房间ID，关闭时不需要
+  ///
+  Future<bool> postSetChatroomPrivate(int isPrivate, String chatroomId,
+      {String? password}) async {
     try {
-      final _result = await ApiClient().getResult<CompanyGoodsType>(
-          path: LiveApiKeys.postAddPrecastInsert, query: map);
-
-      if (_result.isDataValid) {
-        return _result.data;
-      }
-    } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.setChatroomPrivate,
+          query: <String, dynamic>{
+            'isPrivate': isPrivate,
+            'chatroomId': chatroomId,
+            'password': password
+          });
+      return _result.result;
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'setChatroomPrivate',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
+    return false;
   }
 }

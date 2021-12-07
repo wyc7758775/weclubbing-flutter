@@ -105,137 +105,179 @@ class SettleIn extends StatelessWidget {
                     width: MediaQuery.of(context).size.width,
                     color: context.color_white,
                     padding: const EdgeInsets.all(12.0),
-                    child: Obx(() =>
-                        DSImage.network(controller.chooseItem.imgBtn ?? "")))),
+                    child: Obx(() {
+                      if (controller.chooseItem.imgBtn == null) {
+                        return const SizedBox();
+                      } else {
+                        return DSImage.network(
+                            controller.chooseItem.imgBtn ?? "");
+                      }
+                    }))),
           ],
         ));
   }
 
   /// 个人版
   Widget getPerson(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          color: context.color_white,
-          borderRadius: const BorderRadius.all(Radius.circular(20))),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
-            child: Row(
-              children: [
-                Obx(() => DSImage.network(getUrl(1), width: 30, height: 30)),
-                const SizedBox(width: 5),
-                Text('个人版', style: context.t16),
-              ],
-            ),
+    return Obx(() {
+      if (controller.data.isEmpty) {
+        return const SizedBox();
+      } else {
+        return Container(
+          decoration: BoxDecoration(
+              color: context.color_white,
+              borderRadius: const BorderRadius.all(Radius.circular(20))),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                child: Row(
+                  children: [
+                    Obx(() =>
+                        DSImage.network(getUrl(1), width: 30, height: 30)),
+                    const SizedBox(width: 5),
+                    Text('个人版', style: context.t16),
+                  ],
+                ),
+              ),
+              Obx(() => Column(
+                    children: controller.data
+                        .map((e) => e.groupName == "个人版"
+                            ? Stack(
+                                children: [
+                                  DSTouchable(
+                                      onPress: () {
+                                        //DSToast.show(text: '跳去web');
+                                        controller.touchItem = e;
+                                        controller.chooseItem = e;
+                                        Get.toNamed<dynamic>(
+                                            SettlePageKeys.settleInTypeDetail);
+                                      },
+                                      child: Container(
+                                        margin:
+                                            const EdgeInsets.only(bottom: 12),
+                                        child: DSImage.network(
+                                          e.imgItem ?? "",
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width -
+                                              24,
+                                        ),
+                                      )),
+                                  Positioned(
+                                      top: 12,
+                                      right: 12,
+                                      child: DSTouchable(
+                                        onPress: () {
+                                          //controller.chooseItem = e;
+                                          controller.chooseSettleIn(e);
+                                        },
+                                        child: Obx(() {
+                                          // final showType = e.merchantType ==
+                                          // controller
+                                          // .chooseItem.merchantType ?? ture:false;
+                                          String path =
+                                              "assets/images/settlein/btn_ruzhu_nochoice.png";
+                                          if (e.merchantType ==
+                                              controller
+                                                  .chooseItem.merchantType) {
+                                            path =
+                                                "assets/images/settlein/btn_ruzhu_choice.png";
+                                          }
+                                          return DSImage.asset(path,
+                                              width: 60, height: 26);
+                                        }),
+                                      ))
+                                ],
+                              )
+                            : Container())
+                        .toList(),
+                  )),
+            ],
           ),
-          Obx(() => Column(
-                children: controller.data
-                    .map((e) => e.groupName == "个人版"
-                        ? Stack(
-                            children: [
-                              DSTouchable(
-                                  onPress: () {
-                                    DSToast.show(text: '跳去web');
-                                  },
-                                  child: Container(
-                                    margin: const EdgeInsets.only(bottom: 12),
-                                    child: DSImage.network(
-                                      e.imgItem ?? "",
-                                      width: MediaQuery.of(context).size.width -
-                                          24,
-                                    ),
-                                  )),
-                              Positioned(
-                                  top: 12,
-                                  right: 12,
-                                  child: DSTouchable(
-                                    onPress: () {
-                                      //controller.chooseItem = e;
-                                      controller.chooseSettleIn(e);
-                                    },
-                                    child: Obx(() => Container(
-                                          width: 20,
-                                          height: 20,
-                                          color: e.merchantType ==
-                                                  controller
-                                                      .chooseItem.merchantType
-                                              ? context.color_red
-                                              : context.color_white,
-                                        )),
-                                  ))
-                            ],
-                          )
-                        : Container())
-                    .toList(),
-              )),
-        ],
-      ),
-    );
+        );
+      }
+    });
   }
 
   /// 企业版
   Widget getCompany(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          color: context.color_white,
-          borderRadius: const BorderRadius.all(Radius.circular(20))),
-      margin: const EdgeInsets.only(top: 12),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
-            child: Row(
-              children: [
-                Obx(() => DSImage.network(getUrl(2), width: 30, height: 30)),
-                const SizedBox(width: 5),
-                Text('企业版', style: context.t16),
-              ],
-            ),
-          ),
-          Obx(() => Column(
-                children: controller.data
-                    .map((e) => e.groupName == "企业版"
-                        ? Stack(
-                            children: [
-                              DSTouchable(
-                                onPress: () {
-                                  DSToast.show(text: '跳去web');
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.only(bottom: 12),
-                                  child: DSImage.network(
-                                    e.imgItem ?? "",
-                                    width:
-                                        MediaQuery.of(context).size.width - 24,
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                  top: 12,
-                                  right: 12,
-                                  child: DSTouchable(
+    return Obx(() {
+      if (controller.data.isEmpty) {
+        return const SizedBox();
+      } else {
+        return Container(
+          decoration: BoxDecoration(
+              color: context.color_white,
+              borderRadius: const BorderRadius.all(Radius.circular(20))),
+          margin: const EdgeInsets.only(top: 12),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                child: Row(
+                  children: [
+                    Obx(() =>
+                        DSImage.network(getUrl(2), width: 30, height: 30)),
+                    const SizedBox(width: 5),
+                    Text('企业版', style: context.t16),
+                  ],
+                ),
+              ),
+              Obx(() => Column(
+                    children: controller.data
+                        .map((e) => e.groupName == "企业版"
+                            ? Stack(
+                                children: [
+                                  DSTouchable(
                                     onPress: () {
-                                      controller.chooseSettleIn(e);
+                                      //DSToast.show(text: '跳去web');
+                                      controller.touchItem = e;
+                                      controller.chooseItem = e;
+
+                                      Get.toNamed<dynamic>(
+                                          SettlePageKeys.settleInTypeDetail);
                                     },
-                                    child: Obx(() => Container(
-                                          width: 20,
-                                          height: 20,
-                                          color: e.merchantType ==
-                                                  controller
-                                                      .chooseItem.merchantType
-                                              ? context.color_red
-                                              : context.color_white,
-                                        )),
-                                  ))
-                            ],
-                          )
-                        : Container())
-                    .toList(),
-              )),
-        ],
-      ),
-    );
+                                    child: Container(
+                                      margin: const EdgeInsets.only(bottom: 12),
+                                      child: DSImage.network(
+                                        e.imgItem ?? "",
+                                        width:
+                                            MediaQuery.of(context).size.width -
+                                                24,
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                      top: 12,
+                                      right: 12,
+                                      child: DSTouchable(
+                                        onPress: () {
+                                          controller.chooseSettleIn(e);
+                                        },
+                                        child: Obx(() {
+                                          String path =
+                                              "assets/images/settlein/btn_ruzhu_nochoice.png";
+                                          if (e.merchantType ==
+                                              controller
+                                                  .chooseItem.merchantType) {
+                                            path =
+                                                "assets/images/settlein/btn_ruzhu_choice.png";
+                                          }
+                                          return DSImage.asset(path,
+                                              width: 60, height: 26);
+                                        }),
+                                      ))
+                                ],
+                              )
+                            : Container())
+                        .toList(),
+                  )),
+            ],
+          ),
+        );
+      }
+    });
   }
 
   ///  1个人icon 2企业icon

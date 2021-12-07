@@ -84,7 +84,7 @@ class CheckRightLeftBg extends StatelessWidget {
     if (imagePath != null && imagePath != "") {
       boxDecoration = BoxDecoration(
           image: DecorationImage(
-        fit: BoxFit.cover,
+        fit: BoxFit.contain,
         image: AssetImage(imagePath!),
       ));
     }

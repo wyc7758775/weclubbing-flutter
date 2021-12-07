@@ -122,7 +122,7 @@ class _OrderListState extends State<OrderList>
                       Get.arguments['orderType'] as OrderBelongToType));
         },
         child: DSSearchTheme(
-            data: DSSearchThemeData(padding: 20),
+            data: DSSearchThemeData(padding: 12),
             child: DSSearch(
                 textAlign: TextAlign.center,
                 placeholder: "搜索订单",

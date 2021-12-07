@@ -1,11 +1,15 @@
 /// 商务名片详情中的功能按钮
 class BusinessFunctions {
   ///
+  static String jumpMiniProgram = '跳转小程序';
+
+  ///
   static String clerkEdit = '名片编辑';
 
   ///
   static String poster = '每日海报';
 
+  ///
   static String share = '分享名片';
 
   ///

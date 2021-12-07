@@ -55,21 +55,23 @@ class OrderDetailUserInfo extends StatelessWidget {
     return ModuleBox(
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              children: [
-                DSText(
-                  data: "订单用户",
-                  style: Get.context!.t14.color_27292b(context).fw500,
-                ),
-              ],
-            ),
+          Row(
+            children: [
+              DSText(
+                data: "订单用户",
+                style: Get.context!.t14.color_27292b(context).fw500,
+              ),
+            ],
+          ),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
           ),
           Container(
             padding: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: DSColors.color_F8)),
+              border: Border(
+                  bottom:
+                      BorderSide(width: 0.5, color: Get.context!.color_f1f2f5)),
             ),
             child: Row(
               children: [

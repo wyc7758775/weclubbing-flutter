@@ -7,8 +7,10 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/merchant_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/branch_show_data.dart';
@@ -23,6 +25,8 @@ import 'package:com_weclubbing_vicpalm/routes/real_estate/constants/real_estate_
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/real_source_info.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/merchant_news_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/tag_response.dart';
@@ -79,6 +83,7 @@ mixin CompanyService {
           }
 
           if (_companyGoodsType.isDataValid) {
+            // if (_resultData.companyGoodsType!.typeList.isNotEmpty) {
             _resultData.companyGoodsType = _companyGoodsType.data!;
             final CompanyGoodsTypeList all = CompanyGoodsTypeList();
 
@@ -90,6 +95,7 @@ mixin CompanyService {
             all.name = "全部商品";
             all.count = count;
             _resultData.companyGoodsType!.typeList.insert(0, all);
+            // }
           }
 
           if (_tempMap.isDataValid) {
@@ -1114,5 +1120,114 @@ mixin CompanyService {
     }
 
     return MerchantChartEntity();
+  }
+
+  /// 企业海报模板
+  Future<List<MerchantPosterTemplateEntity>>
+      getMerchantPostTemplateService() async {
+    try {
+      final result = await ApiClient()
+          .getResult<List<MerchantPosterTemplateEntity>>(
+              showLoading: true,
+              path: MerchantApi.merchantPostTemplate,
+              query: <String, dynamic>{
+            "templateType": "merchantEvent",
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantPostTemplateService", error: e);
+    }
+
+    return <MerchantPosterTemplateEntity>[];
+  }
+
+  /// 企业海报数据
+  Future<MerchantPosterEntity> getMerchantPosterService({
+    required String templateCode,
+    String? merchantCode,
+    List<String>? eventCodes,
+    String? clerkId,
+    String? showName,
+    String? showPhone,
+    String? onlyGoods,
+  }) async {
+    try {
+      final data = <String, dynamic>{
+        "templateCode": templateCode,
+        "merchantCode": merchantCode,
+        "clerkId": clerkId,
+        "showName": showName,
+        "showPhone": showPhone,
+        "onlyGoods": onlyGoods,
+      };
+
+      String codes = "";
+      for (final temp in eventCodes ?? <String>[]) {
+        codes += temp + ",";
+      }
+      if (codes.isNotEmpty) {
+        codes = codes.substring(0, codes.length - 1);
+        data["eventCodes"] = codes;
+      }
+
+      final result = await ApiClient().getResult<MerchantPosterEntity>(
+          path: MerchantApi.merchantPostByTemplate,
+          query: data,
+          showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantPosterService", error: e);
+    }
+
+    return MerchantPosterEntity();
+  }
+
+  /// 获取企业海报商品列表
+  Future<GetProductListResponseData> getMerchantShareGoodsService(
+      {required String storeCode, int? index, int? limit}) async {
+    try {
+      final data = <String, dynamic>{
+        "storeCode": storeCode,
+        "limit": limit ?? 10,
+        "index": index ?? 1,
+      };
+
+      final result = await ApiClient().getResult<GetProductListResponseData>(
+          path: MerchantApi.merchantGoods, query: data, showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantShareGoodsService", error: e);
+    }
+
+    return GetProductListResponseData();
+  }
+
+  /// 获取名片商城海报商品列表
+  Future<GetCardMallGoodsListResponseData> getCardShopShareGoodsService(
+      {required String storeCode, int? index, int? limit}) async {
+    try {
+      final data = <String, dynamic>{
+        "storeCode": storeCode,
+        "limit": limit ?? 10,
+        "index": index ?? 1,
+      };
+
+      final result = await ApiClient()
+          .getResult<GetCardMallGoodsListResponseData>(
+              path: MerchantApi.cardShopGoods, query: data, showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantShareGoodsService", error: e);
+    }
+
+    return GetCardMallGoodsListResponseData();
   }
 }

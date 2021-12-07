@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -22,7 +20,6 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrade_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/merchant_memberBalance_recharge_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_package_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/settlement_info_response_entity.dart';
@@ -477,7 +474,7 @@ mixin PayService {
   /// * [model] 类型: [RenewRequest], 选填, 是否显示loading
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> renewPay({
+  Future<PayResponseData?> renewPay({
     // required String stepType,
     // required String merchantType,
     // required String type,
@@ -499,7 +496,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.renewPayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -773,7 +770,7 @@ mixin PayService {
   ///
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> giftPay({
+  Future<PayResponseData?> giftPay({
     required GiftRequest model,
     bool showLoading = true,
     bool showErrorToast = true,
@@ -783,7 +780,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.giftPayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -791,7 +788,7 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('giftPay', error: e);

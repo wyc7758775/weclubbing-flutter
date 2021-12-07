@@ -2,6 +2,8 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_detail_controller.dart';
@@ -20,107 +22,145 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: LivePageKeys.LiveDetailPage, binding: LiveDetailBinding)
+/// 路由参数
+class LiveDetailPageProps {
+  /// 构造
+  const LiveDetailPageProps({
+    required this.roomId,
+    required this.merchantCode,
+    this.onStar,
+    this.onGotoVideo,
+  });
 
-///直播详情
-class LiveDetailPage extends StatelessWidget {
+  /// 房间id
+  final String roomId;
+
+  /// 商家code
+  final String merchantCode;
+
+  /// 收藏回调处理
+  final ValueChanged<bool>? onStar;
+
+  /// 录播回调处理
+  final VoidCallback? onGotoVideo;
+}
+
+/// 直播详情
+@GetXRouteGetPage(
+  name: LivePageKeys.LiveDetailPage,
+  binding: LiveDetailBinding,
+  popGesture: false,
+)
+class LiveDetailPage extends GetView<LiveDetailController> {
   /// 构造
   LiveDetailPage({Key? key}) : super(key: key);
 
-  ///  直播详情控制器
-  final liveDetailController = Get.find<LiveDetailController>();
-
-  ///  直播控制器
-  final livePlayController = Get.find<LivePlayController>();
+  ///  控制器
+  final playController = Get.find<LivePlayController>();
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    liveDetailController.roomId = livePlayController.chatroomInfo.id ?? "";
-    liveDetailController.getFollow(
-        code: livePlayController.merchantInfo.merchant?.code ?? "");
-
+    final _headImg = controller.info.merchant?.headimg ?? '';
+    final _name = controller.info.merchant?.name ?? '';
+    final _liveItem = LiveDetailList()
+      ..fileBg = _headImg
+      ..fileName = _name;
     return Scaffold(
-      body: Stack(
-        children: [
-          //APP Bar
-          Container(
-            width: size.width,
-            height: size.height * 208 / 812,
-            alignment: Alignment.topLeft,
-            child: Stack(
-              children: [
-                Container(
-                  width: size.width,
-                  height: size.height * 208 / 812,
-                  color: DSColors.green,
-                  child: DSImage.network(
-                    livePlayController.merchantInfo.merchant?.headimg ?? "",
-                    fit: BoxFit.fill,
-                  ),
-                ),
-                //虚化层
-                Positioned.fill(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.06),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                    ),
-                  ),
-                ),
-                Container(
-                    padding: const EdgeInsets.only(top: 40),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      resizeToAvoidBottomInset: false,
+      body: DSList<LiveDetailList>.sliver(
+        requestNetworkData: controller.getData,
+        itemBuilder: (LiveDetailList liveDetailList, int index) {
+          return _itemBuilder(context, size, liveDetailList, index);
+        },
+        sliversBuilder: (_, list) {
+          return [
+            DSSliverNavBar(
+              titleText: '直播详情',
+              showSafeArea: true,
+              toolbarInactiveIconColor: context.color_white,
+              toolbarActiveIconColor: context.color_black,
+              toolbarInactiveTextColor: context.color_white,
+              toolbarActiveTextColor: context.color_black,
+              transparencyFactor: (150 + 180) / 200 + 1,
+              background: Stack(
+                children: [
+                  Container(
+                    height: 150 + 180,
+                    alignment: Alignment.topLeft,
+                    child: Stack(
                       children: [
                         Container(
-                          padding: const EdgeInsets.only(left: 12),
-                          child: DSTouchable(
-                            onPress: () {
-                              Get.back<dynamic>();
-                            },
-                            child: Icon(Icons.arrow_back_ios,
-                                size: 20, color: DSColors.white),
+                          width: size.width,
+                          height: 200,
+                          color: DSColors.green,
+                          child: Obx(() {
+                            return controller.info.merchant?.headimg != null ||
+                                    controller.info.merchant?.bgUrls![0] != null
+                                ? DSImage.network(
+                                    controller.info.merchant?.headimg ??
+                                        controller.info.merchant?.bgUrls![0] ??
+                                        "",
+                                    fit: BoxFit.fill,
+                                  )
+                                : const SizedBox.shrink();
+                          }),
+                        ),
+                        Positioned.fill(
+                          child: ClipRect(
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.06),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                              ),
+                            ),
                           ),
                         ),
-                        Text("直播详情",
-                            style: context.t17.fw500.color_white(context)),
-                        const SizedBox(width: 12),
                       ],
-                    )),
-              ],
-            ),
-          ),
-          // 头部
-          Positioned(
-            top: 131,
-            child: headerShow(size, context),
-          ),
-          // 头像
-          Positioned(
-            top: 98,
-            left: (size.width - 68) / 2,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.0),
-              child: Image.network(
-                livePlayController.merchantInfo.merchant?.headimg ?? "",
-                width: 68,
-                height: 68,
-                fit: BoxFit.fill,
+                    ),
+                  ),
+                  // 头部
+                  Positioned(
+                    top: 150,
+                    child: headerShow(size, context),
+                  ),
+                  // 头像
+                  Positioned(
+                    top: 150 - 68 / 2,
+                    left: (size.width - 68) / 2,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8.0),
+                      child: Obx(() {
+                        return controller.info.merchant?.headimg != null ||
+                                controller.info.merchant?.bgUrls![0] != null
+                            ? DSImage.network(
+                                controller.info.merchant?.headimg ??
+                                    controller.info.merchant?.bgUrls![0] ??
+                                    "",
+                                width: 68,
+                                height: 68,
+                                fit: BoxFit.fill,
+                              )
+                            : const SizedBox.shrink();
+                      }),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-          //列表
-          Container(
-            margin: const EdgeInsets.only(top: 320),
-            width: size.width,
-            height: size.height - 230,
-            child: getList(context, size),
-          ),
-        ],
+            SliverToBoxAdapter(
+              child: Obx(() {
+                _liveItem.fileBg = controller.info.merchant?.headimg ??
+                    controller.info.merchant?.bgUrls![0];
+                return _itemBuilder(context, size, _liveItem, 0, isLive: true);
+              }),
+            ),
+            list,
+          ];
+        },
       ),
     );
   }
@@ -132,7 +172,7 @@ class LiveDetailPage extends StatelessWidget {
       decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(12.0)),
           color: Colors.white),
-      height: 170,
+      height: 180,
       width: size.width - 24,
       child: Column(
         children: [
@@ -141,7 +181,7 @@ class LiveDetailPage extends StatelessWidget {
             children: [
               Expanded(child: Container()),
               Image.network(
-                "https://oss.vicpalm.com/static/weclubbing/checkin/img/${livePlayController.merchantInfo.merchant?.merchantType}/icon.png",
+                "https://oss.vicpalm.com/static/weclubbing/checkin/img/${controller.info.merchant?.merchantType}/icon.png",
                 height: 17,
                 width: 55,
                 fit: BoxFit.fill,
@@ -152,10 +192,11 @@ class LiveDetailPage extends StatelessWidget {
             alignment: Alignment.center,
             padding: const EdgeInsets.only(top: 40),
             child: Text(
-              livePlayController.merchantInfo.merchant?.name ?? "",
+              controller.info.merchant?.name ?? "",
               overflow: TextOverflow.ellipsis,
               softWrap: true,
               style: context.t15.fw600,
+              maxLines: 1,
             ),
           ),
           Row(
@@ -168,7 +209,7 @@ class LiveDetailPage extends StatelessWidget {
                     borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                     color: DSColors.black26),
                 child: Text(
-                  livePlayController.merchantInfo.merchant?.tagName ?? "",
+                  controller.info.merchant?.tagName ?? "",
                   style: context.t11.color_black_50(context),
                 ),
               ),
@@ -178,12 +219,12 @@ class LiveDetailPage extends StatelessWidget {
                 decoration: BoxDecoration(
                     borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                     color: DSColors.black26),
-                child: Obx(() => Text(
-                      liveDetailController.count == 0
-                          ? ""
-                          : "${liveDetailController.count}关注",
-                      style: context.t11.color_black_50(context),
-                    )),
+                child: Obx(
+                  () => Text(
+                    controller.count == 0 ? "" : "${controller.count}关注",
+                    style: context.t11.color_black_50(context),
+                  ),
+                ),
               )
             ],
           ),
@@ -192,40 +233,34 @@ class LiveDetailPage extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                DSTouchable(
-                  onPress: () {
-                    livePlayController.merchantInfo.merchant?.isFavorites == 0
-                        ? livePlayController.collect()
-                        : livePlayController.noCollect();
-                  },
-                  child: Row(
-                    children: [
-                      Obx(() {
-                        return DSImage.asset(
-                            livePlayController
-                                        .merchantInfo.merchant?.isFavorites ==
-                                    0
-                                ? "assets/images/live/icon_collect@3x.png"
-                                : "assets/images/live/icon_collect_complete@3x.png",
-                            height: 25,
-                            width: 25);
-                      }),
-                      const SizedBox(width: 4),
-                      Obx(() => Text(
-                            livePlayController
-                                        .merchantInfo.merchant?.isFavorites ==
-                                    0
+                if (!controller.selfMerchant)
+                  DSTouchable(
+                    onPress: controller.toggleStart,
+                    child: Row(
+                      children: [
+                        Obx(() {
+                          return DSImage.asset(
+                              controller.info.merchant?.isFavorites == 0
+                                  ? "assets/images/live/icon_collect@3x.png"
+                                  : "assets/images/live/icon_collect_complete@3x.png",
+                              height: 25,
+                              width: 25);
+                        }),
+                        const SizedBox(width: 4),
+                        Obx(
+                          () => Text(
+                            controller.info.merchant?.isFavorites == 0
                                 ? "收藏"
                                 : "已收藏",
                             style: context.t12,
-                          ))
-                    ],
+                          ),
+                        )
+                      ],
+                    ),
                   ),
-                ),
                 DSTouchable(
                   onPress: () {
-                    launch(
-                        "tel:${livePlayController.merchantInfo.merchant?.phone}");
+                    launch("tel:${controller.info.merchant?.phone}");
                   },
                   child: Row(
                     children: [
@@ -243,10 +278,10 @@ class LiveDetailPage extends StatelessWidget {
                 ),
                 DSTouchable(
                   onPress: () {
-                    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
-                        arguments:
-                            livePlayController.merchantInfo.merchant?.code ??
-                                "");
+                    Get.toNamed<dynamic>(
+                      CompanyPageKeys.companyDetailsPage,
+                      arguments: controller.props.merchantCode,
+                    );
                   },
                   child: Row(
                     children: [
@@ -270,170 +305,110 @@ class LiveDetailPage extends StatelessWidget {
     );
   }
 
-  ///  列表
-  Widget getList(BuildContext context, Size size) {
-    return DSList<LiveDetailList>.list(requestNetworkData: (int page) async {
-      final result = await liveDetailController.getData(index: page.toString());
-      return DSListRequestNetworkResult<LiveDetailList>(
-        noMore: result.page == page,
-        data: result.xList ?? [],
-      );
-    }, itemBuilder: (LiveDetailList liveDetailList, int index) {
-      return item(liveDetailList, context, size, index);
-    });
-  }
-
-  ///  item 参数见名思意
-  Widget item(LiveDetailList item, BuildContext context, Size size, int index) {
-    if (index == 0) {
-      return Container(
-        height: 88,
-        width: size.width - 24,
-        margin: const EdgeInsets.only(right: 12.0, left: 12.0, top: 12.0),
-        decoration: BoxDecoration(
-          color: DSColors.white,
-          borderRadius: BorderRadius.circular(12.0),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              margin: const EdgeInsets.all(12.0),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(8.0),
-                child: DSImage.network(
-                  livePlayController.chatroomInfo.bgUrl ?? "",
-                  width: 64,
-                  height: 64,
-                  fit: BoxFit.fill,
-                ),
-              ),
-            ),
-            Expanded(
-              child: Container(
-                padding: const EdgeInsets.only(top: 12.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(livePlayController.chatroomInfo.description ?? "",
-                        style: context.t14.color_black(context)),
-                    const SizedBox(height: 4),
-                    Text(
-                      "直播中",
-                      style: context.t12.color_black_50(context),
-                    ),
-
-                    // if (item.isPlay == 1) item(item, context, size),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Obx(
-                          () => Text(
-                              "${livePlayController.chatroomInfo.affiliationsCount ?? "0"}人观看",
-                              style: context.t11.color_858c96(context)),
-                        ),
-                        DSTouchable(
-                          onPress: () {
-                            Get.back<dynamic>();
-                          },
-                          child: Container(
-                            height: 20,
-                            width: 56,
-                            alignment: Alignment.center,
-                            margin: const EdgeInsets.only(top: 7, right: 12),
-                            decoration: BoxDecoration(
-                                color: DSColors.main_color_blue,
-                                borderRadius: BorderRadius.circular(10.0),
-                                border: Border.all(
-                                    color: DSColors.main_color_blue)),
-                            child: Text(
-                              "进入直播",
-                              style: context.t11.color_white(context),
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            )
-          ],
-        ),
-      );
-    }
+  Widget _itemBuilder(
+    BuildContext context,
+    Size size,
+    LiveDetailList item,
+    int index, {
+    bool isLive = false,
+  }) {
     return Container(
       height: 88,
       width: size.width - 24,
       margin: const EdgeInsets.only(right: 12.0, left: 12.0, top: 12.0),
+      padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
         color: DSColors.white,
         borderRadius: BorderRadius.circular(12.0),
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
             width: 64,
             height: 64,
-            margin: const EdgeInsets.all(12.0),
+            margin: const EdgeInsets.only(right: 12.0),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8.0),
-              child: DSImage.network(item.fileBg ?? "", width: 64, height: 64),
+              child: item.fileBg != null && item.fileBg!.isNotEmpty
+                  ? DSImage.network(
+                      item.fileBg!,
+                      width: 64,
+                      height: 64,
+                      fit: BoxFit.cover,
+                    )
+                  : const SizedBox.shrink(),
             ),
           ),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.only(top: 12.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item.fileName ?? "",
-                      style: context.t14.color_black(context)),
-                  const SizedBox(height: 4),
-                  Text(
-                    "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
-                    style: context.t12.color_black_50(context),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      DSTouchable(
-                        onPress: () {
-                          DSDialog.show(
-                              titleText: "提示",
-                              titleTextStyle: context.t16.bold,
-                              confirmText: "前往",
-                              confirmTextStyle:
-                                  context.t14.color_black(context),
-                              contentWidget:
-                                  const Text("当前正在观看直播中，前往观看录播会关闭当前直播，是否前往"),
-                              onConfirm: () {
-                                livePlayController.aliPlayerController.pause();
-                                Get.toNamed<dynamic>(LivePageKeys.playVoid,
-                                    parameters: {"url": item.videoUrl ?? ""});
-                              });
-                        },
-                        child: Container(
-                          height: 20,
-                          width: 56,
-                          alignment: Alignment.center,
-                          margin: const EdgeInsets.only(top: 7, right: 12),
-                          decoration: BoxDecoration(
-                              color: DSColors.white,
-                              borderRadius: BorderRadius.circular(10.0),
-                              border:
-                                  Border.all(color: DSColors.main_color_blue)),
-                          child: Text(
-                            "查看录播",
-                            style: context.t11.color_2e6dff(context),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isLive
+                      ? controller.info.merchant?.name ?? ""
+                      : item.fileName ?? "",
+                  style: context.t14.color_black(context),
+                  maxLines: 1,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        isLive
+                            ? "${playController.chatroomInfo.affiliationsCount ?? 0}人观看"
+                            : "已开播:${DateTime.fromMillisecondsSinceEpoch(int.parse(item.endTime.toString()) * 1000).format(format: "yyyy-MM-dd HH:mm")}",
+                        style: context.t12.color_black_50(context),
+                        maxLines: 1,
+                      ),
+                    ),
+                    DSTouchable(
+                      onPress: () {
+                        if (isLive) {
+                          Get.back<void>();
+                          return;
+                        }
+                        DSDialog.show(
+                            titleText: "提示",
+                            titleTextStyle: context.t16.bold,
+                            confirmText: "前往",
+                            confirmTextStyle: context.t14.color_black(context),
+                            contentWidget:
+                                const Text("当前正在观看直播中，前往观看录播会关闭当前直播，是否前往?"),
+                            onConfirm: () {
+                              controller.props.onGotoVideo?.call();
+                              Get.toNamed<void>(
+                                BasePageKeys.simpleVideo,
+                                arguments: SimpleVideoProps(
+                                  url: item.videoUrl,
+                                  splashUrl: item.fileBg,
+                                ),
+                              );
+                            });
+                      },
+                      child: Container(
+                        height: 20,
+                        width: 56,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: DSColors.white,
+                          borderRadius: BorderRadius.circular(10.0),
+                          border: Border.all(
+                            color: DSColors.main_color_blue,
                           ),
                         ),
+                        child: Text(
+                          isLive ? "进入直播" : "查看录播",
+                          style: context.t11.color_2e6dff(context),
+                        ),
                       ),
-                    ],
-                  )
-                ],
-              ),
+                    ),
+                  ],
+                )
+              ],
             ),
           )
         ],
