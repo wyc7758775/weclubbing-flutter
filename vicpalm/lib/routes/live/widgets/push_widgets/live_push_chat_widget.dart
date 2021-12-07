@@ -157,7 +157,7 @@ class LivePushChatWidget extends GetView<LiveChatController> {
       final _product = LiveChatSendProductEntity().fromJson(_params);
       return Container(
         child: Text(
-          _product.title ?? '',
+          '商品---${_product.title}',
           style: context.t13.color_white(context),
         ),
       );
@@ -168,7 +168,7 @@ class LivePushChatWidget extends GetView<LiveChatController> {
       final _redEnvelope = LiveChatSendRedEnvelopeEntity().fromJson(_params);
       return Container(
         child: Text(
-          '🧧${_redEnvelope.fromUserName}赠送了${_redEnvelope.giftName}红包',
+          '${_redEnvelope.fromUserName}🧧赠送了${_redEnvelope.giftName}红包',
           style: context.t13.color_white(context),
         ),
       );

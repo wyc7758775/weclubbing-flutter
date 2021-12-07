@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.d
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 自定义消息类型
 class LiveChatCustomMessageEvent {
@@ -177,6 +178,7 @@ class LiveChatController extends GetxController
         _imController.isSignIn &&
         value.id != null &&
         value.code != null) {
+      final _cancelToast = DSToast.show(type: DSToastType.loading);
       try {
         final _message = EMMessage.createCustomSendMessage(
           username: conversation.id!,
@@ -184,7 +186,10 @@ class LiveChatController extends GetxController
           params: value.toJson(),
           chatType: EMMessageChatType.ChatRoom,
         );
-        _sendMessages([_message]);
+        await _sendMessages([_message]);
+        await _cancelToast();
+        DSToast.show(text: '发送成功');
+        return;
       } catch (error, stackTrace) {
         Logger().debug(
           'sendProductMessage',
@@ -192,6 +197,8 @@ class LiveChatController extends GetxController
           stackTrace: stackTrace,
         );
       }
+      await _cancelToast();
+      DSToast.show(text: '发送失败');
     }
   }
 
