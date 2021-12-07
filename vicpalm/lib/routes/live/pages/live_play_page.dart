@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_pus
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
@@ -371,8 +372,21 @@ class _LivePlayPageState extends State<LivePlayPage>
                       ),
                     ),
                   if (controller.chatroomInfo.isPrivate == 1)
-                    DSImage.asset("assets/images/live/icon_private.png",
-                        height: 18, width: 43),
+                    DSTouchable(
+                      onPress: () async {
+                        Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage,
+                                parameters: {"model": "1"})!
+                            .then((dynamic value) {
+                          if (value != null) {
+                            final result = value as FerightEbtityList;
+                          }
+                        });
+                      },
+                      child: DSImage.asset(
+                          "assets/images/live/icon_private.png",
+                          height: 18,
+                          width: 43),
+                    ),
                 ],
               );
             }),
