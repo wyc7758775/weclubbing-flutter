@@ -1,9 +1,22 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_envelope_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 自定义消息类型
+class LiveChatCustomMessageEvent {
+  /// 商品消息
+  static const product = 'product';
+
+  /// 红包消息
+  static const redEnvelope = 'red_envelope';
+}
 
 /// 控制器
 class LiveChatController extends GetxController
@@ -13,6 +26,9 @@ class LiveChatController extends GetxController
 
   /// IM控制器
   final _imController = Get.find<IMController>();
+
+  /// socket控制器
+  final _socketController = Get.find<WBSocketController>();
 
   /// 列表滚动控制器
   final scrollController = ScrollController();
@@ -38,10 +54,15 @@ class LiveChatController extends GetxController
   List<EMMessage> get messages => _messages;
   final _messages = <EMMessage>[].obs;
 
+  /// 红包记录
+  List<LiveChatSendRedEnvelopeEntity> get redEnvelopes => _redEnvelopes;
+  final _redEnvelopes = <LiveChatSendRedEnvelopeEntity>[].obs;
+
   /// 初始化
   Future<void> init(String roomId) async {
     EMConversation? _conv;
     try {
+      await EMClient().chatRoomManager.joinChatRoom(roomId);
       _conv = await EMClient().chatManager.getConversation(
             roomId,
             type: EMConversationType.ChatRoom,
@@ -73,11 +94,45 @@ class LiveChatController extends GetxController
       }
     });
     focusNode.addListener(() {
-      print(isScrollEnd);
       // 若滚动视图处于最底部并且键盘弹起，则滚动到底部
       if (focusNode.hasFocus && isScrollEnd) {
         scrollToEnd();
       }
+    });
+    _socketController.onGroup((old, next, json) {
+      if (conversation.id != null &&
+          next.textData != null &&
+          next.textData!['typeCode'] != null &&
+          next.textData!['typeCode'] == 'gift' &&
+          next.sid != null) {
+        final _id = next.sid.toString();
+        // 去重
+        if (redEnvelopes.indexWhere((e) => e.id == _id) == -1) {
+          final _redEnvelope = LiveChatSendRedEnvelopeEntity()
+              .fromJson(next.textData!)
+            ..id = next.sid.toString();
+          final _message = EMMessage.createCustomSendMessage(
+            username: conversation.id!,
+            event: LiveChatCustomMessageEvent.redEnvelope,
+            params: next.textData,
+            chatType: EMMessageChatType.ChatRoom,
+          );
+          // 添加到消息记录
+          _message
+            ..serverTime = _message.localTime
+            ..conversationId = conversation.id
+            ..direction = EMMessageDirection.RECEIVE
+            ..from = _redEnvelope.fromUserId
+            ..hasRead = true
+            ..hasReadAck = true
+            ..status = EMMessageStatus.SUCCESS;
+          _setMessages([_message]);
+          // 添加到红包记录
+          _redEnvelopes.add(_redEnvelope);
+        }
+        return true;
+      }
+      return false;
     });
   }
 
@@ -88,20 +143,25 @@ class LiveChatController extends GetxController
     scrollController.dispose();
     textController.dispose();
     focusNode.dispose();
+    if (conversation.id != null) {
+      EMClient().chatRoomManager.leaveChatRoom(conversation.id!);
+      EMClient().chatManager.removeListener(this);
+      EMClient().chatRoomManager.removeChatRoomListener(this);
+    }
   }
 
   /// 发送文本消息
   Future<void> sendTextMessage() async {
     final _text = textController.text.trim();
-    if (_text.isNotEmpty && _imController.isSignIn) {
+    if (conversation.id != null && _text.isNotEmpty && _imController.isSignIn) {
       textController.clear();
       try {
-        final _textMessage = EMMessage.createTxtSendMessage(
+        final _message = EMMessage.createTxtSendMessage(
           username: conversation.id!,
           content: _text,
           chatType: EMMessageChatType.ChatRoom,
         );
-        _sendMessages([_textMessage]);
+        _sendMessages([_message]);
       } catch (error, stackTrace) {
         Logger().debug(
           'sendTextMessage',
@@ -109,6 +169,36 @@ class LiveChatController extends GetxController
           stackTrace: stackTrace,
         );
       }
+    }
+  }
+
+  /// 发送商品消息
+  Future<void> sendProductMessage(LiveChatSendProductEntity value) async {
+    if (conversation.id != null &&
+        _imController.isSignIn &&
+        value.id != null &&
+        value.code != null) {
+      final _cancelToast = DSToast.show(type: DSToastType.loading);
+      try {
+        final _message = EMMessage.createCustomSendMessage(
+          username: conversation.id!,
+          event: LiveChatCustomMessageEvent.product,
+          params: value.toJson(),
+          chatType: EMMessageChatType.ChatRoom,
+        );
+        await _sendMessages([_message]);
+        await _cancelToast();
+        DSToast.show(text: '发送成功');
+        return;
+      } catch (error, stackTrace) {
+        Logger().debug(
+          'sendProductMessage',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+      await _cancelToast();
+      DSToast.show(text: '发送失败');
     }
   }
 

@@ -325,11 +325,11 @@ mixin LivePushService {
   /// 参数：
   /// * [chatroomId] 类型: [String], 聊天室ID
   ///
-  Future<ApiClientResult<Map<String, dynamic>>?> getLivePeopleCount(
+  Future<ApiClientResult<dynamic>?> getLivePeopleCount(
     String chatroomId,
   ) async {
     try {
-      return ApiClient().getResult<Map<String, dynamic>>(
+      return ApiClient().getResult<dynamic>(
         path: LiveApiKeys.getLivePeopleCount,
         query: <String, dynamic>{
           'chatroomId': chatroomId,
@@ -342,6 +342,93 @@ mixin LivePushService {
         error: error,
         stackTrace: stackTrace,
       );
+    }
+    return null;
+  }
+
+  /// 修改录播图片与标题
+  ///
+  /// 参数：
+  /// * [ fileId] 类型: [String], 录播标题
+  /// * [ fileName] 类型: [String], 录播图片
+  /// * [fileBg] 类型: [String], 录播ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingFile(
+    String fileId,
+    String fileName,
+    String fileBg,
+  ) async {
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+        path: LiveApiKeys.getLiveRecordingFile,
+        query: <String, dynamic>{
+          'fileId': fileId,
+          'fileName': fileName,
+          'fileBg': fileBg,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'postLiveRecordingFile',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除录播
+  /// 参数：
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingDelete(
+      String fileId) async {
+    var map = <String, dynamic>{
+      'fileId': fileId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingDelete, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingDelete', error: e);
+    }
+  }
+
+  /// 设置视频为播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///  *  [recordingUrl] 类型: [String], 必填 播放链接
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingSetPlay(
+      String chatroomId, String fileId, String recordingUrl) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+      'fileId': fileId,
+      'recordingUrl': recordingUrl
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingSetPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingSetPlay', error: e);
+    }
+  }
+
+  /// 停止播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingStopPlay(
+      String chatroomId) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingStopPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingStopPlay', error: e);
     }
   }
 }

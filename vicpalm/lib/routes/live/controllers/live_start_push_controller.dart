@@ -23,6 +23,15 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   PostCreateChatroomEntity get chatroomData => _chatroomData.value;
   final _chatroomData = PostCreateChatroomEntity().obs;
 
+  /// 直播间ID
+  final _chatroomId = ''.obs;
+
+  String get chatroomId => _chatroomId.value;
+
+  set chatroomId(String value) {
+    _chatroomId(value);
+  }
+
   /// 推流链接
   final _pushUrl = ''.obs;
 
@@ -225,6 +234,8 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     final roomData = await getCreateChatroom();
     if (roomData == null || roomData.id == null) {
       return const DSLoaderEvent.error(message: "直播数据错误");
+    } else {
+      _chatroomId(roomData.id.toString());
     }
 
     // 获取推流链接
@@ -297,7 +308,7 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
       if (_result != null && _result.result && _result.data != null) {
         DSToast.show(text: "保存成功!");
       } else {
-        DSToast.show(text: _result?.message ?? "保存失败失败!");
+        DSToast.show(text: _result?.message ?? "保存失败!");
       }
     } catch (error, stackTrace) {
       Logger().debug(

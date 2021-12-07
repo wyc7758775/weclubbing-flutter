@@ -28,7 +28,7 @@ export 'package:com_weclubbing_vicpalm/routes/esign/bindings/agreement_list_bind
 class EsingAgreementManagement extends StatelessWidget {
 
   /// 控制器
-  final _controller = Get.put(EsignController());
+  final _controller = Get.find<EsignController>();
 
   /// 构造函数
   EsingAgreementManagement({Key? key}) : super(key: key);

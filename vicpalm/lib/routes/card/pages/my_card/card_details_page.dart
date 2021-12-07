@@ -346,6 +346,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理弹窗
   void handleInvitePopup() {
+    final role = _allCardData.value.role;
     showModalBottomSheet<Widget>(
       context: context,
       enableDrag: false,
@@ -363,42 +364,50 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
             children: [
               Row(
                 children: [
+                  if (role == 2 || role == 3)
+                    invitePopupItem(
+                      text: "事业合伙人海报",
+                      url: "assets/images/share/sharePoster@3x.png",
+                      onTap: () {
+                        Get.back<dynamic>();
+                        Get.toNamed<dynamic>(
+                          CardPageKeys.invitePartners,
+                          arguments: {
+                            "item": InvitePartnersRequest(
+                              role: 1,
+                              merchantCode: _allCardData.value.merchantCode,
+                              isShowRolesStatus: 2,
+                            ),
+                          },
+                        );
+                      },
+                    ),
                   invitePopupItem(
                     text: "共享合伙人海报",
-                    onTap: () {
-                      Get.back<dynamic>();
-                      Get.toNamed<dynamic>(
-                        CardPageKeys.invitePartners,
-                        arguments: {
-                          "role": _allCardData.value.role,
-                          "merchantCode": _allCardData.value.merchantCode,
-                          "isShowRolesStatus": 2,
-                        },
-                      );
-                    },
-                  ),
-                  invitePopupItem(
-                    text: "共享合伙人海报",
+                    url: "assets/images/share/sharePoster@3x.png",
                     onTap: () {
                       Get.back<dynamic>();
                       Get.toNamed<dynamic>(
                         CardPageKeys.invitePartners,
                         arguments: {
                           "item": InvitePartnersRequest(
-                            role: _allCardData.value.role,
+                            role: 0,
                             merchantCode: _allCardData.value.merchantCode,
-                            isShowRolesStatus: 2,
+                            isShowRolesStatus: 1,
                           ),
                         },
                       );
                     },
                   ),
-                  invitePopupItem(
-                    text: "邀请共享合伙人邀请共享合伙人邀请共享合伙人",
-                    onTap: () {},
-                  ),
+                  if (role == 2 || role == 3)
+                    invitePopupItem(
+                      text: "邀请事业合伙人",
+                      url: "assets/images/share/IMBusinessManager.png",
+                      onTap: () {},
+                    ),
                   invitePopupItem(
                     text: "邀请共享合伙人",
+                    url: "assets/images/share/IMsalesman.png",
                     onTap: () {},
                   ),
                 ],

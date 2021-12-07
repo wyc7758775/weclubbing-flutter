@@ -18,7 +18,7 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 跳转设置详情界面路由参数
+/// 跳转预播详情界面路由参数
 class LivePushPrepareDetailsProps {
   /// 构造
   LivePushPrepareDetailsProps({
@@ -26,7 +26,7 @@ class LivePushPrepareDetailsProps {
     this.prepareItem,
   });
 
-  /// 会话id
+  /// 预播详情
   final LivePushPreparesList? prepareItem;
 
   /// 页面类型
@@ -62,12 +62,17 @@ class _LivePushPrepareDetailsPageState
 
   late String pageType = '';
 
+  /// 预播标题控制器
+  final _livePushPrepareTextCtrl = TextEditingController();
+
   @override
   void initState() {
+    super.initState();
     final _props = Get.arguments as LivePushPrepareDetailsProps;
     pageType = _props.pageType;
     if (pageType == 'editor' && _props.prepareItem != null) {
       livePushPrepareTitle = _props.prepareItem!.title.toString();
+      _livePushPrepareTextCtrl.text = livePushPrepareTitle;
       livePushPrepareImage = _props.prepareItem!.bgUrl.toString();
       if (_props.prepareItem!.beginTime != null) {
         livePushPrepareTime = Duration(seconds: _props.prepareItem!.beginTime!);
@@ -176,7 +181,7 @@ class _LivePushPrepareDetailsPageState
           scrollPadding: EdgeInsets.zero,
           keyboardType: TextInputType.number,
           style: CustomTheme.title3.copyWith(color: Colors.black),
-          controller: TextEditingController()..text = livePushPrepareTitle,
+          controller: _livePushPrepareTextCtrl,
           decoration: InputDecoration(
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 0),

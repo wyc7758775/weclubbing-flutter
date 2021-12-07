@@ -43,6 +43,7 @@ class LivePushController extends GetxController
   /// 初始化
   LivePushController();
 
+  /// 聊天控制器
   final chatController = Get.find<LiveChatController>();
 
   /// 初始化
@@ -69,6 +70,8 @@ class LivePushController extends GetxController
     unsubscribeRouter();
     _deviceOrientationListener.cancel();
     stopPreview();
+    stopPush();
+    stopGetLoadLivePeopleCountTask();
     super.onClose();
     // 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
@@ -151,10 +154,12 @@ class LivePushController extends GetxController
     TxLiteAvSdk.registerApp(licenceURL, licenceKey);
     pushListener.addListener(_listener);
 
-    getLoadLivePeopleCount();
-
     // 初始化IM聊天控制器
     chatController.init(_liveStartController.chatroomData.id!);
+
+    // 计时器，获取直播间人数
+    getLoadLivePeopleCount();
+    startGetLoadLivePeopleCountTask();
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -219,10 +224,10 @@ class LivePushController extends GetxController
   final ruddyLevel = 6.obs;
 
   /// 群人数任务定时器
-  Timer? _timer;
+  Timer? _getLoadLivePeopleCountTimer;
 
   /// 请求间隔时间，5s一次
-  final _requestInterval = const Duration(seconds: 5);
+  final _requestInterval = const Duration(seconds: 30);
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -245,6 +250,17 @@ class LivePushController extends GetxController
 
   /// 设置清晰度
   set quality(int value) => _quality(value);
+
+  /// 直播间人数
+  final _livePeopleCount = 0.obs;
+
+  ///
+  int get livePeopleCountValue => _livePeopleCount.value;
+
+  ///
+  set livePeopleCountValue(int value) {
+    _livePeopleCount(value);
+  }
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -367,18 +383,26 @@ class LivePushController extends GetxController
     pushController.switchCamera();
   }
 
-  /// 开启心跳任务
-  Future<void> startRequestTask() async {
-    stopRequestTask();
-    _timer = Timer.periodic(_requestInterval, (_) {
-      print('嘻嘻嘻哈哈哈');
+  /// 是否开启获取观看人数任务
+  bool _startGetLoadLivePeopleCountTaskLock = false;
+
+  /// 开启获取观看人数任务
+  Future<void> startGetLoadLivePeopleCountTask() async {
+    stopGetLoadLivePeopleCountTask();
+    _getLoadLivePeopleCountTimer = Timer.periodic(_requestInterval, (_) {
+      if (!_startGetLoadLivePeopleCountTaskLock) {
+        getLoadLivePeopleCount().then((_) {
+          _startGetLoadLivePeopleCountTaskLock = true;
+        });
+      }
     });
   }
 
-  /// 停止心跳任务
-  Future<void> stopRequestTask() async {
-    _timer?.cancel();
-    _timer = null;
+  /// 停止获取观看人数任务
+  Future<void> stopGetLoadLivePeopleCountTask() async {
+    _getLoadLivePeopleCountTimer?.cancel();
+    _getLoadLivePeopleCountTimer = null;
+    _startGetLoadLivePeopleCountTaskLock = false;
   }
 
   /// 请求预播列表
@@ -504,10 +528,11 @@ class LivePushController extends GetxController
         whiteningLevel: _whiteningLevel,
         ruddyLevel: _ruddyLevel,
       );
-    } on Exception catch (e) {
+    } catch (error, stackTrace) {
       Logger().debug(
-        'getEventTypes',
-        error: e,
+        'changeBeauty',
+        error: error,
+        stackTrace: stackTrace,
       );
     }
   }
@@ -716,8 +741,12 @@ class LivePushController extends GetxController
         return true;
       }
       return false;
-    } on Exception catch (e) {
-      Logger().debug('getAddandEditorPrepare', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadAddandEditorPrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -739,29 +768,103 @@ class LivePushController extends GetxController
         return true;
       }
       return false;
-    } on Exception catch (e) {
-      Logger().debug('getDeletePrepare', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadDeletePrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
   /// 获取直播间人数
-  void getLoadLivePeopleCount() async {
+  Future<void> getLoadLivePeopleCount() async {
     try {
-      if (_liveStartController.chatroomData != null &&
-          _liveStartController.chatroomData.id != null) {
+      if (_liveStartController.chatroomData.id != null) {
         final _result = await getLivePeopleCount(
             _liveStartController.chatroomData.id.toString());
-        print('8888888888888');
         if (_result != null && _result.result && _result.data != null) {
-          /// 获取成功
-          print('成功成功成功成功成功成功成功成功');
-          print(_result.data);
-        } else {
-          // DSToast.show(text: _result?.message ?? "保存失败失败!");
+          _livePeopleCount(_result.data as int);
         }
       }
-    } on Exception catch (e) {
-      Logger().debug('getLivePeopleCount', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadLivePeopleCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 修改录播头像昵称
+  void requestLiveRecordingFile(
+      String fileId, String fileName, String fileBg) async {
+    try {
+      final _result = await postLiveRecordingFile(
+        fileId,
+        fileName,
+        fileBg,
+      );
+      DSToast.show(text: _result?.message ?? "保存失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除录播
+  void deleteRecordingFile(String fileId) async {
+    try {
+      final _result = await postLiveRecordingDelete(
+        fileId,
+      );
+      DSToast.show(text: _result?.message ?? "删除失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postLiveRecordingDelete',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 设置视频为播放源
+  void setPlayRecording(
+      String chatroomId, String fileId, String recordingUrl) async {
+    try {
+      // 先停止，再播放
+      final stopPlay = await stopPlayRecording(chatroomId);
+      if (stopPlay != null) {
+        // 停止成功，开始播放录播
+        final _result =
+            await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
+        DSToast.show(text: _result?.message ?? "");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 停止播放源
+  Future<bool?> stopPlayRecording(String chatroomId) async {
+    try {
+      final _result = await postLiveRecordingStopPlay(chatroomId);
+      if (_result != null && _result.result) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 }

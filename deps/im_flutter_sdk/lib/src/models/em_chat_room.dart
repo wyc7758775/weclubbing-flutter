@@ -86,6 +86,10 @@ class EMChatRoom {
 
   /// 序列化为 [EMChatRoom]
   factory EMChatRoom.fromJson(Map<String, dynamic>? map) {
+    final _adminList =  map?['adminList'] as List<dynamic>?;
+    final _memberList =  map?['memberList'] as List<dynamic>?;
+    final _blockList =  map?['blockList'] as List<dynamic>?;
+    final _muteList =  map?['muteList'] as List<dynamic>?;
     return EMChatRoom(
       roomId: map?['roomId'] as String?,
       name: map?['name'] as String?,
@@ -94,10 +98,10 @@ class EMChatRoom {
       owner: map?['owner'] as String?,
       memberCount: (map?['memberCount'] ?? 0) as int,
       maxUsers: (map?['maxUsers'] ?? 0) as int,
-      adminList: map?['adminList'] as List<String>?,
-      memberList: map?['memberList'] as List<String>?,
-      blockList: map?['blockList'] as List<String>?,
-      muteList: map?['muteList'] as List<String>?,
+      adminList: _adminList != null ? _adminList.cast<String>() : null,
+      memberList: _memberList != null ? _memberList.cast<String>() : null,
+      blockList: _blockList != null ? _blockList.cast<String>() : null,
+      muteList: _muteList != null ? _muteList.cast<String>() : null,
       announcement: map?['announcement'] as String?,
       permissionType: EMChatRoom.permissionTypeFromInt(
           (map?['permissionType'] ?? -1) as int),
