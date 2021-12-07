@@ -133,7 +133,7 @@ class LivePushChatWidget extends GetView<LiveChatController> {
     }
     // 商品消息
     if (_body.event == LiveChatCustomMessageEvent.product && _params != null) {
-      final _product = LiveChatSendProductEntity().fromJson(_params!);
+      final _product = LiveChatSendProductEntity().fromJson(_params);
       return Container(
         child: Text(
           _product.title ?? '',
