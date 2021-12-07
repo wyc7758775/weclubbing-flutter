@@ -83,7 +83,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
   }
 
   Widget _itemBuilder(LivePushVideoManageList item, int index) {
-    if (item.isPlay == 1) {
+    if (item.isPlay == 1 && selectIndex == -1) {
       selectIndex = item.isPlay!;
     }
     return Padding(
