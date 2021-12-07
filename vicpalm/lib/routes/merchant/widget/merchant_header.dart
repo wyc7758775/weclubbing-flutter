@@ -296,7 +296,7 @@ class MerchantHeader extends StatelessWidget {
           child: Stack(
             children: [
               DSSwipe(
-                autoPlay: true,
+                autoPlay: false,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 270,
