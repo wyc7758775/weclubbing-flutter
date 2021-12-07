@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_envelope_entity.dart';
 import 'package:extended_text_field/extended_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -137,6 +138,17 @@ class LivePushChatWidget extends GetView<LiveChatController> {
       return Container(
         child: Text(
           _product.title ?? '',
+          style: context.t13.color_white(context),
+        ),
+      );
+    }
+    // 红包消息
+    if (_body.event == LiveChatCustomMessageEvent.redEnvelope &&
+        _params != null) {
+      final _redEnvelope = LiveChatSendRedEnvelopeEntity().fromJson(_params);
+      return Container(
+        child: Text(
+          '🧧${_redEnvelope.fromUserName}赠送了${_redEnvelope.giftPrice}红包',
           style: context.t13.color_white(context),
         ),
       );

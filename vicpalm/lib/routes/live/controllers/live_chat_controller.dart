@@ -2,6 +2,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_envelope_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -10,6 +12,9 @@ import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 class LiveChatCustomMessageEvent {
   /// 商品消息
   static const product = 'product';
+
+  /// 红包消息
+  static const redEnvelope = 'red_envelope';
 }
 
 /// 控制器
@@ -20,6 +25,9 @@ class LiveChatController extends GetxController
 
   /// IM控制器
   final _imController = Get.find<IMController>();
+
+  /// socket控制器
+  final _socketController = Get.find<WBSocketController>();
 
   /// 列表滚动控制器
   final scrollController = ScrollController();
@@ -44,6 +52,10 @@ class LiveChatController extends GetxController
   /// 聊天记录
   List<EMMessage> get messages => _messages;
   final _messages = <EMMessage>[].obs;
+
+  /// 红包记录
+  List<LiveChatSendRedEnvelopeEntity> get redEnvelopes => _redEnvelopes;
+  final _redEnvelopes = <LiveChatSendRedEnvelopeEntity>[].obs;
 
   /// 初始化
   Future<void> init(String roomId) async {
@@ -85,6 +97,41 @@ class LiveChatController extends GetxController
       if (focusNode.hasFocus && isScrollEnd) {
         scrollToEnd();
       }
+    });
+    _socketController.onGroup((old, next, json) {
+      if (conversation.id != null &&
+          next.textData != null &&
+          next.textData!['typeCode'] != null &&
+          next.textData!['typeCode'] == 'gift' &&
+          next.sid != null) {
+        final _id = next.sid.toString();
+        // 去重
+        if (redEnvelopes.indexWhere((e) => e.id == _id) == -1) {
+          final _redEnvelope = LiveChatSendRedEnvelopeEntity()
+              .fromJson(next.textData!)
+            ..id = next.sid.toString();
+          final _message = EMMessage.createCustomSendMessage(
+            username: conversation.id!,
+            event: LiveChatCustomMessageEvent.redEnvelope,
+            params: next.textData,
+            chatType: EMMessageChatType.ChatRoom,
+          );
+          // 添加到消息记录
+          _message
+            ..serverTime = _message.localTime
+            ..conversationId = conversation.id
+            ..direction = EMMessageDirection.RECEIVE
+            ..from = _redEnvelope.fromUserId
+            ..hasRead = true
+            ..hasReadAck = true
+            ..status = EMMessageStatus.SUCCESS;
+          _setMessages([_message]);
+          // 添加到红包记录
+          _redEnvelopes.add(_redEnvelope);
+        }
+        return true;
+      }
+      return false;
     });
   }
 

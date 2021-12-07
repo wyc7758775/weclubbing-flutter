@@ -213,6 +213,8 @@ import 'package:com_weclubbing_vicpalm/routes/esign/models/esign_person_sign_inf
 import 'package:com_weclubbing_vicpalm/generated/json/esign_person_sign_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_batch_request_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_envelope_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_chat_send_red_envelope_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -1055,6 +1057,8 @@ class JsonConvert<T> {
 				return esignPersonSignInfoEntityFromJson(data as EsignPersonSignInfoEntity, json) as T;
 			case OrderBatchRequest:
 				return orderBatchRequestFromJson(data as OrderBatchRequest, json) as T;
+			case LiveChatSendRedEnvelopeEntity:
+				return liveChatSendRedEnvelopeEntityFromJson(data as LiveChatSendRedEnvelopeEntity, json) as T;
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityFromJson(data as DelCardSignatureResponseEntity, json) as T;
 			case CompanyInfo:
@@ -2356,6 +2360,8 @@ class JsonConvert<T> {
 				return esignPersonSignInfoEntityToJson(data as EsignPersonSignInfoEntity);
 			case OrderBatchRequest:
 				return orderBatchRequestToJson(data as OrderBatchRequest);
+			case LiveChatSendRedEnvelopeEntity:
+				return liveChatSendRedEnvelopeEntityToJson(data as LiveChatSendRedEnvelopeEntity);
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityToJson(data as DelCardSignatureResponseEntity);
 			case CompanyInfo:
@@ -3944,6 +3950,9 @@ class JsonConvert<T> {
 		}
 		if(type == (OrderBatchRequest).toString()){
 			return OrderBatchRequest().fromJson(json);
+		}
+		if(type == (LiveChatSendRedEnvelopeEntity).toString()){
+			return LiveChatSendRedEnvelopeEntity().fromJson(json);
 		}
 		if(type == (DelCardSignatureResponseEntity).toString()){
 			return DelCardSignatureResponseEntity().fromJson(json);
@@ -5894,6 +5903,9 @@ class JsonConvert<T> {
 		}
 		if(<OrderBatchRequest>[] is M){
 			return data.map<OrderBatchRequest>((e) => OrderBatchRequest().fromJson(e)).toList() as M;
+		}
+		if(<LiveChatSendRedEnvelopeEntity>[] is M){
+			return data.map<LiveChatSendRedEnvelopeEntity>((e) => LiveChatSendRedEnvelopeEntity().fromJson(e)).toList() as M;
 		}
 		if(<DelCardSignatureResponseEntity>[] is M){
 			return data.map<DelCardSignatureResponseEntity>((e) => DelCardSignatureResponseEntity().fromJson(e)).toList() as M;
