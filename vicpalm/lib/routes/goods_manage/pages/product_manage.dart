@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_ke
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/product_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/pages/goods_manage_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/list_search_bar.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/list_status_tag_bar.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/list_type_bar.dart';

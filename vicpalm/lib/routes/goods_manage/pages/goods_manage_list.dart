@@ -180,24 +180,22 @@ class _GoodsManageListState extends State<GoodsManageList>
                         children: [
                           DSGridItem(
                             text: "实体商品",
-                            icon: DSIcons.photoO,
+                            iconWidget: DSImage.asset(
+                                "assets/images/goods_manage/product_e.png",
+                                width: Get.context!.wbSize.s24,
+                                height: Get.context!.wbSize.s24),
                             onPress: () {
-                              cancel();
-                              _goodsManageController.navRouters('新增实体商品');
-                            },
-                            onLongPress: () {
                               cancel();
                               _goodsManageController.navRouters('新增实体商品');
                             },
                           ),
                           DSGridItem(
                             text: "虚拟商品",
-                            icon: DSIcons.photoO,
+                            iconWidget: DSImage.asset(
+                                "assets/images/goods_manage/product_v.png",
+                                width: Get.context!.wbSize.s24,
+                                height: Get.context!.wbSize.s24),
                             onPress: () {
-                              cancel();
-                              _goodsManageController.navRouters('新增虚拟商品');
-                            },
-                            onLongPress: () {
                               cancel();
                               _goodsManageController.navRouters('新增虚拟商品');
                             },
