@@ -1,10 +1,16 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -101,7 +107,13 @@ class LiveProductsView extends StatelessWidget {
                     : Container(),
                 if (changeStatus.value)
                   //  选择企业
-                  SingleChildScrollView(child: chooseCompany(context)),
+                  Expanded(
+                      child: SingleChildScrollView(
+                          padding: EdgeInsets.only(
+                              bottom: MediaQueryData.fromWindow(window)
+                                  .padding
+                                  .bottom),
+                          child: chooseCompany(context))),
                 // 是否显示分类
                 if (!changeStatus.value &&
                     // controller.type.typeList.isNotEmpty &&
@@ -308,12 +320,43 @@ class LiveProductsView extends StatelessWidget {
             ),
             DSTouchable(
               onPress: () {
-                // print("a");
+                List<CompanyGoodsTypeList> list = [];
+
+                for (var temp
+                    in controller.type.typeList ?? <EventTypesTypeList>[]) {
+                  var companyGoodsTypeList = CompanyGoodsTypeList();
+                  companyGoodsTypeList.code = temp.code;
+                  companyGoodsTypeList.count = temp.count;
+                  companyGoodsTypeList.name = temp.name;
+                  list.add(companyGoodsTypeList);
+                }
+
+                Get.toNamed<dynamic>(
+                  CompanyPageKeys.merchantGoodsClass,
+                  arguments: list,
+                )!
+                    .then((dynamic value) {
+                  try {
+                    controller.selectType = int.parse(value.toString());
+                    DSPopup.show(
+                      child: Container(
+                        decoration: BoxDecoration(
+                            color: DSColors.white,
+                            borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(12),
+                                topRight: Radius.circular(12))),
+                        height: MediaQuery.of(Get.context!).size.height * 0.6,
+                        child: LiveProductsView(),
+                      ),
+                    );
+                  } on Exception catch (e) {
+                    Logger().debug(e);
+                  }
+                });
               },
-              child: Icon(
-                Icons.view_quilt_outlined,
-                color: DSColors.black,
-                size: 20,
+              child: DSImage.asset(
+                "assets/images/merchant/icon_merchant_class_more.png",
+                width: 20,
               ),
             ),
           ],
