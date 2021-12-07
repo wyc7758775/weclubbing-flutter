@@ -19,4 +19,13 @@ class CardCommon {
   /// 长形
   static const String longImage =
       "https://c-ssl.duitang.com/uploads/item/201410/11/20141011092234_YAmMZ.jpeg";
+
+  /// 微信
+  static const String wxIcon = "assets/images/share/wfriend@3x.png";
+
+  /// 朋友圈
+  static const String pyqIcon = "assets/images/share/pengyouquan@3x.png";
+
+  /// 海报
+  static const String hpIcon = "assets/images/share/share_link@3x.png";
 }
