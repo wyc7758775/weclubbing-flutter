@@ -42,6 +42,7 @@ class LiveChatController extends GetxController
   Future<void> init(String roomId) async {
     EMConversation? _conv;
     try {
+      await EMClient().chatRoomManager.joinChatRoom(roomId);
       _conv = await EMClient().chatManager.getConversation(
             roomId,
             type: EMConversationType.ChatRoom,
@@ -73,7 +74,6 @@ class LiveChatController extends GetxController
       }
     });
     focusNode.addListener(() {
-      print(isScrollEnd);
       // 若滚动视图处于最底部并且键盘弹起，则滚动到底部
       if (focusNode.hasFocus && isScrollEnd) {
         scrollToEnd();
@@ -88,6 +88,8 @@ class LiveChatController extends GetxController
     scrollController.dispose();
     textController.dispose();
     focusNode.dispose();
+    EMClient().chatManager.removeListener(this);
+    EMClient().chatRoomManager.removeChatRoomListener(this);
   }
 
   /// 发送文本消息
