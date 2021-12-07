@@ -805,4 +805,57 @@ class LivePushController extends GetxController
       );
     }
   }
+
+  /// 删除录播
+  void deleteRecordingFile(String fileId) async {
+    try {
+      final _result = await postLiveRecordingDelete(
+        fileId,
+      );
+      DSToast.show(text: _result?.message ?? "删除失败!");
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postLiveRecordingDelete',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 设置视频为播放源
+  void setPlayRecording(
+      String chatroomId, String fileId, String recordingUrl) async {
+    try {
+      // 先停止，再播放
+      final stopPlay = await stopPlayRecording(chatroomId);
+      if (stopPlay != null) {
+        // 停止成功，开始播放录播
+        final _result =
+            await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
+        DSToast.show(text: _result?.message ?? "");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 停止播放源
+  Future<bool?> stopPlayRecording(String chatroomId) async {
+    try {
+      final _result = await postLiveRecordingStopPlay(chatroomId);
+      if (_result != null && _result.result) {
+        return true;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }

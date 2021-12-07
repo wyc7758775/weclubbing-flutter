@@ -376,4 +376,59 @@ mixin LivePushService {
       );
     }
   }
+
+  /// 删除录播
+  /// 参数：
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingDelete(
+      String fileId) async {
+    var map = <String, dynamic>{
+      'fileId': fileId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingDelete, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingDelete', error: e);
+    }
+  }
+
+  /// 设置视频为播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///  *  [recordingUrl] 类型: [String], 必填 播放链接
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingSetPlay(
+      String chatroomId, String fileId, String recordingUrl) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+      'fileId': fileId,
+      'recordingUrl': recordingUrl
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingSetPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingSetPlay', error: e);
+    }
+  }
+
+  /// 停止播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingStopPlay(
+      String chatroomId) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingStopPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingStopPlay', error: e);
+    }
+  }
 }
