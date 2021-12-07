@@ -43,6 +43,7 @@ class LivePushController extends GetxController
   /// 初始化
   LivePushController();
 
+  /// 聊天控制器
   final chatController = Get.find<LiveChatController>();
 
   /// 初始化

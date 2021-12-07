@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
 import 'package:extended_text_field/extended_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
@@ -126,15 +127,21 @@ class LivePushChatWidget extends GetView<LiveChatController> {
   Widget _messageCustomItemBuilder(
       BuildContext context, EMMessage item, int index) {
     final _body = item.body as EMCustomMessageBody;
+    final _params = _body.params;
     if (_body.event == null || _body.event!.isEmpty) {
       return const SizedBox.shrink();
     }
-    return Container(
-      child: Text(
-        '自定义消息',
-        style: context.t13.color_white(context),
-      ),
-    );
+    // 商品消息
+    if (_body.event == LiveChatCustomMessageEvent.product && _params != null) {
+      final _product = LiveChatSendProductEntity().fromJson(_params!);
+      return Container(
+        child: Text(
+          _product.title ?? '',
+          style: context.t13.color_white(context),
+        ),
+      );
+    }
+    return const SizedBox.shrink();
   }
 
   Widget _getTextField(BuildContext context) {
