@@ -274,7 +274,9 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
     if (videoItem.fileId != null && videoItem.videoUrl != null) {
       _livePushController.setPlayRecording(_LiveStartController.chatroomId,
           videoItem.fileId.toString(), videoItem.videoUrl.toString());
-      selectIndex = index;
+      setState(() {
+        selectIndex = index;
+      });
     }
   }
 
