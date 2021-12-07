@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_control
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_chat_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -608,31 +609,41 @@ class _LivePlayPageState extends State<LivePlayPage>
                 child: DSImage.asset("assets/images/im/icon_goods.png",
                     width: 38, height: 38),
               ),
-              Container(
-                width: 129,
-                height: 30,
-                padding: const EdgeInsets.fromLTRB(8, 5, 0, 5),
-                decoration: BoxDecoration(
-                  color: DSColors.black.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  "聊点啥吧..",
-                  style: context.t14.color_white(context),
+              DSTouchable(
+                onPress: () {
+                  LivePushChatWidget.show();
+                },
+                child: Container(
+                  width: 129,
+                  height: 30,
+                  padding: const EdgeInsets.fromLTRB(8, 5, 0, 5),
+                  decoration: BoxDecoration(
+                    color: DSColors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    "聊点啥吧..",
+                    style: context.t14.color_white(context),
+                  ),
                 ),
               ),
               Expanded(child: Container()),
-              Container(
-                width: 32,
-                height: 32,
-                padding: const EdgeInsets.all(4),
-                margin: const EdgeInsets.only(right: 8),
-                decoration: BoxDecoration(
-                  color: DSColors.black.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(15),
+              DSTouchable(
+                onPress: () {
+                  LivePushChatWidget.show();
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.only(right: 8),
+                  decoration: BoxDecoration(
+                    color: DSColors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: DSImage.asset("assets/images/im/icon_chat_room.png"),
                 ),
-                child: DSImage.asset("assets/images/im/icon_chat_room.png"),
               ),
               DSTouchable(
                 onPress: () {
