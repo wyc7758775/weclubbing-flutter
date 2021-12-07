@@ -35,4 +35,7 @@ class GoodsManageCopywriting {
 
   ///
   static const String goodsDesPlaceholdText = '例如：商品的详情说明（选填）';
+
+  /// 视频图片说明
+  static const String goodsMediaText = '视频时长需要大于5秒小于1分钟，图片最多6张';
 }

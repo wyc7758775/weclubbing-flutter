@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_tag_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
@@ -222,6 +223,26 @@ mixin GoodsManageService {
     return null;
   }
 
+  /// 获取商品分类
+  Future<CategoryListEntity?> getEventTypeListParamsReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().getResult<CategoryListEntity>(
+        path: GoodsManageApiKeys.getEventTypes,
+        query: params,
+      );
+      if (_result.data != null) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getEventTypeListReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
   /// 获取代理行业分类
   /// * 参数
   ///
@@ -280,6 +301,26 @@ mixin GoodsManageService {
       if (showHidden != null) params["showHidden"] = showHidden;
 
       final _result = await ApiClient().getResult<ProductTypeEntity>(
+        path: GoodsManageApiKeys.getProductTypes,
+        query: params,
+      );
+      if (_result.data != null) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'ProductTypeEntity',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取货源分类
+  Future<CategoryListEntity?> getProductTypeListParamsReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().getResult<CategoryListEntity>(
         path: GoodsManageApiKeys.getProductTypes,
         query: params,
       );
