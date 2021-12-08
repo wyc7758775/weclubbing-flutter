@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -9,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_ent
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 import 'package:dio_http_cache/dio_http_cache.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 直播数据层服务
 mixin LivePushService {
@@ -39,7 +41,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'getRecordingPrecast,',
+        'getRecordingPrecast',
         error: error,
         stackTrace: stackTrace,
       );
@@ -81,7 +83,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'getInrewardPage,',
+        'getInrewardPage',
         error: error,
         stackTrace: stackTrace,
       );
@@ -120,12 +122,12 @@ mixin LivePushService {
         ),
       );
     } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
+      Logger().debug('getLivePushFileList', error: e);
     }
     return const ApiClientResult<List<LivePushGetFileListItem>>();
   }
 
-  /// 获取直播间录播视频
+  /// 获取直播间录播视频列表
   ///
   /// 参数：
   /// * [chatroomId] 类型: [String], 必填 房间id
@@ -151,7 +153,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'getRecordingPrecast,',
+        'getRecordingHistory',
         error: error,
         stackTrace: stackTrace,
       );
@@ -184,7 +186,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'getRecordingPrecast,',
+        'getLiveUserSettlements,',
         error: error,
         stackTrace: stackTrace,
       );
@@ -222,7 +224,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'startRecordingTaskService',
+        'startRecordingTask',
         error: error,
         stackTrace: stackTrace,
       );
@@ -250,7 +252,7 @@ mixin LivePushService {
     } catch (error, stackTrace) {
       error.printError();
       Logger().debug(
-        'stopRecordingTaskService',
+        'stopRecordingTask',
         error: error,
         stackTrace: stackTrace,
       );
@@ -265,7 +267,7 @@ mixin LivePushService {
   ///  *  [chatroomId] 类型: [String], 新增必填，编辑不填 房间ID
   ///  *  [id] 类型: [String], 新增不填，编辑必填 文件ID
   ///
-  Future<Map<String, dynamic>?> getAddandEditorPrepare(
+  Future<bool> getAddandEditorPrepare(
       {required String title,
       required String bgUrl,
       required int beginTime,
@@ -279,14 +281,155 @@ mixin LivePushService {
       'id': id,
     };
     try {
-      final _result = await ApiClient().getResult<Map<String, dynamic>>(
-          path: LiveApiKeys.postAddPrecastInsert, query: map);
-
+      String apiKeys = chatroomId != null
+          ? LiveApiKeys.postAddPrecastInsert
+          : LiveApiKeys.postEditorPrecastUpdate;
+      final _result = await ApiClient()
+          .postResult<Map<String, dynamic>>(path: apiKeys, query: map);
+      if (_result.message != null) {
+        DSToast.show(text: _result.message);
+      }
       if (_result.isDataValid) {
-        return _result.data;
+        return true;
       }
     } on Exception catch (e) {
-      Logger().debug('getEventTypeList', error: e);
+      Logger().debug('getAddandEditorPrepare', error: e);
+    }
+    return false;
+  }
+
+  /// 删除预播
+  /// 参数：
+  ///  *  [id] 类型: [String], 必填 文件ID
+  ///
+  Future<bool> getDeletePrepare({required String id}) async {
+    var map = <String, dynamic>{
+      'id': id,
+    };
+    try {
+      final _result = await ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postDeletePrecastUpdate, query: map);
+      if (_result.message != null) {
+        DSToast.show(text: _result.message);
+      }
+      if (_result.isDataValid) {
+        return true;
+      }
+    } on Exception catch (e) {
+      Logger().debug('postDeletePrecastUpdate', error: e);
+    }
+    return false;
+  }
+
+  /// 获取直播间人数
+  ///
+  /// 参数：
+  /// * [chatroomId] 类型: [String], 聊天室ID
+  ///
+  Future<ApiClientResult<dynamic>?> getLivePeopleCount(
+    String chatroomId,
+  ) async {
+    try {
+      return ApiClient().getResult<dynamic>(
+        path: LiveApiKeys.getLivePeopleCount,
+        query: <String, dynamic>{
+          'chatroomId': chatroomId,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getLivePeopleCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 修改录播图片与标题
+  ///
+  /// 参数：
+  /// * [ fileId] 类型: [String], 录播标题
+  /// * [ fileName] 类型: [String], 录播图片
+  /// * [fileBg] 类型: [String], 录播ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingFile(
+    String fileId,
+    String fileName,
+    String fileBg,
+  ) async {
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+        path: LiveApiKeys.getLiveRecordingFile,
+        query: <String, dynamic>{
+          'fileId': fileId,
+          'fileName': fileName,
+          'fileBg': fileBg,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'postLiveRecordingFile',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除录播
+  /// 参数：
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingDelete(
+      String fileId) async {
+    var map = <String, dynamic>{
+      'fileId': fileId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingDelete, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingDelete', error: e);
+    }
+  }
+
+  /// 设置视频为播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///  *  [fileId] 类型: [String], 必填 文件ID
+  ///  *  [recordingUrl] 类型: [String], 必填 播放链接
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingSetPlay(
+      String chatroomId, String fileId, String recordingUrl) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+      'fileId': fileId,
+      'recordingUrl': recordingUrl
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingSetPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingSetPlay', error: e);
+    }
+  }
+
+  /// 停止播放源
+  /// 参数：
+  ///  *  [chatroomId] 类型: [String], 必填 直播间ID
+  ///
+  Future<ApiClientResult<Map<String, dynamic>>?> postLiveRecordingStopPlay(
+      String chatroomId) async {
+    var map = <String, dynamic>{
+      'chatroomId': chatroomId,
+    };
+    try {
+      return ApiClient().postResult<Map<String, dynamic>>(
+          path: LiveApiKeys.postLiveRecordingStopPlay, query: map);
+    } on Exception catch (e) {
+      Logger().debug('postLiveRecordingStopPlay', error: e);
     }
   }
 }

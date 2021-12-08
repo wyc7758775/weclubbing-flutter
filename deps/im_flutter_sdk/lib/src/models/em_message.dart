@@ -491,7 +491,7 @@ class EMMessage {
   EMMessage.createCustomSendMessage({
     required String username,
     required String event,
-    Map<String, String>? params,
+    Map<String, dynamic>? params,
     EMMessageChatType chatType = EMMessageChatType.Chat,
   }) : this.createSendMessage(
           chatType: chatType,
@@ -1059,7 +1059,7 @@ class EMCustomMessageBody extends EMMessageBody {
       : super.fromJson(EMMessageBodyType.CUSTOM) {
     if (map != null) {
       event = map['event'] as String?;
-      params = (map['params'] as Map<String, String>?)?.cast<String, String>();
+      params = (map['params'] as Map<String, dynamic>?)?.cast<String, dynamic>();
     }
   }
 
@@ -1076,5 +1076,5 @@ class EMCustomMessageBody extends EMMessageBody {
   String? event;
 
   /// 附加参数
-  Map<String, String>? params;
+  Map<String, dynamic>? params;
 }

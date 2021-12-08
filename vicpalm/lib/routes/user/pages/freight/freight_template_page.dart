@@ -26,6 +26,10 @@ class FreightTemplatePage extends GetView<FreightController> {
   /// 物流数据
   final dataList = <FerightEbtityList>[].obs;
 
+  ///  模式  选择模式传1  点击后返回实体
+  final model =
+      Get.parameters["model"] == null ? 0 : int.parse(Get.parameters["model"]!);
+
   /// 构造
   FreightTemplatePage({Key? key}) : super(key: key);
 
@@ -99,10 +103,12 @@ class FreightTemplatePage extends GetView<FreightController> {
 
                     return GestureDetector(
                       onTap: () {
-                        Get.toNamed<dynamic>(
-                          UserPageKeys.freightInfo,
-                          arguments: {"item": item},
-                        );
+                        model == 1
+                            ? Get.back<dynamic>(result: item)
+                            : Get.toNamed<dynamic>(
+                                UserPageKeys.freightInfo,
+                                arguments: {"item": item},
+                              );
                       },
                       child: Container(
                         margin: const EdgeInsets.only(top: 10),
@@ -120,7 +126,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                   padding:
                                       const EdgeInsets.fromLTRB(12, 0, 0, 0),
                                   child: Text(
-                                    "${item.name}${item.code}",
+                                    "${item.name}",
                                     style: const TextStyle(
                                       color: Colors.black87,
                                       fontSize: 14,

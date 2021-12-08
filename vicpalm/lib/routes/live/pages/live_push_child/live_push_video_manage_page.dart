@@ -1,6 +1,10 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 
@@ -11,13 +15,16 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+import 'live_push_editor_video.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
 /// 直播-主播端-录制管理
 @GetXRouteGetPage(
-    name: LivePageKeys.LiveVideoManagePage, binding: LivePushBinding)
+    name: LivePageKeys.LivePushVideoManagePage, binding: LivePushBinding)
 class LivePushVideoManagePage extends StatefulWidget {
   ///
   const LivePushVideoManagePage({Key? key}) : super(key: key);
@@ -31,6 +38,24 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
     with WidgetsBindingObserver {
   /// 控制器
   final _livePushController = Get.find<LivePushController>();
+
+  final _LiveStartController = Get.find<LiveStartPushController>();
+
+  int selectIndex = -1;
+
+  /// 编辑/删除
+  final editOrDeleteList = <DSActionSheetItem>[
+    DSActionSheetItem(name: '查看', color: DSColors.black),
+    DSActionSheetItem(name: '编辑', color: DSColors.black),
+    DSActionSheetItem(name: '删除', color: DSColors.black),
+  ];
+
+  final editOrDeleteStopList = <DSActionSheetItem>[
+    DSActionSheetItem(name: '停止播放源', color: DSColors.black),
+    DSActionSheetItem(name: '查看', color: DSColors.black),
+    DSActionSheetItem(name: '编辑', color: DSColors.black),
+    DSActionSheetItem(name: '删除', color: DSColors.black),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -58,57 +83,48 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
   }
 
   Widget _itemBuilder(LivePushVideoManageList item, int index) {
-    return Container(
-      // color: Colors.yellow,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 5,
-          horizontal: 12,
-        ),
-        child: Column(
-          children: <Widget>[
-            Container(
-              decoration:
-                  BoxDecoration(borderRadius: BorderRadius.circular(12)),
-              clipBehavior: Clip.hardEdge,
-              child: DSCellGroupTheme.merge(
-                data: DSCellGroupTheme.of(context).copyWith(
-                  cellGroupBackgroundColor: Colors.white.withOpacity(0.16),
-                  cellGroupBorderColor: Colors.white.withOpacity(0.04),
+    if (item.isPlay == 1 && selectIndex == -1) {
+      selectIndex = index;
+      if (selectIndex == -2) {
+        selectIndex = -1;
+      }
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: 5,
+        horizontal: 12,
+      ),
+      child: Column(
+        children: <Widget>[
+          Container(
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+            clipBehavior: Clip.hardEdge,
+            child: DSCellGroupTheme.merge(
+              data: DSCellGroupTheme.of(context).copyWith(
+                cellGroupBackgroundColor: Colors.white.withOpacity(0.16),
+                cellGroupBorderColor: Colors.white.withOpacity(0.04),
+              ),
+              child: DSCellTheme.merge(
+                data: DSCellTheme.of(context).copyWith(
+                  cellHighlightColor: Colors.white.withOpacity(0.1),
+                  cellBackgroundColor: Colors.white,
+                  cellTextColor: Colors.white,
+                  cellBorderColor: Colors.white.withOpacity(0.04),
+                  cellIconSize: 16,
+                  cellRightIconColor: Colors.white,
                 ),
-                child: DSCellTheme.merge(
-                  data: DSCellTheme.of(context).copyWith(
-                    cellHighlightColor: Colors.white.withOpacity(0.1),
-                    cellBackgroundColor: Colors.white,
-                    cellTextColor: Colors.white,
-                    cellBorderColor: Colors.white.withOpacity(0.04),
-                    cellIconSize: 16,
-                    cellRightIconColor: Colors.white,
-                  ),
-                  child: DSCellGroup(
-                    border: false,
-                    children: [
-                      DSCell(
-                        leftIconWidget: _imageLeft(item),
-                        titleWidget: _titleContent(item),
-                        onPress: () => _handlePress(item, index),
-                      ),
-                    ],
-                  ),
+                child: DSCellGroup(
+                  border: false,
+                  children: [
+                    DSCell(
+                      titleWidget: _titleContent(item, index),
+                    ),
+                  ],
                 ),
               ),
             ),
-            // Container(
-            //   decoration:
-            //       BoxDecoration(borderRadius: BorderRadius.circular(100)),
-            //   child: DSCell(
-            //     leftIconWidget: _imageLeft(item),
-            //     titleWidget: _titleContent(item),
-            //     onPress: () => _handlePress(item, index),
-            //   ),
-            // ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -132,41 +148,193 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
     );
   }
 
-  Widget _titleContent(LivePushVideoManageList item) {
-    return Padding(
-      padding: const EdgeInsets.only(left: CustomTheme.space8),
-      child: Column(
+  Widget _titleContent(LivePushVideoManageList item, int index) {
+    /// 视频时长
+    late Duration livePushVideoLength =
+        DateTime.now().millisecondsSinceEpoch.milliseconds;
+    if (item.duration != null) {
+      livePushVideoLength = Duration(seconds: item.duration!);
+    }
+
+    /// 视频创建时间
+    late Duration livePushVideoTime =
+        DateTime.now().millisecondsSinceEpoch.milliseconds;
+    if (item.endTime != null) {
+      livePushVideoTime = Duration(seconds: item.endTime!);
+    }
+    return Obx(() {
+      final aa = _livePushController.isOpenRecordedPlayValue;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              _getTitle(item),
+              _imageLeft(item),
+              const SizedBox(
+                width: 12,
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item.fileName ?? '',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: DSColors.black,
+                            ),
+                          ),
+                        ),
+                        if (selectIndex == index && aa)
+                          Image.asset(
+                              "assets/images/live/live_playback_gif.gif",
+                              width: 52,
+                              height: 16),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    Text(
+                      '时长：${livePushVideoLength.dateTime.format(format: 'HH:mm:ss')}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: DSColors.black6,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 4,
+                    ),
+                    Text(
+                      livePushVideoTime.dateTime
+                          .format(format: 'yyyy-MM-dd HH:mm'),
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: DSColors.black6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              DSTouchable(
+                onPress: () => handlePlayRecording(item, index),
+                child: Container(
+                  width: 60,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    // color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '确定播放',
+                        textAlign: TextAlign.center,
+                        style:
+                            CustomTheme.caption1.copyWith(color: Colors.blue),
+                      )
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(
+                width: 16,
+              ),
+              DSTouchable(
+                onPress: () => handleEditOrDelete(item, index),
+                child: SizedBox(
+                  width: 36,
+                  height: 20,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Image.asset("assets/images/live/live_record_point.png",
+                          width: 12, height: 12),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         ],
-      ),
-    );
+      );
+    });
   }
 
-  Widget _getTitle(LivePushVideoManageList item) {
-    return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
-        softWrap: false,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        data: item.fileName ?? '',
-      ),
-    );
+  /// 确定播放
+  void handlePlayRecording(LivePushVideoManageList videoItem, int index) {
+    if (selectIndex == index) {
+      DSToast.show(text: "当前已是开启状态");
+      return;
+    }
+    if (videoItem.fileId != null && videoItem.videoUrl != null) {
+      _livePushController.setPlayRecording(_LiveStartController.chatroomId,
+          videoItem.fileId.toString(), videoItem.videoUrl.toString());
+      selectIndex = index;
+    }
   }
 
-  void _handlePress(LivePushVideoManageList item, int index) {
-    // Get.toNamed<void>(
-    //   IMPageKeys.imChatDetail,
-    //   arguments: IMChatDetailPageProps(
-    //     id: item.groupId!,
-    //     type: EMConversationType.GroupChat,
-    //   ),
-    // );
+  /// 编辑/删除面板
+  void handleEditOrDelete(LivePushVideoManageList videoItem, int index) {
+    DSActionSheet.show(
+      actions: selectIndex == index ? editOrDeleteStopList : editOrDeleteList,
+      cancelText: '取消',
+      fullWidth: true,
+      onSelect: (item, index) {
+        if (item.name == '查看') {
+          Get.toNamed<void>(
+            BasePageKeys.simpleVideo,
+            arguments: SimpleVideoProps(
+              url: videoItem.videoUrl,
+              splashUrl: videoItem.fileBg,
+            ),
+          );
+        } else if (item.name == '编辑') {
+          Get.toNamed<void>(
+            LivePageKeys.livePushEditorVideo,
+            arguments: LivePushVideoDetailsProps(
+              videoItem: videoItem,
+            ),
+          );
+        } else if (item.name == '删除') {
+          DSDialog.show(
+            titleText: '提示',
+            messageText: '是否删除该视频?',
+            confirmText: '删除',
+            onConfirm: () {
+              if (videoItem.fileId != null) {
+                _livePushController.deleteRecordingFile(videoItem.fileId!);
+              }
+            },
+          );
+        } else if (item.name == '停止播放源') {
+          final stopPlay = _livePushController
+              .stopPlayRecording(_LiveStartController.chatroomId);
+          if (stopPlay != null) {
+            setState(() {
+              selectIndex = -2;
+            });
+            DSToast.show(text: "已停止播放");
+          }
+        }
+      },
+    );
   }
 }

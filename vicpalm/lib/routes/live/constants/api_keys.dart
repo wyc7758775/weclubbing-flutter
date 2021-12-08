@@ -72,12 +72,30 @@ class LiveApiKeys {
   ///  红包列表
   static const String giftList = "/remote/gift/giftList";
 
-  ///  新增预播
+  ///  主播端-新增预播
   static const String postAddPrecastInsert = "/im/recording/precast/insert";
 
-  ///  编辑预播
+  ///  主播端-编辑预播
   static const String postEditorPrecastUpdate = "/im/recording/precast/update";
 
-  ///  删除预播
+  ///  主播端-删除预播
   static const String postDeletePrecastUpdate = "/im/recording/precast/del";
+
+  ///  获取直播间人数
+  static const String getLivePeopleCount =
+      "/im/chatroom/chatroomAffiliationsCount";
+
+  ///  主播端-编辑录播封面与标题
+  static const String getLiveRecordingFile = "/im/recording/history/updateFile";
+
+  ///  主播端-删除录播
+  static const String postLiveRecordingDelete = "/im/recording/history/del";
+
+  ///  主播端-设置播放源
+  static const String postLiveRecordingSetPlay =
+      "/im/recording/history/setPlay";
+
+  ///  主播端-停止播放源
+  static const String postLiveRecordingStopPlay =
+      "/im/recording/history/stopPlay";
 }

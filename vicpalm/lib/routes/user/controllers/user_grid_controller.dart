@@ -16,6 +16,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -170,7 +171,24 @@ class UserGripController {
         Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
         break;
       case '视频直播':
-        Get.toNamed<dynamic>(LivePageKeys.liveStart);
+        [
+          Permission.camera,
+          Permission.microphone,
+        ].request().then((value) {
+          final _cameraPermission = value[Permission.camera];
+          final _microphonePermission = value[Permission.microphone];
+          if (_cameraPermission != null &&
+              _cameraPermission.isGranted &&
+              _microphonePermission != null &&
+              _microphonePermission.isGranted) {
+            Get.toNamed<dynamic>(LivePageKeys.liveStart);
+            return;
+          }
+          DSToast.show(
+            text: '视频直播需要您同意使用系统相关权限，请重试或进入系统设置页',
+            multiline: true,
+          );
+        });
         break;
       default:
     }

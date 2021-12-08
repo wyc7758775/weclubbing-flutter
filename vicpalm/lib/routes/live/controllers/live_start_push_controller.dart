@@ -1,5 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
@@ -20,7 +22,21 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   final _userController = Get.find<UserController>();
 
   PostCreateChatroomEntity get chatroomData => _chatroomData.value;
+
+  /// 创建直播间返回信息
   final _chatroomData = PostCreateChatroomEntity().obs;
+
+  ///  直播间详情
+  // final _chatroomInfo = ChatroomInfo().obs;
+
+  /// 直播间ID
+  final _chatroomId = ''.obs;
+
+  String get chatroomId => _chatroomId.value;
+
+  set chatroomId(String value) {
+    _chatroomId(value);
+  }
 
   /// 推流链接
   final _pushUrl = ''.obs;
@@ -224,6 +240,8 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     final roomData = await getCreateChatroom();
     if (roomData == null || roomData.id == null) {
       return const DSLoaderEvent.error(message: "直播数据错误");
+    } else {
+      _chatroomId(roomData.id.toString());
     }
 
     // 获取推流链接
@@ -258,6 +276,10 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     if (_data != null) {
       // 更新直播间信息
       _chatroomData(_data);
+      // 获取聊天室详情
+      if (_data.owner != null) {
+        // initChatroomInfo(id: _data.owner.toString());
+      }
       // 直播间昵称
       if (_data.description != '') {
         _liveText(_data.description);
@@ -284,14 +306,43 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     return _data;
   }
 
+  ///  获取聊天室详情信息
+  /// 参数：
+  ///
+  /// * [id] 类型: [String], 必填 主播用户id
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> initChatroomInfo({required String id}) async {
+    final _data = await getChatroomInfo(id: id);
+    if (_data.id != null) {
+      // _chatroomInfo(_data);
+    }
+  }
+
   /// 修改直播间头像昵称
-  void requestUpdateChatroomInfo() {
-    String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
-    postUpdateChatroomInfo(
-      liveText,
-      liveBgUrl,
-      chatroomData.id.toString(),
-    );
+  void requestUpdateChatroomInfo() async {
+    try {
+      String liveBgUrl = chatroomData.bgStatus == 2 ? auditUrl : liveImage;
+      final _result = await postUpdateChatroomInfo(
+        liveText,
+        liveBgUrl,
+        chatroomData.id.toString(),
+      );
+      if (_result != null && _result.result && _result.data != null) {
+        DSToast.show(text: "保存成功!");
+      } else {
+        DSToast.show(text: _result?.message ?? "保存失败!");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   /// 计算直播间剩余直播时长

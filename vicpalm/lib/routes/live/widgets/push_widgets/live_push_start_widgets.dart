@@ -16,16 +16,20 @@ class LivePushStartWidgets extends GetView<LivePushController> {
   Widget build(BuildContext context) {
     return Obx(() {
       final _isStartPush = controller.isStartPushValue;
-      final _isPush = controller.isPushValue;
+      final _isPush = controller.isPushOrPauseValue;
       final _content = _buildContent(_isStartPush);
       if (_isStartPush && _isPush) {
         return const SizedBox.shrink();
       }
-      return ClipRect(
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 13.0, sigmaY: -29.0),
-          child: _content,
-        ),
+      return Stack(
+        children: [
+          ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 13.0, sigmaY: -29.0),
+            ),
+          ),
+          _content
+        ],
       );
     });
   }

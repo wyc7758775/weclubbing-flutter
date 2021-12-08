@@ -2,10 +2,10 @@
 dependencies:
   aliyun_oss:
     path: ../deps/aliyun_oss
-  amap_flutter_map:
-    path: ../deps/amap_flutter_map
-  amap_flutter_location:
-    path: ../deps/amap_flutter_location
+#  amap_flutter_map:
+#    path: ../deps/amap_flutter_map
+#  amap_flutter_location:
+#    path: ../deps/amap_flutter_location
   back_to_desktop:
     path: ../deps/back_to_desktop
   collection: ^1.15.0

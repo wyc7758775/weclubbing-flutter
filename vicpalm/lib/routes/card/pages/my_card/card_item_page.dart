@@ -24,7 +24,6 @@ class CardItemPage extends StatefulWidget {
     Key? key,
     this.item,
     this.shareList,
-    this.isFail = false,
     this.isIntelligentControl = false,
     this.isVerify = false,
     this.onDataAnalysis,
@@ -40,9 +39,6 @@ class CardItemPage extends StatefulWidget {
 
   /// 分享列表
   List<shareListType>? shareList;
-
-  /// 是否失效
-  bool? isFail;
 
   /// 是否是智控
   bool? isIntelligentControl;
@@ -140,22 +136,25 @@ class _CardItemPageState extends State<CardItemPage> {
           if (widget.item?.live == "1")
             Positioned(
               bottom: 0,
-              child: Container(
-                width: 64,
-                height: 15,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.5),
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(8),
-                    bottomRight: Radius.circular(8),
+              child: DSTouchable(
+                onPress: () {},
+                child: Container(
+                  width: 64,
+                  height: 15,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(8),
+                      bottomRight: Radius.circular(8),
+                    ),
                   ),
-                ),
-                child: const Text(
-                  "直播中...",
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Color(0xFFFFECC7),
+                  child: const Text(
+                    "直播中...",
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: Color(0xFFFFECC7),
+                    ),
                   ),
                 ),
               ),
@@ -478,39 +477,56 @@ class _CardItemPageState extends State<CardItemPage> {
       right: 0,
       child: Container(
         color: Colors.black.withOpacity(0.5),
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Center(
-          child: GridView.builder(
-            shrinkWrap: true,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 5,
-              childAspectRatio: 1.5,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return DSTouchable(
-                onPress: () {
-                  if (widget.onShareItem != null) {
-                    widget.onShareItem!(index);
-                  }
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    widget.shareList![index].icon,
-                    Text(
-                      widget.shareList![index].text,
-                      style: const TextStyle(
-                        color: Colors.white,
+        // color: Colors.orange,
+        padding: EdgeInsets.only(left: context.wbSize.s12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Container(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                color: Colors.transparent,
+                alignment: Alignment.center,
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    // crossAxisSpacing: 20,
+                    mainAxisSpacing: context.wbSize.s12,
+                    // childAspectRatio: 1.5,
+                  ),
+                  itemBuilder: (BuildContext context, int index) {
+                    return DSTouchable(
+                      onPress: () {
+                        if (widget.onShareItem != null) {
+                          widget.onShareItem!(index);
+                        }
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          widget.shareList![index].icon,
+                          SizedBox(
+                            height: context.wbSize.s4,
+                          ),
+                          Text(
+                            widget.shareList![index].text,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
+                    );
+                  },
+                  itemCount: widget.shareList!.length,
                 ),
-              );
-            },
-            itemCount: widget.shareList!.length,
-          ),
+              ),
+            ),
+            handleCloseBtnView(),
+          ],
         ),
       ),
     );
@@ -518,9 +534,9 @@ class _CardItemPageState extends State<CardItemPage> {
 
   /// 处理遮罩关闭按钮显示视图
   Widget handleCloseBtnView() {
-    return Positioned(
-      right: 10,
-      top: 10,
+    return Container(
+      // color: Colors.white,
+      padding: const EdgeInsets.all(8.0),
       child: DSTouchable(
         onPress: () {
           if (isShowMask) {
@@ -531,6 +547,7 @@ class _CardItemPageState extends State<CardItemPage> {
         child: const Icon(
           Icons.close,
           color: Colors.white,
+          size: 24,
         ),
       ),
     );
@@ -598,9 +615,14 @@ class _CardItemPageState extends State<CardItemPage> {
             ? showData!["imageBackgroundSource"]
             : "";
 
+    /// 判断名片是否有效
+    final isAbleDelete = showData != null && showData!["isAbleDelete"] != null
+        ? showData!["isAbleDelete"] as bool
+        : false;
+
     return GestureDetector(
       onTap: () {
-        if (widget.onItem != null && !widget.isFail! && !isShowMask) {
+        if (widget.onItem != null && !isAbleDelete && !isShowMask) {
           widget.onItem!(widget.item);
         }
       },
@@ -658,8 +680,9 @@ class _CardItemPageState extends State<CardItemPage> {
               ),
             ),
             if (isShowMask) handleIsShowMaskView(),
-            if (isShowMask) handleCloseBtnView(),
-            if (widget.isFail!) handleCardFailMaskView(),
+            // if (isShowMask) handleCloseBtnView(),
+            // if (widget.isFail!) handleCardFailMaskView(),
+            if (isAbleDelete) handleCardFailMaskView(),
             // if (widget.isVerify!) underReview(),
           ],
         ),

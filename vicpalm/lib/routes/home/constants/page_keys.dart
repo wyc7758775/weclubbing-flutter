@@ -1,7 +1,7 @@
 /// 路由字段集
 class HomePageKeys {
   /// 主页
-  static const String home = '/';
+  static const String home = '/home';
 
   /// 主页-图标测试页
   static const String homeIconfont = '/homeIconfont';

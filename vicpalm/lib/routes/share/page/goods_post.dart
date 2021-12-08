@@ -429,6 +429,7 @@ class SharePost extends StatelessWidget {
 
   ///
   Future<void> click(int index) async {
+    //TODO 大帝，在这里写分享商品
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
@@ -437,8 +438,10 @@ class SharePost extends StatelessWidget {
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
         if (index == 0) {
+          /// 会话
           ShareUtil().shareImage(source: pngBytes);
         } else if (index == 1) {
+          /// 朋友圈
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
         } else if (index == 2) {
           await ImageGallerySaver.saveImage(pngBytes);

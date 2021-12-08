@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
@@ -63,7 +64,9 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           MediaQuery.of(context).size.height * 0.7));
     });
 
-    type(Get.arguments["type"]! as CardJumpType);
+    if (Get.arguments["type"] != null) {
+      type(Get.arguments["type"]! as CardJumpType);
+    }
 
     // if (type.value == CardJumpType.card) {
     //   Future.delayed(Duration.zero, loadData);
@@ -318,7 +321,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     String? text,
   }) {
     return Expanded(
-      child: DSTouchable(
+      child: InkWell(
+        onTap: onTap,
         child: Column(
           children: [
             DSImage.asset(
@@ -331,6 +335,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
             ),
             Text(
               text ?? "邀请",
+              maxLines: 1,
               style: context.t12,
             ),
           ],
@@ -341,6 +346,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理弹窗
   void handleInvitePopup() {
+    final role = _allCardData.value.role;
     showModalBottomSheet<Widget>(
       context: context,
       enableDrag: false,
@@ -358,12 +364,50 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
             children: [
               Row(
                 children: [
+                  if (role == 2 || role == 3)
+                    invitePopupItem(
+                      text: "事业合伙人海报",
+                      url: "assets/images/share/sharePoster@3x.png",
+                      onTap: () {
+                        Get.back<dynamic>();
+                        Get.toNamed<dynamic>(
+                          CardPageKeys.invitePartners,
+                          arguments: {
+                            "item": InvitePartnersRequest(
+                              role: 1,
+                              merchantCode: _allCardData.value.merchantCode,
+                              isShowRolesStatus: 2,
+                            ),
+                          },
+                        );
+                      },
+                    ),
                   invitePopupItem(
                     text: "共享合伙人海报",
-                    onTap: () {},
+                    url: "assets/images/share/sharePoster@3x.png",
+                    onTap: () {
+                      Get.back<dynamic>();
+                      Get.toNamed<dynamic>(
+                        CardPageKeys.invitePartners,
+                        arguments: {
+                          "item": InvitePartnersRequest(
+                            role: 0,
+                            merchantCode: _allCardData.value.merchantCode,
+                            isShowRolesStatus: 1,
+                          ),
+                        },
+                      );
+                    },
                   ),
+                  if (role == 2 || role == 3)
+                    invitePopupItem(
+                      text: "邀请事业合伙人",
+                      url: "assets/images/share/IMBusinessManager.png",
+                      onTap: () {},
+                    ),
                   invitePopupItem(
                     text: "邀请共享合伙人",
+                    url: "assets/images/share/IMsalesman.png",
                     onTap: () {},
                   ),
                 ],
@@ -377,6 +421,35 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理邀请
   Widget handleInviteView() {
+    const imgWidth = 44.0;
+
+    final icon = Container(
+      width: imgWidth,
+      height: imgWidth,
+      decoration: BoxDecoration(
+        color: context.color_primary2,
+        borderRadius: BorderRadius.circular(100),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.person,
+            color: context.color_ffffff,
+          ),
+          Text(
+            "邀请合伙人",
+            style: context.t12.copyWith(fontSize: 8).color_ffffff(context),
+          ),
+        ],
+      ),
+    );
+
+    // Image.asset(
+    //   "assets/images/merchant/icon_merchant_call.png",
+    //   width: 44,
+    //   height: 44,
+    // )
+
     return Positioned(
       left: offsetA.value.dx,
       top: offsetA.value.dy,
@@ -384,36 +457,29 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           childWhenDragging: Container(),
           feedback: Material(
             color: Colors.transparent,
-            child: Image.asset(
-              "assets/images/merchant/icon_merchant_call.png",
-              width: 44,
-              height: 44,
-            ),
+            child: icon,
           ),
           child: DSTouchable(
             onPress: handleInvitePopup,
-            child: Image.asset(
-              "assets/images/merchant/icon_merchant_call.png",
-              width: 44,
-              height: 44,
-            ),
+            child: icon,
           ),
           onDraggableCanceled: (Velocity velocity, Offset offset) {
             double x;
             double y;
+
             if (offset.dx > MediaQuery.of(context).size.width / 2) {
-              x = MediaQuery.of(context).size.width - 44 - 15;
+              x = MediaQuery.of(context).size.width - imgWidth - 15;
             } else {
               x = 15;
             }
 
             double bottomRes = MediaQuery.of(context).size.height -
                 MediaQuery.of(context).padding.bottom -
-                44;
+                imgWidth;
 
             if (offset.dy < MediaQuery.of(context).size.height / 2) {
               if (offset.dy < MediaQuery.of(context).padding.top) {
-                y = MediaQuery.of(context).padding.top + 44;
+                y = MediaQuery.of(context).padding.top + imgWidth;
               } else {
                 y = offset.dy;
               }

@@ -18,8 +18,10 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -121,6 +123,7 @@ class BusinessCardController extends GetxController with BusinessCardService {
     }
     _cardPhone(tempPhone);
     _cardWx(tempWx);
+    _cardDetailController.signContextLast = signContextDefault();
     _getLogo();
     getCountByParentUserIdAndCode();
   }
@@ -204,6 +207,21 @@ class BusinessCardController extends GetxController with BusinessCardService {
     return auth;
   }
 
+  /// 获取默认的名片签名
+  String signContextDefault() {
+    CardInfoResponseData cardDetails = _cardDetailController.cardDetails;
+    String text = '这是我的名片，请惠存';
+    String name = cardDetails.merchantShortName ??
+        cardDetails.merchantName ??
+        cardDetails.company ??
+        '';
+    if (name != '') {
+      text = '$name ${cardDetails.name ?? ''}的名片，请惠存';
+    }
+
+    return text;
+  }
+
   /// 获取功能按钮的权限
   /// router 代表该按钮的功能是跳转路由
   List<Map<String, dynamic>> getFunctions() {
@@ -276,10 +294,10 @@ class BusinessCardController extends GetxController with BusinessCardService {
 
   /// 功能按钮的主要操作
   void handleFunction(String type) {
-    // ignore: avoid_print
-    print(type);
     if (type == BusinessFunctions.share) {
       share();
+    } else if (type == BusinessFunctions.market) {
+      scrollMarket();
     }
   }
 
@@ -291,40 +309,84 @@ class BusinessCardController extends GetxController with BusinessCardService {
     }
   }
 
+  /// 名片商城
+  /// todo: 说是拿不到可以滑动的views？？？不理解
+  void scrollMarket() {
+    _cardDetailController.scrollController.animateTo(
+      400,
+      duration: const Duration(milliseconds: 200),
+      curve: Curves.decelerate,
+    );
+  }
+
+  ///
+  ScrollController newsTypeScrollController = ScrollController();
+
+  /// 点击动态item
+  void handleNewsType(String? type, String typeName, int index) async {
+    futureLoading(() async {
+      _cardDetailController.curNewsType = type ?? '';
+      _cardDetailController.newsList.clear();
+      await newDSListController.silentRefresh();
+
+      double offset = 68 * (index.toDouble() + 1);
+      if (type == '') {
+        offset = 0;
+      }
+      newsTypeScrollController.animateTo(
+        offset,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.decelerate,
+      );
+    });
+  }
+
   /// 置顶
   void handleTopNewsInClerk(String? id) async {
     assert(id != null || id != '');
-    try {
-      final _result = await topNewsInClerk(id: id!);
-      if (_result != null && _result) {
-        _cardDetailController.newsList.clear();
-        newDSListController.silentRefresh();
-        DSToast.show(text: '置顶成功');
+    futureLoading(() async {
+      try {
+        final _result = await topNewsInClerk(id: id!);
+        if (_result != null && _result) {
+          _cardDetailController.newsList.clear();
+          await newDSListController.silentRefresh();
+          DSToast.show(text: '置顶成功');
+        }
+      } catch (error) {
+        Logger().debug(
+          'handleTopNewsInClerk',
+          error: error,
+        );
       }
-    } catch (error) {
-      Logger().debug(
-        'handleTopNewsInClerk',
-        error: error,
-      );
-    }
+    });
   }
 
   /// 隐藏动态
   void handleNoShowNewsInClerk(String? id) async {
     assert(id != null || id != '');
-    try {
-      final _result = await isShowNewsInClerk(id: id!);
-      if (_result != null && _result) {
-        DSToast.show(text: '已经取消了该内容的展示');
-        _cardDetailController.newsList.clear();
-        newDSListController.silentRefresh();
+    futureLoading(() async {
+      try {
+        final _result = await isShowNewsInClerk(id: id!);
+        if (_result != null && _result) {
+          _cardDetailController.newsList.clear();
+          newDSListController.silentRefresh();
+          DSToast.show(text: '已经取消了该内容的展示');
+        }
+      } catch (error) {
+        Logger().debug(
+          'handleTopNewsInClerk',
+          error: error,
+        );
       }
-    } catch (error) {
-      Logger().debug(
-        'handleTopNewsInClerk',
-        error: error,
-      );
-    }
+    });
+  }
+
+  ///
+  void futureLoading(Function callFunction) async {
+    var _toastCancelFunc =
+        DSToast.show(type: DSToastType.loading, text: 'loading'.tr);
+    await callFunction();
+    _toastCancelFunc();
   }
 
   /// 获取旗下精英人数
@@ -350,18 +412,21 @@ class BusinessCardController extends GetxController with BusinessCardService {
   void navRoutes<T>(
     BusinessCardRouteKeys key,
   ) {
-    Map<BusinessCardRouteKeys, Function> routes = {
-      BusinessCardRouteKeys.merchantIndex: navMerchant,
-      BusinessCardRouteKeys.navigate: navMap,
-      BusinessCardRouteKeys.dailyPoster: navDailyPoster,
-      BusinessCardRouteKeys.teamIm: navTeamIm,
-      BusinessCardRouteKeys.liveRoom: navLiveRoom,
-      BusinessCardRouteKeys.myTeam: navMyTeam,
-      BusinessCardRouteKeys.takeClerk: navTakeClerk,
-      BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
-      BusinessCardRouteKeys.goods: navGoodsDetail,
-    };
-    routes[key]!();
+    ThrottleHelper.throttle('clerk_nav', () {
+      Map<BusinessCardRouteKeys, Function> routes = {
+        BusinessCardRouteKeys.merchantIndex: navMerchant,
+        BusinessCardRouteKeys.navigate: navMap,
+        BusinessCardRouteKeys.dailyPoster: navDailyPoster,
+        BusinessCardRouteKeys.teamIm: navTeamIm,
+        BusinessCardRouteKeys.liveRoom: navLiveRoom,
+        BusinessCardRouteKeys.myTeam: navMyTeam,
+        BusinessCardRouteKeys.takeClerk: navTakeClerk,
+        BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
+        BusinessCardRouteKeys.goods: navGoodsDetail,
+        BusinessCardRouteKeys.signIn: navSignIn
+      };
+      routes[key]!();
+    });
   }
 
   /// 跳转企业主页
@@ -434,5 +499,10 @@ class BusinessCardController extends GetxController with BusinessCardService {
                 .toString();
     Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
         parameters: {"code": _currentProduct.value.code ?? '', 'image': image});
+  }
+
+  /// 跳转名片详情
+  void navSignIn() {
+    Get.toNamed<dynamic>(CardPageKeys.signContext);
   }
 }

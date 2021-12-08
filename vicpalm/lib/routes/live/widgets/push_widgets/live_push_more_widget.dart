@@ -17,7 +17,7 @@ import 'live_push_switch_quality_widget.dart';
 final List<Map<String, dynamic>> _controlsArr = [
   <String, dynamic>{
     'index': 0,
-    'text': '预播管理',
+    'text': '录播管理',
     'image': 'assets/images/live/live_more_audio.png',
     'enable': true,
   },
@@ -138,7 +138,7 @@ class LivePushMoreWidget extends GetView<LivePushController> {
       switch (index) {
         // 预播管理
         case 0:
-          Get.toNamed<dynamic>(LivePageKeys.LiveVideoManagePage);
+          Get.toNamed<dynamic>(LivePageKeys.LivePushVideoManagePage);
           break;
         // 美颜
         case 1:

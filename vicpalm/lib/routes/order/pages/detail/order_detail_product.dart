@@ -168,7 +168,7 @@ class OrderDetailProduct extends StatelessWidget {
               SizedBox(
                 height: spacing,
               ),
-              PriceRow(name: '商品运费', value: carriage, isShowUnit: true),
+              PriceRow(name: '运费', value: carriage, isShowUnit: true),
               SizedBox(
                 height: spacing,
               ),
@@ -206,7 +206,7 @@ class OrderDetailProduct extends StatelessWidget {
                       Text(
                         payTotalPrice,
                         style:
-                            Get.context!.t14.fw500.color_27292b(Get.context!),
+                            Get.context!.t16.fw500.color_27292b(Get.context!),
                       ),
                     ],
                   )
@@ -229,7 +229,7 @@ class OrderDetailProduct extends StatelessWidget {
                       Text(
                         orderTotalPrice,
                         style:
-                            Get.context!.t14.fw500.color_27292b(Get.context!),
+                            Get.context!.t16.fw500.color_27292b(Get.context!),
                       ),
                     ],
                   )

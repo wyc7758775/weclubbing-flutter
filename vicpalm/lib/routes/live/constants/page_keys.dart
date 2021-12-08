@@ -19,7 +19,7 @@ class LivePageKeys {
   static const String LiveDetailPage = '/LiveDetailPage';
 
   /// 直播-主播端-录播视频
-  static const String LiveVideoManagePage = '/LiveVideoManagePage';
+  static const String LivePushVideoManagePage = '/LivePushVideoManagePage';
 
   /// 视频播放页
   static const String playVoid = '/playVoid';
@@ -32,4 +32,10 @@ class LivePageKeys {
 
   /// 直播-主播端-预播详情
   static const String livePushPrepareDetails = '/livePushPrepareDetails';
+
+  /// 直播-主播端-编辑直播间信息
+  static const String livePushEditorInfoPage = '/livePushEditorInfoPage';
+
+  /// 直播-主播端-编辑录播信息
+  static const String livePushEditorVideo = '/livePushEditorVideo';
 }

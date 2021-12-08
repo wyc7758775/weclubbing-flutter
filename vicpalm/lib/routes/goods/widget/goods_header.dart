@@ -104,6 +104,7 @@ class _GoodsHeaderState extends State<GoodsHeader> {
           children: [
             if (showIndex.value == 0)
               DSSwipe(
+                autoPlay: false,
                 indicatorPosition: Alignment.bottomRight,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(

@@ -17,6 +17,7 @@ import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'order_list_item.dart';
 
@@ -60,8 +61,8 @@ class _OrderListPayState extends State<OrderListPay>
             child: DSList<OrderInfoEntity>.list(
           listController: payGoodSListController,
           padding: EdgeInsets.symmetric(
-            horizontal: DSCommonStyles.spacingSm,
-            vertical: DSCommonStyles.spacingSm,
+            horizontal: context.wbSize.s12,
+            vertical: context.wbSize.s12,
           ),
           frameRendering: true,
           requestNetworkData: (int index) async => _orderController.getList(

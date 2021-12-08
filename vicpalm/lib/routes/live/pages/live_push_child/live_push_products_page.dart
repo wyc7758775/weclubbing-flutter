@@ -1,16 +1,16 @@
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/wb_socket/models/socket_push_to_group_model.dart';
-import 'package:flutter/material.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 // json
 import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
+import 'package:flutter/material.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
@@ -162,27 +162,46 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
             children: [
               Expanded(
                   child: Row(
-                children: const [
+                children: [
                   DSText(
-                    type: DSTextType.title3,
+                    style: const TextStyle(
+                      color: Colors.red,
+                      fontSize: 16,
+                    ),
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data: '¥200',
+                    data:
+                        '¥${_livePushController.fen2Yuan(item.minPrice as int)}',
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   DSText(
-                    type: DSTextType.title3,
+                    style: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 10,
+                    ),
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data: '3人已购',
+                    data: '${item.totalNum}人已购',
                   ),
                 ],
               )),
               if (!fromHeader)
                 DSTouchable(
-                  onPress: () {},
+                  onPress: () {
+                    final _product = LiveChatSendProductEntity()
+                      ..id = item.id
+                      ..code = item.code
+                      ..title = item.title
+                      ..imgUrl = _getGoodsImage(item)
+                      ..maxPrice = item.maxPrice
+                      ..minPrice = item.minPrice
+                      ..total = item.total
+                      ..totalNum = item.totalNum;
+                    _livePushController.chatController
+                        .sendProductMessage(_product);
+                  },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
@@ -5,13 +7,18 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
-import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_chat_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
@@ -22,15 +29,18 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
+import 'live_detail_page.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 /// 直播-用户端-播放界面
 @GetXRouteGetPage(
-    name: LivePageKeys.livePlay,
-    binding: LivePlayBinding,
-    middlewares: [MustSignIn])
+  name: LivePageKeys.livePlay,
+  binding: LivePlayBinding,
+  middlewares: [MustSignIn],
+)
 class LivePlayPage extends StatefulWidget {
   ///
   const LivePlayPage({Key? key}) : super(key: key);
@@ -44,12 +54,6 @@ class _LivePlayPageState extends State<LivePlayPage>
   ///  控制器
   final controller = Get.find<LivePlayController>();
 
-  ///  直播间id
-  final roomId = Get.parameters["id"] == null ? "" : Get.parameters["id"]!;
-
-  ///  展示商家推出来的东西
-  final showMsg = false.obs;
-
   ///  专注模式
   final focusModel = false.obs;
 
@@ -61,54 +65,141 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
-    controller.initChatroomInfo(
-        id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
-    controller.initMerchantInfo(
-        code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
+    initData();
     super.initState();
+  }
+
+  void initData() async {
+    final cancel = DSToast.show(type: DSToastType.loading);
+    //URL监听
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
-        Future.delayed(const Duration(milliseconds: 300), () {
-          controller.aliPlayerController = AliPlayerController(
-            url: controller.url,
-            autoPlay: true,
-            looping: true,
-          );
-        });
+        controller.aliPlayerController = AliPlayerController(
+          url: controller.url,
+          autoPlay: true,
+          looping: true,
+        );
       }
     });
-    controller.url =
-        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
-    if (controller.url == "") {
-      controller
-          .getUrl(chatroomId: roomId)
-          .then((value) => controller.url = value);
+    //初始化直播间信息
+    await controller.initChatroomInfo(
+        id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
+    //初始化商家信息
+    await controller.initMerchantInfo(
+        code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
+    // 私密直播间输入密码
+    if (controller.chatroomInfo.isPrivate == 1) {
+      await cancel();
+      String passWord = "";
+      showDialog<dynamic>(
+          context: Get.context!,
+          builder: (BuildContext context) {
+            return AlertDialogs(
+                actionHidden: true,
+                leftText: "忽略",
+                view: Container(
+                  height: 160,
+                  width: 250,
+                  alignment: Alignment.center,
+                  color: context.color_white,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      Text('房间密码', style: context.t16.fw500),
+                      Container(
+                        height: 30,
+                        margin: const EdgeInsets.fromLTRB(12, 20, 12, 20),
+                        // alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                            border: Border.all(
+                                color: context.color_black_50, width: 0.5)),
+                        child: TextField(
+                          onChanged: (v) {
+                            passWord = v;
+                          },
+                          maxLines: 1,
+                          maxLength: 6,
+                          keyboardType: TextInputType.text,
+                          decoration: InputDecoration(
+                            contentPadding:
+                                const EdgeInsets.symmetric(vertical: 0.0),
+                            hintText: '请输入0~6位密码',
+                            counterText: "",
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide.none),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 8),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            DSTouchable(
+                                onPress: () {
+                                  Get.back<dynamic>();
+                                  Get.back<dynamic>();
+                                },
+                                child: const Text("忽略")),
+                            DSTouchable(
+                                onPress: () async {
+                                  if (passWord ==
+                                      controller.chatroomInfo.password) {
+                                    Get.back<dynamic>();
+                                    controller.url = await controller.getUrl(
+                                        chatroomId:
+                                            controller.chatroomInfo.id ?? "");
+                                  } else {
+                                    DSToast.show(text: '密码错误');
+                                  }
+                                },
+                                child: const Text("确定")),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ));
+          });
+    } else {
+      controller.url =
+          await controller.getUrl(chatroomId: controller.chatroomInfo.id ?? "");
+      await cancel();
     }
 
-    // 开启socket状态监听
+    // socket 加入群组
     controller.socketController.onStatus((status) {
       if (status == WBSocketStatus.signed) {
-        controller.socketController.joinGroup(roomId);
+        controller.socketController.joinGroup(controller.chatroomInfo.id ?? "");
       }
     });
-    //监听文件推送  sid唯一 与上一次不一样才处理
+    //监听文件推送  sid唯一 与上一次不一样才处理 置空商品
     var sid = 0;
     controller.socketController.onFileFromGroup((old, next, json) {
       if (next.textData != null && next.sid != sid) {
         sid = next.sid ?? 0;
         try {
           controller.msg = LivePushGetFileListItem().fromJson(next.textData!);
+          controller.products = LivePushProductsList();
         } on Exception catch (e) {
-          Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
+          Logger().debug(
+              "LivePushGetFileListItem().fromJson(next.textData!) error",
               error: e);
         }
       }
     });
-    // 监听商品推送
+    // 监听商品推送 sid唯一 与上一次不一样才处理 置空文件
     controller.socketController.onProductFromGroup((old, next, json) {
-      if (json != null) {
-        print(old);
-        print(next.textData);
+      if (next.textData != null && next.sid != sid) {
+        sid = next.sid ?? 0;
+        try {
+          controller.products = LivePushProductsList().fromJson(next.textData!);
+          controller.msg = LivePushGetFileListItem();
+        } on Exception catch (e) {
+          Logger().debug("onProductFromGroup error", error: e);
+        }
       }
     });
     // 开启socket
@@ -136,15 +227,16 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      if (controller.url != "" && controller.aliPlayerController.url != "") {
-        final _snapshot =
-            OssHelper.snapshotVideo(controller.aliPlayerController.url);
-        return OrientationBuilder(
-          builder: (BuildContext context, Orientation orientation) {
-            return Scaffold(
-              resizeToAvoidBottomInset: false,
-              body: AliPlayer(
+    return Scaffold(
+      backgroundColor: DSColors.black,
+      resizeToAvoidBottomInset: false,
+      body: Obx(() {
+        if (controller.url != "" && controller.aliPlayerController.url != "") {
+          final _snapshot =
+              OssHelper.snapshotVideo(controller.aliPlayerController.url);
+          return OrientationBuilder(
+            builder: (BuildContext context, Orientation orientation) {
+              return AliPlayer(
                 controller: controller.aliPlayerController,
                 // showControls: false,
                 deviceOrientationsOnEnterFullScreen: const [
@@ -156,13 +248,13 @@ class _LivePlayPageState extends State<LivePlayPage>
                 ],
                 firstFrameImage: _snapshot,
                 controls: getStack(),
-              ),
-            );
-          },
-        );
-      }
-      return Container();
-    });
+              );
+            },
+          );
+        }
+        return Container();
+      }),
+    );
   }
 
   ///  遮罩层
@@ -203,12 +295,7 @@ class _LivePlayPageState extends State<LivePlayPage>
                 right: 12,
                 child: head(),
               ),
-              //  展示商品
-              Positioned(
-                left: 12,
-                bottom: 388,
-                child: showMsg.value ? showGoods("", "", "") : Container(),
-              ),
+
               //  底部
               Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
@@ -219,110 +306,161 @@ class _LivePlayPageState extends State<LivePlayPage>
   Widget head() {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
+        Get.toNamed<dynamic>(
+          LivePageKeys.LiveDetailPage,
+          arguments: LiveDetailPageProps(
+            roomId: controller.chatroomInfo.id!,
+            merchantCode: controller.merchantInfo.merchant!.code!,
+          ),
+        );
       },
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            height: 40,
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.0),
-                color: Colors.black.withOpacity(0.5)),
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-            child: Row(
-              children: [
-                ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Obx(() {
-                      var headUrl = "";
-                      if (controller.chatroomInfo.bgUrl != null) {
-                        headUrl = controller.chatroomInfo.bgUrl!;
-                      } else {
-                        if (controller.merchantInfo.merchant != null &&
-                            controller.merchantInfo.merchant!.bgUrls != null) {
-                          headUrl =
-                              controller.merchantInfo.merchant?.bgUrls![0] ??
+          Row(
+            children: [
+              Container(
+                height: 40,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20.0),
+                    color: Colors.black.withOpacity(0.5)),
+                padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: Obx(() {
+                          var headUrl = "";
+                          if (controller.chatroomInfo.bgUrl != null) {
+                            headUrl = controller.chatroomInfo.bgUrl!;
+                          } else {
+                            if (controller.merchantInfo.merchant != null &&
+                                controller.merchantInfo.merchant!.bgUrls !=
+                                    null) {
+                              headUrl = controller
+                                      .merchantInfo.merchant?.bgUrls![0] ??
                                   "";
-                        }
-                      }
-                      return DSImage.network(
-                        headUrl,
-                        width: 32,
-                        height: 32,
-                        fit: BoxFit.fill,
-                      );
-                    })),
-                Container(
-                  padding: const EdgeInsets.only(left: 8, right: 24),
-                  width: 140,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Obx(() => Text(
-                            (controller.chatroomInfo.description == "未设置"
-                                    ? controller.chatroomInfo.name
-                                    : controller.chatroomInfo.description) ??
-                                "",
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                            style: context.t14.color_white(context).fw600,
-                          )),
-                      Obx(() => Text(
-                            "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
-                            maxLines: 1,
-                            overflow: TextOverflow.clip,
-                            style: context.t11.color_white(context),
-                          )),
-                    ],
+                            }
+                          }
+                          return DSImage.network(
+                            headUrl,
+                            width: 32,
+                            height: 32,
+                            fit: BoxFit.fill,
+                          );
+                        })),
+                    Container(
+                      padding: const EdgeInsets.only(left: 8, right: 24),
+                      width: 140,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(() => Text(
+                                (controller.chatroomInfo.description == "未设置"
+                                        ? controller.chatroomInfo.name
+                                        : controller
+                                            .chatroomInfo.description) ??
+                                    "",
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                style: context.t14.color_white(context).fw600,
+                              )),
+                          Obx(() => Text(
+                                "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
+                                maxLines: 1,
+                                overflow: TextOverflow.clip,
+                                style: context.t11.color_white(context),
+                              )),
+                        ],
+                      ),
+                    ),
+                    DSTouchable(
+                        onPress: () {
+                          controller.merchantInfo.merchant?.isFavorites == 0
+                              ? controller.collect()
+                              : Get.toNamed<dynamic>(
+                                  LivePageKeys.LiveDetailPage,
+                                  arguments: LiveDetailPageProps(
+                                    roomId: controller.chatroomInfo.id!,
+                                    merchantCode:
+                                        controller.merchantInfo.merchant!.code!,
+                                  ),
+                                );
+                        },
+                        child: Container(
+                          width: 48,
+                          height: 24,
+                          padding: const EdgeInsets.only(top: 4, bottom: 3),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12.0),
+                            color: DSColors.main_color_blue,
+                          ),
+                          alignment: Alignment.center,
+                          child: Obx(() => Text(
+                                controller.merchantInfo.merchant?.isFavorites ==
+                                        0
+                                    ? "收藏"
+                                    : "店铺",
+                                style: context.t12.color_white(context),
+                              )),
+                        )),
+                  ],
+                ),
+              ),
+              Expanded(child: Container()),
+              DSTouchable(
+                onPress: () {
+                  //  刷新
+                  DSToast.show(text: controller.products.title);
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      color: Colors.black.withOpacity(0.5)),
+                  padding: const EdgeInsets.all(6),
+                  margin: EdgeInsets.only(
+                      right:
+                          controller.aliPlayerController.isFullScreen ? 50 : 0),
+                  child: DSImage.asset(
+                    "assets/images/im/iconReflash@3x.png",
+                    width: 20,
+                    height: 20,
                   ),
                 ),
-                DSTouchable(
-                    onPress: () {
-                      controller.merchantInfo.merchant?.isFavorites == 0
-                          ? controller.collect()
-                          : Get.toNamed<dynamic>(LivePageKeys.LiveDetailPage);
-                    },
-                    child: Container(
-                      width: 48,
-                      height: 24,
-                      padding: const EdgeInsets.only(top: 4, bottom: 3),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12.0),
-                        color: DSColors.main_color_blue,
-                      ),
-                      alignment: Alignment.center,
-                      child: Obx(() => Text(
-                            controller.merchantInfo.merchant?.isFavorites == 0
-                                ? "收藏"
-                                : "店铺",
-                            style: context.t12.color_white(context),
-                          )),
-                    )),
-              ],
-            ),
-          ),
-          Expanded(child: Container()),
-          DSTouchable(
-            onPress: () {
-              //  刷新
-              DSToast.show(text: controller.msg.toJson().toString());
-            },
-            child: Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: Colors.black.withOpacity(0.5)),
-              padding: const EdgeInsets.all(6),
-              margin: EdgeInsets.only(
-                  right: controller.aliPlayerController.isFullScreen ? 50 : 0),
-              child: DSImage.asset(
-                "assets/images/im/iconReflash@3x.png",
-                width: 20,
-                height: 20,
               ),
-            ),
+            ],
           ),
+          SizedBox(
+            height: 40,
+            width: 100,
+            child: Obx(() {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  if (controller.url.endsWith('mp4'))
+                    Container(
+                      height: 18,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        color: DSColors.color_FF6300,
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
+                      child: Text(
+                        '回放中',
+                        style: context.t11.color_white(context),
+                      ),
+                    ),
+                  if (controller.chatroomInfo.isPrivate == 1)
+                    DSImage.asset("assets/images/live/icon_private.png",
+                        height: 18, width: 43),
+                ],
+              );
+            }),
+          )
         ],
       ),
     );
@@ -376,18 +514,23 @@ class _LivePlayPageState extends State<LivePlayPage>
                                   0, controller.msg.title?.indexOf(".")) ??
                               "",
                           maxLines: 2,
+                          style: context.t12.color_black(context),
                           overflow: TextOverflow.ellipsis),
                     ),
                   ],
                 ),
                 Positioned(
-                    right: 0,
+                    right: 6,
                     top: 0,
                     child: DSTouchable(
                         onPress: () {
                           controller.msg = LivePushGetFileListItem();
                         },
-                        child: const Icon(Icons.close)))
+                        child: Icon(
+                          Icons.close,
+                          size: 16,
+                          color: DSColors.black,
+                        )))
               ],
             )),
       );
@@ -396,52 +539,98 @@ class _LivePlayPageState extends State<LivePlayPage>
   }
 
   ///  展示商品
-  Widget showGoods(String img, String title, String price) {
-    return Container(
-      height: 160,
-      width: 100,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8.0),
-        color: DSColors.white,
-      ),
-      child: Column(
+  Widget showGoods() {
+    if (controller.products.code != null) {
+      return Stack(
         children: [
-          DSImage.asset(
-            "assets/images/im/iconReflash@3x.png",
-            width: 98,
-            height: 98,
-          ),
-          const Text(
-            "title",
-            overflow: TextOverflow.clip,
-          ),
-          Container(
-            decoration: BoxDecoration(color: DSColors.color_FF3B30),
-            child: Row(
-              children: [
-                const SizedBox(width: 5),
-                Text(
-                  "¥",
-                  style: context.t12.color_white(context),
-                ),
-                Text(
-                  "399",
-                  style: context.t12.color_white(context),
-                ),
-                Expanded(child: Container()),
-                Container(
-                  padding: const EdgeInsets.fromLTRB(12, 2, 6, 2),
-                  child: Text(
-                    "抢",
-                    style: context.t12.color_white(context),
+          DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>("page");
+            },
+            child: Container(
+              width: 100,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8.0),
+                color: DSColors.white,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(8.0),
+                        topRight: Radius.circular(8.0)),
+                    child: DSImage.network(
+                      Commons.getGoodsImg(controller.products.fileJson ?? "")[0]
+                          .toString(),
+                      // width: 90,
+                      // height: 90,
+                    ),
                   ),
-                )
-              ],
+                  Container(
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+                    child: Text(
+                      controller.products.title ?? "",
+                      overflow: TextOverflow.ellipsis,
+                      style: context.t12.color_black(context),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(4.0, 12.0, 4.0, 4.0),
+                    decoration: BoxDecoration(
+                        color: DSColors.color_FF3B30,
+                        borderRadius: BorderRadius.circular(4.0)),
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 5),
+                        Text(
+                          "¥",
+                          style: context.t12.color_white(context),
+                        ),
+                        Text(
+                          controller.products.minPriceYuan ?? "",
+                          style: context.t12.color_white(context),
+                        ),
+                        Expanded(child: Container()),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(12, 2, 6, 2),
+                          child: Text(
+                            "抢",
+                            style: context.t12.color_white(context),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
+          Positioned(
+              top: 4,
+              child: SizedBox(
+                width: 100,
+                child: Row(
+                  children: [
+                    Text("·讲解中", style: context.t11.color_white(context)),
+                    Expanded(child: Container()),
+                    DSTouchable(
+                        onPress: () {
+                          controller.products = LivePushProductsList();
+                        },
+                        child: Icon(
+                          Icons.close,
+                          size: 16,
+                          color: DSColors.white,
+                        )),
+                  ],
+                ),
+              )),
         ],
-      ),
-    );
+      );
+    }
+    return Container();
   }
 
   ///  底部区域
@@ -505,8 +694,8 @@ class _LivePlayPageState extends State<LivePlayPage>
                     DSTouchable(
                         onPress: () {
                           Share.shareLive(
-                              liveCode:
-                                  controller.merchantInfo.merchant?.code ?? "");
+                              liveMerchantInfo: controller.merchantInfo,
+                              chatroomInfo: controller.chatroomInfo);
                         },
                         child: littleIcon(
                             "assets/images/im/icon_videotape.png", "分享")),
@@ -535,6 +724,9 @@ class _LivePlayPageState extends State<LivePlayPage>
                               topLeft: Radius.circular(12),
                               topRight: Radius.circular(12))),
                       height: MediaQuery.of(context).size.height * 0.6,
+                      margin: EdgeInsets.only(
+                          bottom:
+                              MediaQueryData.fromWindow(window).padding.bottom),
                       child: LiveProductsView(),
                     ),
                   );
@@ -542,31 +734,41 @@ class _LivePlayPageState extends State<LivePlayPage>
                 child: DSImage.asset("assets/images/im/icon_goods.png",
                     width: 38, height: 38),
               ),
-              Container(
-                width: 129,
-                height: 30,
-                padding: const EdgeInsets.fromLTRB(8, 5, 0, 5),
-                decoration: BoxDecoration(
-                  color: DSColors.black.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  "聊点啥吧..",
-                  style: context.t14.color_white(context),
+              DSTouchable(
+                onPress: () {
+                  LivePushChatWidget.show();
+                },
+                child: Container(
+                  width: 129,
+                  height: 30,
+                  padding: const EdgeInsets.fromLTRB(8, 5, 0, 5),
+                  decoration: BoxDecoration(
+                    color: DSColors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    "聊点啥吧..",
+                    style: context.t14.color_white(context),
+                  ),
                 ),
               ),
               Expanded(child: Container()),
-              Container(
-                width: 32,
-                height: 32,
-                padding: const EdgeInsets.all(4),
-                margin: const EdgeInsets.only(right: 8),
-                decoration: BoxDecoration(
-                  color: DSColors.black.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(15),
+              DSTouchable(
+                onPress: () {
+                  LivePushChatWidget.show();
+                },
+                child: Container(
+                  width: 32,
+                  height: 32,
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.only(right: 8),
+                  decoration: BoxDecoration(
+                    color: DSColors.black.withOpacity(0.5),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: DSImage.asset("assets/images/im/icon_chat_room.png"),
                 ),
-                child: DSImage.asset("assets/images/im/icon_chat_room.png"),
               ),
               DSTouchable(
                 onPress: () {
@@ -634,8 +836,11 @@ class _LivePlayPageState extends State<LivePlayPage>
       width: 208,
       color: DSColors.white.withOpacity(0),
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Obx(() => showFile()),
+          Obx(() => showGoods()),
         ],
       ),
     );
@@ -705,7 +910,7 @@ class _LivePlayPageState extends State<LivePlayPage>
   void showRedBag() {
     DSPopup.show(
       child: Container(
-        height: 276,
+        height: 300,
         width: MediaQuery.of(Get.context!).size.width,
         decoration: BoxDecoration(
           color: DSColors.white,
@@ -749,12 +954,15 @@ class _LivePlayPageState extends State<LivePlayPage>
                               })))
                           .toList());
                 })),
+            Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: const ThirdPartyPayPopups()),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 DSTouchable(
                   onPress: () {
-                    //  赠送
+                    controller.sendGift();
                   },
                   child: Container(
                     height: 28,
