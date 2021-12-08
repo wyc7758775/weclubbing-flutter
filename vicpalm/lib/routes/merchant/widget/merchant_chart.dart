@@ -68,10 +68,12 @@ class _MerchantChartState extends State<MerchantChart> {
             }
             return Container(
               margin: const EdgeInsets.only(top: 12),
-              child: MerchantMap(
-                dataList: merchantMapData.value.xList!,
-                width: MediaQuery.of(context).size.width - 48,
-                height: MediaQuery.of(context).size.width - 48 - 30,
+              child: RepaintBoundary(
+                child: MerchantMap(
+                  dataList: merchantMapData.value.xList!,
+                  width: MediaQuery.of(context).size.width - 48,
+                  height: MediaQuery.of(context).size.width - 48 - 30,
+                ),
               ),
             );
           }),

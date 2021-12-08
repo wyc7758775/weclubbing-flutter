@@ -68,7 +68,70 @@ class _CompanyDetailsState extends State<CompanyDetails>
 
   @override
   Widget build(BuildContext context) {
-    return getContent();
+    return getTemp();
+  }
+
+  Widget getTemp() {
+    return CustomScrollView(
+      slivers: [
+        MerchantHeader(merchantInfo: merchantInfo, helper: widget.helper),
+        SliverToBoxAdapter(child: MerchantIntro(merchantInfo: merchantInfo)),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
+            child: MerchantSignInLive(merchantInfo: merchantInfo),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: MerchantElite(merchantInfo: merchantInfo),
+        ),
+        SliverToBoxAdapter(
+          child: MerchantSource(
+            merchantInfo: merchantInfo,
+          ),
+        ),
+        SliverToBoxAdapter(
+            child: MerchantPartner(
+          merchantInfo: merchantInfo,
+        )),
+        SliverToBoxAdapter(
+            child: MerchantPartnerNews(
+          merchantInfo: merchantInfo,
+        )),
+        SliverToBoxAdapter(
+          child: MerchantChart(
+            merchantInfo: merchantInfo,
+          ),
+        ),
+        SliverPersistentHeader(
+          pinned: true,
+          delegate: CustomSliverDelegate(
+            child: getTabBar(),
+            minHeight: 62,
+            maxHeight: 62,
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Obx(() {
+            if ((tabAction.value == 0 && tabIndex.value == 0) ||
+                (tabAction.value == 1 && tabIndex.value == 1) &&
+                    (merchantInfo.companyGoodsType?.typeList ?? []).length >
+                        1) {
+              return getGoodsTab();
+            } else if (((tabAction.value == 0 && tabIndex.value == 1) ||
+                    (tabAction.value == 1 && tabIndex.value == 0)) &&
+                (merchantInfo.companyNewsTypes ?? []).length > 1) {
+              return getNewsTab();
+            } else {
+              return Container();
+            }
+          }),
+        ),
+        SliverToBoxAdapter(
+          child: getGoodsView(),
+        )
+      ],
+    );
   }
 
   Widget getContent() {
@@ -131,6 +194,7 @@ class _CompanyDetailsState extends State<CompanyDetails>
         ];
       },
       body: Obx(() {
+        /*
         if (tabAction.value == 0 && tabIndex.value == 0) {
           return getGoodsView();
         } else if (tabAction.value == 0 && tabIndex.value == 1) {
@@ -145,46 +209,28 @@ class _CompanyDetailsState extends State<CompanyDetails>
           return Container();
         }
 
-        /*
+
+         */
         if (tabAction.value != 2) {
           return TabBarView(
             controller: tabController,
             children: tabAction.value == 0
                 ? [
-                    GoodsTabView(
-                      merchantCode: merchantCode,
-                      typeList: merchantInfo.companyGoodsType?.typeList ?? [],
-                    ),
-                    NewsTabView(
-                        typeList: merchantInfo.companyNewsTypes ?? [],
-                        merchantCode: merchantCode,
-                        helper: widget.helper),
+                    getGoodsView(),
+                    getNewsView(),
                   ]
                 : [
-                    NewsTabView(
-                        typeList: merchantInfo.companyNewsTypes ?? [],
-                        merchantCode: merchantCode,
-                        helper: widget.helper),
-                    GoodsTabView(
-                      merchantCode: merchantCode,
-                      typeList: merchantInfo.companyGoodsType?.typeList ?? [],
-                    ),
+                    getNewsView(),
+                    getGoodsView(),
                   ],
           );
         } else if (tabAction.value == 2) {
           return Column(
-            children: [
-              NewsTabView(
-                  typeList: merchantInfo.companyNewsTypes ?? [],
-                  merchantCode: merchantCode,
-                  helper: widget.helper)
-            ],
+            children: [getNewsView()],
           );
         } else {
           return Container();
         }
-
-         */
       }),
     );
   }
@@ -192,7 +238,8 @@ class _CompanyDetailsState extends State<CompanyDetails>
   Widget getGoodsView() {
     return GoodsTabView(
       merchantCode: merchantCode,
-      typeList: merchantInfo.companyGoodsType?.typeList ?? [],
+      typeList: [],
+      // typeList: merchantInfo.companyGoodsType?.typeList ?? [],
       onCreateTabController: (controller) {
         goodsTabController = controller;
       },

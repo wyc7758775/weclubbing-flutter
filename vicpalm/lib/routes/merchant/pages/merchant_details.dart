@@ -25,6 +25,8 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
+import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
@@ -465,10 +467,7 @@ class NewsTabView extends StatefulWidget {
 }
 
 class _NewsTabViewState extends State<NewsTabView>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+    with TickerProviderStateMixin {
   /// 动态分类索引
   final typeIndex = 0.obs;
 
@@ -564,10 +563,7 @@ class GoodsTabView extends StatefulWidget {
 }
 
 class _GoodsTabViewState extends State<GoodsTabView>
-    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+    with TickerProviderStateMixin {
   /// 控制器
   final controller = Get.find<CompanyController>();
 
@@ -582,6 +578,9 @@ class _GoodsTabViewState extends State<GoodsTabView>
     // if (widget.typeList.length <= 1) {
     //   return Container();
     // }
+
+    return getTemp();
+    /*
 
     if (widget.typeList.length > 1) {
       tabController =
@@ -606,6 +605,52 @@ class _GoodsTabViewState extends State<GoodsTabView>
                 : getList(""),
           ),
         ],
+      ),
+    );
+
+     */
+  }
+
+  Widget getTemp() {
+    /*
+    return ListView.builder(
+      primary: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 15,
+      itemBuilder: (BuildContext context, int index) {
+        return Container(
+          height: 100,
+          color: Colors.red.withOpacity((index + 1) / 15),
+        );
+      },
+    );
+    */
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      child: MediaQuery.removePadding(
+        context: context,
+        removeTop: true,
+        removeBottom: true,
+        // child: getList(""),
+
+        child: DSWaterfallFlow.builder(
+          itemCount: 10,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate:
+              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+          ),
+          itemBuilder: (BuildContext context, int index) {
+            return Container(
+              color: Colors.blue,
+              height: 150,
+            );
+          },
+        ),
       ),
     );
   }

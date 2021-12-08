@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/post_Create_Chatroom_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
@@ -52,6 +53,30 @@ mixin LiveStartPushService {
       );
     }
     return null;
+  }
+
+  /// 获取聊天室详情
+  ///
+  /// 参数：
+  ///
+  /// * [id] 类型: [String], 必填 主播用户id
+  ///
+  /// 结果：
+  ///
+  /// * [ChatroomInfo] - 如果为null则返回空的实体
+  ///
+  Future<ChatroomInfo> getChatroomInfo({required String id}) async {
+    try {
+      final _result = await ApiClient().getResult<ChatroomInfo>(
+          path: LiveApiKeys.chatroomInfo,
+          query: <String, String>{"userId": id});
+      if (_result.result && _result.data != null) {
+        return _result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getChatroomInfo", error: e);
+    }
+    return ChatroomInfo();
   }
 
   /// 获取推流地址
