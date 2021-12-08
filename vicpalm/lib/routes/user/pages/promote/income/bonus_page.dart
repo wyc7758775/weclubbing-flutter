@@ -13,6 +13,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/bonus_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -199,17 +200,23 @@ class _BonusPageState extends State<BonusPage> {
   /// 时间筛选
   Widget getDateTime() {
     return Container(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.wbSize.s12,
+        vertical: context.wbSize.s12,
+      ),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+        border: Border(
+          bottom: BorderSide(
+            color: context.color_f1f2f5,
+          ),
+        ),
       ),
       child: Row(
         children: [
           Container(
             constraints: const BoxConstraints(
-              minWidth: 65,
-            ),
+                // minWidth: 65,
+                ),
             child: Obx(() {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -245,8 +252,11 @@ class _BonusPageState extends State<BonusPage> {
                       _bonusController.startTime.value.isEmpty
                           ? "起始日期"
                           : _bonusController.startTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: context.t12.color_27292b(context),
                     ),
+                  ),
+                  SizedBox(
+                    height: context.wbSize.s4,
                   ),
                   DSTouchable(
                     onPress: () {
@@ -268,7 +278,7 @@ class _BonusPageState extends State<BonusPage> {
                       _bonusController.endTime.value.isEmpty
                           ? "结束日期"
                           : _bonusController.endTime.value,
-                      style: TextStyle(color: DSColors.black3, fontSize: 14),
+                      style: context.t12.color_27292b(context),
                     ),
                   ),
                 ],
@@ -289,20 +299,20 @@ class _BonusPageState extends State<BonusPage> {
                     return Text(
                       "限时奖励金￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.incomeWait ?? 0.0).toString())}",
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.color_858c96(context),
                       textAlign: TextAlign.end,
                     );
                   }),
                 ),
-                const SizedBox(
-                  width: 10,
+                SizedBox(
+                  width: context.wbSize.s10,
                 ),
                 Flexible(
                   child: Obx(() {
                     return Text(
                       "已获得￥${Util.getPriceInFen2yuan((_bonusController.incomeCount.income ?? 0.0).toString())}",
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12, color: DSColors.black9),
+                      style: context.t13.color_858c96(context),
                       textAlign: TextAlign.end,
                     );
                   }),
@@ -325,11 +335,20 @@ class _BonusPageState extends State<BonusPage> {
           return DSTouchable(
             onPress: () {},
             child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: DSColors.color_EE)),
+              margin: EdgeInsets.symmetric(
+                horizontal: context.wbSize.s12,
               ),
-              height: 85,
+              padding: EdgeInsets.symmetric(
+                vertical: context.wbSize.s12,
+              ),
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    color: context.color_f1f2f5,
+                  ),
+                ),
+              ),
+              // height: 85,
               child: Row(
                 children: [
                   Expanded(
@@ -477,22 +496,28 @@ class _BonusPageState extends State<BonusPage> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "奖励金",
-      body: Column(
-        children: [
-          Row(
-            children: filterMenuBarView(),
-          ),
-          Container(
-            width: MediaQuery.of(context).size.width,
-            height: 1,
-            color: DSColors.borderColor,
-          ),
-          getDateTime(),
-          // Obx(() {
-          //   return getRecords();
-          // }),
-          getRecords(),
-        ],
+      backgroundColor: context.color_ffffff,
+      body: Container(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).padding.bottom,
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: filterMenuBarView(),
+            ),
+            Container(
+              width: MediaQuery.of(context).size.width,
+              height: 1,
+              color: DSColors.borderColor,
+            ),
+            getDateTime(),
+            // Obx(() {
+            //   return getRecords();
+            // }),
+            getRecords(),
+          ],
+        ),
       ),
     );
   }

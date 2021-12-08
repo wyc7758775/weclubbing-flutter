@@ -7,8 +7,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/shopping_cart_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/inre_ward_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +31,9 @@ class LiveProductsView extends StatelessWidget {
   /// 商品分类索引
   final controller = Get.find<LivePlayController>();
 
+  ///  聊天室控制器
+  final liveChatController = Get.find<LiveChatController>();
+
   ///  列表控制器
   final listController = DSListController<InreWardResponseList>();
 
@@ -40,13 +45,15 @@ class LiveProductsView extends StatelessWidget {
     return Container(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height * 0.6,
+        padding: EdgeInsets.only(
+            bottom: MediaQueryData.fromWindow(window).padding.bottom),
         decoration: BoxDecoration(
             color: DSColors.white,
             borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(12), topRight: Radius.circular(12))),
-        // 商家列表大于1显示头部切换企业和分类 否则直接显示商品  没有商品就显示空白页
         child: Obx(() => Column(
               children: [
+                // 商家列表大于1显示头部切换企业和分类 否则直接显示商品  没有商品就显示空白页
                 controller.merchantList.length > 1
                     ? Container(
                         margin: const EdgeInsets.fromLTRB(12, 20, 0, 0),
@@ -410,7 +417,21 @@ class LiveProductsView extends StatelessWidget {
                         style: context.t14.color_red(context),
                       ),
                       Expanded(child: Container()),
-                      const Icon(Icons.share),
+                      DSTouchable(
+                          onPress: () {
+                            final _product = LiveChatSendProductEntity()
+                              ..id = item.id
+                              ..code = item.code
+                              ..title = item.title
+                              ..imgUrl = Commons.getGoodsImg(item.fileJson)[0]
+                                  as String
+                              ..maxPrice = item.maxPrice
+                              ..minPrice = item.minPrice
+                              ..total = item.total
+                              ..totalNum = item.totalNum;
+                            liveChatController.sendProductMessage(_product);
+                          },
+                          child: const Icon(Icons.share)),
                       const SizedBox(width: 12),
                       const Icon(Icons.shopping_cart_outlined),
                     ],

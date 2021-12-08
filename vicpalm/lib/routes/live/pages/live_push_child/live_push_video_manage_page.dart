@@ -84,7 +84,10 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
 
   Widget _itemBuilder(LivePushVideoManageList item, int index) {
     if (item.isPlay == 1 && selectIndex == -1) {
-      selectIndex = item.isPlay!;
+      selectIndex = index;
+      if (selectIndex == -2) {
+        selectIndex = -1;
+      }
     }
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -159,131 +162,139 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
     if (item.endTime != null) {
       livePushVideoTime = Duration(seconds: item.endTime!);
     }
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            _imageLeft(item),
-            const SizedBox(
-              width: 12,
-            ),
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          item.fileName ?? '',
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: DSColors.black,
+    return Obx(() {
+      final aa = _livePushController.isOpenRecordedPlayValue;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _imageLeft(item),
+              const SizedBox(
+                width: 12,
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item.fileName ?? '',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: DSColors.black,
+                            ),
                           ),
                         ),
+                        if (selectIndex == index && aa)
+                          Image.asset(
+                              "assets/images/live/live_playback_gif.gif",
+                              width: 52,
+                              height: 16),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    Text(
+                      '时长：${livePushVideoLength.dateTime.format(format: 'HH:mm:ss')}',
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: DSColors.black6,
                       ),
-                      if (selectIndex == index)
-                        Image.asset("assets/images/live/live_playback_gif.gif",
-                            width: 52, height: 16),
+                    ),
+                    const SizedBox(
+                      height: 4,
+                    ),
+                    Text(
+                      livePushVideoTime.dateTime
+                          .format(format: 'yyyy-MM-dd HH:mm'),
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: DSColors.black6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              DSTouchable(
+                onPress: () => handlePlayRecording(item, index),
+                child: Container(
+                  width: 60,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    // color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: Colors.blue,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        '确定播放',
+                        textAlign: TextAlign.center,
+                        style:
+                            CustomTheme.caption1.copyWith(color: Colors.blue),
+                      )
                     ],
                   ),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Text(
-                    '时长：${livePushVideoLength.dateTime.format(format: 'HH:mm:ss')}',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: DSColors.black6,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 4,
-                  ),
-                  Text(
-                    livePushVideoTime.dateTime
-                        .format(format: 'yyyy-MM-dd HH:mm'),
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: DSColors.black6,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            DSTouchable(
-              onPress: () => handlePlayRecording(item, index),
-              child: Container(
-                width: 60,
-                height: 20,
-                decoration: BoxDecoration(
-                  // color: Colors.white,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.blue,
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      '确定播放',
-                      textAlign: TextAlign.center,
-                      style: CustomTheme.caption1.copyWith(color: Colors.blue),
-                    )
-                  ],
                 ),
               ),
-            ),
-            const SizedBox(
-              width: 16,
-            ),
-            DSTouchable(
-              onPress: () => handleEditOrDelete(item),
-              child: SizedBox(
-                width: 36,
-                height: 20,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset("assets/images/live/live_record_point.png",
-                        width: 12, height: 12),
-                  ],
+              const SizedBox(
+                width: 16,
+              ),
+              DSTouchable(
+                onPress: () => handleEditOrDelete(item, index),
+                child: SizedBox(
+                  width: 36,
+                  height: 20,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Image.asset("assets/images/live/live_record_point.png",
+                          width: 12, height: 12),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ],
-    );
+            ],
+          ),
+        ],
+      );
+    });
   }
 
   /// 确定播放
   void handlePlayRecording(LivePushVideoManageList videoItem, int index) {
+    if (selectIndex == index) {
+      DSToast.show(text: "当前已是开启状态");
+      return;
+    }
     if (videoItem.fileId != null && videoItem.videoUrl != null) {
       _livePushController.setPlayRecording(_LiveStartController.chatroomId,
           videoItem.fileId.toString(), videoItem.videoUrl.toString());
-      setState(() {
-        selectIndex = index;
-      });
+      selectIndex = index;
     }
   }
 
   /// 编辑/删除面板
-  void handleEditOrDelete(LivePushVideoManageList videoItem) {
+  void handleEditOrDelete(LivePushVideoManageList videoItem, int index) {
     DSActionSheet.show(
-      actions: videoItem.isPlay == 1 ? editOrDeleteStopList : editOrDeleteList,
+      actions: selectIndex == index ? editOrDeleteStopList : editOrDeleteList,
       cancelText: '取消',
       fullWidth: true,
       onSelect: (item, index) {
@@ -314,8 +325,14 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
             },
           );
         } else if (item.name == '停止播放源') {
-          _livePushController
+          final stopPlay = _livePushController
               .stopPlayRecording(_LiveStartController.chatroomId);
+          if (stopPlay != null) {
+            setState(() {
+              selectIndex = -2;
+            });
+            DSToast.show(text: "已停止播放");
+          }
         }
       },
     );

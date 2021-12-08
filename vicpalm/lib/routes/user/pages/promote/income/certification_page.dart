@@ -49,47 +49,6 @@ class _CertificationPageState extends State<CertificationPage> {
     borderSide: BorderSide.none,
   );
 
-  /// 基础信息item
-  Widget basicInfoItemView({
-    String? title,
-    double? titleWidth = 60,
-    String? hint,
-    TextInputType? keyboarType,
-    String? value,
-    Function(String text)? onChange,
-    bool? isShowBorder = true,
-  }) {
-    return Column(
-      children: [
-        SizedBox(
-          height: 45,
-          child: DSFieldTheme(
-            data: DSFieldThemeData(
-              paddingHorizontal: 0,
-              titleWidth: titleWidth,
-              titleSize: 14,
-              titleColor: DSColors.black3,
-            ),
-            child: DSField.input(
-              textAlign: TextAlign.end,
-              title: title ?? "",
-              hint: hint ?? "",
-              value: value,
-              keyboarType: keyboarType,
-              change: onChange,
-            ),
-          ),
-        ),
-        if (isShowBorder!)
-          Container(
-            width: MediaQuery.of(context).size.width,
-            height: 1,
-            color: DSColors.color_E5,
-          ),
-      ],
-    );
-  }
-
   /// 选择提示框
   Widget selectPromptBoxItem({
     String? hint,
