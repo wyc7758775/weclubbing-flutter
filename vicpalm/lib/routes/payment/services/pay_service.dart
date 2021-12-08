@@ -787,12 +787,21 @@ mixin PayService {
         query: temp,
       );
 
-      if (_result.isDataValid) {
-        return _result.data!;
+      if (_result.result) {
+        if (_userController.payOff) {
+          if (_result.result) {
+            return PayResponseData()..needPay = false;
+          }
+        } else {
+          if (_result.isDataValid) {
+            return _result.data!;
+          }
+        }
       }
     } on Exception catch (e) {
       Logger().debug('giftPay', error: e);
     }
+    return null;
   }
 
   /// 推广升级
