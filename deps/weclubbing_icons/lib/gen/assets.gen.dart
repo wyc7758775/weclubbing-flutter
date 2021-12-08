@@ -23,7 +23,8 @@ class Assets {
 }
 
 class AssetGenImage extends AssetImage {
-  const AssetGenImage(String assetName) : super(assetName);
+  const AssetGenImage(String assetName)
+      : super(assetName, package: 'weclubbing_icons');
 
   Image image({
     Key? key,
@@ -80,7 +81,7 @@ class SvgGenImage {
     Key? key,
     bool matchTextDirection = false,
     AssetBundle? bundle,
-    String? package,
+    String? package = 'weclubbing_icons',
     double? width,
     double? height,
     BoxFit fit = BoxFit.contain,

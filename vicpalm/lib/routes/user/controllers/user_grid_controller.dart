@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/constants/page_keys
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/subbranch/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -126,6 +127,12 @@ class UserGripController {
         break;
       case '收货地址':
         Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+        break;
+      case '企业续费':
+        Get.toNamed<dynamic>(SettlePageKeys.settleInUpgrade);
+        break;
+      case '增值服务':
+        Get.toNamed<dynamic>(SettlePageKeys.settleInServices);
         break;
       case '协议管理':
         Get.toNamed<dynamic>(EsignPageKeys.agreementManagement);
