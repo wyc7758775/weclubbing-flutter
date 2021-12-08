@@ -74,53 +74,57 @@ class ImageRightLeftRow extends StatelessWidget {
     final pBox = paddingBox ?? context.wbSize.s12;
     final lStyle = leftStyle ?? context.t12;
     final rStyle = rightStyle ?? context.t12;
+    final rText = rightText ?? "";
+    final lText = leftText ?? "";
     return Container(
       padding: EdgeInsets.only(left: pLeft, right: pRight),
       height: height,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              if (imagePath != null && imagePath != "")
-                Row(
-                  children: [
-                    DSImage.asset(imagePath!,
-                        width: imageSize, height: imageSize),
-                    SizedBox(width: pBox),
-                  ],
-                ),
-              SizedBox(
-                width: 100,
-                child: Text(
-                  "$leftText",
-                  style: lStyle,
-                ),
-              )
-            ],
-          ),
-          const Expanded(child: SizedBox()),
-          Row(
-            children: [
-              Text("$rightText", style: rStyle),
-              if (arrowRight == true)
-                DSTouchable(
-                    onPress: () {
-                      if (arrowPress != null) {
-                        arrowPress!();
-                      }
-                    },
-                    child: Row(
-                      children: [
-                        const SizedBox(width: 6),
-                        Icon(Icons.keyboard_arrow_right,
-                            color: context.color_858c96, size: 20),
-                      ],
-                    )),
-            ],
-          )
-        ],
+      child: DSTouchable(
+        onPress: () {
+          if (arrowPress != null) {
+            arrowPress!();
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                if (imagePath != null && imagePath != "")
+                  Row(
+                    children: [
+                      DSImage.asset(imagePath!,
+                          width: imageSize, height: imageSize),
+                      SizedBox(width: pBox),
+                    ],
+                  ),
+                SizedBox(
+                  width: 100,
+                  child: Text(
+                    lText,
+                    style: lStyle,
+                  ),
+                )
+              ],
+            ),
+            const Expanded(child: SizedBox()),
+            Row(
+              children: [
+                Text(rText, style: rStyle),
+                if (arrowRight == true)
+                  DSTouchable(
+                      child: Row(
+                    children: [
+                      const SizedBox(width: 6),
+                      Icon(Icons.keyboard_arrow_right,
+                          color: context.color_858c96, size: 20),
+                    ],
+                  )),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }
