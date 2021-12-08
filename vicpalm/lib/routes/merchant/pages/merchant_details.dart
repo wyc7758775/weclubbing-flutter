@@ -579,9 +579,9 @@ class _GoodsTabViewState extends State<GoodsTabView>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    if (widget.typeList.length <= 1) {
-      return Container();
-    }
+    // if (widget.typeList.length <= 1) {
+    //   return Container();
+    // }
 
     if (widget.typeList.length > 1) {
       tabController =

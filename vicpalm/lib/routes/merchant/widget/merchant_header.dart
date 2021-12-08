@@ -619,7 +619,8 @@ class MerchantHeader extends StatelessWidget {
             ],
           ),
           MerchantTypeImage(
-              merchantType: merchantInfo.merchant?.merchantType ?? ""),
+            merchantType: merchantInfo.merchant?.merchantType ?? "",
+          ),
         ],
       ),
     );
