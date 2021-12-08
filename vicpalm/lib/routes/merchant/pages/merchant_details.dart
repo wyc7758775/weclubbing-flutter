@@ -15,32 +15,20 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_chart.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_document.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_elite.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_intro.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_news.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_list.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_project_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_sign_in_live.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_source.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/pages/estate_details.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
-import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+
+import 'company_details.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -57,7 +45,8 @@ class MerchantDetails extends StatefulWidget {
   _MerchantDetailsState createState() => _MerchantDetailsState();
 }
 
-class _MerchantDetailsState extends State<MerchantDetails> {
+class _MerchantDetailsState extends State<MerchantDetails>
+    with TickerProviderStateMixin {
   /// 控制器
   final controller = Get.find<CompanyController>();
 
@@ -117,9 +106,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 商品列表
   List<CompanyGoodsList> goodsList = <CompanyGoodsList>[].obs;
 
-  // /// 动态分类
-  // final typeList = <String>[].obs;
-
   /// 动态分类索引
   final typeIndex = 0.obs;
 
@@ -129,8 +115,11 @@ class _MerchantDetailsState extends State<MerchantDetails> {
   /// 工具类
   final helper = MerchantDetailsHelper();
 
-  // Offset offsetA = const Offset(15, kToolbarHeight + 100);
   final offsetA = const Offset(15, kToolbarHeight + 100).obs;
+
+  late TabController tabController;
+
+  bool isNewsFirst = false;
 
   /// 初始化tabBar
   void initTitleBarData() {
@@ -166,6 +155,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             {"title": tabProduct?.value ?? "活动商品", "tag": "product"},
             {"title": tabNews?.value ?? "企业动态", "tag": "news"}
           ];
+          isNewsFirst = false;
         } else {
           showGoods = false;
           showNews = true;
@@ -173,6 +163,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
             {"title": tabNews?.value ?? "企业动态", "tag": "news"},
             {"title": tabProduct?.value ?? "活动商品", "tag": "product"}
           ];
+          isNewsFirst = true;
         }
       }
     } else {
@@ -180,6 +171,7 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       titles = [
         {"title": tabNews?.value ?? "企业动态", "tag": "news"}
       ];
+      isNewsFirst = true;
     }
 
     titleList(titles);
@@ -197,6 +189,9 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     //
     // /// 小米
     // merchantCode = "664726862303105221";
+
+    tabController = TabController(length: 2, vsync: this);
+
     if (merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
@@ -257,74 +252,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     /// 获取企业详情
     final merchant = await controller.getCompanyInfo(merchantCode);
     merchantInfo(merchant);
-    if (merchantInfo.value.merchant?.template?.templateCode != "estate") {
-      /// 初始化tabBar   普通企业
-      initTitleBarData();
-
-      /// 商品列表
-      getGoodsListData();
-
-      /// 获取自控地图数据
-      getMerchantMapData();
-
-      /// 获取经营行业图表数据
-      getMerchantChartData();
-    } else {
-      /// 项目列表
-      estateController.getEstates(storeCode: merchantCode).then((projectList) {
-        if ((projectList.xList ?? []).isNotEmpty) {
-          helper.estateList(projectList.xList!);
-          helper.changeProjectIndex(0);
-        }
-      });
-
-      /// 楼市文档
-      estateController
-          .getProjectDocument(merchantCode: merchantCode)
-          .then((value) {
-        documentList.addAll(value);
-      });
-    }
-
-    /// 是否显示签到
-    controller
-        .getMerchantServiceIsVip(merchantCode: merchantCode)
-        .then((bool value) {
-      showSign(value);
-    });
-
-    /// 是否已签到
-    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
-      isSign(value);
-    });
-
-    /// 旗下精英数
-    controller.getMerchantElitesCount(merchantCode: merchantCode).then((value) {
-      countParent(value);
-    });
-
-    // getNewsDataList();
-  }
-
-  /// 资讯
-  Future<void> getNewsDataList() async {
-    final type = (merchantInfo.value.companyNewsTypes ?? []).isNotEmpty
-        ? merchantInfo.value.companyNewsTypes![typeIndex.value].type ?? ""
-        : "";
-
-    final value = await controller.getCompanyNewsList(
-        merchantCode: merchantCode, page: newsPageIndex, type: type);
-    if (newsPageIndex == 1) {
-      newsDataList.clear();
-    }
-    if (value.xList != null) {
-      newsDataList.addAll(value.xList!);
-      if (newsDataList.length == value.count) {
-        easyController.finishLoad(noMore: true);
-      }
-    } else {
-      easyController.finishLoad(noMore: true);
-    }
   }
 
   @override
@@ -334,7 +261,6 @@ class _MerchantDetailsState extends State<MerchantDetails> {
       body: DSLoader(
         request: () async {
           await getData();
-
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
@@ -346,676 +272,17 @@ class _MerchantDetailsState extends State<MerchantDetails> {
     );
   }
 
-  Widget getEState() {
-    return Obx(() {
-      return Stack(
-        children: [
-          Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQueryData.fromWindow(window).padding.bottom),
-            child: EasyRefresh(
-              controller: easyController,
-              onLoad: () async {
-                getNewsDataList();
-              },
-              child: CustomScrollView(
-                controller: helper.scrollController,
-                slivers: [
-                  /// 头
-                  MerchantHeader(
-                      merchantInfo: merchantInfo.value, helper: helper),
-
-                  SliverToBoxAdapter(
-                      child: MerchantIntro(merchantInfo: merchantInfo.value)),
-
-                  /// 签到
-                  SliverToBoxAdapter(
-                    child: Obx(() {
-                      return MerchantSignInLive(
-                        merchantInfo: merchantInfo.value,
-                        isSign: isSign.value,
-                        showSign: showSign.value,
-                      );
-                    }),
-                  ),
-
-                  /// 精英
-                  SliverToBoxAdapter(
-                    child: MerchantElite(
-                        merchantInfo: merchantInfo.value,
-                        countParent: countParent.value),
-                  ),
-                  SliverToBoxAdapter(
-                    child: MerchantSource(
-                      merchantInfo: merchantInfo.value,
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: MerchantProjectList(
-                      helper: helper,
-                    ),
-                  ),
-                  SliverToBoxAdapter(
-                    child: MerchantProjectMap(
-                      helper: helper,
-                    ),
-                  ),
-
-                  SliverToBoxAdapter(
-                    child: getGoodsList(),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Obx(() {
-                      if (documentList.isEmpty) {
-                        return Container();
-                      }
-                      return MerchantDocument(
-                        documentList: documentList,
-                      );
-                    }),
-                  ),
-                  SliverToBoxAdapter(
-                    child: getNewsListTitle(),
-                  ),
-                  SliverToBoxAdapter(
-                    child: getMerchantNewsList(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            left: offsetA.value.dx,
-            top: offsetA.value.dy,
-            child: Draggable(
-                childWhenDragging: Container(),
-                feedback: Material(
-                  color: Colors.transparent,
-                  child: Image.asset(
-                    "assets/images/merchant/icon_merchant_call.png",
-                    width: 44,
-                    height: 44,
-                  ),
-                ),
-                child: DSTouchable(
-                  child: Image.asset(
-                    "assets/images/merchant/icon_merchant_call.png",
-                    width: 44,
-                    height: 44,
-                  ),
-                ),
-                onDraggableCanceled: (Velocity velocity, Offset offset) {
-                  double x;
-                  double y;
-                  if (offset.dx > MediaQuery.of(context).size.width / 2) {
-                    x = MediaQuery.of(context).size.width - 44 - 15;
-                  } else {
-                    x = 15;
-                  }
-
-                  double bottomRes = MediaQuery.of(context).size.height -
-                      MediaQuery.of(context).padding.bottom -
-                      44;
-
-                  if (offset.dy < MediaQuery.of(context).size.height / 2) {
-                    if (offset.dy < MediaQuery.of(context).padding.top) {
-                      y = MediaQuery.of(context).padding.top + 44;
-                    } else {
-                      y = offset.dy;
-                    }
-                  } else {
-                    if (offset.dy > bottomRes) {
-                      y = bottomRes;
-                    } else {
-                      y = offset.dy;
-                    }
-                  }
-
-                  offsetA(Offset(x, y));
-
-                  // setState(() {});
-                }),
-          )
-        ],
-      );
-    });
-  }
-
-  /// 最新资讯标题
-  Widget getNewsListTitle() {
-    Future.delayed(const Duration(milliseconds: 50), () {
-      helper.getNewsY();
-    });
-    return Container(
-      key: helper.newsKey,
-      margin: const EdgeInsets.only(left: 12, right: 12, top: 12, bottom: 12),
-      child: Text(
-        "动态",
-        style: TextStyle(
-          color: DSColors.black,
-          fontSize: 17,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-    );
-  }
-
-  /// 商品列表
-  Widget getGoodsList() {
-    return DSTouchable(
-      child: Container(
-        margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: DSColors.white,
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(4),
-                  color: DSColors.color_F2),
-              child: Center(
-                child: Image.asset(
-                  "assets/images/merchant/icon_merchant_go.png",
-                  width: 28,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-                child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "商品列表",
-                  style: TextStyle(fontSize: 14, color: DSColors.primaryColor),
-                ),
-                const SizedBox(
-                  height: 6,
-                ),
-                Text(
-                  "快来看看有没有你喜欢的",
-                  style: TextStyle(fontSize: 12, color: DSColors.black9),
-                ),
-              ],
-            )),
-            Icon(
-              Icons.keyboard_arrow_right,
-              size: 20,
-              color: DSColors.black9,
-            )
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget getMerchant() {
-    return Scaffold(
-      backgroundColor: DSColors.color_F8,
-      body: Obx(() {
-        return EasyRefresh(
-          onRefresh: getData,
-          onLoad: () async {
-            newsPageIndex++;
-            getNewsDataList();
-          },
-          child: CustomScrollView(
-            slivers: [
-              MerchantHeader(merchantInfo: merchantInfo.value, helper: helper),
-              SliverToBoxAdapter(
-                  child: MerchantIntro(merchantInfo: merchantInfo.value)),
-              SliverToBoxAdapter(
-                child: Obx(() {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: MerchantSignInLive(
-                        merchantInfo: merchantInfo.value,
-                        isSign: isSign.value,
-                        showSign: showSign.value),
-                  );
-                }),
-              ),
-              SliverToBoxAdapter(
-                child: MerchantElite(
-                    merchantInfo: merchantInfo.value,
-                    countParent: countParent.value),
-              ),
-              SliverToBoxAdapter(
-                child: MerchantSource(
-                  merchantInfo: merchantInfo.value,
-                ),
-              ),
-              SliverToBoxAdapter(
-                  child: MerchantPartner(
-                merchantInfo: merchantInfo.value,
-              )),
-              SliverToBoxAdapter(
-                  child: MerchantPartnerNews(
-                merchantInfo: merchantInfo.value,
-              )),
-              if (merchantChartData.value.value != null ||
-                  (merchantMapData.value.xList ?? []).length > 1)
-                SliverToBoxAdapter(
-                  child: getCompanyChart(),
-                ),
-              const SliverToBoxAdapter(child: SizedBox(height: 12)),
-              SliverPersistentHeader(
-                pinned: true,
-                delegate: CustomSliverDelegate(
-                  child: getTabBar(context),
-                  minHeight: 50,
-                  maxHeight: 50,
-                ),
-              ),
-              if (showGoodsList.value)
-                SliverPersistentHeader(
-                    pinned: true,
-                    delegate: CustomSliverDelegate(
-                        minHeight:
-                            (merchantInfo.value.companyGoodsType?.typeList ??
-                                            [])
-                                        .length >
-                                    1
-                                ? 60
-                                : 12,
-                        maxHeight:
-                            (merchantInfo.value.companyGoodsType?.typeList ??
-                                            [])
-                                        .length >
-                                    1
-                                ? 60
-                                : 12,
-                        child: getTypeView())),
-              if (showGoodsList.value)
-                SliverToBoxAdapter(child: getGoods(context)),
-              if (showGoodsList.value && newsDataList.isNotEmpty)
-                SliverToBoxAdapter(
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(
-                        horizontal: 80, vertical: 30),
-                    child: DSTouchable(
-                      onPress: () {
-                        showNewsList(true);
-                        showGoodsList(false);
-                      },
-                      child: Container(
-                        height: 32,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: DSColors.primaryColor),
-                          borderRadius:
-                              const BorderRadius.all(Radius.circular(20)),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "点击查看企业动态",
-                            style: TextStyle(
-                                color: DSColors.primaryColor, fontSize: 15),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              if (showNewsList.value)
-                SliverPersistentHeader(
-                    pinned: true,
-                    delegate: CustomSliverDelegate(
-                        minHeight: 60, maxHeight: 60, child: getNewsType())),
-              if (showNewsList.value)
-                SliverToBoxAdapter(
-                  child: getMerchantNewsList(),
-                )
-            ],
-          ),
-        );
-      }),
+    return CompanyDetails(
+      companyInfo: merchantInfo.value,
+      helper: helper,
     );
   }
 
-  /// 企业动态
-  Widget getNewsType() {
-    return Container(
-      color: DSColors.color_F8,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          /*
-          Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              margin: const EdgeInsets.only(top: 10),
-              child: DSText(
-                data: "动态",
-                style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: DSColors.black),
-              )),
-          */
-          getTypeView(),
-        ],
-      ),
-    );
-  }
-
-  /// 分类
-  Widget getTypeView() {
-    return Obx(() {
-      List<Widget> list = [];
-
-      if (showGoodsList.value) {
-        final _goodsType = merchantInfo.value.companyGoodsType;
-        if (_goodsType == null) {
-          return Container();
-        }
-
-        list = (_goodsType.typeList).asMap().keys.map((index) {
-          return DSTagTheme(
-              data: DSTagThemeData(
-                color: classIndex.value == index
-                    ? DSColors.primaryColor
-                    : DSColors.white,
-                titleStyle: TextStyle(
-                  color: classIndex.value == index
-                      ? DSColors.white
-                      : DSColors.black,
-                ),
-              ),
-              child: DSTag(
-                click: () {
-                  classIndex.value = index;
-                  goodsPageIndex = 1;
-                  getGoodsListData();
-                },
-                title: _goodsType.typeList[index].name ?? "",
-              ));
-        }).toList();
-      } else {
-        final _newsType = merchantInfo.value.companyNewsTypes;
-        if (_newsType == null) {
-          return Container();
-        }
-
-        list = _newsType.asMap().keys.map((index) {
-          return DSTagTheme(
-              data: DSTagThemeData(
-                color: typeIndex.value == index
-                    ? DSColors.primaryColor
-                    : DSColors.white,
-                titleStyle: TextStyle(
-                  color: typeIndex.value == index
-                      ? DSColors.white
-                      : DSColors.black,
-                ),
-              ),
-              child: DSTag(
-                click: () {
-                  typeIndex.value = index;
-                  newsPageIndex = 1;
-                  Future.delayed(Duration.zero, () {
-                    getNewsDataList();
-                  });
-                },
-                title: _newsType[index].typeName ?? "",
-              ));
-        }).toList();
-      }
-
-      return list.length > 1
-          ? Container(
-              height: 60,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              color: DSColors.color_F8,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Wrap(
-                        spacing: 15,
-                        children: list,
-                      ),
-                    ),
-                  ),
-                  if (showGoodsList.value)
-                    DSTouchable(
-                      onPress: () {
-                        Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
-                                arguments: merchantInfo
-                                        .value.companyGoodsType?.typeList ??
-                                    [])!
-                            .then((dynamic value) {
-                          if (value != null) {
-                            classIndex.value = value as int;
-                            goodsPageIndex = 1;
-                            getGoodsListData();
-                          }
-                        });
-                      },
-                      child: Image.asset(
-                        "assets/images/merchant/icon_merchant_class_more.png",
-                        width: 20,
-                      ),
-                    ),
-                ],
-              ),
-            )
-          : Container();
-    });
-  }
-
-  Widget getMerchantNewsList() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        /*
-        child:
-            DSList<CompanyNewsList>.list(requestNetworkData: (int page) async {
-          final type = (merchantInfo.value.companyNewsTypes ?? []).isNotEmpty
-              ? merchantInfo.value.companyNewsTypes![typeIndex.value].type ?? ""
-              : "";
-
-          final value = await controller.getCompanyNewsList(
-              merchantCode: merchantCode, page: page, type: type);
-          if (newsPageIndex == 1) {
-            newsDataList.clear();
-          }
-          if (value.xList != null) {
-            newsDataList.addAll(value.xList!);
-          }
-
-          return DSListRequestNetworkResult(
-            noMore: value.page == page,
-            data: value.xList!,
-          );
-        }, itemBuilder: (CompanyNewsList item, int index) {
-          return CompanyNewsItem(
-            dataList: newsDataList,
-            index: index,
-            helper: helper,
-          );
-        }),
-        */
-        child: Obx(() {
-          return ListView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            itemCount: newsDataList.length,
-            itemBuilder: (BuildContext context, int index) {
-              return CompanyNewsItem(
-                dataList: newsDataList,
-                index: index,
-                helper: helper,
-              );
-            },
-          );
-        }),
-      ),
-    );
-  }
-
-  /// 图表
-  Widget getCompanyChart() {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-          color: DSColors.white),
-      child: Column(
-        children: [
-          // MapWidget(),
-          Obx(() {
-            if ((merchantMapData.value.xList ?? []).isEmpty) {
-              return Container();
-            }
-            return MerchantMap(
-              dataList: merchantMapData.value.xList!,
-              width: MediaQuery.of(context).size.width - 48,
-              height: MediaQuery.of(context).size.width - 48 - 30,
-            );
-          }),
-          Obx(() {
-            if (merchantChartData.value.value == null) {
-              return Container();
-            }
-            return MerchantChartCircular(data: merchantChartData.value);
-          }),
-        ],
-      ),
-    );
-  }
-
-  /// 标题栏tabBar
-  Widget getTabBar(BuildContext context) {
-    return Obx(() {
-      if (titleList.isEmpty) {
-        return Container();
-      }
-
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10), topRight: Radius.circular(10)),
-          color: DSColors.white,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: titleList.asMap().keys.map((index) {
-                bool isCheck = false;
-                if (titleList[index]["tag"].toString() == "product" &&
-                    showGoodsList.value) {
-                  isCheck = true;
-                }
-                if (titleList[index]["tag"].toString() == "news" &&
-                    showNewsList.value) {
-                  isCheck = true;
-                }
-                return DSTouchable(
-                  onPress: () {
-                    if (titleList[index]["tag"].toString() == "product") {
-                      showGoodsList(true);
-                      showNewsList(false);
-                    } else {
-                      showGoodsList(false);
-                      showNewsList(true);
-                    }
-                  },
-                  child: Column(
-                    children: [
-                      Text(
-                        titleList[index]["title"].toString(),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color:
-                              isCheck ? DSColors.primaryColor : DSColors.black6,
-                        ),
-                      ),
-                      if (isCheck)
-                        Container(
-                          height: 3,
-                          width: 28,
-                          margin: const EdgeInsets.only(top: 2),
-                          decoration: BoxDecoration(
-                            color: DSColors.primaryColor,
-                            borderRadius:
-                                const BorderRadius.all(Radius.circular(2)),
-                          ),
-                        )
-                    ],
-                  ),
-                );
-              }).toList(),
-            )
-          ],
-        ),
-      );
-    });
-  }
-
-  /// 活动商品
-  Widget getGoods(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        child: Obx(() {
-          return DSWaterfallFlow.builder(
-            itemCount: goodsList.length, //_homeController.productList.length,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate:
-                const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              final _goods = goodsList[index];
-              final _company = _goods.merchant;
-              // final Map<String, dynamic> _goodsImages = json.decode(
-              //   _goods.fileJson.toString(),
-              // ) as Map<String, dynamic>;
-
-              final image = Commons.getGoodsPoster(_goods.fileJson.toString());
-
-              return DSTouchable(
-                onPress: () {
-                  Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
-                      parameters: {"code": _goods.code});
-                },
-                child: VideoGoodsView(
-                  // id: _goods.id,
-                  companyName: _company.name,
-                  goodsName: _goods.title,
-                  companyImage: _company.bgUrls[0],
-                  price: _goods.minPriceYuan,
-                  goodsImage: image,
-                  goodsProductType: _goods.product.typeCode,
-                  logistics: _goods.addressType,
-                  typeCode: _goods.typeCode,
-                ),
-              );
-            },
-          );
-        }),
-      ),
+  Widget getEState() {
+    return EstateDetails(
+      merchantInfo: merchantInfo.value,
+      helper: helper,
     );
   }
 }
@@ -1167,5 +434,218 @@ class MerchantDetailsHelper {
     newsHeight = temp.size.height;
 
     return {"y": y, "height": temp.size.height};
+  }
+}
+
+///
+class NewsTabView extends StatefulWidget {
+  ///
+  const NewsTabView({
+    Key? key,
+    required this.typeList,
+    required this.merchantCode,
+    required this.helper,
+    required this.onCreateTabController,
+  }) : super(key: key);
+
+  ///
+  final List<CompanyNewsType> typeList;
+
+  /// 企业数据辅助
+  final MerchantDetailsHelper helper;
+
+  /// 企业Code
+  final String merchantCode;
+
+  ///
+  final Function(TabController controller) onCreateTabController;
+
+  @override
+  _NewsTabViewState createState() => _NewsTabViewState();
+}
+
+class _NewsTabViewState extends State<NewsTabView>
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  /// 动态分类索引
+  final typeIndex = 0.obs;
+
+  /// 控制器
+  final controller = Get.find<CompanyController>();
+
+  /// 资讯列表
+  final newsDataList = <CompanyNewsList>[];
+
+  ///
+  late TabController tabController;
+
+  @override
+  // ignore: must_call_super
+  Widget build(BuildContext context) {
+    if (widget.typeList.length > 1) {
+      tabController =
+          TabController(length: widget.typeList.length, vsync: this);
+      tabController.addListener(() {
+        typeIndex(tabController.index);
+      });
+      widget.onCreateTabController(tabController);
+    }
+    return Container(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          Flexible(
+            child: widget.typeList.length > 1
+                ? TabBarView(
+                    controller: tabController,
+                    children: widget.typeList.map((typeInfo) {
+                      return getList(typeInfo.type ?? "");
+                    }).toList(),
+                  )
+                : getList(""),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget getList(String type) {
+    return DSList<CompanyNewsList>.list(
+        refreshable: false,
+        primary: true,
+        requestNetworkData: (int page) async {
+          final value = await controller.getCompanyNewsList(
+              merchantCode: widget.merchantCode, page: page, type: type);
+          if (page == 1) {
+            newsDataList.clear();
+          }
+          if (value.xList != null) {
+            newsDataList.addAll(value.xList!);
+          }
+
+          return DSListRequestNetworkResult(
+            noMore: value.page == page,
+            data: value.xList!,
+          );
+        },
+        itemBuilder: (CompanyNewsList item, int index) {
+          return CompanyNewsItem(
+            dataList: newsDataList,
+            index: index,
+            helper: widget.helper,
+          );
+        });
+  }
+}
+
+///
+class GoodsTabView extends StatefulWidget {
+  ///
+  const GoodsTabView(
+      {Key? key,
+      required this.merchantCode,
+      required this.typeList,
+      required this.onCreateTabController})
+      : super(key: key);
+
+  ///
+  final String merchantCode;
+
+  /// 分类列表
+  final List<CompanyGoodsTypeList> typeList;
+
+  ///
+  final Function(TabController controller) onCreateTabController;
+
+  @override
+  _GoodsTabViewState createState() => _GoodsTabViewState();
+}
+
+class _GoodsTabViewState extends State<GoodsTabView>
+    with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  /// 控制器
+  final controller = Get.find<CompanyController>();
+
+  final classIndex = 0.obs;
+
+  ///
+  late TabController tabController;
+
+  @override
+  // ignore: must_call_super
+  Widget build(BuildContext context) {
+    // if (widget.typeList.length <= 1) {
+    //   return Container();
+    // }
+
+    if (widget.typeList.length > 1) {
+      tabController =
+          TabController(length: widget.typeList.length, vsync: this);
+      tabController.addListener(() {
+        classIndex(tabController.index);
+      });
+      widget.onCreateTabController(tabController);
+    }
+    return Container(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          Flexible(
+            child: widget.typeList.length > 1
+                ? TabBarView(
+                    controller: tabController,
+                    children: widget.typeList.map((typeInfo) {
+                      return getList(typeInfo.code ?? "");
+                    }).toList(),
+                  )
+                : getList(""),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget getList(String type) {
+    return DSList<CompanyGoodsList>.waterfallFlow(
+        refreshable: false,
+        waterfallFlowCrossAxisCount: 2,
+        waterfallFlowMainAxisSpacing: 10,
+        waterfallFlowCrossAxisSpacing: 10,
+        primary: true,
+        requestNetworkData: (page) async {
+          final result = await controller.getMerchantGoodsList(
+              merchantCode: widget.merchantCode, page: page, typeCode: type);
+
+          return DSListRequestNetworkResult(
+            noMore: result.page >= page,
+            data: result.xList,
+          );
+        },
+        itemBuilder: (CompanyGoodsList _goods, int index) {
+          final _company = _goods.merchant;
+          final image = Commons.getGoodsPoster(_goods.fileJson.toString());
+          return DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                  parameters: {"code": _goods.code});
+            },
+            child: VideoGoodsView(
+              // id: _goods.id,
+              companyName: _company.name,
+              goodsName: _goods.title,
+              companyImage: _company.bgUrls[0],
+              price: _goods.minPriceYuan,
+              goodsImage: image,
+              goodsProductType: _goods.product.typeCode,
+              logistics: _goods.addressType,
+              typeCode: _goods.typeCode,
+            ),
+          );
+        });
   }
 }

@@ -19,7 +19,7 @@ class LivePageKeys {
   static const String LiveDetailPage = '/LiveDetailPage';
 
   /// 直播-主播端-录播视频
-  static const String LiveVideoManagePage = '/LiveVideoManagePage';
+  static const String LivePushVideoManagePage = '/LivePushVideoManagePage';
 
   /// 视频播放页
   static const String playVoid = '/playVoid';

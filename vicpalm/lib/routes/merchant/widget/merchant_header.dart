@@ -91,8 +91,8 @@ class MerchantHeader extends StatelessWidget {
                 ),
               ),
             ),
-            if (merchantInfo.merchant?.template?.templateCode == "estate")
-              getTabBar(context),
+            // if (merchantInfo.merchant?.template?.templateCode == "estate")
+            //   getTabBar(context),
             Row(
               children: [
                 if (merchantInfo.merchant?.template?.templateCode == "estate")
@@ -296,7 +296,7 @@ class MerchantHeader extends StatelessWidget {
           child: Stack(
             children: [
               DSSwipe(
-                autoPlay: true,
+                autoPlay: false,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 270,
@@ -619,7 +619,8 @@ class MerchantHeader extends StatelessWidget {
             ],
           ),
           MerchantTypeImage(
-              merchantType: merchantInfo.merchant?.merchantType ?? ""),
+            merchantType: merchantInfo.merchant?.merchantType ?? "",
+          ),
         ],
       ),
     );

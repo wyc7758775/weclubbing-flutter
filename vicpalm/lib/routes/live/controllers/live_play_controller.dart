@@ -19,6 +19,8 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.d
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'live_chat_controller.dart';
+
 /// 控制器
 class LivePlayController extends GetxController with CService, LivePushService {
   /// 初始化
@@ -144,6 +146,9 @@ class LivePlayController extends GetxController with CService, LivePushService {
     _aliPlayerController(value);
   }
 
+  ///  im 控制器
+  final chatController = Get.find<LiveChatController>();
+
   ///  socket 控制器
   final socketController = Get.find<WBSocketController>();
 
@@ -207,6 +212,9 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> initChatroomInfo({required String id}) async {
     chatroomInfo = await getChatroomInfo(id: id);
+    if (chatroomInfo.id != null) {
+      chatController.init(chatroomInfo.id!);
+    }
     url = await getUrl(chatroomId: chatroomInfo.id ?? "");
   }
 
@@ -258,10 +266,15 @@ class LivePlayController extends GetxController with CService, LivePushService {
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
     if ((type.typeList ?? []).isNotEmpty) {
-      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.insert(
+          0,
+          EventTypesTypeList()
+            ..name = "全部商品"
+            ..count = type.allCount);
       type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
-        ..code = "0");
+        ..code = "0"
+        ..count = type.otherCount);
     }
   }
 

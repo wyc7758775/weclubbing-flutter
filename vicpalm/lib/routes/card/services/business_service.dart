@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
@@ -239,11 +240,12 @@ mixin BusinessCardService {
   Future<bool?> topNewsInClerk({required String id}) async {
     try {
       final result = await ApiClient().postResult<bool>(
-          path: MyCardApi.updateNewsStatusByTopSort,
-          query: <String, String>{
-            'id': id,
-          },
-          showLoading: true);
+        path: MyCardApi.updateNewsStatusByTopSort,
+        query: <String, String>{
+          'id': id,
+        },
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data;
@@ -261,11 +263,12 @@ mixin BusinessCardService {
   Future<bool?> isShowNewsInClerk({required String id}) async {
     try {
       final result = await ApiClient().postResult<bool>(
-          path: MyCardApi.updateNewsStatusByShow,
-          query: <String, String>{
-            'id': id,
-          },
-          showLoading: true);
+        path: MyCardApi.updateNewsStatusByShow,
+        query: <String, String>{
+          'id': id,
+        },
+        showLoading: true,
+      );
 
       if (result.data != null) {
         return result.data!;
@@ -323,6 +326,107 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getLastSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取名片模版列表
+  ///
+  Future<List<BusinessCardSignListList>?> getSignContextList({
+    required String clerkId,
+    String type = 'public',
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<BusinessCardSignListEntity>(
+        path: MyCardApi.signContextList,
+        query: <String, String>{
+          'clerkId': clerkId,
+          'type': type,
+        },
+      );
+
+      if (_result.data != null &&
+          _result.data!.xList != null &&
+          _result.data!.xList!.isNotEmpty) {
+        return _result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getLastSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 添加新的名片模版
+  /// @content: 模版内容
+  /// @clerkId: 当前名片的ID
+  Future<String?> addSignContext({
+    required String content,
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.signAdd,
+        query: <String, String>{
+          "content": content,
+          "clerkId": clerkId,
+          "title": content,
+          "type": "public",
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'addSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 删除名片
+  Future<String?> deleteSignContext({required String id}) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.signDelete,
+        query: <String, String>{
+          "id": id,
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'addSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 更新最新的使用模版
+  Future<String?> updateLatestSignContext({
+    required String id,
+    required String clerkId,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.saveSign,
+        query: <String, String>{
+          "id": id,
+          "clerkId": clerkId,
+        },
+        showLoading: true,
+      );
+      return _result.data;
+    } catch (error) {
+      Logger().debug(
+        'updateLatestSignContext',
         error: error,
       );
     }

@@ -1,25 +1,42 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// 企业精英
-class MerchantElite extends StatelessWidget {
+class MerchantElite extends StatefulWidget {
   ///
-  const MerchantElite(
-      {Key? key, required this.merchantInfo, required this.countParent})
-      : super(key: key);
+  const MerchantElite({Key? key, required this.merchantInfo}) : super(key: key);
 
   /// 企业实体
   final CompanyInfo merchantInfo;
 
-  /// 企业精英人数
-  final int countParent;
+  @override
+  _MerchantEliteState createState() => _MerchantEliteState();
+}
+
+class _MerchantEliteState extends State<MerchantElite> {
+  final countParent = 0.obs;
+  final controller = Get.find<CompanyController>();
+
+  @override
+  void initState() {
+    super.initState();
+
+    /// 旗下精英数
+    controller
+        .getMerchantElitesCount(
+            merchantCode: widget.merchantInfo.merchant?.code ?? "")
+        .then((value) {
+      countParent(value);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     String countStr = "";
-    final isPartner = merchantInfo.role;
+    final isPartner = widget.merchantInfo.role;
     if (countParent <= 20 && isPartner != null && int.parse(isPartner) < 0) {
       countStr = "1-20";
     } else {

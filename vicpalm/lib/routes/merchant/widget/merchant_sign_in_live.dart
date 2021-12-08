@@ -9,65 +9,78 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 /// 签到
 class MerchantSignInLive extends StatefulWidget {
   ///
-  MerchantSignInLive({
+  const MerchantSignInLive({
     Key? key,
     required this.merchantInfo,
-    required this.isSign,
-    required this.showSign,
   }) : super(key: key);
 
   /// 企业实体
   final CompanyInfo merchantInfo;
-
-  /// 是否已签到
-  bool isSign;
-
-  /// 是否显示签到
-  final bool showSign;
 
   @override
   _MerchantSignInLiveState createState() => _MerchantSignInLiveState();
 }
 
 class _MerchantSignInLiveState extends State<MerchantSignInLive> {
+  final controller = Get.find<CompanyController>();
+
+  late String merchantCode;
+
+  final showSign = false.obs;
+
+  final isSign = false.obs;
+
   @override
   void initState() {
     super.initState();
-  }
 
-  /// 企业数据控制器
-  final controller = Get.find<CompanyController>();
+    merchantCode = widget.merchantInfo.merchant?.code ?? "";
+
+    /// 是否显示签到
+    controller
+        .getMerchantServiceIsVip(merchantCode: merchantCode)
+        .then((bool value) {
+      showSign(value);
+    });
+
+    /// 是否已签到
+    controller.checkSignInStatus(merchantCode: merchantCode).then((value) {
+      isSign(value);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    Widget result = Container();
+    return Obx(() {
+      Widget result = Container();
 
-    if (widget.showSign && widget.merchantInfo.merchant?.isLive == 1) {
-      result = Column(
-        children: [
-          getSign(),
-          Container(
-            height: 0.5,
-            color: DSColors.borderColor,
-            margin: const EdgeInsets.symmetric(horizontal: 12),
-          ),
-          getLive(),
-        ],
+      if (showSign.value && widget.merchantInfo.merchant?.isLive == 1) {
+        result = Column(
+          children: [
+            getSign(),
+            Container(
+              height: 0.5,
+              color: DSColors.borderColor,
+              margin: const EdgeInsets.symmetric(horizontal: 12),
+            ),
+            getLive(),
+          ],
+        );
+      } else if (showSign.value && widget.merchantInfo.merchant?.isLive != 1) {
+        result = getSign();
+      } else if (!showSign.value && widget.merchantInfo.merchant?.isLive == 1) {
+        result = getLive();
+      }
+
+      return Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: DSColors.white,
+        ),
+        margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+        child: result,
       );
-    } else if (widget.showSign && widget.merchantInfo.merchant?.isLive != 1) {
-      result = getSign();
-    } else if (!widget.showSign && widget.merchantInfo.merchant?.isLive == 1) {
-      result = getLive();
-    }
-
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: DSColors.white,
-      ),
-      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
-      child: result,
-    );
+    });
   }
 
   ///
@@ -79,7 +92,7 @@ class _MerchantSignInLiveState extends State<MerchantSignInLive> {
         borderRadius: BorderRadius.circular(12),
         color: DSColors.white,
       ),
-      child: !widget.isSign
+      child: !isSign.value
           ? Row(
               children: [
                 Image.asset(
@@ -132,7 +145,7 @@ class _MerchantSignInLiveState extends State<MerchantSignInLive> {
                                   widget.merchantInfo.merchant?.code ?? "")
                           .then((value) {
                         if (value) {
-                          widget.isSign = false;
+                          isSign(false);
                           setState(() {});
                         }
                       });

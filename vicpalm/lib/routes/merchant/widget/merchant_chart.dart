@@ -1,225 +1,94 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
-import 'package:fl_chart/fl_chart.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import 'merchant_map.dart';
 
 ///  环形图
 
 class MerchantChart extends StatefulWidget {
   ///
-  const MerchantChart({Key? key, required this.data}) : super(key: key);
+  const MerchantChart({Key? key, required this.merchantInfo}) : super(key: key);
 
   /// 数据
-  final MerchantChartEntity data;
+  final CompanyInfo merchantInfo;
 
   @override
   _MerchantChartState createState() => _MerchantChartState();
 }
 
 class _MerchantChartState extends State<MerchantChart> {
-  ///
-  int touchedIndex = -1;
+  final controller = Get.find<CompanyController>();
 
-  List<dynamic> dataList = <dynamic>[];
+  /// 行业图表数据
+  final merchantChartData = MerchantChartEntity().obs;
+
+  /// 自控地图数据
+  final merchantMapData = MerchantMapInfo().obs;
 
   @override
   void initState() {
+    controller
+        .getMerchantChartData(
+            merchantCode: widget.merchantInfo.merchant?.code ?? "")
+        .then((value) {
+      merchantChartData(value);
+    });
+    controller
+        .getMerchantMapData(
+            merchantCode: widget.merchantInfo.merchant?.code ?? "")
+        // .getMerchantMapData(merchantCode: "664726862303105221")
+        .then((value) {
+      merchantMapData(value);
+    });
+
     super.initState();
-    final value = widget.data.value ?? "";
-    if (value.isNotEmpty) {
-      final temp = json.decode(value) as Map;
-      dataList = temp["businessScope"] as List;
-      setState(() {});
-    }
-  }
-
-  ///
-  void ref() async {
-    Future<dynamic>.delayed(const Duration(seconds: 3), () {
-      if (touchedIndex >= 3) {
-        touchedIndex = 0;
-      } else {
-        touchedIndex++;
-      }
-      setState(() {});
-      ref();
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        SizedBox(
-          width: MediaQuery.of(context).size.width - 48,
-          child: AspectRatio(
-            aspectRatio: 2,
-            child: PieChart(
-              PieChartData(
-                  startDegreeOffset: 270,
-                  pieTouchData: PieTouchData(
-                      enabled: false,
-                      touchCallback: (pieTouchResponse) {
-                        setState(() {
-                          if (pieTouchResponse.touchedSection == null) {
-                            touchedIndex = -1;
-                            return;
-                          }
-                          touchedIndex = pieTouchResponse
-                              .touchedSection!.touchedSectionIndex;
-                        });
-                      }),
-                  borderData: FlBorderData(
-                    show: false,
-                  ),
-                  sectionsSpace: 0,
-                  centerSpaceRadius: 40,
-                  sections: showingSections()),
-            ),
-          ),
-        ),
-        Column(
-          mainAxisSize: MainAxisSize.max,
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: const <Widget>[
-            Indicator(
-              color: Color(0xff0293ee),
-              text: 'First',
-              isSquare: true,
-            ),
-            SizedBox(
-              height: 4,
-            ),
-            Indicator(
-              color: Color(0xfff8b250),
-              text: 'Second',
-              isSquare: true,
-            ),
-            SizedBox(
-              height: 4,
-            ),
-            Indicator(
-              color: Color(0xff845bef),
-              text: 'Third',
-              isSquare: false,
-            ),
-            SizedBox(
-              height: 4,
-            ),
-            Indicator(
-              color: Color(0xff13d38e),
-              text: 'Fourth',
-              isSquare: true,
-            ),
-            SizedBox(
-              height: 18,
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  ///  数据源
-  List<PieChartSectionData> showingSections() {
-    return List.generate(4, (i) {
-      final isTouched = i == touchedIndex;
-      final fontSize = isTouched ? 14.0 : 0.0;
-      final radius = isTouched ? 20.0 : 15.0;
-      switch (i) {
-        case 0:
-          return PieChartSectionData(
-            color: const Color(0xff0293ee),
-            value: 40,
-            title: '40%',
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
-        case 1:
-          return PieChartSectionData(
-            color: const Color(0xfff8b250),
-            value: 30,
-            title: '30%',
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
-        case 2:
-          return PieChartSectionData(
-            color: const Color(0xff845bef),
-            value: 15,
-            title: '15%',
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
-        case 3:
-          return PieChartSectionData(
-            color: const Color(0xff13d38e),
-            value: 15,
-            title: '15%',
-            radius: radius,
-            titleStyle: TextStyle(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xffffffff)),
-          );
-        default:
-          throw Error();
-      }
-    });
-  }
-}
-
-///
-class Indicator extends StatelessWidget {
-  final Color color;
-  final String text;
-  final bool isSquare;
-  final double size;
-  final Color textColor;
-
-  ///  构造
-  const Indicator({
-    Key? key,
-    required this.color,
-    required this.text,
-    required this.isSquare,
-    this.size = 16,
-    this.textColor = const Color(0xff505050),
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: isSquare ? BoxShape.rectangle : BoxShape.circle,
-            color: color,
-          ),
-        ),
-        const SizedBox(
-          width: 4,
-        ),
-        Text(
-          text,
-          style: TextStyle(
-              fontSize: 16, fontWeight: FontWeight.bold, color: textColor),
-        )
-      ],
+    return Container(
+      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          color: DSColors.white),
+      child: Column(
+        children: [
+          Obx(() {
+            if ((merchantMapData.value.xList ?? []).length <= 1) {
+              return Container();
+            }
+            return Container(
+              margin: const EdgeInsets.only(top: 12),
+              child: MerchantMap(
+                dataList: merchantMapData.value.xList!,
+                width: MediaQuery.of(context).size.width - 48,
+                height: MediaQuery.of(context).size.width - 48 - 30,
+              ),
+            );
+          }),
+          Obx(() {
+            if (merchantChartData.value.value == null &&
+                (merchantMapData.value.xList ?? []).length <= 1) {
+              return Container();
+            } else if (merchantChartData.value.value == null &&
+                (merchantMapData.value.xList ?? []).length > 1) {
+              return const SizedBox(height: 12);
+            }
+            return Container(
+                margin: const EdgeInsets.only(top: 12, bottom: 12),
+                child: MerchantChartCircular(data: merchantChartData.value));
+          }),
+        ],
+      ),
     );
   }
 }
