@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
@@ -423,6 +424,13 @@ class PayController extends GetxController with PayService {
       });
     } else if (internalType == BuyType.upgrade) {
     } else if (internalType == BuyType.service) {
+      final temp = model as ServiceRequest;
+      temp.frpCode = selectPay;
+      servicePay(model: temp).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.merchantStep) {
     } else if (internalType == BuyType.userPay) {
     } else if (internalType == BuyType.merchantTypeBuy) {
