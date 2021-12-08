@@ -58,7 +58,7 @@ class LivePushBottomWidgets extends GetView<LivePushController> {
                       color: const Color(0xFF2F95FB),
                     ),
                     child: DSImage.asset(
-                      controller.isPushValue
+                      controller.isPushOrPauseValue
                           ? 'assets/images/live/live_buttom_pause.png'
                           : 'assets/images/live/live_buttom_player.png',
                       width: 36,

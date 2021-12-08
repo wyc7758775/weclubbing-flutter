@@ -160,6 +160,11 @@ class LivePushController extends GetxController
     // 计时器，获取直播间人数
     getLoadLivePeopleCount();
     startGetLoadLivePeopleCountTask();
+
+    if (_liveStartController.chatroomData.recordingUrl != null &&
+        _liveStartController.chatroomData.recordingUrl != '') {
+      isOpenRecordedPlayValue = true;
+    }
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -201,14 +206,14 @@ class LivePushController extends GetxController
   }
 
   /// 正在推流，还是暂停
-  final _isPush = false.obs;
+  final _isPushOrPause = false.obs;
 
   ///
-  bool get isPushValue => _isPush.value;
+  bool get isPushOrPauseValue => _isPushOrPause.value;
 
   ///
-  set isPushValue(bool value) {
-    _isPush(value);
+  set isPushOrPauseValue(bool value) {
+    _isPushOrPause(value);
   }
 
   /// 美颜类型，默认光滑
@@ -262,6 +267,17 @@ class LivePushController extends GetxController
     _livePeopleCount(value);
   }
 
+  /// 是否开启录播中
+  final _isOpenRecordedPlay = false.obs;
+
+  ///
+  bool get isOpenRecordedPlayValue => _isOpenRecordedPlay.value;
+
+  ///
+  set isOpenRecordedPlayValue(bool value) {
+    _isOpenRecordedPlay(value);
+  }
+
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
       return;
@@ -308,39 +324,70 @@ class LivePushController extends GetxController
     // 已开始推流
     if (isStartPushValue) {
       // 推流中，暂停推流，否则恢复推流
-      if (isPushValue) {
+      if (isPushOrPauseValue) {
         pausePush();
       } else {
         resumePush();
       }
-      isPushValue = !isPushValue;
+      isPushOrPauseValue = !isPushOrPauseValue;
     }
     // 未开始推流
     else {
-      void _start() {
-        // 开始推流
-        startPush();
-        isStartPushValue = true;
-        isPushValue = true;
-      }
-
-      if (_liveStartController.chatroomData.timePack == -1) {
+      // 是否正在播放录播视频
+      if (isOpenRecordedPlayValue) {
         DSDialog.show(
-          titleText: '直播开始提示',
-          messageText: '是否开始直播?',
-          confirmText: '开始直播',
-          onConfirm: _start,
+          titleText: '开启直播提示',
+          messageText: '目前正在播放录播中，确定关闭录播开启直播吗？',
+          cancelText: '取消',
+          confirmText: '确定',
+          onConfirm: stopPlayStartPush,
         );
       } else {
-        DSDialog.show(
-          titleText: '直播时长通知',
-          messageText:
-              "当前您的直播时长总计${_liveStartController.liveTotaTimeStr}已使用时长${_liveStartController.liveUseTimeStr},剩余时长${_liveStartController.liveRemaiTimeStr}",
-          confirmText: '继续开播',
-          onConfirm: _start,
-        );
+        startPushPrepare();
       }
     }
+  }
+
+  /// 如果开启了播放录播视频，先关闭才能开启直播
+  void stopPlayStartPush() async {
+    // 停止播放源，再播放
+    final stopPlay = await stopPlayRecording(_liveStartController.chatroomId);
+    if (stopPlay != null) {
+      /// 等于-1时不需要再做提示
+      if (_liveStartController.chatroomData.timePack == -1) {
+        startPushOnConfirm();
+      } else {
+        startPushPrepare();
+      }
+    }
+  }
+
+  /// 判断该主播是否受直播时长限制 -1不需要，大于-1需要
+  void startPushPrepare() {
+    if (_liveStartController.chatroomData.timePack == -1) {
+      DSDialog.show(
+        titleText: '直播开始提示',
+        messageText: '是否开始直播?',
+        confirmText: '开始直播',
+        onConfirm: startPushOnConfirm,
+      );
+    } else {
+      DSDialog.show(
+        titleText: '直播时长通知',
+        messageText:
+            "当前您的直播时长总计${_liveStartController.liveTotaTimeStr}已使用时长${_liveStartController.liveUseTimeStr},剩余时长${_liveStartController.liveRemaiTimeStr}",
+        confirmText: '继续开播',
+        onConfirm: startPushOnConfirm,
+      );
+    }
+  }
+
+  /// 确定开始直播
+  void startPushOnConfirm() {
+    // 开始推流
+    startPush();
+    isStartPushValue = true;
+    isPushOrPauseValue = true;
   }
 
   /// 开始推流
@@ -357,6 +404,8 @@ class LivePushController extends GetxController
       return;
     }
     pushController.stopPush();
+    isStartPushValue = false;
+    isPushOrPauseValue = false;
   }
 
   /// 暂停推流
@@ -832,16 +881,22 @@ class LivePushController extends GetxController
   }
 
   /// 设置视频为播放源
-  void setPlayRecording(
+  Future<bool?> setPlayRecording(
       String chatroomId, String fileId, String recordingUrl) async {
     try {
-      // 先停止，再播放
-      final stopPlay = await stopPlayRecording(chatroomId);
-      if (stopPlay != null) {
-        // 停止成功，开始播放录播
-        final _result =
-            await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
-        DSToast.show(text: _result?.message ?? "");
+      if (isStartPushValue) {
+        DSDialog.show(
+          titleText: '开启录播提示',
+          messageText: '当前正在直播中，是否确定关闭直播并开启录播?',
+          cancelText: '取消',
+          confirmText: '确定',
+          onConfirm: () {
+            stopPush();
+            startPlayRecording(chatroomId, fileId, recordingUrl);
+          },
+        );
+      } else {
+        startPlayRecording(chatroomId, fileId, recordingUrl);
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -852,12 +907,40 @@ class LivePushController extends GetxController
     }
   }
 
+  /// 停止推流并开启录播
+  Future<bool?> startPlayRecording(
+      String chatroomId, String fileId, String recordingUrl) async {
+    try {
+      // 先停止，再播放
+      final stopPlay = await stopPlayRecording(chatroomId);
+      if (stopPlay != null) {
+        // 停止成功，开始播放录播
+        final _result =
+            await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
+        if (_result != null && _result.result) {
+          isOpenRecordedPlayValue = true;
+        }
+        DSToast.show(text: _result?.message ?? "");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'startPlayRecording',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
   /// 停止播放源
   Future<bool?> stopPlayRecording(String chatroomId) async {
     try {
       final _result = await postLiveRecordingStopPlay(chatroomId);
       if (_result != null && _result.result) {
+        isOpenRecordedPlayValue = false;
         return true;
+      } else {
+        DSToast.show(text: _result?.message ?? "");
       }
     } catch (error, stackTrace) {
       Logger().debug(
