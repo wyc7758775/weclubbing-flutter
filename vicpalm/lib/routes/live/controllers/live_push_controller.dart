@@ -186,9 +186,6 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
-  ///  预播列表控制器
-  final livePushPreparesController = DSListController<LivePushPreparesList>();
-
   final _liveStartController = Get.find<LiveStartPushController>();
 
   /// 用户信息控制器
@@ -277,6 +274,12 @@ class LivePushController extends GetxController
   set isOpenRecordedPlayValue(bool value) {
     _isOpenRecordedPlay(value);
   }
+
+  ///  预播列表控制器
+  final livePushPreparesCtr = DSListController<LivePushPreparesList>();
+
+  /// 录播列表控制器
+  final livePushVideoListCtr = DSListController<LivePushVideoManageList>();
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -787,12 +790,31 @@ class LivePushController extends GetxController
           chatroomId: chatroomId,
           id: id);
       if (_result) {
+        livePushPreparesCtr.silentRefresh();
         return true;
       }
       return false;
     } catch (error, stackTrace) {
       Logger().debug(
         'getLoadAddandEditorPrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除预播
+  Future<bool?> getLoadDeletePrepare(String id, int index) async {
+    try {
+      final _result = await getDeletePrepare(id);
+      if (_result) {
+        // livePushPreparesCtr.removeAt(index, null);
+        return true;
+      }
+      return false;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadDeletePrepare',
         error: error,
         stackTrace: stackTrace,
       );
@@ -806,23 +828,6 @@ class LivePushController extends GetxController
       return res.toString();
     } else {
       return res.toString();
-    }
-  }
-
-  /// 删除预播
-  Future<bool?> getLoadDeletePrepare(String id) async {
-    try {
-      final _result = await getDeletePrepare(id: id);
-      if (_result) {
-        return true;
-      }
-      return false;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        'getLoadDeletePrepare',
-        error: error,
-        stackTrace: stackTrace,
-      );
     }
   }
 
@@ -854,6 +859,8 @@ class LivePushController extends GetxController
         fileName,
         fileBg,
       );
+      livePushVideoListCtr.silentRefresh();
+      // livePushVideoListCtr.removeAt(1,null);
       DSToast.show(text: _result?.message ?? "保存失败!");
     } catch (error, stackTrace) {
       Logger().debug(

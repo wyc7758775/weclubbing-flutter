@@ -289,7 +289,7 @@ mixin LivePushService {
       if (_result.message != null) {
         DSToast.show(text: _result.message);
       }
-      if (_result.isDataValid) {
+      if (_result.result) {
         return true;
       }
     } on Exception catch (e) {
@@ -302,7 +302,7 @@ mixin LivePushService {
   /// 参数：
   ///  *  [id] 类型: [String], 必填 文件ID
   ///
-  Future<bool> getDeletePrepare({required String id}) async {
+  Future<bool> getDeletePrepare(String id) async {
     var map = <String, dynamic>{
       'id': id,
     };

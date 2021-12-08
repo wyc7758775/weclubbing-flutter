@@ -72,6 +72,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
       children: [
         Expanded(
           child: DSList<LivePushVideoManageList>.list(
+            listController: _livePushController.livePushVideoListCtr,
             refreshable: true,
             itemBuilder: _itemBuilder,
             requestNetworkData: _livePushController.getRequestVideoManage,
