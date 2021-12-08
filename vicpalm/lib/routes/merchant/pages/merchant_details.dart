@@ -123,63 +123,7 @@ class _MerchantDetailsState extends State<MerchantDetails>
 
   bool isNewsFirst = false;
 
-  /// 初始化tabBar
-  void initTitleBarData() {
-    final _configs = merchantInfo.value.companyInfoConfig;
-    final _status = merchantInfo.value.companyStatus;
-
-    if (_configs == null) {
-      return;
-    }
-
-    CompanyInfoConfig? tabNews, tabProduct, tabSort;
-    for (final CompanyInfoConfig config in _configs) {
-      if (config.type == "clerkNewsName") {
-        tabNews = config;
-      } else if (config.type == "clerkProductName") {
-        tabProduct = config;
-      } else if (config.type == "merchantIndexCard") {
-        tabSort = config;
-      }
-    }
-
-    bool showGoods = false;
-    bool showNews = false;
-    List<Map<String, String>> titles = [];
-    if (_status != null &&
-        ((_status.event ?? 0) > 0 || (_status.eventCount ?? 0) > 0)) {
-      /// 智控分店名片里的商品列表和企业动态顺序展示：0（商品列表在前，企业动态在后），1（企业动态在前，商品列表在后），默认0;
-      if (tabSort != null) {
-        if (tabSort.value == "0") {
-          showGoods = true;
-          showNews = false;
-          titles = [
-            {"title": tabProduct?.value ?? "活动商品", "tag": "product"},
-            {"title": tabNews?.value ?? "企业动态", "tag": "news"}
-          ];
-          isNewsFirst = false;
-        } else {
-          showGoods = false;
-          showNews = true;
-          titles = [
-            {"title": tabNews?.value ?? "企业动态", "tag": "news"},
-            {"title": tabProduct?.value ?? "活动商品", "tag": "product"}
-          ];
-          isNewsFirst = true;
-        }
-      }
-    } else {
-      showNews = true;
-      titles = [
-        {"title": tabNews?.value ?? "企业动态", "tag": "news"}
-      ];
-      isNewsFirst = true;
-    }
-
-    titleList(titles);
-    showGoodsList(showGoods);
-    showNewsList(showNews);
-  }
+  final scrollController = ScrollController();
 
   @override
   void initState() {
@@ -197,7 +141,7 @@ class _MerchantDetailsState extends State<MerchantDetails>
     if (merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
-      // getData();
+      getData();
     }
 
     helper.scrollController.addListener(() {
@@ -254,12 +198,14 @@ class _MerchantDetailsState extends State<MerchantDetails>
     /// 获取企业详情
     final merchant = await controller.getCompanyInfo(merchantCode);
     merchantInfo(merchant);
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
+      /*
       body: DSLoader(
         request: () async {
           await getData();
@@ -271,13 +217,30 @@ class _MerchantDetailsState extends State<MerchantDetails>
               : getMerchant();
         },
       ),
+
+       */
+      body: DSRefresher.builder(
+        scrollController: scrollController,
+        onRefresh: getData,
+        builder: (BuildContext context, ScrollPhysics physics, Widget? header,
+            Widget? footer) {
+          if (merchantInfo.value.merchant == null) {
+            return Container();
+          }
+          return merchantInfo.value.merchant?.template?.templateCode == "estate"
+              ? getEState()
+              : getMerchant(physics);
+        },
+      ),
     );
   }
 
-  Widget getMerchant() {
+  Widget getMerchant(ScrollPhysics physics) {
     return CompanyDetails(
       companyInfo: merchantInfo.value,
       helper: helper,
+      scrollController: scrollController,
+      physics: physics,
     );
   }
 
@@ -632,8 +595,8 @@ class _GoodsTabViewState extends State<GoodsTabView>
         context: context,
         removeTop: true,
         removeBottom: true,
-        // child: getList(""),
-
+        child: getList(""),
+/*
         child: DSWaterfallFlow.builder(
           itemCount: 10,
           shrinkWrap: true,
@@ -651,6 +614,7 @@ class _GoodsTabViewState extends State<GoodsTabView>
             );
           },
         ),
+ */
       ),
     );
   }
