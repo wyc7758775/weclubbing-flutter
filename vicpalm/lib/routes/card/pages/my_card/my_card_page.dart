@@ -8,6 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.da
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/live_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -40,6 +42,22 @@ class _MyCartPageState extends State<MyCartPage>
   final _myCardController = Get.put(MyCardController());
 
   Future<void> Function()? cancels;
+
+  /// 配置的分享视图
+  final shareList = [
+    {
+      "text": "微信",
+      "icon": CardCommon.wxIcon,
+    },
+    {
+      "text": "朋友圈",
+      "icon": CardCommon.pyqIcon,
+    },
+    {
+      "text": "下载",
+      "icon": CardCommon.hpIcon,
+    },
+  ];
 
   @override
   void initState() {
@@ -131,6 +149,10 @@ class _MyCartPageState extends State<MyCartPage>
     cardInfo.merchantType = _myCardController.myCardInfoData.merchantType;
     cardInfo.branchCount = _myCardController.myCardInfoData.branchCount;
     cardInfo.memberCount = _myCardController.myCardInfoData.memberCount;
+    cardInfo.live = _myCardController.myCardInfoData.live;
+    cardInfo.merchantStatus = _myCardController.myCardInfoData.merchantStatus;
+    cardInfo.merchantHidden = _myCardController.myCardInfoData.merchantHidden;
+    cardInfo.ultimate = _myCardController.myCardInfoData.ultimate;
 
     return _itemBuilder(cardInfo);
   }
@@ -158,6 +180,15 @@ class _MyCartPageState extends State<MyCartPage>
                   ),
                   child: LiveItemPage(
                     itemList: _myCardController.cardLiveList,
+                    onTap: (value) {
+                      Get.toNamed<void>(
+                        LivePageKeys.livePlay,
+                        parameters: {
+                          "userId": value?.merchantUserId ?? "",
+                          "code": value?.liveId ?? ""
+                        },
+                      );
+                    },
                   ),
                 );
         }),
@@ -476,6 +507,17 @@ class _MyCartPageState extends State<MyCartPage>
   }
 
   Widget _itemBuilder(CardInfoResponseData? item) {
+    final shareViewList = shareList.map((e) {
+      return shareListType(
+        icon: DSImage.asset(
+          e["icon"] ?? "",
+          width: 30,
+          height: 30,
+        ),
+        text: e["text"] ?? "",
+      );
+    }).toList();
+
     return Container(
       margin: const EdgeInsets.only(
         top: 12,
@@ -484,37 +526,7 @@ class _MyCartPageState extends State<MyCartPage>
       ),
       child: CardItemPage(
         item: item,
-        shareList: [
-          shareListType(
-            icon: Icon(
-              Icons.access_time,
-              color: DSColors.white,
-            ),
-            text: "名片商城",
-          ),
-          shareListType(
-            icon: Icon(
-              Icons.access_time,
-              color: DSColors.white,
-            ),
-            text: "微信",
-          ),
-          shareListType(
-            icon: Icon(
-              Icons.access_time,
-              color: DSColors.white,
-            ),
-            text: "朋友圈",
-          ),
-          shareListType(
-            icon: Icon(
-              Icons.access_time,
-              color: DSColors.white,
-            ),
-            text: "链接",
-          ),
-        ],
-        isFail: item?.merchantStatus == "0",
+        shareList: shareViewList,
         isIntelligentControl: true,
         isVerify: item?.merchantCode != "temporary" && item?.status == 2,
         onShareItem: (index) {
@@ -538,6 +550,15 @@ class _MyCartPageState extends State<MyCartPage>
         },
         onOperatingPoint: () {
           _myCardController.jumpOperatingPoint(item: item);
+        },
+        onLive: (value) {
+          Get.toNamed<void>(
+            LivePageKeys.livePlay,
+            parameters: {
+              "userId": value?.merchantUserId ?? "",
+              "code": value?.liveId ?? ""
+            },
+          );
         },
       ),
     );

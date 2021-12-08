@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/promote_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
@@ -7,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/income/income_p
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/promote_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -47,7 +47,9 @@ class _PromotePageState extends State<PromotePage>
       <BottomNavigationBarItem>[
     const BottomNavigationBarItem(
       label: "收益提现",
-      icon: Icon(Icons.home),
+      icon: Icon(
+        Icons.account_balance_wallet_outlined,
+      ),
     ),
     const BottomNavigationBarItem(
       label: "我的推广",
@@ -71,6 +73,7 @@ class _PromotePageState extends State<PromotePage>
             items: bottomNavigationBarItems,
             currentIndex: _promoteController.currentIndex,
             type: BottomNavigationBarType.fixed,
+            selectedItemColor: context.color_primary,
             onTap: (index) {
               _tabController.index = index;
               _promoteController.currentIndex = index;

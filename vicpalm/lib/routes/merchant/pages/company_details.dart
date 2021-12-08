@@ -108,8 +108,8 @@ class _CompanyDetailsState extends State<CompanyDetails>
             pinned: true,
             delegate: CustomSliverDelegate(
               child: getTabBar(),
-              minHeight: 50,
-              maxHeight: 50,
+              minHeight: 62,
+              maxHeight: 62,
             ),
           ),
           SliverToBoxAdapter(
@@ -266,10 +266,9 @@ class _CompanyDetailsState extends State<CompanyDetails>
       }
 
       return Container(
+        margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10), topRight: Radius.circular(10)),
           color: DSColors.white,
         ),
         child: Column(

@@ -76,7 +76,7 @@ class MyCardInfoData with JsonConvert<MyCardInfoData> {
   dynamic? oldDeptkey;
   String? merchantType;
   dynamic? email;
-  dynamic? live;
+  String? live;
   int? merchantCertified;
   dynamic? wx;
   String? merchantStatus;
