@@ -7,8 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import 'alert_dialogs.dart';
-
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
   ///
@@ -29,87 +27,10 @@ class LiveGoodsView extends StatelessWidget {
       height: 264,
       child: GestureDetector(
         onTap: () {
-          item.isPrivate == 1
-              ? showDialog<dynamic>(
-                  context: Get.context!,
-                  builder: (BuildContext context) {
-                    return AlertDialogs(
-                        actionHidden: true,
-                        leftText: "忽略",
-                        view: Container(
-                          height: 160,
-                          width: 250,
-                          alignment: Alignment.center,
-                          color: context.color_white,
-                          child: Column(
-                            children: [
-                              const SizedBox(height: 20),
-                              Text('房间密码', style: context.t16.fw500),
-                              Container(
-                                height: 30,
-                                margin:
-                                    const EdgeInsets.fromLTRB(12, 20, 12, 20),
-                                // alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(5),
-                                    border: Border.all(
-                                        color: context.color_black_50,
-                                        width: 0.5)),
-                                child: TextField(
-                                  onChanged: (v) {
-                                    passWord = v;
-                                  },
-                                  maxLines: 1,
-                                  maxLength: 6,
-                                  keyboardType: TextInputType.text,
-                                  decoration: InputDecoration(
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        vertical: 0.0),
-                                    hintText: '请输入0~6位密码',
-                                    counterText: "",
-                                    border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(8),
-                                        borderSide: BorderSide.none),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                margin: const EdgeInsets.only(top: 8),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    DSTouchable(
-                                        onPress: () {
-                                          Get.back<dynamic>();
-                                        },
-                                        child: const Text("忽略")),
-                                    DSTouchable(
-                                        onPress: () {
-                                          if (passWord == item.password) {
-                                            Get.back<dynamic>();
-                                            Get.toNamed<void>(
-                                                LivePageKeys.livePlay,
-                                                parameters: {
-                                                  "userId": item.userId ?? "",
-                                                  "code": item.code ?? ""
-                                                });
-                                          } else {
-                                            DSToast.show(text: '密码错误');
-                                          }
-                                        },
-                                        child: const Text("确定")),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        ));
-                  })
-              : Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
-                  "userId": item.userId ?? "",
-                  "code": item.code ?? ""
-                });
+          Get.toNamed<void>(LivePageKeys.livePlay, parameters: {
+            "userId": item.userId ?? "",
+            "code": item.code ?? ""
+          });
         },
         child: ClipRRect(
           borderRadius: const BorderRadius.all(Radius.circular(8)),

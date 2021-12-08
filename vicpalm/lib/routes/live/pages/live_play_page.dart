@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
@@ -64,9 +65,7 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
-    Future.delayed(Duration.zero, () {
-      initData();
-    });
+    initData();
     super.initState();
   }
 
@@ -80,16 +79,96 @@ class _LivePlayPageState extends State<LivePlayPage>
           autoPlay: true,
           looping: true,
         );
-        // 关闭loading
-        cancel();
       }
     });
     //初始化直播间信息
-    controller.initChatroomInfo(
+    await controller.initChatroomInfo(
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     //初始化商家信息
-    controller.initMerchantInfo(
+    await controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
+    // 私密直播间输入密码
+    if (controller.chatroomInfo.isPrivate == 1) {
+      await cancel();
+      String passWord = "";
+      showDialog<dynamic>(
+          context: Get.context!,
+          builder: (BuildContext context) {
+            return AlertDialogs(
+                actionHidden: true,
+                leftText: "忽略",
+                view: Container(
+                  height: 160,
+                  width: 250,
+                  alignment: Alignment.center,
+                  color: context.color_white,
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 20),
+                      Text('房间密码', style: context.t16.fw500),
+                      Container(
+                        height: 30,
+                        margin: const EdgeInsets.fromLTRB(12, 20, 12, 20),
+                        // alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(5),
+                            border: Border.all(
+                                color: context.color_black_50, width: 0.5)),
+                        child: TextField(
+                          onChanged: (v) {
+                            passWord = v;
+                          },
+                          maxLines: 1,
+                          maxLength: 6,
+                          keyboardType: TextInputType.text,
+                          decoration: InputDecoration(
+                            contentPadding:
+                                const EdgeInsets.symmetric(vertical: 0.0),
+                            hintText: '请输入0~6位密码',
+                            counterText: "",
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide.none),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 8),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            DSTouchable(
+                                onPress: () {
+                                  Get.back<dynamic>();
+                                  Get.back<dynamic>();
+                                },
+                                child: const Text("忽略")),
+                            DSTouchable(
+                                onPress: () async {
+                                  if (passWord ==
+                                      controller.chatroomInfo.password) {
+                                    Get.back<dynamic>();
+                                    controller.url = await controller.getUrl(
+                                        chatroomId:
+                                            controller.chatroomInfo.id ?? "");
+                                  } else {
+                                    DSToast.show(text: '密码错误');
+                                  }
+                                },
+                                child: const Text("确定")),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ));
+          });
+    } else {
+      controller.url =
+          await controller.getUrl(chatroomId: controller.chatroomInfo.id ?? "");
+      await cancel();
+    }
+
     // socket 加入群组
     controller.socketController.onStatus((status) {
       if (status == WBSocketStatus.signed) {
@@ -148,17 +227,16 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   Widget build(BuildContext context) {
-    // return Container();
-    return Obx(() {
-      if (controller.url != "" && controller.aliPlayerController.url != "") {
-        final _snapshot =
-            OssHelper.snapshotVideo(controller.aliPlayerController.url);
-        return OrientationBuilder(
-          builder: (BuildContext context, Orientation orientation) {
-            return Scaffold(
-              backgroundColor: DSColors.black,
-              resizeToAvoidBottomInset: false,
-              body: AliPlayer(
+    return Scaffold(
+      backgroundColor: DSColors.black,
+      resizeToAvoidBottomInset: false,
+      body: Obx(() {
+        if (controller.url != "" && controller.aliPlayerController.url != "") {
+          final _snapshot =
+              OssHelper.snapshotVideo(controller.aliPlayerController.url);
+          return OrientationBuilder(
+            builder: (BuildContext context, Orientation orientation) {
+              return AliPlayer(
                 controller: controller.aliPlayerController,
                 // showControls: false,
                 deviceOrientationsOnEnterFullScreen: const [
@@ -170,13 +248,13 @@ class _LivePlayPageState extends State<LivePlayPage>
                 ],
                 firstFrameImage: _snapshot,
                 controls: getStack(),
-              ),
-            );
-          },
-        );
-      }
-      return Container();
-    });
+              );
+            },
+          );
+        }
+        return Container();
+      }),
+    );
   }
 
   ///  遮罩层
