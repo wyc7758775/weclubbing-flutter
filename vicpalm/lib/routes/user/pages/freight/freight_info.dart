@@ -18,9 +18,6 @@ class FreightInfo extends StatelessWidget {
   ///  分页传参
   final info = Get.arguments['item'] as FerightEbtityList;
 
-  ///
-  late BuildContext context;
-
   ///  买家付费字体样式
   TextStyle get _userPayStyle =>
       TextStyle(color: DSColors.black6, fontSize: 14);
@@ -40,7 +37,6 @@ class FreightInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    this.context = context;
     return PageWidget(
         titleLabel: '运费情况',
         backgroundColor: DSColors.white,
@@ -64,7 +60,7 @@ class FreightInfo extends StatelessWidget {
   Widget sourceAdd() {
     return Container(
         height: 50,
-        width: MediaQuery.of(context).size.width,
+        width: MediaQuery.of(Get.context!).size.width,
         alignment: Alignment.centerLeft,
         color: DSColors.white,
         child: Row(
@@ -88,7 +84,7 @@ class FreightInfo extends StatelessWidget {
       freeData = freeData.substring(1);
     }
     return Container(
-      width: MediaQuery.of(context).size.width,
+      width: MediaQuery.of(Get.context!).size.width,
       alignment: Alignment.centerLeft,
       color: DSColors.white,
       padding: const EdgeInsets.all(12),
@@ -123,7 +119,7 @@ class FreightInfo extends StatelessWidget {
       }
     }
     return Container(
-      width: MediaQuery.of(context).size.width,
+      width: MediaQuery.of(Get.context!).size.width,
       alignment: Alignment.centerLeft,
       color: DSColors.white,
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -199,7 +195,7 @@ class FreightInfo extends StatelessWidget {
       data = data.substring(1);
     }
     return Container(
-      width: MediaQuery.of(context).size.width,
+      width: MediaQuery.of(Get.context!).size.width,
       alignment: Alignment.centerLeft,
       color: DSColors.white,
       padding: const EdgeInsets.all(12),
@@ -224,7 +220,7 @@ class FreightInfo extends StatelessWidget {
   ///  分界线
   Widget dividing(double height) {
     return Container(
-      width: MediaQuery.of(context).size.width,
+      width: MediaQuery.of(Get.context!).size.width,
       height: height,
       color: DSColors.color_F8,
     );

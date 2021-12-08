@@ -28,7 +28,7 @@ class FreightTemplatePage extends GetView<FreightController> {
 
   ///  模式  选择模式传1  点击后返回实体
   final model =
-      Get.parameters["model"] == null ? 0 : Get.parameters["model"]! as int;
+      Get.parameters["model"] == null ? 0 : int.parse(Get.parameters["model"]!);
 
   /// 构造
   FreightTemplatePage({Key? key}) : super(key: key);
@@ -126,7 +126,7 @@ class FreightTemplatePage extends GetView<FreightController> {
                                   padding:
                                       const EdgeInsets.fromLTRB(12, 0, 0, 0),
                                   child: Text(
-                                    "${item.name}${item.code}",
+                                    "${item.name}",
                                     style: const TextStyle(
                                       color: Colors.black87,
                                       fontSize: 14,

@@ -1,11 +1,13 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_chatroom_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/pages/live_play_page.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+import 'alert_dialogs.dart';
 
 /// 直播商品组件
 class LiveGoodsView extends StatelessWidget {
@@ -27,7 +29,6 @@ class LiveGoodsView extends StatelessWidget {
       height: 264,
       child: GestureDetector(
         onTap: () {
-          // Get.toNamed<void>(LivePageKeys.livePlay);
           item.isPrivate == 1
               ? showDialog<dynamic>(
                   context: Get.context!,

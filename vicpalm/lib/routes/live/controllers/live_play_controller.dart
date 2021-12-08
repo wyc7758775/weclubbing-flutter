@@ -370,11 +370,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> sendGift() async {
     //  赠送
-
     final payController = Get.find<PayController>();
-
-    print(merchantInfo.toJson());
-    print(chatroomInfo.toJson());
     // 提交实体      数量 礼物code 直播间code
     var model = GiftRequest(
       num: 1,

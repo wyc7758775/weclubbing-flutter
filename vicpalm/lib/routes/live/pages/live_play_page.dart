@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
@@ -5,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
-import 'package:com_weclubbing_vicpalm/routes/check_in/pages/check_in_enter_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
@@ -16,8 +17,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.da
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_chat_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
@@ -35,9 +36,10 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 
 /// 直播-用户端-播放界面
 @GetXRouteGetPage(
-    name: LivePageKeys.livePlay,
-    binding: LivePlayBinding,
-    middlewares: [MustSignIn])
+  name: LivePageKeys.livePlay,
+  binding: LivePlayBinding,
+  middlewares: [MustSignIn],
+)
 class LivePlayPage extends StatefulWidget {
   ///
   const LivePlayPage({Key? key}) : super(key: key);
@@ -62,31 +64,32 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
+    Future.delayed(Duration.zero, () {
+      initData();
+    });
+    super.initState();
+  }
+
+  void initData() async {
     final cancel = DSToast.show(type: DSToastType.loading);
     //URL监听
     ever<String>(controller.urlValue, (v) {
       if (v != "") {
-        Future.delayed(const Duration(milliseconds: 500), () {
-          controller.aliPlayerController = AliPlayerController(
-            url: controller.url,
-            autoPlay: true,
-            looping: true,
-          );
-          // 关闭loading
-          cancel();
-        });
+        controller.aliPlayerController = AliPlayerController(
+          url: controller.url,
+          autoPlay: true,
+          looping: true,
+        );
+        // 关闭loading
+        cancel();
       }
     });
-    controller.url =
-        Get.parameters["url"] == null ? "" : Get.parameters["url"]!;
-    //初始化直播间信息 url
+    //初始化直播间信息
     controller.initChatroomInfo(
         id: Get.parameters["userId"] == null ? "" : Get.parameters["userId"]!);
     //初始化商家信息
     controller.initMerchantInfo(
         code: Get.parameters["code"] == null ? "" : Get.parameters["code"]!);
-    super.initState();
-
     // socket 加入群组
     controller.socketController.onStatus((status) {
       if (status == WBSocketStatus.signed) {
@@ -102,7 +105,8 @@ class _LivePlayPageState extends State<LivePlayPage>
           controller.msg = LivePushGetFileListItem().fromJson(next.textData!);
           controller.products = LivePushProductsList();
         } on Exception catch (e) {
-          Logger().debug(" LivePushGetFileListItem().fromJson(json) error",
+          Logger().debug(
+              "LivePushGetFileListItem().fromJson(next.textData!) error",
               error: e);
         }
       }
@@ -144,6 +148,7 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   Widget build(BuildContext context) {
+    // return Container();
     return Obx(() {
       if (controller.url != "" && controller.aliPlayerController.url != "") {
         final _snapshot =
@@ -372,21 +377,8 @@ class _LivePlayPageState extends State<LivePlayPage>
                       ),
                     ),
                   if (controller.chatroomInfo.isPrivate == 1)
-                    DSTouchable(
-                      onPress: () async {
-                        Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage,
-                                parameters: {"model": "1"})!
-                            .then((dynamic value) {
-                          if (value != null) {
-                            final result = value as FerightEbtityList;
-                          }
-                        });
-                      },
-                      child: DSImage.asset(
-                          "assets/images/live/icon_private.png",
-                          height: 18,
-                          width: 43),
-                    ),
+                    DSImage.asset("assets/images/live/icon_private.png",
+                        height: 18, width: 43),
                 ],
               );
             }),
@@ -654,6 +646,9 @@ class _LivePlayPageState extends State<LivePlayPage>
                               topLeft: Radius.circular(12),
                               topRight: Radius.circular(12))),
                       height: MediaQuery.of(context).size.height * 0.6,
+                      margin: EdgeInsets.only(
+                          bottom:
+                              MediaQueryData.fromWindow(window).padding.bottom),
                       child: LiveProductsView(),
                     ),
                   );
