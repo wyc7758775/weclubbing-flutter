@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controlle
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/8/16 16:42
 /// 说明: 收益提现
@@ -53,20 +54,17 @@ class _IncomePageState extends State<IncomePage>
                   vertical: 2,
                 ),
                 decoration: BoxDecoration(
-                  color: DSColors.color_F8,
+                  color: context.color_f8f8f8,
                   borderRadius: BorderRadius.circular(100),
                 ),
                 child: Text(
                   hint ?? "",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.color_494949,
-                  ),
+                  style: context.t12.copyWith(color: DSColors.color_494949),
                 ),
               ),
               Padding(
                 padding: EdgeInsets.only(
-                  top: DSCommonStyles.spacingMd,
+                  top: context.wbSize.s12,
                   // left: 10,
                   // right: 10,
                 ),
@@ -74,7 +72,7 @@ class _IncomePageState extends State<IncomePage>
                   text ?? "0",
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: color ?? DSColors.primaryColor,
+                    color: color ?? context.color_primary,
                     fontSize: 18,
                   ),
                 ),
@@ -89,18 +87,18 @@ class _IncomePageState extends State<IncomePage>
   /// 金额显示区
   Widget amountDisplayAreaView() {
     return Container(
-      color: Colors.white,
+      color: context.color_ffffff,
       padding: EdgeInsets.only(
-        left: DSCommonStyles.spacingSm,
-        top: DSCommonStyles.spacingMd,
-        right: DSCommonStyles.spacingSm,
+        left: context.wbSize.s12,
+        top: context.wbSize.s16,
+        right: context.wbSize.s12,
       ),
       child: Column(
         children: [
           Container(
             height: 155,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(context.wbSize.radius8),
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
@@ -113,19 +111,16 @@ class _IncomePageState extends State<IncomePage>
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 12,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.wbSize.s12,
+                    vertical: context.wbSize.s12,
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         "可提现推广收益(元)",
-                        style: TextStyle(
-                          color: DSColors.white,
-                          fontSize: 12,
-                        ),
+                        style: context.t12.color_ffffff(context),
                       ),
                       DSTouchable(
                         onPress: () {
@@ -139,21 +134,18 @@ class _IncomePageState extends State<IncomePage>
                           );
                         },
                         child: Row(
-                          children: const [
+                          children: [
                             Icon(
                               Icons.help_outline,
                               color: Colors.white,
-                              size: 15,
+                              size: context.wbSize.s14,
                             ),
                             SizedBox(
-                              width: 8,
+                              width: context.wbSize.s8,
                             ),
                             Text(
                               "金额问题",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                              ),
+                              style: context.t12.color_ffffff(context),
                             ),
                           ],
                         ),
@@ -163,7 +155,7 @@ class _IncomePageState extends State<IncomePage>
                 ),
                 Container(
                   height: 0.5,
-                  color: DSColors.white.withOpacity(0.1),
+                  color: context.color_ffffff.withOpacity(0.1),
                 ),
                 Expanded(
                   child: Column(
@@ -188,10 +180,11 @@ class _IncomePageState extends State<IncomePage>
                         }),
                       ),
                       DSButtonTheme(
-                        data: const DSButtonThemeData(
+                        data: DSButtonThemeData(
                           buttonLargeSizeHeight: 32,
-                          buttonPrimaryTypeBackgroundColor: Colors.white,
-                          buttonPrimaryTypeColor: Colors.blue,
+                          buttonPrimaryTypeBackgroundColor:
+                              context.color_ffffff,
+                          buttonPrimaryTypeColor: context.color_primary,
                           buttonLargeSizePaddingHorizontal: 29,
                         ),
                         child: DSButton(
@@ -239,7 +232,7 @@ class _IncomePageState extends State<IncomePage>
                 Container(
                   width: 0.5,
                   height: 60,
-                  color: DSColors.borderColor,
+                  color: context.color_f1f2f5,
                 ),
                 Obx(() {
                   return unreviewedAndPendingIncomeItem(
@@ -247,7 +240,7 @@ class _IncomePageState extends State<IncomePage>
                     text: Util.getPriceInFen2yuan(
                         (_promoteController.settlementSum.incomeWait ?? 0)
                             .toString()),
-                    color: Colors.black,
+                    color: context.color_000000,
                     onPress: () {
                       Get.toNamed<dynamic>(UserPageKeys.bonusPage);
                     },
@@ -256,14 +249,14 @@ class _IncomePageState extends State<IncomePage>
                 Container(
                   width: 0.5,
                   height: 60,
-                  color: DSColors.borderColor,
+                  color: context.color_f1f2f5,
                 ),
                 Obx(() {
                   return unreviewedAndPendingIncomeItem(
                     hint: "企业银行卡",
                     text:
                         "${_promoteController.settlementSum.merchantBankCard ?? "0"}",
-                    color: Colors.black,
+                    color: context.color_000000,
                     onPress: () {
                       Get.toNamed<dynamic>(UserPageKeys.corporateBankCardPage);
                     },
@@ -279,22 +272,22 @@ class _IncomePageState extends State<IncomePage>
 
   /// 条目-item
   Widget itemView({
-    IconData? icon = Icons.help_outline,
+    String url = 'assets/images/user/promote/icon_profit_take_notes.png',
     String? labelLeft = "标签",
     Widget? labelRight,
     bool isShowBorder = true,
     Function()? onPress,
   }) {
     return Container(
-      color: DSColors.white,
+      color: context.color_ffffff,
       child: DSTouchable(
         onPress: onPress,
         child: Column(
           children: [
             Container(
               height: 48,
-              margin: const EdgeInsets.symmetric(
-                horizontal: 12,
+              margin: EdgeInsets.symmetric(
+                horizontal: context.wbSize.s12,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -302,13 +295,13 @@ class _IncomePageState extends State<IncomePage>
                   Expanded(
                     child: Row(
                       children: [
-                        Icon(
-                          icon,
-                          color: DSColors.primaryColor,
-                          size: 20,
+                        DSImage.asset(
+                          url,
+                          width: context.wbSize.s20,
+                          height: context.wbSize.s20,
                         ),
-                        const SizedBox(
-                          width: 8,
+                        SizedBox(
+                          width: context.wbSize.s8,
                         ),
                         Flexible(
                           child: Text(
@@ -317,7 +310,7 @@ class _IncomePageState extends State<IncomePage>
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.normal,
-                              color: DSColors.black,
+                              color: context.color_000000,
                             ),
                           ),
                         ),
@@ -339,7 +332,7 @@ class _IncomePageState extends State<IncomePage>
                         ),
                         Icon(
                           Icons.arrow_forward_ios_outlined,
-                          color: DSColors.black9,
+                          color: context.color_858c96,
                           size: 12,
                         ),
                       ],
@@ -351,9 +344,9 @@ class _IncomePageState extends State<IncomePage>
             if (isShowBorder)
               Container(
                 width: MediaQuery.of(context).size.width,
-                margin: const EdgeInsets.only(left: 12),
+                margin: EdgeInsets.only(left: context.wbSize.s12),
                 height: 0.5,
-                color: DSColors.borderColor,
+                color: context.color_f1f2f5,
               ),
           ],
         ),
@@ -367,12 +360,14 @@ class _IncomePageState extends State<IncomePage>
       children: [
         itemView(
           labelLeft: "提现记录",
+          url: "assets/images/user/promote/icon_profit_take_notes.png",
           onPress: () {
             Get.toNamed<dynamic>(UserPageKeys.withdrawalRecords);
           },
         ),
         itemView(
           labelLeft: "奖励金",
+          url: "assets/images/user/promote/icon_profit_bonus.png",
           onPress: () {
             Get.toNamed<dynamic>(UserPageKeys.bonusPage);
           },
@@ -380,6 +375,7 @@ class _IncomePageState extends State<IncomePage>
         Obx(() {
           return itemView(
               labelLeft: "实名认证",
+              url: "assets/images/user/promote/icon_profit_certification_1.png",
               labelRight: _promoteController
                           .certification.idCardCertification?.status !=
                       null
@@ -395,6 +391,7 @@ class _IncomePageState extends State<IncomePage>
         Obx(() {
           return itemView(
             labelLeft: "资质认证",
+            url: "assets/images/user/promote/icon_profit_certification.png",
             labelRight:
                 _promoteController.certification.licenseCertification?.status !=
                         null
@@ -417,75 +414,6 @@ class _IncomePageState extends State<IncomePage>
 
   @override
   Widget build(BuildContext context) {
-    // return Scaffold(
-    //   backgroundColor: const Color(0xFFF8F8F8),
-    //   appBar: AppBar(
-    //     elevation: 0.0,
-    //     backgroundColor: Colors.white,
-    //     iconTheme: const IconThemeData(
-    //       color: Colors.black, //修改颜色
-    //     ),
-    //     title: Text(
-    //        "收益提现",
-    //       style: TextStyle(
-    //         color: DSColors.black,
-    //         fontSize: 16,
-    //         fontWeight: FontWeight.normal,
-    //       ),
-    //     ),
-    //     centerTitle: true,
-    //   ),
-    //   body: SingleChildScrollView(
-    //     child: Column(
-    //       children: [
-    //         amountDisplayAreaView(),
-    //         const SizedBox(
-    //           height: 12,
-    //         ),
-    //         itemDisplayAreaView(),
-    //       ],
-    //     ),
-    //   ),
-    // );
-
-    // return PageWidget(
-    //   titleLabel: "收益提现",
-    //   body: EasyRefresh(
-    //     onRefresh: () async {
-    //       _promoteController.incomeRequest();
-    //     },
-    //     controller: _promoteController.incomeEasyRefresh,
-    //     child: Column(
-    //       children: [
-    //         amountDisplayAreaView(),
-    //         const SizedBox(
-    //           height: 12,
-    //         ),
-    //         itemDisplayAreaView(),
-    //       ],
-    //     ),
-    //   ),
-    // );
-
-    // return PageWidget(
-    //   titleLabel: "收益提现",
-    //   body: DSRefresher(
-    //     onRefresh: () async {
-    //       _promoteController.incomeRequest();
-    //     },
-    //     controller: _promoteController.incomeRefresher,
-    //     child: Column(
-    //       children: [
-    //         amountDisplayAreaView(),
-    //         const SizedBox(
-    //           height: 12,
-    //         ),
-    //         itemDisplayAreaView(),
-    //       ],
-    //     ),
-    //   ),
-    // );
-
     return PageWidget(
       titleLabel: "收益提现",
       body: DSLoader.withRefresher(
@@ -500,8 +428,8 @@ class _IncomePageState extends State<IncomePage>
           return Column(
             children: [
               amountDisplayAreaView(),
-              const SizedBox(
-                height: 12,
+              SizedBox(
+                height: context.wbSize.s12,
               ),
               itemDisplayAreaView(),
             ],

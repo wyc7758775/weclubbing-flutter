@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
@@ -168,7 +170,11 @@ class MerchantProjectMap extends StatelessWidget {
                 ),
                 Obx(() {
                   final map = helper.mapDataList[tabIndex.value];
-                  final list = map["data"] as RxList<AmapPoisPois>;
+                  final temp = map["data"] as RxList<AmapPoisPois>;
+                  final list = <AmapPoisPois>[];
+                  for (int i = 0; i < (min(temp.length, 3)); i++) {
+                    list.add(temp[i]);
+                  }
                   return Column(
                     children: list.asMap().keys.map((i) {
                       final item = list[i];

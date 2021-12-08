@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:flutter/material.dart';
@@ -437,6 +438,18 @@ class _MerchantMapState extends State<MerchantMap>
   }
 
   Widget getMap() {
+    if (true) {
+      return RotationTransition(
+        turns: _controller!,
+        child: CircleAvatar(
+          radius: 20,
+          backgroundImage: NetworkImage(
+            CardCommon.squareImage,
+          ),
+        ),
+      );
+    }
+
     return amapGeoList.isNotEmpty
         ? Stack(
             children: [
@@ -490,15 +503,17 @@ class _MerchantMapState extends State<MerchantMap>
                           widget.width,
                           widget.height,
                         ),
-                        painter: dataIndex == -1
-                            ? AnimationPaint(
-                                animation: animation,
-                                dataList: amapGeoList,
-                                scale: scale,
-                                offset: offset,
-                                center: start,
-                              )
-                            : null,
+                        painter:
+                            TestPaint(animation, Listenable.merge([animation])),
+                        // painter: dataIndex == -1
+                        //     ? AnimationPaint(
+                        //         animation: animation,
+                        //         dataList: amapGeoList,
+                        //         scale: scale,
+                        //         offset: offset,
+                        //         center: start,
+                        //       )
+                        //     : null,
                       ),
                     ),
                   ],
@@ -538,6 +553,86 @@ class _MerchantMapState extends State<MerchantMap>
 ///
 class TestPaint extends CustomPainter {
   ///
+  TestPaint(this.animation, this.repait) : super(repaint: repait);
+  final ValueNotifier<double> animation;
+  final Listenable repait;
+  @override
+  void paint(Canvas canvas, Size size) {
+    // canvas.drawCircle(Offset(100, 100), 3, Paint()..color = Colors.red);
+
+    // Path path = Path();
+    //
+    // Offset p1 = const Offset(100, 100);
+    // // Offset p2 = const Offset(300, 100);
+    // // Offset p3 = const Offset(500, 300);
+    //
+    // // List<Offset> points = [p1, p2, p3];
+    //
+    // double p0x = 200;
+    // double p0y = 200;
+    //
+    // final point = p1;
+    //
+    // // for (final point in points) {
+    // final p1x = p0x + (p0x - point.dx) * 0.75;
+    // final p1y = p0y + (p0y - point.dy) * 0.25;
+    //
+    // path.moveTo(p0x, p0y);
+    //
+    // path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
+    //
+    // final paint = Paint()
+    //   ..color = Colors.red[400]!
+    //   ..style = PaintingStyle.stroke
+    //   ..strokeWidth = 2;
+    //
+    // /// 画曲线
+    // // canvas.drawPath(
+    // //     path,
+    // //     Paint()
+    // //       ..color = Colors.red[400]!
+    // //       ..style = PaintingStyle.stroke
+    // //       ..strokeWidth = 2);
+    //
+    // PathMetrics pms = path.computeMetrics();
+    //
+    // Path plane = Path();
+    // for (var pm in pms) {
+    //   final tangent = pm.getTangentForOffset(pm.length * (animation.value));
+    //   if (tangent != null) {
+    //     plane.moveTo(0, 0);
+    //     // plane.moveTo(tangent.position.dx, tangent.position.dy);
+    //
+    //     double a = 10;
+    //     double b = 20;
+    //
+    //     plane.relativeLineTo(-a, -b);
+    //     plane.relativeLineTo(b, 0);
+    //     plane.relativeLineTo(-a, b);
+    //
+    //     plane.close();
+    //     canvas.drawCircle(tangent.position, 3, Paint());
+    //
+    //     // canvas.translate(tangent.position.dx, tangent.position.dy);
+    //     // canvas.rotate(3 * pi / 2 - tangent.angle);
+    //     // canvas.drawPath(plane, paint);
+    //     // canvas.rotate(-(3 * pi / 2 - tangent.angle));
+    //     // canvas.translate(-tangent.position.dx, -tangent.position.dy);
+    //   }
+    // }
+    // }
+  }
+
+  @override
+  bool shouldRepaint(TestPaint oldDelegate) {
+    return oldDelegate.repait != repait;
+  }
+}
+
+/*
+///
+class TestPaint extends CustomPainter {
+  ///
   TestPaint(this.animation) : super(repaint: MapListenable([animation]));
 
   ///
@@ -545,65 +640,65 @@ class TestPaint extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) async {
-    Path path = Path();
-
-    Offset p1 = const Offset(100, 100);
-    Offset p2 = const Offset(300, 100);
-    Offset p3 = const Offset(500, 300);
-
-    List<Offset> points = [p1, p2, p3];
-
-    double p0x = 200;
-    double p0y = 200;
-
-    for (final point in points) {
-      final p1x = p0x + (p0x - point.dx) * 0.75;
-      final p1y = p0y + (p0y - point.dy) * 0.25;
-
-      path.moveTo(p0x, p0y);
-
-      path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
-
-      final paint = Paint()
-        ..color = Colors.red[400]!
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-
-      /// 画曲线
-      canvas.drawPath(
-          path,
-          Paint()
-            ..color = Colors.red[400]!
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2);
-
-      PathMetrics pms = path.computeMetrics();
-
-      for (var pm in pms) {
-        final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-        if (tangent != null) {
-          Path plane = Path();
-
-          plane.moveTo(0, 0);
-          // plane.moveTo(tangent.position.dx, tangent.position.dy);
-
-          double a = 10;
-          double b = 20;
-
-          plane.relativeLineTo(-a, -b);
-          plane.relativeLineTo(b, 0);
-          plane.relativeLineTo(-a, b);
-
-          plane.close();
-
-          canvas.translate(tangent.position.dx, tangent.position.dy);
-          canvas.rotate(3 * pi / 2 - tangent.angle);
-          canvas.drawPath(plane, paint);
-          canvas.rotate(-(3 * pi / 2 - tangent.angle));
-          canvas.translate(-tangent.position.dx, -tangent.position.dy);
-        }
-      }
-    }
+    // Path path = Path();
+    //
+    // Offset p1 = const Offset(100, 100);
+    // Offset p2 = const Offset(300, 100);
+    // Offset p3 = const Offset(500, 300);
+    //
+    // List<Offset> points = [p1, p2, p3];
+    //
+    // double p0x = 200;
+    // double p0y = 200;
+    //
+    // for (final point in points) {
+    //   final p1x = p0x + (p0x - point.dx) * 0.75;
+    //   final p1y = p0y + (p0y - point.dy) * 0.25;
+    //
+    //   path.moveTo(p0x, p0y);
+    //
+    //   path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
+    //
+    //   final paint = Paint()
+    //     ..color = Colors.red[400]!
+    //     ..style = PaintingStyle.stroke
+    //     ..strokeWidth = 2;
+    //
+    //   /// 画曲线
+    //   canvas.drawPath(
+    //       path,
+    //       Paint()
+    //         ..color = Colors.red[400]!
+    //         ..style = PaintingStyle.stroke
+    //         ..strokeWidth = 2);
+    //
+    //   PathMetrics pms = path.computeMetrics();
+    //
+    //   for (var pm in pms) {
+    //     final tangent = pm.getTangentForOffset(pm.length * (animation.value));
+    //     if (tangent != null) {
+    //       Path plane = Path();
+    //
+    //       plane.moveTo(0, 0);
+    //       // plane.moveTo(tangent.position.dx, tangent.position.dy);
+    //
+    //       double a = 10;
+    //       double b = 20;
+    //
+    //       plane.relativeLineTo(-a, -b);
+    //       plane.relativeLineTo(b, 0);
+    //       plane.relativeLineTo(-a, b);
+    //
+    //       plane.close();
+    //
+    //       canvas.translate(tangent.position.dx, tangent.position.dy);
+    //       canvas.rotate(3 * pi / 2 - tangent.angle);
+    //       canvas.drawPath(plane, paint);
+    //       canvas.rotate(-(3 * pi / 2 - tangent.angle));
+    //       canvas.translate(-tangent.position.dx, -tangent.position.dy);
+    //     }
+    //   }
+    // }
   }
 
   @override
@@ -611,6 +706,8 @@ class TestPaint extends CustomPainter {
     return oldDelegate.animation != animation;
   }
 }
+
+ */
 
 ///
 class AnimationPaint extends CustomPainter {
