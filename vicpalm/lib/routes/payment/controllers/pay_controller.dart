@@ -11,12 +11,12 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/member
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/services/pay_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluwx/fluwx.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -89,9 +89,6 @@ enum BuyType {
 
 /// 控制器
 class PayController extends GetxController with PayService {
-  ///用户控制器
-  final _userController = Get.find<UserController>();
-
   /// 构造
   PayController();
 
@@ -427,6 +424,13 @@ class PayController extends GetxController with PayService {
       });
     } else if (internalType == BuyType.upgrade) {
     } else if (internalType == BuyType.service) {
+      final temp = model as ServiceRequest;
+      temp.frpCode = selectPay;
+      servicePay(model: temp).then((value) {
+        if (value != null) {
+          judgeThirdOrBankType(item: value);
+        }
+      });
     } else if (internalType == BuyType.merchantStep) {
     } else if (internalType == BuyType.userPay) {
     } else if (internalType == BuyType.merchantTypeBuy) {
@@ -450,8 +454,6 @@ class PayController extends GetxController with PayService {
       });
     } else if (internalType == BuyType.agentLevel) {
     } else if (internalType == BuyType.memberRecharge) {
-// <<<<<<< HEAD
-
       final temp = internalModel as MemberRechargeRequest;
       temp.frpCode = selectPay;
 
@@ -484,7 +486,6 @@ class PayController extends GetxController with PayService {
           judgeThirdOrBankType(item: value);
         }
       });
-// =======
     } else if (internalType == BuyType.redEnvelope) {
     } else if (internalType == BuyType.orderBatch) {
       final temp = internalModel as OrderBatchRequest;
@@ -494,94 +495,12 @@ class PayController extends GetxController with PayService {
       final loadingFn = DSToast.show(type: DSToastType.loading);
       getBatchPayInfo(
         params: temp,
-// >>>>>>> 63e6e1c7ce284c4742cda3653b7aaa1c23173ed6
       ).then((value) {
         if (value != null) {
           judgeThirdOrBankType(item: value);
         }
       });
-// <<<<<<< HEAD
-
     } else if (internalType == BuyType.redEnvelope) {}
-// =======
-//       await loadingFn();
-//     }
-// >>>>>>> 63e6e1c7ce284c4742cda3653b7aaa1c23173ed6
-
-    // if (selectType == "third") {
-    //   /// ******************
-    //   /// 第三方支付
-    //   /// ******************
-    //
-    //   switch (selectPay) {
-    //     case "WEIXIN_APP2":
-    //       break;
-    //     case "WEIXIN_APP3":
-    //       if (type == BuyType.product) {
-    //         productPay(
-    //           orderCode: "211020159701", //211020092428// 211020099109
-    //           openId: "openId",
-    //           appId: "appId",
-    //           frpCode: selectPay,
-    //         ).then((value) {
-    //           if (value != null) {
-    //             jumpLaunchWeChatMiniProgram(item: value);
-    //           }
-    //         });
-    //       } else if (type == BuyType.shopping) {
-    //       } else if (type == BuyType.checkIn) {
-    //       } else if (type == BuyType.checkInClerk365) {
-    //       } else if (type == BuyType.renew) {
-    //       } else if (type == BuyType.upgrade) {
-    //       } else if (type == BuyType.service) {
-    //       } else if (type == BuyType.merchantStep) {
-    //       } else if (type == BuyType.userPay) {
-    //       } else if (type == BuyType.merchantTypeBuy) {
-    //       } else if (type == BuyType.gift) {
-    //       } else if (type == BuyType.agentLevel) {
-    //       } else if (type == BuyType.memberRecharge) {
-    //       } else if (type == BuyType.redEnvelope) {}
-    //       break;
-    //     case "WEIXIN_APP":
-    //     case "ALIPAY_H5":
-    //     case "ALIPAY_NATIVE":
-    //     default:
-    //       DSToast.show(text: "暂无可用支付通道!");
-    //   }
-    // } else if (selectType == "card") {
-    //   /// ******************
-    //   /// 银行卡支付
-    //   /// ******************
-    //
-    //   if (type == BuyType.product) {
-    //     productPay(
-    //       orderCode: "211020162130", //211020092428// 211020099109
-    //       openId: "openId",
-    //       appId: "appId",
-    //       frpCode: "BANK",
-    //     ).then((value) {
-    //       if (value != null) {
-    //         submitCardSuccess(item: value);
-    //       }
-    //     });
-    //   } else if (type == BuyType.shopping) {
-    //   } else if (type == BuyType.checkIn) {
-    //   } else if (type == BuyType.checkInClerk365) {
-    //   } else if (type == BuyType.renew) {
-    //   } else if (type == BuyType.upgrade) {
-    //   } else if (type == BuyType.service) {
-    //   } else if (type == BuyType.merchantStep) {
-    //   } else if (type == BuyType.userPay) {
-    //   } else if (type == BuyType.merchantTypeBuy) {
-    //   } else if (type == BuyType.gift) {
-    //   } else if (type == BuyType.agentLevel) {
-    //   } else if (type == BuyType.memberRecharge) {
-    //   } else if (type == BuyType.redEnvelope) {}
-    // } else if (selectType == "unionPay") {
-    //   /// ******************
-    //   /// 银联支付
-    //   /// ******************
-    // }
   }
 
   /// 判断是第三方支付还是银行卡类型
@@ -753,7 +672,7 @@ class PayController extends GetxController with PayService {
       _timer!.cancel();
     }
 
-    _timer = Timer.periodic(const Duration(seconds: 1), (t) async {
+    _timer = Timer.periodic(const Duration(seconds: 5), (t) async {
       try {
         if (orderType == "pay_package") {
           getPayPackage(code: orderCode).then((value) {

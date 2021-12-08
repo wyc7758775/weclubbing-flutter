@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
 
@@ -51,6 +51,27 @@ mixin UpgradeRenewService {
     } catch (e) {
       Logger().debug(
         'getPayServiceInfoList',
+        error: e,
+      );
+    }
+    return [];
+  }
+
+  ///可以购买的服务
+  Future<List<FeePayCanServicesEntity>> getCanPayServiceInfoList(
+      String merchantType, String type) async {
+    try {
+      final Map<String, dynamic> params = <String, dynamic>{};
+      params["merchantType"] = merchantType;
+      params["type"] = type;
+      final result = await ApiClient().getResult<List<FeePayCanServicesEntity>>(
+          path: SettleInApi.serviceList, query: params);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getCanPayServiceInfoList',
         error: e,
       );
     }

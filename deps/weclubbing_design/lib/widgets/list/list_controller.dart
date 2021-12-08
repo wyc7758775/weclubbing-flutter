@@ -148,8 +148,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
 
   /// 删除数据
   @override
-  void removeAt(int index, ItemType item) {
-    super.removeAt(index, item);
+  void removeAt(int index) {
+    super.removeAt(index);
     if (loaderController != null && !loaderController!.isDone) {
       loaderController!.done();
     }
