@@ -14,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/payment_channels.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -48,6 +49,7 @@ class UpgradeRenew extends StatefulWidget {
 class _UpgradeRenewState extends State<UpgradeRenew> {
   ///
   final _controller = Get.find<UpgradeRenewController>();
+  final _userController = Get.find<UserController>();
 
   @override
   void initState() {
@@ -767,11 +769,14 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
   Widget getButtonImage() {
     return Obx(() {
       final merchantType = _controller.chooseMerchantType.value;
+      final ownType = _userController.merchantInfo.merchantType;
       return Container(
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              if (merchantType != "")
+              if (merchantType != "" &&
+                  ownType != "" &&
+                  merchantType == ownType)
                 DSTouchable(
                     onPress: () {
                       //提交
@@ -783,6 +788,18 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                             "/renew.png",
                         width: 343,
                         height: 44)),
+              if (merchantType != ownType)
+                DSTouchable(
+                    onPress: () {
+                      //提交
+                      _controller.submit();
+                    },
+                    child: DSImage.network(
+                        "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                            merchantType +
+                            "/ruzhu.png",
+                        width: 343,
+                        height: 44))
             ],
           ));
     });

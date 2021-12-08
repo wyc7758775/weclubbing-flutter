@@ -1,17 +1,14 @@
 import 'dart:convert';
 import 'dart:core';
-import 'dart:core';
-import 'dart:ffi';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_renew_upgrade_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/pay_service_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/resident_function_filter_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/upgrade_renew_service.dart';
@@ -39,7 +36,8 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
   ///增值服务
   final feeRenewListMap = <String, Map<String, FeePayCanServicesEntity>>{}.obs;
 
-  //final feeRenewListMap = <String, Map<String,FeePayCanServicesEntity>>{}.obs;
+  ///单独增值服务的资费
+  final feeServicesMap = <FeePayInfoList>[].obs;
 
   ///获取已经购买的增值服务
   final payServiceInfoList = <PayServiceInfoEntity>[].obs;
@@ -123,7 +121,49 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
     );
 
     _payController.paySubmit(
-        model: params, type: BuyType.renew, callBack: (value) {});
+        model: params,
+        type: BuyType.renew,
+        callBack: (value) {
+          if (value) {
+            DSToast.show(text: '购买成功');
+          }
+        });
+  }
+
+  ///购买增值服务
+  void submitServices() {
+    if (feeServicesMap.isEmpty) {
+      DSToast.show(text: '请选择需要购买的增值服务');
+      return;
+    }
+
+    final service = <FeePayServicesEntity>[];
+    for (int i = 0; i < feeServicesMap.length; i++) {
+      final item = feeServicesMap[i];
+      final code = item.code ?? "";
+      if (code != "") {
+        final entity = FeePayServicesEntity();
+        entity.code = code;
+        entity.ticketCode = item.ticketCode;
+        service.add(entity);
+      }
+    }
+    String promoter = promoterCode.value;
+    if (promoter == "") {
+      promoter = promoterController.text;
+    }
+    final params = ServiceRequest(
+      services: const JsonEncoder().convert(service),
+      promoterCode: promoter,
+    );
+    _payController.paySubmit(
+        model: params,
+        type: BuyType.service,
+        callBack: (value) {
+          if (value) {
+            DSToast.show(text: '购买成功');
+          }
+        });
   }
 
   ///
@@ -189,6 +229,17 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
           if (code == key) {
             item.choose = true;
             map[code] = item;
+            final entity = FeePayInfoList();
+            entity.ticketCode = item.ticketCode;
+            entity.code = item.code;
+            if (promoterCode.value != "") {
+              entity.fee = item.feep;
+            } else {
+              entity.fee = item.fee;
+            }
+            entity.text = item.timeText;
+            entity.name = item.name;
+            feeServicesMap.add(entity);
           }
         }
       });
@@ -307,7 +358,7 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
         final entity = FeePayInfoList();
         entity.code = item.code;
         entity.ticketCode = item.ticketCode;
-        if (ticketCode.value != "") {
+        if (promoterCode.value != "") {
           entity.fee = item.feep;
         } else {
           entity.fee = item.fee;
@@ -327,5 +378,34 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
       services.add(value);
     });
     feePayServicesList[merchantType] = services;
+  }
+
+  ///计算费率
+  void dealFeed(FeePayCanServicesEntity item, String code, bool choose) {
+    ///加减playlist
+    bool addCode = true;
+    for (int i = 0; i < feeServicesMap.length; i++) {
+      final code1 = feeServicesMap[i].code ?? "";
+      if (code1 == code) {
+        if (!choose) {
+          feeServicesMap.removeAt(i);
+        }
+        addCode = false;
+        break;
+      }
+    }
+    if (addCode && choose == true) {
+      final entity = FeePayInfoList();
+      entity.code = item.code;
+      entity.ticketCode = item.ticketCode;
+      if (promoterCode.value != "") {
+        entity.fee = item.feep;
+      } else {
+        entity.fee = item.fee;
+      }
+      entity.text = item.timeText;
+      entity.name = item.name;
+      feeServicesMap.add(entity);
+    }
   }
 }

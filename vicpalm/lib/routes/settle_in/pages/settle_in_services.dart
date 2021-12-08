@@ -61,7 +61,10 @@ class _SettleInServicesState extends State<SettleInServices> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    _addServiceListFunc(Get.parameters["addServiceListFunc"] as String);
+    final addServices = Get.parameters["addServiceListFunc"] ?? "";
+    if (addServices != "") {
+      _addServiceListFunc(Get.parameters["addServiceListFunc"] as String);
+    }
     final merchantType = Get.parameters["merchantType"] != null
         ? Get.parameters["merchantType"] as String
         : '';
@@ -95,9 +98,9 @@ class _SettleInServicesState extends State<SettleInServices> {
         final listEntity =
             _controller.renewUpgradePayInfo[merchantType] ?? FeePayInfoEntity();
         final xList = listEntity.xList ?? <FeePayInfoList>[];
-        payList.clear();
+        _controller.feeServicesMap.clear();
         for (int i = 0; i < xList.length; i++) {
-          payList.add(xList[i]);
+          _controller.feeServicesMap.add(xList[i]);
         }
       }
     }
@@ -390,16 +393,7 @@ class _SettleInServicesState extends State<SettleInServices> {
                             feePayCanServicesEntity.remove(code);
                           }
                         }
-
-                        ///本地选择
-                        if (_addServiceListFunc.value != "") {
-                          dealFeed(item, code, value);
-                        } else {
-                          //实时计算
-                          _controller.feeRenewListMap[merchantType] =
-                              feePayCanServicesEntity;
-                          _controller.selectService(merchantType, code, value);
-                        }
+                        _controller.dealFeed(item, code, value);
                       },
                     ),
                     if (buy)
@@ -458,17 +452,7 @@ class _SettleInServicesState extends State<SettleInServices> {
   Widget merchantPayServices(BuildContext context) {
     return Obx(() {
       final widgetArray = <Widget>[];
-      final merchantType = _controller.chooseMerchantType.value;
-      final list = merchantType != "" &&
-              _controller.renewUpgradePayInfo[merchantType] != null
-          ? _controller.renewUpgradePayInfo[merchantType]!.xList
-          : <FeePayInfoList>[];
-      if (list != null && _addServiceListFunc.value != "") {
-        list.clear();
-        for (int i = 0; i < payList.length; i++) {
-          list.add(payList[i]);
-        }
-      }
+      final list = _controller.feeServicesMap;
       int total = 0;
       if (list != null) {
         for (var i = 0; i < list.length; i++) {
@@ -476,7 +460,6 @@ class _SettleInServicesState extends State<SettleInServices> {
           final name = item.name ?? "";
           final fee = item.fee ?? "0";
           final text = item.text ?? "";
-          total += int.parse(fee);
           widgetArray.add(ImageRightLeftRow(
             height: 36,
             rightText: Util.getPriceInFen2yuan(fee) + text,
@@ -484,6 +467,7 @@ class _SettleInServicesState extends State<SettleInServices> {
             leftText: name,
             leftStyle: context.t12.normal,
           ));
+          total += int.parse(fee);
         }
       }
 
@@ -557,12 +541,7 @@ class _SettleInServicesState extends State<SettleInServices> {
                     rightText: "",
                     arrowRight: true,
                     arrowPress: () {
-                      final merchantType = _controller.chooseMerchantType.value;
-                      final list = merchantType != "" &&
-                              _controller.renewUpgradePayInfo[merchantType] !=
-                                  null
-                          ? _controller.renewUpgradePayInfo[merchantType]!.xList
-                          : <FeePayInfoList>[];
+                      final list = _controller.feeServicesMap;
                       Get.toNamed<dynamic>(
                         SettlePageKeys.inputMerchantCoupon,
                         parameters: {
@@ -694,10 +673,14 @@ class _SettleInServicesState extends State<SettleInServices> {
       String str = "立即续费增值服务";
       if (_addServiceListFunc.value != "") {
         str = "确定";
+      } else if (_controller.payServiceInfoMap.isEmpty) {
+        str = "立即开通增值服务";
+      } else {
+        str = "立即续费增值服务";
       }
       return DSTouchable(
         onPress: () {
-          if (str == "确定") {
+          if (_addServiceListFunc.value != "") {
             ///回传回去,先去掉原来的值
             final mapEntity = _controller.feeRenewListMap[merchantType] ??
                 <String, FeePayCanServicesEntity>{};
@@ -718,6 +701,8 @@ class _SettleInServicesState extends State<SettleInServices> {
             });
             _controller.getRenewUpgradePayInfo();
             Get.back<dynamic>();
+          } else {
+            _controller.submitServices();
           }
         },
         child: Container(
@@ -745,34 +730,5 @@ class _SettleInServicesState extends State<SettleInServices> {
       height: 1,
       color: DSColors.color_E5,
     );
-  }
-
-  ///计算费率
-  void dealFeed(FeePayCanServicesEntity item, String code, bool choose) {
-    ///加减playlist
-    bool addCode = true;
-    for (int i = 0; i < payList.length; i++) {
-      final code1 = payList[i].code ?? "";
-      if (code1 == code) {
-        if (!choose) {
-          payList.removeAt(i);
-        }
-        addCode = false;
-        break;
-      }
-    }
-    if (addCode && choose == true) {
-      final entity = FeePayInfoList();
-      entity.code = item.code;
-      entity.ticketCode = item.ticketCode;
-      if (_controller.ticketCode.value != "") {
-        entity.fee = item.feep;
-      } else {
-        entity.fee = item.fee;
-      }
-      entity.text = item.timeText;
-      entity.name = item.name;
-      payList.add(entity);
-    }
   }
 }

@@ -99,6 +99,9 @@ feePayCanServicesEntityFromJson(
   if (json['choose'] != null) {
     data.choose = json['choose'];
   }
+  if (json['show'] != null) {
+    data.show = json['show'];
+  }
   return data;
 }
 
@@ -132,5 +135,6 @@ Map<String, dynamic> feePayCanServicesEntityToJson(
   data['timeText'] = entity.timeText;
   data['name'] = entity.name;
   data['choose'] = entity.choose;
+  data['show'] = entity.show;
   return data;
 }

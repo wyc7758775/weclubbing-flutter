@@ -40,13 +40,15 @@ android {
         targetSdkVersion 30
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
-        multiDexEnabled true
+//        multiDexEnabled true
 
         ndk {
             abiFilters 'x86', 'armeabi-v7a', 'arm64-v8a', 'x86_64'
         }
     }
-
+    dexOptions {
+        javaMaxHeapSize "4g" // 增加java堆内存大小
+    }
     splits {
 
         // Configures multiple APKs based on ABI.
