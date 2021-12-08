@@ -23,12 +23,11 @@ flutter:
 flutter_gen:
   assets:
     enabled: true
-    package_parameter_enabled: false
+    package_parameter_enabled: true
   colors:
     enabled: false
     inputs:
       - assets/color/colors.xml
-      - assets/color/colors2.xml
   fonts:
     enabled: true
   integrations:
