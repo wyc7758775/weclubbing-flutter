@@ -1,0 +1,221 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+///企业编辑审核信息
+class SettleMerchantInfoAuditEntity
+    with JsonConvert<SettleMerchantInfoAuditEntity> {
+  int? checkInET;
+  dynamic reason;
+  dynamic mineBg;
+  String? tagCode;
+  String? userPhone;
+  int? channel;
+  int? hotRankProvince;
+  String? mainStoreCode;
+  String? inchargePhoneReason;
+  int? docsAudit;
+  int? inchargeAudit;
+  int? hotRankLocal;
+  List<String>? docs;
+  String? merchantCityId;
+  int? merchantTypeStatus;
+  int? checkInFee;
+  int? createdTime;
+  String? id;
+  double? latSrc;
+  String? addrReason;
+  String? app;
+  double? lng;
+  dynamic phoneSrc;
+  int? tagCodeAudit;
+  int? bgAudit;
+  dynamic tagTemplate;
+  dynamic tagNameBigSrc;
+  List<MerchantInfoAuditTemplates>? templates;
+  String? natureName;
+  int? dataStatus;
+  String? userNickname;
+  String? promoterId;
+  dynamic amapGeo;
+  int? statusAudit;
+  String? phone;
+  List<String>? albumBg;
+  String? incharge;
+  String? shortName;
+  int? hiddenPhone;
+  int? status;
+  dynamic template;
+  String? bg;
+  dynamic openingTime;
+  int? trialMerchant;
+  String? albumBgReason;
+  int? trialUltimate;
+  int? hot;
+  int? lookEachOther;
+  String? userCode;
+  int? addrAudit;
+  List<MerchantInfoAuditProducts>? products;
+  bool? eventNews;
+  int? cardNum;
+  String? statusName;
+  int? tagRankCountry;
+  int? certified;
+  int? headimgAudit;
+  dynamic merchantProvince;
+  int? trialDemotionChannel;
+  List<MerchantInfoAuditServices>? services;
+  dynamic introSrc;
+  String? userId;
+  int? hotRankCountry;
+  String? headimgSrc;
+  String? nameReason;
+  dynamic merchantTypeAuditTime;
+  String? checkInType;
+  dynamic openingTimeSrc;
+  int? modifiedTime;
+  dynamic merchantArea;
+  String? merchantCityIdSrc;
+  String? phoneReason;
+  String? headimg;
+  int? introAudit;
+  int? official;
+  dynamic channelType;
+  int? trial;
+  dynamic reasonUrl;
+  String? inchargePhoneSrc;
+  dynamic isLive;
+  dynamic statusReason;
+  List<MerchantInfoAuditCheckProducts>? checkProducts;
+  int? natureSrc;
+  dynamic trialET;
+  dynamic bgReason;
+  String? intro;
+  String? tagCodeSrc;
+  int? isFavorites;
+  String? natureReason;
+  int? trialDemotionMerchant;
+  double? lat;
+  String? addrSrc;
+  MerchantInfoAuditMerchantCity? merchantCity;
+  int? ultimate;
+  List<String>? docsSrc;
+  int? trialChannel;
+  int? shortNameAudit;
+  String? shortNameReason;
+  int? phoneAudit;
+  dynamic tagCodeBigSrc;
+  int? ultimateET;
+  dynamic bgUrlsSrc;
+  dynamic recordingUrl;
+  String? name;
+  dynamic vr;
+  List<String>? albumBgSrc;
+  String? code;
+  double? distance;
+  int? hidden;
+  List<String>? bgUrls;
+  String? tagCodeReason;
+  int? channelET;
+  int? checkInST;
+  dynamic tagNameBig;
+  dynamic favoritesUserId;
+  int? tagRankProvince;
+  String? shortNameSrc;
+  String? docsReason;
+  int? natureAudit;
+  String? addr;
+  String? merchantType;
+  int? albumBgAudit;
+  String? hiddenPhoneSrc;
+  String? headimgReason;
+  dynamic promoterCT;
+  String? liveDesc;
+  int? nature;
+  String? inchargeSrc;
+  dynamic merchantTypeAudit;
+  String? tagName;
+  String? userName;
+  int? inchargePhoneAudit;
+  dynamic tagCodeBig;
+  String? userHeadimg;
+  String? introReason;
+  int? tagRankLocal;
+  String? inchargePhone;
+  int? nameAudit;
+  double? lngSrc;
+  String? tagNameSrc;
+  int? offlinePayment;
+  String? inchargeReason;
+  String? nameSrc;
+}
+
+class MerchantInfoAuditTemplates with JsonConvert<MerchantInfoAuditTemplates> {
+  dynamic h5Url;
+  dynamic wxmlPage;
+  int? modifiedTime;
+  dynamic tagCode;
+  String? templateName;
+  int? createdTime;
+  String? id;
+  String? templateCode;
+  dynamic wxmlAppId;
+  int? free;
+  int? status;
+}
+
+class MerchantInfoAuditProducts with JsonConvert<MerchantInfoAuditProducts> {
+  String? checkTips;
+  int? modifiedTime;
+  String? code;
+  int? checkHas;
+  String? name;
+  int? createdTime;
+  String? description;
+  String? id;
+  String? type;
+}
+
+class MerchantInfoAuditServices with JsonConvert<MerchantInfoAuditServices> {
+  int? timeST;
+  int? timeCheck;
+  double? timeUsed;
+  String? serviceCode;
+  String? accountType;
+  String? serviceName;
+  double? timeRest;
+  dynamic timeET;
+  double? timeSum;
+  String? id;
+  String? account;
+  int? status;
+  dynamic timeUnit;
+}
+
+class MerchantInfoAuditCheckProducts
+    with JsonConvert<MerchantInfoAuditCheckProducts> {
+  String? checkTips;
+  int? modifiedTime;
+  String? code;
+  int? checkHas;
+  String? name;
+  int? createdTime;
+  String? description;
+  String? id;
+  String? type;
+}
+
+class MerchantInfoAuditMerchantCity
+    with JsonConvert<MerchantInfoAuditMerchantCity> {
+  String? code;
+  String? agentUserName;
+  double? lng;
+  dynamic pcode;
+  String? cityCode;
+  int? sort;
+  int? tid;
+  String? pcodeStr;
+  int? agentUserId;
+  String? name;
+  String? orderCode;
+  String? id;
+  double? lat;
+}
