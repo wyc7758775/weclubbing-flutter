@@ -791,6 +791,7 @@ class LivePushController extends GetxController
           id: id);
       if (_result) {
         livePushPreparesCtr.silentRefresh();
+        Get.back<dynamic>();
         // return true;
       }
       return false;
@@ -808,7 +809,8 @@ class LivePushController extends GetxController
     try {
       final _result = await getDeletePrepare(id);
       if (_result) {
-        livePushPreparesCtr.removeAt(index);
+        // livePushPreparesCtr.removeAt(index);
+        livePushPreparesCtr.silentRefresh();
         // return true;
       }
       return false;
@@ -850,7 +852,7 @@ class LivePushController extends GetxController
     }
   }
 
-  /// 修改录播头像昵称
+  /// 编辑录播
   void requestLiveRecordingFile(
       String fileId, String fileName, String fileBg) async {
     try {
@@ -878,6 +880,9 @@ class LivePushController extends GetxController
         fileId,
       );
       DSToast.show(text: _result?.message ?? "删除失败!");
+      if (_result != null && _result.result) {
+        livePushVideoListCtr.silentRefresh();
+      }
     } catch (error, stackTrace) {
       Logger().debug(
         'postLiveRecordingDelete',
@@ -888,8 +893,8 @@ class LivePushController extends GetxController
   }
 
   /// 设置视频为播放源
-  Future<bool?> setPlayRecording(
-      String chatroomId, String fileId, String recordingUrl) async {
+  Future<bool?> setPlayRecording(String chatroomId, String fileId,
+      String recordingUrl, LivePushVideoManageList? videoItem) async {
     try {
       if (isStartPushValue) {
         DSDialog.show(
@@ -899,11 +904,11 @@ class LivePushController extends GetxController
           confirmText: '确定',
           onConfirm: () {
             stopPush();
-            startPlayRecording(chatroomId, fileId, recordingUrl);
+            startPlayRecording(chatroomId, fileId, recordingUrl, videoItem);
           },
         );
       } else {
-        startPlayRecording(chatroomId, fileId, recordingUrl);
+        startPlayRecording(chatroomId, fileId, recordingUrl, videoItem);
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -915,8 +920,8 @@ class LivePushController extends GetxController
   }
 
   /// 停止推流并开启录播
-  Future<bool?> startPlayRecording(
-      String chatroomId, String fileId, String recordingUrl) async {
+  Future<bool?> startPlayRecording(String chatroomId, String fileId,
+      String recordingUrl, LivePushVideoManageList? videoItem) async {
     try {
       // 先停止，再播放
       final stopPlay = await stopPlayRecording(chatroomId);
@@ -925,7 +930,18 @@ class LivePushController extends GetxController
         final _result =
             await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
         if (_result != null && _result.result) {
+          // 标记已开启播放录播视频
           isOpenRecordedPlayValue = true;
+          // 直播间封面与标题要与录播视频一致
+          if (videoItem != null) {
+            if (videoItem.fileName != null) {
+              _liveStartController.liveText = videoItem.fileName!;
+            }
+            if (videoItem.fileBg != null) {
+              _liveStartController.liveImage = videoItem.fileBg!;
+            }
+            _liveStartController.requestUpdateChatroomInfo();
+          }
         }
         DSToast.show(text: _result?.message ?? "");
       }

@@ -286,8 +286,11 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
       return;
     }
     if (videoItem.fileId != null && videoItem.videoUrl != null) {
-      _livePushController.setPlayRecording(_LiveStartController.chatroomId,
-          videoItem.fileId.toString(), videoItem.videoUrl.toString());
+      _livePushController.setPlayRecording(
+          _LiveStartController.chatroomId,
+          videoItem.fileId.toString(),
+          videoItem.videoUrl.toString(),
+          videoItem);
       selectIndex = index;
     }
   }
