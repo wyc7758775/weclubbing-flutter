@@ -29,23 +29,29 @@ class CategorySelectList extends StatelessWidget {
 
   /// 构造
   CategorySelectList({Key? key}) : super(key: key) {
-    final dynamic categorySelectsList = Get.arguments['categorySelectsList'];
-    final dynamic isSelects = Get.arguments['isSelects'];
-    final dynamic eventTypeParams = Get.arguments['eventTypeParams'];
-    final dynamic productTypeParams = Get.arguments['productTypeParams'];
-    if (isSelects != null) {
-      _categorySelectController.isSelects = isSelects as bool;
-    }
-    if (eventTypeParams != null) {
-      _categorySelectController.eventTypeParams = eventTypeParams as Map<String, dynamic>;
-      if (categorySelectsList != null) {
-        _categorySelectController.selectList = categorySelectsList as List<CategoryListItemEntity>;
+    if (Get.arguments != null) {
+      final dynamic categorySelectsList = Get.arguments['categorySelectsList'];
+      final dynamic isSelects = Get.arguments['isSelects'];
+      final dynamic eventTypeParams = Get.arguments['eventTypeParams'];
+      final dynamic productTypeParams = Get.arguments['productTypeParams'];
+      if (isSelects != null) {
+        _categorySelectController.isSelects = isSelects as bool;
       }
-    }
-    if (productTypeParams != null) {
-      _categorySelectController.productTypeParams = productTypeParams as Map<String, dynamic>;
-      if (categorySelectsList != null) {
-        _categorySelectController.selectList = categorySelectsList as List<CategoryListItemEntity>;
+      if (eventTypeParams != null) {
+        _categorySelectController.eventTypeParams =
+        eventTypeParams as Map<String, dynamic>;
+        if (categorySelectsList != null) {
+          _categorySelectController.selectList =
+          categorySelectsList as List<CategoryListItemEntity>;
+        }
+      }
+      if (productTypeParams != null) {
+        _categorySelectController.productTypeParams =
+        productTypeParams as Map<String, dynamic>;
+        if (categorySelectsList != null) {
+          _categorySelectController.selectList =
+          categorySelectsList as List<CategoryListItemEntity>;
+        }
       }
     }
   }
