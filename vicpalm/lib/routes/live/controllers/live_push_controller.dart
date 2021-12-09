@@ -791,7 +791,7 @@ class LivePushController extends GetxController
           id: id);
       if (_result) {
         livePushPreparesCtr.silentRefresh();
-        return true;
+        // return true;
       }
       return false;
     } catch (error, stackTrace) {
@@ -808,8 +808,8 @@ class LivePushController extends GetxController
     try {
       final _result = await getDeletePrepare(id);
       if (_result) {
-        // livePushPreparesCtr.removeAt(index, null);
-        return true;
+        livePushPreparesCtr.removeAt(index);
+        // return true;
       }
       return false;
     } catch (error, stackTrace) {

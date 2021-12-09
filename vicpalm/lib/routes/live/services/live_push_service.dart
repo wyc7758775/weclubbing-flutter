@@ -312,7 +312,7 @@ mixin LivePushService {
       if (_result.message != null) {
         DSToast.show(text: _result.message);
       }
-      if (_result.isDataValid) {
+      if (_result.result) {
         return true;
       }
     } on Exception catch (e) {
