@@ -59,40 +59,45 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-        titleLabel: "升级",
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Container(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        Stack(
-                          children: [
-                            getTitleImage(),
-                            Column(
-                              children: [
-                                const SizedBox(height: 165),
-                                merchantTypeSelect(context),
-                                merchantPayTypeSelect(context),
-                                merchantServices(context),
-                                merchantPayServices(context),
-                                getButtonImage(),
-                              ],
-                            )
-                          ],
-                        ),
-                      ],
+    return Obx(() {
+      final merchantType = _controller.chooseMerchantType.value;
+      final ownType = _userController.merchantInfo.merchantType;
+      final title = merchantType != ownType ? "升级" : "续费";
+      return PageWidget(
+          titleLabel: title,
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Container(
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        children: [
+                          Stack(
+                            children: [
+                              getTitleImage(),
+                              Column(
+                                children: [
+                                  const SizedBox(height: 165),
+                                  merchantTypeSelect(context),
+                                  merchantPayTypeSelect(context),
+                                  merchantServices(context),
+                                  merchantPayServices(context),
+                                  getButtonImage(),
+                                ],
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ));
+              ],
+            ),
+          ));
+    });
   }
 
   ///企业续费选择页面

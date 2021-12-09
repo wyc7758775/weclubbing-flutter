@@ -6,7 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/red_point/models/get_red_points_en
 /// 数据层服务
 mixin RedPointService {
   /// 获取红点数据
-  Future<GetRedPointsEntity?> getRedPoints() async {
+  Future<GetRedPointsEntity?> getRedPointsService() async {
     try {
       final _result = await ApiClient().getResult<GetRedPointsEntity>(
         path: RedPointCacheKeys.getRedPoints,
