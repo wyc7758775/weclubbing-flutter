@@ -96,29 +96,25 @@ mixin AppService {
   Future<bool> getAutoRsa() async {
     GetRsaResponseData? _data = rsa;
     bool _valid = false;
-    // 有效判断
-    if (_data.exponent == null || _data.modulus == null) {
-      try {
-        // 从服务器获取
-        final _result = await ApiClient()
-            .getResult<GetRsaResponseData>(path: AppApiKeys.getRsa);
-        _data = _result.data;
-        _valid =
-            _data != null && _data.modulus != null && _data.exponent != null;
-        if (_valid) {
-          // 更新
-          _rsa(_data);
-          // 缓存
-          _result.toCache(cacheKey: AppCacheKeys.rsaCacheKey);
-        }
-      } catch (error, stackTrace) {
-        Logger().debug(
-          'getAutoRsa',
-          error: error,
-          stackTrace: stackTrace,
-        );
-        return false;
+    try {
+      // 从服务器获取
+      final _result = await ApiClient()
+          .getResult<GetRsaResponseData>(path: AppApiKeys.getRsa);
+      _data = _result.data;
+      _valid = _data != null && _data.modulus != null && _data.exponent != null;
+      if (_valid) {
+        // 更新
+        _rsa(_data);
+        // 缓存
+        _result.toCache(cacheKey: AppCacheKeys.rsaCacheKey);
       }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getAutoRsa',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
     }
     return true;
   }
