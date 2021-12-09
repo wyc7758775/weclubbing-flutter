@@ -72,6 +72,9 @@ class CardPageKeys {
   /// 每日海报
   static const String dailyPoster = '/dailyPsoster';
 
+  /// 每日海报详情
+  static const String dailyPosterDetail = '/dailyPosterDetail';
+
   /// 拍名片
   static const String takeClerk = '/takeClerk';
 

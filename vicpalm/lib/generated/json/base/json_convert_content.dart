@@ -57,6 +57,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/browsing_records/get_m
 import 'package:com_weclubbing_vicpalm/generated/json/get_min_brows_load_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/card_details_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/daily_poster_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/edit_my_card_info_response_entity_entity.dart';
@@ -611,6 +613,9 @@ class JsonConvert<T> {
       case GetBrowseByClerkIdResponseData:
         return getBrowseByClerkIdResponseDataFromJson(
             data as GetBrowseByClerkIdResponseData, json) as T;
+      case DailyPosterListEntity:
+        return dailyPosterListEntityFromJson(
+            data as DailyPosterListEntity, json) as T;
       case DelCardSignatureResponseEntity:
         return delCardSignatureResponseEntityFromJson(
             data as DelCardSignatureResponseEntity, json) as T;
@@ -2495,6 +2500,8 @@ class JsonConvert<T> {
       case GetBrowseByClerkIdResponseData:
         return getBrowseByClerkIdResponseDataToJson(
             data as GetBrowseByClerkIdResponseData);
+      case DailyPosterListEntity:
+        return dailyPosterListEntityToJson(data as DailyPosterListEntity);
       case DelCardSignatureResponseEntity:
         return delCardSignatureResponseEntityToJson(
             data as DelCardSignatureResponseEntity);
@@ -4191,6 +4198,9 @@ class JsonConvert<T> {
     }
     if (type == (GetBrowseByClerkIdResponseData).toString()) {
       return GetBrowseByClerkIdResponseData().fromJson(json);
+    }
+    if (type == (DailyPosterListEntity).toString()) {
+      return DailyPosterListEntity().fromJson(json);
     }
     if (type == (DelCardSignatureResponseEntity).toString()) {
       return DelCardSignatureResponseEntity().fromJson(json);
@@ -6369,6 +6379,12 @@ class JsonConvert<T> {
       return data
           .map<GetBrowseByClerkIdResponseData>(
               (e) => GetBrowseByClerkIdResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<DailyPosterListEntity>[] is M) {
+      return data
+          .map<DailyPosterListEntity>(
+              (e) => DailyPosterListEntity().fromJson(e))
           .toList() as M;
     }
     if (<DelCardSignatureResponseEntity>[] is M) {

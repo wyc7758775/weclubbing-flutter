@@ -91,7 +91,7 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
           _positionController.reset();
           _digitController.resetValue(0);
         } else if (status == AnimationStatus.dismissed) {
-          await Future<dynamic>.delayed(const Duration(milliseconds: 2000));
+          await Future<dynamic>.delayed(const Duration(seconds: 4));
           _firstController.forward();
         }
       });

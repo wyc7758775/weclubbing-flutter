@@ -96,4 +96,7 @@ class MyCardApi {
 
   /// 更新最新的名片签名
   static String saveSign = '/cloud/clerk/message/template/edit/status';
+
+  /// 每日海报列表
+  static String dailyPoster = '/remote/poster/daily/listTemplate';
 }

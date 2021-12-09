@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
@@ -12,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_
 import 'dart:io';
 
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
 /// 数据层服务
 mixin BusinessCardService {
@@ -424,6 +426,25 @@ mixin BusinessCardService {
         showLoading: true,
       );
       return _result.data;
+    } catch (error) {
+      Logger().debug(
+        'updateLatestSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 更新最新的使用模版
+  Future<List<DailyPosterListEntity>?> getDailyPoster() async {
+    try {
+      final _result = await ApiClient().getResult<List<DailyPosterListEntity>>(
+        path: MyCardApi.dailyPoster,
+        showLoading: true,
+      );
+
+      if (_result.data != null && _result.data!.isNotEmpty) {
+        return _result.data!;
+      }
     } catch (error) {
       Logger().debug(
         'updateLatestSignContext',
