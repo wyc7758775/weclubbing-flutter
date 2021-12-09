@@ -1,9 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_sku_custom_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +14,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
@@ -30,59 +33,70 @@ enum SKUPropertyType {
 @GetXRouteGetPage(
     name: GoodsManagePageKeys.shelfGoodsManage, binding: GoodsManageBinding)
 class GoodsFormSkuCustom extends StatefulWidget {
+  ///
+  const GoodsFormSkuCustom({Key? key}) : super(key: key);
+
   @override
   _GoodsFormSkuCustomState createState() => _GoodsFormSkuCustomState();
 }
 
 class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
   /// sku 控制器
-  final _goodsFormSkuCustomController = Get.put(GoodsFormSkuCustomController());
+  final _goodsFormSkuCustomController =
+      Get.find<GoodsFormSkuCustomController>();
 
   @override
   void initState() {
     super.initState();
-    skuPop();
+    /// 获取规格清单
+    _goodsFormSkuCustomController.getSpecList().then((value) {
+      skuPop();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: BackButton(
-            color: DSColors.color_27292B,
-          ),
-          title: const DSText(data: '自定义sku', type: DSTextType.title1),
-          actions: [
-            Row(
-              children: [
-                Center(
-                  child: DSText(
-                    data: '保存',
+      backgroundColor: DSColors.color_F8,
+      appBar: DSNavBar(
+        title: const Text("自定义sku",
+            style: TextStyle(
+                color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                fontSize: CustomTheme.fontSize18,
+                fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                )),
+        actions: [
+          Row(
+            children: [
+              DSTouchable(
+                onPress: () {},
+                child: Container(
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+                  height: double.infinity,
+                  child: Text(
+                    '保存',
+                    style: context.t14.color_2e6dff(context),
                   ),
                 ),
-                SizedBox(
-                  width: DSCommonStyles.spacingMd,
-                )
+              )
+            ],
+          )
+        ],
+      ),
+      body: SingleChildScrollView(
+        child: Container(
+            color: DSColors.white,
+            child: Column(
+              children: [
+                _buildSkuPrototype(context),
+                const DSDivider(),
+                _buildPriceAndStoce(),
+                _buildSkus()
               ],
-            )
-          ],
-        ),
-        body: SingleChildScrollView(
-          child: Container(
-              color: DSColors.white,
-              child: Column(
-                children: [
-                  _buildSkuProperty(SKUPropertyType.top),
-                  const DSDivider(),
-                  _buildSkuProperty(SKUPropertyType.bottom),
-                  _buildAddSkuPrototype(),
-                  const DSDivider(),
-                  _buildPriceAndStoce(),
-                  _buildSkus()
-                ],
-              )),
-        ));
+            )),
+      ),
+    );
   }
 
   /// 添加规格
@@ -115,45 +129,77 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
     );
   }
 
-  ///
-  Widget _buildSkuProperty(SKUPropertyType type) {
-    return Obx(() {
-      final currentSkuProperty = type == SKUPropertyType.top
-          ? _goodsFormSkuCustomController.topSkus
-          : _goodsFormSkuCustomController.bottomSkus;
-      final List<Widget> skuProperty = [];
-      for (int i = 0; i < currentSkuProperty.length; i++) {
-        skuProperty.add(_buildSkuChanged(currentSkuProperty[i]));
+  /// 已选择的规格数组
+  Widget _buildSkuPrototype(BuildContext context) {
+    return Obx((){
+      final childrenWidget = <Widget>[];
+      for (int i = 0; i < _goodsFormSkuCustomController.skuPropertyList.length; i++) {
+        childrenWidget.add(_buildSkuProperty(i));
+        if (i < _goodsFormSkuCustomController.skuPropertyList.length - 1) {
+          childrenWidget.add(const DSDivider());
+        }
       }
-      skuProperty.add(DSTagTheme(
-        data: DSTagThemeData(
-            borderWidth: 1, borderColor: const Color(0xffABB1B8)),
-        child: DSTag(
-          title: "+添加自定义",
-          isFold: false,
-          click: _buildSkuPopInput,
-        ),
-      ));
 
-      return Container(
-        padding: EdgeInsets.all(DSCommonStyles.spacingMd),
-        width: double.infinity,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const DSText(data: '口味', type: DSTextType.title2),
-            SizedBox(
-              height: DSCommonStyles.spacingMd,
-            ),
-            Wrap(
-              runSpacing: DSCommonStyles.spacingMd,
-              spacing: DSCommonStyles.spacingMd,
-              children: skuProperty,
-            )
-          ],
-        ),
+      if (_goodsFormSkuCustomController.skuPropertyList.length < 2) {
+        childrenWidget.add(_buildAddSkuPrototype());
+      }
+
+      return Column(
+        children: childrenWidget,
       );
     });
+  }
+
+  /// 已选择的规格数组item
+  Widget _buildSkuProperty(int index) {
+    final item = _goodsFormSkuCustomController.skuPropertyList[index];
+    List<String> currentSkuList = item["customSkuList"] as List<String>;
+    String currentSkuName = item["name"] as String;
+    final List<Widget> skuProperty = [];
+    for (int i = 0; i < currentSkuList.length; i++) {
+      skuProperty.add(_buildSkuChanged(currentSkuList[i]));
+    }
+
+    skuProperty.add(DSTagTheme(
+      data: DSTagThemeData(
+          borderWidth: 1, borderColor: const Color(0xffABB1B8)),
+      child: DSTag(
+        title: "+添加自定义",
+        isFold: false,
+        click: _buildSkuPopInput,
+      ),
+    ));
+    return Container(
+      padding: EdgeInsets.all(DSCommonStyles.spacingMd),
+      width: double.infinity,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(currentSkuName, style: context.t16.color_27292b(context)),
+              DSIcon(
+                onPress: () {
+                  _goodsFormSkuCustomController.delSkuPropertyList(index);
+                },
+                size: 16,
+                icon: Icons.delete_forever,
+                color: context.color_27292b,
+              ),
+            ],
+          ),
+          SizedBox(
+            height: DSCommonStyles.spacingMd,
+          ),
+          Wrap(
+            runSpacing: DSCommonStyles.spacingMd,
+            spacing: DSCommonStyles.spacingMd,
+            children: skuProperty,
+          )
+        ],
+      ),
+    );
   }
 
   /// 已经添加了的sku属性
@@ -170,116 +216,140 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
   }
 
   /// sku protoyt
-  Widget skuProtoryTag(int i, {String type = 'common'}) {
-    final currentSkus = type == 'common'
-        ? _goodsFormSkuCustomController.commonSkuPrototy
-        : _goodsFormSkuCustomController.otherSkuPrototy;
+  Widget skuProtoryTag(SpecListItemEntity itemData, BuildContext context) {
+    bool isSelect = false;
+    for (var item in _goodsFormSkuCustomController.popSkuSelect) {
+      if (item.code != null && item.code == itemData.code) {
+        isSelect = true;
+        break;
+      }
+    }
 
-    return Obx(() => DSTagTheme(
-          data: DSTagThemeData(
-              minWidth: 80,
-              color: _goodsFormSkuCustomController.currentSkued
-                      .contains(currentSkus[i])
-                  ? const Color(0xffE0EFFF)
-                  : const Color(0xffF8F8F8),
-              titleStyle: TextStyle(
-                  color: _goodsFormSkuCustomController.currentSkued
-                          .contains(currentSkus[i])
-                      ? const Color(0xff2E6DFF)
-                      : const Color(0xff858C96))),
-          child: DSTag(
-            title: currentSkus[i],
-            isFold: false,
-            click: () {
-              _goodsFormSkuCustomController.addCurrentSkued(currentSkus[i]);
-            },
-          ),
-        ));
+    return DSTagTheme(
+      data: DSTagThemeData(
+          minWidth: 75,
+          color: isSelect
+              ? const Color(0xff2E6DFF)
+              : const Color(0xfff4f4f4),
+          titleStyle: TextStyle(
+              color: isSelect
+                  ? context.color_white
+                  : context.color_27292b)),
+      child: DSTag(
+        title: itemData.name ?? "",
+        isFold: false,
+        click: () {
+          _goodsFormSkuCustomController
+              .addCurrentSku(itemData);
+        },
+      ),
+    );
   }
 
   /// sku规格弹框
   void skuPop() {
-    late DSOverlayFutureFunc cancel;
-    final List<Widget> skuCommonWidget = [];
-    final List<Widget> skuOtherWidget = [];
-
-    for (int i = 0;
-        i < _goodsFormSkuCustomController.commonSkuPrototy.length;
-        i++) {
-      skuCommonWidget.add(skuProtoryTag(i));
-    }
-
-    for (int i = 0;
-        i < _goodsFormSkuCustomController.otherSkuPrototy.length;
-        i++) {
-      skuOtherWidget.add(skuProtoryTag(i, type: 'other'));
-    }
-
-    cancel = DSActionSheet.show(
-      actionSheetThemeData: const DSActionSheetThemeData(
-        actionSheetMaxHeightRatio: 1,
-      ),
-      fullWidth: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: 297,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  const SizedBox(height: 16),
-                  Container(
-                    width: double.infinity,
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    child: const DSText(data: '常用规格'),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: DSCommonStyles.spacingSm),
-                    child: Wrap(
-                      runSpacing: 16,
-                      alignment: WrapAlignment.spaceBetween,
-                      children: skuCommonWidget,
-                    ),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                    child: const DSText(data: '更多规格'),
-                  ),
-                  Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                        horizontal: DSCommonStyles.spacingSm),
-                    child: Wrap(
-                      runSpacing: 16,
-                      alignment: WrapAlignment.spaceBetween,
-                      children: skuOtherWidget,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
-              ),
+    showModalBottomSheet<Widget>(
+        context: context,
+        enableDrag: false,
+        backgroundColor: Colors.transparent,
+        builder: (BuildContext context) {
+          return Container(
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              color: context.color_white,
+              borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12), topRight: Radius.circular(12)),
             ),
-          ),
-        ],
-      ),
-      textStyle: const TextStyle(color: Colors.black),
-      titleText: '选择商品规格',
-      cancelText: '确认',
-    );
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  alignment: Alignment.center,
+                  height: 50,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text("选择商品规格", style: context.t16.color_27292b(context)),
+                      const SizedBox(height: 5),
+                      Text("可选两种规格", style: context.t14.color_grey2(context)),
+                    ],
+                  ),
+                ),
+                SizedBox(height: context.wbSize.s20),
+                SizedBox(
+                  height: 290,
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+                      child: Obx(() {
+                        final List<Widget> skuCommonWidget = [];
+                        final List<Widget> skuOtherWidget = [];
+                        for (var item in _goodsFormSkuCustomController.specList) {
+                          if (skuCommonWidget.length < 8) {
+                            skuCommonWidget.add(skuProtoryTag(item, context));
+                          } else {
+                            skuOtherWidget.add(skuProtoryTag(item, context));
+                          }
+                        }
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("常用规格",
+                                style: context.t16.color_27292b(context)),
+                            const SizedBox(height: 16),
+                            Wrap(
+                              runSpacing: 16,
+                              spacing: 8,
+                              children: skuCommonWidget,
+                            ),
+                            const SizedBox(height: 16),
+                            Text("更多规格",
+                                style: context.t16.color_27292b(context)),
+                            const SizedBox(height: 16),
+                            Wrap(
+                              runSpacing: 16,
+                              spacing: 8,
+                              children: skuOtherWidget,
+                            ),
+                            const SizedBox(height: 16),
+                          ],
+                        );
+                      }),
+                    ),
+                  ),
+                ),
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  height: 74,
+                  alignment: Alignment.center,
+                  padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+                  child: DSButton(
+                    type: DSButtonType.primary,
+                    size: DSButtonSize.large,
+                    mainAxisSize: MainAxisSize.max,
+                    text: "确定",
+                    onPress: () {
+                      Navigator.of(context).pop();
+                      _goodsFormSkuCustomController.makeSkuPropertyList();
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        });
   }
 
   /// 弹框输入sku属性
   void _buildSkuPopInput() {
     DSDialog.show(
-      titleText: '弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题',
-      messageText: '弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息',
-      labelText: '弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述',
+      titleText: '自定义',
+      contentWidget: Container(
+        height: 100,
+        color: context.color_red,
+      ),
     );
   }
 

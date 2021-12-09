@@ -99,7 +99,7 @@ class GoodsManageUtil {
     params['endTimeText'] = Util.getEndTimeText(productItemInfo.endTime ?? 0);
     params['returnAbleStr'] = productItemInfo.returnAble == 1 ? '支持退货' : '不可退货';
     params['autoAgentValue'] = productItemInfo.autoAgent == 1 ? '一键代理' : '';
-    if (productItemInfo.fileJson != null) {
+    if (productItemInfo.fileJson != null && productItemInfo.fileJson!.isNotEmpty) {
       params['productImages'] = Commons.getGoodsImg(productItemInfo.fileJson.toString());
     }
     if (productItemInfo.status != null) {
@@ -130,7 +130,7 @@ class GoodsManageUtil {
       params['merchantName'] = goodsItemInfo.product!.store!.name ?? '';
       params['goodsTitle'] = goodsItemInfo.product!.name ?? '';
 
-      if (goodsItemInfo.product!.fileJson != null) {
+      if (goodsItemInfo.product!.fileJson != null && goodsItemInfo.product!.fileJson!.isNotEmpty) {
         final Map goodHeadImg = json.decode(
           goodsItemInfo.product!.fileJson.toString(),
         ) as Map;
