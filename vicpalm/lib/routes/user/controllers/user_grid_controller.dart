@@ -80,8 +80,7 @@ class UserGripController {
         Get.toNamed<dynamic>(SubbranchPageKeys.subbranchPage);
         break;
       case '商品管理':
-        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange,
-            parameters: {'pageType': '商品管理'});
+        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsMange);
         break;
       case '货源管理':
         Get.toNamed<dynamic>(GoodsManagePageKeys.productMange,

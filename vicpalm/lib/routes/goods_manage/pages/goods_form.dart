@@ -54,17 +54,28 @@ class _GoodsFormState extends State<GoodsForm> {
         title: _buildTitleBar(context),
         actions: [_buildActions()],
       ),
-      body: SingleChildScrollView(
-          child: Column(
-        children: [
-          _buildSort(context),
-          _buildContext(context),
-          _buildMedia(context),
-          _buildSku(context),
-          _buildPropertyConfig(context),
-          _buildMainButton(context),
-        ],
-      )),
+      body: DSLoader(
+        request: () async {
+          // if (protocolData.fileId != null) {
+          //   await controller.getSignInfo(
+          //       fileId: protocolData.fileId!, signIde: signIde);
+          // }
+          return const DSLoaderEvent.done();
+        },
+        builder: (BuildContext context) {
+          return SingleChildScrollView(
+              child: Column(
+                children: [
+                  _buildSort(context),
+                  _buildContext(context),
+                  _buildMedia(context),
+                  _buildSku(context),
+                  _buildPropertyConfig(context),
+                  _buildMainButton(context),
+                ],
+              ));
+        },
+      ),
     );
   }
 
@@ -280,6 +291,9 @@ class _GoodsFormState extends State<GoodsForm> {
                   max: 1,
                   fileType: FileType.video,
                   fileList: _goodsFormController.videoList,
+                  delBack: (index, path) {
+                    _goodsFormController.videoList.removeAt(index);
+                  },
                   callBack: (list) async {
                     _goodsFormController.videoList.clear();
                     for (final temp in list) {
@@ -326,6 +340,9 @@ class _GoodsFormState extends State<GoodsForm> {
                   max: 6,
                   fileType: FileType.image,
                   fileList: _goodsFormController.pictureList,
+                  delBack: (index, path) {
+                    _goodsFormController.pictureList.removeAt(index);
+                  },
                   callBack: (list) async {
                     _goodsFormController.pictureList.clear();
                     for (final temp in list) {
@@ -379,6 +396,9 @@ class _GoodsFormState extends State<GoodsForm> {
                   max: 18,
                   fileType: FileType.image,
                   fileList: _goodsFormController.detailPictureList,
+                  delBack: (index, path) {
+                    _goodsFormController.detailPictureList.removeAt(index);
+                  },
                   callBack: (list) async {
                     _goodsFormController.detailPictureList.clear();
                     for (final temp in list) {
@@ -431,13 +451,10 @@ class _GoodsFormState extends State<GoodsForm> {
   /// 4. 规格及库存
   Widget _buildSku(BuildContext context) {
     final List<SKUField> leftRights = [
-      SKUField(
-        '零售价',
-        placeholdText: '输入零售价',
-        isShowLaber: true,
-      ),
-      SKUField('库存', placeholdText: '按照实际情况'),
-      SKUField('参考价', placeholdText: '(选填)')
+      SKUField('零售价',
+          placeholdText: '输入零售价', isShowLaber: true, onChanged: (value) {}),
+      SKUField('库存', placeholdText: '按照实际情况', onChanged: (value) {}),
+      SKUField('参考价', placeholdText: '(选填)', onChanged: (value) {})
     ];
 
     final List<SKUField> inrewardFields = [
@@ -589,7 +606,7 @@ class _GoodsFormState extends State<GoodsForm> {
                 }),
             if (_goodsFormController.switchCommodityRoute == 'service')
               DSCell(
-                  title: '提货地址', label: '广西庄主自治区南宁市鱼峰区燕子岭路4号', onPress: () {})
+                  title: '提货地址', label: _goodsFormController.address)
             else if (_goodsFormController.switchCommodityRoute == 'logistice')
               DSCell(
                   title: '选择运费模板',
@@ -629,7 +646,9 @@ class _GoodsFormState extends State<GoodsForm> {
                               isDense: true,
                               contentPadding: EdgeInsets.all(context.wbSize.s10),
                             ),
-                            onChanged: (details) {},
+                            onChanged: (value) {
+                              _goodsFormController.autoFinishTime = value;
+                            },
                             inputFormatters: [
                               DSTextInputMaskFormatter(mask: '[999]')
                             ],
@@ -679,12 +698,15 @@ class _GoodsFormState extends State<GoodsForm> {
                 text: "发布新建",
                 type: DSButtonType.primary,
                 onPress: () {
+                  _goodsFormController.eventPublish(0);
                 },
               ),
               DSButton(
                 size: DSButtonSize.large,
                 text: "保存草稿箱",
-                onPress: () {},
+                onPress: () {
+                  _goodsFormController.eventPublish(1);
+                },
               )
             ],
           ),

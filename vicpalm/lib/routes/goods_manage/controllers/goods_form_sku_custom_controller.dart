@@ -1,78 +1,47 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_publish_service.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 ///
 class GoodsFormSkuCustomController extends GetxController
-    with GoodsManageService {
+    with GoodsManageService, GoodsPublishService {
   /// 构造函数初始化
   GoodsFormSkuCustomController();
 
+  /// 规格清单
+  final _specList = <SpecListItemEntity>[].obs;
   ///
-  List<String> commonSkuPrototy = [
-    '默认',
-    '尺寸',
-    '型号',
-    '款式',
-    '器型',
-    '材质',
-    '口味',
-    '色号'
-  ];
-
-  ///
-  List<String> otherSkuPrototy = [
-    '身高体重',
-    '尺寸',
-    '型号',
-    '款式',
-    '器型',
-    '材质',
-    '口味',
-    '身高体重',
-    '尺寸',
-    '型号',
-    '款式',
-    '器型',
-    '材质',
-    '口味',
-    '色号'
-  ];
-
-  ///
-  final _currentSkued = <String>[].obs;
-
-  ///
-  List<String> get currentSkued => _currentSkued.value;
-  set currentSkued(List<String> value) {
-    _currentSkued(value);
+  List<SpecListItemEntity> get specList => _specList;
+  set specList(List<SpecListItemEntity> value) {
+    _specList(value);
   }
 
-  /// 上面的sku属性
-  final _topSkus =
-      <String>['目标选中', '目标选中', '目标选中', '超出了7个字啊超出了7个字啊超出了7个字啊'].obs;
+  /// 已选择的弹框规格类型数组
+  final _popSkuSelect = <SpecListItemEntity>[].obs;
 
   ///
-  List<String> get topSkus => _topSkus.value;
-  set topSkus(List<String> value) {
-    _topSkus(value);
+  List<SpecListItemEntity> get popSkuSelect => _popSkuSelect;
+  set popSkuSelect(List<SpecListItemEntity> value) {
+    _popSkuSelect(value);
   }
 
-  /// 下面的sku属性
-  final _bottomSkus = <String>['吃土陶', '选中', '目标选中', '超出了7个字啊超出'].obs;
-
+  /// 已选中的规格数组
+  final _skuPropertyList = <Map<String, dynamic>>[].obs;
   ///
-  List<String> get bottomSkus => _bottomSkus.value;
-  set bottomSkus(List<String> value) {
-    _topSkus(value);
+  List<Map<String, dynamic>> get skuPropertyList => _skuPropertyList;
+  set skuPropertyList(List<Map<String, dynamic>> value) {
+    _skuPropertyList(value);
   }
 
   /// 是否弹出要输入的skuproperty
-  final _isShowinptuSkuProperty = false.obs;
+  final _isShowInputSkuProperty = false.obs;
 
   ///
-  bool get isShowinptuSkuProperty => _isShowinptuSkuProperty.value;
-  set isShowinptuSkuProperty(bool value) {
-    _isShowinptuSkuProperty(value);
+  bool get isShowInputSkuProperty => _isShowInputSkuProperty.value;
+  set isShowInputSkuProperty(bool value) {
+    _isShowInputSkuProperty(value);
   }
 
   /// 方法初始化
@@ -82,13 +51,67 @@ class GoodsFormSkuCustomController extends GetxController
   }
 
   ///
-  void addCurrentSkued(String tagText) {
-    if (_currentSkued.contains(tagText)) {
-      _currentSkued.remove(tagText);
-    } else {
-      if (_currentSkued.length < 2) {
-        _currentSkued.add(tagText);
+  void addCurrentSku(SpecListItemEntity selectItem) {
+    bool find = false;
+    for (var item in popSkuSelect) {
+      if (item.code != null && item.code == selectItem.code) {
+        popSkuSelect.remove(item);
+        find = true;
+        break;
       }
+    }
+    if (!find && popSkuSelect.length < 2) {
+      popSkuSelect.add(selectItem);
+    }
+  }
+
+  /// 获取规格清单
+  Future<void> getSpecList() async {
+    final result = await specListReq();
+    if (result != null) {
+      specList.addAll(result);
+    }
+  }
+
+  /// 生成规格数组
+  void makeSkuPropertyList() {
+    for (var itemPop in popSkuSelect) {
+      bool find = false;
+      for (var itemCustom in skuPropertyList) {
+        if (itemPop.code == itemCustom["code"]) {
+          find = true;
+          break;
+        }
+      }
+      // 添加一栏新的自定义sku数组
+      if (!find) {
+        final map = <String, dynamic>{};
+        map["code"] = itemPop.code;
+        map["name"] = itemPop.name;
+        map["customSkuList"] = <String>[];
+        skuPropertyList.add(map);
+      }
+    }
+  }
+
+  /// 删除规格
+  void delSkuPropertyList(int index) {
+    String delCode = skuPropertyList[index]["code"] as String;
+    // 删除已选中规格
+    skuPropertyList.removeAt(index);
+
+    int delPopSkuIndex = -1;
+    for (int i = 0; i < popSkuSelect.length; i++) {
+      final item = popSkuSelect[i];
+      if (delCode == item.code) {
+        delPopSkuIndex = i;
+        break;
+      }
+    }
+
+    // 删除规格弹框中选中的规格
+    if (delPopSkuIndex >= 0) {
+      popSkuSelect.removeAt(delPopSkuIndex);
     }
   }
 }
