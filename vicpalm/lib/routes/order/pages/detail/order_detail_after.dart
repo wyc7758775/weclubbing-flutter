@@ -142,8 +142,8 @@ class OrderDetailAfter extends StatelessWidget {
                   backgroundColor: Colors.transparent,
                   enableDrag: false,
                   context: context,
-                  builder: (_) => SimplePhoto(
-                        props: SimplePhotoProps(
+                  builder: (_) => SimpleImages(
+                        props: SimpleImagesProps(
                             images: _orderDetailAfter.images, index: i),
                       ));
             },
