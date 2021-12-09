@@ -164,6 +164,17 @@ class SimplePreviewFileProps {
 )
 class SimplePreviewFile extends StatelessWidget {
   /// 跳转
+  ///
+  /// ```dart
+  ///
+  /// SimplePreviewFile.open(
+  ///   SimplePreviewFileProps(
+  ///     title: item.title,
+  ///     fileUrl: item.url ?? '',
+  ///   ),
+  /// );
+  ///
+  /// ```
   static void open(SimplePreviewFileProps props) {
     Get.toNamed<void>(
       BasePageKeys.simplePreviewFile,
