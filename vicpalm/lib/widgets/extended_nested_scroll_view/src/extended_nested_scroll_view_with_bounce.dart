@@ -188,7 +188,8 @@ class _ExtendedNestedScrollViewWithBounceCoordinator
   @override
   double unnestOffset(double value, _NestedScrollPosition source) {
     if (source == _outerPosition) {
-      if (_innerPosition!.pixels > _innerPosition!.minScrollExtent) {
+      if (_innerPosition != null &&
+          _innerPosition!.pixels > _innerPosition!.minScrollExtent) {
         // inner在滚动，以inner位置为基准
         return source.maxScrollExtent +
             _innerPosition!.pixels -
