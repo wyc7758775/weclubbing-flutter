@@ -222,12 +222,16 @@ class LivePlayController extends GetxController with CService, LivePushService {
   /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> initChatroomInfo({required String id}) async {
-    chatroomInfo = await getChatroomInfo(id: id);
-    if (chatroomInfo.id != null) {
-      chatController.init(chatroomInfo.id!);
-      getFile(index: 1).then((value) {
-        showDatabase = (value.data != null && value.data!.isNotEmpty);
-      });
+    if (id != "") {
+      chatroomInfo = await getChatroomInfo(id: id);
+      if (chatroomInfo.id != null) {
+        chatController.init(chatroomInfo.id!);
+        getFile(index: 1).then((value) {
+          showDatabase = (value.data != null && value.data!.isNotEmpty);
+        });
+      }
+    } else {
+      DSToast.show(text: "id为空！");
     }
   }
 
@@ -394,9 +398,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
         type: BuyType.gift,
         model: model,
         callBack: (_) {
-          DSToast.show(text: "支付回调了");
           DSToast.show(text: "$_");
         });
-    DSToast.show(text: "支付成功了但是没有回调");
   }
 }
