@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_video_manage_entity.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -13,11 +12,14 @@ import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
+
+import 'live_push_account_details_page.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 
-/// 直播-主播端-预播管理
+/// 直播-主播端-账户管理
 @GetXRouteGetPage(
     name: LivePageKeys.LiveAccountManage, binding: LivePushBinding)
 class LivePushAccountManagePage extends StatefulWidget {
@@ -122,19 +124,66 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
   }
 
   Widget _titleContent(LivePushAccountManageList item) {
+    late Duration creationTime =
+        DateTime.now().millisecondsSinceEpoch.microseconds;
+    if (item.tradingTime != null) {
+      int seconds = item.tradingTime! ~/ 1000;
+      creationTime = Duration(seconds: seconds);
+    }
     return Padding(
-      padding: const EdgeInsets.only(left: CustomTheme.space8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+        padding: const EdgeInsets.only(left: CustomTheme.space8),
+        child: Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _getTitle(item),
+              Row(
+                children: [
+                  Text(
+                    item.title ?? '',
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 16,
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(),
+                  ),
+                  Text(
+                    '¥${_livePushController.fen2Yuan(item.amount as int)}',
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 20,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 4,
+              ),
+              Row(
+                children: [
+                  Text(
+                    creationTime.dateTime.format(format: 'yyyy-MM-dd HH:mm:ss'),
+                    style: const TextStyle(
+                      color: Colors.black,
+                      fontSize: 10,
+                    ),
+                  ),
+                  Expanded(
+                    child: Container(),
+                  ),
+                  const Text(
+                    "未审核金额",
+                    style: TextStyle(
+                      color: Colors.blue,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-        ],
-      ),
-    );
+        ));
   }
 
   Widget _getTitle(LivePushAccountManageList item) {
@@ -150,12 +199,11 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
   }
 
   void _handlePress(LivePushAccountManageList item, int index) {
-    // Get.toNamed<void>(
-    //   IMPageKeys.imChatDetail,
-    //   arguments: IMChatDetailPageProps(
-    //     id: item.groupId!,
-    //     type: EMConversationType.GroupChat,
-    //   ),
-    // );
+    Get.toNamed<void>(
+      LivePageKeys.LivePushAccountDetails,
+      arguments: LivePushAccountDetailsProps(
+        accountItem: item,
+      ),
+    );
   }
 }
