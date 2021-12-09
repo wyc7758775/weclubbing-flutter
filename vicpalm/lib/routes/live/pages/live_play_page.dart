@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_webview.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -1053,6 +1055,12 @@ class _LivePlayPageState extends State<LivePlayPage>
       onPress: () {
         // print(index);
         // print(item.toJson());
+        if (item.url != null) {
+          Get.toNamed<dynamic>(BasePageKeys.simpleWebview,
+              arguments: SimpleWebviewProps(title: item.title, url: item.url));
+        } else {
+          DSToast.show(text: "链接为空无法使用webView查看");
+        }
       },
       child: Container(
         decoration: BoxDecoration(

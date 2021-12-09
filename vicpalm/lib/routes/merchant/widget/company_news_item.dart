@@ -93,7 +93,9 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             child: Column(
               children: [
                 getHeader(),
-                getContent(),
+                RepaintBoundary(
+                  child: getContent(),
+                ),
                 getGoodsItem(),
                 SizedBox(
                   height: widget.footerType == FooterType.merchant ? 41 : 49,

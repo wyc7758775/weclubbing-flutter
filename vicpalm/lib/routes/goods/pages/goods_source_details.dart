@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_details_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -171,7 +172,7 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             (skus.suggestedPrice! - skus.price!) / skus.price! * 100;
         if (profit < earnings) {
           profit = earnings.toInt();
-          profitStr = "预计收益+$earnings%";
+          profitStr = "预计收益+${Util.getPriceInFen2yuan(earnings.toString())}%";
         }
       }
 
@@ -865,7 +866,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
 
   /// 跳转企业
   void toCompany() {
-    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage);
+    Get.toNamed<dynamic>(CompanyPageKeys.companyDetailsPage,
+        arguments: goods.value.storeCode ?? "");
   }
 
   /// 跳转IM

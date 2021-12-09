@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
@@ -10,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner.d
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_partner_news.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_sign_in_live.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_source.dart';
+import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/src/extended_nested_scroll_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -19,13 +22,21 @@ import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 /// 普通企业详情
 class CompanyDetails extends StatefulWidget {
   ///
-  const CompanyDetails(
-      {Key? key, required this.companyInfo, required this.helper})
-      : super(key: key);
+  const CompanyDetails({
+    Key? key,
+    required this.companyInfo,
+    required this.helper,
+    required this.scrollController,
+    required this.physics,
+  }) : super(key: key);
 
   final CompanyInfo companyInfo;
 
   final MerchantDetailsHelper helper;
+
+  final ScrollController scrollController;
+
+  final ScrollPhysics physics;
 
   @override
   _CompanyDetailsState createState() => _CompanyDetailsState();
@@ -72,6 +83,77 @@ class _CompanyDetailsState extends State<CompanyDetails>
   }
 
   Widget getTemp() {
+    return ExtendedNestedScrollViewWithBounce(
+      controller: widget.scrollController,
+      physics: widget.physics,
+      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+        return <Widget>[
+          MerchantHeader(merchantInfo: merchantInfo, helper: widget.helper),
+          SliverToBoxAdapter(child: MerchantIntro(merchantInfo: merchantInfo)),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: MerchantSignInLive(merchantInfo: merchantInfo),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: MerchantElite(merchantInfo: merchantInfo),
+          ),
+          SliverToBoxAdapter(
+            child: MerchantSource(
+              merchantInfo: merchantInfo,
+            ),
+          ),
+          SliverToBoxAdapter(
+              child: MerchantPartner(
+            merchantInfo: merchantInfo,
+          )),
+          SliverToBoxAdapter(
+              child: MerchantPartnerNews(
+            merchantInfo: merchantInfo,
+          )),
+          SliverToBoxAdapter(
+            child: MerchantChart(
+              merchantInfo: merchantInfo,
+            ),
+          ),
+          if (titleList.isNotEmpty)
+            const SliverToBoxAdapter(
+              child: SizedBox(height: 11),
+            ),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: CustomSliverDelegate(
+              child: getTabBar(),
+              minHeight: 50,
+              maxHeight: 50,
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Obx(() {
+              if ((tabAction.value == 0 && tabIndex.value == 0) ||
+                  (tabAction.value == 1 && tabIndex.value == 1) &&
+                      (merchantInfo.companyGoodsType?.typeList ?? []).length >
+                          1) {
+                return getGoodsTab();
+              } else if (((tabAction.value == 0 && tabIndex.value == 1) ||
+                      (tabAction.value == 1 && tabIndex.value == 0)) &&
+                  (merchantInfo.companyNewsTypes ?? []).length > 1) {
+                return getNewsTab();
+              } else {
+                return Container();
+              }
+            }),
+          ),
+        ];
+      },
+      body: Container(
+        padding: const EdgeInsets.only(top: 12),
+        child: getDataView(),
+      ),
+    );
+
+    /*
     return CustomScrollView(
       slivers: [
         MerchantHeader(merchantInfo: merchantInfo, helper: widget.helper),
@@ -132,6 +214,8 @@ class _CompanyDetailsState extends State<CompanyDetails>
         )
       ],
     );
+
+     */
   }
 
   Widget getContent() {
@@ -235,6 +319,29 @@ class _CompanyDetailsState extends State<CompanyDetails>
     );
   }
 
+  Widget getDataView() {
+    if (tabAction.value != 2) {
+      return TabBarView(
+        controller: tabController,
+        children: tabAction.value == 0
+            ? [
+                getGoodsView(),
+                getNewsView(),
+              ]
+            : [
+                getNewsView(),
+                getGoodsView(),
+              ],
+      );
+    } else if (tabAction.value == 2) {
+      return Column(
+        children: [getNewsView()],
+      );
+    } else {
+      return Container();
+    }
+  }
+
   Widget getGoodsView() {
     return GoodsTabView(
       merchantCode: merchantCode,
@@ -282,6 +389,10 @@ class _CompanyDetailsState extends State<CompanyDetails>
       /// 智控分店名片里的商品列表和企业动态顺序展示：0（商品列表在前，企业动态在后），1（企业动态在前，商品列表在后），默认0;
       if (tabSort != null) {
         tabController = TabController(length: 2, vsync: this);
+
+        tabController!.addListener(() {
+          tabIndex(tabController!.index);
+        });
         if (tabSort.value == "0") {
           tabAction(0);
           titles = [
@@ -313,7 +424,6 @@ class _CompanyDetailsState extends State<CompanyDetails>
       }
 
       return Container(
-        margin: const EdgeInsets.only(top: 12),
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           color: DSColors.white,
