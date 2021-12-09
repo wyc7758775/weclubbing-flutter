@@ -47,7 +47,7 @@ final _connectivity = Connectivity();
 class DSLoader extends StatefulWidget {
   /// 上下文
   static _InheritedDSLoader? of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_InheritedDSLoader>();
+      _InheritedDSLoader.of(context);
 
   /// 数据加载组件
   ///
@@ -77,7 +77,10 @@ class DSLoader extends StatefulWidget {
     // this.eventBuilder,
   })  :
         // assert(builder != null || eventBuilder != null),
+        withRefresherBuilder = null,
         isRefresher = false,
+        enableControlFinishRefresh = false,
+        enableControlFinishLoad = false,
         refreshController = null,
         scrollController = null,
         physics = null,
@@ -118,11 +121,14 @@ class DSLoader extends StatefulWidget {
     this.backgroundColor,
     this.textStyle,
     this.reloadTextStyle,
-    required this.builder,
+    this.builder,
     // this.eventBuilder,
 
     /// [DSRefresher]
+    this.withRefresherBuilder,
     this.isRefresher = true,
+    this.enableControlFinishRefresh = false,
+    this.enableControlFinishLoad = false,
     this.refreshController,
     this.scrollController,
     this.physics,
@@ -137,8 +143,9 @@ class DSLoader extends StatefulWidget {
     this.topBouncing = true,
     this.bottomBouncing = true,
     this.canRefreshWhenNotDone = true,
-  }) :
+  })  :
         // assert(builder != null || eventBuilder != null),
+        assert(builder != null || withRefresherBuilder != null),
         super(key: key);
 
   /// 控制器
@@ -180,12 +187,21 @@ class DSLoader extends StatefulWidget {
   /// 成功构建器，即[DSLoaderEvent.done]时构建
   final WidgetBuilder? builder;
 
+  /// 成功构建器，即[DSLoaderEvent.done]时构建
+  final DSRefresherChildBuilder? withRefresherBuilder;
+
   /// 事件构建器，即自定义[DSLoaderEvent]构建
   // final Widget Function(BuildContext context, DSLoaderEvent event)?
   //     eventBuilder;
 
   /// [DSRefresher]
   final bool isRefresher;
+
+  /// 是否开启控制结束刷新
+  final bool enableControlFinishRefresh;
+
+  /// 是否开启控制结束加载
+  final bool enableControlFinishLoad;
 
   /// 刷新控制器 [DSRefresherController] 可不传，直接使用 [listController]
   final DSRefresherController? refreshController;
@@ -300,7 +316,7 @@ class _DSLoaderState extends State<DSLoader> {
           //   );
           // }
           final _data = _lastEvent;
-          late Widget _widget;
+          Widget _widget = const SizedBox.shrink();
           bool _done = false;
           switch (_data.state) {
             case DSLoaderState.initState:
@@ -322,28 +338,49 @@ class _DSLoaderState extends State<DSLoader> {
               break;
             case DSLoaderState.done:
               _done = true;
-              _widget = widget.builder!(context);
+              if (widget.builder != null) {
+                _widget = widget.builder!(context);
+              }
               break;
           }
           if (widget.isRefresher) {
             if (_done) {
-              return DSRefresher(
-                controller: widget.refreshController,
-                scrollController: widget.scrollController,
-                physics: widget.physics,
-                taskIndependence: widget.taskIndependence,
-                header: widget.refresherHeader ?? _defaultHeader,
-                headerIndex: widget.headerIndex,
-                footer: widget.refresherFooter ?? _defaultFooter,
-                firstRefresh: false,
-                firstRefreshWidget: null,
-                emptyWidget: null,
-                topBouncing: widget.topBouncing,
-                bottomBouncing: widget.bottomBouncing,
-                onRefresh: widget.onRefresh,
-                onLoad: widget.onLoad,
-                child: _widget,
-              );
+              if (widget.withRefresherBuilder != null) {
+                return DSRefresher.builder(
+                  controller: widget.refreshController,
+                  scrollController: widget.scrollController,
+                  physics: widget.physics,
+                  enableControlFinishRefresh: widget.enableControlFinishRefresh,
+                  enableControlFinishLoad: widget.enableControlFinishLoad,
+                  taskIndependence: widget.taskIndependence,
+                  header: widget.refresherHeader ?? _defaultHeader,
+                  footer: widget.refresherFooter ?? _defaultFooter,
+                  firstRefresh: false,
+                  topBouncing: widget.topBouncing,
+                  bottomBouncing: widget.bottomBouncing,
+                  onRefresh: widget.onRefresh,
+                  onLoad: widget.onLoad,
+                  builder: widget.withRefresherBuilder,
+                );
+              } else {
+                return DSRefresher(
+                  controller: widget.refreshController,
+                  scrollController: widget.scrollController,
+                  physics: widget.physics,
+                  taskIndependence: widget.taskIndependence,
+                  header: widget.refresherHeader ?? _defaultHeader,
+                  headerIndex: widget.headerIndex,
+                  footer: widget.refresherFooter ?? _defaultFooter,
+                  firstRefresh: false,
+                  firstRefreshWidget: null,
+                  emptyWidget: null,
+                  topBouncing: widget.topBouncing,
+                  bottomBouncing: widget.bottomBouncing,
+                  onRefresh: widget.onRefresh,
+                  onLoad: widget.onLoad,
+                  child: _widget,
+                );
+              }
             }
             return DSRefresher.custom(
               controller: widget.refreshController,
@@ -477,13 +514,8 @@ class _InheritedDSLoader extends InheritedWidget {
   final _DSLoaderState state;
 
   /// 上下文
-  static _InheritedDSLoader of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<_InheritedDSLoader>();
-    if (scope == null) {
-      throw 'GridItem must be a child widget of Grid';
-    }
-    return scope;
+  static _InheritedDSLoader? of(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<_InheritedDSLoader>();
   }
 
   @override

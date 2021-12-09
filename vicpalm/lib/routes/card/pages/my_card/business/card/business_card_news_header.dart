@@ -6,9 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_video.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/play_voice_loading.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -197,8 +195,8 @@ class BusinessCardNewsHeader extends StatelessWidget {
                       backgroundColor: Colors.transparent,
                       enableDrag: false,
                       context: context,
-                      builder: (_) => SimplePhoto(
-                            props: SimplePhotoProps(
+                      builder: (_) => SimpleImages(
+                            props: SimpleImagesProps(
                                 images: tempImages ?? [], index: i),
                           ));
                 },

@@ -101,8 +101,6 @@ abstract class GoodsManageApis {
     @Query("productStatuses") String productStatuses,
   );
 
-  /// 获取sku规格
-  /// ORDER_URL+ "/spec/list"
   /// 获取货源商品列表 "/product/storePage"
   @GET('/order/product/storePage')
   Future<ApiClientResult<ProductManageReponseEntity>> getStoreProduct(
