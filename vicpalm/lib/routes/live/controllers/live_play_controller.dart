@@ -176,6 +176,17 @@ class LivePlayController extends GetxController with CService, LivePushService {
     _products.refresh();
   }
 
+  ///  是否展示资料库
+  final _showDatabase = false.obs;
+
+  ///  是否展示资料库
+  bool get showDatabase => _showDatabase.value;
+
+  ///  是否展示资料库
+  set showDatabase(bool value) {
+    _showDatabase(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -214,6 +225,9 @@ class LivePlayController extends GetxController with CService, LivePushService {
     chatroomInfo = await getChatroomInfo(id: id);
     if (chatroomInfo.id != null) {
       chatController.init(chatroomInfo.id!);
+      getFile(index: 1).then((value) {
+        showDatabase = (value.data != null && value.data!.isNotEmpty);
+      });
     }
   }
 

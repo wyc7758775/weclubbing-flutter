@@ -17,7 +17,6 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity
 import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/sms_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/services/pay_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluwx/fluwx.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -90,9 +89,6 @@ enum BuyType {
 
 /// 控制器
 class PayController extends GetxController with PayService {
-  ///用户控制器
-  final _userController = Get.find<UserController>();
-
   /// 构造
   PayController();
 
@@ -676,7 +672,7 @@ class PayController extends GetxController with PayService {
       _timer!.cancel();
     }
 
-    _timer = Timer.periodic(const Duration(seconds: 1), (t) async {
+    _timer = Timer.periodic(const Duration(seconds: 5), (t) async {
       try {
         if (orderType == "pay_package") {
           getPayPackage(code: orderCode).then((value) {

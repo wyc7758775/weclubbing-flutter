@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -41,6 +42,10 @@ class _MerchantEliteState extends State<MerchantElite> {
       countStr = "1-20";
     } else {
       countStr = countParent.toString();
+    }
+
+    if (widget.merchantInfo.merchant?.code == SettleTypeKeys.personal365store) {
+      return Container();
     }
 
     return Container(

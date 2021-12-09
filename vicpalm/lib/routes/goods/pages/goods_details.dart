@@ -981,10 +981,11 @@ class _GoodsDetailsState extends State<GoodsDetails> {
               // Get.put(PayController()).paySubmit(
               //   selectType: "third",
               // );
-              Get.put(PayController()).paySubmit(
+
+              final _payController = Get.find<PayController>();
+              _payController.paySubmit(
                   model: ProductRequest(
-                    orderCode:
-                        Get.put(PayController()).testInputController.value.text,
+                    orderCode: _payController.testInputController.value.text,
                     // orderCode: "",
                   ),
                   type: BuyType.product,

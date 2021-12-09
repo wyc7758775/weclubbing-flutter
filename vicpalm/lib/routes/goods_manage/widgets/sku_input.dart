@@ -32,7 +32,8 @@ class SKUField extends StatefulWidget {
       this.placeholdText = '',
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
-      this.laberText = '名片商城收益 0.00'})
+      this.laberText = '名片商城收益 0.00',
+      this.onChanged})
       : super(key: key);
 
   /// 键名name
@@ -49,6 +50,9 @@ class SKUField extends StatefulWidget {
 
   /// 是否展示输入框西下面的内容
   bool isShowLaber;
+
+  ///
+  final ValueChanged<String>? onChanged;
 
   @override
   _SKUFieldState createState() => _SKUFieldState();
@@ -113,7 +117,7 @@ class _SKUFieldState extends State<SKUField> {
                         isDense: true,
                         contentPadding: EdgeInsets.all(context.wbSize.s10),
                       ),
-                      onChanged: (details) {},
+                      onChanged: widget.onChanged,
                       inputFormatters: [
                         DSTextInputMaskFormatter(mask: '[999999].[99]')
                       ],
@@ -165,7 +169,7 @@ class _SKUFieldState extends State<SKUField> {
                       isDense: true,
                       contentPadding: EdgeInsets.all(context.wbSize.s10),
                   ),
-                  onChanged: (details) {},
+                  onChanged: widget.onChanged,
                   inputFormatters: [
                     DSTextInputMaskFormatter(mask: '[999999].[99]')
                   ],
@@ -232,7 +236,7 @@ class _SKUFieldState extends State<SKUField> {
                       isDense: true,
                       contentPadding: EdgeInsets.all(context.wbSize.s10),
                     ),
-                    onChanged: (details) {},
+                    onChanged: widget.onChanged,
                     inputFormatters: [
                       DSTextInputMaskFormatter(mask: '[999999].[99]')
                     ],

@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -13,22 +12,13 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_contr
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_goods_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/company_news_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/controllers/real_estate_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_folds.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/estate_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/pages/estate_details.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/rendering/sliver_waterfall_flow.dart';
-import 'package:weclubbing_design/widgets/list/widgets/waterfall_flow_view.dart';
-import 'package:weclubbing_design/widgets/tag/tag.dart';
-import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 
 import 'company_details.dart';
 
@@ -52,134 +42,14 @@ class _MerchantDetailsState extends State<MerchantDetails>
   /// 控制器
   final controller = Get.find<CompanyController>();
 
-  final estateController = Get.find<RealEstateController>();
-
   /// 企业编码
   late String merchantCode;
 
   /// 企业详情实体
   final merchantInfo = CompanyInfo().obs;
 
-  /// 自控地图数据
-  final merchantMapData = MerchantMapInfo().obs;
-
-  /// 行业图表数据
-  final merchantChartData = MerchantChartEntity().obs;
-
-  /// 是否显示签到
-  final showSign = false.obs;
-
-  /// 是否已签到
-  final isSign = false.obs;
-
-  /// 旗下精英数
-  final countParent = 0.obs;
-
-  /// 资讯列表页码
-  int newsPageIndex = 1;
-
-  /// 资讯列表控制器
-  final easyController = EasyRefreshController();
-
-  /// 资讯列表
-  final newsDataList = <CompanyNewsList>[].obs;
-
-  /// 楼市资料列表
-  final documentList = <EstateFolds>[].obs;
-
-  /// 标题列表（tab）
-  final titleList = <Map>[].obs;
-
-  /// tab索引 -- 普通企业
-  final currentIndex = 0.obs;
-
-  /// 商品列表页码
-  int goodsPageIndex = 1;
-
-  /// 是否显示商品列表
-  final showGoodsList = false.obs;
-
-  /// 是否显示动态列表
-  final showNewsList = false.obs;
-
-  /// 活动商品的分类
-  final goodsClassList = <String>[].obs;
-
-  /// 商品列表
-  List<CompanyGoodsList> goodsList = <CompanyGoodsList>[].obs;
-
-  /// 动态分类索引
-  final typeIndex = 0.obs;
-
-  /// 活动商品分类索引
-  final classIndex = 0.obs;
-
   /// 工具类
   final helper = MerchantDetailsHelper();
-
-  final offsetA = const Offset(15, kToolbarHeight + 100).obs;
-
-  late TabController tabController;
-
-  bool isNewsFirst = false;
-
-  /// 初始化tabBar
-  void initTitleBarData() {
-    final _configs = merchantInfo.value.companyInfoConfig;
-    final _status = merchantInfo.value.companyStatus;
-
-    if (_configs == null) {
-      return;
-    }
-
-    CompanyInfoConfig? tabNews, tabProduct, tabSort;
-    for (final CompanyInfoConfig config in _configs) {
-      if (config.type == "clerkNewsName") {
-        tabNews = config;
-      } else if (config.type == "clerkProductName") {
-        tabProduct = config;
-      } else if (config.type == "merchantIndexCard") {
-        tabSort = config;
-      }
-    }
-
-    bool showGoods = false;
-    bool showNews = false;
-    List<Map<String, String>> titles = [];
-    if (_status != null &&
-        ((_status.event ?? 0) > 0 || (_status.eventCount ?? 0) > 0)) {
-      /// 智控分店名片里的商品列表和企业动态顺序展示：0（商品列表在前，企业动态在后），1（企业动态在前，商品列表在后），默认0;
-      if (tabSort != null) {
-        if (tabSort.value == "0") {
-          showGoods = true;
-          showNews = false;
-          titles = [
-            {"title": tabProduct?.value ?? "活动商品", "tag": "product"},
-            {"title": tabNews?.value ?? "企业动态", "tag": "news"}
-          ];
-          isNewsFirst = false;
-        } else {
-          showGoods = false;
-          showNews = true;
-          titles = [
-            {"title": tabNews?.value ?? "企业动态", "tag": "news"},
-            {"title": tabProduct?.value ?? "活动商品", "tag": "product"}
-          ];
-          isNewsFirst = true;
-        }
-      }
-    } else {
-      showNews = true;
-      titles = [
-        {"title": tabNews?.value ?? "企业动态", "tag": "news"}
-      ];
-      isNewsFirst = true;
-    }
-
-    titleList(titles);
-    showGoodsList(showGoods);
-    showNewsList(showNews);
-  }
 
   @override
   void initState() {
@@ -192,12 +62,10 @@ class _MerchantDetailsState extends State<MerchantDetails>
     // /// 小米
     // merchantCode = "664726862303105221";
 
-    tabController = TabController(length: 2, vsync: this);
-
     if (merchantCode.isEmpty) {
       DSToast.show(text: "无效的企业编码");
     } else {
-      // getData();
+      getData();
     }
 
     helper.scrollController.addListener(() {
@@ -215,76 +83,48 @@ class _MerchantDetailsState extends State<MerchantDetails>
     });
   }
 
-  /// 获取商品列表
-  void getGoodsListData() {
-    final classCode =
-        merchantInfo.value.companyGoodsType?.typeList[classIndex.value].code;
-    controller
-        .getMerchantGoodsList(
-            merchantCode: merchantCode,
-            page: goodsPageIndex,
-            typeCode: classCode)
-        .then((value) {
-      if (goodsPageIndex == 1) {
-        goodsList.clear();
-      }
-      if (value.xList.isNotEmpty) {
-        goodsList.addAll(value.xList);
-      }
-    });
-  }
-
-  /// 获取自控地图数据
-  void getMerchantMapData() {
-    controller.getMerchantMapData(merchantCode: merchantCode)
-        // .getMerchantMapData(merchantCode: "664726862303105221")
-        .then((value) {
-      merchantMapData(value);
-    });
-  }
-
-  /// 获取经营行业图表数据
-  void getMerchantChartData() {
-    controller.getMerchantChartData(merchantCode: merchantCode).then((value) {
-      merchantChartData(value);
-    });
-  }
-
   Future<void> getData() async {
     /// 获取企业详情
     final merchant = await controller.getCompanyInfo(merchantCode);
     merchantInfo(merchant);
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
-      body: DSLoader(
-        request: () async {
-          await getData();
-          return const DSLoaderEvent.done();
-        },
-        builder: (BuildContext context) {
+      body: DSRefresher.builder(
+        scrollController: helper.scrollController,
+        onRefresh: getData,
+        builder: (BuildContext context, ScrollPhysics physics, Widget? header,
+            Widget? footer) {
+          if (merchantInfo.value.merchant == null) {
+            return Container();
+          }
           return merchantInfo.value.merchant?.template?.templateCode == "estate"
-              ? getEState()
-              : getMerchant();
+              ? getEState(physics)
+              : getMerchant(physics);
         },
       ),
     );
   }
 
-  Widget getMerchant() {
+  Widget getMerchant(ScrollPhysics physics) {
     return CompanyDetails(
       companyInfo: merchantInfo.value,
       helper: helper,
+      scrollController: helper.scrollController,
+      physics: physics,
     );
   }
 
-  Widget getEState() {
+  Widget getEState(ScrollPhysics physics) {
     return EstateDetails(
       merchantInfo: merchantInfo.value,
       helper: helper,
+      scrollController: helper.scrollController,
+      physics: physics,
     );
   }
 }
@@ -575,13 +415,6 @@ class _GoodsTabViewState extends State<GoodsTabView>
   @override
   // ignore: must_call_super
   Widget build(BuildContext context) {
-    // if (widget.typeList.length <= 1) {
-    //   return Container();
-    // }
-
-    return getTemp();
-    /*
-
     if (widget.typeList.length > 1) {
       tabController =
           TabController(length: widget.typeList.length, vsync: this);
@@ -605,52 +438,6 @@ class _GoodsTabViewState extends State<GoodsTabView>
                 : getList(""),
           ),
         ],
-      ),
-    );
-
-     */
-  }
-
-  Widget getTemp() {
-    /*
-    return ListView.builder(
-      primary: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: 15,
-      itemBuilder: (BuildContext context, int index) {
-        return Container(
-          height: 100,
-          color: Colors.red.withOpacity((index + 1) / 15),
-        );
-      },
-    );
-    */
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: MediaQuery.removePadding(
-        context: context,
-        removeTop: true,
-        removeBottom: true,
-        // child: getList(""),
-
-        child: DSWaterfallFlow.builder(
-          itemCount: 10,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate:
-              const DSSliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-          ),
-          itemBuilder: (BuildContext context, int index) {
-            return Container(
-              color: Colors.blue,
-              height: 150,
-            );
-          },
-        ),
       ),
     );
   }

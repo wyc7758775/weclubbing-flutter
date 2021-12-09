@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/pay_success_bindings.dart';
@@ -33,15 +35,20 @@ class _PaySuccessState extends State<PaySuccess> {
   Widget build(BuildContext context) {
     controller.onInit();
     return PageWidget(
-        showAppBar: false,
-        backgroundColor: DSColors.color_F8,
-        body: Column(
-          children: [
-            header(),
-            Obx(() => merchant()),
-            Obx(() => live(context)),
-          ],
-        ));
+      showAppBar: false,
+      backgroundColor: DSColors.color_F8,
+      body: Column(
+        children: [
+          header(),
+          Obx(() => merchant()),
+          Expanded(
+            child: live(context),
+          )
+
+          // live(context),
+        ],
+      ),
+    );
   }
 
   ///  头部支付成功
@@ -222,35 +229,34 @@ class _PaySuccessState extends State<PaySuccess> {
 
   ///  举荐直播
   Widget live(BuildContext context) {
-    if (controller.life.isEmpty) return Container();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 12),
-        Row(
-          children: [
-            const SizedBox(width: 12),
-            Text(
-              '直播推荐',
-              style: TextStyle(color: DSColors.black3),
-            ),
-          ],
-        ),
         Container(
-          height: MediaQuery.of(context).size.height / 2,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: DSList<GetChatroomListResponseData>.grid(
-            listController: _listController,
-            primary: true,
-            refreshable: false,
-            gridCrossAxisCount: 2,
-            gridCrossAxisSpacing: 6,
-            gridMainAxisSpacing: 10,
-            dataToJson: (item) => item.toJson(),
-            dataFromJson: (item) =>
-                GetChatroomListResponseData().fromJson(item),
-            requestNetworkData: controller.getChatroomListByPageIndex,
-            itemBuilder: _itemBuilder,
+          margin: const EdgeInsets.only(top: 12, left: 12),
+          child: Text(
+            '直播推荐',
+            style: TextStyle(color: DSColors.black3),
+          ),
+        ),
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.all(12.0),
+            margin: EdgeInsets.only(
+                bottom: MediaQueryData.fromWindow(window).padding.bottom),
+            child: DSList<GetChatroomListResponseData>.waterfallFlow(
+              listController: _listController,
+              primary: true,
+              refreshable: false,
+              waterfallFlowCrossAxisCount: 2,
+              waterfallFlowMainAxisSpacing: 6,
+              waterfallFlowCrossAxisSpacing: 6,
+              dataToJson: (item) => item.toJson(),
+              dataFromJson: (item) =>
+                  GetChatroomListResponseData().fromJson(item),
+              requestNetworkData: controller.getChatroomListByPageIndex,
+              itemBuilder: _itemBuilder,
+            ),
           ),
         )
       ],
