@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_prepares_entity.dart';
@@ -126,7 +127,7 @@ mixin LivePushService {
     return const ApiClientResult<List<LivePushGetFileListItem>>();
   }
 
-  /// 获取直播间录播视频
+  /// 获取直播间录播视频列表
   ///
   /// 参数：
   /// * [chatroomId] 类型: [String], 必填 房间id

@@ -17,6 +17,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/product_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/red_envelope_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/shopping_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/upgrade_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/user_pay_request.dart';
@@ -620,7 +621,7 @@ mixin PayService {
   /// * [model] 类型: [ServiceRequest], 选填, 请求模型
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> servicePay({
+  Future<PayResponseData?> servicePay({
     // required String stepType,
     // required String services,
     // required String frpCode,
@@ -629,7 +630,7 @@ mixin PayService {
     // String? promoterCode,
     // String? channel,
     // String? bankCard,
-    required UpgradeRequest model,
+    required ServiceRequest model,
     bool showLoading = true,
     bool showErrorToast = true,
   }) async {
@@ -638,7 +639,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.servicePayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -787,12 +788,21 @@ mixin PayService {
         query: temp,
       );
 
-      if (_result.isDataValid) {
-        return _result.data!;
+      if (_result.result) {
+        if (_userController.payOff) {
+          if (_result.result) {
+            return PayResponseData()..needPay = false;
+          }
+        } else {
+          if (_result.isDataValid) {
+            return _result.data!;
+          }
+        }
       }
     } on Exception catch (e) {
       Logger().debug('giftPay', error: e);
     }
+    return null;
   }
 
   /// 推广升级

@@ -1,0 +1,39 @@
+---
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^1.0.0
+description: WeclubbingIcons
+dev_dependencies:
+  flutter_gen: ^4.1.2
+  flutter_lints: ^1.0.4
+  flutter_test:
+    sdk: flutter
+  icon_font_generator: ^3.1.0
+environment:
+  flutter: '>=1.17.0'
+  sdk: '>=2.12.0 <3.0.0'
+flutter:
+  assets:
+    - assets/svgs/
+  fonts:
+    - family: WeclubbingIcons
+      fonts:
+        - asset: assets/fonts/weclubbing_icons.ttf
+flutter_gen:
+  assets:
+    enabled: true
+    package_parameter_enabled: true
+  colors:
+    enabled: false
+    inputs:
+      - assets/color/colors.xml
+  fonts:
+    enabled: true
+  integrations:
+    flutter_svg: true
+  line_length: 80
+  output: lib/gen/
+homepage: null
+name: weclubbing_icons
+version: 0.0.1

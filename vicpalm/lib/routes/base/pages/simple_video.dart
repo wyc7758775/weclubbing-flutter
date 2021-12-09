@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:uuid/uuid.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
@@ -66,6 +67,7 @@ class _SimpleVideoState extends State<SimpleVideo> {
       return;
     }
     _controller = AliPlayerController(
+      playerId: const Uuid().v4(),
       url: _props.url!,
       autoPlay: _props.autoPlay,
       looping: _props.looping,

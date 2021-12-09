@@ -21,24 +21,11 @@ class PaySuccessController extends GetxController with PaySuccessService {
     _merchant.refresh();
   }
 
-  ///  举荐直播
-  final _life = <GetChatroomListResponseData>[].obs;
-
-  ///  举荐直播
-  List<GetChatroomListResponseData> get life => _life;
-
-  ///  举荐直播
-  set life(List<GetChatroomListResponseData> val) {
-    _life.clear();
-    _life.addAll(val);
-  }
-
   ///  初始化
   @override
   void onInit() async {
     super.onInit();
     merchant = await guessMerchant();
-    life = await guessLive();
   }
 
   /// 获取直播列表
@@ -46,7 +33,7 @@ class PaySuccessController extends GetxController with PaySuccessService {
       getChatroomListByPageIndex(int pageIndex) async {
     return DSListRequestNetworkResult<GetChatroomListResponseData>(
       noMore: true,
-      data: life,
+      data: await guessLive(),
     );
   }
 }

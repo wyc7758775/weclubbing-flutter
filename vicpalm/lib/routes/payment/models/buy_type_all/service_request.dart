@@ -47,6 +47,5 @@ class ServiceRequest with JsonConvert<ServiceRequest> {
     this.promoterCode,
     this.channel,
     this.bankCard,
-  })  : assert(stepType != null && stepType.isNotEmpty),
-        assert(services != null && services.isNotEmpty);
+  }) : assert(services != null && services.isNotEmpty);
 }

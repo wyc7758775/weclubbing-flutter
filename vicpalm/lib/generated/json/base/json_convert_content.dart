@@ -299,6 +299,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_env
 import 'package:com_weclubbing_vicpalm/generated/json/live_chat_send_red_envelope_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/del_card_signature_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/del_card_signature_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/red_point/models/get_red_points_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/get_red_points_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_income_count_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_income_count_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
@@ -367,6 +369,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/browse_records_respons
 import 'package:com_weclubbing_vicpalm/generated/json/browse_records_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sys_message/models/sys_msg_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/sys_msg_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_can_services_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_map_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
@@ -1257,6 +1261,8 @@ class JsonConvert<T> {
 				return liveChatSendRedEnvelopeEntityFromJson(data as LiveChatSendRedEnvelopeEntity, json) as T;
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityFromJson(data as DelCardSignatureResponseEntity, json) as T;
+			case GetRedPointsEntity:
+				return getRedPointsEntityFromJson(data as GetRedPointsEntity, json) as T;
 			case GetIncomeCountResponseData:
 				return getIncomeCountResponseDataFromJson(data as GetIncomeCountResponseData, json) as T;
 			case MerchantPosterTemplateEntity:
@@ -1509,6 +1515,8 @@ class JsonConvert<T> {
 				return sysMsgEntityFromJson(data as SysMsgEntity, json) as T;
 			case SysMsgList:
 				return sysMsgListFromJson(data as SysMsgList, json) as T;
+			case FeePayCanServicesEntity:
+				return feePayCanServicesEntityFromJson(data as FeePayCanServicesEntity, json) as T;
 			case MerchantMapInfo:
 				return merchantMapInfoFromJson(data as MerchantMapInfo, json) as T;
 			case MerchantMapItem:
@@ -2562,6 +2570,8 @@ class JsonConvert<T> {
 				return liveChatSendRedEnvelopeEntityToJson(data as LiveChatSendRedEnvelopeEntity);
 			case DelCardSignatureResponseEntity:
 				return delCardSignatureResponseEntityToJson(data as DelCardSignatureResponseEntity);
+			case GetRedPointsEntity:
+				return getRedPointsEntityToJson(data as GetRedPointsEntity);
 			case GetIncomeCountResponseData:
 				return getIncomeCountResponseDataToJson(data as GetIncomeCountResponseData);
 			case MerchantPosterTemplateEntity:
@@ -2814,6 +2824,8 @@ class JsonConvert<T> {
 				return sysMsgEntityToJson(data as SysMsgEntity);
 			case SysMsgList:
 				return sysMsgListToJson(data as SysMsgList);
+			case FeePayCanServicesEntity:
+				return feePayCanServicesEntityToJson(data as FeePayCanServicesEntity);
 			case MerchantMapInfo:
 				return merchantMapInfoToJson(data as MerchantMapInfo);
 			case MerchantMapItem:
@@ -4254,6 +4266,9 @@ class JsonConvert<T> {
 		if(type == (DelCardSignatureResponseEntity).toString()){
 			return DelCardSignatureResponseEntity().fromJson(json);
 		}
+		if(type == (GetRedPointsEntity).toString()){
+			return GetRedPointsEntity().fromJson(json);
+		}
 		if(type == (GetIncomeCountResponseData).toString()){
 			return GetIncomeCountResponseData().fromJson(json);
 		}
@@ -4631,6 +4646,9 @@ class JsonConvert<T> {
 		}
 		if(type == (SysMsgList).toString()){
 			return SysMsgList().fromJson(json);
+		}
+		if(type == (FeePayCanServicesEntity).toString()){
+			return FeePayCanServicesEntity().fromJson(json);
 		}
 		if(type == (MerchantMapInfo).toString()){
 			return MerchantMapInfo().fromJson(json);
@@ -6210,6 +6228,9 @@ class JsonConvert<T> {
 		if(<DelCardSignatureResponseEntity>[] is M){
 			return data.map<DelCardSignatureResponseEntity>((e) => DelCardSignatureResponseEntity().fromJson(e)).toList() as M;
 		}
+		if(<GetRedPointsEntity>[] is M){
+			return data.map<GetRedPointsEntity>((e) => GetRedPointsEntity().fromJson(e)).toList() as M;
+		}
 		if(<GetIncomeCountResponseData>[] is M){
 			return data.map<GetIncomeCountResponseData>((e) => GetIncomeCountResponseData().fromJson(e)).toList() as M;
 		}
@@ -6587,6 +6608,9 @@ class JsonConvert<T> {
 		}
 		if(<SysMsgList>[] is M){
 			return data.map<SysMsgList>((e) => SysMsgList().fromJson(e)).toList() as M;
+		}
+		if(<FeePayCanServicesEntity>[] is M){
+			return data.map<FeePayCanServicesEntity>((e) => FeePayCanServicesEntity().fromJson(e)).toList() as M;
 		}
 		if(<MerchantMapInfo>[] is M){
 			return data.map<MerchantMapInfo>((e) => MerchantMapInfo().fromJson(e)).toList() as M;

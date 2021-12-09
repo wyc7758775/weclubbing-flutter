@@ -215,7 +215,6 @@ class LivePlayController extends GetxController with CService, LivePushService {
     if (chatroomInfo.id != null) {
       chatController.init(chatroomInfo.id!);
     }
-    url = await getUrl(chatroomId: chatroomInfo.id ?? "");
   }
 
   /// 获取商家信息
@@ -370,11 +369,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> sendGift() async {
     //  赠送
-
     final payController = Get.find<PayController>();
-
-    print(merchantInfo.toJson());
-    print(chatroomInfo.toJson());
     // 提交实体      数量 礼物code 直播间code
     var model = GiftRequest(
       num: 1,
@@ -388,5 +383,6 @@ class LivePlayController extends GetxController with CService, LivePushService {
           DSToast.show(text: "支付回调了");
           DSToast.show(text: "$_");
         });
+    DSToast.show(text: "支付成功了但是没有回调");
   }
 }
