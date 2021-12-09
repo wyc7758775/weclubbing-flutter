@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_preview_file.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
@@ -16,6 +15,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_control
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/live_products_view.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/paly_widgets/live_play_database_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/paly_widgets/live_play_head.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/push_widgets/live_push_chat_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
@@ -288,7 +289,6 @@ class _LivePlayPageState extends State<LivePlayPage>
           )
         : Stack(
             children: [
-              // gestrue
               //头部
               Positioned(
                 top: 12 + MediaQuery.of(context).padding.top,
@@ -296,7 +296,6 @@ class _LivePlayPageState extends State<LivePlayPage>
                 right: 12,
                 child: head(),
               ),
-
               //  底部
               Positioned(bottom: 0, left: 0, right: 0, child: bottom()),
             ],
@@ -305,6 +304,15 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   ///  头部
   Widget head() {
+    var headUrl = "";
+    if (controller.chatroomInfo.bgUrl != null) {
+      headUrl = controller.chatroomInfo.bgUrl!;
+    } else {
+      if (controller.merchantInfo.merchant != null &&
+          controller.merchantInfo.merchant!.bgUrls != null) {
+        headUrl = controller.merchantInfo.merchant?.bgUrls![0] ?? "";
+      }
+    }
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(
@@ -315,154 +323,32 @@ class _LivePlayPageState extends State<LivePlayPage>
           ),
         );
       },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                height: 40,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20.0),
-                    color: Colors.black.withOpacity(0.5)),
-                padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
-                child: Row(
-                  children: [
-                    ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: Obx(() {
-                          var headUrl = "";
-                          if (controller.chatroomInfo.bgUrl != null) {
-                            headUrl = controller.chatroomInfo.bgUrl!;
-                          } else {
-                            if (controller.merchantInfo.merchant != null &&
-                                controller.merchantInfo.merchant!.bgUrls !=
-                                    null) {
-                              headUrl = controller
-                                      .merchantInfo.merchant?.bgUrls![0] ??
-                                  "";
-                            }
-                          }
-                          return DSImage.network(
-                            headUrl,
-                            width: 32,
-                            height: 32,
-                            fit: BoxFit.fill,
-                          );
-                        })),
-                    Container(
-                      padding: const EdgeInsets.only(left: 8, right: 24),
-                      width: 140,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Obx(() => Text(
-                                (controller.chatroomInfo.description == "未设置"
-                                        ? controller.chatroomInfo.name
-                                        : controller
-                                            .chatroomInfo.description) ??
-                                    "",
-                                overflow: TextOverflow.ellipsis,
-                                maxLines: 1,
-                                style: context.t14.color_white(context).fw600,
-                              )),
-                          Obx(() => Text(
-                                "${controller.chatroomInfo.affiliationsCount ?? 0}观看",
-                                maxLines: 1,
-                                overflow: TextOverflow.clip,
-                                style: context.t11.color_white(context),
-                              )),
-                        ],
-                      ),
-                    ),
-                    DSTouchable(
-                        onPress: () {
-                          controller.merchantInfo.merchant?.isFavorites == 0
-                              ? controller.collect()
-                              : Get.toNamed<dynamic>(
-                                  LivePageKeys.LiveDetailPage,
-                                  arguments: LiveDetailPageProps(
-                                    roomId: controller.chatroomInfo.id!,
-                                    merchantCode:
-                                        controller.merchantInfo.merchant!.code!,
-                                  ),
-                                );
-                        },
-                        child: Container(
-                          width: 48,
-                          height: 24,
-                          padding: const EdgeInsets.only(top: 4, bottom: 3),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12.0),
-                            color: DSColors.main_color_blue,
-                          ),
-                          alignment: Alignment.center,
-                          child: Obx(() => Text(
-                                controller.merchantInfo.merchant?.isFavorites ==
-                                        0
-                                    ? "收藏"
-                                    : "店铺",
-                                style: context.t12.color_white(context),
-                              )),
-                        )),
-                  ],
-                ),
-              ),
-              Expanded(child: Container()),
-              DSTouchable(
-                onPress: () {
-                  //  刷新
-                  DSToast.show(text: controller.products.title);
-                },
-                child: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: Colors.black.withOpacity(0.5)),
-                  padding: const EdgeInsets.all(6),
-                  margin: EdgeInsets.only(
-                      right:
-                          controller.aliPlayerController.isFullScreen ? 50 : 0),
-                  child: DSImage.asset(
-                    "assets/images/im/iconReflash@3x.png",
-                    width: 20,
-                    height: 20,
+      child: LivePlayHead(
+        headUrl: headUrl,
+        isFullScreen: controller.aliPlayerController.isFullScreen,
+        replay: controller.url.endsWith('mp4'),
+        isCollect: controller.merchantInfo.merchant?.isFavorites == 0,
+        count: controller.chatroomInfo.affiliationsCount.toString(),
+        isPrivate: controller.chatroomInfo.isPrivate == 1,
+        title: (controller.chatroomInfo.description == "未设置"
+                ? controller.chatroomInfo.name
+                : controller.chatroomInfo.description) ??
+            "",
+        refresh: () {
+          DSToast.show(text: "${controller.showDatabase}");
+          // DSToast.show(text: "shuaxin");
+        },
+        collect: () {
+          controller.merchantInfo.merchant?.isFavorites == 0
+              ? controller.collect()
+              : Get.toNamed<dynamic>(
+                  LivePageKeys.LiveDetailPage,
+                  arguments: LiveDetailPageProps(
+                    roomId: controller.chatroomInfo.id!,
+                    merchantCode: controller.merchantInfo.merchant!.code!,
                   ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 40,
-            width: 100,
-            child: Obx(() {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  if (controller.url.endsWith('mp4'))
-                    Container(
-                      height: 18,
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      margin: const EdgeInsets.only(right: 12),
-                      decoration: BoxDecoration(
-                        color: DSColors.color_FF6300,
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      child: Text(
-                        '回放中',
-                        style: context.t11.color_white(context),
-                      ),
-                    ),
-                  if (controller.chatroomInfo.isPrivate == 1)
-                    DSImage.asset("assets/images/live/icon_private.png",
-                        height: 18, width: 43),
-                ],
-              );
-            }),
-          )
-        ],
+                );
+        },
       ),
     );
   }
@@ -636,15 +522,6 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   ///  底部区域
   Widget bottom() {
-    // 资料库是否有数据 有就显示功能 没有就不显示
-    var widget1 = Container().obs;
-    controller
-        .getFile(index: 1)
-        .then((value) => value.data != null && value.data!.isNotEmpty
-            ? widget1(Container(
-                child: littleIcon("assets/images/im/icon_database.png", "资料库"),
-              ))
-            : null);
     return Container(
       width: MediaQuery.of(context).size.width - 12,
       margin: const EdgeInsets.only(left: 12, bottom: 30),
@@ -660,14 +537,28 @@ class _LivePlayPageState extends State<LivePlayPage>
                 margin: const EdgeInsets.only(right: 12),
                 child: Column(
                   children: [
-                    // 资料库不为空才有入口
-                    Obx(
-                      () => DSTouchable(
-                        onPress: () {
-                          showDatabase();
-                        },
-                        child: widget1.value,
-                      ),
+                    // 资料库入口
+
+                    // 资料库是否有数据 有就显示功能 没有就不显示
+                    //
+                    // controller.getFile(index: 1).then((value) =>
+                    //     value.data != null && value.data!.isNotEmpty
+                    //         ? widget1(Container(
+                    //             child: littleIcon(
+                    //                 "assets/images/im/icon_database.png",
+                    //                 "资料库"),
+                    //           ))
+                    //         : null)
+                    DSTouchable(
+                      onPress: () {
+                        DataBase.showDatabase();
+                      },
+                      child: Obx(() {
+                        return controller.showDatabase
+                            ? littleIcon(
+                                "assets/images/im/icon_database.png", "资料库")
+                            : Container();
+                      }),
                     ),
                     // 没有身份才显示申请名片入口
                     DSTouchable(
@@ -980,125 +871,6 @@ class _LivePlayPageState extends State<LivePlayPage>
                 ),
                 const SizedBox(width: 16),
               ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  ///  资料库弹出
-  void showDatabase() {
-    DSPopup.show(
-      child: Container(
-        height: MediaQuery.of(Get.context!).size.height * 574 / 812,
-        decoration: BoxDecoration(
-          color: DSColors.white.withOpacity(0.4),
-          borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(12.0), topRight: Radius.circular(12.0)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.all(12.0),
-              child: Text("资料库", style: context.t17.color_white(context)),
-            ),
-            Expanded(
-              child: Container(
-                margin: const EdgeInsets.only(left: 12, right: 12, bottom: 26),
-                child: DSList<LivePushGetFileListItem>.waterfallFlow(
-                    waterfallFlowCrossAxisCount: 3,
-                    waterfallFlowCrossAxisSpacing: 12,
-                    waterfallFlowMainAxisSpacing: 12,
-                    dataToJson: (item) => item.toJson(),
-                    dataFromJson: (item) =>
-                        LivePushGetFileListItem().fromJson(item),
-                    requestNetworkData: (int index) async {
-                      return controller.getFile(index: index);
-                    },
-                    itemBuilder: _itemBuilder),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  ///  资料库item
-  Widget _itemBuilder(LivePushGetFileListItem item, int index) {
-    String url = "";
-    switch (item.typeId) {
-      case "1": //视频类型
-        url = "assets/images/estate/video.png";
-        break;
-      case "2": //图片类型
-        url = "assets/images/estate/picture.png";
-        break;
-      case "3": //文档类型
-        item.suffix == "txt" || item.suffix == "rtf"
-            ? url = "assets/images/estate/word.png"
-            : item.suffix == "pptx"
-                ? url = "assets/images/estate/ppt.png"
-                : url = "assets/images/estate/${item.suffix}.png";
-        break;
-      case "4": //音乐类型
-        url = "assets/images/estate/music.png";
-        break;
-      case "5": //3D类型
-        url = "assets/images/estate/panorama.png";
-        break;
-    }
-    return DSTouchable(
-      onPress: () {
-        SimplePreviewFile.open(
-          SimplePreviewFileProps(
-            title: item.title,
-            fileUrl: item.url ?? '',
-          ),
-        );
-        // Get.toNamed<dynamic>(
-        //   BasePageKeys.simplePreviewFile,
-        //   arguments: SimplePreviewFileProps(
-        //     title: item.title,
-        //     fileUrl: item.url ?? '',
-        //   ),
-        // );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8.0), color: DSColors.white),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              margin: const EdgeInsets.only(
-                top: 32,
-                left: 30,
-                right: 30,
-              ),
-              child: DSImage.asset(url, height: 48, width: 48),
-            ),
-            Container(
-              height: 45,
-              padding: const EdgeInsets.fromLTRB(6, 16, 6, 4),
-              child: Text(
-                item.title?.substring(0, item.title?.indexOf('.')) ?? "",
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: context.t12.color_27292b(context),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.only(left: 8, bottom: 5),
-              child: Text(
-                DateTime.fromMillisecondsSinceEpoch(item.modifiedTime ?? 0)
-                    .format(format: "yyyy.MM.dd"),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.t11.color_858c96(context),
-              ),
             ),
           ],
         ),
