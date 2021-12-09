@@ -7,7 +7,11 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 模块切换控制器
+/// todo: 逻辑没整理
 class AnimatedSwitchController {
+  ///
+  Function? initAnimation;
+
   ///
   Function? startAnimation;
 
@@ -39,8 +43,6 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
   late AnimationController _firstController;
   late AnimationController _positionController;
 
-  late AnimationController _numberController;
-
   /// 方块大小
   late Animation<double> _scaleAnimation;
 
@@ -65,14 +67,14 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
 
   @override
   void initState() {
+    super.initState();
+    initAnimation();
+  }
+
+  void initAnimation() {
     /// 第二段动画控制器
     _positionController = AnimationController(
         duration: const Duration(milliseconds: 300), vsync: this);
-
-    /// 数字动画控制器
-    _numberController = AnimationController(
-        duration: const Duration(milliseconds: 1000), vsync: this)
-      ..addStatusListener((status) {});
 
     /// 第一段动画控制器
     _firstController = AnimationController(
@@ -87,7 +89,6 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
           _steps(0);
           _firstController.reset();
           _positionController.reset();
-          _numberController.reset();
           _digitController.resetValue(0);
         } else if (status == AnimationStatus.dismissed) {
           await Future<dynamic>.delayed(const Duration(milliseconds: 2000));
@@ -120,10 +121,12 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
       widget.controller!.startAnimation = startAnimation;
       widget.controller!.resetAnimation = resetStatus;
     }
-    super.initState();
   }
 
   Future<void> startAnimation() async {
+    // if (_firstController != null) {
+    //   initAnimation();
+    // }
     _firstController.forward();
   }
 
@@ -131,7 +134,6 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
     _steps(0);
     _firstController.reset();
     _positionController.reset();
-    _numberController.reset();
     _digitController.resetValue(0);
   }
 
@@ -267,7 +269,6 @@ class _AnimatedSwitchWidgetState extends State<AnimatedSwitchWidget>
     super.dispose();
     _firstController.dispose();
     _digitController.dispose();
-    _numberController.dispose();
     _positionController.dispose();
   }
 }

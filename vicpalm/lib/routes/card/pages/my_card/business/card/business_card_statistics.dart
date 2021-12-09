@@ -39,8 +39,14 @@ class _BusinessCardStatisticsState extends State<BusinessCardStatistics>
   }
 
   @override
-  Widget build(BuildContext context) {
+  void didUpdateWidget(BusinessCardStatistics oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // todo: 要死啊，放在这里来直接调
     startAnimation();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       children: [
         Stack(
