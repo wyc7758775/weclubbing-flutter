@@ -8,10 +8,12 @@ import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/widgets/paly_widgets/live_not_network.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/paly_widgets/live_play_stack.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
+import 'package:connectivity/connectivity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -44,8 +46,10 @@ class _LivePlayPageState extends State<LivePlayPage>
   ///  控制器
   final controller = Get.find<LivePlayController>();
 
-  ///  专注模式
-  final focusModel = false.obs;
+  // 定义事件
+  dynamic subscription;
+  // 网络提示
+  String _stateText = "";
 
   @override
   void didChangeDependencies() {
@@ -55,8 +59,8 @@ class _LivePlayPageState extends State<LivePlayPage>
 
   @override
   void initState() {
-    initData();
     super.initState();
+    initData();
   }
 
   void initData() async {
@@ -194,13 +198,42 @@ class _LivePlayPageState extends State<LivePlayPage>
     });
     // 开启socket
     controller.socketController.start();
+
+    // 网络状态监听
+    subscription = Connectivity()
+        .onConnectivityChanged
+        .listen((ConnectivityResult result) {
+      // WIFI网络
+      if (result == ConnectivityResult.wifi) {
+        _stateText = "当前为WIFI网络";
+        // 移动网络
+      } else if (result == ConnectivityResult.mobile) {
+        _stateText = "当前为手机网络";
+        // 没有网络
+      } else {
+        _stateText = "当前没有网络";
+        DSPopup.show(
+            child: LiveNotNetWork(
+          cancel: () {
+            Get.back<dynamic>();
+            Get.back<dynamic>();
+          },
+          refresh: () {
+            DSToast.show(text: "refresh");
+          },
+        ));
+      }
+      DSToast.show(text: _stateText);
+    });
   }
 
   @override
   void dispose() {
+    super.dispose();
     //路由监听
     routerObserver.unsubscribe(this);
-    super.dispose();
+    // 消毁组件
+    subscription.cancel();
   }
 
   /// 跳转到下一页

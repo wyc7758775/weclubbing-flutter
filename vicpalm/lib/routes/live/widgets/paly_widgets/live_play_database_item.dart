@@ -55,14 +55,6 @@ class DataBaseItem extends StatelessWidget {
             fileUrl: item.url ?? '',
           ),
         );
-        // print(index);
-        // print(item.toJson());
-        // if (item.url != null) {
-        //   Get.toNamed<dynamic>(BasePageKeys.simpleWebview,
-        //       arguments: SimpleWebviewProps(title: item.title, url: item.url));
-        // } else {
-        //   DSToast.show(text: "链接为空无法使用webView查看");
-        // }
       },
       child: Container(
         decoration: BoxDecoration(

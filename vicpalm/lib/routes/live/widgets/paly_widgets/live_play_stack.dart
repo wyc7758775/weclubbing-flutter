@@ -120,7 +120,7 @@ class LivePlayStack extends StatelessWidget {
         isFullScreen: controller.aliPlayerController.isFullScreen,
         replay: controller.url.endsWith('mp4'),
         isCollect: controller.merchantInfo.merchant?.isFavorites == 0,
-        count: controller.chatroomInfo.affiliationsCount.toString(),
+        count: "${controller.chatroomInfo.affiliationsCount ?? 0}",
         isPrivate: controller.chatroomInfo.isPrivate == 1,
         title: (controller.chatroomInfo.description == "未设置"
                 ? controller.chatroomInfo.name
