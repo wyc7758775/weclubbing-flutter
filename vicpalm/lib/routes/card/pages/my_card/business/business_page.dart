@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_product.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
@@ -22,6 +23,7 @@ import 'card/business_card_functions.dart';
 import 'card/business_card_live.dart';
 import 'card/business_card_news.dart';
 import 'card/business_card_sign.dart';
+import 'card/business_card_statistics.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -78,9 +80,6 @@ class _BusinessPageState extends State<BusinessPage>
     with SingleTickerProviderStateMixin {
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
-
-  // /// 控制器
-  // final _detailsController = Get.put(TemporaryCardDetailsController());
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -298,9 +297,11 @@ class _BusinessPageState extends State<BusinessPage>
               BusinessCardFunctions(
                 editCallBack: widget.editCallBack,
               ),
+              BusinessCardStatistics(),
+              BusinessCardSign(),
+              // const BusinessCardMap(),
               BusinessCardCopartner(),
               BusinessCardLive(),
-              BusinessCardSign(),
             ],
           ),
         ));
