@@ -114,13 +114,13 @@ class VideoGoodsView extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    DSText(
-                      data: "￥",
+                    Text(
+                      "￥",
                       style:
                           TextStyle(color: DSColors.color_FF3B30, fontSize: 13),
                     ),
-                    DSText(
-                      data: price,
+                    Text(
+                      price.toString(),
                       style:
                           TextStyle(color: DSColors.color_FF3B30, fontSize: 18),
                     ),

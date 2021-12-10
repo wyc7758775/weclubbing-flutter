@@ -19,6 +19,8 @@ import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.d
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'live_chat_controller.dart';
+
 /// 控制器
 class LivePlayController extends GetxController with CService, LivePushService {
   /// 初始化
@@ -144,6 +146,9 @@ class LivePlayController extends GetxController with CService, LivePushService {
     _aliPlayerController(value);
   }
 
+  ///  im 控制器
+  final chatController = Get.find<LiveChatController>();
+
   ///  socket 控制器
   final socketController = Get.find<WBSocketController>();
 
@@ -169,6 +174,17 @@ class LivePlayController extends GetxController with CService, LivePushService {
   set products(LivePushProductsList value) {
     _products(value);
     _products.refresh();
+  }
+
+  ///  是否展示资料库
+  final _showDatabase = false.obs;
+
+  ///  是否展示资料库
+  bool get showDatabase => _showDatabase.value;
+
+  ///  是否展示资料库
+  set showDatabase(bool value) {
+    _showDatabase(value);
   }
 
   /// 初始化
@@ -206,8 +222,17 @@ class LivePlayController extends GetxController with CService, LivePushService {
   /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
   Future<void> initChatroomInfo({required String id}) async {
-    chatroomInfo = await getChatroomInfo(id: id);
-    url = await getUrl(chatroomId: chatroomInfo.id ?? "");
+    if (id != "") {
+      chatroomInfo = await getChatroomInfo(id: id);
+      if (chatroomInfo.id != null) {
+        chatController.init(chatroomInfo.id!);
+        getFile(index: 1).then((value) {
+          showDatabase = (value.data != null && value.data!.isNotEmpty);
+        });
+      }
+    } else {
+      DSToast.show(text: "id为空！");
+    }
   }
 
   /// 获取商家信息
@@ -258,10 +283,15 @@ class LivePlayController extends GetxController with CService, LivePushService {
         code: merchantList[selectMerchant].merchant?.code ?? "",
         typeCode: json.encode(["inreward"]));
     if ((type.typeList ?? []).isNotEmpty) {
-      type.typeList!.insert(0, EventTypesTypeList()..name = "全部商品");
+      type.typeList!.insert(
+          0,
+          EventTypesTypeList()
+            ..name = "全部商品"
+            ..count = type.allCount);
       type.typeList!.add(EventTypesTypeList()
         ..name = "其他"
-        ..code = "0");
+        ..code = "0"
+        ..count = type.otherCount);
     }
   }
 
@@ -357,11 +387,7 @@ class LivePlayController extends GetxController with CService, LivePushService {
   ///
   Future<void> sendGift() async {
     //  赠送
-
     final payController = Get.find<PayController>();
-
-    print(merchantInfo.toJson());
-    print(chatroomInfo.toJson());
     // 提交实体      数量 礼物code 直播间code
     var model = GiftRequest(
       num: 1,
@@ -372,7 +398,6 @@ class LivePlayController extends GetxController with CService, LivePushService {
         type: BuyType.gift,
         model: model,
         callBack: (_) {
-          DSToast.show(text: "支付回调了");
           DSToast.show(text: "$_");
         });
   }

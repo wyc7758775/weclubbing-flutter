@@ -185,7 +185,7 @@ class _MerchantMapState extends State<MerchantMap>
   Future<void> loadData({int? code}) async {
     MerchantMapController.getInstance().getMapDataById(
         code: code,
-        success: (Map<String, dynamic> result) {
+        success: (Map<String, dynamic> result) async {
           dataList = result["features"] as List;
           pointMsgList.clear();
           setConfig();
@@ -437,104 +437,197 @@ class _MerchantMapState extends State<MerchantMap>
   }
 
   Widget getMap() {
-    return amapGeoList.isNotEmpty
-        ? Stack(
-            children: [
-              GestureDetector(
-                onTapUp: (value) {
-                  _dealClickEvent(value);
-                },
-                onScaleStart: (value) {
-                  _lastOffset = value.localFocalPoint;
-                },
-                onScaleUpdate: (value) {
-                  _dealScaleEvent(value);
-                },
-                onScaleEnd: (value) {
-                  _dealScaleEndEvent();
-                },
-                /*
-          child: CustomPaint(
-            size: Size(
-              widget.width,
-              widget.height,
+    if (amapGeoList.isNotEmpty) {
+      return Stack(
+        children: [
+          GestureDetector(
+            onTapUp: (value) {
+              _dealClickEvent(value);
+            },
+            onScaleStart: (value) {
+              _lastOffset = value.localFocalPoint;
+            },
+            onScaleUpdate: (value) {
+              _dealScaleEvent(value);
+            },
+            onScaleEnd: (value) {
+              _dealScaleEndEvent();
+            },
+            child: Stack(
+              children: [
+                dataIndex == -1
+                    ? ClipRect(
+                        child: CustomPaint(
+                          size: Size(
+                            widget.width,
+                            widget.height,
+                          ),
+                          painter: MapPaint(
+                            offset: offset,
+                            infoList: pointMsgList,
+                            dataList: dataIndex >= 0
+                                ? amapGeoList[dataIndex].children
+                                : amapGeoList,
+                            scale: scale,
+                            index: index,
+                            center: start,
+                            level: 0,
+                          ),
+                        ),
+                      )
+                    : ClipRect(
+                        child: CustomPaint(
+                          size: Size(
+                            widget.width,
+                            widget.height,
+                          ),
+                          painter: MapPaints(
+                            offset: offset,
+                            infoList: pointMsgList,
+                            dataList: amapGeoList[dataIndex].children,
+                            scale: scale,
+                            index: index,
+                            center: start,
+                            level: 1,
+                          ),
+                        ),
+                      ),
+                ClipRect(
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      size: Size(
+                        widget.width,
+                        widget.height,
+                      ),
+                      // painter:
+                      //     TestPaint(animation, Listenable.merge([animation])),
+                      painter: dataIndex == -1
+                          ? AnimationPaint(
+                              animation: animation,
+                              dataList: amapGeoList,
+                              scale: scale,
+                              offset: offset,
+                              center: start,
+                            )
+                          : null,
+                    ),
+                  ),
+                ),
+              ],
             ),
-            painter: TestPaint(animation),
           ),
+          Positioned(
+              child: DSTouchable(
+            onPress: () {
+              _lastMapScale = 1.0;
+              _nowMapScale = 1.0;
 
-           */
-                child: Stack(
-                  children: [
-                    ClipRect(
-                      child: CustomPaint(
-                        size: Size(
-                          widget.width,
-                          widget.height,
-                        ),
-                        painter: MapPaint(
-                          offset: offset,
-                          infoList: pointMsgList,
-                          dataList: dataIndex >= 0
-                              ? amapGeoList[dataIndex].children
-                              : amapGeoList,
-                          scale: scale,
-                          index: index,
-                          center: start,
-                          level: dataIndex >= 0 ? 1 : 0,
-                        ),
-                      ),
-                    ),
-                    ClipRect(
-                      child: CustomPaint(
-                        size: Size(
-                          widget.width,
-                          widget.height,
-                        ),
-                        painter: dataIndex == -1
-                            ? AnimationPaint(
-                                animation: animation,
-                                dataList: amapGeoList,
-                                scale: scale,
-                                offset: offset,
-                                center: start,
-                              )
-                            : null,
-                      ),
-                    ),
-                  ],
-                ),
+              index.value = -1;
+              scale.value = 1;
+              offset.value = Offset.zero;
+              dataIndex = -1;
+              loadData();
+            },
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: DSColors.primaryColor,
+                borderRadius: BorderRadius.circular(8),
               ),
-              Positioned(
-                  child: DSTouchable(
-                onPress: () {
-                  _lastMapScale = 1.0;
-                  _nowMapScale = 1.0;
-
-                  index.value = -1;
-                  scale.value = 1;
-                  offset.value = Offset.zero;
-                  dataIndex = -1;
-                  loadData();
-                },
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: DSColors.primaryColor,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    "重置地图",
-                    style: TextStyle(color: DSColors.white, fontSize: 12),
-                  ),
-                ),
-              )),
-            ],
-          )
-        : Container();
+              child: Text(
+                "重置地图",
+                style: TextStyle(color: DSColors.white, fontSize: 12),
+              ),
+            ),
+          )),
+        ],
+      );
+    } else {
+      return Container();
+    }
   }
 }
 
+///
+class TestPaint extends CustomPainter {
+  ///
+  TestPaint(this.animation, this.repait) : super(repaint: repait);
+  final ValueNotifier<double> animation;
+  final Listenable repait;
+  @override
+  void paint(Canvas canvas, Size size) {
+    // canvas.drawCircle(Offset(100, 100), 3, Paint()..color = Colors.red);
+
+    // Path path = Path();
+    //
+    // Offset p1 = const Offset(100, 100);
+    // // Offset p2 = const Offset(300, 100);
+    // // Offset p3 = const Offset(500, 300);
+    //
+    // // List<Offset> points = [p1, p2, p3];
+    //
+    // double p0x = 200;
+    // double p0y = 200;
+    //
+    // final point = p1;
+    //
+    // // for (final point in points) {
+    // final p1x = p0x + (p0x - point.dx) * 0.75;
+    // final p1y = p0y + (p0y - point.dy) * 0.25;
+    //
+    // path.moveTo(p0x, p0y);
+    //
+    // path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
+    //
+    // final paint = Paint()
+    //   ..color = Colors.red[400]!
+    //   ..style = PaintingStyle.stroke
+    //   ..strokeWidth = 2;
+    //
+    // /// 画曲线
+    // // canvas.drawPath(
+    // //     path,
+    // //     Paint()
+    // //       ..color = Colors.red[400]!
+    // //       ..style = PaintingStyle.stroke
+    // //       ..strokeWidth = 2);
+    //
+    // PathMetrics pms = path.computeMetrics();
+    //
+    // Path plane = Path();
+    // for (var pm in pms) {
+    //   final tangent = pm.getTangentForOffset(pm.length * (animation.value));
+    //   if (tangent != null) {
+    //     plane.moveTo(0, 0);
+    //     // plane.moveTo(tangent.position.dx, tangent.position.dy);
+    //
+    //     double a = 10;
+    //     double b = 20;
+    //
+    //     plane.relativeLineTo(-a, -b);
+    //     plane.relativeLineTo(b, 0);
+    //     plane.relativeLineTo(-a, b);
+    //
+    //     plane.close();
+    //     canvas.drawCircle(tangent.position, 3, Paint());
+    //
+    //     // canvas.translate(tangent.position.dx, tangent.position.dy);
+    //     // canvas.rotate(3 * pi / 2 - tangent.angle);
+    //     // canvas.drawPath(plane, paint);
+    //     // canvas.rotate(-(3 * pi / 2 - tangent.angle));
+    //     // canvas.translate(-tangent.position.dx, -tangent.position.dy);
+    //   }
+    // }
+    // }
+  }
+
+  @override
+  bool shouldRepaint(TestPaint oldDelegate) {
+    return oldDelegate.repait != repait;
+  }
+}
+
+/*
 ///
 class TestPaint extends CustomPainter {
   ///
@@ -545,65 +638,65 @@ class TestPaint extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) async {
-    Path path = Path();
-
-    Offset p1 = const Offset(100, 100);
-    Offset p2 = const Offset(300, 100);
-    Offset p3 = const Offset(500, 300);
-
-    List<Offset> points = [p1, p2, p3];
-
-    double p0x = 200;
-    double p0y = 200;
-
-    for (final point in points) {
-      final p1x = p0x + (p0x - point.dx) * 0.75;
-      final p1y = p0y + (p0y - point.dy) * 0.25;
-
-      path.moveTo(p0x, p0y);
-
-      path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
-
-      final paint = Paint()
-        ..color = Colors.red[400]!
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2;
-
-      /// 画曲线
-      canvas.drawPath(
-          path,
-          Paint()
-            ..color = Colors.red[400]!
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2);
-
-      PathMetrics pms = path.computeMetrics();
-
-      for (var pm in pms) {
-        final tangent = pm.getTangentForOffset(pm.length * (animation.value));
-        if (tangent != null) {
-          Path plane = Path();
-
-          plane.moveTo(0, 0);
-          // plane.moveTo(tangent.position.dx, tangent.position.dy);
-
-          double a = 10;
-          double b = 20;
-
-          plane.relativeLineTo(-a, -b);
-          plane.relativeLineTo(b, 0);
-          plane.relativeLineTo(-a, b);
-
-          plane.close();
-
-          canvas.translate(tangent.position.dx, tangent.position.dy);
-          canvas.rotate(3 * pi / 2 - tangent.angle);
-          canvas.drawPath(plane, paint);
-          canvas.rotate(-(3 * pi / 2 - tangent.angle));
-          canvas.translate(-tangent.position.dx, -tangent.position.dy);
-        }
-      }
-    }
+    // Path path = Path();
+    //
+    // Offset p1 = const Offset(100, 100);
+    // Offset p2 = const Offset(300, 100);
+    // Offset p3 = const Offset(500, 300);
+    //
+    // List<Offset> points = [p1, p2, p3];
+    //
+    // double p0x = 200;
+    // double p0y = 200;
+    //
+    // for (final point in points) {
+    //   final p1x = p0x + (p0x - point.dx) * 0.75;
+    //   final p1y = p0y + (p0y - point.dy) * 0.25;
+    //
+    //   path.moveTo(p0x, p0y);
+    //
+    //   path.quadraticBezierTo(p1x, p1y, point.dx, point.dy);
+    //
+    //   final paint = Paint()
+    //     ..color = Colors.red[400]!
+    //     ..style = PaintingStyle.stroke
+    //     ..strokeWidth = 2;
+    //
+    //   /// 画曲线
+    //   canvas.drawPath(
+    //       path,
+    //       Paint()
+    //         ..color = Colors.red[400]!
+    //         ..style = PaintingStyle.stroke
+    //         ..strokeWidth = 2);
+    //
+    //   PathMetrics pms = path.computeMetrics();
+    //
+    //   for (var pm in pms) {
+    //     final tangent = pm.getTangentForOffset(pm.length * (animation.value));
+    //     if (tangent != null) {
+    //       Path plane = Path();
+    //
+    //       plane.moveTo(0, 0);
+    //       // plane.moveTo(tangent.position.dx, tangent.position.dy);
+    //
+    //       double a = 10;
+    //       double b = 20;
+    //
+    //       plane.relativeLineTo(-a, -b);
+    //       plane.relativeLineTo(b, 0);
+    //       plane.relativeLineTo(-a, b);
+    //
+    //       plane.close();
+    //
+    //       canvas.translate(tangent.position.dx, tangent.position.dy);
+    //       canvas.rotate(3 * pi / 2 - tangent.angle);
+    //       canvas.drawPath(plane, paint);
+    //       canvas.rotate(-(3 * pi / 2 - tangent.angle));
+    //       canvas.translate(-tangent.position.dx, -tangent.position.dy);
+    //     }
+    //   }
+    // }
   }
 
   @override
@@ -611,6 +704,8 @@ class TestPaint extends CustomPainter {
     return oldDelegate.animation != animation;
   }
 }
+
+ */
 
 ///
 class AnimationPaint extends CustomPainter {
@@ -754,6 +849,154 @@ class AnimationPaint extends CustomPainter {
 class MapPaint extends CustomPainter {
   ///
   MapPaint({
+    required this.scale,
+    required this.offset,
+    required this.infoList,
+    required this.index,
+    required this.center,
+    required this.dataList,
+    required this.level,
+  }) : super(repaint: MapListenable([scale, index, offset]));
+
+  /// 缩放
+  final ValueNotifier<double> scale;
+
+  /// 位移
+  final ValueNotifier<Offset> offset;
+
+  /// 高亮索引
+  final ValueNotifier<int> index;
+
+  /// 地图层级
+  final int level;
+
+  /// 数据
+  final List<PointInfo> infoList;
+
+  /// 数据
+  final List<MerchantMapPoint> dataList;
+
+  /// 中心
+  final Point center;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.translate(offset.value.dx, offset.value.dy);
+    canvas.scale(scale.value);
+    final Paint paint = Paint()
+      ..color = DSColors.primaryColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2 * (1 / scale.value);
+
+    final Paint paintFill = Paint()
+      ..color = Colors.blue[900]!
+      ..style = PaintingStyle.fill;
+
+    final paintHeight = Paint()
+      ..color = Colors.yellow
+      ..style = PaintingStyle.fill;
+
+    final Paint paintStock = Paint()
+      ..color = Colors.yellow
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+
+    for (int i = 0; i < infoList.length; i++) {
+      final temp = infoList[i];
+      for (final temp in temp.pathList ?? <List<Path>>[]) {
+        for (final path in temp) {
+          if (i == index.value) {
+            /// 画高亮
+            canvas.drawPath(path, paintHeight);
+          }
+
+          /// 画地图
+          canvas.drawPath(path, paint);
+          canvas.drawPath(path, paintFill);
+        }
+      }
+    }
+
+    for (final temp in infoList) {
+      if (temp.center != null) {
+        final textPainter = TextPainter(
+          text: TextSpan(
+            text: temp.name,
+            style: const TextStyle(color: Colors.white, fontSize: 10),
+          ),
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+        );
+
+        textPainter.layout();
+        textPainter.paint(
+            canvas,
+            Offset(temp.center!.x.toDouble() - textPainter.width / 2,
+                temp.center!.y.toDouble() - textPainter.height / 2));
+      }
+    }
+
+    /// 起点
+    canvas.drawCircle(
+        Offset(center.x.toDouble(), center.y.toDouble()), 3, paintHeight);
+
+    canvas.drawCircle(
+        Offset(center.x.toDouble(), center.y.toDouble()), 5, paintStock);
+
+    const circle = 1;
+    for (final temp in dataList) {
+      canvas.drawCircle(
+          Offset(temp.lng!, temp.lat!),
+          3 * (1 / scale.value) +
+              (circle - 1 / temp.children.length == 0
+                  ? 1
+                  : temp.children.length),
+          paintHeight);
+
+      canvas.drawCircle(
+          Offset(temp.lng!, temp.lat!),
+          5 * (1 / scale.value) +
+              (circle - 1 / temp.children.length == 0
+                  ? 1
+                  : temp.children.length),
+          paintStock);
+
+      /// 第一层才需要画线
+      if (level == 0) {
+        Path path = Path();
+
+        double p0x = center.x.toDouble();
+        double p0y = center.y.toDouble();
+
+        double p2x = temp.lng!;
+        double p2y = temp.lat!;
+
+        final p1x =
+            center.x.toDouble() + (temp.lng! - center.x.toDouble()) * 0.25;
+        final p1y =
+            center.y.toDouble() + (temp.lat! - center.y.toDouble()) * 0.75;
+
+        path.moveTo(p0x, p0y);
+
+        path.quadraticBezierTo(p1x, p1y, p2x, p2y);
+
+        /// 画曲线
+        canvas.drawPath(path, paintStock);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant MapPaint oldDelegate) =>
+      (oldDelegate.scale != scale) ||
+      (oldDelegate.offset != offset) ||
+      (oldDelegate.index != index);
+}
+
+///
+class MapPaints extends CustomPainter {
+  ///
+  MapPaints({
     required this.scale,
     required this.offset,
     required this.infoList,

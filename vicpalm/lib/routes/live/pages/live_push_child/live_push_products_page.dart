@@ -1,15 +1,16 @@
+// json
+import 'dart:convert';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/controllers/controller.dart';
 import 'package:flutter/material.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-// json
-import 'dart:convert';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
@@ -188,7 +189,19 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
               )),
               if (!fromHeader)
                 DSTouchable(
-                  onPress: () {},
+                  onPress: () {
+                    final _product = LiveChatSendProductEntity()
+                      ..id = item.id
+                      ..code = item.code
+                      ..title = item.title
+                      ..imgUrl = _getGoodsImage(item)
+                      ..maxPrice = item.maxPrice
+                      ..minPrice = item.minPrice
+                      ..total = item.total
+                      ..totalNum = item.totalNum;
+                    _livePushController.chatController
+                        .sendProductMessage(_product);
+                  },
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

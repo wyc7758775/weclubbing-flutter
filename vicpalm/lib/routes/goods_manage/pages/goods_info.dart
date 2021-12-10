@@ -63,11 +63,21 @@ class GoodsInfoWidget extends StatelessWidget {
       children: [
         Stack(
           children: [
-            ProfileImage(
-              src: goodsHeadImg,
-              width: 90,
-              height: 90,
-            ),
+            if (goodsHeadImg.isNotEmpty)
+              ProfileImage(
+                src: goodsHeadImg,
+                width: 90,
+                height: 90,
+              )
+            else
+              Container(
+                height: 90,
+                width: 90,
+                decoration: BoxDecoration(
+                  color: context.color_grey3,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
             if (strStatus != null && strStatus!.isNotEmpty)
               Container(
                 width: 90,

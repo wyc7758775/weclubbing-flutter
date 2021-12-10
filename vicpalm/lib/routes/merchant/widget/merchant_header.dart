@@ -296,7 +296,7 @@ class MerchantHeader extends StatelessWidget {
           child: Stack(
             children: [
               DSSwipe(
-                autoPlay: true,
+                autoPlay: false,
                 styles: DSSwipeStyles(
                   containerStyles: DSSwipeContainerStyles(
                     height: 270,
@@ -343,90 +343,82 @@ class MerchantHeader extends StatelessWidget {
 
     return Container(
       margin: const EdgeInsets.only(left: 16, right: 16, top: 240),
-      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: DSColors.white,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.network(
-              headImage,
-              width: 36,
-              height: 36,
-              fit: BoxFit.cover,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-              child: Column(
+      child: Stack(alignment: Alignment.topRight, children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Flexible(
-                      child: Text(
-                    name,
-                    style: TextStyle(
-                        color: DSColors.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16),
-                  )),
-                  Container(
-                    margin: const EdgeInsets.only(left: 8, top: 2),
-                    padding:
-                        const EdgeInsets.symmetric(vertical: 3, horizontal: 6),
-                    decoration: BoxDecoration(
-                        color: DSColors.black3,
-                        borderRadius: BorderRadius.circular(20)),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.star,
-                          color: DSColors.yellow_600,
-                          size: 15,
-                        ),
-                        Text(
-                          shortName,
-                          style: TextStyle(
-                              fontSize: 10, color: DSColors.yellow_600),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  headImage,
+                  width: 36,
+                  height: 36,
+                  fit: BoxFit.cover,
+                ),
               ),
-              const SizedBox(height: 7),
-              Row(
+              const SizedBox(width: 8),
+              Expanded(
+                  child: Column(
                 children: [
-                  Text(
-                    tagName,
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Flexible(
+                          child: Text(
+                        name,
+                        style: TextStyle(
+                            color: DSColors.black,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16),
+                      )),
+                      Opacity(
+                        opacity: 0,
+                        child: MerchantTypeImage(
+                          merchantType:
+                              merchantInfo.merchant?.merchantType ?? "",
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  Container(
-                    height: 10,
-                    width: 1,
-                    color: DSColors.black9,
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  Text(
-                    follow,
-                    style: TextStyle(color: DSColors.black9, fontSize: 12),
-                  ),
+                  const SizedBox(height: 7),
+                  Row(
+                    children: [
+                      Text(
+                        tagName,
+                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Container(
+                        height: 10,
+                        width: 1,
+                        color: DSColors.black9,
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Text(
+                        follow,
+                        style: TextStyle(color: DSColors.black9, fontSize: 12),
+                      ),
+                    ],
+                  )
                 ],
-              )
+              ))
             ],
-          ))
-        ],
-      ),
+          ),
+        ),
+        MerchantTypeImage(
+          merchantType: merchantInfo.merchant?.merchantType ?? "",
+        )
+      ]),
     );
   }
 
@@ -619,7 +611,8 @@ class MerchantHeader extends StatelessWidget {
             ],
           ),
           MerchantTypeImage(
-              merchantType: merchantInfo.merchant?.merchantType ?? ""),
+            merchantType: merchantInfo.merchant?.merchantType ?? "",
+          ),
         ],
       ),
     );

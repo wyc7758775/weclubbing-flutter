@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popu
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/upgrade_renew_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
@@ -13,6 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/payment_channels.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -47,6 +49,7 @@ class UpgradeRenew extends StatefulWidget {
 class _UpgradeRenewState extends State<UpgradeRenew> {
   ///
   final _controller = Get.find<UpgradeRenewController>();
+  final _userController = Get.find<UserController>();
 
   @override
   void initState() {
@@ -56,40 +59,45 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
 
   @override
   Widget build(BuildContext context) {
-    return PageWidget(
-        titleLabel: "升级",
-        body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Container(
-                    padding: EdgeInsets.zero,
-                    child: Column(
-                      children: [
-                        Stack(
-                          children: [
-                            getTitleImage(),
-                            Column(
-                              children: [
-                                const SizedBox(height: 165),
-                                merchantTypeSelect(context),
-                                merchantPayTypeSelect(context),
-                                merchantServices(context),
-                                merchantPayServices(context),
-                                getButtonImage(),
-                              ],
-                            )
-                          ],
-                        ),
-                      ],
+    return Obx(() {
+      final merchantType = _controller.chooseMerchantType.value;
+      final ownType = _userController.merchantInfo.merchantType;
+      final title = merchantType != ownType ? "升级" : "续费";
+      return PageWidget(
+          titleLabel: title,
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Container(
+                      padding: EdgeInsets.zero,
+                      child: Column(
+                        children: [
+                          Stack(
+                            children: [
+                              getTitleImage(),
+                              Column(
+                                children: [
+                                  const SizedBox(height: 165),
+                                  merchantTypeSelect(context),
+                                  merchantPayTypeSelect(context),
+                                  merchantServices(context),
+                                  merchantPayServices(context),
+                                  getButtonImage(),
+                                ],
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ));
+              ],
+            ),
+          ));
+    });
   }
 
   ///企业续费选择页面
@@ -478,25 +486,39 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
       final widgets = <Widget>[];
       if (merchantType != "") {
         final feeType = _controller.feeRenewListMap[merchantType] ??
-            <FeePayRenewDefaultSelect>[];
+            <String, FeePayCanServicesEntity>{};
         String feeStr = "";
-        if (feeType.isNotEmpty) {
-          for (int i = 0; i < feeType.length; i++) {
-            final item = feeType[i];
-            final fee = Util.getPriceInFen2yuan(item.fee ?? "0");
-            feeStr = item.timeText != null ? fee + item.timeText! : fee;
-            widgets.add(CheckRightLeftBg(
-              imagePath: "assets/images/settlein/valueAddBg.png",
-              check: item.choose,
-              height: 40,
-              leftText: feeStr,
-              leftStyle: context.t11.normal,
-              rightText: item.name,
-              rightStyle: context.t11.normal,
-              checkCallback: (bool value) {},
-            ));
+
+        feeType.forEach((key, value) {
+          final item = value;
+          //final fee = Util.getPriceInFen2yuan(item.fee ?? "0");
+          ///有推广员费率不一样
+          String fee = Util.getPriceInFen2yuan(item.fee ?? "0");
+          if (_controller.promoterCode.value != "") {
+            fee = Util.getPriceInFen2yuan(item.feep ?? "0");
           }
-        }
+          feeStr = item.timeText != null ? fee + item.timeText! : fee;
+          feeStr = item.timeText != null ? fee + item.timeText! : fee;
+          widgets.add(Column(
+            children: [
+              CheckRightLeftBg(
+                imagePath: "assets/images/settlein/valueAddBg.png",
+                check: item.choose,
+                height: 40,
+                leftText: feeStr,
+                leftStyle: context.t11.normal,
+                rightText: item.name,
+                rightStyle: context.t11.normal,
+                checkCallback: (bool value) {
+                  final code = item.code ?? "";
+                  _controller.selectService(merchantType, code, value);
+                  //_controller.getRenewUpgradePayInfo();
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
+          ));
+        });
       }
 
       return Container(
@@ -511,19 +533,20 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
             )),
         child: Column(
           children: [
-            DSTouchable(
-              onPress: () {
+            ImageRightLeftRow(
+              height: 30,
+              rightStyle: context.t11.light,
+              rightText: "详情",
+              leftStyle: context.t14.bold,
+              leftText: "增值服务",
+              arrowRight: true,
+              arrowPress: () {
                 Get.toNamed<dynamic>(SettlePageKeys.settleInServices,
-                    parameters: {"addServiceListFunc": "addServiceListFunc"});
+                    parameters: {
+                      "addServiceListFunc": "addServiceListFunc",
+                      "merchantType": _controller.chooseMerchantType.value
+                    });
               },
-              child: ImageRightLeftRow(
-                height: 30,
-                rightStyle: context.t11.light,
-                rightText: "详情",
-                leftStyle: context.t14.bold,
-                leftText: "增值服务",
-                arrowRight: true,
-              ),
             ),
             Column(
               children: widgets,
@@ -751,11 +774,14 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
   Widget getButtonImage() {
     return Obx(() {
       final merchantType = _controller.chooseMerchantType.value;
+      final ownType = _userController.merchantInfo.merchantType;
       return Container(
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              if (merchantType != "")
+              if (merchantType != "" &&
+                  ownType != "" &&
+                  merchantType == ownType)
                 DSTouchable(
                     onPress: () {
                       //提交
@@ -767,6 +793,18 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                             "/renew.png",
                         width: 343,
                         height: 44)),
+              if (merchantType != ownType)
+                DSTouchable(
+                    onPress: () {
+                      //提交
+                      _controller.submit();
+                    },
+                    child: DSImage.network(
+                        "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                            merchantType +
+                            "/ruzhu.png",
+                        width: 343,
+                        height: 44))
             ],
           ));
     });

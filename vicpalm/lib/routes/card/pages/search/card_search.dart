@@ -98,7 +98,6 @@ class _CardSearchState extends State<CardSearch> {
             );
           },
         ),
-        isFail: item?.merchantStatus == "0",
         isIntelligentControl: true,
         isVerify: item?.merchantCode != "temporary" && item?.status == 2,
         onShareItem: (index) {

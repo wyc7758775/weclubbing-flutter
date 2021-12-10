@@ -38,4 +38,19 @@ class GoodsManageApiKeys {
 
   /// 货源删除
   static const String productCancel = '/order/product/cancelProduct';
+
+  /// 365是否能发布商品
+  static const String check365AllowPushEvent = '/order/fastevent/check365AllowPushEvent';
+
+  /// 发布原价商品
+  static const String newSkuOriginalEvent = '/order/originalevent/newSkuEventNotCharge';
+
+  /// 发布全民赚佣商品
+  static const String newSkuRebateEvent = '/order/rebateevent/newSkuEventNotCharge';
+
+  /// 发布名片商城商品
+  static const String newSkuInternalRewardEvent = '/order/internalrewardevent/newSkuEventNotCharge';
+
+  /// 获取规格清单
+  static const String specList = '/order/spec/list';
 }

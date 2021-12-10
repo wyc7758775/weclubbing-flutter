@@ -23,4 +23,7 @@ class SettlePageKeys {
 
   /// 输入企业优惠券
   static const String inputMerchantCoupon = '/inputMerchantCoupon';
+
+  /// 企业信息页面
+  static const String settleInInfo = '/settleInInfo';
 }

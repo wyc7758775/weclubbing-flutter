@@ -295,7 +295,7 @@ class DSListCacheController<ItemType> extends ValueNotifier<int> {
   }
 
   /// 删除数据
-  void removeAt(int index, ItemType item) {
+  void removeAt(int index) {
     assert(index >= 0 && index < _list.length);
     if (cacheable) {
       _storage.removeValue(getCacheKeyAtIndex(index));

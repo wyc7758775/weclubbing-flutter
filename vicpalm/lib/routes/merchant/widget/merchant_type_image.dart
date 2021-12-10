@@ -25,7 +25,8 @@ class _MerchantTypeImageState extends State<MerchantTypeImage> {
   final imageUlr = "".obs;
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    super.initState();
     final Image image = Image.network(
         "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
     image.image
@@ -36,17 +37,15 @@ class _MerchantTypeImageState extends State<MerchantTypeImage> {
             "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
       },
     ));
+  }
 
-    return Obx(() {
-      if (imageUlr.value.isNotEmpty) {
-        return Image.network(
-          imageUlr.value,
-          height: widget.height,
-          width: widget.width,
-          fit: BoxFit.cover,
-        );
-      }
-      return Container();
-    });
+  @override
+  Widget build(BuildContext context) {
+    return Image.network(
+      "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png",
+      height: widget.height,
+      width: widget.width,
+      fit: BoxFit.cover,
+    );
   }
 }

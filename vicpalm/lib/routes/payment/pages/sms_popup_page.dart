@@ -21,7 +21,7 @@ class SmsPopup {
     Function()? getSmsTap,
   }) {
     final BuildContext context = Get.context!;
-    Get.put(PayController()).inputController.text = "";
+    Get.find<PayController>().inputController.text = "";
     final res = SmsPopupPage(
       data: data,
       callBack: result,

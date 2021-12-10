@@ -278,7 +278,7 @@ mixin CService {
     try {
       final queryParameters = <String, dynamic>{
         'storeCode': code,
-        'countEvent': '0',
+        'countEvent': '1',
         'excludeEmpty': '1',
         'statuses': '[1]',
         "productStatuses": "[1]",
@@ -384,11 +384,10 @@ mixin CService {
   ///
   /// 参数：
   ///
-  /// * [rootCode] 类型: [String], 必填 根节点编号
   ///
   /// 结果：
   ///
-  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  /// * [List] - List<GiftInfo>
   ///
   Future<List<GiftInfo>> getGiftList() async {
     try {

@@ -63,4 +63,7 @@ class SettleInApi {
   /// 类型功能列表
   static const String residentFilterInfo =
       '/remote/biz/resident/function/page/filter';
+
+  /// 企业信息编辑事件
+  static const String infoAudit = '/remote/merchant/info/audit';
 }

@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_webview.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_web_view.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tooltip/tooltip.dart';
 import 'package:flutter/material.dart';
@@ -78,8 +78,8 @@ class SignCheckAgreement extends GetView<SignController> {
 
   void _gotoUserAgreement() {
     Get.toNamed<void>(
-      BasePageKeys.simpleWebview,
-      arguments: const SimpleWebviewProps(
+      BasePageKeys.simpleWebView,
+      arguments: const SimpleWebViewProps(
         title: '用户协议',
         url: Urls.userAgreementUrl,
       ),

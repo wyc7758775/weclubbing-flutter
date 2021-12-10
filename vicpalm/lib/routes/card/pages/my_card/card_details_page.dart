@@ -421,6 +421,35 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理邀请
   Widget handleInviteView() {
+    const imgWidth = 44.0;
+
+    final icon = Container(
+      width: imgWidth,
+      height: imgWidth,
+      decoration: BoxDecoration(
+        color: context.color_primary2,
+        borderRadius: BorderRadius.circular(100),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.person,
+            color: context.color_ffffff,
+          ),
+          Text(
+            "邀请合伙人",
+            style: context.t12.copyWith(fontSize: 8).color_ffffff(context),
+          ),
+        ],
+      ),
+    );
+
+    // Image.asset(
+    //   "assets/images/merchant/icon_merchant_call.png",
+    //   width: 44,
+    //   height: 44,
+    // )
+
     return Positioned(
       left: offsetA.value.dx,
       top: offsetA.value.dy,
@@ -428,36 +457,29 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           childWhenDragging: Container(),
           feedback: Material(
             color: Colors.transparent,
-            child: Image.asset(
-              "assets/images/merchant/icon_merchant_call.png",
-              width: 44,
-              height: 44,
-            ),
+            child: icon,
           ),
           child: DSTouchable(
             onPress: handleInvitePopup,
-            child: Image.asset(
-              "assets/images/merchant/icon_merchant_call.png",
-              width: 44,
-              height: 44,
-            ),
+            child: icon,
           ),
           onDraggableCanceled: (Velocity velocity, Offset offset) {
             double x;
             double y;
+
             if (offset.dx > MediaQuery.of(context).size.width / 2) {
-              x = MediaQuery.of(context).size.width - 44 - 15;
+              x = MediaQuery.of(context).size.width - imgWidth - 15;
             } else {
               x = 15;
             }
 
             double bottomRes = MediaQuery.of(context).size.height -
                 MediaQuery.of(context).padding.bottom -
-                44;
+                imgWidth;
 
             if (offset.dy < MediaQuery.of(context).size.height / 2) {
               if (offset.dy < MediaQuery.of(context).padding.top) {
-                y = MediaQuery.of(context).padding.top + 44;
+                y = MediaQuery.of(context).padding.top + imgWidth;
               } else {
                 y = offset.dy;
               }

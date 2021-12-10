@@ -251,7 +251,7 @@ myCardInfoDataFromJson(MyCardInfoData data, Map<String, dynamic> json) {
 		data.email = json['email'];
 	}
 	if (json['live'] != null) {
-		data.live = json['live'];
+		data.live = json['live'].toString();
 	}
 	if (json['merchantCertified'] != null) {
 		data.merchantCertified = json['merchantCertified'] is String

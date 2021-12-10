@@ -29,6 +29,8 @@ class ImageRightLeftRow extends StatelessWidget {
     this.leftStyle,
     this.arrowRight = false,
     this.arrowPress,
+    this.examineStatus = false,
+    this.warnText = "",
   }) : super(key: key);
 
   ///图片路径
@@ -66,6 +68,12 @@ class ImageRightLeftRow extends StatelessWidget {
 
   ///
   final Function? arrowPress;
+
+  ///审核中
+  final bool? examineStatus;
+
+  ///警告信息
+  final String? warnText;
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
@@ -74,53 +82,89 @@ class ImageRightLeftRow extends StatelessWidget {
     final pBox = paddingBox ?? context.wbSize.s12;
     final lStyle = leftStyle ?? context.t12;
     final rStyle = rightStyle ?? context.t12;
+    final rText = rightText ?? "";
+    final lText = leftText ?? "";
     return Container(
       padding: EdgeInsets.only(left: pLeft, right: pRight),
       height: height,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              if (imagePath != null && imagePath != "")
-                Row(
-                  children: [
-                    DSImage.asset(imagePath!,
-                        width: imageSize, height: imageSize),
-                    SizedBox(width: pBox),
-                  ],
-                ),
-              SizedBox(
-                width: 100,
-                child: Text(
-                  "$leftText",
-                  style: lStyle,
-                ),
-              )
-            ],
-          ),
-          const Expanded(child: SizedBox()),
-          Row(
-            children: [
-              Text("$rightText", style: rStyle),
-              if (arrowRight == true)
-                DSTouchable(
-                    onPress: () {
-                      if (arrowPress != null) {
-                        arrowPress!();
-                      }
-                    },
+      child: DSTouchable(
+        onPress: () {
+          if (arrowPress != null) {
+            arrowPress!();
+          }
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                if (imagePath != null && imagePath != "")
+                  Row(
+                    children: [
+                      DSImage.asset(imagePath!,
+                          width: imageSize, height: imageSize),
+                      SizedBox(width: pBox),
+                    ],
+                  ),
+                SizedBox(
+                    width: 180,
                     child: Row(
                       children: [
-                        const SizedBox(width: 6),
-                        Icon(Icons.keyboard_arrow_right,
-                            color: context.color_858c96, size: 20),
+                        Text(
+                          lText,
+                          style: lStyle,
+                        ),
+                        const SizedBox(width: 16),
+                        if (warnText != "")
+                          DSTouchable(
+                            onPress: () {
+                              DSDialog.show(
+                                  titleText: "拒绝理由",
+                                  cancelText: null,
+                                  messageText: warnText,
+                                  onConfirm: () {
+                                    /// 直接调起支付
+                                  });
+                            },
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  height: height,
+                                ),
+                                DSImage.asset(
+                                  "assets/images/settlein/icon_circle_question.png",
+                                  width: 14,
+                                  height: 14,
+                                ),
+                                Text("点击查看拒绝理由",
+                                    style: context.t11.color_red(context))
+                              ],
+                            ),
+                          ),
+                        if (examineStatus == true)
+                          Text("审核中", style: context.t11.color_red(context))
                       ],
                     )),
-            ],
-          )
-        ],
+              ],
+            ),
+            const Expanded(child: SizedBox()),
+            Row(
+              children: [
+                Text(rText, style: rStyle),
+                if (arrowRight == true)
+                  DSTouchable(
+                      child: Row(
+                    children: [
+                      const SizedBox(width: 6),
+                      Icon(Icons.keyboard_arrow_right,
+                          color: context.color_858c96, size: 20),
+                    ],
+                  )),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

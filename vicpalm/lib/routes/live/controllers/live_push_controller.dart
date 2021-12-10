@@ -43,6 +43,7 @@ class LivePushController extends GetxController
   /// 初始化
   LivePushController();
 
+  /// 聊天控制器
   final chatController = Get.find<LiveChatController>();
 
   /// 初始化
@@ -69,6 +70,8 @@ class LivePushController extends GetxController
     unsubscribeRouter();
     _deviceOrientationListener.cancel();
     stopPreview();
+    stopPush();
+    stopGetLoadLivePeopleCountTask();
     super.onClose();
     // 设备方向，强制竖屏
     SystemChrome.setPreferredOrientations([
@@ -156,7 +159,12 @@ class LivePushController extends GetxController
 
     // 计时器，获取直播间人数
     getLoadLivePeopleCount();
-    startRequestTask();
+    startGetLoadLivePeopleCountTask();
+
+    if (_liveStartController.chatroomData.recordingUrl != null &&
+        _liveStartController.chatroomData.recordingUrl != '') {
+      isOpenRecordedPlayValue = true;
+    }
   }
 
   final _socketController = Get.find<WBSocketController>();
@@ -178,9 +186,6 @@ class LivePushController extends GetxController
   /// 推送控制器
   final pushListener = TxLiteAvSdkListener();
 
-  ///  预播列表控制器
-  final livePushPreparesController = DSListController<LivePushPreparesList>();
-
   final _liveStartController = Get.find<LiveStartPushController>();
 
   /// 用户信息控制器
@@ -198,14 +203,14 @@ class LivePushController extends GetxController
   }
 
   /// 正在推流，还是暂停
-  final _isPush = false.obs;
+  final _isPushOrPause = false.obs;
 
   ///
-  bool get isPushValue => _isPush.value;
+  bool get isPushOrPauseValue => _isPushOrPause.value;
 
   ///
-  set isPushValue(bool value) {
-    _isPush(value);
+  set isPushOrPauseValue(bool value) {
+    _isPushOrPause(value);
   }
 
   /// 美颜类型，默认光滑
@@ -221,10 +226,10 @@ class LivePushController extends GetxController
   final ruddyLevel = 6.obs;
 
   /// 群人数任务定时器
-  Timer? _timer;
+  Timer? _getLoadLivePeopleCountTimer;
 
   /// 请求间隔时间，5s一次
-  final _requestInterval = const Duration(seconds: 5);
+  final _requestInterval = const Duration(seconds: 30);
 
   /// 当前资料库推送文件
   LivePushGetFileListItem get pushFile => _pushFile.value;
@@ -259,8 +264,22 @@ class LivePushController extends GetxController
     _livePeopleCount(value);
   }
 
+  /// 是否开启录播中
+  final _isOpenRecordedPlay = false.obs;
+
   ///
-  bool loadLivePeopleStatus = true;
+  bool get isOpenRecordedPlayValue => _isOpenRecordedPlay.value;
+
+  ///
+  set isOpenRecordedPlayValue(bool value) {
+    _isOpenRecordedPlay(value);
+  }
+
+  ///  预播列表控制器
+  final livePushPreparesCtr = DSListController<LivePushPreparesList>();
+
+  /// 录播列表控制器
+  final livePushVideoListCtr = DSListController<LivePushVideoManageList>();
 
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
@@ -308,39 +327,70 @@ class LivePushController extends GetxController
     // 已开始推流
     if (isStartPushValue) {
       // 推流中，暂停推流，否则恢复推流
-      if (isPushValue) {
+      if (isPushOrPauseValue) {
         pausePush();
       } else {
         resumePush();
       }
-      isPushValue = !isPushValue;
+      isPushOrPauseValue = !isPushOrPauseValue;
     }
     // 未开始推流
     else {
-      void _start() {
-        // 开始推流
-        startPush();
-        isStartPushValue = true;
-        isPushValue = true;
-      }
-
-      if (_liveStartController.chatroomData.timePack == -1) {
+      // 是否正在播放录播视频
+      if (isOpenRecordedPlayValue) {
         DSDialog.show(
-          titleText: '直播开始提示',
-          messageText: '是否开始直播?',
-          confirmText: '开始直播',
-          onConfirm: _start,
+          titleText: '开启直播提示',
+          messageText: '目前正在播放录播中，确定关闭录播开启直播吗？',
+          cancelText: '取消',
+          confirmText: '确定',
+          onConfirm: stopPlayStartPush,
         );
       } else {
-        DSDialog.show(
-          titleText: '直播时长通知',
-          messageText:
-              "当前您的直播时长总计${_liveStartController.liveTotaTimeStr}已使用时长${_liveStartController.liveUseTimeStr},剩余时长${_liveStartController.liveRemaiTimeStr}",
-          confirmText: '继续开播',
-          onConfirm: _start,
-        );
+        startPushPrepare();
       }
     }
+  }
+
+  /// 如果开启了播放录播视频，先关闭才能开启直播
+  void stopPlayStartPush() async {
+    // 停止播放源，再播放
+    final stopPlay = await stopPlayRecording(_liveStartController.chatroomId);
+    if (stopPlay != null) {
+      /// 等于-1时不需要再做提示
+      if (_liveStartController.chatroomData.timePack == -1) {
+        startPushOnConfirm();
+      } else {
+        startPushPrepare();
+      }
+    }
+  }
+
+  /// 判断该主播是否受直播时长限制 -1不需要，大于-1需要
+  void startPushPrepare() {
+    if (_liveStartController.chatroomData.timePack == -1) {
+      DSDialog.show(
+        titleText: '直播开始提示',
+        messageText: '是否开始直播?',
+        confirmText: '开始直播',
+        onConfirm: startPushOnConfirm,
+      );
+    } else {
+      DSDialog.show(
+        titleText: '直播时长通知',
+        messageText:
+            "当前您的直播时长总计${_liveStartController.liveTotaTimeStr}已使用时长${_liveStartController.liveUseTimeStr},剩余时长${_liveStartController.liveRemaiTimeStr}",
+        confirmText: '继续开播',
+        onConfirm: startPushOnConfirm,
+      );
+    }
+  }
+
+  /// 确定开始直播
+  void startPushOnConfirm() {
+    // 开始推流
+    startPush();
+    isStartPushValue = true;
+    isPushOrPauseValue = true;
   }
 
   /// 开始推流
@@ -357,6 +407,8 @@ class LivePushController extends GetxController
       return;
     }
     pushController.stopPush();
+    isStartPushValue = false;
+    isPushOrPauseValue = false;
   }
 
   /// 暂停推流
@@ -383,20 +435,26 @@ class LivePushController extends GetxController
     pushController.switchCamera();
   }
 
-  /// 开启心跳任务
-  Future<void> startRequestTask() async {
-    stopRequestTask();
-    _timer = Timer.periodic(_requestInterval, (_) {
-      if (loadLivePeopleStatus) {
-        getLoadLivePeopleCount();
+  /// 是否开启获取观看人数任务
+  bool _startGetLoadLivePeopleCountTaskLock = false;
+
+  /// 开启获取观看人数任务
+  Future<void> startGetLoadLivePeopleCountTask() async {
+    stopGetLoadLivePeopleCountTask();
+    _getLoadLivePeopleCountTimer = Timer.periodic(_requestInterval, (_) {
+      if (!_startGetLoadLivePeopleCountTaskLock) {
+        getLoadLivePeopleCount().then((_) {
+          _startGetLoadLivePeopleCountTaskLock = true;
+        });
       }
     });
   }
 
-  /// 停止心跳任务
-  Future<void> stopRequestTask() async {
-    _timer?.cancel();
-    _timer = null;
+  /// 停止获取观看人数任务
+  Future<void> stopGetLoadLivePeopleCountTask() async {
+    _getLoadLivePeopleCountTimer?.cancel();
+    _getLoadLivePeopleCountTimer = null;
+    _startGetLoadLivePeopleCountTaskLock = false;
   }
 
   /// 请求预播列表
@@ -473,11 +531,9 @@ class LivePushController extends GetxController
   Future<void> closePushRoom() async {
     if (!_isPortrait.value) {
       toggleFullScreen();
-      stopRequestTask();
       return;
     }
     if (!_isStartPush.value) {
-      stopRequestTask();
       Get.back<void>();
       return;
     }
@@ -489,7 +545,6 @@ class LivePushController extends GetxController
       onConfirm: () {
         stopPreview();
         stopPush();
-        stopRequestTask();
         Get.back<void>();
       },
     );
@@ -525,10 +580,11 @@ class LivePushController extends GetxController
         whiteningLevel: _whiteningLevel,
         ruddyLevel: _ruddyLevel,
       );
-    } on Exception catch (e) {
+    } catch (error, stackTrace) {
       Logger().debug(
-        'getEventTypes',
-        error: e,
+        'changeBeauty',
+        error: error,
+        stackTrace: stackTrace,
       );
     }
   }
@@ -734,11 +790,36 @@ class LivePushController extends GetxController
           chatroomId: chatroomId,
           id: id);
       if (_result) {
-        return true;
+        livePushPreparesCtr.silentRefresh();
+        Get.back<dynamic>();
+        // return true;
       }
       return false;
-    } on Exception catch (e) {
-      Logger().debug('getAddandEditorPrepare', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadAddandEditorPrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除预播
+  Future<bool?> getLoadDeletePrepare(String id, int index) async {
+    try {
+      final _result = await getDeletePrepare(id);
+      if (_result) {
+        // livePushPreparesCtr.removeAt(index);
+        livePushPreparesCtr.silentRefresh();
+        // return true;
+      }
+      return false;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadDeletePrepare',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
@@ -752,41 +833,26 @@ class LivePushController extends GetxController
     }
   }
 
-  /// 删除预播
-  Future<bool?> getLoadDeletePrepare(String id) async {
-    try {
-      final _result = await getDeletePrepare(id: id);
-      if (_result) {
-        return true;
-      }
-      return false;
-    } on Exception catch (e) {
-      Logger().debug('getDeletePrepare', error: e);
-    }
-  }
-
   /// 获取直播间人数
-  void getLoadLivePeopleCount() async {
+  Future<void> getLoadLivePeopleCount() async {
     try {
-      if (_liveStartController.chatroomData != null &&
-          _liveStartController.chatroomData.id != null) {
-        loadLivePeopleStatus = false;
+      if (_liveStartController.chatroomData.id != null) {
         final _result = await getLivePeopleCount(
             _liveStartController.chatroomData.id.toString());
         if (_result != null && _result.result && _result.data != null) {
           _livePeopleCount(_result.data as int);
         }
-        if (_result != null) {
-          loadLivePeopleStatus = true;
-          print('直播间人数=========${_result.data}');
-        }
       }
-    } on Exception catch (e) {
-      Logger().debug('getLivePeopleCount', error: e);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getLoadLivePeopleCount',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
-  /// 修改录播头像昵称
+  /// 编辑录播
   void requestLiveRecordingFile(
       String fileId, String fileName, String fileBg) async {
     try {
@@ -795,10 +861,113 @@ class LivePushController extends GetxController
         fileName,
         fileBg,
       );
+      livePushVideoListCtr.silentRefresh();
+      // livePushVideoListCtr.removeAt(1,null);
       DSToast.show(text: _result?.message ?? "保存失败!");
     } catch (error, stackTrace) {
       Logger().debug(
         'postUpdateChatroomInfo',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除录播
+  void deleteRecordingFile(String fileId) async {
+    try {
+      final _result = await postLiveRecordingDelete(
+        fileId,
+      );
+      DSToast.show(text: _result?.message ?? "删除失败!");
+      if (_result != null && _result.result) {
+        livePushVideoListCtr.silentRefresh();
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'postLiveRecordingDelete',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 设置视频为播放源
+  Future<bool?> setPlayRecording(String chatroomId, String fileId,
+      String recordingUrl, LivePushVideoManageList? videoItem) async {
+    try {
+      if (isStartPushValue) {
+        DSDialog.show(
+          titleText: '开启录播提示',
+          messageText: '当前正在直播中，是否确定关闭直播并开启录播?',
+          cancelText: '取消',
+          confirmText: '确定',
+          onConfirm: () {
+            stopPush();
+            startPlayRecording(chatroomId, fileId, recordingUrl, videoItem);
+          },
+        );
+      } else {
+        startPlayRecording(chatroomId, fileId, recordingUrl, videoItem);
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 停止推流并开启录播
+  Future<bool?> startPlayRecording(String chatroomId, String fileId,
+      String recordingUrl, LivePushVideoManageList? videoItem) async {
+    try {
+      // 先停止，再播放
+      final stopPlay = await stopPlayRecording(chatroomId);
+      if (stopPlay != null) {
+        // 停止成功，开始播放录播
+        final _result =
+            await postLiveRecordingSetPlay(chatroomId, fileId, recordingUrl);
+        if (_result != null && _result.result) {
+          // 标记已开启播放录播视频
+          isOpenRecordedPlayValue = true;
+          // 直播间封面与标题要与录播视频一致
+          if (videoItem != null) {
+            if (videoItem.fileName != null) {
+              _liveStartController.liveText = videoItem.fileName!;
+            }
+            if (videoItem.fileBg != null) {
+              _liveStartController.liveImage = videoItem.fileBg!;
+            }
+            _liveStartController.requestUpdateChatroomInfo();
+          }
+        }
+        DSToast.show(text: _result?.message ?? "");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'startPlayRecording',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 停止播放源
+  Future<bool?> stopPlayRecording(String chatroomId) async {
+    try {
+      final _result = await postLiveRecordingStopPlay(chatroomId);
+      if (_result != null && _result.result) {
+        isOpenRecordedPlayValue = false;
+        return true;
+      } else {
+        DSToast.show(text: _result?.message ?? "");
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'setRecordingSetPlay',
         error: error,
         stackTrace: stackTrace,
       );
