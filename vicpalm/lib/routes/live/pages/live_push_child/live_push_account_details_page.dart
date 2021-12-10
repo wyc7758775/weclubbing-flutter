@@ -281,8 +281,12 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
   Widget _footerWidget() {
     final _props = Get.arguments as LivePushAccountDetailsProps;
     int createdTime = 0;
+    late Duration creationTime =
+        DateTime.now().millisecondsSinceEpoch.microseconds;
     if (_props.accountItem != null) {
       createdTime = _props.accountItem?.createdTime ?? 0;
+      int seconds = createdTime ~/ 1000;
+      creationTime = Duration(seconds: seconds);
     }
     return Expanded(
         child: Container(
@@ -296,7 +300,7 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
                       "待审核",
                       style: TextStyle(
@@ -306,8 +310,8 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
                       ),
                     ),
                     Text(
-                      "80",
-                      style: TextStyle(
+                      '创建时间：${creationTime.dateTime.format(format: 'yyyy-MM-dd HH:mm:ss')}',
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 20,
                         fontWeight: FontWeight.w600,
