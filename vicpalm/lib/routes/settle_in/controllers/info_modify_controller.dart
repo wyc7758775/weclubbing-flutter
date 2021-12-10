@@ -72,6 +72,18 @@ class InfoModifyController extends GetxController with SettleInService {
   ///营业执照备案
   final identificationImg = <String>[].obs;
 
+  ///承诺书
+  final commitment = false.obs;
+
+  ///是否有改动
+  final _changeSubmit = true.obs;
+
+  ///
+  bool get changeSubmit => _changeSubmit.value;
+
+  ///企业类型修改
+  final changeMerchantType = "".obs;
+
   ///  初始化
   @override
   void onInit() {
@@ -144,45 +156,80 @@ class InfoModifyController extends GetxController with SettleInService {
 
         break;
       case "tagCode":
-        reason = merchantInfo.tagCodeReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.tagCodeAudit == auditStatusFail) {
+          reason = merchantInfo.tagCodeReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "phone":
-        reason = merchantInfo.phoneReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.phoneAudit == auditStatusFail) {
+          reason = merchantInfo.phoneReason ?? "";
+          str = "原因：" + reason;
+        }
         break;
       case "address":
-        reason = merchantInfo.addrReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.addrAudit == auditStatusFail) {
+          reason = merchantInfo.addrReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "inCharge":
-        reason = merchantInfo.inchargeReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.inchargeAudit == auditStatusFail) {
+          reason = merchantInfo.inchargeReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "inChargePhone":
-        reason = merchantInfo.inchargePhoneReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.inchargePhoneAudit == auditStatusFail) {
+          reason = merchantInfo.inchargePhoneReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "albumBg":
-        reason = merchantInfo.albumBgReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.albumBgAudit == auditStatusFail) {
+          reason = merchantInfo.albumBgReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "docs":
-        reason = merchantInfo.docsReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.docsAudit == auditStatusFail) {
+          reason = merchantInfo.docsReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "nature":
-        reason = merchantInfo.natureReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.natureAudit == auditStatusFail) {
+          reason = merchantInfo.natureReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       case "intro":
-        reason = merchantInfo.introReason ?? "";
-        str = "原因：" + reason;
+        if (merchantInfo.introAudit == auditStatusFail) {
+          reason = merchantInfo.introReason ?? "";
+          str = "原因：" + reason;
+        }
+
         break;
       default:
         break;
     }
 
     return str;
+  }
+
+  ///判断merchant是否需要身份证, 返回0需要身份证
+  bool isMerchantNatureFunc() {
+    if (_userController.merchantInfo.merchantType == SettleTypeKeys.merchant &&
+        _userController.merchantInfo.nature == 0) {
+      return false;
+    }
+    return true;
   }
 }

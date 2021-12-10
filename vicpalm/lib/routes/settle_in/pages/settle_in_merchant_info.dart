@@ -1,19 +1,30 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/Info_modify_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/info_modify_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_bg.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/quick_map_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
+import 'package:weclubbing_design/widgets/dialog/dialog.dart';
+import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -61,10 +72,8 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Column(
                       children: [
-                        getMerchantType(),
-                        const SizedBox(
-                          height: 12,
-                        ),
+                        if (merchantType == SettleTypeKeys.merchant)
+                          getMerchantType(),
                         getHeadImg(),
                         const SizedBox(
                           height: 12,
@@ -73,10 +82,21 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         const SizedBox(
                           height: 12,
                         ),
-                        const QuickMapAddress(),
+                        QuickMapAddress(
+                          warnText: _controller.getFailDetail("address"),
+                          examineStatus:
+                              _userController.merchantInfo.addrAudit == 2,
+                        ),
                         const SizedBox(
                           height: 12,
                         ),
+                        getCharge(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        getImgBg(),
+                        getDocs(),
+                        getCommitment(),
                         getButtonImage(),
                       ],
                     ),
@@ -90,17 +110,44 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
 
   ///按钮图片
   Widget getButtonImage() {
-    return Container(
-        padding: const EdgeInsets.only(left: 8, right: 8),
-        child: Row(
-          children: [
-            DSTouchable(
-                onPress: () {
-                  //提交
-                },
-                child: const SizedBox(width: 343, height: 44)),
-          ],
-        ));
+    return Obx(() {
+      final change = _controller.changeSubmit;
+      return Container(
+          margin: const EdgeInsets.only(top: 8, bottom: 8),
+          decoration: BoxDecoration(
+              color:
+                  change == true ? context.color_primary : context.color_grey3,
+              borderRadius: const BorderRadius.all(
+                Radius.circular(12),
+              )),
+          child: Row(
+            children: [
+              DSTouchable(
+                  onPress: () {
+                    //提交
+                    if (change == true) {
+                    } else {
+                      DSToast.show(text: '您没有任何修改');
+                    }
+                  },
+                  child: SizedBox(
+                      width: 343,
+                      height: 44,
+                      child: Stack(
+                        children: [
+                          const SizedBox(width: 343, height: 44),
+                          Align(
+                            alignment: Alignment.center,
+                            child: Text(
+                              "提交修改",
+                              style: context.t16.color_ffffff(context),
+                            ),
+                          ),
+                        ],
+                      )))
+            ],
+          ));
+    });
   }
 
   ///普通企业
@@ -110,7 +157,8 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding:
+                const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
             decoration: BoxDecoration(
                 color: context.color_ffffff,
                 borderRadius: const BorderRadius.all(
@@ -126,6 +174,8 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                     arrowRight: true,
                     rightText: _controller.merchantName.value,
                     rightStyle: context.t12.light,
+                    warnText: _controller.getFailDetail("name"),
+                    examineStatus: _userController.merchantInfo.nameAudit == 2,
                     arrowPress: () {
                       Get.toNamed<dynamic>(SettlePageKeys.inputMerchantName,
                               parameters: {
@@ -151,6 +201,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                     leftStyle: context.t16.normal,
                     rightText: _controller.tagName.value,
                     rightStyle: context.t12.light,
+                    warnText: _controller.getFailDetail("tagCode"),
+                    examineStatus:
+                        _userController.merchantInfo.tagCodeAudit == 2,
                     arrowRight: true,
                     arrowPress: () {
                       Get.toNamed<dynamic>(
@@ -178,42 +231,60 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
                   hintText: "请输入电话",
+                  warnText: _controller.getFailDetail("phone"),
+                  examineStatus: _userController.merchantInfo.phoneAudit == 2,
                   textController: _controller.phoneController,
-                )
-              ],
-            ),
-          ),
-          const SizedBox(
-            height: 12,
-          ),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-                color: context.color_ffffff,
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(12),
-                )),
-            child: Column(
-              children: [
-                ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
-                  leftText: "负责人姓名",
-                  leftStyle: context.t16.normal,
-                  hintStyle: context.t12.light,
-                  hintText: "负责人姓名",
-                  textController: _controller.inChargeController,
                 ),
-                ImageRightLeftFill(
+                ImageRightLeftRow(
                   imagePath: "assets/images/settlein/icon_name.png",
-                  leftText: "负责人电话",
+                  leftText: "企业介绍",
                   leftStyle: context.t16.normal,
-                  hintStyle: context.t12.light,
-                  textInputType: TextInputType.phone,
-                  hintText: "绑定的手机",
-                  textController: _controller.inChargePhoneController,
+                  warnText: _controller.getFailDetail("intro"),
+                  examineStatus: _userController.merchantInfo.introAudit == 2,
+                  arrowRight: true,
+                  rightStyle: context.t12.light,
+                  rightText: _controller.intro.value,
+                  arrowPress: () {},
                 )
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  ///获取联系人
+  Widget getCharge() {
+    return Container(
+      padding: const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
+      decoration: BoxDecoration(
+          color: context.color_ffffff,
+          borderRadius: const BorderRadius.all(
+            Radius.circular(12),
+          )),
+      child: Column(
+        children: [
+          ImageRightLeftFill(
+            imagePath: "assets/images/settlein/icon_name.png",
+            leftText: "负责人姓名",
+            leftStyle: context.t16.normal,
+            hintStyle: context.t12.light,
+            hintText: "负责人姓名",
+            warnText: _controller.getFailDetail("inCharge"),
+            examineStatus: _userController.merchantInfo.inchargeAudit == 2,
+            textController: _controller.inChargeController,
+          ),
+          ImageRightLeftFill(
+            imagePath: "assets/images/settlein/icon_name.png",
+            leftText: "负责人电话",
+            leftStyle: context.t16.normal,
+            hintStyle: context.t12.light,
+            textInputType: TextInputType.phone,
+            hintText: "绑定的手机",
+            warnText: _controller.getFailDetail("inChargePhone"),
+            examineStatus: _userController.merchantInfo.inchargePhoneAudit == 2,
+            textController: _controller.inChargePhoneController,
           )
         ],
       ),
@@ -246,16 +317,18 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                     rightText: typeName,
                     rightStyle: context.t12.light,
                     arrowRight: true,
-                    warnText: "名片不得啊",
+                    warnText: _controller.getFailDetail("nature"),
+                    examineStatus:
+                        _userController.merchantInfo.natureAudit == 2,
                     arrowPress: () {
-                      Get.toNamed<dynamic>(
-                        GoodsManagePageKeys.businessIndustry,
-                      )!
-                          .then((dynamic value) {});
+                      showMerchantType();
                     },
                   )
                 ],
               ),
+            ),
+            const SizedBox(
+              height: 12,
             ),
           ],
         ),
@@ -263,11 +336,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
     });
   }
 
-  ///选择企业类型
+  ///头像
   Widget getHeadImg() {
     return Obx(() {
-      String typeName =
-          _controller.chooseType.value == "merchant" ? "企业入驻" : '个人入驻';
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -282,21 +353,106 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   )),
               child: Column(
                 children: [
-                  ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
-                    leftText: "企业头像",
-                    leftStyle: context.t16.normal,
-                    rightText: typeName,
-                    rightStyle: context.t12.light,
-                    arrowRight: true,
-                    examineStatus: true,
-                    arrowPress: () {
-                      Get.toNamed<dynamic>(
-                        GoodsManagePageKeys.businessIndustry,
-                      )!
-                          .then((dynamic value) {});
-                    },
-                  )
+                  SizedBox(
+                    height: 50,
+                    child: Row(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            DSImage.asset(
+                                "assets/images/settlein/icon_head.png",
+                                width: 20,
+                                height: 20),
+                            const SizedBox(width: 13),
+                            SizedBox(
+                                width: 180,
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      "头像",
+                                      style: context.t16.normal,
+                                    ),
+                                    if (_controller.getFailDetail("nature") !=
+                                        "")
+                                      DSTouchable(
+                                        onPress: () {
+                                          DSDialog.show(
+                                              titleText: "拒绝理由",
+                                              cancelText: null,
+                                              messageText: _controller
+                                                  .getFailDetail("nature"),
+                                              onConfirm: () {
+                                                /// 直接调起支付
+                                              });
+                                        },
+                                        child: Row(
+                                          children: [
+                                            const SizedBox(
+                                              height: 50,
+                                            ),
+                                            DSImage.asset(
+                                              "assets/images/settlein/icon_circle_question.png",
+                                              width: 14,
+                                              height: 14,
+                                            ),
+                                            const SizedBox(width: 6),
+                                            Text("查看拒绝理由",
+                                                style: context.t11
+                                                    .color_red(context))
+                                          ],
+                                        ),
+                                      ),
+                                    if (_userController
+                                            .merchantInfo.natureAudit ==
+                                        2)
+                                      Text("审核中",
+                                          style: context.t11.color_red(context))
+                                  ],
+                                ))
+                          ],
+                        ),
+                        const Expanded(child: SizedBox()),
+                        Row(
+                          children: [
+                            Text('上传头像', style: context.t12.light),
+                            SizedBox(
+                              width: 33,
+                              height: 33,
+                              child: DSFilePicker(
+                                cellWidth: 33,
+                                fileList: _controller.headImg.value == ""
+                                    ? []
+                                    : [_controller.headImg.value],
+                                callBack: (value) {
+                                  if (value.isNotEmpty &&
+                                      value[0].url != null) {
+                                    _controller.headImg.value = value[0].url!;
+                                  }
+                                },
+                                delBack: (index, path) {
+                                  _controller.headImg.value = "";
+                                },
+                                addBuilder: (BuildContext context, Size size,
+                                    Function action) {
+                                  return DSTouchable(
+                                    onPress: () {
+                                      action();
+                                    },
+                                    child: Icon(
+                                      Icons.image_outlined,
+                                      size: 33,
+                                      color: DSColors.black9,
+                                    ),
+                                  );
+                                },
+                              ),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -304,5 +460,235 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
         ),
       );
     });
+  }
+
+  ///企业宣传图
+  Widget getImgBg() {
+    return Obx(() {
+      return Container(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+                padding: const EdgeInsets.only(
+                    top: 8, bottom: 8, right: 16, left: 16),
+                decoration: BoxDecoration(
+                    color: context.color_ffffff,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(12),
+                    )),
+                child: Column(
+                  children: [
+                    ImageRightLeftRow(
+                      imagePath: "assets/images/settlein/icon_name.png",
+                      leftText: "企业宣传图",
+                      leftStyle: context.t16.normal,
+                      warnText: _controller.getFailDetail("albumBg"),
+                      examineStatus:
+                          _userController.merchantInfo.albumBgAudit == 2,
+                    ),
+                    DSFilePicker(
+                      fileType: FileType.image,
+                      cellWidth: 100,
+                      max: 6,
+                      fileList: _controller.albumBg.isEmpty
+                          ? []
+                          : _controller.albumBg,
+                      callBack: (value) {
+                        //_controller.albumBg(value);
+                        // _editCardController.albumUrlList = value;
+                        // print('print 19:45: ${value}');
+                      },
+                    ),
+                  ],
+                )),
+            const SizedBox(
+              height: 12,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  ///营业执照
+  Widget getDocs() {
+    return Obx(() {
+      return Container(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+                padding: const EdgeInsets.only(
+                    top: 8, bottom: 8, right: 16, left: 16),
+                decoration: BoxDecoration(
+                    color: context.color_ffffff,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(12),
+                    )),
+                child: Column(
+                  children: [
+                    ImageRightLeftRow(
+                      imagePath: "assets/images/settlein/icon_name.png",
+                      leftText: "营业执照备案",
+                      leftStyle: context.t16.normal,
+                      warnText: _controller.getFailDetail("docs"),
+                      examineStatus:
+                          _userController.merchantInfo.docsAudit == 2,
+                    ),
+                    DSFilePicker(
+                      fileType: FileType.image,
+                      cellWidth: 100,
+                      max: 6,
+                      fileList: _controller.identificationImg.isEmpty
+                          ? []
+                          : _controller.identificationImg,
+                      callBack: (value) {
+                        //_controller.albumBg(value);
+                        // _editCardController.albumUrlList = value;
+                        // print('print 19:45: ${value}');
+                      },
+                    ),
+                  ],
+                )),
+            const SizedBox(
+              height: 12,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  ///承诺书
+  Widget getCommitment() {
+    return Obx(() {
+      return Container(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+                padding: const EdgeInsets.only(
+                    top: 8, bottom: 8, right: 16, left: 16),
+                decoration: BoxDecoration(
+                    color: context.color_ffffff,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(12),
+                    )),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        DSImage.asset("assets/images/settlein/icon_name.png",
+                            width: 20, height: 20),
+                        SizedBox(width: context.wbSize.s12),
+                        Text(
+                          "合法经营承诺书",
+                          style: context.t16.normal,
+                        ),
+                        const Expanded(child: SizedBox()),
+                        SizedBox(
+                          width: 30,
+                          child: DSCheckbox(
+                            mainAxisSize: MainAxisSize.min,
+                            padding: EdgeInsets.zero,
+                            value: _controller.commitment.value,
+                            onChanged: (val) {
+                              ///赋值
+                            },
+                          ),
+                        ),
+                        Text(
+                          "已阅读并同意",
+                          style: context.t12.light,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    DSTouchable(
+                        child: SizedBox(
+                      width: 327,
+                      height: 123,
+                      child: Stack(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              DSImage.asset(
+                                  "assets/images/settlein/commitmentLetter.png",
+                                  width: 327,
+                                  height: 123),
+                            ],
+                          ),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Text(
+                              "点击查看",
+                              style: context.t14.light,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )),
+                  ],
+                )),
+            const SizedBox(
+              height: 12,
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  ///企业选择
+  Widget getSelected() {
+    return Obx(() {
+      return Container(
+        padding: const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
+        decoration: BoxDecoration(
+            color: context.color_ffffff,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(12),
+            )),
+        height: 160,
+        child: Column(
+          children: [
+            CheckRightLeftBg(
+              rightStyle: context.t16.normal,
+              rightText: "个人入驻",
+              leftText: "",
+              check: _controller.chooseType != "merchant",
+              checkCallback: (bool value) {
+                if (value == true) {}
+              },
+            ),
+            CheckRightLeftBg(
+              rightStyle: context.t16.normal,
+              rightText: "企业入驻",
+              leftText: "",
+              check: _controller.chooseType == "merchant",
+              checkCallback: (bool value) {
+                if (value == true) {}
+              },
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  ///展示选择企业类型
+  void showMerchantType() {
+    showMaterialModalBottomSheet<dynamic>(
+      context: context,
+      enableDrag: false,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return getSelected();
+      },
+    );
   }
 }
