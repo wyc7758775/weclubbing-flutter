@@ -198,13 +198,11 @@ class RedPointController extends GetxController with RedPointService {
 
   /// 开启定时器
   void _startRefreshRedPointsTask() {
-    _stopRefreshRedPointsTask();
-    _refreshRedPointsTimer = Timer.periodic(_refreshRedPointsDuration, (_) {
-      if (!_refreshRedPointsLock) {
-        _refreshRedPointsLock = true;
-        _getRedPoints().then((_) => _refreshRedPointsLock = false);
-      }
-    });
+    if (_refreshRedPointsTimer == null || !_refreshRedPointsTimer!.isActive) {
+      _refreshRedPointsTimer = Timer.periodic(_refreshRedPointsDuration, (_) {
+        _getRedPoints();
+      });
+    }
   }
 
   /// 开启定时器
@@ -217,6 +215,11 @@ class RedPointController extends GetxController with RedPointService {
   Future<void> _getRedPoints({
     bool reset = false,
   }) async {
+    if (!reset && _refreshRedPointsLock) {
+      return;
+    }
+    _refreshRedPointsLock = true;
+
     GetRedPointsEntity? _result;
     if (reset) {
       _result = GetRedPointsEntity();
@@ -433,5 +436,7 @@ class RedPointController extends GetxController with RedPointService {
 
       /// 用户订单------end
     }
+
+    _refreshRedPointsLock = false;
   }
 }
