@@ -29,6 +29,8 @@ class ImageRightLeftFill extends StatelessWidget {
       this.hintText = "请输入",
       this.defaultText,
       this.textInputType = TextInputType.text,
+      this.examineStatus = false,
+      this.warnText = "",
       required this.textController})
       : super(key: key);
 
@@ -75,6 +77,11 @@ class ImageRightLeftFill extends StatelessWidget {
   ///控制器
   final TextEditingController? textController;
 
+  ///审核中
+  final bool? examineStatus;
+
+  ///警告信息
+  final String? warnText;
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
@@ -101,17 +108,47 @@ class ImageRightLeftFill extends StatelessWidget {
                   ],
                 ),
               SizedBox(
-                width: 100,
-                child: Text(
-                  "$leftText",
-                  style: lStyle,
-                ),
-              )
+                  width: 180,
+                  child: Row(
+                    children: [
+                      Text(
+                        "$leftText",
+                        style: lStyle,
+                      ),
+                      const SizedBox(width: 16),
+                      if (warnText != "")
+                        DSTouchable(
+                          onPress: () {
+                            DSDialog.show(
+                                titleText: "拒绝理由",
+                                titleTextStyle: context.t12.color_red(context),
+                                messageText: warnText,
+                                cancelText: null,
+                                onConfirm: () {
+                                  /// 直接调起支付
+                                });
+                          },
+                          child: Row(
+                            children: [
+                              DSImage.asset(
+                                "assets/images/settlein/icon_circle_question.png",
+                                width: 14,
+                                height: 14,
+                              ),
+                              Text("查看拒绝理由",
+                                  style: context.t11.color_red(context))
+                            ],
+                          ),
+                        ),
+                      if (examineStatus == true)
+                        Text("审核中", style: context.t11.color_red(context))
+                    ],
+                  ))
             ],
           ),
           SizedBox(
             ///限制宽度
-            width: 180,
+            width: 100,
             child: TextField(
               controller: textController,
               maxLines: 1,

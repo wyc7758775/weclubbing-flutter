@@ -4,7 +4,7 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.
 class SettleMerchantInfoAuditEntity
     with JsonConvert<SettleMerchantInfoAuditEntity> {
   int? checkInET;
-  dynamic reason;
+  String? reason;
   dynamic mineBg;
   String? tagCode;
   String? userPhone;
@@ -25,12 +25,12 @@ class SettleMerchantInfoAuditEntity
   String? addrReason;
   String? app;
   double? lng;
-  dynamic phoneSrc;
+  String? phoneSrc;
   int? tagCodeAudit;
   int? bgAudit;
   dynamic tagTemplate;
-  dynamic tagNameBigSrc;
-  List<MerchantInfoAuditTemplates>? templates;
+  String? tagNameBigSrc;
+  List<SettleMerchantInfoAuditTemplates>? templates;
   String? natureName;
   int? dataStatus;
   String? userNickname;
@@ -45,7 +45,7 @@ class SettleMerchantInfoAuditEntity
   int? status;
   dynamic template;
   String? bg;
-  dynamic openingTime;
+  String? openingTime;
   int? trialMerchant;
   String? albumBgReason;
   int? trialUltimate;
@@ -53,24 +53,24 @@ class SettleMerchantInfoAuditEntity
   int? lookEachOther;
   String? userCode;
   int? addrAudit;
-  List<MerchantInfoAuditProducts>? products;
+  List<SettleMerchantInfoAuditProducts>? products;
   bool? eventNews;
   int? cardNum;
   String? statusName;
   int? tagRankCountry;
   int? certified;
   int? headimgAudit;
-  dynamic merchantProvince;
+  String? merchantProvince;
   int? trialDemotionChannel;
-  List<MerchantInfoAuditServices>? services;
-  dynamic introSrc;
+  List<SettleMerchantInfoAuditServices>? services;
+  String? introSrc;
   String? userId;
   int? hotRankCountry;
   String? headimgSrc;
   String? nameReason;
-  dynamic merchantTypeAuditTime;
+  String? merchantTypeAuditTime;
   String? checkInType;
-  dynamic openingTimeSrc;
+  String? openingTimeSrc;
   int? modifiedTime;
   dynamic merchantArea;
   String? merchantCityIdSrc;
@@ -78,16 +78,16 @@ class SettleMerchantInfoAuditEntity
   String? headimg;
   int? introAudit;
   int? official;
-  dynamic channelType;
+  String? channelType;
   int? trial;
-  dynamic reasonUrl;
+  String? reasonUrl;
   String? inchargePhoneSrc;
   dynamic isLive;
   dynamic statusReason;
-  List<MerchantInfoAuditCheckProducts>? checkProducts;
+  List<SettleMerchantInfoAuditCheckProducts>? checkProducts;
   int? natureSrc;
   dynamic trialET;
-  dynamic bgReason;
+  String? bgReason;
   String? intro;
   String? tagCodeSrc;
   int? isFavorites;
@@ -95,17 +95,17 @@ class SettleMerchantInfoAuditEntity
   int? trialDemotionMerchant;
   double? lat;
   String? addrSrc;
-  MerchantInfoAuditMerchantCity? merchantCity;
+  SettleMerchantInfoAuditMerchantCity? merchantCity;
   int? ultimate;
   List<String>? docsSrc;
   int? trialChannel;
   int? shortNameAudit;
   String? shortNameReason;
   int? phoneAudit;
-  dynamic tagCodeBigSrc;
+  String? tagCodeBigSrc;
   int? ultimateET;
-  dynamic bgUrlsSrc;
-  dynamic recordingUrl;
+  String? bgUrlsSrc;
+  String? recordingUrl;
   String? name;
   dynamic vr;
   List<String>? albumBgSrc;
@@ -116,7 +116,7 @@ class SettleMerchantInfoAuditEntity
   String? tagCodeReason;
   int? channelET;
   int? checkInST;
-  dynamic tagNameBig;
+  String? tagNameBig;
   dynamic favoritesUserId;
   int? tagRankProvince;
   String? shortNameSrc;
@@ -127,7 +127,7 @@ class SettleMerchantInfoAuditEntity
   int? albumBgAudit;
   String? hiddenPhoneSrc;
   String? headimgReason;
-  dynamic promoterCT;
+  int? promoterCT;
   String? liveDesc;
   int? nature;
   String? inchargeSrc;
@@ -135,7 +135,7 @@ class SettleMerchantInfoAuditEntity
   String? tagName;
   String? userName;
   int? inchargePhoneAudit;
-  dynamic tagCodeBig;
+  String? tagCodeBig;
   String? userHeadimg;
   String? introReason;
   int? tagRankLocal;
@@ -148,7 +148,8 @@ class SettleMerchantInfoAuditEntity
   String? nameSrc;
 }
 
-class MerchantInfoAuditTemplates with JsonConvert<MerchantInfoAuditTemplates> {
+class SettleMerchantInfoAuditTemplates
+    with JsonConvert<SettleMerchantInfoAuditTemplates> {
   dynamic h5Url;
   dynamic wxmlPage;
   int? modifiedTime;
@@ -162,7 +163,8 @@ class MerchantInfoAuditTemplates with JsonConvert<MerchantInfoAuditTemplates> {
   int? status;
 }
 
-class MerchantInfoAuditProducts with JsonConvert<MerchantInfoAuditProducts> {
+class SettleMerchantInfoAuditProducts
+    with JsonConvert<SettleMerchantInfoAuditProducts> {
   String? checkTips;
   int? modifiedTime;
   String? code;
@@ -174,7 +176,8 @@ class MerchantInfoAuditProducts with JsonConvert<MerchantInfoAuditProducts> {
   String? type;
 }
 
-class MerchantInfoAuditServices with JsonConvert<MerchantInfoAuditServices> {
+class SettleMerchantInfoAuditServices
+    with JsonConvert<SettleMerchantInfoAuditServices> {
   int? timeST;
   int? timeCheck;
   double? timeUsed;
@@ -190,8 +193,8 @@ class MerchantInfoAuditServices with JsonConvert<MerchantInfoAuditServices> {
   dynamic timeUnit;
 }
 
-class MerchantInfoAuditCheckProducts
-    with JsonConvert<MerchantInfoAuditCheckProducts> {
+class SettleMerchantInfoAuditCheckProducts
+    with JsonConvert<SettleMerchantInfoAuditCheckProducts> {
   String? checkTips;
   int? modifiedTime;
   String? code;
@@ -203,8 +206,8 @@ class MerchantInfoAuditCheckProducts
   String? type;
 }
 
-class MerchantInfoAuditMerchantCity
-    with JsonConvert<MerchantInfoAuditMerchantCity> {
+class SettleMerchantInfoAuditMerchantCity
+    with JsonConvert<SettleMerchantInfoAuditMerchantCity> {
   String? code;
   String? agentUserName;
   double? lng;

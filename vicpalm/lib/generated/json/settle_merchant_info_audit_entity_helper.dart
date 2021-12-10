@@ -8,7 +8,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['checkInET'].toInt();
   }
   if (json['reason'] != null) {
-    data.reason = json['reason'];
+    data.reason = json['reason'].toString();
   }
   if (json['mineBg'] != null) {
     data.mineBg = json['mineBg'];
@@ -92,7 +92,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['lng'].toDouble();
   }
   if (json['phoneSrc'] != null) {
-    data.phoneSrc = json['phoneSrc'];
+    data.phoneSrc = json['phoneSrc'].toString();
   }
   if (json['tagCodeAudit'] != null) {
     data.tagCodeAudit = json['tagCodeAudit'] is String
@@ -108,11 +108,11 @@ settleMerchantInfoAuditEntityFromJson(
     data.tagTemplate = json['tagTemplate'];
   }
   if (json['tagNameBigSrc'] != null) {
-    data.tagNameBigSrc = json['tagNameBigSrc'];
+    data.tagNameBigSrc = json['tagNameBigSrc'].toString();
   }
   if (json['templates'] != null) {
     data.templates = (json['templates'] as List)
-        .map((v) => MerchantInfoAuditTemplates().fromJson(v))
+        .map((v) => SettleMerchantInfoAuditTemplates().fromJson(v))
         .toList();
   }
   if (json['natureName'] != null) {
@@ -169,7 +169,7 @@ settleMerchantInfoAuditEntityFromJson(
     data.bg = json['bg'].toString();
   }
   if (json['openingTime'] != null) {
-    data.openingTime = json['openingTime'];
+    data.openingTime = json['openingTime'].toString();
   }
   if (json['trialMerchant'] != null) {
     data.trialMerchant = json['trialMerchant'] is String
@@ -203,7 +203,7 @@ settleMerchantInfoAuditEntityFromJson(
   }
   if (json['products'] != null) {
     data.products = (json['products'] as List)
-        .map((v) => MerchantInfoAuditProducts().fromJson(v))
+        .map((v) => SettleMerchantInfoAuditProducts().fromJson(v))
         .toList();
   }
   if (json['eventNews'] != null) {
@@ -233,7 +233,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['headimgAudit'].toInt();
   }
   if (json['merchantProvince'] != null) {
-    data.merchantProvince = json['merchantProvince'];
+    data.merchantProvince = json['merchantProvince'].toString();
   }
   if (json['trialDemotionChannel'] != null) {
     data.trialDemotionChannel = json['trialDemotionChannel'] is String
@@ -242,11 +242,11 @@ settleMerchantInfoAuditEntityFromJson(
   }
   if (json['services'] != null) {
     data.services = (json['services'] as List)
-        .map((v) => MerchantInfoAuditServices().fromJson(v))
+        .map((v) => SettleMerchantInfoAuditServices().fromJson(v))
         .toList();
   }
   if (json['introSrc'] != null) {
-    data.introSrc = json['introSrc'];
+    data.introSrc = json['introSrc'].toString();
   }
   if (json['userId'] != null) {
     data.userId = json['userId'].toString();
@@ -263,13 +263,13 @@ settleMerchantInfoAuditEntityFromJson(
     data.nameReason = json['nameReason'].toString();
   }
   if (json['merchantTypeAuditTime'] != null) {
-    data.merchantTypeAuditTime = json['merchantTypeAuditTime'];
+    data.merchantTypeAuditTime = json['merchantTypeAuditTime'].toString();
   }
   if (json['checkInType'] != null) {
     data.checkInType = json['checkInType'].toString();
   }
   if (json['openingTimeSrc'] != null) {
-    data.openingTimeSrc = json['openingTimeSrc'];
+    data.openingTimeSrc = json['openingTimeSrc'].toString();
   }
   if (json['modifiedTime'] != null) {
     data.modifiedTime = json['modifiedTime'] is String
@@ -299,7 +299,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['official'].toInt();
   }
   if (json['channelType'] != null) {
-    data.channelType = json['channelType'];
+    data.channelType = json['channelType'].toString();
   }
   if (json['trial'] != null) {
     data.trial = json['trial'] is String
@@ -307,7 +307,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['trial'].toInt();
   }
   if (json['reasonUrl'] != null) {
-    data.reasonUrl = json['reasonUrl'];
+    data.reasonUrl = json['reasonUrl'].toString();
   }
   if (json['inchargePhoneSrc'] != null) {
     data.inchargePhoneSrc = json['inchargePhoneSrc'].toString();
@@ -320,7 +320,7 @@ settleMerchantInfoAuditEntityFromJson(
   }
   if (json['checkProducts'] != null) {
     data.checkProducts = (json['checkProducts'] as List)
-        .map((v) => MerchantInfoAuditCheckProducts().fromJson(v))
+        .map((v) => SettleMerchantInfoAuditCheckProducts().fromJson(v))
         .toList();
   }
   if (json['natureSrc'] != null) {
@@ -332,7 +332,7 @@ settleMerchantInfoAuditEntityFromJson(
     data.trialET = json['trialET'];
   }
   if (json['bgReason'] != null) {
-    data.bgReason = json['bgReason'];
+    data.bgReason = json['bgReason'].toString();
   }
   if (json['intro'] != null) {
     data.intro = json['intro'].toString();
@@ -363,7 +363,7 @@ settleMerchantInfoAuditEntityFromJson(
   }
   if (json['merchantCity'] != null) {
     data.merchantCity =
-        MerchantInfoAuditMerchantCity().fromJson(json['merchantCity']);
+        SettleMerchantInfoAuditMerchantCity().fromJson(json['merchantCity']);
   }
   if (json['ultimate'] != null) {
     data.ultimate = json['ultimate'] is String
@@ -395,7 +395,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['phoneAudit'].toInt();
   }
   if (json['tagCodeBigSrc'] != null) {
-    data.tagCodeBigSrc = json['tagCodeBigSrc'];
+    data.tagCodeBigSrc = json['tagCodeBigSrc'].toString();
   }
   if (json['ultimateET'] != null) {
     data.ultimateET = json['ultimateET'] is String
@@ -403,10 +403,10 @@ settleMerchantInfoAuditEntityFromJson(
         : json['ultimateET'].toInt();
   }
   if (json['bgUrlsSrc'] != null) {
-    data.bgUrlsSrc = json['bgUrlsSrc'];
+    data.bgUrlsSrc = json['bgUrlsSrc'].toString();
   }
   if (json['recordingUrl'] != null) {
-    data.recordingUrl = json['recordingUrl'];
+    data.recordingUrl = json['recordingUrl'].toString();
   }
   if (json['name'] != null) {
     data.name = json['name'].toString();
@@ -453,7 +453,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['checkInST'].toInt();
   }
   if (json['tagNameBig'] != null) {
-    data.tagNameBig = json['tagNameBig'];
+    data.tagNameBig = json['tagNameBig'].toString();
   }
   if (json['favoritesUserId'] != null) {
     data.favoritesUserId = json['favoritesUserId'];
@@ -492,7 +492,9 @@ settleMerchantInfoAuditEntityFromJson(
     data.headimgReason = json['headimgReason'].toString();
   }
   if (json['promoterCT'] != null) {
-    data.promoterCT = json['promoterCT'];
+    data.promoterCT = json['promoterCT'] is String
+        ? int.tryParse(json['promoterCT'])
+        : json['promoterCT'].toInt();
   }
   if (json['liveDesc'] != null) {
     data.liveDesc = json['liveDesc'].toString();
@@ -520,7 +522,7 @@ settleMerchantInfoAuditEntityFromJson(
         : json['inchargePhoneAudit'].toInt();
   }
   if (json['tagCodeBig'] != null) {
-    data.tagCodeBig = json['tagCodeBig'];
+    data.tagCodeBig = json['tagCodeBig'].toString();
   }
   if (json['userHeadimg'] != null) {
     data.userHeadimg = json['userHeadimg'].toString();
@@ -713,8 +715,8 @@ Map<String, dynamic> settleMerchantInfoAuditEntityToJson(
   return data;
 }
 
-merchantInfoAuditTemplatesFromJson(
-    MerchantInfoAuditTemplates data, Map<String, dynamic> json) {
+settleMerchantInfoAuditTemplatesFromJson(
+    SettleMerchantInfoAuditTemplates data, Map<String, dynamic> json) {
   if (json['h5Url'] != null) {
     data.h5Url = json['h5Url'];
   }
@@ -759,8 +761,8 @@ merchantInfoAuditTemplatesFromJson(
   return data;
 }
 
-Map<String, dynamic> merchantInfoAuditTemplatesToJson(
-    MerchantInfoAuditTemplates entity) {
+Map<String, dynamic> settleMerchantInfoAuditTemplatesToJson(
+    SettleMerchantInfoAuditTemplates entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['h5Url'] = entity.h5Url;
   data['wxmlPage'] = entity.wxmlPage;
@@ -776,8 +778,8 @@ Map<String, dynamic> merchantInfoAuditTemplatesToJson(
   return data;
 }
 
-merchantInfoAuditProductsFromJson(
-    MerchantInfoAuditProducts data, Map<String, dynamic> json) {
+settleMerchantInfoAuditProductsFromJson(
+    SettleMerchantInfoAuditProducts data, Map<String, dynamic> json) {
   if (json['checkTips'] != null) {
     data.checkTips = json['checkTips'].toString();
   }
@@ -814,8 +816,8 @@ merchantInfoAuditProductsFromJson(
   return data;
 }
 
-Map<String, dynamic> merchantInfoAuditProductsToJson(
-    MerchantInfoAuditProducts entity) {
+Map<String, dynamic> settleMerchantInfoAuditProductsToJson(
+    SettleMerchantInfoAuditProducts entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['checkTips'] = entity.checkTips;
   data['modifiedTime'] = entity.modifiedTime;
@@ -829,8 +831,8 @@ Map<String, dynamic> merchantInfoAuditProductsToJson(
   return data;
 }
 
-merchantInfoAuditServicesFromJson(
-    MerchantInfoAuditServices data, Map<String, dynamic> json) {
+settleMerchantInfoAuditServicesFromJson(
+    SettleMerchantInfoAuditServices data, Map<String, dynamic> json) {
   if (json['timeST'] != null) {
     data.timeST = json['timeST'] is String
         ? int.tryParse(json['timeST'])
@@ -885,8 +887,8 @@ merchantInfoAuditServicesFromJson(
   return data;
 }
 
-Map<String, dynamic> merchantInfoAuditServicesToJson(
-    MerchantInfoAuditServices entity) {
+Map<String, dynamic> settleMerchantInfoAuditServicesToJson(
+    SettleMerchantInfoAuditServices entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['timeST'] = entity.timeST;
   data['timeCheck'] = entity.timeCheck;
@@ -904,8 +906,8 @@ Map<String, dynamic> merchantInfoAuditServicesToJson(
   return data;
 }
 
-merchantInfoAuditCheckProductsFromJson(
-    MerchantInfoAuditCheckProducts data, Map<String, dynamic> json) {
+settleMerchantInfoAuditCheckProductsFromJson(
+    SettleMerchantInfoAuditCheckProducts data, Map<String, dynamic> json) {
   if (json['checkTips'] != null) {
     data.checkTips = json['checkTips'].toString();
   }
@@ -942,8 +944,8 @@ merchantInfoAuditCheckProductsFromJson(
   return data;
 }
 
-Map<String, dynamic> merchantInfoAuditCheckProductsToJson(
-    MerchantInfoAuditCheckProducts entity) {
+Map<String, dynamic> settleMerchantInfoAuditCheckProductsToJson(
+    SettleMerchantInfoAuditCheckProducts entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['checkTips'] = entity.checkTips;
   data['modifiedTime'] = entity.modifiedTime;
@@ -957,8 +959,8 @@ Map<String, dynamic> merchantInfoAuditCheckProductsToJson(
   return data;
 }
 
-merchantInfoAuditMerchantCityFromJson(
-    MerchantInfoAuditMerchantCity data, Map<String, dynamic> json) {
+settleMerchantInfoAuditMerchantCityFromJson(
+    SettleMerchantInfoAuditMerchantCity data, Map<String, dynamic> json) {
   if (json['code'] != null) {
     data.code = json['code'].toString();
   }
@@ -1010,8 +1012,8 @@ merchantInfoAuditMerchantCityFromJson(
   return data;
 }
 
-Map<String, dynamic> merchantInfoAuditMerchantCityToJson(
-    MerchantInfoAuditMerchantCity entity) {
+Map<String, dynamic> settleMerchantInfoAuditMerchantCityToJson(
+    SettleMerchantInfoAuditMerchantCity entity) {
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['code'] = entity.code;
   data['agentUserName'] = entity.agentUserName;
