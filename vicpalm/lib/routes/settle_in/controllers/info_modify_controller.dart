@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/quick_map_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/settle_merchant_info_audit_entity.dart';
 
@@ -30,6 +31,10 @@ class InfoModifyController extends GetxController with SettleInService {
 
   /// get
   SettleMerchantInfoAuditEntity get auditInfo => _auditInfo.value;
+
+  ///企业类型选择
+
+  final chooseType = "".obs;
 
   ///头像
   final headImg = "".obs;
@@ -72,7 +77,7 @@ class InfoModifyController extends GetxController with SettleInService {
   void onInit() {
     // TODO: implement onInit
     super.onInit();
-    getMerchantInfoAudit();
+    initData();
   }
 
   ///获取编辑信息
@@ -80,24 +85,32 @@ class InfoModifyController extends GetxController with SettleInService {
     final result = await getInfoAuditEvent();
     if (result.code != null) {
       _auditInfo(result);
-      initData();
     }
   }
 
   ///初始化数据
   void initData() {
-    if (auditInfo.code != null) {
-      albumBg(auditInfo.albumBg);
-      merchantName(auditInfo.name);
-      merchantShortName(auditInfo.shortName);
-      final tag = auditInfo.tagCode ?? "";
+    final merchantInfo = _userController.merchantInfo;
+    if (merchantInfo.code != null) {
+      albumBg(merchantInfo.albumBg);
+      merchantName(merchantInfo.name);
+      merchantShortName(merchantInfo.shortName);
+      final tag = merchantInfo.tagCode ?? "";
       final listTag = <String>[];
       listTag.add(tag);
       tagList(listTag);
-      tagName(auditInfo.tagName);
-      intro(auditInfo.intro);
-      phoneController.text = auditInfo.phone ?? "";
-      inChargeController.text = auditInfo.incharge ?? "";
+      tagName(merchantInfo.tagName);
+      intro(merchantInfo.intro);
+      phoneController.text = merchantInfo.phone ?? "";
+      inChargeController.text = merchantInfo.incharge ?? "";
+      inChargePhoneController.text = merchantInfo.inchargePhone ?? "";
+
+      _quickMapAddressController.address = merchantInfo.addr ?? "";
+      _quickMapAddressController.lng = merchantInfo.lng ?? 0;
+      _quickMapAddressController.lat = merchantInfo.lat ?? 0;
+      if (merchantInfo.merchantType == SettleTypeKeys.merchant) {
+        chooseType(merchantInfo.merchantType);
+      }
     }
   }
 
@@ -105,65 +118,65 @@ class InfoModifyController extends GetxController with SettleInService {
   String getFailDetail(String type) {
     String str = "";
     String reason = "";
-
+    final merchantInfo = _userController.merchantInfo;
     switch (type) {
       case "headImg":
-        reason = auditInfo.headimgReason ?? "";
+        reason = merchantInfo.headimgReason ?? "";
         str = "原因：" + reason;
         break;
       case "name":
         //只有名字不过
-        if (auditInfo.nameAudit == auditStatusFail &&
-            auditInfo.shortNameAudit != auditStatusFail) {
-          reason = auditInfo.nameReason ?? "";
+        if (merchantInfo.nameAudit == auditStatusFail &&
+            merchantInfo.shortNameAudit != auditStatusFail) {
+          reason = merchantInfo.nameReason ?? "";
           str = "名称：" + reason;
-        } else if (auditInfo.shortNameAudit == auditStatusFail &&
-            auditInfo.nameAudit != auditStatusFail) {
-          reason = auditInfo.shortNameReason ?? "";
+        } else if (merchantInfo.shortNameAudit == auditStatusFail &&
+            merchantInfo.nameAudit != auditStatusFail) {
+          reason = merchantInfo.shortNameReason ?? "";
           str = "短名称：" + reason;
-        } else if (auditInfo.shortNameAudit == auditStatusFail &&
-            auditInfo.nameAudit == auditStatusFail) {
-          final reason1 = auditInfo.nameReason ?? "";
-          final reason2 = auditInfo.shortNameReason ?? "";
+        } else if (merchantInfo.shortNameAudit == auditStatusFail &&
+            merchantInfo.nameAudit == auditStatusFail) {
+          final reason1 = merchantInfo.nameReason ?? "";
+          final reason2 = merchantInfo.shortNameReason ?? "";
           reason = "名称：" + reason1 + ",短名称：" + reason2;
           str = reason;
         }
 
         break;
       case "tagCode":
-        reason = auditInfo.tagCodeReason ?? "";
+        reason = merchantInfo.tagCodeReason ?? "";
         str = "原因：" + reason;
         break;
       case "phone":
-        reason = auditInfo.phoneReason ?? "";
+        reason = merchantInfo.phoneReason ?? "";
         str = "原因：" + reason;
         break;
       case "address":
-        reason = auditInfo.addrReason ?? "";
+        reason = merchantInfo.addrReason ?? "";
         str = "原因：" + reason;
         break;
       case "inCharge":
-        reason = auditInfo.inchargeReason ?? "";
+        reason = merchantInfo.inchargeReason ?? "";
         str = "原因：" + reason;
         break;
       case "inChargePhone":
-        reason = auditInfo.inchargePhoneReason ?? "";
+        reason = merchantInfo.inchargePhoneReason ?? "";
         str = "原因：" + reason;
         break;
       case "albumBg":
-        reason = auditInfo.albumBgReason ?? "";
+        reason = merchantInfo.albumBgReason ?? "";
         str = "原因：" + reason;
         break;
       case "docs":
-        reason = auditInfo.docsReason ?? "";
+        reason = merchantInfo.docsReason ?? "";
         str = "原因：" + reason;
         break;
       case "nature":
-        reason = auditInfo.natureReason ?? "";
+        reason = merchantInfo.natureReason ?? "";
         str = "原因：" + reason;
         break;
       case "intro":
-        reason = auditInfo.introReason ?? "";
+        reason = merchantInfo.introReason ?? "";
         str = "原因：" + reason;
         break;
       default:

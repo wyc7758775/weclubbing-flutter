@@ -61,6 +61,14 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Column(
                       children: [
+                        getMerchantType(),
+                        const SizedBox(
+                          height: 12,
+                        ),
+                        getHeadImg(),
+                        const SizedBox(
+                          height: 12,
+                        ),
                         getMerchant(merchantType),
                         const SizedBox(
                           height: 12,
@@ -95,7 +103,6 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
         ));
   }
 
-  ///
   ///普通企业
   Widget getMerchant(String type) {
     return Container(
@@ -211,5 +218,91 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
         ],
       ),
     );
+  }
+
+  ///选择企业类型
+  Widget getMerchantType() {
+    return Obx(() {
+      String typeName =
+          _controller.chooseType.value == "merchant" ? "企业入驻" : '个人入驻';
+      return Container(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+              padding:
+                  const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
+              decoration: BoxDecoration(
+                  color: context.color_ffffff,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(12),
+                  )),
+              child: Column(
+                children: [
+                  ImageRightLeftRow(
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    leftText: "企业类型",
+                    leftStyle: context.t16.normal,
+                    rightText: typeName,
+                    rightStyle: context.t12.light,
+                    arrowRight: true,
+                    warnText: "名片不得啊",
+                    arrowPress: () {
+                      Get.toNamed<dynamic>(
+                        GoodsManagePageKeys.businessIndustry,
+                      )!
+                          .then((dynamic value) {});
+                    },
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
+  ///选择企业类型
+  Widget getHeadImg() {
+    return Obx(() {
+      String typeName =
+          _controller.chooseType.value == "merchant" ? "企业入驻" : '个人入驻';
+      return Container(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+              padding:
+                  const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
+              decoration: BoxDecoration(
+                  color: context.color_ffffff,
+                  borderRadius: const BorderRadius.all(
+                    Radius.circular(12),
+                  )),
+              child: Column(
+                children: [
+                  ImageRightLeftRow(
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    leftText: "企业头像",
+                    leftStyle: context.t16.normal,
+                    rightText: typeName,
+                    rightStyle: context.t12.light,
+                    arrowRight: true,
+                    examineStatus: true,
+                    arrowPress: () {
+                      Get.toNamed<dynamic>(
+                        GoodsManagePageKeys.businessIndustry,
+                      )!
+                          .then((dynamic value) {});
+                    },
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    });
   }
 }

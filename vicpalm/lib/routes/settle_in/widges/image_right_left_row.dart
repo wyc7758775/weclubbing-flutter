@@ -29,6 +29,8 @@ class ImageRightLeftRow extends StatelessWidget {
     this.leftStyle,
     this.arrowRight = false,
     this.arrowPress,
+    this.examineStatus = false,
+    this.warnText = "",
   }) : super(key: key);
 
   ///图片路径
@@ -66,6 +68,12 @@ class ImageRightLeftRow extends StatelessWidget {
 
   ///
   final Function? arrowPress;
+
+  ///审核中
+  final bool? examineStatus;
+
+  ///警告信息
+  final String? warnText;
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
@@ -100,12 +108,44 @@ class ImageRightLeftRow extends StatelessWidget {
                     ],
                   ),
                 SizedBox(
-                  width: 100,
-                  child: Text(
-                    lText,
-                    style: lStyle,
-                  ),
-                )
+                    width: 180,
+                    child: Row(
+                      children: [
+                        Text(
+                          lText,
+                          style: lStyle,
+                        ),
+                        const SizedBox(width: 16),
+                        if (warnText != "")
+                          DSTouchable(
+                            onPress: () {
+                              DSDialog.show(
+                                  titleText: "拒绝理由",
+                                  cancelText: null,
+                                  messageText: warnText,
+                                  onConfirm: () {
+                                    /// 直接调起支付
+                                  });
+                            },
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  height: height,
+                                ),
+                                DSImage.asset(
+                                  "assets/images/settlein/icon_circle_question.png",
+                                  width: 14,
+                                  height: 14,
+                                ),
+                                Text("点击查看拒绝理由",
+                                    style: context.t11.color_red(context))
+                              ],
+                            ),
+                          ),
+                        if (examineStatus == true)
+                          Text("审核中", style: context.t11.color_red(context))
+                      ],
+                    )),
               ],
             ),
             const Expanded(child: SizedBox()),
