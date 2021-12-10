@@ -56,7 +56,7 @@ class _BusinessDailyPosterPageState extends State<BusinessDailyPosterPage> {
   Widget _itemBuilder(DailyPosterListEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        _dailyPosterController.navDetail();
+        _dailyPosterController.navDetail(item);
       },
       child: Stack(
         children: [

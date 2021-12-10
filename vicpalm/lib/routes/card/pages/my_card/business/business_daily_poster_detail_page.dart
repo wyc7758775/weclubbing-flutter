@@ -1,8 +1,15 @@
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/deily_poster_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_daliy_poster_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/deily_poster_bindings.dart';
@@ -23,11 +30,35 @@ class BusinessDailyPosterDetail extends StatefulWidget {
 }
 
 class _BusinessDailyPosterDetailState extends State<BusinessDailyPosterDetail> {
+  ///
+  final _dailyPosterController = Get.find<BusinessDaliyPosterController>();
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(
-      titleLabel: '2021-10-21',
-      body: Container(),
+      titleLabel: _dailyPosterController.currentPoster.date,
+      action: [
+        DSIcon(
+          onPress: () {},
+          icon: Icons.ios_share,
+          size: context.wbSize.iconSize24,
+        )
+      ],
+      body: DSLoader(
+        request: _dailyPosterController.getPosterUrl,
+        builder: (BuildContext context) {
+          return SingleChildScrollView(
+            child: DSTouchable(
+              onLongPress: () {
+                print('我要分享');
+              },
+              child: DSImage.network(
+                _dailyPosterController.posterUrl,
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }
