@@ -49,7 +49,6 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
   ///
   Widget _getContent(BuildContext context) {
     return Obx(() => SizedBox(
-          width: 375,
           child: Column(
             children: [
               Expanded(
