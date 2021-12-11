@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controll
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -33,26 +34,34 @@ class BusinessCardCover extends StatelessWidget {
     final _safe = MediaQuery.of(context).padding.top;
     final _windowsWidth = MediaQuery.of(context).size.width;
 
-    return Container(
-      width: _windowsWidth,
-      height: 201,
-      margin: EdgeInsets.only(top: _safe + 42),
-      child: Center(
-        child: Container(
-          width: 351,
-          height: 201 + 16,
-          margin: const EdgeInsets.only(top: 16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            image: DecorationImage(
-              image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
-              fit: BoxFit.cover,
+    return Column(
+      children: [
+        Container(
+          width: _windowsWidth,
+          height: 201,
+          margin: EdgeInsets.only(top: _safe + 42),
+          child: Center(
+            child: Container(
+              width: 351,
+              height: 201 + 16,
+              margin: const EdgeInsets.only(top: 16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(context.wbSize.radius12),
+                  // bottom: Radius.circular(context.wbSize.radius12),
+                ),
+                image: DecorationImage(
+                  image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
+                  fit: BoxFit.cover,
+                ),
+                color: Colors.blue,
+              ),
+              child: _buildCard(),
             ),
-            color: Colors.blue,
           ),
-          child: _buildCard(),
         ),
-      ),
+        _buildMerchantList(context),
+      ],
     );
   }
 
@@ -87,8 +96,11 @@ class BusinessCardCover extends StatelessWidget {
               color: _businessCardColor
                   .getNavMerchantIndexBgColor(cardDetail?.styleId ?? 'blue'),
             ),
-            child: const Center(
-              child: Text('进入企业', style: TextStyle(color: Colors.white)),
+            child: Center(
+              child: Text(
+                'go_to_merchant_index'.tr,
+                style: Get.context!.t12.fw400.color_white(Get.context!),
+              ),
             ),
           ),
         )
@@ -147,7 +159,7 @@ class BusinessCardCover extends StatelessWidget {
           height: 16,
         ),
         _buildProfile(),
-        _buildInfo()
+        _buildInfo(),
       ],
     );
   }
@@ -180,23 +192,44 @@ class BusinessCardCover extends StatelessWidget {
     return Obx(() {
       Color mainColor = _businessCardColor
           .getMainColor(_cardDetailController.cardDetails.styleId ?? 'blue');
+
+      final TextStyle fontStyles =
+          Get.context!.t15.fw500.copyWith(color: mainColor);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(cardDetail?.name ?? '数据异常',
-              style: TextStyle(
-                  fontSize: 20, fontWeight: FontWeight.w500, color: mainColor)),
+          Text(
+            cardDetail?.name ?? 'dataError'.tr,
+            style: Get.context!.t18.fw500.copyWith(color: mainColor),
+          ),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
+          ),
           Obx(
             () => Text(
-              '电话：${_businessCardController.cardPhone}',
-              style: TextStyle(
-                  fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+              '${'phone'.tr}：${_businessCardController.cardPhone}',
+              style: fontStyles,
             ),
           ),
-          Text(
-            '微信：${_businessCardController.cardWx}',
-            style: TextStyle(
-                fontSize: 15, color: mainColor, fontWeight: FontWeight.w500),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
+          ),
+          SizedBox(
+            width: 230,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${'wx'.tr}：${_businessCardController.cardWx}',
+                  style: fontStyles,
+                ),
+                DSIcon(
+                  onPress: () {},
+                  icon: DSIcons.arrowUp,
+                  color: mainColor,
+                ),
+              ],
+            ),
           ),
         ],
       );
@@ -210,6 +243,8 @@ class BusinessCardCover extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // DSDivider(),
+
           const SizedBox(
             height: 12,
           ),
@@ -219,7 +254,7 @@ class BusinessCardCover extends StatelessWidget {
                 width: 12,
               ),
               Text(
-                cardDetail?.position ?? '数据异常',
+                cardDetail?.position ?? 'dataError'.tr,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -228,18 +263,17 @@ class BusinessCardCover extends StatelessWidget {
               ),
             ],
           ),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
+          ),
           Row(
             children: [
               SizedBox(
                 width: Get.context!.wbSize.s12,
               ),
               Text(
-                '公司：${cardDetail?.company ?? '数据异常'}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: mainColor,
-                ),
+                '${'company'.tr}：${cardDetail?.company ?? '数据异常'}',
+                style: Get.context!.t12.fw400.copyWith(color: mainColor),
               ),
               SizedBox(
                 width: Get.context!.wbSize.s8,
@@ -249,6 +283,9 @@ class BusinessCardCover extends StatelessWidget {
                     width: Get.context!.wbSize.iconSize48),
               )
             ],
+          ),
+          SizedBox(
+            height: Get.context!.wbSize.s4,
           ),
           _buildAddress(),
         ],
@@ -277,47 +314,100 @@ class BusinessCardCover extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                  child: Text.rich(TextSpan(children: [
-                TextSpan(
-                  text: '地址：$addr',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: mainColor,
-                  ),
-                ),
-                const WidgetSpan(
-                    child: SizedBox(
-                  width: 8,
-                )),
-                WidgetSpan(
-                  child: DSTouchable(
-                      onPress: () => _businessCardController.navRoutes<
-                          CardInfoResponseData>(BusinessCardRouteKeys.navigate),
-                      child: Container(
-                        width: 36,
-                        height: 18,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: buttonBgColor,
-                            border: Border.all(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${'地址'.tr}：$addr',
+                        style:
+                            Get.context!.t12.fw400.copyWith(color: mainColor),
+                      ),
+                      const WidgetSpan(
+                          child: SizedBox(
+                        width: 8,
+                      )),
+                      WidgetSpan(
+                        child: DSTouchable(
+                          onPress: () => _businessCardController
+                              .navRoutes<CardInfoResponseData>(
+                                  BusinessCardRouteKeys.navigate),
+                          child: Container(
+                            width: 36,
+                            height: 18,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              color: buttonBgColor,
+                              border: Border.all(
                                 color: buttonFontColor,
                                 width: 1,
-                                style: BorderStyle.solid)),
-                        child: Center(
-                          child: Text(
-                            '导航',
-                            style:
-                                TextStyle(fontSize: 10, color: buttonFontColor),
+                                style: BorderStyle.solid,
+                              ),
+                            ),
+                            child: Center(
+                              child: Text(
+                                'navigation'.tr,
+                                style: TextStyle(
+                                    fontSize: 10, color: buttonFontColor),
+                              ),
+                            ),
                           ),
                         ),
-                      )),
-                )
-              ]))),
+                      )
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
         )
       ],
+    );
+  }
+
+  Widget _buildMerchantList(BuildContext context) {
+    final _windowsWidth = MediaQuery.of(context).size.width;
+
+    return Container(
+      width: _windowsWidth,
+      margin: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
+      child: Container(
+        width: 351,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(context.wbSize.radius12),
+          ),
+          color: _businessCardColor
+              .getRelativeMerchantColor(cardDetail?.styleId ?? 'blue'),
+        ),
+        child: Column(
+          children: [
+            _buildDash(),
+            _buildInfo(),
+            SizedBox(
+              height: Get.context!.wbSize.s16,
+            ),
+            _buildDash(),
+            _buildInfo(),
+            SizedBox(
+              height: Get.context!.wbSize.s16,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDash() {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
+      decoration: DashDecoration(
+        step: 5,
+        span: 10,
+        gradient: const SweepGradient(colors: [
+          Colors.white,
+          Colors.white,
+        ]),
+      ),
     );
   }
 }

@@ -153,14 +153,14 @@ class BusinessCardController extends GetxController with BusinessCardService {
 
   /// 获取旗下精英和企业同事
   String teamText() {
-    String teamText = BusinessFunctions.colleagues;
+    String teamText = BusinessFunctions.colleagues.tr;
     int? merchantTypeStatus = _userController.userInfo.merchantTypeStatus;
 
     if (merchantTypeStatus != null &&
         (merchantTypeStatus == 1 || merchantTypeStatus == 3) &&
         _userController.userInfo.merchantCode ==
             _cardDetailController.cardDetails.merchantCode) {
-      teamText = BusinessFunctions.elite;
+      teamText = BusinessFunctions.elite.tr;
     }
     return teamText;
   }
@@ -227,57 +227,57 @@ class BusinessCardController extends GetxController with BusinessCardService {
   List<Map<String, dynamic>> getFunctions() {
     List<Map<String, dynamic>> tempWidgets = [
       <String, dynamic>{
-        'text': BusinessFunctions.jumpMiniProgram,
+        'text': BusinessFunctions.jumpMiniProgram.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.clerkEdit,
+        'text': BusinessFunctions.clerkEdit.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow':
             (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
                 _cardDetailController.isMind,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.poster,
+        'text': BusinessFunctions.poster.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
         'router': BusinessCardRouteKeys.dailyPoster,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.share,
+        'text': BusinessFunctions.share.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.market,
+        'text': BusinessFunctions.market.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.takeClerk,
+        'text': BusinessFunctions.takeClerk.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': _cardDetailController.isMind,
         'router': BusinessCardRouteKeys.takeClerk,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.linkPhone,
+        'text': BusinessFunctions.linkPhone.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.exchange,
+        'text': BusinessFunctions.exchange.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': !_cardDetailController.isMind,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.teamIm,
+        'text': BusinessFunctions.teamIm.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.teamIm,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.myTeam,
+        'text': BusinessFunctions.myTeam.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.myTeam,

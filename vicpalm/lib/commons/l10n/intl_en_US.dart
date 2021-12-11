@@ -3,6 +3,7 @@
 // import 'package:com_weclubbing_vicpalm/design_widgets/l10n/intl_en_US.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/app/l10n/intl_en_US.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/l10n/intl_en_US.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/l10n/intl_en_US.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/l10n/intl_en_US.dart';
 
@@ -30,5 +31,6 @@ final Map<String, String> enUSLocaleMap = {
   // ...designWidgetsEnUSLocaleMap,
   ...appEnUSLocaleMap,
   ...homeEnUSLocaleMap,
-  ...signEnUSLocaleMap
+  ...signEnUSLocaleMap,
+  ...cardEnUSLocaleMap,
 };
