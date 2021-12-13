@@ -126,8 +126,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   onPress: () {
                     //提交
                     if (change == true) {
+                      _controller.packParams();
                     } else {
-                      DSToast.show(text: '您没有任何修改');
+                      DSToast.show(text: '您未还未修改任何信息');
                     }
                   },
                   child: SizedBox(
@@ -321,7 +322,13 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                     examineStatus:
                         _userController.merchantInfo.natureAudit == 2,
                     arrowPress: () {
-                      showMerchantType();
+                      Get.toNamed<dynamic>(SettlePageKeys.chooseMerchantType,
+                          arguments: {
+                            "nature": _controller.nature.value,
+                            "reason": _controller.reason.value
+                          });
+
+                      //showMerchantType();
                     },
                   )
                 ],
