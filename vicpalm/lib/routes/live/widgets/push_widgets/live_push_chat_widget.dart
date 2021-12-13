@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_chat_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_envelope_entity.dart';
@@ -116,17 +117,95 @@ class LivePushChatWidget extends GetView<LiveChatController> {
 
   Widget _messageItemBuilder(BuildContext context, int index) {
     final _item = controller.messages[index];
+    bool _isFromMe = _item.isFromMe;
     if (_item.body == null) {
       return const SizedBox.shrink();
     }
+    print(_item);
+    Widget? _widget;
     switch (_item.body!.type) {
       case EMMessageBodyType.TXT:
-        return _messageTextItemBuilder(context, _item, index);
+        _widget = _messageTextItemBuilder(context, _item, index);
+        break;
       case EMMessageBodyType.CUSTOM:
-        return _messageCustomItemBuilder(context, _item, index);
+        _widget = _messageCustomItemBuilder(context, _item, index);
+        break;
       default:
-        return const SizedBox.shrink();
+        _widget = const SizedBox.shrink();
     }
+    if (_widget == null) {
+      return const SizedBox.shrink();
+    }
+    final _avatar = Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
+      clipBehavior: Clip.hardEdge,
+      child: DSImage.asset(
+        'assets/images/im/session_chatIcon.png',
+        width: 40,
+        height: 40,
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8, bottom: 24),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!_isFromMe) _avatar,
+          Expanded(
+            child: Container(
+              margin: EdgeInsets.only(
+                left: !_isFromMe ? 8 : 44,
+                right: _isFromMe ? 8 : 44,
+              ),
+              child: Column(
+                crossAxisAlignment: _isFromMe
+                    ? CrossAxisAlignment.end
+                    : CrossAxisAlignment.start,
+                children: [
+                  if (_item.from != null && _item.from!.isNotEmpty)
+                    Padding(
+                      padding:
+                          const EdgeInsets.only(left: 8, right: 8, bottom: 4),
+                      child: Text(
+                        _item.from!,
+                        style: const TextStyle(
+                          color: Colors.black,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  DSBubbleTheme.merge(
+                    data: DSBubbleThemeData(
+                      borderWidth: 0,
+                      arrowHeight: 8,
+                      arrowWidth: 8,
+                      arrowRadius: 2,
+                      arrowOffset: 8,
+                      radius: 8,
+                      padding: const EdgeInsets.all(4),
+                      backgroundColor:
+                          _isFromMe ? CustomTheme.secondary : CustomTheme.white,
+                    ),
+                    child: DSBubble(
+                      arrow: _isFromMe
+                          ? DSBubbleArrow.rightTop
+                          : DSBubbleArrow.leftTop,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: _widget,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_isFromMe) _avatar,
+        ],
+      ),
+    );
   }
 
   /// 文字消息

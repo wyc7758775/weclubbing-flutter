@@ -69,17 +69,20 @@ class BusinessCardSign extends StatelessWidget {
 
   Widget _buildContext() {
     return DSLoader(
-        request: () async {
-          await _cardDetailController.getSignLast();
-          return const DSLoaderEvent.done();
-        },
-        builder: (BuildContext context) => Obx(() => Row(
-              children: [
-                Text(
-                  _cardDetailController.signContextLast,
-                  style: Get.context!.t13.fw500.color_27292b(Get.context!),
-                ),
-              ],
-            )));
+      request: () async {
+        await _cardDetailController.getSignLast();
+        return const DSLoaderEvent.done();
+      },
+      builder: (BuildContext context) => Obx(
+        () => Row(
+          children: [
+            Text(
+              _cardDetailController.signContextLast,
+              style: Get.context!.t13.fw500.color_27292b(Get.context!),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
