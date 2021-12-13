@@ -127,8 +127,8 @@ class LivePlayStack extends StatelessWidget {
                 : controller.chatroomInfo.description) ??
             "",
         refresh: () {
-          DSToast.show(text: "${controller.showDatabase}");
-          // DSToast.show(text: "shuaxin");
+          //刷新
+          DSToast.show(text: "shuaxin ${controller.showDatabase}");
         },
         collect: () {
           controller.merchantInfo.merchant?.isFavorites == 0
@@ -348,12 +348,13 @@ class LivePlayStack extends StatelessWidget {
                           CardPageKeys.applyCard,
                           arguments: {
                             "item": ApplyRequest(
-                                merchantCode:
-                                    controller.merchantInfo.merchant?.code ??
-                                        "",
-                                company:
-                                    controller.merchantInfo.merchant?.name ??
-                                        ""),
+                              merchantCode:
+                                  controller.merchantInfo.merchant?.code ?? "",
+                              company:
+                                  controller.merchantInfo.merchant?.name ?? "",
+                              bNeedAudit: true,
+                              parentUserId: controller.chatroomInfo.owner,
+                            ),
                           },
                         );
                       },

@@ -6,13 +6,13 @@ import 'package:weclubbing_design/widgets/image/image.dart';
 ///  观看直播没有网络
 class LiveNotNetWork extends StatelessWidget {
   ///  构造
-  LiveNotNetWork({Key? key, this.cancel, this.refresh}) : super(key: key);
+  const LiveNotNetWork({Key? key, this.cancel, this.refresh}) : super(key: key);
 
   /// 取消
-  VoidCallback? cancel;
+  final VoidCallback? cancel;
 
   /// 刷新
-  VoidCallback? refresh;
+  final VoidCallback? refresh;
 
   @override
   Widget build(BuildContext context) {

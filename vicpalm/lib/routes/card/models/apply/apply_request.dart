@@ -28,6 +28,7 @@ class ApplyRequest {
   /// 是否是管理
   bool? isManage;
 
+  ///  是否需要审核
   bool? bNeedAudit;
 
   String? parentUserId;
