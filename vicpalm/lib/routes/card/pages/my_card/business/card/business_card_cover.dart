@@ -4,6 +4,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controll
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/animated_spread_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
 import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
@@ -40,23 +42,28 @@ class BusinessCardCover extends StatelessWidget {
           width: _windowsWidth,
           height: 201,
           margin: EdgeInsets.only(top: _safe + 42),
-          child: Center(
-            child: Container(
-              width: 351,
-              height: 201 + 16,
-              margin: const EdgeInsets.only(top: 16),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(context.wbSize.radius12),
-                  // bottom: Radius.circular(context.wbSize.radius12),
+          child: Obx(
+            () => Center(
+              child: Container(
+                width: 351,
+                height: 201 + 16,
+                margin: const EdgeInsets.only(top: 16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(context.wbSize.radius12),
+                    bottom: Radius.circular(
+                        !_businessCardController.isShowMerchantList
+                            ? context.wbSize.radius12
+                            : 0),
+                  ),
+                  image: DecorationImage(
+                    image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
+                    fit: BoxFit.cover,
+                  ),
+                  color: Colors.blue,
                 ),
-                image: DecorationImage(
-                  image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
-                  fit: BoxFit.cover,
-                ),
-                color: Colors.blue,
+                child: _buildCard(),
               ),
-              child: _buildCard(),
             ),
           ),
         ),
@@ -159,7 +166,7 @@ class BusinessCardCover extends StatelessWidget {
           height: 16,
         ),
         _buildProfile(),
-        _buildInfo(),
+        _buildInfo(null),
       ],
     );
   }
@@ -188,6 +195,7 @@ class BusinessCardCover extends StatelessWidget {
         ));
   }
 
+  /// todo: 展开关联企业列表的按钮可点击区域太小了
   Widget _buildLinkInfo() {
     return Obx(() {
       Color mainColor = _businessCardColor
@@ -205,11 +213,9 @@ class BusinessCardCover extends StatelessWidget {
           SizedBox(
             height: Get.context!.wbSize.s4,
           ),
-          Obx(
-            () => Text(
-              '${'phone'.tr}：${_businessCardController.cardPhone}',
-              style: fontStyles,
-            ),
+          Text(
+            '${'phone'.tr}：${_businessCardController.cardPhone}',
+            style: fontStyles,
           ),
           SizedBox(
             height: Get.context!.wbSize.s4,
@@ -223,11 +229,19 @@ class BusinessCardCover extends StatelessWidget {
                   '${'wx'.tr}：${_businessCardController.cardWx}',
                   style: fontStyles,
                 ),
-                DSIcon(
-                  onPress: () {},
-                  icon: DSIcons.arrowUp,
-                  color: mainColor,
-                ),
+                if (_cardDetailController.merchantListBindClerk.isEmpty)
+                  Container()
+                else
+                  DSIcon(
+                    onPress: () {
+                      _businessCardController.isShowMerchantList =
+                          !_businessCardController.isShowMerchantList;
+                    },
+                    icon: _businessCardController.isShowMerchantList
+                        ? DSIcons.arrowDown
+                        : DSIcons.arrowUp,
+                    color: mainColor,
+                  )
               ],
             ),
           ),
@@ -236,15 +250,17 @@ class BusinessCardCover extends StatelessWidget {
     });
   }
 
-  Widget _buildInfo() {
+  Widget _buildInfo(BusinessMerchantsBindClerkList? item) {
+    final String position =
+        item?.position ?? cardDetail?.position ?? 'dataError'.tr;
+    final String company = item?.company ??
+        '${'company'.tr}：${cardDetail?.company ?? 'dataError'.tr}';
     return Obx(() {
       Color mainColor = _businessCardColor
           .getMainColor(_cardDetailController.cardDetails.styleId ?? 'blue');
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // DSDivider(),
-
           const SizedBox(
             height: 12,
           ),
@@ -254,7 +270,7 @@ class BusinessCardCover extends StatelessWidget {
                 width: 12,
               ),
               Text(
-                cardDetail?.position ?? 'dataError'.tr,
+                position,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -272,32 +288,33 @@ class BusinessCardCover extends StatelessWidget {
                 width: Get.context!.wbSize.s12,
               ),
               Text(
-                '${'company'.tr}：${cardDetail?.company ?? '数据异常'}',
+                company,
                 style: Get.context!.t12.fw400.copyWith(color: mainColor),
               ),
               SizedBox(
                 width: Get.context!.wbSize.s8,
               ),
-              Obx(
-                () => DSImage.asset(_businessCardController.logo,
-                    width: Get.context!.wbSize.iconSize48),
-              )
+              DSImage.asset(
+                _businessCardController.getLogo(item?.merchantType),
+                width: Get.context!.wbSize.iconSize48,
+              ),
             ],
           ),
           SizedBox(
             height: Get.context!.wbSize.s4,
           ),
-          _buildAddress(),
+          _buildAddress(item),
         ],
       );
     });
   }
 
-  Widget _buildAddress() {
+  Widget _buildAddress(BusinessMerchantsBindClerkList? item) {
     if (cardDetail?.merchantType == '365') {
       return const SizedBox.shrink();
     }
-    final String addr = cardDetail?.merchantAddr ?? cardDetail?.addr ?? '';
+    final String addr =
+        item?.addr ?? cardDetail?.merchantAddr ?? cardDetail?.addr ?? '';
     Color buttonBgColor =
         _businessCardColor.getButtonBgColor(cardDetail?.styleId ?? 'blue');
     Color buttonFontColor =
@@ -318,7 +335,7 @@ class BusinessCardCover extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: '${'地址'.tr}：$addr',
+                        text: '${'address'.tr}：$addr',
                         style:
                             Get.context!.t12.fw400.copyWith(color: mainColor),
                       ),
@@ -328,9 +345,23 @@ class BusinessCardCover extends StatelessWidget {
                       )),
                       WidgetSpan(
                         child: DSTouchable(
-                          onPress: () => _businessCardController
-                              .navRoutes<CardInfoResponseData>(
-                                  BusinessCardRouteKeys.navigate),
+                          onPress: () => {
+                            if (item != null)
+                              {
+                                _businessCardController.navMap({
+                                  'name': item.merchantName ?? '',
+                                  'lat': item.lat ?? '0',
+                                  'lng': item.lng ?? '0',
+                                  'address': item.addr ?? '',
+                                })
+                              }
+                            else
+                              {
+                                _businessCardController
+                                    .navRoutes<CardInfoResponseData>(
+                                        BusinessCardRouteKeys.navigate)
+                              }
+                          },
                           child: Container(
                             width: 36,
                             height: 18,
@@ -365,34 +396,50 @@ class BusinessCardCover extends StatelessWidget {
   }
 
   Widget _buildMerchantList(BuildContext context) {
-    final _windowsWidth = MediaQuery.of(context).size.width;
+    return Obx(() {
+      final _windowsWidth = MediaQuery.of(context).size.width;
 
-    return Container(
-      width: _windowsWidth,
-      margin: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
-      child: Container(
-        width: 351,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.vertical(
-            bottom: Radius.circular(context.wbSize.radius12),
+      List<Widget> listItem = [];
+      for (var element in _cardDetailController.merchantListBindClerk) {
+        listItem.add(_bindListItem(element));
+      }
+
+      return AnimatedSpreadWidget(
+        child: Container(
+          width: _windowsWidth,
+          margin: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
+          child: Container(
+            width: 351,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.vertical(
+                bottom: Radius.circular(context.wbSize.radius12),
+              ),
+              color: _businessCardColor
+                  .getRelativeMerchantColor(cardDetail?.styleId ?? 'blue'),
+            ),
+            child: Column(
+              children: listItem,
+            ),
           ),
-          color: _businessCardColor
-              .getRelativeMerchantColor(cardDetail?.styleId ?? 'blue'),
         ),
-        child: Column(
-          children: [
-            _buildDash(),
-            _buildInfo(),
-            SizedBox(
-              height: Get.context!.wbSize.s16,
-            ),
-            _buildDash(),
-            _buildInfo(),
-            SizedBox(
-              height: Get.context!.wbSize.s16,
-            ),
-          ],
-        ),
+      );
+    });
+  }
+
+  Widget _bindListItem(BusinessMerchantsBindClerkList item) {
+    if (item.id == cardDetail?.id) {
+      return const SizedBox();
+    }
+    return DSTouchable(
+      onPress: () => _businessCardController.switchMerchant(item.id ?? ''),
+      child: Column(
+        children: [
+          _buildDash(),
+          _buildInfo(item),
+          SizedBox(
+            height: Get.context!.wbSize.s16,
+          ),
+        ],
       ),
     );
   }

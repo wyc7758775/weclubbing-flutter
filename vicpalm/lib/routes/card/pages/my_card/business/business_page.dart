@@ -382,17 +382,19 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildTabList(BuildContext context) {
-    return DSTabBarView(
-        controller: _tabController,
-        children: _cardDetailController.menuSort == '0'
-            ? [
-                const BusinessCardProduct(),
-                const BusinessCardNews(),
-              ]
-            : [
-                const BusinessCardNews(),
-                const BusinessCardProduct(),
-              ]);
+    return Obx(() {
+      return DSTabBarView(
+          controller: _tabController,
+          children: _cardDetailController.menuSort == '0'
+              ? [
+                  const BusinessCardProduct(),
+                  const BusinessCardNews(),
+                ]
+              : [
+                  const BusinessCardNews(),
+                  const BusinessCardProduct(),
+                ]);
+    });
   }
 
   @override
