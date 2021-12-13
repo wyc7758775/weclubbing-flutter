@@ -126,6 +126,15 @@ class QuickMapAddressController extends GetxController
     _address(val);
   }
 
+  /// 提供外部监听
+  late Rx<String> addressObs = _address;
+
+  ///提供外部监听
+  late Rx<double> lngObs = _lng;
+
+  ///提供外部监听
+  late Rx<double> latObs = _lat;
+
   ///  初始化
   @override
   void onInit() {

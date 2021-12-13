@@ -105,4 +105,7 @@ class MyCardApi {
 
   /// 获取当前需要分享的企业小程序的appId
   static String getWechatAppId = '/remote/biz/merchant/wechat/get/wechat';
+
+  /// 获取管理企业的名片列表
+  static String getMerchantListBindClerk = '/cloud/clerk/group/getClerkList';
 }

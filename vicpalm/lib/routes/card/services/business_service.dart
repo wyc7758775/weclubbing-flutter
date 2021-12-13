@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_li
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
@@ -521,6 +522,30 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getDailyPosterDetail',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取关联企业列表数据
+  Future<List<BusinessMerchantsBindClerkList>?> getMerchantBindClerkList({
+    required String merchantCode,
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<BusinessMerchantsBindClerkEntity>(
+              path: MyCardApi.getMerchantListBindClerk,
+              query: <String, String>{
+            'merchantCode': merchantCode,
+            'userId': userId,
+          });
+      if (_result.data != null && _result.data!.xList != null) {
+        return _result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getMerchantBindClerkList',
         error: error,
       );
     }
