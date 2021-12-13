@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart'
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/merchant_edit_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/settle_merchant_info_audit_entity.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -95,5 +96,24 @@ mixin SettleInService {
       );
     }
     return SettleMerchantInfoAuditEntity();
+  }
+
+  ///获取企业编辑状态
+  Future<bool> merchantEditData(Map<String, dynamic> request) async {
+    try {
+      final result = await ApiClient().postResult<dynamic>(
+          query: request,
+          path: SettleInApi.merchantEditData,
+          showLoading: true);
+      if (result.resultCode == "200") {
+        return true;
+      }
+    } catch (e) {
+      Logger().debug(
+        'merchantEditData',
+        error: e,
+      );
+    }
+    return false;
   }
 }

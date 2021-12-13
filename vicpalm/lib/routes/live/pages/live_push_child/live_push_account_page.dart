@@ -13,6 +13,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'live_push_account_details_page.dart';
 
@@ -140,8 +141,8 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
                 children: [
                   Text(
                     item.title ?? '',
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: TextStyle(
+                      color: Get.context!.color_black,
                       fontSize: 16,
                     ),
                   ),
@@ -150,8 +151,8 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
                   ),
                   Text(
                     '¥${_livePushController.fen2Yuan(item.amount as int)}',
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: TextStyle(
+                      color: Get.context!.color_black,
                       fontSize: 20,
                     ),
                   ),
@@ -164,8 +165,8 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
                 children: [
                   Text(
                     creationTime.dateTime.format(format: 'yyyy-MM-dd HH:mm:ss'),
-                    style: const TextStyle(
-                      color: Colors.black,
+                    style: TextStyle(
+                      color: Get.context!.color_grey2,
                       fontSize: 10,
                     ),
                   ),

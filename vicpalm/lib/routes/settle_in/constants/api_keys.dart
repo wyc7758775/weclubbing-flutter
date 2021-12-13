@@ -66,4 +66,7 @@ class SettleInApi {
 
   /// 企业信息编辑事件
   static const String infoAudit = '/remote/merchant/info/audit';
+
+  ///编辑企业信息
+  static const String merchantEditData = '/remote/biz/user/merchant/edit/data';
 }
