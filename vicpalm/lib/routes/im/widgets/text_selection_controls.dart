@@ -1,9 +1,10 @@
 import 'dart:math' as math;
+
+import 'package:extended_text_library/extended_text_library.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:extended_text_library/extended_text_library.dart';
 
 const double _kHandleSize = 22.0;
 
@@ -38,7 +39,7 @@ class IMTextSelectionControls extends TextSelectionControls {
           text: value.text,
           selection: TextSelection.collapsed(offset: value.selection.end),
         ),
-        SelectionChangedCause.toolBar);
+        SelectionChangedCause.toolbar);
     delegate.bringIntoView(delegate.textEditingValue.selection.extent);
     delegate.hideToolbar();
   }
@@ -67,7 +68,7 @@ class IMTextSelectionControls extends TextSelectionControls {
       endpoints: endpoints,
       delegate: delegate,
       clipboardStatus: clipboardStatus,
-      handleCut: canCut(delegate) ? () => handleCut(delegate) : null,
+      handleCut: canCut(delegate) ? () => handleCut(delegate, null) : null,
       handleCopy: canCopy(delegate)
           ? () => handleCopy(delegate, clipboardStatus)
           : null,
@@ -81,7 +82,7 @@ class IMTextSelectionControls extends TextSelectionControls {
         delegate.userUpdateTextEditingValue(
             delegate.textEditingValue
                 .copyWith(selection: const TextSelection.collapsed(offset: 0)),
-            SelectionChangedCause.toolBar);
+            SelectionChangedCause.toolbar);
       },
     );
   }

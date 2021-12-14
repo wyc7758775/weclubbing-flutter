@@ -1,0 +1,54 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="weclubbing.vicpalm.aliyun_push">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <application>
+        <service
+            android:name="weclubbing.vicpalm.aliyun_push.AliyunPushIntentService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.alibaba.push2.action.NOTIFICATION_OPENED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.alibaba.push2.action.NOTIFICATION_REMOVED" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.alibaba.sdk.android.push.RECEIVE" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name="weclubbing.vicpalm.aliyun_push.AliyunPushPopupPushActivity"
+            android:exported="true" />
+
+        <!-- 阿里云推送 -->
+        <!-- <meta-data android:name="com.alibaba.app.appkey" android:value="" /> -->
+        <!-- <meta-data android:name="com.alibaba.app.appsecret" android:value="" /> -->
+        <!-- 华为推送 -->
+        <!-- <meta-data android:name="com.huawei.hms.client.appid" android:value="appid=华为appid" /> -->
+        <!-- 小米推送 -->
+        <!-- <meta-data android:name="com.xiaomi.push.client.app_id" android:value=""/> -->
+        <!-- <meta-data android:name="com.xiaomi.push.client.app_key" android:value="" /> -->
+        <!-- oppo推送 -->
+        <!-- <meta-data android:name="com.oppo.push.client.app_key" android:value="" /> -->
+        <!-- <meta-data android:name="com.oppo.push.client.app_secret" android:value="" /> -->
+        <!-- meizu推送 -->
+        <!-- <meta-data android:name="com.meizu.push.client.app_id" android:value="" /> -->
+        <!-- <meta-data android:name="com.meizu.push.client.app_key" android:value="" /> -->
+        <!-- vivo推送 -->
+        <!-- <meta-data android:name="com.vivo.push.app_id" android:value="" /> -->
+        <!-- <meta-data android:name="com.vivo.push.api_key" android:value="" /> -->
+    </application>
+</manifest>

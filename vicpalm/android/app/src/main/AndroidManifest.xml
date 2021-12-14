@@ -1,6 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.weclubbing.vicpalm">
+    xmlns:tools="http://schemas.android.com/tools" package="com.weclubbing.vicpalm">
 
     <!-- IM SDK required start -->
     <!-- 允许程序振动 -->
@@ -41,47 +40,31 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
     <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <uses-feature android:name="android.hardware.camera" />
     <uses-feature android:name="android.hardware.camera.autofocus" />
     <!-- android sdk 30 以上调不起微信指定微信包名 -->
     <queries>
         <package android:name="com.tencent.mm" />
-        <package android:name="com.autonavi.minimap"/>
-        <package android:name="com.baidu.BaiduMap"/>
-        <package android:name="com.tencent.map"/>
+        <package android:name="com.autonavi.minimap" />
+        <package android:name="com.baidu.BaiduMap" />
+        <package android:name="com.tencent.map" />
     </queries>
 
-
-    <application
-        android:icon="@mipmap/ic_launcher"
-        android:label="掌创人生"
-        android:requestLegacyExternalStorage="true"
-        android:usesCleartextTraffic="true"
-        tools:replace="android:label">
-        <activity
-            android:name=".MainActivity"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:launchMode="singleTop"
-            android:theme="@style/LaunchTheme"
-            android:windowSoftInputMode="adjustResize">
+    <application android:icon="@mipmap/ic_launcher" android:label="掌创人生" android:requestLegacyExternalStorage="true" android:usesCleartextTraffic="true" tools:replace="android:label">
+        <activity android:name=".MainActivity" android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode" android:hardwareAccelerated="true" android:launchMode="singleTop" android:theme="@style/LaunchTheme" android:windowSoftInputMode="adjustResize">
             <!-- Specifies an Android theme to apply to this Activity as soon as
                  the Android process has started. This theme is visible to the user
                  while the Flutter UI initializes. After that, this theme continues
                  to determine the Window background behind the Flutter UI. -->
-            <meta-data
-                android:name="io.flutter.embedding.android.NormalTheme"
-                android:resource="@style/NormalTheme" />
+            <meta-data android:name="io.flutter.embedding.android.NormalTheme" android:resource="@style/NormalTheme" />
             <!-- Displays an Android View that continues showing the launch screen
                  Drawable until Flutter paints its first frame, then this splash
                  screen fades out. A splash screen is useful to avoid any visual
                  gap between the end of Android's launch screen and the painting of
                  Flutter's first frame. -->
-            <meta-data
-                android:name="io.flutter.embedding.android.SplashScreenDrawable"
-                android:resource="@drawable/launch_background" />
+            <meta-data android:name="io.flutter.embedding.android.SplashScreenDrawable" android:resource="@drawable/launch_background" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -89,20 +72,13 @@
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
-        <meta-data
-            android:name="flutterEmbedding"
-            android:value="2" />
+        <meta-data android:name="flutterEmbedding" android:value="2" />
 
         <!-- 设置环信应用的AppKey -->
-        <!-- <meta-data android:name="EASEMOB_APPKEY"  android:value="Your AppKey" /> -->
+        <!-- <meta-data android:name="EASEMOB_APPKEY" android:value="Your AppKey" /> -->
         <!-- 声明SDK所需的service SDK核心功能-->
-        <service
-            android:name="com.hyphenate.chat.EMChatService"
-            android:exported="true" />
-        <service
-            android:name="com.hyphenate.chat.EMJobService"
-            android:exported="true"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="com.hyphenate.chat.EMChatService" android:exported="true" />
+        <service android:name="com.hyphenate.chat.EMJobService" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- 声明SDK所需的receiver -->
         <receiver android:name="com.hyphenate.chat.EMMonitorReceiver">
             <intent-filter>
@@ -120,28 +96,37 @@
         <service android:name="com.amap.api.location.APSService"></service>
 
         <!-- 高德地图Key -->
-        <meta-data
-            android:name="com.amap.api.v2.apikey"
-            android:value="37c10bfd148ce1b85557f3fa838c74e8" />
+        <meta-data android:name="com.amap.api.v2.apikey" android:value="37c10bfd148ce1b85557f3fa838c74e8" />
 
         <!-- e签宝 -->
         <!-- 添加H5Activity的声明 -->
-        <activity
-            android:name="com.esign.esignsdk.h5.H5Activity"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"
-            tools:ignore="AppLinkUrlError">
+        <activity android:name="com.esign.esignsdk.h5.H5Activity" android:exported="false" android:launchMode="singleTask" android:theme="@style/Theme.AppCompat.Light.NoActionBar" tools:ignore="AppLinkUrlError">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:host="facesdk"
-                    android:scheme="esign" />
+                <data android:host="facesdk" android:scheme="esign" />
             </intent-filter>
         </activity>
+
+        <!-- 阿里云推送 -->
+        <meta-data android:name="com.alibaba.app.appkey" android:value="24953114" />
+        <meta-data android:name="com.alibaba.app.appsecret" android:value="19691a448faf24db97d75201b9da439d" />
+        <!-- 华为推送 -->
+        <meta-data android:name="com.huawei.hms.client.appid" android:value="appid=100512799" />
+        <!-- 小米推送 -->
+        <meta-data android:name="com.xiaomi.push.client.app_id" android:value="2882303761517900584"/>
+        <meta-data android:name="com.xiaomi.push.client.app_key" android:value="5141790061584" />
+        <!-- oppo推送 -->
+        <meta-data android:name="com.oppo.push.client.app_key" android:value="ec8a84b69f124ae9a13676f363a4655f" />
+        <meta-data android:name="com.oppo.push.client.app_secret" android:value="b96d5ef72ee642b2b0bc0e69dfc8d4e2" />
+        <!-- meizu推送 -->
+        <!-- <meta-data android:name="com.meizu.push.client.app_id" android:value="" /> -->
+        <!-- <meta-data android:name="com.meizu.push.client.app_key" android:value="" /> -->
+        <!-- vivo推送 -->
+        <meta-data android:name="com.vivo.push.app_id" android:value="15817" />
+        <meta-data android:name="com.vivo.push.api_key" android:value="dbcd4c02-c7f6-46b4-ad2c-759020280406" />
     </application>
 </manifest>

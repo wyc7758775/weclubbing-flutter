@@ -33,7 +33,6 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
   }
 
   /// Get the total height of pinned header in NestedScrollView header.
-
   final NestedScrollViewPinnedHeaderSliverHeightBuilder?
       pinnedHeaderSliverHeightBuilder;
 
@@ -42,7 +41,6 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
   /// [_innerController.nestedPositions] will have more one,
   /// will scroll all of scroll positions together.
   /// set [onlyOneScrollInBody] true to avoid it.
-
   final bool onlyOneScrollInBody;
 
   /// The axis along which the scroll view scrolls.
@@ -62,13 +60,13 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
   @override
   Iterable<_ExtendedNestedScrollPosition> get _innerPositions {
     if (_innerController.nestedPositions.length > 1 && onlyOneScrollInBody) {
-      final Iterable<_ExtendedNestedScrollPosition> active = _innerController
+      final Iterable<_ExtendedNestedScrollPosition> actived = _innerController
           .nestedPositions
-          .where((_ExtendedNestedScrollPosition element) => element.isActive);
-      if (active.isEmpty) {
+          .where((_ExtendedNestedScrollPosition element) => element.isActived);
+      if (actived.isEmpty) {
         for (final _ExtendedNestedScrollPosition scrollPosition
             in _innerController.nestedPositions) {
-          // TODO(zhoumaotuo): throw exception even mounted is true
+          // TODO(zmtzawqlp): throw exception even mounted is true
           // In order for an element to have a valid renderObject, it must be '
           //  'active, which means it is part of the tree.\n'
           //  'Instead, this element is in the $_lifecycleState state.\n'
@@ -93,7 +91,7 @@ class _ExtendedNestedScrollCoordinator extends _NestedScrollCoordinator {
         return _innerController.nestedPositions;
       }
 
-      return active;
+      return actived;
     } else {
       return _innerController.nestedPositions;
     }
@@ -191,7 +189,6 @@ class _ExtendedNestedScrollController extends _NestedScrollController {
           initialScrollOffset: initialScrollOffset,
           debugLabel: debugLabel,
         );
-
   @override
   _ExtendedNestedScrollCoordinator get coordinator =>
       super.coordinator as _ExtendedNestedScrollCoordinator;
@@ -253,7 +250,6 @@ class _ExtendedNestedScrollPosition extends _NestedScrollPosition {
           coordinator: coordinator,
           initialPixels: initialPixels,
         );
-
   @override
   _ExtendedNestedScrollCoordinator get coordinator =>
       super.coordinator as _ExtendedNestedScrollCoordinator;
@@ -275,22 +271,21 @@ class _ExtendedNestedScrollPosition extends _NestedScrollPosition {
     return super.applyContentDimensions(minScrollExtent, maxScrollExtent);
   }
 
-  bool _isActive = false;
-
+  bool _isActived = false;
   @override
   Drag drag(DragStartDetails details, VoidCallback dragCancelCallback) {
     //print('drag--$debugLabel');
-    _isActive = true;
+    _isActived = true;
     return coordinator.drag(details, () {
       dragCancelCallback();
-      _isActive = false;
+      _isActived = false;
       //print('dragCancel--$debugLabel');
     });
   }
 
-  /// Whether is active now
-  bool get isActive {
-    return _isActive;
+  /// Whether is actived now
+  bool get isActived {
+    return _isActived;
   }
 }
 
@@ -320,12 +315,8 @@ class _ExtendedRenderSliverFillRemainingWithScrollable
 // I/flutter (14963): -5.684341886080802e-14
 // I/flutter (14963): -5.684341886080802e-14
 // I/flutter (14963): -5.684341886080802e-14
-///
 extension DoubleEx on double {
-  ///
   bool get notZero => abs() > precisionErrorTolerance;
-
-  ///
   bool get isZero => abs() < precisionErrorTolerance;
 }
 
@@ -337,7 +328,6 @@ class _ExtendedNestedInnerBallisticScrollActivity
       Simulation simulation,
       TickerProvider vsync)
       : super(coordinator, position, simulation, vsync);
-
   @override
   bool applyMoveTo(double value) {
     // https://github.com/flutter/flutter/pull/87801
