@@ -100,10 +100,15 @@ class BenchmarkController extends GetxController
     _dataList(await getBenchmark());
 
     ///
-    final a = Get.find<UserController>();
-
-    if (a.isMerchant) {
-      print("aaaaaaaaaaaaaaaa");
+    final userController = Get.find<UserController>();
+    final status = userController.merchantInfo.status;
+    if (merchantType.contains(userController.merchantInfo.merchantType) &&
+        (status == 1 || status == 2 || status == 3 || status == 4)) {
+      if (userController.userInfo.myMerchant?.upgradeAble ?? false) {
+        btText("去入驻/升级");
+      } else {
+        btText("企业续费");
+      }
     }
   }
 
