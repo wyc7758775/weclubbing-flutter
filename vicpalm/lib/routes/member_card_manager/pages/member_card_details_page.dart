@@ -27,7 +27,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
   /// 用户详情
   UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
-  MemberCardListList model = Get.arguments as MemberCardListList;
+  MemberCardListItem model = Get.arguments as MemberCardListItem;
   var list = ['w', '我的券', '立即充值', '商家首页', ""];
 
   @override

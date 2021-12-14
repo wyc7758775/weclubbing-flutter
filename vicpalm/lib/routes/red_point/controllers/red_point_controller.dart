@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/red_point/models/get_red_points_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/red_point/services/red_point_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
+import 'package:flutter/foundation.dart';
 
 /// 控制器
 class RedPointController extends GetxController with RedPointService {
@@ -198,7 +199,8 @@ class RedPointController extends GetxController with RedPointService {
 
   /// 开启定时器
   void _startRefreshRedPointsTask() {
-    if (_refreshRedPointsTimer == null || !_refreshRedPointsTimer!.isActive) {
+    if (kReleaseMode &&
+        (_refreshRedPointsTimer == null || !_refreshRedPointsTimer!.isActive)) {
       _refreshRedPointsTimer = Timer.periodic(_refreshRedPointsDuration, (_) {
         _getRedPoints();
       });
