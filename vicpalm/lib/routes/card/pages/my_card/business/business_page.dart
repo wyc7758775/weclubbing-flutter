@@ -300,7 +300,7 @@ class _BusinessPageState extends State<BusinessPage>
               ),
               const BusinessCardStatistics(),
               BusinessCardSign(),
-              // const BusinessCardMap(),
+              const BusinessCardMap(),
               BusinessCardCopartner(),
               BusinessCardLive(),
             ],
