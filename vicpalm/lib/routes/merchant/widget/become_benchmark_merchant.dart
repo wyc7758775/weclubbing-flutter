@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -61,26 +63,39 @@ class BecomeBenchmarkMerchant extends StatelessWidget {
               // 企业续费按钮在图片的高度
               top: (205 / 610) * height,
               right: 36.0,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
-                decoration: BoxDecoration(
-                  color: DSColors.main_color_blue,
-                  borderRadius: BorderRadius.circular(24.0),
+              child: DSTouchable(
+                onPress: () {
+                  DSToast.show(text: "去入驻");
+                },
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
+                  decoration: BoxDecoration(
+                    color: DSColors.main_color_blue,
+                    borderRadius: BorderRadius.circular(24.0),
+                  ),
+                  child: Obx(() => Text(controller.btText.value,
+                      style: context.t14.color_white(context))),
                 ),
-                child: Text("企业续费", style: context.t14.color_white(context)),
               ),
             ),
             Positioned(
               // 企业续费按钮在图片的高度
               top: (475 / 610) * height,
               right: 36.0,
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
-                decoration: BoxDecoration(
-                  color: DSColors.main_color_blue,
-                  borderRadius: BorderRadius.circular(12.0),
+              child: DSTouchable(
+                onPress: () {
+                  // 抄的测试服跳转
+                  Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
+                      parameters: {"code": '2035727062074107798'});
+                },
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
+                  decoration: BoxDecoration(
+                    color: DSColors.main_color_blue,
+                    borderRadius: BorderRadius.circular(12.0),
+                  ),
+                  child: Text("去购买", style: context.t14.color_white(context)),
                 ),
-                child: Text("去购买", style: context.t14.color_white(context)),
               ),
             ),
           ],
