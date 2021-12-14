@@ -21,6 +21,11 @@ class BecomeBenchmarkMerchant extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //通过屏幕宽度计算图片高度
+    double width = MediaQuery.of(context).size.width;
+    // 610 250图片比例
+    double height = width * 610 / 250;
+
     return PageWidget(
       showAppBar: false,
       body: SingleChildScrollView(
@@ -45,11 +50,11 @@ class BecomeBenchmarkMerchant extends StatelessWidget {
             ),
             // 第一步 870  第二步 2097    图高度 2757
             Positioned(
-              top: (1030 / 2757) * MediaQuery.of(context).size.height,
+              // 企业续费按钮在图片的高度
+              top: (205 / 610) * height,
               right: 36.0,
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3.0),
+                padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
                 decoration: BoxDecoration(
                   color: DSColors.main_color_blue,
                   borderRadius: BorderRadius.circular(24.0),
@@ -58,12 +63,11 @@ class BecomeBenchmarkMerchant extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: MediaQuery.of(context).size.height * (2420 / 2757),
+              // 企业续费按钮在图片的高度
+              top: (475 / 610) * height,
               right: 36.0,
               child: Container(
-                alignment: Alignment.center,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6.0, vertical: 3.0),
+                padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
                 decoration: BoxDecoration(
                   color: DSColors.main_color_blue,
                   borderRadius: BorderRadius.circular(12.0),
