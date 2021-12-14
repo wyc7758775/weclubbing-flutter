@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
@@ -26,7 +27,8 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 import '../other_card_details_controller.dart';
 
 /// 控制器
-class BusinessCardController extends GetxController with BusinessCardService {
+class BusinessCardController extends GetxController
+    with BusinessCardService, CardService {
   /// 初始化
   BusinessCardController();
 
@@ -59,17 +61,6 @@ class BusinessCardController extends GetxController with BusinessCardService {
   ///
   set cardWx(String value) {
     _cardWx(value);
-  }
-
-  ///
-  final _logo = ''.obs;
-
-  ///
-  String get logo => _logo.value;
-
-  ///
-  set logo(String value) {
-    _logo(value);
   }
 
   /// 是否正在播放音频
@@ -106,6 +97,17 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _countByParent(value);
   }
 
+  /// 是否可以切换
+  final _isShowMerchantList = false.obs;
+
+  ///
+  bool get isShowMerchantList => _isShowMerchantList.value;
+
+  ///
+  set isShowMerchantList(bool value) {
+    _isShowMerchantList(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -124,7 +126,6 @@ class BusinessCardController extends GetxController with BusinessCardService {
     _cardPhone(tempPhone);
     _cardWx(tempWx);
     _cardDetailController.signContextLast = signContextDefault();
-    _getLogo();
     getCountByParentUserIdAndCode();
   }
 
@@ -144,23 +145,24 @@ class BusinessCardController extends GetxController with BusinessCardService {
   }
 
   /// 获取企业logo
-  void _getLogo() {
-    String tempLogo = BusinessCardMerchantLogo
-            .merchantLogos[_cardDetailController.cardDetails.merchantType] ??
-        '';
-    _logo(tempLogo);
+  String getLogo(String? merchantType) {
+    String tempMerchantType =
+        merchantType ?? _cardDetailController.cardDetails.merchantType ?? '';
+    String tempLogo =
+        BusinessCardMerchantLogo.merchantLogos[tempMerchantType] ?? '';
+    return tempLogo;
   }
 
   /// 获取旗下精英和企业同事
   String teamText() {
-    String teamText = BusinessFunctions.colleagues;
+    String teamText = BusinessFunctions.colleagues.tr;
     int? merchantTypeStatus = _userController.userInfo.merchantTypeStatus;
 
     if (merchantTypeStatus != null &&
         (merchantTypeStatus == 1 || merchantTypeStatus == 3) &&
         _userController.userInfo.merchantCode ==
             _cardDetailController.cardDetails.merchantCode) {
-      teamText = BusinessFunctions.elite;
+      teamText = BusinessFunctions.elite.tr;
     }
     return teamText;
   }
@@ -227,57 +229,57 @@ class BusinessCardController extends GetxController with BusinessCardService {
   List<Map<String, dynamic>> getFunctions() {
     List<Map<String, dynamic>> tempWidgets = [
       <String, dynamic>{
-        'text': BusinessFunctions.jumpMiniProgram,
+        'text': BusinessFunctions.jumpMiniProgram.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.clerkEdit,
+        'text': BusinessFunctions.clerkEdit.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow':
             (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
                 _cardDetailController.isMind,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.poster,
+        'text': BusinessFunctions.poster.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
         'router': BusinessCardRouteKeys.dailyPoster,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.share,
+        'text': BusinessFunctions.share.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.market,
+        'text': BusinessFunctions.market.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.takeClerk,
+        'text': BusinessFunctions.takeClerk.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': _cardDetailController.isMind,
         'router': BusinessCardRouteKeys.takeClerk,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.linkPhone,
+        'text': BusinessFunctions.linkPhone.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': true,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.exchange,
+        'text': BusinessFunctions.exchange.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': !_cardDetailController.isMind,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.teamIm,
+        'text': BusinessFunctions.teamIm.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.teamIm,
       },
       <String, dynamic>{
-        'text': BusinessFunctions.myTeam,
+        'text': BusinessFunctions.myTeam.tr,
         'icon': 'assets/images/user/user_tab_page/icon_position.png',
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.myTeam,
@@ -437,13 +439,13 @@ class BusinessCardController extends GetxController with BusinessCardService {
 
   /// 导航
   /// todo: 名片详情返回商家的经纬度就好了
-  void navMap() {
+  void navMap([Map<String, String>? navData]) {
     CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
     Get.toNamed<dynamic>(CompanyPageKeys.merchantNavigation, parameters: {
-      "name": cardDetail.merchantName ?? '名片',
-      "lat": '0',
-      "lng": '0',
-      "address": cardDetail.addr ?? ''
+      "name": navData?['name'] ?? cardDetail.merchantName ?? '名片',
+      "lat": navData?['lat'] ?? '0',
+      "lng": navData?['lng'] ?? '0',
+      "address": navData?['address'] ?? cardDetail.addr ?? ''
     });
   }
 
@@ -504,5 +506,32 @@ class BusinessCardController extends GetxController with BusinessCardService {
   /// 跳转名片详情
   void navSignIn() {
     Get.toNamed<dynamic>(CardPageKeys.signContext);
+  }
+
+  /// 切换企业详情
+  /// 切换之后要初始化整个页面的数据
+  void switchMerchant(String clerkId) async {
+    if (clerkId == '') {
+      return;
+    }
+    try {
+      final _result = await getCardInfo(
+        id: clerkId,
+        loading: true,
+      );
+      if (_result != null) {
+        _cardDetailController.cardDetails = _result;
+      }
+    } catch (error) {
+      Logger().debug(
+        'switchMerchant',
+        error: error,
+      );
+    } finally {
+      iniData();
+      _cardDetailController.initDate();
+      _cardDetailController.initService();
+      _cardDetailController.getMenuNames();
+    }
   }
 }

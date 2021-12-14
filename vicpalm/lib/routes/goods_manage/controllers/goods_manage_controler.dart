@@ -18,6 +18,9 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 构造函数初始化
   GoodsManageController();
 
+  /// 商品管理列表初始化tabIndex：0，1
+  int initTabIndex = 0;
+
   /// 登录控制器
   final _signController = Get.find<SignController>();
 

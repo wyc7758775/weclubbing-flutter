@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -83,6 +82,11 @@ class _MerchantDetailsState extends State<MerchantDetails>
     });
   }
 
+  Future<DSLoaderEvent> request() async {
+    await getData();
+    return const DSLoaderEvent.done();
+  }
+
   Future<void> getData() async {
     /// 获取企业详情
     final merchant = await controller.getCompanyInfo(merchantCode);
@@ -94,11 +98,12 @@ class _MerchantDetailsState extends State<MerchantDetails>
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
-      body: DSRefresher.builder(
+      body: DSLoader.withRefresher(
         scrollController: helper.scrollController,
+        request: request,
         onRefresh: getData,
-        builder: (BuildContext context, ScrollPhysics physics, Widget? header,
-            Widget? footer) {
+        withRefresherBuilder: (BuildContext context, ScrollPhysics physics,
+            Widget? header, Widget? footer) {
           if (merchantInfo.value.merchant == null) {
             return Container();
           }

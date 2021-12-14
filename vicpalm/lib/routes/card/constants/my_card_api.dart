@@ -96,4 +96,16 @@ class MyCardApi {
 
   /// 更新最新的名片签名
   static String saveSign = '/cloud/clerk/message/template/edit/status';
+
+  /// 每日海报列表
+  static String getDailyPosterList = '/remote/poster/daily/listTemplate';
+
+  /// 每日海报详情
+  static String dailyPosterDetail = '/remote/poster/daily/get';
+
+  /// 获取当前需要分享的企业小程序的appId
+  static String getWechatAppId = '/remote/biz/merchant/wechat/get/wechat';
+
+  /// 获取管理企业的名片列表
+  static String getMerchantListBindClerk = '/cloud/clerk/group/getClerkList';
 }

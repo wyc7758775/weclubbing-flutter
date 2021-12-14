@@ -73,7 +73,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
         Expanded(
           child: DSList<LivePushPreparesList>.list(
             refreshable: true,
-            listController: _livePushController.livePushPreparesController,
+            listController: _livePushController.livePushPreparesCtr,
             itemBuilder: _itemBuilder,
             requestNetworkData: _livePushController.getRequestRecordingPrecast,
           ),
@@ -115,7 +115,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
                     border: false,
                     children: [
                       DSCell(
-                        titleWidget: _titleContent(item),
+                        titleWidget: _titleContent(item, index),
                         onPress: () => _handlePress(item, index),
                       ),
                     ],
@@ -123,15 +123,6 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
                 ),
               ),
             ),
-            // Container(
-            //   decoration:
-            //       BoxDecoration(borderRadius: BorderRadius.circular(100)),
-            //   child: DSCell(
-            //     leftIconWidget: _imageLeft(item),
-            //     titleWidget: _titleContent(item),
-            //     onPress: () => _handlePress(item, index),
-            //   ),
-            // ),
           ],
         ),
       ),
@@ -157,7 +148,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
     );
   }
 
-  Widget _titleContent(LivePushPreparesList item) {
+  Widget _titleContent(LivePushPreparesList item, int index) {
     /// 预播详情时间
     late Duration livePushPrepareTime =
         DateTime.now().millisecondsSinceEpoch.milliseconds;
@@ -239,8 +230,8 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
                     onConfirm: () {
                       print('删除');
                       if (item.id != null) {
-                        _livePushController
-                            .getLoadDeletePrepare(item.id.toString());
+                        _livePushController.getLoadDeletePrepare(
+                            item.id.toString(), index);
                       }
                     },
                   );

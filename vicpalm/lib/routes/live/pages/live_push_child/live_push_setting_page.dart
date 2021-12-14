@@ -33,6 +33,8 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
   @override
   void initState() {
     super.initState();
+    _liveStartPushController.privatePasswordCtrl.text =
+        _liveStartPushController.privatePassword;
   }
 
   @override
@@ -294,6 +296,12 @@ class _LivePushSettingManagePageState extends State<LivePushSettingManagePage> {
                                 ),
                                 child: DSTouchable(
                                   onPress: () {
+                                    if (_liveStartPushController
+                                            .privatePassword ==
+                                        '') {
+                                      DSToast.show(text: '请输入六位数字密码');
+                                      return;
+                                    }
                                     _liveStartPushController.openPrivate = true;
                                     FocusScope.of(context).unfocus();
                                   },

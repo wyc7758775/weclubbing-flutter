@@ -1,43 +1,48 @@
 import 'dart:math';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
-// export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 
 /// 图片数组预览
-class SimplePhotoProps {
+class SimpleImagesProps {
   ///
-  const SimplePhotoProps({required this.images, this.index});
+  const SimpleImagesProps({
+    this.images = const <String>[],
+    this.index = 0,
+  });
 
   /// 图片数组
   final List<String> images;
 
   /// 当前点击图片数组的索引值
-  final int? index;
+  final int index;
 }
-
-// @GetXRouteGetPage(name: BasePageKeys.simpleImagesPreview, transition: 'fade')
 
 /// 图片数组预览
-class SimplePhoto extends StatefulWidget {
+@GetXRouteGetPage(name: BasePageKeys.simpleImages)
+class SimpleImages extends StatefulWidget {
   /// 初始化
-  const SimplePhoto({Key? key, required this.props}) : super(key: key);
+  const SimpleImages({Key? key, this.props}) : super(key: key);
 
   ///
-  final SimplePhotoProps props;
+  final SimpleImagesProps? props;
+
   @override
-  _SimplePhotoState createState() => _SimplePhotoState();
+  _SimpleImagesState createState() => _SimpleImagesState();
 }
 
-class _SimplePhotoState extends State<SimplePhoto> {
-  // final _props = Get.arguments as SimplePhotoViewDemoProps;
-  SimplePhotoProps get _props => widget.props;
+class _SimpleImagesState extends State<SimpleImages> {
+  SimpleImagesProps? get _props =>
+      widget.props ?? (Get.arguments as SimpleImagesProps?);
+
+  bool get _isFromGetX =>
+      widget.props == null && Get.arguments is SimpleImagesProps;
 
   Color slideBackgroundHandle(
     Offset offset,
@@ -51,7 +56,7 @@ class _SimplePhotoState extends State<SimplePhoto> {
 
   @override
   Widget build(BuildContext context) {
-    if (_props.images.isEmpty) {
+    if (_props == null || _props!.images.isEmpty) {
       return const SizedBox.shrink();
     }
     return ExtendedImageSlidePage(
@@ -60,13 +65,13 @@ class _SimplePhotoState extends State<SimplePhoto> {
       slidePageBackgroundHandler: slideBackgroundHandle,
       child: ExtendedImageGesturePageView.builder(
         controller: ExtendedPageController(
-          initialPage: _props.index ?? 0,
+          initialPage: _props!.index,
           pageSpacing: 50,
         ),
-        itemCount: _props.images.length,
+        itemCount: _props!.images.length,
         itemBuilder: (BuildContext context, int index) {
           return ExtendedImage.network(
-            _props.images[index],
+            _props!.images[index],
             fit: BoxFit.contain,
             mode: ExtendedImageMode.gesture,
             enableSlideOutPage: true,

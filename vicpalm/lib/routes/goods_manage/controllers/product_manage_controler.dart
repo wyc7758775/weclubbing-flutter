@@ -102,7 +102,7 @@ class ProductManageController extends GetxController with GoodsManageService {
       );
     } catch (error, stackTrace) {
       Logger().debug(
-        'getStoreProduct',
+        'getStoreProductList',
         error: error,
         stackTrace: stackTrace,
       );

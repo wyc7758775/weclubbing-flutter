@@ -1,0 +1,224 @@
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+
+///企业编辑审核信息
+class SettleMerchantInfoAuditEntity
+    with JsonConvert<SettleMerchantInfoAuditEntity> {
+  int? checkInET;
+  String? reason;
+  dynamic mineBg;
+  String? tagCode;
+  String? userPhone;
+  int? channel;
+  int? hotRankProvince;
+  String? mainStoreCode;
+  String? inchargePhoneReason;
+  int? docsAudit;
+  int? inchargeAudit;
+  int? hotRankLocal;
+  List<String>? docs;
+  String? merchantCityId;
+  int? merchantTypeStatus;
+  int? checkInFee;
+  int? createdTime;
+  String? id;
+  double? latSrc;
+  String? addrReason;
+  String? app;
+  double? lng;
+  String? phoneSrc;
+  int? tagCodeAudit;
+  int? bgAudit;
+  dynamic tagTemplate;
+  String? tagNameBigSrc;
+  List<SettleMerchantInfoAuditTemplates>? templates;
+  String? natureName;
+  int? dataStatus;
+  String? userNickname;
+  String? promoterId;
+  dynamic amapGeo;
+  int? statusAudit;
+  String? phone;
+  List<String>? albumBg;
+  String? incharge;
+  String? shortName;
+  int? hiddenPhone;
+  int? status;
+  dynamic template;
+  String? bg;
+  String? openingTime;
+  int? trialMerchant;
+  String? albumBgReason;
+  int? trialUltimate;
+  int? hot;
+  int? lookEachOther;
+  String? userCode;
+  int? addrAudit;
+  List<SettleMerchantInfoAuditProducts>? products;
+  bool? eventNews;
+  int? cardNum;
+  String? statusName;
+  int? tagRankCountry;
+  int? certified;
+  int? headimgAudit;
+  String? merchantProvince;
+  int? trialDemotionChannel;
+  List<SettleMerchantInfoAuditServices>? services;
+  String? introSrc;
+  String? userId;
+  int? hotRankCountry;
+  String? headimgSrc;
+  String? nameReason;
+  String? merchantTypeAuditTime;
+  String? checkInType;
+  String? openingTimeSrc;
+  int? modifiedTime;
+  dynamic merchantArea;
+  String? merchantCityIdSrc;
+  String? phoneReason;
+  String? headimg;
+  int? introAudit;
+  int? official;
+  String? channelType;
+  int? trial;
+  String? reasonUrl;
+  String? inchargePhoneSrc;
+  dynamic isLive;
+  dynamic statusReason;
+  List<SettleMerchantInfoAuditCheckProducts>? checkProducts;
+  int? natureSrc;
+  dynamic trialET;
+  String? bgReason;
+  String? intro;
+  String? tagCodeSrc;
+  int? isFavorites;
+  String? natureReason;
+  int? trialDemotionMerchant;
+  double? lat;
+  String? addrSrc;
+  SettleMerchantInfoAuditMerchantCity? merchantCity;
+  int? ultimate;
+  List<String>? docsSrc;
+  int? trialChannel;
+  int? shortNameAudit;
+  String? shortNameReason;
+  int? phoneAudit;
+  String? tagCodeBigSrc;
+  int? ultimateET;
+  String? bgUrlsSrc;
+  String? recordingUrl;
+  String? name;
+  dynamic vr;
+  List<String>? albumBgSrc;
+  String? code;
+  double? distance;
+  int? hidden;
+  List<String>? bgUrls;
+  String? tagCodeReason;
+  int? channelET;
+  int? checkInST;
+  String? tagNameBig;
+  dynamic favoritesUserId;
+  int? tagRankProvince;
+  String? shortNameSrc;
+  String? docsReason;
+  int? natureAudit;
+  String? addr;
+  String? merchantType;
+  int? albumBgAudit;
+  String? hiddenPhoneSrc;
+  String? headimgReason;
+  int? promoterCT;
+  String? liveDesc;
+  int? nature;
+  String? inchargeSrc;
+  dynamic merchantTypeAudit;
+  String? tagName;
+  String? userName;
+  int? inchargePhoneAudit;
+  String? tagCodeBig;
+  String? userHeadimg;
+  String? introReason;
+  int? tagRankLocal;
+  String? inchargePhone;
+  int? nameAudit;
+  double? lngSrc;
+  String? tagNameSrc;
+  int? offlinePayment;
+  String? inchargeReason;
+  String? nameSrc;
+}
+
+class SettleMerchantInfoAuditTemplates
+    with JsonConvert<SettleMerchantInfoAuditTemplates> {
+  dynamic h5Url;
+  dynamic wxmlPage;
+  int? modifiedTime;
+  dynamic tagCode;
+  String? templateName;
+  int? createdTime;
+  String? id;
+  String? templateCode;
+  dynamic wxmlAppId;
+  int? free;
+  int? status;
+}
+
+class SettleMerchantInfoAuditProducts
+    with JsonConvert<SettleMerchantInfoAuditProducts> {
+  String? checkTips;
+  int? modifiedTime;
+  String? code;
+  int? checkHas;
+  String? name;
+  int? createdTime;
+  String? description;
+  String? id;
+  String? type;
+}
+
+class SettleMerchantInfoAuditServices
+    with JsonConvert<SettleMerchantInfoAuditServices> {
+  int? timeST;
+  int? timeCheck;
+  double? timeUsed;
+  String? serviceCode;
+  String? accountType;
+  String? serviceName;
+  double? timeRest;
+  dynamic timeET;
+  double? timeSum;
+  String? id;
+  String? account;
+  int? status;
+  dynamic timeUnit;
+}
+
+class SettleMerchantInfoAuditCheckProducts
+    with JsonConvert<SettleMerchantInfoAuditCheckProducts> {
+  String? checkTips;
+  int? modifiedTime;
+  String? code;
+  int? checkHas;
+  String? name;
+  int? createdTime;
+  String? description;
+  String? id;
+  String? type;
+}
+
+class SettleMerchantInfoAuditMerchantCity
+    with JsonConvert<SettleMerchantInfoAuditMerchantCity> {
+  String? code;
+  String? agentUserName;
+  double? lng;
+  dynamic pcode;
+  String? cityCode;
+  int? sort;
+  int? tid;
+  String? pcodeStr;
+  int? agentUserId;
+  String? name;
+  String? orderCode;
+  String? id;
+  double? lat;
+}

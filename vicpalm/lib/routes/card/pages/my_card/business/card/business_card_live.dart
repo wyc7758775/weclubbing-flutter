@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -56,12 +57,12 @@ class BusinessCardLive extends StatelessWidget {
                   SizedBox(
                     width: Get.context!.wbSize.s10,
                   ),
-                  const Text('正在直播中'),
+                  Text('living'.tr),
                 ],
               ),
               Row(
                 children: [
-                  const Text('进入直播间'),
+                  Text('go_to_live'.tr),
                   SizedBox(
                     width: Get.context!.wbSize.s10,
                   ),

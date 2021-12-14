@@ -10,9 +10,9 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 export 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 
 /// 简单浏览器属性
-class SimpleWebviewProps {
+class SimpleWebViewProps {
   /// 构造
-  const SimpleWebviewProps({
+  const SimpleWebViewProps({
     this.title,
     this.url,
   });
@@ -25,20 +25,20 @@ class SimpleWebviewProps {
 }
 
 /// 简单浏览器
-@GetXRouteGetPage(name: BasePageKeys.simpleWebview)
-class SimpleWebview extends StatefulWidget {
+@GetXRouteGetPage(name: BasePageKeys.simpleWebView)
+class SimpleWebView extends StatefulWidget {
   ///
-  const SimpleWebview({Key? key}) : super(key: key);
+  const SimpleWebView({Key? key}) : super(key: key);
 
   /// 创建状态
   @override
-  _SimpleWebviewState createState() => _SimpleWebviewState();
+  _SimpleWebViewState createState() => _SimpleWebViewState();
 }
 
-class _SimpleWebviewState extends State<SimpleWebview> {
+class _SimpleWebViewState extends State<SimpleWebView> {
   @override
   Widget build(BuildContext context) {
-    final _props = Get.arguments as SimpleWebviewProps;
+    final _props = Get.arguments as SimpleWebViewProps;
     if (_props.url == null) {
       return const SizedBox.shrink();
     }
