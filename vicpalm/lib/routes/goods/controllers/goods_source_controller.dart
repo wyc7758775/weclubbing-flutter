@@ -32,14 +32,9 @@ class GoodsSourceDetailsController extends GetxController
   }
 
   /// 获取货源商品数据
-  Future<void> getGoodsSourceDetailsByCode(
-      String code, Rx<GoodsSourceEntity> goods) async {
+  Future<GoodsSourceEntity> getGoodsSourceDetailsByCode(String code) async {
     //此处需要先处理好code   当前传入code为空
-    getProductInfo(code).then((value) {
-      if (value != null) {
-        goods(value);
-      }
-    });
+    return await getProductInfo(code);
   }
 
   /// 代理商品

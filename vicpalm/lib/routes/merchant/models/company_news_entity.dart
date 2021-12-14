@@ -77,6 +77,7 @@ class CompanyNewsList with JsonConvert<CompanyNewsList> {
   // dynamic routeInfo;
   // dynamic estateInfo;
   // dynamic isDraft;
+  int? syncId;
 }
 
 class CompanyNewsListEventList with JsonConvert<CompanyNewsListEventList> {

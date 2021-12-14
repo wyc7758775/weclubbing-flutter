@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/merchant_type_image.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
@@ -526,46 +527,49 @@ class MerchantHeader extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSTouchable(
-                      onPress: () {
-                        controller
-                            .collectionMerchant(
-                                merchantCode: merchantInfo.merchant?.code ?? "",
-                                collection: !helper.isFavorites.value)
-                            .then((value) {
-                          if (value) {
-                            helper.isFavorites(!helper.isFavorites.value);
-                            if (helper.isFavorites.value) {
-                              DSToast.show(text: "已收藏");
-                            } else {
-                              DSToast.show(text: "已取消收藏");
+                    if (Get.find<UserController>().userInfo.merchantCode !=
+                        merchantInfo.merchant?.code)
+                      DSTouchable(
+                        onPress: () {
+                          controller
+                              .collectionMerchant(
+                                  merchantCode:
+                                      merchantInfo.merchant?.code ?? "",
+                                  collection: !helper.isFavorites.value)
+                              .then((value) {
+                            if (value) {
+                              helper.isFavorites(!helper.isFavorites.value);
+                              if (helper.isFavorites.value) {
+                                DSToast.show(text: "已收藏");
+                              } else {
+                                DSToast.show(text: "已取消收藏");
+                              }
                             }
-                          }
-                        });
-                      },
-                      child: Row(
-                        children: [
-                          helper.isFavorites.value
-                              ? Image.asset(
-                                  "assets/images/merchant/icon_merchant_favorites.png",
-                                  width: 20,
-                                )
-                              : Image.asset(
-                                  "assets/images/icon_like.png",
-                                  width: 20,
-                                ),
-                          const SizedBox(width: 4),
-                          Text(
-                            helper.isFavorites.value ? "已收藏" : "收藏企业",
-                            style: TextStyle(
-                                color: helper.isFavorites.value
-                                    ? DSColors.red
-                                    : DSColors.black6,
-                                fontSize: 13),
-                          )
-                        ],
+                          });
+                        },
+                        child: Row(
+                          children: [
+                            helper.isFavorites.value
+                                ? Image.asset(
+                                    "assets/images/merchant/icon_merchant_favorites.png",
+                                    width: 20,
+                                  )
+                                : Image.asset(
+                                    "assets/images/icon_like.png",
+                                    width: 20,
+                                  ),
+                            const SizedBox(width: 4),
+                            Text(
+                              helper.isFavorites.value ? "已收藏" : "收藏企业",
+                              style: TextStyle(
+                                  color: helper.isFavorites.value
+                                      ? DSColors.red
+                                      : DSColors.black6,
+                                  fontSize: 13),
+                            )
+                          ],
+                        ),
                       ),
-                    ),
                     DSTouchable(
                       onPress: () async {
                         launch("tel:${merchantInfo.merchant?.phone ?? ''}");

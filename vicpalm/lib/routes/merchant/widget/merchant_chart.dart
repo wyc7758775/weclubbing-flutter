@@ -1,7 +1,7 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_chart_entity.dart';
@@ -33,6 +33,8 @@ class _MerchantChartState extends State<MerchantChart> {
   /// 自控地图数据
   final merchantMapData = MerchantMapInfo().obs;
 
+  late Point mainPoint;
+
   @override
   void initState() {
     controller
@@ -41,12 +43,34 @@ class _MerchantChartState extends State<MerchantChart> {
         .then((value) {
       merchantChartData(value);
     });
+
     controller
-        .getMerchantMapData(
-            merchantCode: widget.merchantInfo.merchant?.code ?? "")
-        // .getMerchantMapData(merchantCode: "664726862303105221")
+        .getMerchantMainStore(
+            merchantCode:
+                widget.merchantInfo.merchant?.merchantType == "mainStore"
+                    ? widget.merchantInfo.merchant?.code ?? ""
+                    : widget.merchantInfo.mainStoreCode ?? "")
         .then((value) {
-      merchantMapData(value);
+      for (final temp in value) {
+        if (temp.code == "chain.amap.geo") {
+          dynamic data = json.decode(temp.value ?? "");
+          if (data["lnglat"] != null) {
+            dynamic latLng = data["lnglat"];
+            if (latLng["lng"] != null && latLng["lat"] != null) {
+              mainPoint =
+                  Point(latLng["lng"] as double, latLng["lat"] as double);
+              controller
+                  .getMerchantMapData(
+                      merchantCode: widget.merchantInfo.merchant?.code ?? "")
+                  // .getMerchantMapData(merchantCode: "664726862303105221")
+                  .then((value) {
+                merchantMapData(value);
+              });
+              break;
+            }
+          }
+        }
+      }
     });
 
     super.initState();
@@ -55,7 +79,7 @@ class _MerchantChartState extends State<MerchantChart> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(left: 12, right: 12, top: 12),
+      margin: const EdgeInsets.only(left: 12, right: 12),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -70,6 +94,7 @@ class _MerchantChartState extends State<MerchantChart> {
               margin: const EdgeInsets.only(top: 12),
               child: RepaintBoundary(
                 child: MerchantMap(
+                  mainPoint: mainPoint,
                   dataList: merchantMapData.value.xList!,
                   width: MediaQuery.of(context).size.width - 48,
                   height: MediaQuery.of(context).size.width - 48 - 30,

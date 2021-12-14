@@ -69,6 +69,8 @@ class _CompanyDetailsState extends State<CompanyDetails>
   late TabController goodsTabController;
   late TabController newsTabController;
 
+  final goodsTabScroll = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -79,10 +81,10 @@ class _CompanyDetailsState extends State<CompanyDetails>
 
   @override
   Widget build(BuildContext context) {
-    return getTemp();
+    return getContent();
   }
 
-  Widget getTemp() {
+  Widget getContent() {
     return ExtendedNestedScrollViewWithBounce(
       controller: widget.scrollController,
       physics: widget.physics,
@@ -152,171 +154,6 @@ class _CompanyDetailsState extends State<CompanyDetails>
         child: getDataView(),
       ),
     );
-
-    /*
-    return CustomScrollView(
-      slivers: [
-        MerchantHeader(merchantInfo: merchantInfo, helper: widget.helper),
-        SliverToBoxAdapter(child: MerchantIntro(merchantInfo: merchantInfo)),
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
-            child: MerchantSignInLive(merchantInfo: merchantInfo),
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: MerchantElite(merchantInfo: merchantInfo),
-        ),
-        SliverToBoxAdapter(
-          child: MerchantSource(
-            merchantInfo: merchantInfo,
-          ),
-        ),
-        SliverToBoxAdapter(
-            child: MerchantPartner(
-          merchantInfo: merchantInfo,
-        )),
-        SliverToBoxAdapter(
-            child: MerchantPartnerNews(
-          merchantInfo: merchantInfo,
-        )),
-        SliverToBoxAdapter(
-          child: MerchantChart(
-            merchantInfo: merchantInfo,
-          ),
-        ),
-        SliverPersistentHeader(
-          pinned: true,
-          delegate: CustomSliverDelegate(
-            child: getTabBar(),
-            minHeight: 62,
-            maxHeight: 62,
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: Obx(() {
-            if ((tabAction.value == 0 && tabIndex.value == 0) ||
-                (tabAction.value == 1 && tabIndex.value == 1) &&
-                    (merchantInfo.companyGoodsType?.typeList ?? []).length >
-                        1) {
-              return getGoodsTab();
-            } else if (((tabAction.value == 0 && tabIndex.value == 1) ||
-                    (tabAction.value == 1 && tabIndex.value == 0)) &&
-                (merchantInfo.companyNewsTypes ?? []).length > 1) {
-              return getNewsTab();
-            } else {
-              return Container();
-            }
-          }),
-        ),
-        SliverToBoxAdapter(
-          child: getGoodsView(),
-        )
-      ],
-    );
-
-     */
-  }
-
-  Widget getContent() {
-    return NestedScrollView(
-      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-        return [
-          MerchantHeader(merchantInfo: merchantInfo, helper: widget.helper),
-          SliverToBoxAdapter(child: MerchantIntro(merchantInfo: merchantInfo)),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: MerchantSignInLive(merchantInfo: merchantInfo),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: MerchantElite(merchantInfo: merchantInfo),
-          ),
-          SliverToBoxAdapter(
-            child: MerchantSource(
-              merchantInfo: merchantInfo,
-            ),
-          ),
-          SliverToBoxAdapter(
-              child: MerchantPartner(
-            merchantInfo: merchantInfo,
-          )),
-          SliverToBoxAdapter(
-              child: MerchantPartnerNews(
-            merchantInfo: merchantInfo,
-          )),
-          SliverToBoxAdapter(
-            child: MerchantChart(
-              merchantInfo: merchantInfo,
-            ),
-          ),
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: CustomSliverDelegate(
-              child: getTabBar(),
-              minHeight: 62,
-              maxHeight: 62,
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Obx(() {
-              if ((tabAction.value == 0 && tabIndex.value == 0) ||
-                  (tabAction.value == 1 && tabIndex.value == 1) &&
-                      (merchantInfo.companyGoodsType?.typeList ?? []).length >
-                          1) {
-                return getGoodsTab();
-              } else if (((tabAction.value == 0 && tabIndex.value == 1) ||
-                      (tabAction.value == 1 && tabIndex.value == 0)) &&
-                  (merchantInfo.companyNewsTypes ?? []).length > 1) {
-                return getNewsTab();
-              } else {
-                return Container();
-              }
-            }),
-          ),
-        ];
-      },
-      body: Obx(() {
-        /*
-        if (tabAction.value == 0 && tabIndex.value == 0) {
-          return getGoodsView();
-        } else if (tabAction.value == 0 && tabIndex.value == 1) {
-          return getNewsView();
-        } else if (tabAction.value == 1 && tabIndex.value == 0) {
-          return getNewsView();
-        } else if (tabAction.value == 1 && tabIndex.value == 1) {
-          return getGoodsView();
-        } else if (tabAction.value == 2) {
-          return getNewsView();
-        } else {
-          return Container();
-        }
-
-
-         */
-        if (tabAction.value != 2) {
-          return TabBarView(
-            controller: tabController,
-            children: tabAction.value == 0
-                ? [
-                    getGoodsView(),
-                    getNewsView(),
-                  ]
-                : [
-                    getNewsView(),
-                    getGoodsView(),
-                  ],
-          );
-        } else if (tabAction.value == 2) {
-          return Column(
-            children: [getNewsView()],
-          );
-        } else {
-          return Container();
-        }
-      }),
-    );
   }
 
   Widget getDataView() {
@@ -345,8 +182,7 @@ class _CompanyDetailsState extends State<CompanyDetails>
   Widget getGoodsView() {
     return GoodsTabView(
       merchantCode: merchantCode,
-      typeList: [],
-      // typeList: merchantInfo.companyGoodsType?.typeList ?? [],
+      typeList: merchantInfo.companyGoodsType?.typeList ?? [],
       onCreateTabController: (controller) {
         goodsTabController = controller;
       },
@@ -424,10 +260,7 @@ class _CompanyDetailsState extends State<CompanyDetails>
       }
 
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-          color: DSColors.white,
-        ),
+        color: DSColors.white,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -487,35 +320,56 @@ class _CompanyDetailsState extends State<CompanyDetails>
       child: Row(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Wrap(
-                spacing: 15,
-                children: typeList.asMap().keys.map((index) {
-                  return Obx(() {
-                    return DSTagTheme(
-                        data: DSTagThemeData(
-                          color: classIndex.value == index
-                              ? DSColors.primaryColor
-                              : DSColors.white,
-                          titleStyle: TextStyle(
+            child: Obx(() {
+              return SingleChildScrollView(
+                controller: goodsTabScroll,
+                scrollDirection: Axis.horizontal,
+                child: Wrap(
+                  spacing: 15,
+                  children: typeList.asMap().keys.map((index) {
+                    return DSTouchable(
+                        onPress: () {
+                          classIndex.value = index;
+                          goodsTabController.index = index;
+                          if (goodsTabScroll.position.maxScrollExtent -
+                                  index * 90 >
+                              MediaQuery.of(context).size.width) {
+                            goodsTabScroll.animateTo(index * 90,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.ease);
+                          } else {
+                            goodsTabScroll.animateTo(
+                                goodsTabScroll.position.maxScrollExtent,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.ease);
+                          }
+                        },
+                        child: Container(
+                          width: 90,
+                          height: 30,
+                          decoration: BoxDecoration(
                             color: classIndex.value == index
-                                ? DSColors.white
-                                : DSColors.black,
+                                ? DSColors.primaryColor
+                                : DSColors.white,
+                            borderRadius: BorderRadius.circular(15),
                           ),
-                        ),
-                        child: DSTag(
-                          click: () {
-                            classIndex.value = index;
-                            goodsTabController.index = index;
-                          },
-                          title: typeList[index].name ?? "",
+                          child: Center(
+                            child: Text(
+                              typeList[index].name ?? "",
+                              style: TextStyle(
+                                color: classIndex.value == index
+                                    ? DSColors.white
+                                    : DSColors.black,
+                              ),
+                            ),
+                          ),
                         ));
-                  });
-                }).toList(),
-              ),
-            ),
+                  }).toList(),
+                ),
+              );
+            }),
           ),
+          const SizedBox(width: 12),
           DSTouchable(
             onPress: () {
               Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
@@ -524,6 +378,9 @@ class _CompanyDetailsState extends State<CompanyDetails>
                 if (value != null) {
                   classIndex.value = value as int;
                   goodsTabController.index = classIndex.value;
+                  goodsTabScroll.animateTo(classIndex.value * 90,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.ease);
                 }
               });
             },
