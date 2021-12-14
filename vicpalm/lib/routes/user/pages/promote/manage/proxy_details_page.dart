@@ -19,6 +19,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/proxy_details_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -123,14 +124,14 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
               ),
               decoration: BoxDecoration(
                 border: Border.all(
-                  color: DSColors.primaryColor,
+                  color: context.color_primary,
                 ),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Text(
                 "临时",
                 style: TextStyle(
-                  color: DSColors.primaryColor,
+                  color: context.color_primary,
                 ),
               ),
             ),
@@ -237,7 +238,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                   border: Border(
                     bottom: BorderSide(
                       color: _proxyDetailsController.timeCurrentIndex == 0
-                          ? DSColors.primaryColor
+                          ? context.color_primary
                           : DSColors.borderColor,
                     ),
                   ),
@@ -248,7 +249,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                       : _proxyDetailsController.startDT,
                   style: TextStyle(
                     color: _proxyDetailsController.timeCurrentIndex == 0
-                        ? DSColors.primaryColor
+                        ? context.color_primary
                         : DSColors.black3,
                     fontSize: 15,
                   ),
@@ -287,7 +288,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                   border: Border(
                     bottom: BorderSide(
                       color: _proxyDetailsController.timeCurrentIndex == 1
-                          ? DSColors.primaryColor
+                          ? context.color_primary
                           : DSColors.borderColor,
                     ),
                   ),
@@ -298,7 +299,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                       : _proxyDetailsController.endDT,
                   style: TextStyle(
                     color: _proxyDetailsController.timeCurrentIndex == 1
-                        ? DSColors.primaryColor
+                        ? context.color_primary
                         : DSColors.black3,
                     fontSize: 15,
                   ),
@@ -328,9 +329,7 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                   children: [
                     Text(
                       _proxyDetailsController.filterList[i]["title"].toString(),
-                      style: TextStyle(
-                        color: DSColors.black3,
-                      ),
+                      style: context.t15,
                     ),
                   ],
                 ),
@@ -355,14 +354,14 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
                                 color: index ==
                                         _proxyDetailsController.filterList[i]
                                             ["index"]
-                                    ? DSColors.primaryColor.withOpacity(0.2)
+                                    ? context.color_primary.withOpacity(0.2)
                                     : DSColors.color_F8,
                                 titleStyle: TextStyle(
                                   fontSize: 12,
                                   color: index ==
                                           _proxyDetailsController.filterList[i]
                                               ["index"]
-                                      ? DSColors.primaryColor
+                                      ? context.color_primary
                                       : DSColors.black9,
                                 ),
                               ),
@@ -397,320 +396,244 @@ class _ProxyDetailsPageState extends State<ProxyDetailsPage> {
 
   /// 筛选菜单栏
   Widget filterMenuBarView() {
-    return DSDropdownMenuTheme.merge(
-      data: DSDropdownMenuThemeData(
-        dropdownMenuBackgroundColor: Colors.transparent,
-      ),
-      child: DSDropdownMenuButton(
-        dropdownMenuBuilder: (_, cancel) {
-          cancels = cancel;
-          return Container(
-            width: MediaQuery.of(context).size.width,
-            height: 300,
-            color: Colors.white,
-            child: Column(
+    return GestureDetector(
+      onTap: filterPopup,
+      child: Container(
+        color: DSColors.white,
+        height: 48,
+        width: MediaQuery.of(context).size.width,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
               children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: DSCommonStyles.spacingSm,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          getDateTime(),
-                          getFilter(),
-                        ],
-                      ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    color: context.color_primary,
+                    borderRadius: BorderRadius.circular(
+                      DSCommonStyles.borderMd,
                     ),
                   ),
-                ),
-                SizedBox(
-                  height: 48,
                   child: Row(
                     children: [
-                      Expanded(
-                        child: DSTouchable(
-                          onPress: () {
-                            _proxyDetailsController.startDT = "";
-                            _proxyDetailsController.endDT = "";
-                            _proxyDetailsController.timeCurrentIndex = 0;
-                            _proxyDetailsController.handleReset();
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              border: Border(
-                                top: BorderSide(color: DSColors.color_E5),
-                              ),
-                            ),
-                            child: const Text(
-                              "重置",
-                            ),
-                          ),
+                      Text(
+                        "总览",
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: DSColors.white,
+                          fontSize: 12,
                         ),
                       ),
-                      Expanded(
-                        child: DSTouchable(
-                          onPress: () {
-                            if (_proxyDetailsController.startDT.isNotEmpty ||
-                                _proxyDetailsController.endDT.isNotEmpty) {
-                              if (_proxyDetailsController.startDT.isEmpty) {
-                                DSToast.show(text: "起始日期为空");
-                                return;
-                              }
-                              if (_proxyDetailsController.endDT.isEmpty) {
-                                DSToast.show(text: "结束日期为空");
-                                return;
-                              }
-                            }
-
-                            if (cancels != null) {
-                              cancels!();
-                            }
-
-                            _proxyDetailsController.settledEnterpriseController
-                                .refresh();
-
-                            // _proxyDetailsController.getData();
-                          },
-                          child: Container(
-                            alignment: Alignment.center,
-                            decoration: const BoxDecoration(
-                              color: Colors.blue,
-                              border: Border(
-                                top: BorderSide(color: Colors.blue),
-                              ),
-                            ),
-                            child: const Text(
-                              "完成",
-                              style: TextStyle(
-                                color: Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
+                      Icon(
+                        Icons.arrow_drop_down_outlined,
+                        color: DSColors.white,
                       ),
                     ],
                   ),
+                ),
+                const SizedBox(
+                  width: 12,
+                ),
+                Row(
+                  children: [
+                    Obx(() {
+                      return Text(
+                        _proxyDetailsController.startDT.isEmpty
+                            ? "起始日期"
+                            : _proxyDetailsController.startDT,
+                        style: TextStyle(
+                          color: DSColors.black6,
+                          fontSize: 15,
+                        ),
+                      );
+                    }),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      child: Text(
+                        "至",
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: DSColors.black6,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                    Obx(() {
+                      return Text(
+                        _proxyDetailsController.endDT.isEmpty
+                            ? "结束日期"
+                            : _proxyDetailsController.endDT,
+                        style: TextStyle(
+                          color: DSColors.black6,
+                          fontSize: 15,
+                        ),
+                      );
+                    }),
+                  ],
                 ),
               ],
             ),
-          );
-          // return getFilter();
-        },
-        builder: (_, show) {
-          return GestureDetector(
-            onTap: () async {
-              show();
-            },
-            child: Container(
-              color: DSColors.white,
-              height: 48,
-              width: MediaQuery.of(context).size.width,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        decoration: BoxDecoration(
-                          color: DSColors.primaryColor,
-                          borderRadius: BorderRadius.circular(
-                            DSCommonStyles.borderMd,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Text(
-                              "总览",
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: DSColors.white,
-                                fontSize: 12,
-                              ),
-                            ),
-                            Icon(
-                              Icons.arrow_drop_down_outlined,
-                              color: DSColors.white,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      Row(
-                        children: [
-                          Obx(() {
-                            return Text(
-                              _proxyDetailsController.startDT.isEmpty
-                                  ? "起始日期"
-                                  : _proxyDetailsController.startDT,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            );
-                          }),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Text(
-                              "至",
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            ),
-                          ),
-                          Obx(() {
-                            return Text(
-                              _proxyDetailsController.endDT.isEmpty
-                                  ? "结束日期"
-                                  : _proxyDetailsController.endDT,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
-                    ],
+            Row(
+              children: [
+                Icon(
+                  Icons.filter_alt_outlined,
+                  size: 15,
+                  color: DSColors.black9,
+                ),
+                Text(
+                  "筛选",
+                  style: TextStyle(
+                    color: DSColors.black6,
+                    fontSize: 13,
                   ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.filter_alt_outlined,
-                        size: 15,
-                        color: DSColors.black9,
-                      ),
-                      Text(
-                        "筛选",
-                        style: TextStyle(
-                          color: DSColors.black6,
-                          fontSize: 13,
-                        ),
-                      )
-                    ],
-                  ),
-                ],
-              ),
+                )
+              ],
             ),
-          );
-        },
-        activeBuilder: (_, show) {
-          return GestureDetector(
-            onTap: () {
-              // if (_globalKey.currentContext!.size!.height != 0) {
-              //   _scrollController.animateTo(
-              //     _globalKey.currentContext!.size!.height,
-              //     duration: const Duration(milliseconds: 300),
-              //     curve: Curves.easeIn,
-              //   );
-              // }
-              show();
-            },
-            child: SizedBox(
-              height: 48,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        decoration: BoxDecoration(
-                          color: DSColors.primaryColor,
-                          borderRadius: BorderRadius.circular(
-                            DSCommonStyles.borderMd,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Text(
-                              "总览",
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: DSColors.white,
-                                fontSize: 12,
-                              ),
-                            ),
-                            Icon(
-                              Icons.arrow_drop_down_outlined,
-                              color: DSColors.white,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 12,
-                      ),
-                      Row(
-                        children: [
-                          Obx(() {
-                            return Text(
-                              _proxyDetailsController.startDT.isEmpty
-                                  ? "起始日期"
-                                  : _proxyDetailsController.startDT,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            );
-                          }),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Text(
-                              "至",
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            ),
-                          ),
-                          Obx(() {
-                            return Text(
-                              _proxyDetailsController.endDT.isEmpty
-                                  ? "结束日期"
-                                  : _proxyDetailsController.endDT,
-                              style: TextStyle(
-                                color: DSColors.black6,
-                                fontSize: 15,
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.filter_alt_outlined,
-                        size: 15,
-                        color: DSColors.black9,
-                      ),
-                      Text(
-                        "筛选",
-                        style: TextStyle(
-                          color: DSColors.black6,
-                          fontSize: 13,
-                        ),
-                      )
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
+          ],
+        ),
       ),
+    );
+  }
+
+  /// 筛选弹窗
+  void filterPopup() {
+    showModalBottomSheet<Widget>(
+      context: context,
+      enableDrag: false,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      builder: (BuildContext context) {
+        return Container(
+          width: MediaQuery.of(context).size.width,
+          height: MediaQuery.of(context).size.height / 1.5,
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s12,
+          ),
+          decoration: const BoxDecoration(
+            // color: Colors.orange,
+            color: Colors.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(8),
+              topRight: Radius.circular(8),
+            ),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: MediaQuery.of(context).size.width,
+                height: 48,
+                // color: Colors.orange,
+                alignment: Alignment.center,
+                child: const Text(
+                  "全部筛选",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: DSCommonStyles.spacingSm,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        getDateTime(),
+                        getFilter(),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                height: 48,
+                padding: EdgeInsets.only(
+                  left: context.wbSize.s12,
+                  right: context.wbSize.s12,
+                ),
+                margin: EdgeInsets.only(
+                  top: context.wbSize.s12,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: DSTouchable(
+                        onPress: () {
+                          _proxyDetailsController.startDT = "";
+                          _proxyDetailsController.endDT = "";
+                          _proxyDetailsController.timeCurrentIndex = 0;
+                          _proxyDetailsController.handleReset();
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: DSColors.color_F8,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: Text(
+                            "重置选择",
+                            style: context.t14,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: context.wbSize.s12,
+                    ),
+                    Expanded(
+                      child: DSTouchable(
+                        onPress: () {
+                          if (_proxyDetailsController.startDT.isNotEmpty ||
+                              _proxyDetailsController.endDT.isNotEmpty) {
+                            if (_proxyDetailsController.startDT.isEmpty) {
+                              DSToast.show(text: "起始日期为空");
+                              return;
+                            }
+                            if (_proxyDetailsController.endDT.isEmpty) {
+                              DSToast.show(text: "结束日期为空");
+                              return;
+                            }
+                          }
+
+                          Navigator.pop(context);
+
+                          if (cancels != null) {
+                            cancels!();
+                          }
+
+                          _proxyDetailsController.settledEnterpriseController
+                              .refresh();
+
+                          // _proxyDetailsController.getData();
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: context.color_primary,
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                          child: const Text(
+                            "完成",
+                            style: TextStyle(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 

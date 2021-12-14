@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/promote_common.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/11/5 15:10
 /// 说明: 推广管理-收入和企业数
@@ -48,7 +49,7 @@ class _ManageIncomeAndBusinessPageState
               subtitle,
               style: TextStyle(
                 fontSize: 12,
-                color: DSColors.primaryColor,
+                color: context.color_primary,
               ),
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/benchmarking_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -10,6 +11,19 @@ class BenchmarkController extends GetxController
     with UserService, BenchmarkingService {
   ///构造
   BenchmarkController();
+
+  ///  企业类型
+  var merchantType = [
+    '365',
+    '365store',
+    'official',
+    'merchant',
+    'channel',
+    'channelPro',
+    'ultimate',
+    'mainStore',
+    'branchStore',
+  ];
 
   /// tab数据
   final _tabList = <TagTreeSubs>[].obs;
@@ -71,6 +85,9 @@ class BenchmarkController extends GetxController
     _dataList(value);
   }
 
+  ///  按钮的字
+  final btText = '去入驻/升级'.obs;
+
   /// 初始化
   Future<void> init() async {
     //初始化标签树
@@ -81,6 +98,13 @@ class BenchmarkController extends GetxController
     _tabList.insert(0, all);
 
     _dataList(await getBenchmark());
+
+    ///
+    final a = Get.find<UserController>();
+
+    if (a.isMerchant) {
+      print("aaaaaaaaaaaaaaaa");
+    }
   }
 
   /// 获取数据

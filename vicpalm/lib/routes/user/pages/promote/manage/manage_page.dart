@@ -4,16 +4,12 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/merchant/widget/custom_sliver_delegate.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/promoter_team_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_user_team_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/manage_income_and_business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/merchant_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/manage/promoters_item_page.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:com_weclubbing_vicpalm/widgets/protocol/constants/page_keys.dart';
 import 'package:extended_sliver/extended_sliver.dart';
@@ -49,11 +45,15 @@ class _ManagePageState extends State<ManagePage>
   /// 弹出筛选菜单关闭函数
   Future<void> Function()? cancels;
 
-  Offset offsetA = const Offset(15, kToolbarHeight + 100);
+  final offsetA = const Offset(15, kToolbarHeight + 100).obs;
 
   @override
   void initState() {
     super.initState();
+    Future.delayed(const Duration(milliseconds: 30), () {
+      offsetA(Offset(MediaQuery.of(context).size.width - 44 - 15,
+          MediaQuery.of(context).size.height * 0.7));
+    });
     _promoteController.manageRequest();
   }
 
@@ -80,7 +80,7 @@ class _ManagePageState extends State<ManagePage>
           width: progress / 100 * width,
           height: 8,
           decoration: BoxDecoration(
-            color: DSColors.primaryColor,
+            color: context.color_primary,
             borderRadius: BorderRadius.circular(10),
           ),
         ),
@@ -169,15 +169,15 @@ class _ManagePageState extends State<ManagePage>
             ),
             margin: const EdgeInsets.only(left: 8),
             decoration: BoxDecoration(
-              // color: DSColors.primaryColor,
+              // color: context.color_primary,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: DSColors.primaryColor),
+              border: Border.all(color: context.color_primary),
             ),
             child: Text(
               agentSettleAble ? "正式" : "临时",
               style: TextStyle(
                 fontSize: 10,
-                color: DSColors.primaryColor,
+                color: context.color_primary,
               ),
             ),
           ),
@@ -428,7 +428,7 @@ class _ManagePageState extends State<ManagePage>
                   border: Border(
                     bottom: BorderSide(
                       color: _promoteController.timeCurrentIndex == 0
-                          ? DSColors.primaryColor
+                          ? context.color_primary
                           : DSColors.borderColor,
                     ),
                   ),
@@ -439,7 +439,7 @@ class _ManagePageState extends State<ManagePage>
                       : _promoteController.startDT,
                   style: TextStyle(
                     color: _promoteController.timeCurrentIndex == 0
-                        ? DSColors.primaryColor
+                        ? context.color_primary
                         : DSColors.black3,
                     fontSize: 15,
                   ),
@@ -479,7 +479,7 @@ class _ManagePageState extends State<ManagePage>
                   border: Border(
                     bottom: BorderSide(
                       color: _promoteController.timeCurrentIndex == 1
-                          ? DSColors.primaryColor
+                          ? context.color_primary
                           : DSColors.borderColor,
                     ),
                   ),
@@ -490,7 +490,7 @@ class _ManagePageState extends State<ManagePage>
                       : _promoteController.endDT,
                   style: TextStyle(
                     color: _promoteController.timeCurrentIndex == 1
-                        ? DSColors.primaryColor
+                        ? context.color_primary
                         : DSColors.black3,
                     fontSize: 15,
                   ),
@@ -521,14 +521,12 @@ class _ManagePageState extends State<ManagePage>
                   children: [
                     Text(
                       _promoteController.filterList[i]["title"].toString(),
-                      style: const TextStyle(
-                        color: Colors.grey,
-                      ),
+                      style: context.t15,
                     ),
                   ],
                 ),
-                const SizedBox(
-                  height: 10,
+                SizedBox(
+                  height: context.wbSize.s10,
                 ),
                 dataList.isEmpty
                     ? Text(
@@ -545,14 +543,14 @@ class _ManagePageState extends State<ManagePage>
                             data: DSTagThemeData(
                               color: index ==
                                       _promoteController.filterList[i]["index"]
-                                  ? DSColors.primaryColor.withOpacity(0.2)
+                                  ? context.color_primary.withOpacity(0.2)
                                   : DSColors.color_F8,
                               titleStyle: TextStyle(
                                 fontSize: 12,
                                 color: index ==
                                         _promoteController.filterList[i]
                                             ["index"]
-                                    ? DSColors.primaryColor
+                                    ? context.color_primary
                                     : DSColors.black9,
                               ),
                             ),
@@ -598,7 +596,7 @@ class _ManagePageState extends State<ManagePage>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5),
                   decoration: BoxDecoration(
-                    color: DSColors.primaryColor,
+                    color: context.color_primary,
                     borderRadius: BorderRadius.circular(
                       DSCommonStyles.borderMd,
                     ),
@@ -685,17 +683,18 @@ class _ManagePageState extends State<ManagePage>
 
   /// 筛选弹窗
   void filterPopup() {
-    showMaterialModalBottomSheet<dynamic>(
+    showModalBottomSheet<Widget>(
       context: context,
       enableDrag: false,
-      backgroundColor: DSColors.black.withOpacity(0.3),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
       builder: (BuildContext context) {
         return Container(
           width: MediaQuery.of(context).size.width,
-          // height: MediaQuery.of(context).size.height / 1.5,
-          height: 492,
+          height: MediaQuery.of(context).size.height / 1.5,
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).padding.bottom,
+            bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s12,
           ),
           decoration: const BoxDecoration(
             // color: Colors.orange,
@@ -764,8 +763,9 @@ class _ManagePageState extends State<ManagePage>
                             color: DSColors.color_F8,
                             borderRadius: BorderRadius.circular(100),
                           ),
-                          child: const Text(
+                          child: Text(
                             "重置选择",
+                            style: context.t14,
                           ),
                         ),
                       ),
@@ -785,7 +785,7 @@ class _ManagePageState extends State<ManagePage>
                         child: Container(
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: DSColors.primaryColor,
+                            color: context.color_primary,
                             borderRadius: BorderRadius.circular(100),
                           ),
                           child: const Text(
@@ -805,6 +805,33 @@ class _ManagePageState extends State<ManagePage>
         );
       },
     );
+  }
+
+  /// 处理邀请
+  Widget handleInviteView() {
+    const imgWidth = 44.0;
+
+    bool isTeam = (_promoteController.agentPartnerStatus.relationAble != null &&
+        _promoteController.agentPartnerStatus.relationAble!);
+
+    return isTeam
+        ? DSTouchable(
+            onPress: () {
+              final promoterCode = _userController.userInfo.promoterCode;
+              if (promoterCode != null) {
+                Get.toNamed<dynamic>(
+                  UserPageKeys.promoterInvite,
+                  arguments: {"code": promoterCode},
+                );
+              }
+            },
+            child: DSImage.asset(
+              "assets/images/user/promote/invite_promoter.png",
+              width: imgWidth,
+              height: imgWidth,
+            ),
+          )
+        : Container();
   }
 
   List<Widget> _buildSliverHeader(
@@ -918,7 +945,7 @@ class _ManagePageState extends State<ManagePage>
             child: Text(
               "推广说明",
               style: TextStyle(
-                color: DSColors.primaryColor,
+                color: context.color_primary,
               ),
             ),
           ),
@@ -930,132 +957,14 @@ class _ManagePageState extends State<ManagePage>
             onRefresh: _promoteController.manageRequest,
             builder: _buildContent,
           ),
-          // Positioned(
-          //   left: offsetA.dx,
-          //   top: offsetA.dy,
-          //   child: Draggable(
-          //       childWhenDragging: Container(),
-          //       feedback: Material(
-          //         color: Colors.transparent,
-          //         child: Image.asset(
-          //           "assets/images/merchant/icon_merchant_call.png",
-          //           width: 44,
-          //           height: 44,
-          //         ),
-          //       ),
-          //       child: DSTouchable(
-          //         child: Image.asset(
-          //           "assets/images/merchant/icon_merchant_call.png",
-          //           width: 44,
-          //           height: 44,
-          //         ),
-          //       ),
-          //       onDraggableCanceled: (Velocity velocity, Offset offset) {
-          //         double x;
-          //         if (offset.dx > MediaQuery.of(context).size.width / 2) {
-          //           x = MediaQuery.of(context).size.width - 44 - 15;
-          //         } else {
-          //           x = 15;
-          //         }
-          //
-          //         offsetA = Offset(x, offset.dy);
-          //
-          //         setState(() {});
-          //       }),
-          // ),
+          Positioned(
+            bottom: 60,
+            right: 30,
+            child: handleInviteView(),
+          ),
         ],
       ),
     );
-    // return PageWidget(
-    //   titleLabel: "推广管理",
-    //   action: [
-    //     DSTouchable(
-    //       onPress: () {
-    //         Get.toNamed<dynamic>(
-    //           ProtocolPageKeys.protocolPage,
-    //           arguments: {
-    //             "title": "推广说明",
-    //             "url": IndustryConstant.link_promoterIntroduce
-    //           },
-    //         );
-    //       },
-    //       child: Padding(
-    //         padding: const EdgeInsets.only(right: 16),
-    //         child: Text(
-    //           "推广说明",
-    //           style: TextStyle(
-    //             color: DSColors.primaryColor,
-    //           ),
-    //         ),
-    //       ),
-    //     )
-    //   ],
-    //   body: DSRefresher(
-    //     onRefresh: _promoteController.refreshs,
-    //     onLoad: _promoteController.getData,
-    //     controller: _promoteController.manageRefresher,
-    //     child: CustomScrollView(
-    //       controller: _scrollController,
-    //       slivers: <Widget>[
-    //         SliverToBoxAdapter(
-    //           child: Column(
-    //             children: [
-    //               Obx(() {
-    //                 return promoterView();
-    //               }),
-    //               Padding(
-    //                 padding: EdgeInsets.only(top: DSCommonStyles.spacingSm),
-    //                 child: const ManageIncomeAndBusinessPage(),
-    //               ),
-    //               Obx(() {
-    //                 return expiredBusinessView();
-    //               }),
-    //             ],
-    //           ),
-    //         ),
-    //         SliverPersistentHeader(
-    //           pinned: true,
-    //           delegate: CustomSliverDelegate(
-    //             child: Container(
-    //               key: _filterMenu,
-    //               width: MediaQuery.of(context).size.width,
-    //               height: 50,
-    //               color: Colors.white,
-    //               padding: EdgeInsets.symmetric(
-    //                 horizontal: DSCommonStyles.spacingSm,
-    //               ),
-    //               child: filterMenuBarView(),
-    //             ),
-    //             minHeight: 50,
-    //             maxHeight: 50,
-    //           ),
-    //         ),
-    //         SliverToBoxAdapter(
-    //           child: Obx(() {
-    //             return ListView.builder(
-    //               shrinkWrap: true,
-    //               itemCount: _promoteController.merchantList.length,
-    //               physics: const NeverScrollableScrollPhysics(),
-    //               itemBuilder: (BuildContext context, int index) {
-    //                 final item = _promoteController.merchantList[index];
-    //                 return MerchantItemPage(
-    //                   name: item.name,
-    //                   tagName: item.tagName,
-    //                   free: item.free,
-    //                   checkInST: item.checkInST,
-    //                   checkInET: item.checkInET,
-    //                   onPress: () {
-    //                     print('print 09:30: ${item}');
-    //                   },
-    //                 );
-    //               },
-    //             );
-    //           }),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
   }
 
   @override

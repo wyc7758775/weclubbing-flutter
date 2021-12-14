@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
@@ -38,6 +39,9 @@ class FestivalPage extends StatefulWidget {
   /// item 数据项
   final CardInfoResponseData? item;
 
+  /// 显示模块
+  final CardIconShow? show;
+
   /// 页面类型
   final CardJumpType type;
 
@@ -63,6 +67,7 @@ class FestivalPage extends StatefulWidget {
   const FestivalPage({
     Key? key,
     this.item,
+    this.show,
     this.type = CardJumpType.card,
     this.editCallBack,
     this.delCallBack,
@@ -707,7 +712,7 @@ class _FestivalPageState extends State<FestivalPage>
                     ),
                   ),
                   actions: [
-                    if (widget.type == CardJumpType.card)
+                    if (widget.show?.isEditBtn ?? false)
                       Container(
                         alignment: Alignment.center,
                         padding: const EdgeInsets.only(

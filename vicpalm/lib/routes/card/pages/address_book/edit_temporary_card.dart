@@ -49,7 +49,9 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
   @override
   void initState() {
     super.initState();
-    type(Get.arguments["type"]! as String);
+    if (Get.arguments["type"] != null) {
+      type(Get.arguments["type"]! as String);
+    }
   }
 
   final _outlineInputBorder = const OutlineInputBorder(

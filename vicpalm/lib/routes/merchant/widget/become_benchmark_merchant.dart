@@ -1,7 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -12,12 +14,18 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: CompanyPageKeys.becomeBenchmarkMerchant)
+@GetXRouteGetPage(
+  name: CompanyPageKeys.becomeBenchmarkMerchant,
+  binding: BenchmarkBindings,
+)
 
 /// 成为标杆商家
 class BecomeBenchmarkMerchant extends StatelessWidget {
   ///
-  const BecomeBenchmarkMerchant({Key? key}) : super(key: key);
+  BecomeBenchmarkMerchant({Key? key}) : super(key: key);
+
+  ///
+  final controller = Get.find<BenchmarkController>();
 
   @override
   Widget build(BuildContext context) {
