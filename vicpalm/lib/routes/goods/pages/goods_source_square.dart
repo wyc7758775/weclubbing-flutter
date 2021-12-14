@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/bindings/goods_source_square_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -241,8 +244,8 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
                   _controller.sortIndex = 0;
                   _refresh();
                 },
-                child: DSText(
-                  data: "时间最新",
+                child: Text(
+                  "时间最新",
                   style: TextStyle(
                       color: _controller.sortIndex == 0
                           ? DSColors.black
@@ -257,8 +260,8 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
                   _controller.sortIndex = 1;
                   _refresh();
                 },
-                child: DSText(
-                  data: "热度排序",
+                child: Text(
+                  "热度排序",
                   style: TextStyle(
                       color: _controller.sortIndex == 1
                           ? DSColors.black
@@ -293,7 +296,7 @@ class _GoodsSourceSquareState extends State<GoodsSourceSquare>
                 onPress: () {
                   Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails,
                       parameters: {
-                        "code": goods.code,
+                        "code": goods.code ?? "",
                         "goodsSourceImage":
                             Commons.getGoodsPoster(goods.fileJson)
                       });
@@ -330,10 +333,7 @@ class GoodsSourceItem extends StatelessWidget {
     final images = Commons.getGoodsPoster(goods.fileJson.toString());
 
     /// 标题
-    final title = goods.name;
-
-    /// 活动标签
-    final activityStr = "";
+    final title = goods.name ?? "";
 
     /// 企业图片
     final companyImage = goods.store?.userHeadimg ?? "";
@@ -341,38 +341,38 @@ class GoodsSourceItem extends StatelessWidget {
     /// 企业名称
     final companyName = goods.store?.name ?? "";
 
-    String logistics = "物流商品";
-
     /// 预计收入
     String profitStr = "";
-
-    int profit = 0;
 
     /// 价格
     int? price;
 
-    for (final GoodsSourceSquareRepositoryDataListSkus skus in goods.skus) {
-      price ??= skus.price;
-      if (price < skus.price) {
+    double maxProfit = 0, minProfit = double.infinity;
+
+    String? stock;
+
+    for (final GoodsSourceSquareRepositoryDataListSkus skus
+        in goods.skus ?? []) {
+      price ??= (skus.price ?? 0);
+      if (price < (skus.price ?? 0)) {
         price = skus.price;
       }
-      final double earnings =
-          (skus.suggestedPrice - skus.price) / skus.price * 100;
-      if (profit < earnings) {
-        profit = earnings.toInt();
-        profitStr = "预计收益+$profit%";
+      final double earnings = ((skus.suggestedPrice ?? 0) - (skus.price ?? 0)) /
+          (skus.price ?? 0) *
+          100 *
+          100;
+      maxProfit = max(maxProfit, earnings);
+      minProfit = min(minProfit, earnings);
+
+      if (stock == null && skus.stock != null) {
+        stock = skus.stock!.toString();
       }
     }
+    stock ??= "0";
 
-    if (goods.typeCode == "virtual") {
-      logistics = "虚拟商品";
-    } else if (goods.typeCode == "deposit") {
-      logistics = "定金商品";
-    } else if (goods.typeCode == "logistics") {
-      logistics = "物流商品";
-    } else if (goods.typeCode == "service") {
-      logistics = "到店自提";
-    }
+    profitStr = minProfit == maxProfit
+        ? "预计收益${Util.getPriceInFen2yuan(minProfit.toString())}"
+        : "预计收益${Util.getPriceInFen2yuan(minProfit.toString())}-${Util.getPriceInFen2yuan(maxProfit.toString())}%";
 
     return Container(
       padding: const EdgeInsets.only(bottom: 8),
@@ -392,7 +392,7 @@ class GoodsSourceItem extends StatelessWidget {
                   borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(12),
                       topRight: Radius.circular(12)),
-                  child: Image.network(
+                  child: DSImage.network(
                     images,
                     fit: BoxFit.cover,
                   ),
@@ -409,8 +409,8 @@ class GoodsSourceItem extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: title,
+                        child: Text(
+                      title,
                       style:
                           TextStyle(fontSize: 14, color: DSColors.color_27292B),
                       maxLines: 1,
@@ -421,13 +421,13 @@ class GoodsSourceItem extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    DSText(
-                      data: "￥",
+                    Text(
+                      "￥",
                       style:
                           TextStyle(color: DSColors.color_FF6300, fontSize: 12),
                     ),
-                    DSText(
-                      data: ((price ?? 0) / 100).toDouble().toString(),
+                    Text(
+                      ((price ?? 0) / 100).toDouble().toString(),
                       style:
                           TextStyle(color: DSColors.color_FF6300, fontSize: 20),
                     ),
@@ -435,14 +435,20 @@ class GoodsSourceItem extends StatelessWidget {
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: DSText(
-                    data: profitStr,
+                  child: Text(
+                    profitStr,
                     style: TextStyle(color: DSColors.color_FF6300, fontSize: 8),
                   ),
                 ),
-                Container(
-                  margin: const EdgeInsets.only(top: 4, bottom: 9),
+                // Container(
+                //   margin: const EdgeInsets.only(top: 4, bottom: 9),
+                // ),
+                TagTypeGoods(
+                  typeCode: goods.typeCode,
+                  goodsPay: goods.productCode,
+                  returnAble: goods.returnAble,
                 ),
+                const SizedBox(height: 4),
                 Row(
                   children: [
                     Container(
@@ -459,13 +465,31 @@ class GoodsSourceItem extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: DSText(
-                        data: companyName,
+                      child: Text(
+                        companyName,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: TextStyle(
                             fontSize: 12, color: DSColors.color_858C96),
                       ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.padding,
+                      color: DSColors.black6,
+                      size: 15,
+                    ),
+                    Text(
+                      stock,
+                      style: TextStyle(color: DSColors.black6, fontSize: 10),
+                    ),
+                    Expanded(child: Container()),
+                    Text(
+                      "已代理${goods.agentNum ?? 0}人",
+                      style: TextStyle(color: DSColors.black6, fontSize: 10),
                     ),
                   ],
                 )

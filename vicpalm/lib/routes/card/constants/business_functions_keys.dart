@@ -1,38 +1,38 @@
 /// 商务名片详情中的功能按钮
 class BusinessFunctions {
   ///
-  static String jumpMiniProgram = '跳转小程序';
+  static String jumpMiniProgram = 'jump_mini_programmer';
 
   ///
-  static String clerkEdit = '名片编辑';
+  static String clerkEdit = 'edit_clerk';
 
   ///
-  static String poster = '每日海报';
+  static String poster = 'daily_poster';
 
   ///
-  static String share = '分享名片';
+  static String share = 'share_clerk';
 
   ///
-  static String teamIm = '企业群聊';
+  static String teamIm = 'team_im';
 
   ///
-  static String myTeam = '我的团队';
+  static String myTeam = 'my_team';
 
   ///
-  static String colleagues = '企业同事';
+  static String colleagues = 'colleagues';
 
   ///
-  static String elite = '旗下精英';
+  static String elite = 'elite';
 
   ///
-  static String market = '名片商城';
+  static String market = 'market';
 
   ///
-  static String takeClerk = '拍名片';
+  static String takeClerk = 'takeClerk';
 
   ///
-  static String linkPhone = '联系电话';
+  static String linkPhone = 'linkPhone';
 
   ///
-  static String exchange = '交换名片';
+  static String exchange = 'exchange';
 }

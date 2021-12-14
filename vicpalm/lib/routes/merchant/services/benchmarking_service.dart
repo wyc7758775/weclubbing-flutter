@@ -9,6 +9,8 @@ mixin BenchmarkingService {
   ///获取标杆商家列表
   Future<List<BenchmarkEntity>> getBenchmark(
       {int? sort, String? keyword, String? tagCode}) async {
+    //   params.skip = this.pageIndex*this.pageLimit;
+    //         params.limit = this.pageLimit;
     List<BenchmarkEntity> list = [];
     try {
       final _result = await _benchmarkingRepository.getBenchmark(

@@ -108,14 +108,14 @@ class ImageRightLeftFill extends StatelessWidget {
                   ],
                 ),
               SizedBox(
-                  width: 180,
+                  width: 190,
                   child: Row(
                     children: [
                       Text(
                         "$leftText",
                         style: lStyle,
                       ),
-                      const SizedBox(width: 16),
+                      const SizedBox(width: 8),
                       if (warnText != "")
                         DSTouchable(
                           onPress: () {
@@ -135,6 +135,7 @@ class ImageRightLeftFill extends StatelessWidget {
                                 width: 14,
                                 height: 14,
                               ),
+                              const SizedBox(width: 6),
                               Text("查看拒绝理由",
                                   style: context.t11.color_red(context))
                             ],

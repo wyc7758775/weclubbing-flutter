@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -249,6 +250,7 @@ class OtherCardDetailsController extends GetxController
   /// 初始化接口数据
   void initService() {
     getStatusInCheckFollow();
+    getMerchantListBindClerk();
   }
 
   /// 获取当前收藏的状态
@@ -495,5 +497,34 @@ class OtherCardDetailsController extends GetxController
         return value;
       }
     });
+  }
+
+  /// 管理企业列表数据
+  final _merchantListBindClerk = <BusinessMerchantsBindClerkList>[].obs;
+
+  ///
+  List<BusinessMerchantsBindClerkList> get merchantListBindClerk =>
+      _merchantListBindClerk;
+
+  ///
+  set merchantListBindClerk(List<BusinessMerchantsBindClerkList> value) {
+    _merchantListBindClerk(value);
+  }
+
+  /// 获取管理企业的列表数据
+  Future<void> getMerchantListBindClerk() async {
+    try {
+      final _result = await getMerchantBindClerkList(
+        merchantCode: _cardDetails.value.merchantCode ?? '',
+        userId: _cardDetails.value.userId ?? '',
+      );
+      _merchantListBindClerk(_result);
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getMerchantListBindClerk',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 }

@@ -98,21 +98,20 @@ class _MerchantDetailsState extends State<MerchantDetails>
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
-      body: Container(),
-      // body: DSLoader.withRefresher(
-      //   scrollController: helper.scrollController,
-      //   request: request,
-      //   onRefresh: getData,
-      //   withRefresherBuilder: (BuildContext context, ScrollPhysics physics,
-      //       Widget? header, Widget? footer) {
-      //     if (merchantInfo.value.merchant == null) {
-      //       return Container();
-      //     }
-      //     return merchantInfo.value.merchant?.template?.templateCode == "estate"
-      //         ? getEState(physics)
-      //         : getMerchant(physics);
-      //   },
-      // ),
+      body: DSLoader.withRefresher(
+        scrollController: helper.scrollController,
+        request: request,
+        onRefresh: getData,
+        withRefresherBuilder: (BuildContext context, ScrollPhysics physics,
+            Widget? header, Widget? footer) {
+          if (merchantInfo.value.merchant == null) {
+            return Container();
+          }
+          return merchantInfo.value.merchant?.template?.templateCode == "estate"
+              ? getEState(physics)
+              : getMerchant(physics);
+        },
+      ),
     );
   }
 

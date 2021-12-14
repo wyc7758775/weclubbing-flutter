@@ -547,6 +547,21 @@ merchantInfoResponseDataFromJson(
         .map((v) => MerchantInfoResponseDataTemplates().fromJson(v))
         .toList();
   }
+  if (json['services'] != null) {
+    data.services = (json['services'] as List)
+        .map((v) => MerchantInfoResponseDataServices().fromJson(v))
+        .toList();
+  }
+  if (json['checkProducts'] != null) {
+    data.checkProducts = (json['checkProducts'] as List)
+        .map((v) => MerchantInfoResponseDataCheckProducts().fromJson(v))
+        .toList();
+  }
+  if (json['products'] != null) {
+    data.products = (json['products'] as List)
+        .map((v) => MerchantInfoResponseDataProducts().fromJson(v))
+        .toList();
+  }
   return data;
 }
 
@@ -693,6 +708,10 @@ Map<String, dynamic> merchantInfoResponseDataToJson(
   data['nameSrc'] = entity.nameSrc;
   data['merchantCity'] = entity.merchantCity?.toJson();
   data['templates'] = entity.templates?.map((v) => v.toJson())?.toList();
+  data['services'] = entity.services?.map((v) => v.toJson())?.toList();
+  data['checkProducts'] =
+      entity.checkProducts?.map((v) => v.toJson())?.toList();
+  data['products'] = entity.products?.map((v) => v.toJson())?.toList();
   return data;
 }
 
@@ -703,6 +722,9 @@ merchantInfoResponseDataMerchantCityFromJson(
   }
   if (json['code'] != null) {
     data.code = json['code'].toString();
+  }
+  if (json['pcode'] != null) {
+    data.pcode = json['pcode'].toString();
   }
   if (json['name'] != null) {
     data.name = json['name'].toString();
@@ -751,6 +773,7 @@ Map<String, dynamic> merchantInfoResponseDataMerchantCityToJson(
   final Map<String, dynamic> data = new Map<String, dynamic>();
   data['id'] = entity.id;
   data['code'] = entity.code;
+  data['pcode'] = entity.pcode;
   data['name'] = entity.name;
   data['cityCode'] = entity.cityCode;
   data['agentUserId'] = entity.agentUserId;
@@ -790,10 +813,22 @@ merchantInfoResponseDataTemplatesFromJson(
   if (json['templateName'] != null) {
     data.templateName = json['templateName'].toString();
   }
+  if (json['tagCode'] != null) {
+    data.tagCode = json['tagCode'].toString();
+  }
   if (json['free'] != null) {
     data.free = json['free'] is String
         ? int.tryParse(json['free'])
         : json['free'].toInt();
+  }
+  if (json['wxmlAppId'] != null) {
+    data.wxmlAppId = json['wxmlAppId'].toString();
+  }
+  if (json['wxmlPage'] != null) {
+    data.wxmlPage = json['wxmlPage'].toString();
+  }
+  if (json['h5Url'] != null) {
+    data.h5Url = json['h5Url'].toString();
   }
   return data;
 }
@@ -807,7 +842,11 @@ Map<String, dynamic> merchantInfoResponseDataTemplatesToJson(
   data['status'] = entity.status;
   data['templateCode'] = entity.templateCode;
   data['templateName'] = entity.templateName;
+  data['tagCode'] = entity.tagCode;
   data['free'] = entity.free;
+  data['wxmlAppId'] = entity.wxmlAppId;
+  data['wxmlPage'] = entity.wxmlPage;
+  data['h5Url'] = entity.h5Url;
   return data;
 }
 

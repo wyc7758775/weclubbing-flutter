@@ -3,396 +3,392 @@ import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 ///货源广场返回数据
 class GoodsSourceSquareData with JsonConvert<GoodsSourceSquareData> {
-  // late dynamic orderKey;
-  // late dynamic orderSort;
+  // dynamic orderKey;
+  // dynamic orderSort;
   ///
-  late String condition;
-  // late dynamic filterKey;
-  // late dynamic filter;
-  // late dynamic extend;
+  String? condition;
+  // dynamic filterKey;
+  // dynamic filter;
+  // dynamic extend;
   ///行数
-  late int count;
+  int? count;
 
   ///货源数据
   @JSONField(name: "list")
-  late List<GoodsSourceSquareRepositoryDataList> xList;
+  List<GoodsSourceSquareRepositoryDataList>? xList;
 
   ///分页
-  late int index;
+  int? index;
 
   ///分页
-  late int limit;
+  int? limit;
 
   ///分页
-  late int page;
+  int? page;
 
   ///跳转使能
-  late bool jumpEnable;
+  bool? jumpEnable;
 
   ///跳转禁用
-  late bool jumpDisable;
+  bool? jumpDisable;
 
   ///首先禁用
-  late bool firstDisable;
+  bool? firstDisable;
 
   ///上一页 禁用
-  late bool prevDisable;
+  bool? prevDisable;
 
   ///下一页 禁用
-  late bool nextDisable;
+  bool? nextDisable;
 
   ///最后禁用
-  late bool lastDisable;
-  // late dynamic searchValue;
+  bool? lastDisable;
+  // dynamic searchValue;
 }
 
 ///单个货源实体
 class GoodsSourceSquareRepositoryDataList
     with JsonConvert<GoodsSourceSquareRepositoryDataList> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String storeCode;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? storeCode;
   GoodsSourceSquareRepositoryDataListStore? store;
-  late String name;
-  late String description;
-  late String url;
-  late String fileJson;
-  late int price;
-  late String unit;
-  late int stock;
-  late int numPerUser;
-  late String typeCode;
-  late int autoFinishTime;
-  late int returnAble;
-  late int autoDrawback;
-  // late dynamic skuProperties;
-  // late dynamic skuName;
-  late int delayHours;
-  late List<GoodsSourceSquareRepositoryDataListSkus> skus;
-  late int startTime;
-  late int endTime;
-  late String sourceType;
-  late int hidden;
-  late int draft;
-  late int isDraftReaded;
-  // late List<dynamic> variables;
-  late String tagCode;
-  late String tagName;
-  late int autoAgent;
-  late int agentNum;
-  late int onshelfNum;
-  late bool agented;
-  // late dynamic currentAuditProductSub;
-  late String logistictempCode;
-  late GoodsSourceSquareRepositoryDataListOrderLogisticsTemple
-      orderLogisticsTemple;
-  late int agentUnreaded;
-  late List<GoodsSourceSquareRepositoryDataListCategoryCodes> categoryCodes;
-  late String introduce;
-  late int isLockSku;
-  late int isLockInrewardBonus;
-  late int createdUserId;
-  late String createdUserName;
-  late int sellOut;
-  late dynamic travelEventType;
-  late int houseEventCount;
-  late dynamic estateProductInfo;
-  late dynamic productCode;
-  late int retailPrice;
-  late int sharePartnerBonus;
-  late int causePartnerBonus;
-  late String formsJson;
-  late List<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus>
+  String? name;
+  String? description;
+  String? url;
+  String? fileJson;
+  int? price;
+  String? unit;
+  int? stock;
+  int? numPerUser;
+  String? typeCode;
+  int? autoFinishTime;
+  int? returnAble;
+  int? autoDrawback;
+  // dynamic skuProperties;
+  // dynamic skuName;
+  int? delayHours;
+  List<GoodsSourceSquareRepositoryDataListSkus>? skus;
+  int? startTime;
+  int? endTime;
+  String? sourceType;
+  int? hidden;
+  int? draft;
+  int? isDraftReaded;
+  // List<dynamic> variables;
+  String? tagCode;
+  String? tagName;
+  int? autoAgent;
+  int? agentNum;
+  int? onshelfNum;
+  bool? agented;
+  // dynamic currentAuditProductSub;
+  String? logistictempCode;
+  GoodsSourceSquareRepositoryDataListOrderLogisticsTemple? orderLogisticsTemple;
+  int? agentUnreaded;
+  List<GoodsSourceSquareRepositoryDataListCategoryCodes>? categoryCodes;
+  String? introduce;
+  int? isLockSku;
+  int? isLockInrewardBonus;
+  int? createdUserId;
+  String? createdUserName;
+  int? sellOut;
+  // dynamic travelEventType;
+  int? houseEventCount;
+  // dynamic estateProductInfo;
+  String? productCode;
+  int? retailPrice;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  String? formsJson;
+  List<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus>?
       homeFurnishingSkus;
-  late int isCOD;
-  late String returnAbleEnum;
-  late String autoDrawbackEnum;
-  late String autoAgentEnum;
-  late String statusName;
-  late String typeCodeEnum;
-  late String sourceTypeEnum;
-  late String sourceTypeName;
-  late int priceYuan;
-  late GoodsSourceSquareRepositoryDataListFileJsonObj fileJsonObj;
-  late GoodsSourceSquareRepositoryDataListOrderRealEstateAttach
+  int? isCOD;
+  String? returnAbleEnum;
+  String? autoDrawbackEnum;
+  String? autoAgentEnum;
+  String? statusName;
+  String? typeCodeEnum;
+  String? sourceTypeEnum;
+  String? sourceTypeName;
+  int? priceYuan;
+  GoodsSourceSquareRepositoryDataListFileJsonObj? fileJsonObj;
+  GoodsSourceSquareRepositoryDataListOrderRealEstateAttach?
       orderRealEstateAttach;
-  // late dynamic estateCode;
-  // late dynamic estateProductCode;
-  // late dynamic estateMerchantCode;
-  // late dynamic estateTitle;
-  late int estateStatus;
-  late int estateSellingPriceType;
-  // late dynamic estatePrice;
-  late int estateIsNegotiable;
-  // late dynamic estateBuildingArea;
-  // late dynamic estatePanoramicUrl;
-  // late dynamic estateEditAddr;
-  // late dynamic estateCity;
-  // late dynamic estateAddress;
-  // late dynamic estateLng;
-  // late dynamic estateLat;
-  // late dynamic estateCoverImg;
-  // late dynamic estateType;
-  // late dynamic estateUnitDesc;
-  // late dynamic projectType;
-  // late dynamic propertyType;
-  // late dynamic qualification;
-  // late dynamic orderRealEstateExpandModules;
-  // late dynamic orderRealEstateSurroundingInfos;
-  // late dynamic orderRealEstateUnitInfos;
-  // late dynamic orderRealEstateTags;
-  // late dynamic expandModuleJson;
-  // late dynamic surroundingInfoJson;
-  // late dynamic unitInfoJson;
-  // late dynamic tagJson;
-  // late dynamic sourceAgentList;
-  // late dynamic attachSpec;
-  late List<GoodsSourceSquareRepositoryDataListAttachSpecList> attachSpecList;
+  // dynamic estateCode;
+  // dynamic estateProductCode;
+  // dynamic estateMerchantCode;
+  // dynamic estateTitle;
+  int? estateStatus;
+  int? estateSellingPriceType;
+  // dynamic estatePrice;
+  int? estateIsNegotiable;
+  // dynamic estateBuildingArea;
+  // dynamic estatePanoramicUrl;
+  // dynamic estateEditAddr;
+  // dynamic estateCity;
+  // dynamic estateAddress;
+  // dynamic estateLng;
+  // dynamic estateLat;
+  // dynamic estateCoverImg;
+  // dynamic estateType;
+  // dynamic estateUnitDesc;
+  // dynamic projectType;
+  // dynamic propertyType;
+  // dynamic qualification;
+  // dynamic orderRealEstateExpandModules;
+  // dynamic orderRealEstateSurroundingInfos;
+  // dynamic orderRealEstateUnitInfos;
+  // dynamic orderRealEstateTags;
+  // dynamic expandModuleJson;
+  // dynamic surroundingInfoJson;
+  // dynamic unitInfoJson;
+  // dynamic tagJson;
+  // dynamic sourceAgentList;
+  // dynamic attachSpec;
+  List<GoodsSourceSquareRepositoryDataListAttachSpecList>? attachSpecList;
 }
 
 class GoodsSourceSquareRepositoryDataListStore
     with JsonConvert<GoodsSourceSquareRepositoryDataListStore> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String userId;
-  late String checkInType;
-  late int checkInFee;
-  late int checkInST;
-  late int checkInET;
-  // late dynamic channelType;
-  // late dynamic reason;
-  // late dynamic reasonUrl;
-  late String merchantType;
-  // late dynamic merchantTypeAudit;
-  // late dynamic merchantTypeAuditTime;
-  late String promoterId;
-  // late dynamic promoterCT;
-  late GoodsSourceSquareRepositoryDataListStoreMerchantCity merchantCity;
-  // late dynamic merchantProvince;
-  // late dynamic merchantArea;
-  late String merchantCityId;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? userId;
+  String? checkInType;
+  int? checkInFee;
+  int? checkInST;
+  int? checkInET;
+  // dynamic channelType;
+  // dynamic reason;
+  // dynamic reasonUrl;
+  String? merchantType;
+  // dynamic merchantTypeAudit;
+  // dynamic merchantTypeAuditTime;
+  String? promoterId;
+  // dynamic promoterCT;
+  GoodsSourceSquareRepositoryDataListStoreMerchantCity? merchantCity;
+  // dynamic merchantProvince;
+  // dynamic merchantArea;
+  String? merchantCityId;
   String? name;
-  late String shortName;
-  late String phone;
-  late int hiddenPhone;
-  late String addr;
-  late String bg;
-  late List<String> bgUrls;
-  // late dynamic openingTime;
-  late double lng;
-  late double lat;
-  // late dynamic intro;
-  late String userName;
-  late String userNickname;
-  late String userPhone;
-  late int hot;
+  String? shortName;
+  String? phone;
+  int? hiddenPhone;
+  String? addr;
+  String? bg;
+  List<String>? bgUrls;
+  // dynamic openingTime;
+  double? lng;
+  double? lat;
+  // dynamic intro;
+  String? userName;
+  String? userNickname;
+  String? userPhone;
+  int? hot;
   String? userHeadimg;
-  late int hotRankLocal;
-  late int hotRankProvince;
-  late int hotRankCountry;
-  late String tagCode;
-  late String tagName;
-  late String tagNameBig;
-  late int tagRankLocal;
-  late int tagRankProvince;
-  late int tagRankCountry;
-  late int hidden;
-  late int distance;
-  late String tagCodeBig;
-  late int lookEachOther;
-  late int isFavorites;
-  // late dynamic favoritesUserId;
-  late int nature;
-  late String incharge;
-  late String inchargePhone;
-  late String headimg;
-  // late dynamic docs;
-  // late dynamic albumBg;
-  late int certified;
-  // late dynamic template;
-  // late dynamic templates;
-  late int offlinePayment;
-  late int trial;
-  // late dynamic trialET;
-  late int trialMerchant;
-  late int trialChannel;
-  late int trialUltimate;
-  late int trialDemotionMerchant;
-  late int trialDemotionChannel;
-  // late dynamic isLive;
-  // late dynamic recordingUrl;
-  late int cardNum;
-  // late dynamic amapGeo;
-  late bool eventNews;
-  // late dynamic vr;
-  late String statusName;
-  late String natureName;
-  late String hiddenPhoneSrc;
-  late int official;
-  late int ultimate;
-  late int merchantTypeStatus;
-  late int channelET;
-  late int ultimateET;
-  late int channel;
+  int? hotRankLocal;
+  int? hotRankProvince;
+  int? hotRankCountry;
+  String? tagCode;
+  String? tagName;
+  String? tagNameBig;
+  int? tagRankLocal;
+  int? tagRankProvince;
+  int? tagRankCountry;
+  int? hidden;
+  int? distance;
+  String? tagCodeBig;
+  int? lookEachOther;
+  int? isFavorites;
+  // dynamic favoritesUserId;
+  int? nature;
+  String? incharge;
+  String? inchargePhone;
+  String? headimg;
+  // dynamic docs;
+  // dynamic albumBg;
+  int? certified;
+  // dynamic template;
+  // dynamic templates;
+  int? offlinePayment;
+  int? trial;
+  // dynamic trialET;
+  int? trialMerchant;
+  int? trialChannel;
+  int? trialUltimate;
+  int? trialDemotionMerchant;
+  int? trialDemotionChannel;
+  // dynamic isLive;
+  // dynamic recordingUrl;
+  int? cardNum;
+  // dynamic amapGeo;
+  bool? eventNews;
+  // dynamic vr;
+  String? statusName;
+  String? natureName;
+  String? hiddenPhoneSrc;
+  int? official;
+  int? ultimate;
+  int? merchantTypeStatus;
+  int? channelET;
+  int? ultimateET;
+  int? channel;
 }
 
 class GoodsSourceSquareRepositoryDataListStoreMerchantCity
     with JsonConvert<GoodsSourceSquareRepositoryDataListStoreMerchantCity> {
-  late String id;
-  late String code;
-  // late dynamic pcode;
-  late String name;
-  late String cityCode;
-  late int agentUserId;
-  late String agentUserName;
-  late int sort;
-  late double lng;
-  late double lat;
-  late int tid;
-  late String orderCode;
-  late String pcodeStr;
+  String? id;
+  String? code;
+  // dynamic pcode;
+  String? name;
+  String? cityCode;
+  int? agentUserId;
+  String? agentUserName;
+  int? sort;
+  double? lng;
+  double? lat;
+  int? tid;
+  String? orderCode;
+  String? pcodeStr;
 }
 
 class GoodsSourceSquareRepositoryDataListSkus
     with JsonConvert<GoodsSourceSquareRepositoryDataListSkus> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String productCode;
-  late String name;
-  late int price;
-  late int suggestedPrice;
-  late int damagePrice;
-  late int stock;
-  late String url;
-  late String properties;
-  // late dynamic productSpecs;
-  late int weight;
-  // late dynamic newsInfo;
-  // late dynamic storeCode;
-  // late dynamic newsId;
-  late int sharePartnerBonus;
-  late int causePartnerBonus;
-  // late dynamic retailPrice;
-  late String suggestedPriceYuan;
-  late String damagePriceYuan;
-  late String priceYuan;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? productCode;
+  String? name;
+  int? price;
+  int? suggestedPrice;
+  int? damagePrice;
+  int? stock;
+  String? url;
+  String? properties;
+  // dynamic productSpecs;
+  int? weight;
+  // dynamic newsInfo;
+  // dynamic storeCode;
+  // dynamic newsId;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  // dynamic retailPrice;
+  String? suggestedPriceYuan;
+  String? damagePriceYuan;
+  String? priceYuan;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderLogisticsTemple
     with JsonConvert<GoodsSourceSquareRepositoryDataListOrderLogisticsTemple> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String name;
-  late String storeCode;
-  late String sourceAddress;
-  late String sourceProvinceCode;
-  late String sourceCityCode;
-  late String sourceAreaCode;
-  late String sourceProvinceName;
-  late String sourceCityName;
-  late String sourceAreaName;
-  late String sourceAllAddress;
-  late String createdUserId;
-  late String createdUserName;
-  // late dynamic modifiedUserId;
-  // late dynamic modifiedUserName;
-  // late dynamic productCode;
-  late int chargeType;
-  // late dynamic freeShippAreaList;
-  // late dynamic payAreaList;
-  // late dynamic notlogisticAreaList;
-  // late dynamic chargerDetailList;
-  late int isAllFreeShipp;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? name;
+  String? storeCode;
+  String? sourceAddress;
+  String? sourceProvinceCode;
+  String? sourceCityCode;
+  String? sourceAreaCode;
+  String? sourceProvinceName;
+  String? sourceCityName;
+  String? sourceAreaName;
+  String? sourceAllAddress;
+  String? createdUserId;
+  String? createdUserName;
+  // dynamic modifiedUserId;
+  // dynamic modifiedUserName;
+  // dynamic productCode;
+  int? chargeType;
+  // dynamic freeShippAreaList;
+  // dynamic payAreaList;
+  // dynamic notlogisticAreaList;
+  // dynamic chargerDetailList;
+  int? isAllFreeShipp;
 }
 
 class GoodsSourceSquareRepositoryDataListCategoryCodes
     with JsonConvert<GoodsSourceSquareRepositoryDataListCategoryCodes> {
-  late String name;
-  late String typeCode;
+  String? name;
+  String? typeCode;
 }
 
 class GoodsSourceSquareRepositoryDataListHomeFurnishingSkus
     with JsonConvert<GoodsSourceSquareRepositoryDataListHomeFurnishingSkus> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late int status;
-  late String code;
-  late String productCode;
-  late String name;
-  late int price;
-  late int suggestedPrice;
-  late int damagePrice;
-  late int stock;
-  late String url;
-  late String properties;
-  // late dynamic productSpecs;
-  late int weight;
-  // late dynamic newsInfo;
-  // late dynamic storeCode;
-  // late dynamic newsId;
-  late int sharePartnerBonus;
-  late int causePartnerBonus;
-  late int retailPrice;
-  late String suggestedPriceYuan;
-  late String damagePriceYuan;
-  late String priceYuan;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  int? status;
+  String? code;
+  String? productCode;
+  String? name;
+  int? price;
+  int? suggestedPrice;
+  int? damagePrice;
+  int? stock;
+  String? url;
+  String? properties;
+  // dynamic productSpecs;
+  int? weight;
+  // dynamic newsInfo;
+  // dynamic storeCode;
+  // dynamic newsId;
+  int? sharePartnerBonus;
+  int? causePartnerBonus;
+  int? retailPrice;
+  String? suggestedPriceYuan;
+  String? damagePriceYuan;
+  String? priceYuan;
 }
 
 class GoodsSourceSquareRepositoryDataListFileJsonObj
     with JsonConvert<GoodsSourceSquareRepositoryDataListFileJsonObj> {
-  late List<String> illustration;
-  late List<String> longPicture;
+  List<String>? illustration;
+  List<String>? longPicture;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderRealEstateAttach
     with JsonConvert<GoodsSourceSquareRepositoryDataListOrderRealEstateAttach> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String code;
-  late String productCode;
-  late String merchantCode;
-  late String title;
-  late int estateStatus;
-  late int sellingPriceType;
-  late String price;
-  late int isNegotiable;
-  late String buildingArea;
-  // late dynamic panoramicUrl;
-  late String editAddr;
-  late String city;
-  late String address;
-  late String lng;
-  late String lat;
-  // late dynamic coverImg;
-  late String type;
-  late String unitDesc;
-  // late dynamic projectType;
-  // late dynamic propertyType;
-  // late dynamic qualification;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules>
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? code;
+  String? productCode;
+  String? merchantCode;
+  String? title;
+  int? estateStatus;
+  int? sellingPriceType;
+  String? price;
+  int? isNegotiable;
+  String? buildingArea;
+  // dynamic panoramicUrl;
+  String? editAddr;
+  String? city;
+  String? address;
+  String? lng;
+  String? lat;
+  // dynamic coverImg;
+  String? type;
+  String? unitDesc;
+  // dynamic projectType;
+  // dynamic propertyType;
+  // dynamic qualification;
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules>?
       estateExpandModules;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos>
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos>?
       estateSurroundingInfos;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos>
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos>?
       estateUnitInfos;
-  late List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags>
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags>?
       estateTags;
 }
 
@@ -400,15 +396,14 @@ class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModule
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String relatedCode;
-  late String title;
-  late String type;
-  // late dynamic contentJson;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry>
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? relatedCode;
+  String? title;
+  String? type;
+  // dynamic contentJson;
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry>?
       entry;
 }
 
@@ -416,59 +411,57 @@ class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModule
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry> {
-  late String title;
-  late String details;
+  String? title;
+  String? details;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String estateCode;
-  late String title;
-  late dynamic tag;
-  late dynamic type;
-  late dynamic description;
-  late dynamic lng;
-  late dynamic lat;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? estateCode;
+  String? title;
+  dynamic tag;
+  dynamic type;
+  dynamic description;
+  dynamic lng;
+  dynamic lat;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String code;
-  late String estateCode;
-  late String title;
-  late String sellingPriceType;
-  late String price;
-  late int isNegotiable;
-  late String unitStructure;
-  late String usageArea;
-  late String panoramicUrl;
-  late dynamic mediaJson;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias>
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? code;
+  String? estateCode;
+  String? title;
+  String? sellingPriceType;
+  String? price;
+  int? isNegotiable;
+  String? unitStructure;
+  String? usageArea;
+  String? panoramicUrl;
+  dynamic mediaJson;
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias>?
       medias;
-  late String buildingArea;
-  late String availableArea;
-  late String unitType;
-  late String floorHeight;
-  late String unitDistribution;
-  late String downPaymentRatio;
-  late String property;
-  late String coverImg;
-  // late dynamic unitTags;
-  // late dynamic unitModules;
-  // late List<dynamic> unitExpandModulesList;
-  late List<
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList>
+  String? buildingArea;
+  String? availableArea;
+  String? unitType;
+  String? floorHeight;
+  String? unitDistribution;
+  String? downPaymentRatio;
+  String? property;
+  String? coverImg;
+  // dynamic unitTags;
+  // dynamic unitModules;
+  // List<dynamic> unitExpandModulesList;
+  List<GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList>?
       unitTagsList;
 }
 
@@ -476,36 +469,36 @@ class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMed
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias> {
-  late String type;
-  late String url;
+  String? type;
+  String? url;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String relatedCode;
-  late String type;
-  late String tag;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? relatedCode;
+  String? type;
+  String? tag;
 }
 
 class GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags
     with
         JsonConvert<
             GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags> {
-  late String id;
-  late int createdTime;
-  late int modifiedTime;
-  late String relatedCode;
-  late String type;
-  late String tag;
+  String? id;
+  int? createdTime;
+  int? modifiedTime;
+  String? relatedCode;
+  String? type;
+  String? tag;
 }
 
 class GoodsSourceSquareRepositoryDataListAttachSpecList
     with JsonConvert<GoodsSourceSquareRepositoryDataListAttachSpecList> {
-  late String text;
-  late List<String> values;
+  String? text;
+  List<String>? values;
 }

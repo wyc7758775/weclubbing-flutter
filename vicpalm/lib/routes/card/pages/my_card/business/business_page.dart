@@ -2,12 +2,14 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_background_colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_product.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
@@ -22,6 +24,7 @@ import 'card/business_card_functions.dart';
 import 'card/business_card_live.dart';
 import 'card/business_card_news.dart';
 import 'card/business_card_sign.dart';
+import 'card/business_card_statistics.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -79,9 +82,6 @@ class _BusinessPageState extends State<BusinessPage>
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
-  // /// 控制器
-  // final _detailsController = Get.put(TemporaryCardDetailsController());
-
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
@@ -116,7 +116,7 @@ class _BusinessPageState extends State<BusinessPage>
             children: <Widget>[
               DSPopoverAction(
                 icon: Icons.qr_code,
-                text: '二维码',
+                text: 'qr_code'.tr,
                 onPress: () {
                   Get.toNamed<dynamic>(
                     CardPageKeys.editTemporaryCard,
@@ -140,7 +140,7 @@ class _BusinessPageState extends State<BusinessPage>
               ),
               DSPopoverAction(
                 icon: Icons.delete_outline,
-                text: '删除名片',
+                text: 'delete_clerk'.tr,
                 onPress: () {
                   if (widget.delCallBack != null) {
                     widget.delCallBack!();
@@ -186,9 +186,9 @@ class _BusinessPageState extends State<BusinessPage>
                     borderRadius:
                         BorderRadius.circular(DSCommonStyles.borderLg),
                   ),
-                  child: const Text(
-                    "返回编辑",
-                    style: TextStyle(
+                  child: Text(
+                    "back_edit".tr,
+                    style: const TextStyle(
                       color: Colors.white,
                     ),
                   ),
@@ -216,9 +216,9 @@ class _BusinessPageState extends State<BusinessPage>
                       borderRadius:
                           BorderRadius.circular(DSCommonStyles.borderLg),
                     ),
-                    child: const Text(
-                      "保存",
-                      style: TextStyle(
+                    child: Text(
+                      "save".tr,
+                      style: const TextStyle(
                         color: Colors.white,
                       ),
                     ),
@@ -298,9 +298,11 @@ class _BusinessPageState extends State<BusinessPage>
               BusinessCardFunctions(
                 editCallBack: widget.editCallBack,
               ),
+              const BusinessCardStatistics(),
+              BusinessCardSign(),
+              const BusinessCardMap(),
               BusinessCardCopartner(),
               BusinessCardLive(),
-              BusinessCardSign(),
             ],
           ),
         ));
@@ -309,16 +311,15 @@ class _BusinessPageState extends State<BusinessPage>
   Widget _buildBackgroundImageBar(BuildContext context) {
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
-          // height: 250,
           child: _cardDetailController.cardDetails.bgskinUrl == null
               ? Container(
                   width: MediaQuery.of(context).size.width,
                   height: 250,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     // borderRadius: BorderRadius.circular(12),
-                    borderRadius:
-                        BorderRadius.vertical(bottom: Radius.circular(32)),
-                    color: Colors.blue,
+                    borderRadius: const BorderRadius.vertical(
+                        bottom: Radius.circular(32)),
+                    color: BusinessCardBgColor.blue,
                   ),
                 )
               : DSImage.network(
@@ -381,17 +382,19 @@ class _BusinessPageState extends State<BusinessPage>
   }
 
   Widget _buildTabList(BuildContext context) {
-    return DSTabBarView(
-        controller: _tabController,
-        children: _cardDetailController.menuSort == '0'
-            ? [
-                const BusinessCardProduct(),
-                const BusinessCardNews(),
-              ]
-            : [
-                const BusinessCardNews(),
-                const BusinessCardProduct(),
-              ]);
+    return Obx(() {
+      return DSTabBarView(
+          controller: _tabController,
+          children: _cardDetailController.menuSort == '0'
+              ? [
+                  const BusinessCardProduct(),
+                  const BusinessCardNews(),
+                ]
+              : [
+                  const BusinessCardNews(),
+                  const BusinessCardProduct(),
+                ]);
+    });
   }
 
   @override

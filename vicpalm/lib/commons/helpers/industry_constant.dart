@@ -24,7 +24,9 @@ class IndustryConstant {
   // static const String wxMinIdZCRS = "gh_71345c071922";
   // // static const String wxMinIdZCRS = "gh_40465a8f5d64"; // 没有企业版本
   // // static const String wxMinAppIdZCRS = 'wx6d7d3c07c837534e';//
-  // static const String wxMinAppIdZCRS = 'wx827e01ca3d4ec7d5'; //
+
+  /// 截止2020年12月10月 公司的小程序还是这个
+  static const String wxMinAppIdZCRS = 'wx827e01ca3d4ec7d5';
 
   ///协议
   ///关于我们

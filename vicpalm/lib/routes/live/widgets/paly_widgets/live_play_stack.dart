@@ -120,15 +120,15 @@ class LivePlayStack extends StatelessWidget {
         isFullScreen: controller.aliPlayerController.isFullScreen,
         replay: controller.url.endsWith('mp4'),
         isCollect: controller.merchantInfo.merchant?.isFavorites == 0,
-        count: controller.chatroomInfo.affiliationsCount.toString(),
+        count: "${controller.chatroomInfo.affiliationsCount ?? 0}",
         isPrivate: controller.chatroomInfo.isPrivate == 1,
         title: (controller.chatroomInfo.description == "未设置"
                 ? controller.chatroomInfo.name
                 : controller.chatroomInfo.description) ??
             "",
         refresh: () {
-          DSToast.show(text: "${controller.showDatabase}");
-          // DSToast.show(text: "shuaxin");
+          //刷新
+          DSToast.show(text: "shuaxin ${controller.showDatabase}");
         },
         collect: () {
           controller.merchantInfo.merchant?.isFavorites == 0
@@ -348,12 +348,13 @@ class LivePlayStack extends StatelessWidget {
                           CardPageKeys.applyCard,
                           arguments: {
                             "item": ApplyRequest(
-                                merchantCode:
-                                    controller.merchantInfo.merchant?.code ??
-                                        "",
-                                company:
-                                    controller.merchantInfo.merchant?.name ??
-                                        ""),
+                              merchantCode:
+                                  controller.merchantInfo.merchant?.code ?? "",
+                              company:
+                                  controller.merchantInfo.merchant?.name ?? "",
+                              bNeedAudit: true,
+                              parentUserId: controller.chatroomInfo.owner,
+                            ),
                           },
                         );
                       },

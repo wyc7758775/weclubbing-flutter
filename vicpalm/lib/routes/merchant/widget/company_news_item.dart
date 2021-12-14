@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entit
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -589,6 +590,12 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   ///
   Widget getFoot() {
+    /// 是否收藏的状态，是用实体的params里的isFavorite字段，小梁说的，前人就是这么做的
+    dynamic params = json.decode(news.params ?? "");
+    String isFavorite = "0";
+    if (params["isFavorites"] != null) {
+      isFavorite = params["isFavorites"].toString();
+    }
     return Row(
       children: [
         DSTouchable(
@@ -600,7 +607,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
                     "assets/images/merchant/icon_zan.png",
                   ),
                   size: 16,
-                  color: (news.isLike ?? false)
+                  color: isFavorite == "1"
                       ? DSColors.color_FF6300
                       : DSColors.black6,
                 ),
@@ -650,10 +657,17 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
             popoverBuilder: (context) {
               return DSPopoverActions(
                 children: <Widget>[
-                  DSPopoverAction(
-                    text: news.merchant?.isFavorites == 1 ? '取消收藏' : '收藏商家',
-                    onPress: collectionMerchant,
-                  ),
+                  if (Get.find<UserController>().userInfo.merchantCode !=
+                      news.merchantCode)
+                    DSPopoverAction(
+                      text: news.merchant?.isFavorites == 1 ? '取消收藏' : '收藏商家',
+                      onPress: collectionMerchant,
+                    )
+                  else
+                    DSPopoverAction(
+                      text: news.clerk == 1 ? '取消展示' : '展示动态',
+                      onPress: merchantAction,
+                    ),
                   DSPopoverAction(
                     text: '举报商家',
                     onPress: reportMerchant,
@@ -723,6 +737,66 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
     );
   }
 
+  void merchantAction() async {
+    if (news.syncId != null) {
+      DSToast.show(text: '分店无法操作总店同步发布的动态');
+      return;
+    }
+
+    if (news.clerk == 1) {
+      clerkCancel();
+    } else {
+      if (news.status == -1) {
+        DSToast.show(text: '此条动态审核不通过，无法展示');
+        return;
+      }
+      clerkShow();
+    }
+  }
+
+  /// 取消展示
+  void clerkCancel() async {
+    Get.find<CompanyController>()
+        .merchantNewsCancel(newsId: news.id ?? "")
+        .then((value) async {
+      if (value) {
+        DSToast.show(text: "取消在名片中显示成功");
+        final value = await Get.find<CompanyController>()
+            .getNewsInfoById(id: news.id ?? "");
+
+        for (int i = 0; i < widget.dataList.length; i++) {
+          if (widget.dataList[i].merchantCode == news.merchantCode) {
+            widget.dataList[i] = value;
+          }
+        }
+        setState(() {});
+      } else {
+        DSToast.show(text: "操作成功,请稍后再试");
+      }
+    });
+  }
+
+  void clerkShow() async {
+    Get.find<CompanyController>()
+        .merchantNewsShow(newsId: news.id ?? "")
+        .then((value) async {
+      if (value) {
+        DSToast.show(text: "在名片中显示成功");
+        final value = await Get.find<CompanyController>()
+            .getNewsInfoById(id: news.id ?? "");
+
+        for (int i = 0; i < widget.dataList.length; i++) {
+          if (widget.dataList[i].merchantCode == news.merchantCode) {
+            widget.dataList[i] = value;
+          }
+        }
+        setState(() {});
+      } else {
+        DSToast.show(text: "操作成功,请稍后再试");
+      }
+    });
+  }
+
   /// 收藏商家
   void collectionMerchant() {
     Get.find<CompanyController>()
@@ -755,7 +829,7 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   /// 举报商家
   void reportMerchant() {
-    Get.toNamed<dynamic>(UserPageKeys.complaint);
+    Get.toNamed<dynamic>(UserPageKeys.promoter);
   }
 
   /// 喜欢
@@ -764,24 +838,22 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
         newId: news.id ?? "", collection: !(news.isLike ?? false));
 
     if (temp) {
-      final value =
-          await Get.find<CompanyController>().getNewsInfo(id: news.id ?? "");
-
-      if (value != null) {
-        for (int i = 0; i < widget.dataList.length; i++) {
-          if (widget.dataList[i].merchantCode == news.merchantCode) {
-            widget.dataList[i] = value;
-          }
-        }
-
-        if (value.isLike ?? false) {
-          DSToast.show(text: "已收藏");
-        } else {
-          DSToast.show(text: "已取消收藏");
-        }
-
-        setState(() {});
+      if (!(news.isLike ?? false)) {
+        DSToast.show(text: "已收藏");
+      } else {
+        DSToast.show(text: "已取消收藏");
       }
+      final value = await Get.find<CompanyController>()
+          .getNewsInfoById(id: news.id ?? "");
+
+      for (int i = 0; i < widget.dataList.length; i++) {
+        if (widget.dataList[i].merchantCode == news.merchantCode) {
+          widget.dataList[i] = value;
+        }
+      }
+      setState(() {});
+    } else {
+      DSToast.show(text: "操作失败，请稍后再试");
     }
   }
 

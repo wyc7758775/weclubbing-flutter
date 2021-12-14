@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
+import 'package:flutter/services.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -96,10 +98,9 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
               children: [
                 Text(
                   statusName,
-                  style: const TextStyle(
-                    color: Colors.black,
+                  style: TextStyle(
+                    color: Get.context!.color_grey2,
                     fontSize: 14,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(
@@ -122,10 +123,12 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
     String title = '';
     int amount = 0;
     int orTotalPrice = 0;
+    String relationType = '';
     if (_props.accountItem != null) {
       imageurl = _getGoodsImage(_props.accountItem!);
       title = _props.accountItem?.summary ?? '';
       amount = _props.accountItem?.amount ?? 0;
+      relationType = _props.accountItem?.relationType ?? '';
       // orTotalPrice = _props.accountItem?.orTotalPrice ?? 0;
     }
 
@@ -149,8 +152,8 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
                 child: imageurl != ''
                     ? DSImage.network(
                         imageurl,
-                        width: 60,
-                        height: 60,
+                        width: 90,
+                        height: 90,
                       )
                     : null,
               ),
@@ -174,11 +177,14 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
                             ),
                           ),
                         ),
+                        const SizedBox(
+                          width: 12,
+                        ),
                         Text(
-                          '¥${amount.toString()}',
+                          '¥${_livePushController.fen2Yuan(amount)}',
                           style: TextStyle(
                             fontSize: 14,
-                            color: DSColors.grey,
+                            color: Get.context!.color_black,
                           ),
                         ),
                       ],
@@ -186,73 +192,53 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
                     const SizedBox(
                       height: 15,
                     ),
-                    Text(
-                      '时长',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: DSColors.black6,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text(
-                      '2222',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: DSColors.black6,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Container(),
+                        ),
+                        Text(
+                          'x1',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Get.context!.color_grey2,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ],
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              DSTouchable(
-                child: Container(
-                  width: 60,
-                  height: 20,
-                  decoration: BoxDecoration(
-                    // color: Colors.white,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: Colors.blue,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        '确定播放',
-                        textAlign: TextAlign.center,
-                        style:
-                            CustomTheme.caption1.copyWith(color: Colors.blue),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 16,
-              ),
-              SizedBox(
-                width: 36,
-                height: 20,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset("assets/images/live/live_record_point.png",
-                        width: 12, height: 12),
-                  ],
-                ),
-              ),
-            ],
+          const SizedBox(
+            height: 12,
           ),
+          if (relationType != '' &&
+              relationType == 'relation_type_customer_order')
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  '商品总价',
+                  textAlign: TextAlign.center,
+                  style: CustomTheme.caption1.copyWith(
+                    color: Get.context!.color_grey2,
+                  ),
+                ),
+                Expanded(
+                  child: Container(),
+                ),
+                Text(
+                  '¥${_livePushController.fen2Yuan(amount)}',
+                  textAlign: TextAlign.center,
+                  style: CustomTheme.caption1.copyWith(
+                    color: Get.context!.color_grey2,
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );
@@ -281,8 +267,16 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
   Widget _footerWidget() {
     final _props = Get.arguments as LivePushAccountDetailsProps;
     int createdTime = 0;
+    String relationCode = '';
+    String relationType = '';
+    late Duration creationTime =
+        DateTime.now().millisecondsSinceEpoch.microseconds;
     if (_props.accountItem != null) {
       createdTime = _props.accountItem?.createdTime ?? 0;
+      relationCode = _props.accountItem?.relationCode ?? '';
+      relationType = _props.accountItem?.relationType ?? '';
+      int seconds = createdTime ~/ 1000;
+      creationTime = Duration(seconds: seconds);
     }
     return Expanded(
         child: Container(
@@ -293,27 +287,70 @@ class _LivePushAccountDetailsPageState extends State<LivePushAccountDetailsPage>
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
-                    Text(
-                      "待审核",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (relationType != '' &&
+                          relationType == 'relation_type_customer_order')
+                        Row(
+                          children: [
+                            Text(
+                              '订单编号：${relationCode}',
+                              style: TextStyle(
+                                color: Get.context!.color_grey2,
+                                fontSize: 14,
+                              ),
+                            ),
+                            Expanded(
+                              child: Container(),
+                            ),
+                            DSTouchable(
+                              onPress: () {
+                                final _data = ClipboardData(text: relationCode);
+                                Clipboard.setData(_data);
+                                DSToast.show(text: "复制成功");
+                              },
+                              child: Container(
+                                width: 40,
+                                height: 20,
+                                decoration: BoxDecoration(
+                                  // color: Colors.white,
+                                  borderRadius: BorderRadius.circular(2),
+                                  border: Border.all(
+                                    color: Get.context!.color_grey2,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      '复制',
+                                      textAlign: TextAlign.center,
+                                      style: CustomTheme.caption1.copyWith(
+                                        color: Get.context!.color_grey2,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      const SizedBox(
+                        height: 4,
                       ),
-                    ),
-                    Text(
-                      "80",
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    )
-                  ],
+                      Text(
+                        '创建日期：${creationTime.dateTime.format(format: 'yyyy-MM-dd HH:mm:ss')}',
+                        style: TextStyle(
+                          color: Get.context!.color_grey2,
+                          fontSize: 14,
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ],
             ))));

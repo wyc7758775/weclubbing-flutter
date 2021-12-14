@@ -33,6 +33,8 @@ class QuickMapAddress extends StatefulWidget {
     this.titleName = "定位地址",
     this.paddingEdge = 16,
     this.borderRadius = 12,
+    this.warnText = "",
+    this.examineStatus = false,
   }) : super(key: key);
 
   ///经度
@@ -70,6 +72,12 @@ class QuickMapAddress extends StatefulWidget {
 
   ///
   final String? titleName;
+
+  ///审核提示
+  final String? warnText;
+
+  ///是审核中
+  final bool? examineStatus;
 
   @override
   _QuickMapAddressState createState() => _QuickMapAddressState();
@@ -121,12 +129,44 @@ class _QuickMapAddressState extends State<QuickMapAddress> {
                 ],
               ),
               SizedBox(
-                width: 100,
-                child: Text(
-                  "${widget.titleName}",
-                  style: context.t16.normal,
-                ),
-              ),
+                  width: 200,
+                  child: Row(
+                    children: [
+                      Text(
+                        "${widget.titleName}",
+                        style: context.t16.normal,
+                      ),
+                      if (widget.warnText != "")
+                        DSTouchable(
+                          onPress: () {
+                            DSDialog.show(
+                                titleText: "拒绝理由",
+                                cancelText: null,
+                                messageText: widget.warnText,
+                                onConfirm: () {
+                                  /// 直接调起支付
+                                });
+                          },
+                          child: Row(
+                            children: [
+                              const SizedBox(
+                                height: 40,
+                              ),
+                              DSImage.asset(
+                                "assets/images/settlein/icon_circle_question.png",
+                                width: 14,
+                                height: 14,
+                              ),
+                              const SizedBox(width: 6),
+                              Text("查看拒绝理由",
+                                  style: context.t11.color_red(context))
+                            ],
+                          ),
+                        ),
+                      if (widget.examineStatus == true)
+                        Text("审核中", style: context.t11.color_red(context))
+                    ],
+                  )),
             ],
           ),
           const SizedBox(

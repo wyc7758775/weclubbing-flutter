@@ -35,7 +35,7 @@ class OrderController extends GetxController with OrderMakeService {
   OrderController();
 
   ///用户控制器
-  final _userController = Get.put(UserController());
+  final _userController = Get.find<UserController>();
 
   /// orderitem 控制器
   final _orderItemController = Get.put(OrderItemController());
