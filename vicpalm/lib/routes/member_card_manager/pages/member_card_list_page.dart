@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/commons/utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
@@ -30,7 +31,10 @@ class MemberCardListPage extends GetView<MemberCardListController> {
         centerTitle: false,
         actions: [
           Container(
-            width: MediaQuery.of(context).size.width - 200,
+            width: MediaQuery
+                .of(context)
+                .size
+                .width - 200,
             height: 30,
             margin: EdgeInsets.only(right: context.wbSize.s12),
             alignment: Alignment.centerLeft,
@@ -46,22 +50,21 @@ class MemberCardListPage extends GetView<MemberCardListController> {
                 hintText: '搜索公司名寻找会员卡',
                 enabledBorder: OutlineInputBorder(
                   borderSide:
-                      BorderSide(color: context.color_grey4, width: 0.5),
+                  BorderSide(color: context.color_grey4, width: 0.5),
                   borderRadius: const BorderRadius.all(Radius.circular(15)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderSide:
-                      BorderSide(color: context.color_grey4, width: 0.5),
+                  BorderSide(color: context.color_grey4, width: 0.5),
                   borderRadius: const BorderRadius.all(Radius.circular(15)),
                 ),
               ),
-              buildCounter: (
-                BuildContext context, {
+              buildCounter: (BuildContext context, {
                 required int currentLength,
                 required int? maxLength,
                 required bool isFocused,
               }) =>
-                  null,
+              null,
               onSubmitted: controller.search,
             ),
           )
@@ -81,20 +84,7 @@ class MemberCardListPage extends GetView<MemberCardListController> {
     }
     return Builder(
       builder: (BuildContext context) {
-        Color _textColor = context.color_white;
-        switch (item.remarks) {
-          case 'blue':
-          case 'lavender':
-          case 'black':
-            _textColor = context.color_white;
-            break;
-          case 'blackGold':
-            _textColor = const Color(0xffEDDBB9);
-            break;
-          case 'golden':
-            _textColor = const Color(0xff37424D);
-            break;
-        }
+        final _textColor = getTextColorByRemarks(context, item.remarks);
         return GestureDetector(
           onTap: () {
             Get.toNamed<void>(
