@@ -53,8 +53,10 @@ class _BusinessCardNewsState extends State<BusinessCardNews>
       itemBuilder: _itemBuilder,
       sliversBuilder: (context, list) => [
         SliverToBoxAdapter(
-          child: BusinessCardNewsHeader(
-            cardDetails: _cardDetailController.cardDetails,
+          child: Obx(
+            () => BusinessCardNewsHeader(
+              cardDetails: _cardDetailController.cardDetails,
+            ),
           ),
         ),
         SliverPinnedToBoxAdapter(
