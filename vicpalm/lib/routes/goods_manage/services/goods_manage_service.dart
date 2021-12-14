@@ -476,4 +476,29 @@ mixin GoodsManageService {
     }
     return false;
   }
+
+  /// 请求智能名片是否能发布商品
+  /// * 参数
+  ///
+  /// * [storeCode] 类型: [String], 商家code
+  /// 返回结果：true：可以发布，false：不可以发布
+  Future<bool> check365AllowPushEventReq(String storeCode) async {
+    try {
+      final _result = await ApiClient().getResult<Map<String, dynamic>>(
+        path: GoodsManageApiKeys.check365AllowPushEvent,
+        showLoading: true,
+        query: <String, dynamic>{
+          "storeCode": storeCode,
+        },
+      );
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'check365AllowPushEvent',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
 }

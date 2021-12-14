@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_
 import 'package:com_weclubbing_vicpalm/commons/api_client/interceptors/response_unauthorized_error_interceptor.dart';
 import 'package:com_weclubbing_vicpalm/commons/api_client/transformer/isolate_transformer.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' show Trans;
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:dio/adapter.dart';
@@ -214,11 +215,16 @@ class ApiClient extends DioForNative {
         );
       }
       return _result;
-    } catch (err) {
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'ApiClient request error',
+        error: error,
+        stackTrace: stackTrace,
+      );
       _clearRequest(_requestId);
       _hideLoading();
       onError?.call();
-      final _result = _responseDioErrorHandler<T>(err);
+      final _result = _responseDioErrorHandler<T>(error);
       _showErrorToast(
         text: _result.message ?? 'response_error'.tr,
         showErrorToast: showErrorToast,
@@ -241,7 +247,12 @@ class ApiClient extends DioForNative {
     }
     try {
       return ApiClientResult<T>.fromJson(res.data as Map<String, dynamic>?);
-    } catch (_) {
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'ApiClientResult parse error',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return _responseDioErrorHandler(JsonDecodeError());
     }
   }

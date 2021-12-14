@@ -3,11 +3,10 @@ import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_aliplayer/flutter_aliplayer.dart';
-import 'package:flutter_aliplayer/flutter_aliplayer_factory.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'ali_player.dart';

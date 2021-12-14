@@ -122,30 +122,20 @@ class _LivePushPrepareDetailsPageState
                 if (pageType == 'add') {
                   final _liveStartController =
                       Get.find<LiveStartPushController>();
-                  final getAddPrepare =
-                      _livePushController.getLoadAddandEditorPrepare(
-                          title: livePushPrepareTitle,
-                          bgUrl: livePushPrepareImage,
-                          beginTime: livePushPrepareTime.inSeconds,
-                          chatroomId: _liveStartController.chatroomData.id);
-                  if (getAddPrepare != null) {
-                    /// 新增成功
-                    Get.back<void>();
-                  }
+                  _livePushController.getLoadAddandEditorPrepare(
+                      title: livePushPrepareTitle,
+                      bgUrl: livePushPrepareImage,
+                      beginTime: livePushPrepareTime.inSeconds,
+                      chatroomId: _liveStartController.chatroomData.id);
                 } else {
                   final _props = Get.arguments as LivePushPrepareDetailsProps;
                   if (_props.prepareItem != null &&
                       _props.prepareItem!.id != null) {
-                    final getEditorPrepare =
-                        _livePushController.getLoadAddandEditorPrepare(
-                            title: livePushPrepareTitle,
-                            bgUrl: livePushPrepareImage,
-                            beginTime: livePushPrepareTime.inSeconds,
-                            id: _props.prepareItem!.id.toString());
-                    if (getEditorPrepare != null) {
-                      /// 编辑成功
-                      Get.back<void>();
-                    }
+                    _livePushController.getLoadAddandEditorPrepare(
+                        title: livePushPrepareTitle,
+                        bgUrl: livePushPrepareImage,
+                        beginTime: livePushPrepareTime.inSeconds,
+                        id: _props.prepareItem!.id.toString());
                   }
                 }
               },

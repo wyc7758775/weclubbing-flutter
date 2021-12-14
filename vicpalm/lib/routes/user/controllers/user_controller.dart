@@ -120,6 +120,7 @@ class UserController extends GetxController with UserService, UserTabService {
   void deleteUserMerchantFunctionEntity() {
     _userMerchantFunctionEntity(UserMerchantFunctionEntity());
   }
+
   /// 删除缓存人员管理数据
   void deleteUserManagementSasReponseEntity() {
     _managementSasData(ManagementSasReponseEntity());
@@ -570,7 +571,5 @@ class UserController extends GetxController with UserService, UserTabService {
     deleteCachedSettlement();
     deleteUserMerchantFunctionEntity();
     deleteUserManagementSasReponseEntity();
-    // _overviewData(OverviewUserResponseEntity());
-    // _overviewData(OverviewUserResponseEntity());
   }
 }

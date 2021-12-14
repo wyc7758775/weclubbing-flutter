@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:get/get.dart';
@@ -16,6 +17,10 @@ class MerchantPartnerNews extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (merchantInfo.merchant?.code == SettleTypeKeys.personal365store) {
+      return Container();
+    }
+
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(CompanyPageKeys.merchantPartnerNews,

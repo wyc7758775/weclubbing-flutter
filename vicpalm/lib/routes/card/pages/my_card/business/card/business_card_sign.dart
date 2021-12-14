@@ -7,6 +7,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -58,7 +59,7 @@ class BusinessCardSign extends StatelessWidget {
   Widget _buildTitle() {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Text(
-        '名片签名',
+        'signContext'.tr,
         style: Get.context!.t16.fw700,
       ),
       if (_cardDetailController.isMind)
@@ -69,17 +70,22 @@ class BusinessCardSign extends StatelessWidget {
 
   Widget _buildContext() {
     return DSLoader(
-        request: () async {
-          await _cardDetailController.getSignLast();
-          return const DSLoaderEvent.done();
-        },
-        builder: (BuildContext context) => Obx(() => Row(
-              children: [
-                Text(
-                  _cardDetailController.signContextLast,
-                  style: Get.context!.t13.fw500.color_27292b(Get.context!),
-                ),
-              ],
-            )));
+      request: () async {
+        await _cardDetailController.getSignLast();
+        return const DSLoaderEvent.done();
+      },
+      builder: (BuildContext context) => Obx(
+        () => Row(
+          children: [
+            Expanded(
+              child: Text(
+                _cardDetailController.signContextLast,
+                style: Get.context!.t13.fw500.color_27292b(Get.context!),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

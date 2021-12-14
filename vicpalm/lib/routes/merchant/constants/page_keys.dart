@@ -6,6 +6,9 @@ class CompanyPageKeys {
   ///标杆商家路由
   static const String benchmarkingBusinessPage = '/benchmarkingBusinessPage';
 
+  ///  成为标杆商家
+  static const String becomeBenchmarkMerchant = "/becomeBenchmarkMerchant";
+
   /// 企业导航
   static const String merchantNavigation = "/merchantNavigation";
 

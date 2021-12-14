@@ -121,7 +121,7 @@ class _ExtendedNestedScrollViewWithBounceCoordinator
   Iterable<_ExtendedNestedScrollPosition> get _shouldScrollToTopInnerPositions {
     return _innerController.nestedPositions.where(
         (_ExtendedNestedScrollPosition element) =>
-            !element.isActive && element.pixels.notZero);
+            !element.isActived && element.pixels.notZero);
   }
 
   /// 内部列表位置
@@ -188,7 +188,8 @@ class _ExtendedNestedScrollViewWithBounceCoordinator
   @override
   double unnestOffset(double value, _NestedScrollPosition source) {
     if (source == _outerPosition) {
-      if (_innerPosition!.pixels > _innerPosition!.minScrollExtent) {
+      if (_innerPosition != null &&
+          _innerPosition!.pixels > _innerPosition!.minScrollExtent) {
         // inner在滚动，以inner位置为基准
         return source.maxScrollExtent +
             _innerPosition!.pixels -

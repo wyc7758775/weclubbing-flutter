@@ -158,6 +158,11 @@ companyNewsListFromJson(CompanyNewsList data, Map<String, dynamic> json) {
 	if (json['isToll'] != null) {
 		data.isToll = json['isToll'].toString();
 	}
+	if (json['syncId'] != null) {
+		data.syncId = json['syncId'] is String
+				? int.tryParse(json['syncId'])
+				: json['syncId'].toInt();
+	}
 	return data;
 }
 
@@ -188,6 +193,7 @@ Map<String, dynamic> companyNewsListToJson(CompanyNewsList entity) {
 	data['userId'] = entity.userId;
 	data['clerk'] = entity.clerk;
 	data['isToll'] = entity.isToll;
+	data['syncId'] = entity.syncId;
 	return data;
 }
 
