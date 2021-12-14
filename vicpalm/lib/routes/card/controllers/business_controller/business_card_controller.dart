@@ -538,5 +538,7 @@ class BusinessCardController extends GetxController
     _cardDetailController.initDate();
     _cardDetailController.initService();
     _cardDetailController.getMenuNames();
+    newDSListController.silentRefresh();
+    _cardDetailController.productSListController.silentRefresh();
   }
 }
