@@ -134,9 +134,7 @@ class _CertificationPageState extends State<CertificationPage> {
                 return _certificationController.creditCodeRelated.max != null
                     ? Text(
                         "一张营业执照只能绑定${_certificationController.creditCodeRelated.max}个掌创人生账户",
-                        style: const TextStyle(
-                          color: Colors.blue,
-                        ),
+                        style: context.t14.color_primary(context),
                       )
                     : Container();
               }),

@@ -28,13 +28,12 @@ class ApplyRequest {
   /// 是否是管理
   bool? isManage;
 
-  ///  是否需要审核
+  /// 是否需要商家审核
   bool? bNeedAudit;
 
+  /// 不知道是什么,抄的
   String? parentUserId;
 
-  /// 是否需要商家审核
-  /// 不知道是什么,抄的
   /// 构造函数
   ApplyRequest({
     required this.merchantCode,

@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/11/1 20:29
 /// 说明: 入驻企业item
@@ -45,7 +46,7 @@ class MerchantItemPage extends StatelessWidget {
       },
       child: Container(
         // color: Colors.orange,
-        color: DSColors.white,
+        color: context.color_ffffff,
         padding: EdgeInsets.symmetric(
           horizontal: DSCommonStyles.spacingSm,
           vertical: DSCommonStyles.spacingMd,
@@ -62,10 +63,7 @@ class MerchantItemPage extends StatelessWidget {
                     name ?? "姓名",
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: context.t16.bold,
                   ),
                 ),
                 const SizedBox(
@@ -77,15 +75,12 @@ class MerchantItemPage extends StatelessWidget {
                     vertical: 1,
                   ),
                   decoration: BoxDecoration(
-                    color: DSColors.primaryColor.withOpacity(0.05),
+                    color: context.color_primary.withOpacity(0.05),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     tagName ?? "--",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: DSColors.primaryColor,
-                    ),
+                    style: context.t12.color_primary(context),
                   ),
                 ),
               ],
@@ -96,7 +91,7 @@ class MerchantItemPage extends StatelessWidget {
               ),
               width: MediaQuery.of(context).size.width,
               height: 0.5,
-              color: DSColors.borderColor,
+              color: context.color_f1f2f5,
             ),
             Row(
               children: [
@@ -117,15 +112,12 @@ class MerchantItemPage extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: DSColors.color_FF6300,
+                      color: context.color_ff6300,
                     ),
                   ),
                   child: Text(
                     free ?? false ? "免费入驻" : "缴费入驻",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: DSColors.color_FF6300,
-                    ),
+                    style: context.t12.color_ff6300(context),
                   ),
                 ),
               ],
@@ -138,25 +130,16 @@ class MerchantItemPage extends StatelessWidget {
                 Text(
                   DateTime.fromMillisecondsSinceEpoch(checkInST ?? 0)
                       .format(format: "yyyy年MM月dd日 HH:mm:ss"),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.black6,
-                  ),
+                  style: context.t12.color_858c96(context),
                 ),
                 Text(
                   " 至 ",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.black6,
-                  ),
+                  style: context.t12.color_858c96(context),
                 ),
                 Text(
                   DateTime.fromMillisecondsSinceEpoch(checkInET ?? 0)
                       .format(format: "yyyy年MM月dd日 HH:mm:ss"),
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.black6,
-                  ),
+                  style: context.t12.color_858c96(context),
                 ),
               ],
             ),
