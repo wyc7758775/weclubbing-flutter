@@ -528,10 +528,15 @@ class BusinessCardController extends GetxController
         error: error,
       );
     } finally {
-      iniData();
-      _cardDetailController.initDate();
-      _cardDetailController.initService();
-      _cardDetailController.getMenuNames();
+      businessInitData();
     }
+  }
+
+  /// 初始化商务名片的所有数据
+  void businessInitData() {
+    iniData();
+    _cardDetailController.initDate();
+    _cardDetailController.initService();
+    _cardDetailController.getMenuNames();
   }
 }

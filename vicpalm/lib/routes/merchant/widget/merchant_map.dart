@@ -14,12 +14,13 @@ import 'package:flutter/widgets.dart';
 ///
 class MerchantMap extends StatefulWidget {
   ///
-  const MerchantMap(
-      {Key? key,
-      required this.width,
-      required this.height,
-      required this.dataList})
-      : super(key: key);
+  const MerchantMap({
+    Key? key,
+    required this.width,
+    required this.height,
+    required this.dataList,
+    required this.mainPoint,
+  }) : super(key: key);
 
   /// 宽
   final double width;
@@ -29,6 +30,9 @@ class MerchantMap extends StatefulWidget {
 
   /// 地图数据
   final List<MerchantMapItem> dataList;
+
+  /// 起点
+  final Point mainPoint;
 
   @override
   _MerchantMapState createState() => _MerchantMapState();
@@ -88,12 +92,17 @@ class _MerchantMapState extends State<MerchantMap>
   /// 初始化地图数据，分层级   第一次读取全国数据，分层级，往后每次读数据，都只更新当前地图的缩放和位移
   void initMerchantMapData() {
     if (amapGeoList.isEmpty) {
+      start = widget.mainPoint;
+      start = transformationPoint(start.x.toDouble(), start.y.toDouble());
+      start = Point(
+          start.x.toDouble() * sc + _left, start.y.toDouble() * sc + _top);
+
       for (final temp in widget.dataList) {
         if (temp.merchantType == "mainStore") {
-          start = Point(temp.lng ?? 0, temp.lat ?? 0);
-          start = transformationPoint(start.x.toDouble(), start.y.toDouble());
-          start = Point(
-              start.x.toDouble() * sc + _left, start.y.toDouble() * sc + _top);
+          //   start = Point(temp.lng ?? 0, temp.lat ?? 0);
+          //   start = transformationPoint(start.x.toDouble(), start.y.toDouble());
+          //   start = Point(
+          //       start.x.toDouble() * sc + _left, start.y.toDouble() * sc + _top);
 
           /// 如果是主店，它作为起点，就不添加进数据列表了
           continue;

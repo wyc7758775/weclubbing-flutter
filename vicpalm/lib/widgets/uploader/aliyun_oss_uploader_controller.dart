@@ -236,7 +236,7 @@ class AliyunOssUploaderController extends GetxController
                     pickFromCameraProps.enablePullToZoomInRecord,
                 shouldDeletePreviewFile:
                     pickFromCameraProps.shouldDeletePreviewFile,
-                shouldLockPortrait: pickFromCameraProps.shouldLockPortrait,
+                // shouldLockPortrait: pickFromCameraProps.shouldLockPortrait,
                 maximumRecordingDuration:
                     pickFromCameraProps.maximumRecordingDuration,
                 theme: pickFromCameraProps.theme,

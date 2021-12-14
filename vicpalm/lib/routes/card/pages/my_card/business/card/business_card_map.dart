@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
@@ -93,6 +95,7 @@ class _BusinessCardMapState extends State<BusinessCardMap> {
             dataList: merchantMapData.value.xList!,
             width: MediaQuery.of(context).size.width - 48,
             height: MediaQuery.of(context).size.width - 48 - 30,
+            mainPoint: const Point(108.0, 102.0),
           ),
         );
       },

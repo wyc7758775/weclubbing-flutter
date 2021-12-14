@@ -458,7 +458,7 @@ class EMClient {
           listener.onMultiDeviceGroupEvent(
             t,
             map!.stringValue('target') ?? '',
-            (map['userNames'] ?? <String>[]).cast<String>(),
+            ((map['userNames'] as List<String>?) ?? <String>[]).cast<String>(),
           );
         } else {
           listener.onMultiDeviceContactEvent(

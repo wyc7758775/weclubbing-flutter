@@ -4,9 +4,9 @@ dependencies:
     sdk: flutter
 description: A new flutter plugin project.
 dev_dependencies:
+  flutter_lints: ^1.0.4
   flutter_test:
     sdk: flutter
-  lint: ^1.5.3
 environment:
   flutter: '>=1.20.0'
   sdk: '>=2.12.0 <3.0.0'
