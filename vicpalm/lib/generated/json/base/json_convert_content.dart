@@ -399,6 +399,8 @@ import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_templa
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_poster_template_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/balance_record_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_can_services_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/profit/default_bank_card.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/default_bank_card_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_expire_mine_response_entity.dart';
@@ -2183,6 +2185,9 @@ class JsonConvert<T> {
       case BalanceRecordListListValue:
         return balanceRecordListListValueFromJson(
             data as BalanceRecordListListValue, json) as T;
+      case FeePayCanServicesEntity:
+        return feePayCanServicesEntityFromJson(
+            data as FeePayCanServicesEntity, json) as T;
       case DefaultBankCard:
         return defaultBankCardFromJson(data as DefaultBankCard, json) as T;
       case GetExpireMineResponseData:
@@ -3895,6 +3900,8 @@ class JsonConvert<T> {
       case BalanceRecordListListValue:
         return balanceRecordListListValueToJson(
             data as BalanceRecordListListValue);
+      case FeePayCanServicesEntity:
+        return feePayCanServicesEntityToJson(data as FeePayCanServicesEntity);
       case DefaultBankCard:
         return defaultBankCardToJson(data as DefaultBankCard);
       case GetExpireMineResponseData:
@@ -5904,6 +5911,9 @@ class JsonConvert<T> {
     }
     if (type == (BalanceRecordListListValue).toString()) {
       return BalanceRecordListListValue().fromJson(json);
+    }
+    if (type == (FeePayCanServicesEntity).toString()) {
+      return FeePayCanServicesEntity().fromJson(json);
     }
     if (type == (DefaultBankCard).toString()) {
       return DefaultBankCard().fromJson(json);
@@ -9483,6 +9493,12 @@ class JsonConvert<T> {
       return data
           .map<BalanceRecordListListValue>(
               (e) => BalanceRecordListListValue().fromJson(e))
+          .toList() as M;
+    }
+    if (<FeePayCanServicesEntity>[] is M) {
+      return data
+          .map<FeePayCanServicesEntity>(
+              (e) => FeePayCanServicesEntity().fromJson(e))
           .toList() as M;
     }
     if (<DefaultBankCard>[] is M) {

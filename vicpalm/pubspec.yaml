@@ -88,7 +88,7 @@ dependencies:
   video_player: ^2.1.1
   video_thumbnail: ^0.4.3
   wakelock: ^0.5.2
-  webview_flutter: ^2.0.4
+  webview_flutter: ^3.0.0
   web_socket_channel: ^2.1.0
   wechat_assets_picker: ^6.0.3
   wechat_camera_picker: ^2.3.0
@@ -141,6 +141,7 @@ flutter:
     - assets/images/goods_manage/
     - assets/images/ground/
     - assets/images/home/
+    - assets/images/logo/
     - assets/images/mainhome/
     - assets/images/sign/
     - assets/images/settlein/

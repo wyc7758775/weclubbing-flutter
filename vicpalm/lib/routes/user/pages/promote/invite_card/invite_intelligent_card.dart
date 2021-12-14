@@ -1,0 +1,666 @@
+import 'package:amap_flutter_base/amap_flutter_base.dart' as base;
+import 'package:amap_flutter_map/amap_flutter_map.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_intelligent_card_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_intelligent_card_controller.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_intelligent_card_binding.dart';
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
+/// create by 韦斌 on 2021/12/14 10:44
+/// 说明: 邀请智能名片
+@GetXRouteGetPage(
+  name: UserPageKeys.inviteIntelligentCard,
+  binding: InviteIntelligentCardBinding,
+)
+class InviteIntelligentCard extends StatefulWidget {
+  /// 邀请智能名片
+  const InviteIntelligentCard({Key? key}) : super(key: key);
+
+  @override
+  _InviteIntelligentCardState createState() => _InviteIntelligentCardState();
+}
+
+class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
+  final _controller = Get.find<InviteIntelligentCardController>();
+
+  /// 经纬度
+  final lat = 0.0.obs, lng = 0.0.obs;
+
+  /// 边框
+  final _outlineInputBorder = const OutlineInputBorder(
+    gapPadding: 0,
+    // borderSide: BorderSide(
+    //   color: Colors.grey,
+    // ),
+    borderSide: BorderSide.none,
+  );
+
+  /// 配置的分享视图
+  List<Map<String, Object>> itemList = [];
+
+  @override
+  void initState() {
+    super.initState();
+    itemList = [
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "姓名",
+        "hintText": "客户姓名",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[0],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "微信",
+        "hintText": "客户微信号",
+        "isRequired": false,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[1],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "公司",
+        "hintText": "客户的公司名称",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[2],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "职位",
+        "hintText": "客户的职位",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[3],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "邀请码",
+        "hintText": "您的邀请码",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[4],
+      },
+    ];
+  }
+
+  /// 其他item
+  Widget otherItemView({
+    String img = "assets/images/card/tempCard/icon_manager-head.png",
+    String hint = "标签",
+    String hintText = "请输入",
+    bool isRequired = true,
+    bool isBorder = true,
+    Widget? right,
+    Function()? onTap,
+  }) {
+    return DSTouchable(
+      onPress: onTap,
+      child: Container(
+        height: 36,
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: isBorder
+                ? BorderSide(color: context.color_f1f2f5)
+                : BorderSide.none,
+          ),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  Image.asset(
+                    img,
+                    width: 20,
+                    height: 20,
+                  ),
+                  SizedBox(
+                    width: context.wbSize.s12,
+                  ),
+                  Text(
+                    hint,
+                    style: context.t14,
+                  ),
+                  if (isRequired)
+                    const Text(
+                      "*",
+                      style: TextStyle(
+                        color: Colors.red,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            right ?? Container(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 输入框item
+  Widget inputItemView({
+    String img = "assets/images/card/tempCard/icon_manager-head.png",
+    String hint = "标签",
+    String hintText = "请输入",
+    bool isRequired = true,
+    bool isBorder = true,
+    TextInputType? keyboardType,
+    List<TextInputFormatter>? inputFormatters,
+    int maxLines = 1,
+    TextEditingController? controller,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: isBorder
+              ? BorderSide(color: context.color_f1f2f5)
+              : BorderSide.none,
+        ),
+      ),
+      child: Row(
+        children: [
+          Image.asset(
+            img,
+            width: 20,
+            height: 20,
+          ),
+          SizedBox(
+            width: context.wbSize.s12,
+          ),
+          Text(
+            hint,
+            style: const TextStyle(),
+          ),
+          if (isRequired)
+            const Text(
+              "*",
+              style: TextStyle(
+                color: Colors.red,
+              ),
+            ),
+          const SizedBox(
+            width: 12,
+          ),
+          Expanded(
+            child: TextField(
+              controller: controller, //控制器
+              // style: TextStyle(
+              //   fontSize: 14,
+              //   color: Colors.black87,
+              // ), //文字大小、颜色
+              maxLines: maxLines, //最多多少行
+              minLines: 1, //最少多少行
+              textAlign: TextAlign.start,
+              textDirection: TextDirection.rtl,
+              keyboardType: keyboardType,
+              inputFormatters: inputFormatters,
+              decoration: InputDecoration(
+                hintTextDirection: TextDirection.rtl,
+                hintText: hintText,
+                hintStyle: const TextStyle(
+                  fontSize: 14,
+                ),
+                fillColor: Colors.transparent, //背景颜色，必须结合filled: true,才有效
+                filled: true, //重点，必须设置为true，fillColor才有效
+                isCollapsed: true, //重点，相当于高度包裹的意思，必须设置为true，不然有默认奇妙的最小高度
+                contentPadding: const EdgeInsets.symmetric(
+                  // horizontal: 8,
+                  vertical: 10,
+                ), //内容内边距，影响高度
+                border: _outlineInputBorder, //边框，一般下面的几个边框一起设置
+                focusedBorder: _outlineInputBorder,
+                enabledBorder: _outlineInputBorder,
+                disabledBorder: _outlineInputBorder,
+                focusedErrorBorder: _outlineInputBorder,
+                errorBorder: _outlineInputBorder,
+              ),
+              onChanged: (value) {
+                // _editController.addAddr = value;
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 处理头像右边文字显示问题
+  String handleAvatarShow() {
+    String text = "(可替换)";
+    if (_controller.headImgOssInfo.state == 1) {
+      text =
+          "(上传进度: ${_controller.headImgOssInfo.progress!.toStringAsFixed(1)} %)";
+    } else if (_controller.headImgOssInfo.state == 2) {
+      text = "(上传失败, 将使用原旧头像)";
+    } else {
+      text = "(可替换)";
+    }
+
+    return text;
+  }
+
+  /// 地图
+  Widget getMap(BuildContext context) {
+    return Obx(() {
+      final set = <Marker>{};
+      if (lat.value > 0 && lng.value > 0) {
+        set.add(
+          Marker(
+            position: base.LatLng(lat.value, lng.value),
+          ),
+        );
+      }
+      return SizedBox(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height / 8,
+        child: AMapWidget(
+          apiKey: AppConfig.aMapKey,
+          // onMapCreated: onMapCreated,
+          // onCameraMoveEnd: _onCameraMoveEnd,
+          // onCameraMove: _onCameraMove,
+          markers: set,
+        ),
+      );
+    });
+  }
+
+  /// 添加地址
+  Widget addAddr() {
+    return Column(
+      children: [
+        Container(
+          height: 36,
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: DSColors.red,
+              ),
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Image.asset(
+                      "assets/images/card/tempCard/icon_manager-head.png",
+                      width: 20,
+                      height: 20,
+                    ),
+                    SizedBox(
+                      width: context.wbSize.s12,
+                    ),
+                    const Text(
+                      "地址定位",
+                      style: TextStyle(),
+                    ),
+                    const Text(
+                      "*",
+                      style: TextStyle(
+                        color: Colors.red,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: context.wbSize.s12,
+        ),
+        DSTouchable(
+          onPress: () {
+            Get.toNamed<dynamic>(AddressPageKeys.locationPicker)!
+                .then((dynamic value) async {
+              // final list = _editAddressController.allCity;
+              if (value != null) {
+                value = value as AmapPoisPois;
+
+                if ((value.location ?? "").isNotEmpty) {
+                  final locations = value.location!.split(",");
+
+                  if (locations[0].isNotEmpty && locations[1].isNotEmpty) {
+                    // lat(double.parse(locations[0]));
+                    // lng(double.parse(locations[1]));
+                  }
+                }
+
+                // _editController.pname(value.pname);
+                // _editController.cityname(value.cityname);
+                // _editController.adname(value.adname);
+                // _editController.addAddr = value.address ?? "";
+              }
+            });
+          },
+          child: Row(
+            children: [
+              const SizedBox(
+                width: 34,
+              ),
+              Expanded(
+                child: Obx(() {
+                  return Text(
+                    "${_controller.pname.value}${_controller.cityname.value}${_controller.adname.value}",
+                    style: TextStyle(
+                      color: DSColors.black,
+                    ),
+                  );
+                }),
+              ),
+              Container(
+                width: 1,
+                height: 10,
+                color: DSColors.borderColor,
+              ),
+              Icon(
+                Icons.place,
+                color: DSColors.red,
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: context.wbSize.s12,
+        ),
+        DSTouchable(
+          onPress: () {
+            // AddrPopup.show();
+          },
+          child: Row(
+            children: [
+              const SizedBox(
+                width: 34,
+              ),
+              Text(
+                "详细地址 : ",
+                style: TextStyle(
+                  color: DSColors.black,
+                ),
+              ),
+              Expanded(
+                child: Obx(() {
+                  return Text(
+                    _controller.addAddr.isNotEmpty
+                        ? _controller.addAddr
+                        : "请填写详细地址",
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 3,
+                    style: TextStyle(
+                      color: DSColors.black,
+                    ),
+                  );
+                }),
+              ),
+              Container(
+                width: 1,
+                height: 10,
+                color: DSColors.borderColor,
+              ),
+              Icon(
+                Icons.drive_file_rename_outline,
+                color: DSColors.black,
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.only(
+            left: 34,
+            top: context.wbSize.s12,
+          ),
+          child: getMap(context),
+        ),
+      ],
+    );
+  }
+
+  /// 添加地址
+  Widget addCompanyAddr() {
+    // if (type.value == "edit") {
+    // return inputItemView(
+    //   img: "assets/images/card/tempCard/icon_position_1.png",
+    //   hint: "公司地址",
+    //   maxLines: 2,
+    //   // controller: _editController.companyInfo[2],
+    // );
+    // }
+
+    // if (type.value == "add") {
+    return addAddr();
+    // }
+
+    return Container();
+  }
+
+  /// 处理头像
+  Widget handleHeadImgView() {
+    return otherItemView(
+      right: Row(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 10),
+            child: Obx(() {
+              return Text(
+                handleAvatarShow(),
+                style: const TextStyle(
+                  color: Colors.grey,
+                ),
+              );
+            }),
+          ),
+          DSTouchable(
+            onPress: () async {
+              showCupertinoModalPopup<dynamic>(
+                context: context,
+                builder: (context) {
+                  return CupertinoActionSheet(
+                    actions: <Widget>[
+                      CupertinoActionSheetAction(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+                          final List<AssetEntity>? assets =
+                              await AssetPicker.pickAssets(
+                            context,
+                            maxAssets: 1,
+                          );
+                          if (assets != null) {
+                            // _editController
+                            //     .createOssStsUploadWithFile(assets);
+                          }
+                        },
+                        child: const Text('从相册选取'),
+                        // isDefaultAction: true,
+                      ),
+                      CupertinoActionSheetAction(
+                        onPressed: () async {
+                          Navigator.of(context).pop();
+
+                          final AssetEntity? entity =
+                              await CameraPicker.pickFromCamera(
+                            context,
+                          );
+                          final List<AssetEntity> listEntity = [];
+                          if (entity != null) {
+                            listEntity.add(entity);
+
+                            if (listEntity.isNotEmpty) {
+                              // _liveRoomSettingsController
+                              //     .createOssStsUploadWithFile(listEntity);
+                            }
+                          }
+                        },
+                        child: const Text('拍照'),
+                        // isDestructiveAction: true,
+                      ),
+                    ],
+                    cancelButton: CupertinoActionSheetAction(
+                      onPressed: () {
+                        Navigator.of(context).pop('cancel');
+                      },
+                      child: const Text('取消'),
+                    ),
+                  );
+                },
+              );
+            },
+            child: Obx(
+              () {
+                return _controller.headImg.isNotEmpty
+                    ? DSImage.network(
+                        _controller.headImg,
+                        width: 36,
+                        height: 36,
+                        fit: BoxFit.fill,
+                      )
+                    : Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                            color: DSColors.borderColor,
+                          ),
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        child: Icon(
+                          Icons.crop_original,
+                          size: 20,
+                          color: DSColors.color_9E,
+                        ),
+                      );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 处理行业分类
+  Widget handleCategoryView() {
+    return otherItemView(
+      hint: "行业分类",
+      isBorder: false,
+      onTap: () {},
+      right: Row(
+        children: [
+          Text(
+            "餐饮业",
+            style: context.t14,
+          ),
+          Icon(
+            Icons.arrow_forward_ios,
+            size: 15,
+            color: context.color_858c96,
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// 处理基础item
+  Widget handleBaseItemView() {
+    final viewList = List.generate(
+      itemList.length,
+      (index) {
+        return inputItemView(
+          hint: itemList[index]["hint"] as String,
+          hintText: itemList[index]["hintText"] as String,
+          isRequired: itemList[index]["isRequired"] as bool,
+          controller: itemList[index]["controller"] as TextEditingController,
+        );
+      },
+    );
+
+    viewList.insert(
+      0,
+      handleHeadImgView(),
+    );
+    viewList.insert(
+      itemList.length + 1,
+      handleCategoryView(),
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: context.color_ffffff,
+      ),
+      child: Column(
+        children: viewList,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageWidget(
+      titleLabel: "邀请智能名片",
+      // backgroundColor: Colors.deepOrange,
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              margin: EdgeInsets.only(
+                left: context.wbSize.s12,
+                top: context.wbSize.s12,
+                right: context.wbSize.s12,
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: context.wbSize.s12,
+                vertical: context.wbSize.s12,
+              ),
+              decoration: BoxDecoration(
+                color: DSColors.white,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: handleBaseItemView(),
+            ),
+            Container(
+              margin: EdgeInsets.only(
+                left: context.wbSize.s12,
+                top: context.wbSize.s12,
+                right: context.wbSize.s12,
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: context.wbSize.s12,
+                vertical: context.wbSize.s12,
+              ),
+              decoration: BoxDecoration(
+                color: DSColors.white,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Column(
+                children: [
+                  addCompanyAddr(),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

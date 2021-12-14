@@ -86,12 +86,14 @@ class _LiveItemPageState extends State<LiveItemPage>
                         ),
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: RotationTransition(
-                        turns: _animationController,
-                        child: CircleAvatar(
-                          radius: 20,
-                          backgroundImage: NetworkImage(
-                            item.merchantHeadimgUrl?[0] ?? "",
+                      child: RepaintBoundary(
+                        child: RotationTransition(
+                          turns: _animationController,
+                          child: CircleAvatar(
+                            radius: 20,
+                            backgroundImage: NetworkImage(
+                              item.merchantHeadimgUrl?[0] ?? "",
+                            ),
                           ),
                         ),
                       ),

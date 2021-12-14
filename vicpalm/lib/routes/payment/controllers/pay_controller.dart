@@ -627,12 +627,17 @@ class PayController extends GetxController with PayService {
           data: smsPopupModel,
           result: (value) {
             if (value) {
+              /// 提交短信支付则开始轮询
               isRedundant = 0;
               pollOrderState();
+            } else {
+              /// 点击关闭短信弹窗直接关闭轮询
+              if (_timer != null && _timer!.isActive) {
+                _timer!.cancel();
+              }
             }
           },
           getSmsTap: () {
-            print('print 11:34: }');
             isRedundant = isRedundant + 1;
             paySubmit(type: internalType!, model: internalModel);
           },

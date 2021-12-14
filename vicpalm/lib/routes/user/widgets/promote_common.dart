@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/11/5 15:16
 /// 说明: tab模板
@@ -38,7 +39,7 @@ class ManageTabTemplate extends StatelessWidget {
               Text(
                 title ?? "标题",
                 style: TextStyle(
-                  color: isShow ? DSColors.primaryColor : DSColors.black,
+                  color: isShow ? context.color_primary : DSColors.black,
                 ),
               ),
               const SizedBox(
@@ -48,7 +49,7 @@ class ManageTabTemplate extends StatelessWidget {
                 width: 20,
                 height: 3,
                 decoration: BoxDecoration(
-                  color: isShow ? DSColors.primaryColor : Colors.transparent,
+                  color: isShow ? context.color_primary : Colors.transparent,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
