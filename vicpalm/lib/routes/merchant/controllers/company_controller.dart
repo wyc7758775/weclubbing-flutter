@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
@@ -257,7 +258,7 @@ class CompanyController extends GetxController with CompanyService {
   }
 
   /// 获取动态详情
-  Future<CompanyNewsList?> getNewsInfoById({required String id}) async {
+  Future<CompanyNewsList> getNewsInfoById({required String id}) async {
     return await getNewsInfo(id: id);
   }
 
@@ -328,6 +329,12 @@ class CompanyController extends GetxController with CompanyService {
         merchantCode: merchantCode, page: page, limit: limit);
   }
 
+  /// 这个接口很多地方都有用到，但是！这里只用于获取企业的主店经纬度
+  Future<List<BusinessSortResponseEntity>> getMerchantMainStore(
+      {required String merchantCode}) async {
+    return getMerchantMainStoreService(merchantCode: merchantCode);
+  }
+
   /// 获取企业经营范围图表数据
   Future<MerchantChartEntity> getMerchantChartData(
       {required String merchantCode}) async {
@@ -372,5 +379,15 @@ class CompanyController extends GetxController with CompanyService {
       {required String storeCode, int? index, int? limit}) async {
     return await getCardShopShareGoodsService(
         storeCode: storeCode, index: index, limit: limit);
+  }
+
+  /// 商家动态在名片显示
+  Future<bool> merchantNewsShow({required String newsId}) async {
+    return await merchantNewsShowService(newsId: newsId);
+  }
+
+  /// 商家动态取消在名片显示
+  Future<bool> merchantNewsCancel({required String newsId}) async {
+    return await merchantNewsCancelService(newsId: newsId);
   }
 }

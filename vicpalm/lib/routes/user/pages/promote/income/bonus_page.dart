@@ -162,13 +162,13 @@ class _BonusPageState extends State<BonusPage> {
                           horizontal: 10, vertical: 6),
                       color: _bonusController.filterList[i]["index"] as int ==
                               index
-                          ? DSColors.primaryColor.withOpacity(0.2)
+                          ? context.color_primary.withOpacity(0.2)
                           : DSColors.color_EE,
                       titleStyle: TextStyle(
                         fontSize: 12,
                         color: _bonusController.filterList[i]["index"] as int ==
                                 index
-                            ? DSColors.primaryColor
+                            ? context.color_primary
                             : DSColors.black9,
                       )),
                   child: DSTag(
@@ -344,6 +344,7 @@ class _BonusPageState extends State<BonusPage> {
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
+                    width: 0.5,
                     color: context.color_f1f2f5,
                   ),
                 ),
@@ -371,10 +372,12 @@ class _BonusPageState extends State<BonusPage> {
                             ),
                             Text(
                               "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
-                              style: TextStyle(
-                                  fontSize: 16, color: DSColors.color_d60048),
+                              style: context.t17.color_ff3b30(context),
                             )
                           ],
+                        ),
+                        SizedBox(
+                          height: context.wbSize.s2,
                         ),
                         Text(
                           DateTime.fromMillisecondsSinceEpoch(item.timeST ?? 0)
@@ -382,13 +385,16 @@ class _BonusPageState extends State<BonusPage> {
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 12),
                         ),
+                        SizedBox(
+                          height: context.wbSize.s2,
+                        ),
                         Row(
                           children: [
                             Expanded(
                               child: Text(
                                 item.statusName ?? "",
                                 style: TextStyle(
-                                  color: DSColors.primaryColor,
+                                  color: context.color_primary,
                                   fontSize: 12,
                                 ),
                               ),
@@ -462,7 +468,7 @@ class _BonusPageState extends State<BonusPage> {
     //                             child: Text(
     //                               item.statusName ?? "",
     //                               style: TextStyle(
-    //                                 color: DSColors.primaryColor,
+    //                                 color: context.color_primary,
     //                                 fontSize: 12,
     //                               ),
     //                             ),

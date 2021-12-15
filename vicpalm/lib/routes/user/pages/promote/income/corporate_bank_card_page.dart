@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/promote_controlle
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 
@@ -158,7 +159,7 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
                 const SizedBox(height: 88),
                 Text("没有完成资质认证，暂无企业银行卡",
                     style: TextStyle(
-                      color: DSColors.primaryColor,
+                      color: context.color_primary,
                     )),
                 const SizedBox(height: 10),
                 GestureDetector(
@@ -178,7 +179,7 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
                       horizontal: DSCommonStyles.spacingSm,
                     ),
                     decoration: BoxDecoration(
-                      color: DSColors.primaryColor,
+                      color: context.color_primary,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(

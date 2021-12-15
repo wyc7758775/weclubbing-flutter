@@ -1,28 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/record_list_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/recore_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/balance_record_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/record_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_list_cell.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/record_list_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/list_title_header.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/pages/member_cell_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/pages/subbranch_cell_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/view_more_list/constants/page_keys.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/text/text.dart';
-import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/record_list_bindings.dart';
@@ -472,7 +462,8 @@ class RecordListPage extends GetView<dynamic>
             index: pageIndex,
             limit: 20)
         : _recordListController.getRecordListAction(
-            userCode: "180713115022", //userInfo.code.toString(),
+            userCode: "180713115022",
+            //userInfo.code.toString(),
             index: pageIndex,
             limit: 20,
             storeCode: "6",

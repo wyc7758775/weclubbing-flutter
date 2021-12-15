@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_background_colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_theme_key.dart';
 import 'package:flutter/material.dart';
 
@@ -74,6 +75,18 @@ class BusinessCardColorsController extends GetxController {
   };
 
   ///
+  final Map<String, Color> businessCardBgColor = {
+    BusinessThemeKeys.c365: BusinessCardBgColor.c365,
+    BusinessThemeKeys.blue: BusinessCardBgColor.blue,
+    BusinessThemeKeys.black: BusinessCardBgColor.black,
+    BusinessThemeKeys.yellow: BusinessCardBgColor.yellow,
+    BusinessThemeKeys.violet: BusinessCardBgColor.violet,
+    BusinessThemeKeys.control: BusinessCardBgColor.control,
+    BusinessThemeKeys.c51: BusinessCardBgColor.c51,
+    BusinessThemeKeys.c52: BusinessCardBgColor.c52,
+  };
+
+  ///
   Color getMainColor(String type) {
     return mainColor[type] ?? Colors.white;
   }
@@ -96,5 +109,10 @@ class BusinessCardColorsController extends GetxController {
   ///
   Color getButtonBgColor(String type) {
     return buttonBgColor[type] ?? const Color(0x2F506Fa1);
+  }
+
+  ///
+  Color getBusinessCardBgColor(String? type) {
+    return businessCardBgColor[type] ?? const Color(0x2F506Fa1);
   }
 }

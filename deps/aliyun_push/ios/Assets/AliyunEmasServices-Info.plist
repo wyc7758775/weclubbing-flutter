@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>config</key>
+	<dict>
+            <key>emas.appKey</key>
+            <string>25822032</string>
+            <key>emas.appSecret</key>
+            <string>1c764b81a6f71664c663d420112910af</string>
+            <key>emas.bundleId</key>
+            <string>com.vicpalm.weclubbing</string>
+            <key>hotfix.idSecret</key>
+            <string>25822032-2</string>
+            <key>hotfix.rsaSecret</key>
+            <string>MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCtJV/Rg7GUWLNKNZMAIP+x4d/PW66KXdOTpqUVmvKNMJq4wE7BMyOrun+JGik1g+dpLtXgQlDRbEGUtSx+/qCUOF7c7xRYRSYgZa8rzZ7ywUuepThbh1sZCiHJwSPRpOELm+0Efa/vCimsnFF0Jsl60uvdiQqRsx8RfRzyLl7jPs8ZNvbYxKGsWMouu3zi0+YryLdRN1dEPn3EEdaYuiOD9/B5s5zaNXApiKxwemE++t6OPLnk5BvkQ8RyIVM6tvDxYur20XofOnB5eEWXRQV7/qhMPWySk/Vswyh3hEiCGR8Z9PSw78vgp4nJdgFhgY0RtEXEx4MQs0V/8kB249G3AgMBAAECggEAE2vIxqBl78TPP3io52/MHnC+gOzAtCZ4D+y2QakiobGc+TIg40zQKHf/zCoSCz2jXEnzlXb6x7LD3GFB/3CiJF36Tf/HIWuILkQZlOk4dfQ2fjH8E1AoaLOZPJ8cXGyJDZtMx58td7uFFyZlgIjFOrCj4jJ37AXSa0zETWnkHMsD9P3DfS5Ipf5TKKDw6VzGxAVjHlfQKbXMX1oS0TYPKbSYl3wefBH5oElpleurOulO9dzz6R3/psKEmuVDWLWn990nSI728poGEssTfvktdxRgEvKo4pqgne1rU6VJn7uP1L/Jq44ZHJSvGgaGufg+KiPZPJgEKLiBi/WNgsbfKQKBgQD13cWc/+U9XidHV8AWEJPx2cKNT8sssMDluW2YYY8XyXlUKq9pf56dqo1iz31Qp7YHEzdH3y6SVJWMEz/xJoNMOVqcw0ypq753GiWi+2axZVMwj4JbsTQMxo/a8RyYSMjpkbqCzt6wQ/rUGZmb4r29GZXghG6en2IOsFnrYArlswKBgQC0SE2Rmq7II74PbkJbSJjBEJUMB8xEJ4iqWrlXWXDAuSUQjWX9pZYr0EMi7S1cstTrAvJwUDz7B7eTUdNXEzn+Kqw498jzFRvnGHLEzjPGM6ZgvcjluQd63GMb5ZiBAA3h3walKyxIemECw+X7Zn4oRcdI2nmIPBTId+/DFy6p7QKBgQCG7rooKqwlnMmTts3djiWTgn3qTdNkaHDE4poKGeiNFm42yeJQ1NA5GUPU6aiNni0g/uPE1vBZMICOSnY6I3fFWminReuJ5o52EOx84NoAG2qnaOsS5VJ6fHKwpsiZrsBMp0Sjy2KdfAFpa89IpQyafjMp76RB+5i2FQSUT7ZLTwKBgQCdpUwPMs/7uyWLoMLtx8GrsbBj4L3CKz/al5LSyydJn5zFqJ+y+YUjsu3CMNwl30tIZj9R7xgj+0+Px1GjJvDjTLVk62gRCDhqEHrrldS4UJoApnRyTSY5TVZtIowE4eNBzCCndeU3S6xhGqSU/b77wGjPUBxOARu7YQWL902a0QKBgGFvwxRk69TC1NoIkz3KSfIGygTUcHaKOI99cG+vD5TPw1GYc2uqMZEEm+gRSI4OG82DWW/875BRAvZcfoDZxZZg3xth669WpeSxG33K289EplQ2BHZrw9z87LFIw5+469z+nH2U8wNrBohfHP09LugtOdePPaJsZ6WtxQk1/j3S</string>
+            <key>httpdns.accountId</key>
+            <string>108591</string>
+            <key>httpdns.secretKey</key>
+            <string>1ecd5be2e44a2d70a3e390548d4b678f</string>
+    	</dict>
+	<key>services</key>
+	<dict>
+		<key>httpdns_service</key>
+		<dict>
+			<key>status</key>
+			<integer>1</integer>
+			<key>version</key>
+			<string>1.7.1</string>
+		</dict>
+		<key>cps_service</key>
+		<dict>
+			<key>status</key>
+			<integer>1</integer>
+			<key>version</key>
+			<string>1.9.8</string>
+		</dict>
+		<key>feedback_service</key>
+		<dict>
+			<key>status</key>
+			<integer>1</integer>
+			<key>version</key>
+			<string>3.3.6</string>
+		</dict>
+		<key>man_service</key>
+		<dict>
+			<key>status</key>
+			<integer>0</integer>
+			<key>version</key>
+			<string>1.0.13</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

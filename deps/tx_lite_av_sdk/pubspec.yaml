@@ -2,7 +2,7 @@
 dependencies:
   flutter:
     sdk: flutter
-  permission_handler: ^7.1.0
+  permission_handler: ^8.3.0
 description: A new flutter plugin project.
 dev_dependencies:
   flutter_test:

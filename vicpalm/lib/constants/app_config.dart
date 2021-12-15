@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:amap_flutter_base/amap_flutter_base.dart';
-// import 'package:flutter/foundation.dart';
 import 'package:screen_adapter/screen_adapter.dart';
+
+import 'urls.dart';
 
 /// 应用设置
 class AppConfig {
@@ -66,8 +68,8 @@ class AppConfig {
 
   /// 高德地图key
   static const aMapKey = AMapApiKey(
-    iosKey: '4b76d343bc286f4ffc70f6c6aab972b6',
-    androidKey: '0fdb87e8da451735acffd3324ce77829',
+    iosKey: 'f16a95d5a34fcc9c6ff3aec97ac3fcbe',
+    androidKey: '0b09fa5657c4382b4addd7dc580b291b',
   );
 
   /// 高德地图web服务key
@@ -75,4 +77,18 @@ class AppConfig {
 
   /// 高德地图js  key
   static const aMapJsKey = "669d6c62b6d5f61c4275deadb8b43657";
+
+  /// 阿里云消息推送 key
+  static final aliyunPushKey = Platform.isIOS ? '25822032' : '24953114';
+
+  /// 阿里云消息推送 secret
+  static final aliyunPushSecret = Platform.isIOS
+      ? '1c764b81a6f71664c663d420112910af'
+      : '19691a448faf24db97d75201b9da439d';
+
+  /// 阿里云oss
+  static final aliyunOssInitRequest = AliyunOssInitRequest(
+    serverUrl: '${Urls.apiUrl}/remote/oss/sts/url',
+    endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
+  );
 }

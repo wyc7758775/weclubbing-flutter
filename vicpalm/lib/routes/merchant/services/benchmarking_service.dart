@@ -8,7 +8,9 @@ mixin BenchmarkingService {
 
   ///获取标杆商家列表
   Future<List<BenchmarkEntity>> getBenchmark(
-      {int? sort, String? keyword, String? tagCode}) async {
+      {int? sort, String? keyword, String? tagCode, String? cityID}) async {
+    //   params.skip = this.pageIndex*this.pageLimit;
+    //         params.limit = this.pageLimit;
     List<BenchmarkEntity> list = [];
     try {
       final _result = await _benchmarkingRepository.getBenchmark(
@@ -16,6 +18,7 @@ mixin BenchmarkingService {
         orderBy: sort == 1 ? "time" : "distance",
         filter: keyword,
         tagCode: tagCode,
+        merchantCityId: cityID,
       );
       if (_result.result && _result.data != null) {
         list = _result.data!;

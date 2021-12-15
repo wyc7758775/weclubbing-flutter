@@ -33,7 +33,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: _handlePop,
-      child: const SizedBox.shrink(),
+      child: Scaffold(
+        body: Container(
+          color: Colors.red,
+          child: Center(
+            child: Text("aaa"),
+          ),
+        ),
+      ),
     );
   }
 

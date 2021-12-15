@@ -63,7 +63,7 @@ class MerchantPartnerNews extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          item?.action == "clerkHot" ? "每日最热合伙人" : "新的合伙人",
+                          item?.action == "clerkHot" ? "最热合伙人" : "新的合伙人",
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 14),
                         ),

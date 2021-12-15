@@ -179,6 +179,7 @@ class _MerchantNewsListState extends State<MerchantNewsList>
             controller: scrollController,
             scrollDirection: Axis.horizontal,
             child: Wrap(
+              spacing: 24,
               children: list,
             ),
           ),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
@@ -95,14 +96,14 @@ mixin GoodsSourceSquareService {
   ///
   /// * [GoodsSourceEntity] - 如果为null则返回空的实体
   ///
-  Future<GoodsSourceEntity?> getProductInfo(String productCode) async {
-    GoodsSourceEntity? _goodsSourceEntity;
+  Future<GoodsSourceEntity> getProductInfo(String productCode) async {
+    GoodsSourceEntity _goodsSourceEntity = GoodsSourceEntity();
     try {
-      final _result = await HttpControl().get<GoodsSourceEntity>(
-          GoodsApi.productInfo,
-          data: {'productCode': productCode});
-      if (_result != null) {
-        _goodsSourceEntity = _result;
+      final _result = await ApiClient().getResult<GoodsSourceEntity>(
+          path: GoodsApi.productInfo,
+          query: <String, String>{'productCode': productCode});
+      if (_result.data != null) {
+        _goodsSourceEntity = _result.data!;
         goodsSourceMap[productCode] = _goodsSourceEntity;
         cacheGoodsSource();
       }
@@ -124,9 +125,19 @@ mixin GoodsSourceSquareService {
   /// * [ParamsEntity] - 如果为null则返回空的实体
   ///
   Future<ParamsEntity> getParams(String productCode) async {
-    final _result = await HttpControl()
-        .get<ParamsEntity>(GoodsApi.params, data: {'productCode': productCode});
-    return _result ?? ParamsEntity();
+    try {
+      final _result = await ApiClient().getResult<ParamsEntity>(
+          path: GoodsApi.params,
+          query: <String, String>{'productCode': productCode});
+      if (_result.result) {
+        return _result.data ?? ParamsEntity();
+      }
+    } catch (e) {
+      Logger().debug(
+        'getParams',
+      );
+    }
+    return ParamsEntity();
   }
 
   ///单货源代理

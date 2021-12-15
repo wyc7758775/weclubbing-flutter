@@ -103,7 +103,7 @@ class AliyunOssUploaderPickFromCameraProps {
     this.enablePinchToZoom = true,
     this.enablePullToZoomInRecord = true,
     this.shouldDeletePreviewFile = false,
-    this.shouldLockPortrait = true,
+    // this.shouldLockPortrait = true,
     this.maximumRecordingDuration = const Duration(seconds: 15),
     this.theme,
     this.cameraQuarterTurns = 0,
@@ -140,7 +140,7 @@ class AliyunOssUploaderPickFromCameraProps {
   final bool shouldDeletePreviewFile;
 
   ///
-  final bool shouldLockPortrait;
+  // final bool shouldLockPortrait;
 
   ///
   final Duration maximumRecordingDuration;

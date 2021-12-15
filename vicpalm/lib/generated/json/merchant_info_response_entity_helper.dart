@@ -542,26 +542,6 @@ merchantInfoResponseDataFromJson(
     data.merchantCity =
         MerchantInfoResponseDataMerchantCity().fromJson(json['merchantCity']);
   }
-  if (json['templates'] != null) {
-    data.templates = (json['templates'] as List)
-        .map((v) => MerchantInfoResponseDataTemplates().fromJson(v))
-        .toList();
-  }
-  if (json['services'] != null) {
-    data.services = (json['services'] as List)
-        .map((v) => MerchantInfoResponseDataServices().fromJson(v))
-        .toList();
-  }
-  if (json['checkProducts'] != null) {
-    data.checkProducts = (json['checkProducts'] as List)
-        .map((v) => MerchantInfoResponseDataCheckProducts().fromJson(v))
-        .toList();
-  }
-  if (json['products'] != null) {
-    data.products = (json['products'] as List)
-        .map((v) => MerchantInfoResponseDataProducts().fromJson(v))
-        .toList();
-  }
   return data;
 }
 
@@ -707,11 +687,6 @@ Map<String, dynamic> merchantInfoResponseDataToJson(
   data['inchargeReason'] = entity.inchargeReason;
   data['nameSrc'] = entity.nameSrc;
   data['merchantCity'] = entity.merchantCity?.toJson();
-  data['templates'] = entity.templates?.map((v) => v.toJson())?.toList();
-  data['services'] = entity.services?.map((v) => v.toJson())?.toList();
-  data['checkProducts'] =
-      entity.checkProducts?.map((v) => v.toJson())?.toList();
-  data['products'] = entity.products?.map((v) => v.toJson())?.toList();
   return data;
 }
 

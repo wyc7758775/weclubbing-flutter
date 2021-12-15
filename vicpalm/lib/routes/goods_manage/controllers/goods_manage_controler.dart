@@ -13,6 +13,8 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
+import 'goods_manage_type_select_controller.dart';
+
 /// 商品管理列表控制器
 class GoodsManageController extends GetxController with GoodsManageService {
   /// 构造函数初始化
@@ -23,6 +25,8 @@ class GoodsManageController extends GetxController with GoodsManageService {
 
   /// 登录控制器
   final _signController = Get.find<SignController>();
+  /// 商品玩法类型选择控制器
+  final _goodsManageTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前商品状态
   List<int> _statuses = [1];
@@ -380,33 +384,15 @@ class GoodsManageController extends GetxController with GoodsManageService {
     }
   }
 
-  /// 路由带参数初始化数据化
-  Map<String, Map<String, Map<String, String>>> routers = {
-    '新增实体商品': {
-      'key': {
-        'value': GoodsManagePageKeys.goodsPlayTypeSelect,
-      },
-      'parameters': {'goodsTypeTitle': '实体商品玩法'},
-    },
-    '新增虚拟商品': {
-      'key': {
-        'value': GoodsManagePageKeys.goodsPlayTypeSelect,
-      },
-      'parameters': {'goodsTypeTitle': '虚拟商品玩法'},
-    },
-    '企业货源广场': {
-      'key': {'value': GoodsPageKeys.goodsSourceSquare},
-      'parameters': {},
-    }
-  };
-
   /// 路由跳转 1. key 2.params
   void navRouters(String key) {
-    final currentKey = routers[key];
-    final currentParameters = currentKey!['parameters'];
-
-    Get.toNamed<dynamic>(currentKey['key']!['value'].toString(),
-        parameters: currentParameters);
+    if (key == "新增实体商品") {
+      _goodsManageTypeSelectController.eventNewNavRoutes(false);
+    }else if (key == "新增虚拟商品") {
+      _goodsManageTypeSelectController.eventNewNavRoutes(true);
+    }else if (key == "企业货源广场") {
+      Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
+    }
   }
 
   ///获取商品/代理行业分类

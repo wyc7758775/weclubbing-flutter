@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_square_repository_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_product_list_response_entity.dart';
@@ -616,7 +617,7 @@ mixin CompanyService {
   ///
   /// * [CompanyNewsList] - 如果为null则返回空的实体
   ///
-  Future<CompanyNewsList?> getNewsInfo({required String id}) async {
+  Future<CompanyNewsList> getNewsInfo({required String id}) async {
     try {
       final _result = await ApiClient().getResult<CompanyNewsList>(
           path: MerchantApi.newInfo,
@@ -627,6 +628,7 @@ mixin CompanyService {
     } on Exception catch (e) {
       Logger().debug('getNewsInfo', error: e);
     }
+    return CompanyNewsList();
   }
 
   /// 获取企业购买的服务列表
@@ -1105,6 +1107,27 @@ mixin CompanyService {
     return MerchantMapInfo();
   }
 
+  /// 这个接口很多地方都有用到，但是！这里只用于获取企业的主店经纬度
+  Future<List<BusinessSortResponseEntity>> getMerchantMainStoreService(
+      {required String merchantCode}) async {
+    try {
+      final result = await ApiClient()
+          .getResult<List<BusinessSortResponseEntity>>(
+              path: MerchantApi.merchantMainStore,
+              query: <String, dynamic>{
+            "merchantCode": merchantCode,
+            "type": 'chain',
+          });
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("getMerchantMainStoreService", error: e);
+    }
+
+    return [];
+  }
+
   /// 获取企业经营范围图表数据
   Future<MerchantChartEntity> getMerchantChartDataService(
       {required String merchantCode}) async {
@@ -1231,5 +1254,45 @@ mixin CompanyService {
     }
 
     return GetCardMallGoodsListResponseData();
+  }
+
+  /// 商家动态在名片显示
+  Future<bool> merchantNewsShowService({required String newsId}) async {
+    try {
+      final data = <String, dynamic>{
+        "id": newsId,
+      };
+
+      final result = await ApiClient().postResult<bool>(
+          path: MerchantApi.merchantNewsClerk, query: data, showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("merchantNewsShowService", error: e);
+    }
+
+    return false;
+  }
+
+  /// 商家动态取消在名片显示
+  Future<bool> merchantNewsCancelService({required String newsId}) async {
+    try {
+      final data = <String, dynamic>{
+        "id": newsId,
+      };
+
+      final result = await ApiClient().postResult<bool>(
+          path: MerchantApi.merchantNewsClerkCancel,
+          query: data,
+          showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug("merchantNewsCancelService", error: e);
+    }
+
+    return false;
   }
 }

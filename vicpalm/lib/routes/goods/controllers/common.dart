@@ -1,10 +1,10 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'dart:math';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 常用工具类
@@ -136,8 +136,8 @@ class Commons {
         (lng ?? 0) <= 0) {
       return "";
     }
-    double lat2 = LocationManager.locationInfo["lat"] as double;
-    double lng2 = LocationManager.locationInfo["lng"] as double;
+    double lat2 = LocationManager.locationInfo["latitude"] as double;
+    double lng2 = LocationManager.locationInfo["longitude"] as double;
 
     return getDistance(lat1: lat!, lng1: lng!, lat2: lat2, lng2: lng2);
   }

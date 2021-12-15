@@ -8,6 +8,7 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 模块切换控制器
 /// todo: 逻辑没整理
+/// https://www.bakerjq.com/2019/04/02/20190402_InfiniteCard/
 class AnimatedSwitchController {
   ///
   Function? initAnimation;

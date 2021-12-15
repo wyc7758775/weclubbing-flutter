@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -134,9 +133,7 @@ class _CertificationPageState extends State<CertificationPage> {
                 return _certificationController.creditCodeRelated.max != null
                     ? Text(
                         "一张营业执照只能绑定${_certificationController.creditCodeRelated.max}个掌创人生账户",
-                        style: const TextStyle(
-                          color: Colors.blue,
-                        ),
+                        style: context.t14.color_primary(context),
                       )
                     : Container();
               }),

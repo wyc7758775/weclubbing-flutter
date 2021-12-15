@@ -49,7 +49,9 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
   @override
   void initState() {
     super.initState();
-    type(Get.arguments["type"]! as String);
+    if (Get.arguments["type"] != null) {
+      type(Get.arguments["type"]! as String);
+    }
   }
 
   final _outlineInputBorder = const OutlineInputBorder(
@@ -160,6 +162,8 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
         height: MediaQuery.of(context).size.height / 8,
         child: AMapWidget(
           apiKey: AppConfig.aMapKey,
+          privacyStatement: const base.AMapPrivacyStatement(
+              hasAgree: true, hasContains: true, hasShow: true),
           // onMapCreated: onMapCreated,
           // onCameraMoveEnd: _onCameraMoveEnd,
           // onCameraMove: _onCameraMove,

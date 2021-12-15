@@ -38,6 +38,8 @@ class _EditTemporaryCardMapState extends State<EditTemporaryCardMap> {
         height: MediaQuery.of(context).size.height / 8,
         child: AMapWidget(
           apiKey: AppConfig.aMapKey,
+          privacyStatement: const AMapPrivacyStatement(
+              hasAgree: true, hasContains: true, hasShow: true),
           // onMapCreated: onMapCreated,
           // onCameraMoveEnd: _onCameraMoveEnd,
           // onCameraMove: _onCameraMove,

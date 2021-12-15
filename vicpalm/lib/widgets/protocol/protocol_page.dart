@@ -23,6 +23,7 @@ class ProtocolPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PageWidget(
+      isTouchHideInput: false,
       titleLabel: info["title"] != null ? info["title"].toString() : "标题",
       body: Container(
         color: Colors.white,

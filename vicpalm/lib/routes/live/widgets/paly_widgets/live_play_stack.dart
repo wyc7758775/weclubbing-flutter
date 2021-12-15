@@ -127,8 +127,8 @@ class LivePlayStack extends StatelessWidget {
                 : controller.chatroomInfo.description) ??
             "",
         refresh: () {
-          DSToast.show(text: "${controller.showDatabase}");
-          // DSToast.show(text: "shuaxin");
+          //刷新
+          DSToast.show(text: "shuaxin ${controller.showDatabase}");
         },
         collect: () {
           controller.merchantInfo.merchant?.isFavorites == 0
@@ -341,27 +341,29 @@ class LivePlayStack extends StatelessWidget {
                             : Container();
                       }),
                     ),
-                    // 没有身份才显示申请名片入口
+
                     DSTouchable(
                       onPress: () {
                         Get.toNamed<dynamic>(
                           CardPageKeys.applyCard,
                           arguments: {
                             "item": ApplyRequest(
-                                merchantCode:
-                                    controller.merchantInfo.merchant?.code ??
-                                        "",
-                                company:
-                                    controller.merchantInfo.merchant?.name ??
-                                        ""),
+                              merchantCode:
+                                  controller.merchantInfo.merchant?.code ?? "",
+                              company:
+                                  controller.merchantInfo.merchant?.name ?? "",
+                              bNeedAudit: true,
+                              parentUserId: controller.chatroomInfo.owner,
+                            ),
                           },
                         );
                       },
                       child: Obx(() {
-                        return controller.merchantInfo.role == "-1"
-                            ? littleIcon(
-                                "assets/images/im/icon_manager.png", "成为合伙人")
-                            : Container();
+                        return littleIcon(
+                            "assets/images/im/icon_manager.png",
+                            controller.merchantInfo.role == "-1"
+                                ? "成为合伙人"
+                                : "已是合伙人");
                       }),
                     ),
                     DSTouchable(

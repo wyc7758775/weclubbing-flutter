@@ -19,7 +19,7 @@ companyInfoFromJson(CompanyInfo data, Map<String, dynamic> json) {
 		data.app = json['app'];
 	}
 	if (json['mainStoreCode'] != null) {
-		data.mainStoreCode = json['mainStoreCode'];
+		data.mainStoreCode = json['mainStoreCode'].toString();
 	}
 	if (json['companyInfoConfig'] != null) {
 		data.companyInfoConfig = (json['companyInfoConfig'] as List).map((v) => CompanyInfoConfig().fromJson(v)).toList();
