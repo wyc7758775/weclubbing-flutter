@@ -89,6 +89,8 @@ class _MerchantNavigationState extends State<MerchantNavigation> {
             child: AMapWidget(
               apiKey: AppConfig.aMapKey,
               onMapCreated: onMapCreated,
+              privacyStatement: const AMapPrivacyStatement(
+                  hasAgree: true, hasContains: true, hasShow: true),
               markers: set,
             ),
           ),

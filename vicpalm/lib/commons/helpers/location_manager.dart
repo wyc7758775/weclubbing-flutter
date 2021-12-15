@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:amap_flutter_location/amap_flutter_location.dart';
 import 'package:amap_flutter_location/amap_location_option.dart';
@@ -29,8 +28,8 @@ class LocationManager {
 
   /// 初始化
   Future<void> init() async {
-    // AMapFlutterLocation.updatePrivacyAgree(true);
-    // AMapFlutterLocation.updatePrivacyShow(true, true);
+    AMapFlutterLocation.updatePrivacyAgree(true);
+    AMapFlutterLocation.updatePrivacyShow(true, true);
 
     AMapFlutterLocation.setApiKey(
         AppConfig.aMapKey.androidKey!, AppConfig.aMapKey.iosKey!);
