@@ -1,13 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/choose_city_not_return.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/benchmarking_business_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -16,6 +17,7 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -39,6 +41,10 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
     with SingleTickerProviderStateMixin {
   TabController? tabController;
   final controller = Get.find<BenchmarkController>();
+
+  ///
+  final cityChooseController = Get.find<CityChooseController>();
+
   @override
   void initState() {
     // TODO: implement initState
@@ -188,12 +194,27 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                     width: 10,
                   ),
                   DSTouchable(
+                    onPress: () async {
+                      await showDialog<dynamic>(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.8,
+                              width: MediaQuery.of(context).size.width,
+                              child: const ChooseCityNotReturn(),
+                            );
+                          });
+                      controller.getData();
+                    },
                     child: Row(
-                      children: const <Widget>[
-                        DSText(data: '全国'),
-                        DSIcon(
-                          icon: DSIcons.arrowDown,
+                      children: [
+                        Obx(
+                          () => Text(
+                            cityChooseController.selectCity.name ?? "全国",
+                            style: context.t12.color_black(context),
+                          ),
                         ),
+                        DSIcon(icon: DSIcons.arrowDown, color: DSColors.black),
                       ],
                     ),
                   ),
