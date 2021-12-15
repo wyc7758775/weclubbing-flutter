@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:amap_flutter_base/amap_flutter_base.dart' as base;
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
@@ -5,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/invite_intelligent_card_binding.dart';
@@ -12,6 +14,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_intelligent_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
+import 'package:com_weclubbing_vicpalm/widgets/bottom_shell/bottom_shell.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -492,58 +496,128 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
           ),
           DSTouchable(
             onPress: () async {
-              showCupertinoModalPopup<dynamic>(
+              AliyunController().pickerFile(
                 context: context,
-                builder: (context) {
-                  return CupertinoActionSheet(
-                    actions: <Widget>[
-                      CupertinoActionSheetAction(
-                        onPressed: () async {
-                          Navigator.of(context).pop();
-                          final List<AssetEntity>? assets =
-                              await AssetPicker.pickAssets(
-                            context,
-                            maxAssets: 1,
-                          );
-                          if (assets != null) {
-                            // _editController
-                            //     .createOssStsUploadWithFile(assets);
-                          }
-                        },
-                        child: const Text('从相册选取'),
-                        // isDefaultAction: true,
-                      ),
-                      CupertinoActionSheetAction(
-                        onPressed: () async {
-                          Navigator.of(context).pop();
-
-                          final AssetEntity? entity =
-                              await CameraPicker.pickFromCamera(
-                            context,
-                          );
-                          final List<AssetEntity> listEntity = [];
-                          if (entity != null) {
-                            listEntity.add(entity);
-
-                            if (listEntity.isNotEmpty) {
-                              // _liveRoomSettingsController
-                              //     .createOssStsUploadWithFile(listEntity);
-                            }
-                          }
-                        },
-                        child: const Text('拍照'),
-                        // isDestructiveAction: true,
-                      ),
-                    ],
-                    cancelButton: CupertinoActionSheetAction(
-                      onPressed: () {
-                        Navigator.of(context).pop('cancel');
-                      },
-                      child: const Text('取消'),
-                    ),
-                  );
+                fileType: FileType.image,
+                listener: AliyunListener(
+                  onCreate: (String uploadId) {
+                    print('print 14:37: 创建了: ${uploadId}');
+                  },
+                  onProgress: (String uploadId, int done, int total) {
+                    print(
+                        'print 14:37: 开始了: ${uploadId}, done: ${done}, total: ${total}');
+                  },
+                  onError: (String uploadId, String error) {
+                    print('print 14:37: 报错了: ${uploadId}, error: ${error}');
+                  },
+                  onSuccess: (String uploadId, String url, String objectKey) {
+                    print(
+                        'print 14:37: 成功了: ${uploadId}, url: ${url}, objectKey: ${objectKey}');
+                  },
+                ),
+                pickBack: (List<String> path) {
+                  print('print 16:16: ${path}');
                 },
               );
+              // Get.bottomSheet<Widget>(
+              //   BottomShellView(
+              //     items: [
+              //       BottomShellItem(
+              //         title: "从相册选取",
+              //         tap: () async {
+              //           Navigator.of(context).pop();
+              //           final List<AssetEntity>? assets =
+              //               await AssetPicker.pickAssets(
+              //             context,
+              //             maxAssets: 1,
+              //           );
+              //           if (assets != null) {
+              //             // _editController
+              //             //     .createOssStsUploadWithFile(assets);
+              //           }
+              //         },
+              //       ),
+              //       BottomShellItem(
+              //         title: "拍照",
+              //         tap: () async {
+              //           Navigator.of(context).pop();
+              //
+              //           final AssetEntity? entity =
+              //               await CameraPicker.pickFromCamera(
+              //             context,
+              //           );
+              //           final List<AssetEntity> listEntity = [];
+              //           if (entity != null) {
+              //             listEntity.add(entity);
+              //
+              //             if (listEntity.isNotEmpty) {
+              //               // _liveRoomSettingsController
+              //               //     .createOssStsUploadWithFile(listEntity);
+              //             }
+              //           }
+              //         },
+              //       ),
+              //       BottomShellItem(
+              //         title: "取消",
+              //         tap: () {
+              //           Get.back<dynamic>();
+              //         },
+              //       ),
+              //     ],
+              //   ),
+              // );
+              // showCupertinoModalPopup<dynamic>(
+              //   context: context,
+              //   builder: (context) {
+              //     return CupertinoActionSheet(
+              //       actions: <Widget>[
+              //         CupertinoActionSheetAction(
+              //           onPressed: () async {
+              //             Navigator.of(context).pop();
+              //             final List<AssetEntity>? assets =
+              //                 await AssetPicker.pickAssets(
+              //               context,
+              //               maxAssets: 1,
+              //             );
+              //             if (assets != null) {
+              //               // _editController
+              //               //     .createOssStsUploadWithFile(assets);
+              //             }
+              //           },
+              //           child: const Text('从相册选取'),
+              //           // isDefaultAction: true,
+              //         ),
+              //         CupertinoActionSheetAction(
+              //           onPressed: () async {
+              //             Navigator.of(context).pop();
+              //
+              //             final AssetEntity? entity =
+              //                 await CameraPicker.pickFromCamera(
+              //               context,
+              //             );
+              //             final List<AssetEntity> listEntity = [];
+              //             if (entity != null) {
+              //               listEntity.add(entity);
+              //
+              //               if (listEntity.isNotEmpty) {
+              //                 // _liveRoomSettingsController
+              //                 //     .createOssStsUploadWithFile(listEntity);
+              //               }
+              //             }
+              //           },
+              //           child: const Text('拍照'),
+              //           // isDestructiveAction: true,
+              //         ),
+              //       ],
+              //       cancelButton: CupertinoActionSheetAction(
+              //         onPressed: () {
+              //           Navigator.of(context).pop('cancel');
+              //         },
+              //         child: const Text('取消'),
+              //       ),
+              //     );
+              //   },
+              // );
             },
             child: Obx(
               () {
