@@ -39,14 +39,14 @@ PODS:
   - AMap3DMap (8.1.0):
     - AMapFoundation (~> 1.6.9)
   - amap_flutter_location (0.0.1):
-    - AMapLocation (~> 2.6.7)
+    - AMapLocation
     - Flutter
   - amap_flutter_map (0.0.1):
     - AMap3DMap
     - Flutter
   - AMapFoundation (1.6.9)
-  - AMapLocation (2.6.9):
-    - AMapFoundation (~> 1.6.8)
+  - AMapLocation (2.8.0):
+    - AMapFoundation (~> 1.6.9)
   - AMapSearch (8.1.0):
     - AMapFoundation (~> 1.6.9)
   - back_to_desktop (0.0.1):
@@ -327,10 +327,10 @@ SPEC CHECKSUMS:
   aliyun_push: 0efc6a08708d4d9b64e3a3ce67132d44c61dbb32
   AliyunOSSiOS: 7bc7ca588207ce536c1dffe732c3d4fe342e23cf
   AMap3DMap: 135eaaf64a29aeb2f0bca07670db26fbf3271245
-  amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
+  amap_flutter_location: 44ff5beb64f42e0bf5feb402fe299dac0013af6f
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
   AMapFoundation: 8d8ecbb0b2e9ce5487995360d26c885d94642bfd
-  AMapLocation: 3ec0e9bf53800b40cceb313cbd047743f75e2483
+  AMapLocation: 5ef44a1117be7dc541cb7a7d43d03c5ee91e4387
   AMapSearch: 5c1cc07429f04b9cc76438fcb2411c66fdbbb178
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
   camera: fe33292aff715a981eb34d7ce7b35b54337ff34c
