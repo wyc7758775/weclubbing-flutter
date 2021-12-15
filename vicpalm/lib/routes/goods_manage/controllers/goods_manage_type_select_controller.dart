@@ -13,7 +13,20 @@ class GoodsManageTypeSelectController extends GetxController
   GoodsManageTypeSelectController();
 
   /// 当前正在发布的商品类型
-  late EventType eventType;
+  EventType eventType = EventType.orginal;
+
+  /// 当前使用场景
+  GoodsPublishSceneType sceneType = GoodsPublishSceneType.eventNew;
+
+  /// 是否发布虚拟商品
+  bool isVirtual = false;
+
+  /// 商品发布/编辑场景 数组列举
+  final List<GoodsPublishSceneType> _eventSceneList = [
+    GoodsPublishSceneType.eventNew,
+    GoodsPublishSceneType.eventEdit,
+    GoodsPublishSceneType.productEventNew
+  ];
 
   ///
   final Map<EventType, String> titles = {
@@ -56,9 +69,29 @@ class GoodsManageTypeSelectController extends GetxController
     super.onInit();
   }
 
-  /// 路由跳转
-  void navRoutes(EventType key) {
+  /// 新增商品路由跳转
+  void eventNewNavRoutes(bool isVirtual) {
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect);
+    sceneType = GoodsPublishSceneType.eventNew;
+    isVirtual = isVirtual;
+  }
+
+  /// 货源发布商品路由跳转
+  void productEventNewNavRoutes(bool isVirtual) {
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect);
+    sceneType = GoodsPublishSceneType.productEventNew;
+    isVirtual = isVirtual;
+  }
+
+  /// 商品玩法选择路由跳转
+  /// 商品类型
+  void eventTypeSelectNavRoutes(EventType key) {
     Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm);
     eventType = key;
+  }
+
+  /// 是否是商品发布/编辑场景
+  bool isEventScene() {
+    return _eventSceneList.contains(sceneType);
   }
 }

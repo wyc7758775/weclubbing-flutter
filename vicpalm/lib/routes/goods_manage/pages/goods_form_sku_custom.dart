@@ -2,14 +2,26 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_sku_custom_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/batch_sku_input.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:keframe/frame_separate_widget.dart';
+import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
@@ -18,6 +30,7 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 /// sku上下列表属性集合
 enum SKUPropertyType {
@@ -31,7 +44,11 @@ enum SKUPropertyType {
 /// 自定义sku
 /// /// 商品编辑生成表单
 @GetXRouteGetPage(
-    name: GoodsManagePageKeys.shelfGoodsManage, binding: GoodsManageBinding)
+    name: GoodsManagePageKeys.shelfGoodsManage, binding: GoodsManageBinding,
+  middlewares: [
+    MustSignIn,
+  ],
+)
 class GoodsFormSkuCustom extends StatefulWidget {
   ///
   const GoodsFormSkuCustom({Key? key}) : super(key: key);
@@ -41,9 +58,18 @@ class GoodsFormSkuCustom extends StatefulWidget {
 }
 
 class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
+  /// 表单控制器
+  final _goodsFormController = Get.find<GoodsFormController>();
+
   /// sku 控制器
   final _goodsFormSkuCustomController =
       Get.find<GoodsFormSkuCustomController>();
+
+  /// 商品类型选择控制器
+  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
+
+  /// sku 控制器
+  final _userController = Get.find<UserController>();
 
   @override
   void initState() {
@@ -69,7 +95,10 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
           Row(
             children: [
               DSTouchable(
-                onPress: () {},
+                onPress: () {
+                  Get.back<dynamic>();
+                  _goodsFormSkuCustomController.saveSkuInput();
+                },
                 child: Container(
                   alignment: Alignment.center,
                   padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
@@ -84,17 +113,19 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
           )
         ],
       ),
-      body: SingleChildScrollView(
-        child: Container(
-            color: DSColors.white,
-            child: Column(
-              children: [
-                _buildSkuPrototype(context),
-                const DSDivider(),
-                _buildPriceAndStoce(),
-                _buildSkus()
-              ],
-            )),
+      body: SizeCacheWidget(
+        child: SingleChildScrollView(
+          child: Container(
+              color: DSColors.white,
+              child: Column(
+                children: [
+                  _buildSkuPrototype(context),
+                  const DSDivider(),
+                  _buildPriceAndStock(context),
+                  _buildSkus(context)
+                ],
+              )),
+        ),
       ),
     );
   }
@@ -151,13 +182,11 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
   }
 
   /// 已选择的规格数组item
-  Widget _buildSkuProperty(int index) {
-    final item = _goodsFormSkuCustomController.skuPropertyList[index];
-    List<String> currentSkuList = item["customSkuList"] as List<String>;
-    String currentSkuName = item["name"] as String;
+  Widget _buildSkuProperty(int mIndex) {
+    final item = _goodsFormSkuCustomController.skuPropertyList[mIndex];
     final List<Widget> skuProperty = [];
-    for (int i = 0; i < currentSkuList.length; i++) {
-      skuProperty.add(_buildSkuChanged(currentSkuList[i]));
+    for (int sIndex = 0; sIndex < item.customSkuList.length; sIndex++) {
+      skuProperty.add(_buildSkuChanged(item.customSkuList[sIndex], mIndex, sIndex));
     }
 
     skuProperty.add(DSTagTheme(
@@ -166,7 +195,11 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
       child: DSTag(
         title: "+添加自定义",
         isFold: false,
-        click: _buildSkuPopInput,
+        click: () {
+          if (_goodsFormSkuCustomController.addShowCustomSkuPop(mIndex)) {
+            _buildSkuPopInput();
+          }
+        },
       ),
     ));
     return Container(
@@ -178,10 +211,10 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(currentSkuName, style: context.t16.color_27292b(context)),
+              Text(item.name, style: context.t16.color_27292b(context)),
               DSIcon(
                 onPress: () {
-                  _goodsFormSkuCustomController.delSkuPropertyList(index);
+                  _goodsFormSkuCustomController.delSkuPropertyList(mIndex);
                 },
                 size: 16,
                 icon: Icons.delete_forever,
@@ -203,7 +236,7 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
   }
 
   /// 已经添加了的sku属性
-  Widget _buildSkuChanged(String title) {
+  Widget _buildSkuChanged(String title, int mIndex, int sIndex) {
     return DSTagTheme(
       data: DSTagThemeData(
           color: const Color(0xffE0EFFF),
@@ -211,6 +244,14 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
       child: DSTag(
         showDel: true,
         title: title,
+        click: () {
+          _goodsFormSkuCustomController.editShowCustomSkuPop(mIndex, sIndex);
+          _buildSkuPopInput();
+        },
+        delClick: () {
+          _goodsFormSkuCustomController
+              .delCustomSkuItem(mIndex, sIndex);
+        },
       ),
     );
   }
@@ -240,7 +281,7 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
         isFold: false,
         click: () {
           _goodsFormSkuCustomController
-              .addCurrentSku(itemData);
+              .addPopSkuSelectItem(itemData);
         },
       ),
     );
@@ -344,106 +385,457 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
 
   /// 弹框输入sku属性
   void _buildSkuPopInput() {
-    DSDialog.show(
-      titleText: '自定义',
-      contentWidget: Container(
-        height: 100,
-        color: context.color_red,
-      ),
-    );
+    showDialog<dynamic>(
+        context: Get.context!,
+        builder: (BuildContext context) {
+          return AlertDialogs(
+              actionHidden: false,
+              leftAction: () {
+                Navigator.pop(context);
+                _goodsFormSkuCustomController.closeCustomSkuPop();
+              },
+              rightAction: () {
+                if (_goodsFormSkuCustomController.addCustomSkuItem()) {
+                  Navigator.pop(context);
+                  _goodsFormSkuCustomController.closeCustomSkuPop();
+                }
+              },
+              view: SizedBox(
+                height: 160,
+                width: 250,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(height: context.wbSize.s16),
+                    Text('自定义', style: context.t16.fw500),
+                    SizedBox(height: context.wbSize.s16),
+                    Expanded(
+                      child: Container(
+                        height: 40,
+                        alignment: Alignment.center,
+                        margin: EdgeInsets.symmetric(
+                            horizontal: context.wbSize.s16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(
+                            width: 1,
+                            color: context.color_grey3,
+                          ),
+                        ),
+                        child: TextField(
+                          style: context.t14.color_27292b(context),
+                          autofocus: true,
+                          maxLines: 3,
+                          controller: _goodsFormSkuCustomController.customSkuPopTextFieldController,
+                          decoration: InputDecoration(
+                            fillColor: Colors.white,
+                            filled: true,
+                            hintText: "请输入",
+                            // isCollapsed: true,
+                            hintStyle: context.t14.color_grey3(context),
+                            enabledBorder: InputBorder.none,
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: context.wbSize.s10),
+                          ),
+                          maxLength: 25,
+                          onChanged: (value) {
+                          },
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: context.wbSize.s16),
+                  ],
+                ),
+              ));
+        });
+  }
+
+  /// 弹框输入sku属性
+  void _buildBatchInputSkuPop() {
+    showDialog<dynamic>(
+        context: Get.context!,
+        builder: (BuildContext context) {
+          return AlertDialogs(
+              actionHidden: true,
+              view: SizedBox(
+                height: 400,
+                width: 280,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: 40,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const SizedBox(height: 40, width: 40),
+                          // Expanded(child: Text('自定义', style: context.t16.fw500)),
+                          Text('自定义', style: context.t16.fw500),
+                          DSTouchable(
+                            onPress: () {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              height: 40,
+                              width: 40,
+                              alignment: Alignment.center,
+                              child: DSIcon(
+                                size: 16,
+                                icon: Icons.close,
+                                color: context.color_grey3,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+                          child: Column(
+                            children: [
+                              BatchSkuField(
+                                '零售价',
+                                hintText: '输入零售价',
+                                textEditingController: _goodsFormSkuCustomController.priceBatchSkuController,
+                              ),
+                              const DSDivider(),
+                              BatchSkuField(
+                                '库存',
+                                hintText: '请填写库存数',
+                                textEditingController: _goodsFormSkuCustomController.stockBatchSkuController,
+                              ),
+                              const DSDivider(),
+                              BatchSkuField(
+                                '参考价',
+                                hintText: '请填写参考价',
+                                textEditingController: _goodsFormSkuCustomController.referencePriceBatchSkuController,
+                              ),
+                              const DSDivider(),
+                              if (_goodsFormController.needToInputWeightSku())
+                                Column(
+                                  children: [
+                                    BatchSkuField(
+                                      '重量',
+                                      hintText: '份/kg',
+                                      textEditingController: _goodsFormSkuCustomController.weightBatchSkuController,
+                                    ),
+                                    const DSDivider(),
+                                  ],
+                                ),
+                              if (_goodsFormController.needToInputInrewardSku())
+                                Column(
+                                  children: [
+                                    BatchSkuField(
+                                      '共享合伙人',
+                                      hintText: '佣金金额',
+                                      textEditingController: _goodsFormSkuCustomController.bonusBatchSkuController,
+                                    ),
+                                    const DSDivider(),
+                                    BatchSkuField(
+                                      '事业合伙人',
+                                      hintText: '佣金金额',
+                                      textEditingController: _goodsFormSkuCustomController.managerBonusBatchSkuController,
+                                    ),
+                                    const DSDivider(),
+                                  ],
+                                ),
+                              SizedBox(
+                                height: 60,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text("上传图片", style: context.t14.color_27292b(context)),
+                                    SizedBox(
+                                      width: 50,
+                                      height: 50,
+                                      child: DSFilePicker(
+                                        column: 1,
+                                        max: 1,
+                                        fileType: FileType.image,
+                                        fileList: _goodsFormSkuCustomController.urlBatchSku.isNotEmpty ? [_goodsFormSkuCustomController.urlBatchSku] : [],
+                                        delBack: (index, path) {
+                                          _goodsFormSkuCustomController.urlBatchSku = "";
+                                        },
+                                        callBack: (list) async {
+                                          for (final temp in list) {
+                                            if (temp.state == 0 && temp.url != null) {
+                                              _goodsFormSkuCustomController.urlBatchSku = temp.url!;
+                                            }
+                                          }
+                                        },
+                                        addBuilder: (BuildContext context, Size size, Function action) {
+                                          return DSTouchable(
+                                            onPress: () {
+                                              action();
+                                            },
+                                            child: SizedBox(
+                                              width: size.width,
+                                              height: size.height,
+                                              child: Icon(
+                                                Icons.image,
+                                                size: 50,
+                                                color: DSColors.color_E5,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 30),
+                    DSButton(
+                      size: DSButtonSize.large,
+                      mainAxisSize: MainAxisSize.max,
+                      type: DSButtonType.primary,
+                      onPress: () {
+                        Navigator.pop(context);
+                        _goodsFormSkuCustomController.batchSetSkuInput();
+                        },
+                      child: const Text('确定'),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
+              ));
+        });
   }
 
   /// 价格和库存cell
-  Widget _buildPriceAndStoce() {
+  Widget _buildPriceAndStock(BuildContext context) {
     return DSCell(
         title: '价格和库存',
         value: '批量设置',
         valueTextStyle: TextStyle(color: DSColors.primaryColor),
-        onPress: () {});
+        onPress: () {
+          if (_goodsFormSkuCustomController.skuInputList.isEmpty) {
+            DSToast.show(text: "请先添加规格");
+          }else {
+            _buildBatchInputSkuPop();
+          }
+        });
   }
 
   /// skus
-  Widget _buildSkus() {
-    return Container(
-      child: Column(
-        children: [_buildSkuItem(), _buildSkuItem()],
-      ),
-    );
+  Widget _buildSkus(BuildContext context) {
+    return Obx((){
+      List<Widget> childrenList = [];
+      //添加全民赚佣输入框
+      if (_goodsFormController.needToInputRebateSku() && _goodsFormSkuCustomController.skuInputList.isNotEmpty) {
+        childrenList.add(_buildRebateSkusInput(context));
+      }
+
+      // 添加各类型输入框
+      for (int i = 0; i < _goodsFormSkuCustomController.skuInputList.length; i++) {
+        SkuPriceInputListItem item = _goodsFormSkuCustomController.skuInputList[i];
+        childrenList.add(_buildSkuItem(context, item, i));
+      }
+      return Column(
+        children: childrenList,
+      );
+    });
   }
 
   /// sku
-  Widget _buildSkuItem() {
+  Widget _buildSkuItem(BuildContext context, SkuPriceInputListItem data, int index) {
     final List<SKUField> leftRights = [
       SKUField(
         '零售价',
         placeholdText: '输入零售价',
         isShowLaber: true,
+        textEditingController: data.price,
       ),
-      SKUField('库存', placeholdText: '按照实际情况'),
-      SKUField('参考价', placeholdText: '(选填)')
+      SKUField(
+        '库存',
+        placeholdText: '按照实际情况',
+        textEditingController: data.stock,
+      ),
+      SKUField('参考价',
+          placeholdText: '(选填)', textEditingController: data.referencePrice)
     ];
+    if (_goodsFormController.needToInputWeightSku()) {
+      leftRights.add(
+          SKUField('重量', placeholdText: '份/kg', textEditingController: data.weight)
+      );
+    }
 
-    final List<SKUField> inrewardFields = [
-      SKUField(
-        '共享合伙人',
-        type: SKUFieldType.topBottom,
-        placeholdText: '佣金金额(元)',
-      ),
-      SKUField(
-        '事业合伙人',
-        type: SKUFieldType.topBottom,
-        placeholdText: '佣金金额(元)',
-      ),
-    ];
-    return Container(
-        width: MediaQuery.of(context).size.width,
-        decoration: BoxDecoration(
-          border: Border.all(color: DSColors.black12),
-        ),
-        padding: EdgeInsets.symmetric(vertical: DSCommonStyles.spacingMd),
-        child: Column(
-          children: [
-            _buildFilehead(),
-            const SizedBox(
-              height: 8,
+    final List<SKUField> inrewardFields = [];
+    if (_goodsFormController.needToInputInrewardSku()) {
+      inrewardFields.add(SKUField(
+          '共享合伙人',
+          type: SKUFieldType.topBottom,
+          placeholdText: '佣金金额(元)',
+          textEditingController: data.bonus
+      ));
+      inrewardFields.add(SKUField(
+          '事业合伙人',
+          type: SKUFieldType.topBottom,
+          placeholdText: '佣金金额(元)',
+          textEditingController: data.managerBonus
+      ));
+    }
+
+    String name = '';
+    if (data.productSpecs.isNotEmpty) {
+      for (var i = 0; i < data.productSpecs.length; i++) {
+        name += data.productSpecs[i].value;
+        if (i != data.productSpecs.length - 1) {
+          name += '-';
+        }
+      }
+    }
+    return FrameSeparateWidget(
+        index: index,
+        child: Container(
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              border: Border.all(color: DSColors.black12),
             ),
-            const DSDivider(),
-            const SizedBox(
-              height: 8,
-            ),
-            SkuBox(
-              children: leftRights,
-            ),
-            const SizedBox(
-              height: 8,
-            ),
-            SkuBox(
-              children: inrewardFields,
-            ),
-            const SizedBox(
-              height: 16,
-            )
-          ],
-        ));
+            padding: EdgeInsets.symmetric(
+                vertical: DSCommonStyles.spacingMd,
+                horizontal: DSCommonStyles.spacingSm),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    //sku图片
+                    SizedBox(
+                      width: 55,
+                      height: 62,
+                      child: DSFilePicker(
+                        column: 1,
+                        max: 1,
+                        fileType: FileType.image,
+                        fileList: data.url.isNotEmpty ? [data.url] : [],
+                        delBack: (index, path) {
+                          data.url = "";
+                        },
+                        callBack: (list) async {
+                          for (final temp in list) {
+                            if (temp.state == 0 && temp.url != null) {
+                              data.url = temp.url!;
+                            }
+                          }
+                        },
+                        addBuilder: (BuildContext context, Size size, Function action) {
+                          return DSTouchable(
+                            onPress: () {
+                              action();
+                            },
+                            child: SizedBox(
+                              width: size.width,
+                              height: size.height,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.image,
+                                    size: 35,
+                                    color: DSColors.color_E5,
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text("配图",
+                                      style: context.t12.color_grey3(context)),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width: context.wbSize.s8,
+                    ),
+                    Text(
+                      name,
+                      style: context.t14.color_27292b(context),
+                      maxLines: 2,
+                    )
+                  ],
+                ),
+                const SizedBox(
+                  height: 8,
+                ),
+                const DSDivider(),
+                const SizedBox(
+                  height: 8,
+                ),
+                SkuBox(
+                  children: leftRights,
+                ),
+                const SizedBox(
+                  height: 8,
+                ),
+                if (inrewardFields.isNotEmpty)
+                  Column(
+                    children: [
+                      SkuBox(
+                        children: inrewardFields,
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      )
+                    ],
+                  ),
+              ],
+            )));
   }
 
-  /// 配图item
-  Widget _buildFilehead() {
+  Widget _buildRebateSkusInput(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingSm),
-      child: Row(
+      width: MediaQuery.of(context).size.width,
+      padding: EdgeInsets.symmetric(
+          vertical: DSCommonStyles.spacingMd,
+          horizontal: DSCommonStyles.spacingSm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            color: DSColors.black12,
+          Text("全民赚佣", style: context.t14.color_27292b(context)),
+          SizedBox(
+            height: context.wbSize.s8,
           ),
-          const SizedBox(
-            width: 8,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("全民赚佣", style: context.t12.color_2e6dff(context)),
+              SizedBox(
+                width: 120,
+                child: Row(
+                  children: [
+                    Text("¥", style: context.t12.color_27292b(context)),
+                    Expanded(
+                      child: TextField(
+                        controller: _goodsFormSkuCustomController.rebateBonusSkuController,
+                        keyboardType: TextInputType.number,
+                        style: context.t13.color_27292b(context),
+                        decoration: InputDecoration(
+                          fillColor: Colors.white,
+                          filled: true,
+                          hintText: "佣金金额",
+                          hintStyle: context.t13.color_grey3(context),
+                          enabledBorder: InputBorder.none,
+                          border: InputBorder.none,
+                          isDense: true,
+                        ),
+                        inputFormatters: [
+                          DSTextInputMaskFormatter(mask: '[999999].[99]')
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ]
           ),
-          const DSText(
-            data: '你那边-吃吃吃',
-          )
         ],
       ),
     );

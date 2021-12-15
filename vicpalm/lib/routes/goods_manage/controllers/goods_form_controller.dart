@@ -2,15 +2,22 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_custom_property_list_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_manage_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/services/goods_publish_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
+
+import 'goods_manage_type_select_controller.dart';
 
 ///
 class GoodsFormController extends GetxController with GoodsManageService, GoodsPublishService {
@@ -34,6 +41,8 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
   final _userController = Get.find<UserController>();
   /// 登录控制器
   final _signController = Get.find<SignController>();
+  /// 商品类型选择控制器
+  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前商品表单页面的标题 商品新增 - 商品编辑 - 商品复制发布 - 货源新镇 - 货源编辑
   final _formTitle = '商品新增'.obs;
@@ -154,6 +163,22 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     _lat(value);
   }
 
+  ///选择的物流模板
+  final _logisticsTempleData = FerightEbtityList().obs;
+  ///
+  FerightEbtityList get logisticsTempleData => _logisticsTempleData.value;
+  set logisticsTempleData(FerightEbtityList value) {
+    _logisticsTempleData(value);
+  }
+
+  /// 是否将已填写sku列表完全展示
+  final _showAllSkuList = false.obs;
+  ///
+  bool get showAllSkuList => _showAllSkuList.value;
+  set showAllSkuList(bool value) {
+    _showAllSkuList(value);
+  }
+
   /// 分享优惠
   final _switchPreferentialValue = true.obs;
 
@@ -182,7 +207,7 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     _deadline(value);
   }
 
-  /// 商品途径
+  /// 商品途径 service logistice
   final _switchCommodityRoute = 'service'.obs;
 
   ///
@@ -206,14 +231,47 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     'logistice': '物流商品'
   };
 
-  ///运费模板
-  final _logisticsTemple = FerightEbtityList().obs;
+  /// 已选择的弹框规格类型数组
+  final _popSkuSelect = <SpecListItemEntity>[].obs;
 
   ///
-  FerightEbtityList get logisticsTemple => _logisticsTemple.value;
-  set logisticsTemple(FerightEbtityList value) {
-    _logisticsTemple(value);
+  List<SpecListItemEntity> get popSkuSelect => _popSkuSelect;
+  set popSkuSelect(List<SpecListItemEntity> value) {
+    _popSkuSelect(value);
   }
+
+  /// 已选中的规格数组
+  final _skuPropertyList = <SkuCustomPropertyListItem>[].obs;
+  ///
+  List<SkuCustomPropertyListItem> get skuPropertyList => _skuPropertyList;
+  set skuPropertyList(List<SkuCustomPropertyListItem> value) {
+    _skuPropertyList(value);
+  }
+
+  /// sku价格输入框组 list
+  final _skuInputList = <SkuPriceInputListItem>[].obs;
+  ///
+  List<SkuPriceInputListItem> get skuInputList => _skuInputList;
+  set skuInputList(List<SkuPriceInputListItem> value) {
+    _skuInputList(value);
+  }
+
+  /// 输入框（价格）
+  final priceSkuController = TextEditingController();
+  /// 输入框（库存）
+  final stockSkuController = TextEditingController();
+  /// 输入框（全民赚佣返利）
+  final rebateBonusSkuController = TextEditingController();
+  /// 输入框（共享合伙人返利）
+  final bonusSkuController = TextEditingController();
+  /// 输入框（事业合伙人返利）
+  final managerBonusSkuController = TextEditingController();
+  /// 输入框（建议价）
+  final suggestedPriceSkuController = TextEditingController();
+  /// 输入框（重量/件数）
+  final weightSkuController = TextEditingController();
+  /// 输入框（参考价）
+  final referencePriceSkuController = TextEditingController();
 
   /// 方法初始化
   @override
@@ -224,6 +282,43 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
   /// 路由跳转
   void navRoute(String key) {
     Get.toNamed<dynamic>(GoodsManagePageKeys.shelfGoodsManage);
+  }
+
+  /// 取消所选物流模板
+  void deleteLogisticsTemple() {
+    logisticsTempleData = FerightEbtityList();
+  }
+
+  ///需要输入重量sku
+  bool needToInputWeightSku() {
+    if (switchCommodityRoute == "logistice" && logisticsTempleData.id != null
+        && logisticsTempleData.chargeType == 1
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  ///需要输入名片商城返利sku
+  bool needToInputInrewardSku() {
+    //发布商品且是名片商城商品，且不是智能名片企业
+    if (_goodsTypeSelectController.isEventScene() && _goodsTypeSelectController.eventType == EventType.inreward &&
+      _userController.merchantInfo.merchantType != null &&
+      _userController.merchantInfo.merchantType !=
+      SettleTypeKeys.personal365
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  ///需要输入全民赚佣sku
+  bool needToInputRebateSku() {
+    //发布商品且是全民赚佣
+    if (_goodsTypeSelectController.isEventScene() && _goodsTypeSelectController.eventType == EventType.universalRebate) {
+      return true;
+    }
+    return false;
   }
 
   /// 智能名片发布检查
@@ -326,7 +421,7 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     if (switchCommodityRoute == 'service') {
 
       // 有物流模板的话，判断包不包邮
-      if (logisticsTemple.code != null) {
+      if (logisticsTempleData.code != null) {
         // if (this.receiveAddressRdf) {
         //   var addressData = this.receiveAddressRdf.backAddress();
         //   if (addressData) {
