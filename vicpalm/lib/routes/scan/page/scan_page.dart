@@ -174,7 +174,7 @@ class _ScanPageState extends State<ScanPage> {
       this.controller = controller;
     });
     controller.scannedDataStream.listen((scanData) {
-      Get.back<Barcode>(result: scanData);
+      // Get.back<Barcode>(result: scanData);
 
       setState(() {
         result = scanData;

@@ -1,11 +1,14 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/pages/choose_city_not_return.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/benchmarking_business_item.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -14,13 +17,18 @@ import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
 ///标杆商家
 @GetXRouteGetPage(
-    name: CompanyPageKeys.benchmarkingBusinessPage, binding: BenchmarkBindings)
+  name: CompanyPageKeys.benchmarkingBusinessPage,
+  binding: BenchmarkBindings,
+  middlewares: [MustSignIn],
+)
 class BenchmarkingBusiness extends StatefulWidget {
   ///
   const BenchmarkingBusiness({Key? key}) : super(key: key);
@@ -33,6 +41,26 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
     with SingleTickerProviderStateMixin {
   TabController? tabController;
   final controller = Get.find<BenchmarkController>();
+
+  ///
+  final cityChooseController = Get.find<CityChooseController>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    init();
+  }
+
+  ///  初始化
+  void init() async {
+    //  获取定位
+    LocationManager().getLocation(
+        isOnce: true,
+        success: (_) {
+          setState(() {});
+        });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +171,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                 ),
                 DSTouchable(
                   onPress: () {
-                    print('more');
+                    // print('more');
                   },
                   child: Icon(
                     Icons.clear_all,
@@ -166,12 +194,27 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                     width: 10,
                   ),
                   DSTouchable(
+                    onPress: () async {
+                      await showDialog<dynamic>(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.8,
+                              width: MediaQuery.of(context).size.width,
+                              child: const ChooseCityNotReturn(),
+                            );
+                          });
+                      controller.getData();
+                    },
                     child: Row(
-                      children: const <Widget>[
-                        DSText(data: '全国'),
-                        DSIcon(
-                          icon: DSIcons.arrowDown,
+                      children: [
+                        Obx(
+                          () => Text(
+                            cityChooseController.selectCity.name ?? "全国",
+                            style: context.t12.color_black(context),
+                          ),
                         ),
+                        DSIcon(icon: DSIcons.arrowDown, color: DSColors.black),
                       ],
                     ),
                   ),
@@ -238,7 +281,6 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
             const EdgeInsets.only(left: 15, right: 15, bottom: 10, top: 10),
         child: EasyRefresh(
           onRefresh: refresh,
-          onLoad: getData,
           child: ListView.builder(
               itemCount: controller.dataList.length,
               itemBuilder: (context, index) {
@@ -254,9 +296,12 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                       Container(
                         padding: const EdgeInsets.only(top: 20),
                         child: DSTouchable(
-                          onPress: () {},
-                          child: Image.asset(
-                              'assets/images/mainhome/recommend_merchant_ad@2x.png'),
+                          onPress: () {
+                            Get.toNamed<dynamic>(
+                                CompanyPageKeys.becomeBenchmarkMerchant);
+                          },
+                          child: DSImage.asset(
+                              'assets/images/mainhome/recommend_merchant_ad@3x.png'),
                         ),
                       ),
                     if (index == controller.dataList.length - 1)

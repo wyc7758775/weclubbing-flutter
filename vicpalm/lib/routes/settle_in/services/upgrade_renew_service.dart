@@ -23,8 +23,8 @@ mixin UpgradeRenewService {
   ///
   Future<List<FeePayRenewEntity>> getFeeRenewList() async {
     try {
-      final result = await ApiClient()
-          .getResult<List<FeePayRenewEntity>>(path: SettleInApi.renewFeeList);
+      final result = await ApiClient().getResult<List<FeePayRenewEntity>>(
+          path: SettleInApi.renewFeeList, showLoading: true);
       if (result.data != null) {
         return result.data!;
       }

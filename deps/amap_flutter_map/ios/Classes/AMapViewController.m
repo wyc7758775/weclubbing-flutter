@@ -53,6 +53,10 @@
                     arguments:(id _Nullable)args
                     registrar:(NSObject<FlutterPluginRegistrar>*)registrar {
     if (self = [super init]) {
+
+        [MAMapView updatePrivacyShow:AMapPrivacyShowStatusDidShow privacyInfo:AMapPrivacyInfoStatusDidContain];
+        [MAMapView updatePrivacyAgree:AMapPrivacyAgreeStatusDidAgree];
+
         NSAssert([args isKindOfClass:[NSDictionary class]], @"传参错误");
         //构建methedChannel
         NSString* channelName =

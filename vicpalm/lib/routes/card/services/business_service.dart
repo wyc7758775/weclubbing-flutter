@@ -3,10 +3,14 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_detail_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/wechat_appId_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
 
 import 'dart:io';
@@ -427,6 +431,121 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'updateLatestSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取当月的每日海报模版
+  Future<List<DailyPosterListEntity>?> getDailyPoster() async {
+    try {
+      final _result = await ApiClient().getResult<List<DailyPosterListEntity>>(
+        path: MyCardApi.getDailyPosterList,
+        showLoading: true,
+      );
+
+      if (_result.data != null && _result.data!.isNotEmpty) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'updateLatestSignContext',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取当前企业的小程序的AppId
+  /// @key: 'merchantCode' 类型
+  /// @value: 更新上面类型，填写code
+  /// @type: 'wxml'
+  Future<WechatAppIdEntity?> getWechatAppId({
+    required String key,
+    required String value,
+    required String type,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<WechatAppIdEntity>(
+        path: MyCardApi.getWechatAppId,
+        query: <String, String>{
+          "key": key,
+          "value": value,
+          "type": type,
+        },
+      );
+
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getWechatAppId',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取每日海报详情
+  /// @code: 海报上面的code
+  /// @userId: 当前登陆的userId
+  /// @merchantCode: 当前进来查看的名片上面的企业code
+  /// @page: 小程序2.0 中转页
+  /// @appId: 如果该企业有自己的小程序就用这个， 不然就使用我们公司的小程序
+  /// @workId: 当前名片id
+  /// @key: 如果存在企业自己的小程序就 'merchantHome', 否则 'businessCardDetail'
+  Future<DailyPosterDetailEntity?> getDailyPosterDetail({
+    required String code,
+    required String userId,
+    required String merchantCode,
+    required String page,
+    required String appId,
+    required String workId,
+    required String key,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<DailyPosterDetailEntity>(
+        path: MyCardApi.dailyPosterDetail,
+        query: <String, String>{
+          "code": code,
+          "userId": userId,
+          "merchantCode": merchantCode,
+          "page": page,
+          "appId": appId,
+          "workId": workId,
+          "key": key,
+        },
+      );
+
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getDailyPosterDetail',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取关联企业列表数据
+  Future<List<BusinessMerchantsBindClerkList>?> getMerchantBindClerkList({
+    required String merchantCode,
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient()
+          .getResult<BusinessMerchantsBindClerkEntity>(
+              path: MyCardApi.getMerchantListBindClerk,
+              query: <String, String>{
+            'merchantCode': merchantCode,
+            'userId': userId,
+          });
+      if (_result.data != null && _result.data!.xList != null) {
+        return _result.data!.xList!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getMerchantBindClerkList',
         error: error,
       );
     }

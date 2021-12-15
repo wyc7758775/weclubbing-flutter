@@ -286,6 +286,8 @@ class _LocationPickerState extends State<LocationPicker> {
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height / 4,
         child: AMapWidget(
+          privacyStatement: const AMapPrivacyStatement(
+              hasAgree: true, hasContains: true, hasShow: true),
           apiKey: AppConfig.aMapKey,
           onMapCreated: onMapCreated,
           onCameraMoveEnd: _onCameraMoveEnd,

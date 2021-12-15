@@ -52,7 +52,7 @@ Map<String, dynamic> goodsSourceSquareDataToJson(GoodsSourceSquareData entity) {
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['condition'] = entity.condition;
 	data['count'] = entity.count;
-	data['list'] =  entity.xList.map((v) => v.toJson()).toList();
+	data['list'] =  entity.xList?.map((v) => v.toJson())?.toList();
 	data['index'] = entity.index;
 	data['limit'] = entity.limit;
 	data['page'] = entity.page;
@@ -241,19 +241,13 @@ goodsSourceSquareRepositoryDataListFromJson(GoodsSourceSquareRepositoryDataList 
 				? int.tryParse(json['sellOut'])
 				: json['sellOut'].toInt();
 	}
-	if (json['travelEventType'] != null) {
-		data.travelEventType = json['travelEventType'];
-	}
 	if (json['houseEventCount'] != null) {
 		data.houseEventCount = json['houseEventCount'] is String
 				? int.tryParse(json['houseEventCount'])
 				: json['houseEventCount'].toInt();
 	}
-	if (json['estateProductInfo'] != null) {
-		data.estateProductInfo = json['estateProductInfo'];
-	}
 	if (json['productCode'] != null) {
-		data.productCode = json['productCode'];
+		data.productCode = json['productCode'].toString();
 	}
 	if (json['retailPrice'] != null) {
 		data.retailPrice = json['retailPrice'] is String
@@ -356,7 +350,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListToJson(GoodsSourceSquare
 	data['returnAble'] = entity.returnAble;
 	data['autoDrawback'] = entity.autoDrawback;
 	data['delayHours'] = entity.delayHours;
-	data['skus'] =  entity.skus.map((v) => v.toJson()).toList();
+	data['skus'] =  entity.skus?.map((v) => v.toJson())?.toList();
 	data['startTime'] = entity.startTime;
 	data['endTime'] = entity.endTime;
 	data['sourceType'] = entity.sourceType;
@@ -370,24 +364,22 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListToJson(GoodsSourceSquare
 	data['onshelfNum'] = entity.onshelfNum;
 	data['agented'] = entity.agented;
 	data['logistictempCode'] = entity.logistictempCode;
-	data['orderLogisticsTemple'] = entity.orderLogisticsTemple.toJson();
+	data['orderLogisticsTemple'] = entity.orderLogisticsTemple?.toJson();
 	data['agentUnreaded'] = entity.agentUnreaded;
-	data['categoryCodes'] =  entity.categoryCodes.map((v) => v.toJson()).toList();
+	data['categoryCodes'] =  entity.categoryCodes?.map((v) => v.toJson())?.toList();
 	data['introduce'] = entity.introduce;
 	data['isLockSku'] = entity.isLockSku;
 	data['isLockInrewardBonus'] = entity.isLockInrewardBonus;
 	data['createdUserId'] = entity.createdUserId;
 	data['createdUserName'] = entity.createdUserName;
 	data['sellOut'] = entity.sellOut;
-	data['travelEventType'] = entity.travelEventType;
 	data['houseEventCount'] = entity.houseEventCount;
-	data['estateProductInfo'] = entity.estateProductInfo;
 	data['productCode'] = entity.productCode;
 	data['retailPrice'] = entity.retailPrice;
 	data['sharePartnerBonus'] = entity.sharePartnerBonus;
 	data['causePartnerBonus'] = entity.causePartnerBonus;
 	data['formsJson'] = entity.formsJson;
-	data['homeFurnishingSkus'] =  entity.homeFurnishingSkus.map((v) => v.toJson()).toList();
+	data['homeFurnishingSkus'] =  entity.homeFurnishingSkus?.map((v) => v.toJson())?.toList();
 	data['isCOD'] = entity.isCOD;
 	data['returnAbleEnum'] = entity.returnAbleEnum;
 	data['autoDrawbackEnum'] = entity.autoDrawbackEnum;
@@ -397,12 +389,12 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListToJson(GoodsSourceSquare
 	data['sourceTypeEnum'] = entity.sourceTypeEnum;
 	data['sourceTypeName'] = entity.sourceTypeName;
 	data['priceYuan'] = entity.priceYuan;
-	data['fileJsonObj'] = entity.fileJsonObj.toJson();
-	data['orderRealEstateAttach'] = entity.orderRealEstateAttach.toJson();
+	data['fileJsonObj'] = entity.fileJsonObj?.toJson();
+	data['orderRealEstateAttach'] = entity.orderRealEstateAttach?.toJson();
 	data['estateStatus'] = entity.estateStatus;
 	data['estateSellingPriceType'] = entity.estateSellingPriceType;
 	data['estateIsNegotiable'] = entity.estateIsNegotiable;
-	data['attachSpecList'] =  entity.attachSpecList.map((v) => v.toJson()).toList();
+	data['attachSpecList'] =  entity.attachSpecList?.map((v) => v.toJson())?.toList();
 	return data;
 }
 
@@ -691,7 +683,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListStoreToJson(GoodsSourceS
 	data['checkInET'] = entity.checkInET;
 	data['merchantType'] = entity.merchantType;
 	data['promoterId'] = entity.promoterId;
-	data['merchantCity'] = entity.merchantCity.toJson();
+	data['merchantCity'] = entity.merchantCity?.toJson();
 	data['merchantCityId'] = entity.merchantCityId;
 	data['name'] = entity.name;
 	data['shortName'] = entity.shortName;
@@ -1228,16 +1220,13 @@ goodsSourceSquareRepositoryDataListOrderRealEstateAttachFromJson(GoodsSourceSqua
 		data.unitDesc = json['unitDesc'].toString();
 	}
 	if (json['estateExpandModules'] != null) {
-		data.estateExpandModules = (json['estateExpandModules'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules().fromJson(v)).toList();
+		data.estateExpandModules = (json['estateExpandModules'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModules().fromJson(v)).toList();
 	}
 	if (json['estateSurroundingInfos'] != null) {
-		data.estateSurroundingInfos = (json['estateSurroundingInfos'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos().fromJson(v)).toList();
+		data.estateSurroundingInfos = (json['estateSurroundingInfos'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateSurroundingInfos().fromJson(v)).toList();
 	}
 	if (json['estateUnitInfos'] != null) {
-		data.estateUnitInfos = (json['estateUnitInfos'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos().fromJson(v)).toList();
+		data.estateUnitInfos = (json['estateUnitInfos'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfos().fromJson(v)).toList();
 	}
 	if (json['estateTags'] != null) {
 		data.estateTags = (json['estateTags'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateTags().fromJson(v)).toList();
@@ -1266,10 +1255,10 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListOrderRealEstateAttachToJ
 	data['lat'] = entity.lat;
 	data['type'] = entity.type;
 	data['unitDesc'] = entity.unitDesc;
-	data['estateExpandModules'] =  entity.estateExpandModules.map((v) => v.toJson()).toList();
-	data['estateSurroundingInfos'] =  entity.estateSurroundingInfos.map((v) => v.toJson()).toList();
-	data['estateUnitInfos'] =  entity.estateUnitInfos.map((v) => v.toJson()).toList();
-	data['estateTags'] =  entity.estateTags.map((v) => v.toJson()).toList();
+	data['estateExpandModules'] =  entity.estateExpandModules?.map((v) => v.toJson())?.toList();
+	data['estateSurroundingInfos'] =  entity.estateSurroundingInfos?.map((v) => v.toJson())?.toList();
+	data['estateUnitInfos'] =  entity.estateUnitInfos?.map((v) => v.toJson())?.toList();
+	data['estateTags'] =  entity.estateTags?.map((v) => v.toJson())?.toList();
 	return data;
 }
 
@@ -1297,8 +1286,7 @@ goodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesFromJ
 		data.type = json['type'].toString();
 	}
 	if (json['entry'] != null) {
-		data.entry = (json['entry'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry().fromJson(v)).toList();
+		data.entry = (json['entry'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateExpandModulesEntry().fromJson(v)).toList();
 	}
 	return data;
 }
@@ -1311,7 +1299,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListOrderRealEstateAttachEst
 	data['relatedCode'] = entity.relatedCode;
 	data['title'] = entity.title;
 	data['type'] = entity.type;
-	data['entry'] =  entity.entry.map((v) => v.toJson()).toList();
+	data['entry'] =  entity.entry?.map((v) => v.toJson())?.toList();
 	return data;
 }
 
@@ -1432,8 +1420,7 @@ goodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosFromJson(
 		data.mediaJson = json['mediaJson'];
 	}
 	if (json['medias'] != null) {
-		data.medias = (json['medias'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias().fromJson(v)).toList();
+		data.medias = (json['medias'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosMedias().fromJson(v)).toList();
 	}
 	if (json['buildingArea'] != null) {
 		data.buildingArea = json['buildingArea'].toString();
@@ -1460,8 +1447,7 @@ goodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosFromJson(
 		data.coverImg = json['coverImg'].toString();
 	}
 	if (json['unitTagsList'] != null) {
-		data.unitTagsList = (json['unitTagsList'] as List).map((v) => 
-          GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList().fromJson(v)).toList();
+		data.unitTagsList = (json['unitTagsList'] as List).map((v) => GoodsSourceSquareRepositoryDataListOrderRealEstateAttachEstateUnitInfosUnitTagsList().fromJson(v)).toList();
 	}
 	return data;
 }
@@ -1481,7 +1467,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListOrderRealEstateAttachEst
 	data['usageArea'] = entity.usageArea;
 	data['panoramicUrl'] = entity.panoramicUrl;
 	data['mediaJson'] = entity.mediaJson;
-	data['medias'] =  entity.medias.map((v) => v.toJson()).toList();
+	data['medias'] =  entity.medias?.map((v) => v.toJson())?.toList();
 	data['buildingArea'] = entity.buildingArea;
 	data['availableArea'] = entity.availableArea;
 	data['unitType'] = entity.unitType;
@@ -1490,7 +1476,7 @@ Map<String, dynamic> goodsSourceSquareRepositoryDataListOrderRealEstateAttachEst
 	data['downPaymentRatio'] = entity.downPaymentRatio;
 	data['property'] = entity.property;
 	data['coverImg'] = entity.coverImg;
-	data['unitTagsList'] =  entity.unitTagsList.map((v) => v.toJson()).toList();
+	data['unitTagsList'] =  entity.unitTagsList?.map((v) => v.toJson())?.toList();
 	return data;
 }
 

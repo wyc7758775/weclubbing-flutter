@@ -133,7 +133,7 @@ class GoodsSourceSquareController extends GetxController
         sortType: sortIndex == 0 ? 'time' : 'hot',
       );
     }
-    _dataList.addAll(goodsSourceSquareData.xList);
+    _dataList.addAll(goodsSourceSquareData.xList ?? []);
     if (goodsSourceSquareData.count == _dataList.length) {
       easyRefreshController.finishLoad(noMore: true);
     }

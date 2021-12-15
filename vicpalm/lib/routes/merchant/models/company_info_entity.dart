@@ -7,7 +7,7 @@ class CompanyInfo with JsonConvert<CompanyInfo> {
   String? role; // role  0 代表合伙人  1 代表事业合伙人 2代表是企业主。-1代表没有身份
   String? userCode;
   dynamic app;
-  dynamic mainStoreCode;
+  String? mainStoreCode;
   List<CompanyInfoConfig>? companyInfoConfig;
   CompanyStatus? companyStatus;
   List<CompanyNewsType>? companyNewsTypes;

@@ -28,4 +28,7 @@ class CardCommon {
 
   /// 海报
   static const String hpIcon = "assets/images/share/share_link@3x.png";
+
+  /// logo
+  static const String logo = "assets/images/logo/logo.png";
 }

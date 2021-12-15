@@ -63,6 +63,9 @@ class _MerchantSourceListState extends State<MerchantSourceList>
         .getMerchantSourceTypeList(merchantCode: merchantCode);
 
     if ((temp.typeList ?? []).isNotEmpty) {
+      temp.typeList!.add(ProductTypeTypeList()
+        ..name = "全部"
+        ..code = "");
       tabController =
           TabController(length: (temp.typeList ?? []).length, vsync: this);
       tabController!.addListener(() {
@@ -122,7 +125,7 @@ class _MerchantSourceListState extends State<MerchantSourceList>
 
           return DSListRequestNetworkResult<
               GoodsSourceSquareRepositoryDataList>(
-            noMore: page >= result.page,
+            noMore: page >= (result.page ?? 1),
             data: result.xList,
           );
         },
@@ -131,7 +134,7 @@ class _MerchantSourceListState extends State<MerchantSourceList>
               onPress: () {
                 Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceDetails,
                     parameters: {
-                      "code": item.code,
+                      "code": item.code ?? "",
                     });
               },
               child: GoodsSourceItem(goods: item));
@@ -139,7 +142,9 @@ class _MerchantSourceListState extends State<MerchantSourceList>
   }
 
   Widget getTab() {
-    return Obx(() {
+    // return Obx(() {
+    scrollController = ScrollController();
+    /*
       List<Widget> list = [];
       if (typeList.length > 4) {
         scrollController = ScrollController();
@@ -184,7 +189,87 @@ class _MerchantSourceListState extends State<MerchantSourceList>
           );
         })));
       }
+       */
+    return Container(
+      padding: const EdgeInsets.only(top: 12, left: 12, right: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: Obx(() {
+              return SingleChildScrollView(
+                controller: scrollController,
+                scrollDirection: Axis.horizontal,
+                child: Wrap(
+                  spacing: 15,
+                  children: typeList.asMap().keys.map((index) {
+                    return DSTouchable(
+                        onPress: () {
+                          tabIndex(index);
+                          tabController!.index = index;
 
+                          if (scrollController!.position.maxScrollExtent -
+                                  index * 90 >
+                              MediaQuery.of(context).size.width) {
+                            scrollController!.animateTo(index * 90,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.ease);
+                          } else {
+                            scrollController!.animateTo(
+                                scrollController!.position.maxScrollExtent,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.ease);
+                          }
+                        },
+                        child: Container(
+                          width: 90,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: tabIndex.value == index
+                                ? DSColors.primaryColor
+                                : DSColors.white,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: Center(
+                            child: Text(
+                              typeList[index].name ?? "",
+                              style: TextStyle(
+                                color: tabIndex.value == index
+                                    ? DSColors.white
+                                    : DSColors.black,
+                              ),
+                            ),
+                          ),
+                        ));
+                  }).toList(),
+                ),
+              );
+            }),
+          ),
+          const SizedBox(width: 12),
+          DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
+                      arguments: typeList)!
+                  .then((dynamic value) {
+                if (value != null) {
+                  tabIndex.value = value as int;
+                  tabController!.index = tabIndex.value;
+                  scrollController!.animateTo(tabIndex.value * 90,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.ease);
+                }
+              });
+            },
+            child: Image.asset(
+              "assets/images/merchant/icon_merchant_class_more.png",
+              width: 20,
+            ),
+          )
+        ],
+      ),
+    );
+
+    /*
       if (typeList.length > 4) {
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
@@ -197,6 +282,8 @@ class _MerchantSourceListState extends State<MerchantSourceList>
             ),
           ),
         );
+      } else if (typeList.isEmpty) {
+        return Container();
       } else {
         return Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -207,6 +294,8 @@ class _MerchantSourceListState extends State<MerchantSourceList>
           ),
         );
       }
-    });
+
+       */
+    // });
   }
 }

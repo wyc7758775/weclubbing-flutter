@@ -15,6 +15,56 @@
 -dontwarn com.aliyun.**
 -dontwarn com.cicada.**
 
+# 阿里云推送
+-keepclasseswithmembernames class ** {
+    native <methods>;
+}
+-keepattributes Signature
+-keep class sun.misc.Unsafe { *; }
+-keep class com.taobao.** {*;}
+-keep class com.alibaba.** {*;}
+-keep class com.alipay.** {*;}
+-keep class com.ut.** {*;}
+-keep class com.ta.** {*;}
+-keep class anet.**{*;}
+-keep class anetwork.**{*;}
+-keep class org.android.spdy.**{*;}
+-keep class org.android.agoo.**{*;}
+-keep class android.os.**{*;}
+-keep class org.json.**{*;}
+-dontwarn com.taobao.**
+-dontwarn com.alibaba.**
+-dontwarn com.alipay.**
+-dontwarn anet.**
+-dontwarn org.android.spdy.**
+-dontwarn org.android.agoo.**
+-dontwarn anetwork.**
+-dontwarn com.ut.**
+-dontwarn com.ta.**
+
+# 小米
+-keep class com.xiaomi.** {*;}
+-dontwarn com.xiaomi.**
+
+# 华为
+-keep class com.huawei.** {*;}
+-dontwarn com.huawei.**
+
+# vivo
+-keep class com.vivo.** {*;}
+-dontwarn com.vivo.**
+
+# oppo
+-keep public class * extends android.app.Service
+
+# 魅族
+-keep class com.meizu.cloud.** {*;}
+-dontwarn com.meizu.cloud.**
+
+# 谷歌
+-keep class com.google.firebase.**{*;}
+-dontwarn com.google.firebase.**
+
 # 腾讯云
 -keep class com.tencent.** { *; }
 

@@ -45,7 +45,7 @@ class BusinessCardCopartner extends StatelessWidget {
             SizedBox(
               width: Get.context!.wbSize.s10,
             ),
-            const Text('旗下精英'),
+            Text('elite'.tr),
           ],
         ),
         _buildNumber()

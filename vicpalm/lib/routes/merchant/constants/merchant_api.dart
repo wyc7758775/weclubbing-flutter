@@ -55,6 +55,9 @@ class MerchantApi {
   static const String merchantChartData =
       "/remote/biz/user/merchant/branch/data/show";
 
+  /// 这个接口很多地方都有用到，但是！这里只用于获取企业的主店经纬度
+  static String merchantMainStore = '/remote/biz/merchant/config/value/list';
+
   /// 检查该用户是否可在该商家首页签到
   static const String signInCheckStatus =
       '/cloud/vip/system/vip/system/signInCheckStatus';
@@ -88,4 +91,12 @@ class MerchantApi {
 
   /// 获取名片商城分享商品列表
   static const String cardShopGoods = "/order/fastevent/inrewardPage";
+
+  /// 商家动态在名片显示
+  static const String merchantNewsClerk =
+      "/remote/biz/user/merchant/news/clerk";
+
+  /// 商家动态取消在名片显示
+  static const String merchantNewsClerkCancel =
+      "/remote/biz/user/merchant/news/clerk/cancel";
 }

@@ -41,17 +41,18 @@ class _InvitePartnersState extends State<InvitePartners> {
 
   final page = 0.obs;
 
-  final height = 0.0.obs;
-
   /// 截图key
   GlobalKey repaint = GlobalKey();
 
   final sourceSalesman1 =
       "assets/images/card/invite_partners/salesmanPosterBlue.png";
+
   final sourceSalesman2 =
       "assets/images/card/invite_partners/salesmanPosterPurple.png";
+
   final sourceManager1 =
       "assets/images/card/invite_partners/managerPosterYellow.png";
+
   final sourceManager2 =
       "assets/images/card/invite_partners/managerPosterPink.png";
 
@@ -71,7 +72,9 @@ class _InvitePartnersState extends State<InvitePartners> {
     },
   ];
 
-  final defaultList = <Map<String, Object>>[].obs;
+  final defaultList = <Map<String, Object>>[];
+
+  final dataList = <Map<String, dynamic>>[];
 
   @override
   void initState() {
@@ -82,25 +85,25 @@ class _InvitePartnersState extends State<InvitePartners> {
         {
           "img": sourceManager1,
           "hint": "事业合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFFf9a62d),
         },
         {
           "img": sourceManager2,
           "hint": "事业合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFFFF59A1),
         },
         {
           "img": sourceSalesman1,
           "hint": "共享合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFF2E6DFF),
         },
         {
           "img": sourceSalesman2,
           "hint": "共享合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFF6030D1),
         },
       ]);
@@ -109,13 +112,13 @@ class _InvitePartnersState extends State<InvitePartners> {
         {
           "img": sourceSalesman1,
           "hint": "共享合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFF2E6DFF),
         },
         {
           "img": sourceSalesman2,
           "hint": "共享合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFF6030D1),
         },
       ]);
@@ -124,13 +127,13 @@ class _InvitePartnersState extends State<InvitePartners> {
         {
           "img": sourceManager1,
           "hint": "事业合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFFf9a62d),
         },
         {
           "img": sourceManager2,
           "hint": "事业合伙人",
-          "size": "",
+          "size": Size.zero,
           "color": const Color(0xFFFF59A1),
         },
       ]);
@@ -140,8 +143,19 @@ class _InvitePartnersState extends State<InvitePartners> {
       loadImage(
         defaultList[i]["img"].toString(),
         (String path, ImageInfo info) {
-          defaultList[i]['size'] =
-              Size(info.image.width.toDouble(), info.image.height.toDouble());
+          dataList.add(<String, dynamic>{
+            "img": path,
+            "hint": defaultList[i]["hint"],
+            "size": Size(
+              info.image.width.toDouble(),
+              info.image.height.toDouble(),
+            ),
+            "color": defaultList[i]["color"],
+          });
+
+          if (dataList.length == defaultList.length) {
+            setState(() {});
+          }
         },
       );
     }
@@ -264,7 +278,7 @@ class _InvitePartnersState extends State<InvitePartners> {
       return RepaintBoundary(
         key: repaint,
         child: IndexedStack(
-          children: defaultList.map((item) {
+          children: dataList.map((item) {
             final size = item["size"] as Size;
             final width = MediaQuery.of(context).size.width;
             final height = width * size.height / size.width;
@@ -455,23 +469,19 @@ class _InvitePartnersState extends State<InvitePartners> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  child: LayoutBuilder(
-                    builder: (
-                      BuildContext context,
-                      BoxConstraints constraints,
-                    ) {
-                      if (height.value == 0) {
-                        height(constraints.maxHeight);
-                      }
+                  child: PageView.builder(
+                    onPageChanged: (index) {
+                      page(index);
+                    },
+                    itemCount: dataList.length,
+                    itemBuilder: (context, index) {
+                      final item = dataList[index];
 
-                      return PageView.builder(
-                        onPageChanged: (index) {
-                          page(index);
-                        },
-                        itemCount: defaultList.length,
-                        itemBuilder: (context, index) {
-                          final item = defaultList[index];
-
+                      return LayoutBuilder(
+                        builder: (
+                          BuildContext context,
+                          BoxConstraints constraints,
+                        ) {
                           final size = item["size"] as Size;
 
                           final height = constraints.maxHeight;
@@ -511,7 +521,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                   child: Obx(() {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(defaultList.length, (index) {
+                      children: List.generate(dataList.length, (index) {
                         return Container(
                           width: 10,
                           height: 10,

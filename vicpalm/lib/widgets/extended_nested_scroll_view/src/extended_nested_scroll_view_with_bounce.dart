@@ -121,7 +121,7 @@ class _ExtendedNestedScrollViewWithBounceCoordinator
   Iterable<_ExtendedNestedScrollPosition> get _shouldScrollToTopInnerPositions {
     return _innerController.nestedPositions.where(
         (_ExtendedNestedScrollPosition element) =>
-            !element.isActive && element.pixels.notZero);
+            !element.isActived && element.pixels.notZero);
   }
 
   /// 内部列表位置

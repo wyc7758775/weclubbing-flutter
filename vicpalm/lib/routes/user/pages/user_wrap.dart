@@ -191,7 +191,7 @@ class _UserWrapState extends State<UserWrap> {
     return Obx(() => SizedBox(
           width: MediaQuery.of(context).size.width,
           height: Get.find<UserController>().isMerchantMode ? 190 : 290,
-      child: DSImage.asset(
+          child: DSImage.asset(
             Get.find<UserController>().isMerchantMode
                 ? 'assets/images/user/user_tab_page/top_bg_b.png'
                 : 'assets/images/user/user_tab_page/top_bg_c.png',
@@ -289,6 +289,11 @@ class _UserWrapState extends State<UserWrap> {
                     : "Tel:${_userController.userInfo.phone ?? ""}";
 
                 return Expanded(
+                    child: DSTouchable(
+                  onPress: () {
+                    ///暂时先跳企业，后续根据模式选择
+                    Get.toNamed<dynamic>(SettlePageKeys.settleInInfo);
+                  },
                   child: Row(
                     children: [
                       ProfileImage(src: headImg),
@@ -318,7 +323,7 @@ class _UserWrapState extends State<UserWrap> {
                       ),
                     ],
                   ),
-                );
+                ));
               }
             }),
             DSTouchable(
@@ -548,7 +553,7 @@ class _UserWrapState extends State<UserWrap> {
           margin: EdgeInsets.only(top: context.wbSize.s12),
           child: DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.promoter);
+              Get.toNamed<dynamic>(UserPageKeys.applyPromote);
             },
             child: DSImage.asset(
               'assets/images/becomepromoter.png',
