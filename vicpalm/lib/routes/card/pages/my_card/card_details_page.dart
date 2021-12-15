@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
@@ -346,6 +347,10 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理弹窗
   void handleInvitePopup() {
+    if (_allCardData.value.styleType == "festival") {
+      MusicController.stop();
+    }
+
     final role = _allCardData.value.role;
     showModalBottomSheet<Widget>(
       context: context,
@@ -510,6 +515,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
         return BusinessPage(
           type: type.value,
           item: _allCardData.value,
+          show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
@@ -522,6 +528,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
         return FestivalPage(
           type: type.value,
           item: _allCardData.value,
+          show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
@@ -532,6 +539,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       case "video":
         return VideoPage(
           item: _allCardData.value,
+          show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
@@ -542,6 +550,10 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
       case "placard":
         return PlacardPage(
           item: _allCardData.value,
+          show: CardIconShow(
+              // isEditBtn: false,
+              // isMall: false,
+              ),
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,

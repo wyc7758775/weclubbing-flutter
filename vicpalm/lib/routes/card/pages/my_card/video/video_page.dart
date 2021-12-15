@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -34,6 +35,9 @@ class VideoPage extends StatefulWidget {
   /// item 数据项
   final CardInfoResponseData? item;
 
+  /// 显示模块
+  final CardIconShow? show;
+
   /// 编辑回调
   final Function? editCallBack;
 
@@ -55,6 +59,7 @@ class VideoPage extends StatefulWidget {
   /// 构造函数
   const VideoPage({
     this.item,
+    this.show,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
@@ -234,40 +239,58 @@ class _VideoPageState extends State<VideoPage> {
     return Container();
   }
 
-  /// 处理icon点击事件
-  void handleIconTap({int? index}) {
-    /// 暂停播放
-    _controller!.pause();
-    if (index == 0) {
-      handleEditOrDelete();
-    } else if (index == 1) {
-      CustomizePopUpsPage.popUps(builder: shareCardView);
-    } else if (index == 2) {
-      if (widget.callUpCallBack != null) {
-        widget.callUpCallBack!();
-      }
-    } else if (index == 3) {
-      if (widget.shareCallBack != null) {
-        widget.shareCallBack!();
-      }
-    }
-  }
-
   /// icon列表
   Widget handleIconList() {
-    final List<IconData> iconList = [
-      Icons.more_horiz,
-      Icons.contact_phone_sharp,
-      Icons.smartphone_sharp,
-      Icons.screen_share_rounded,
-    ];
+    final iconList = <Map<String, Object>>[];
+
+    if (widget.show != null) {
+      if (widget.show!.isEditBtn) {
+        iconList.add(<String, Object>{
+          "icon": Icons.more_horiz,
+          "onTap": () {
+            handleEditOrDelete();
+          },
+        });
+      }
+      if (widget.show!.isShare) {
+        iconList.add(<String, Object>{
+          "icon": Icons.contact_phone_sharp,
+          "onTap": () {
+            CustomizePopUpsPage.popUps(builder: shareCardView);
+          },
+        });
+      }
+      if (widget.show!.isPhone) {
+        iconList.add(<String, Object>{
+          "icon": Icons.smartphone_sharp,
+          "onTap": () {
+            if (widget.callUpCallBack != null) {
+              widget.callUpCallBack!();
+            }
+          },
+        });
+      }
+      if (widget.show!.isShare) {
+        iconList.add(<String, Object>{
+          "icon": Icons.screen_share_rounded,
+          "onTap": () {
+            if (widget.shareCallBack != null) {
+              widget.shareCallBack!();
+            }
+          },
+        });
+      }
+    }
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: iconList.asMap().keys.map((index) {
         return DSTouchable(
           onPress: () {
-            handleIconTap(index: index);
+            /// 暂停播放
+            _controller!.pause();
+            final onTap = iconList[index]['onTap'] as Function();
+            onTap();
           },
           child: Container(
             padding: const EdgeInsets.all(5),
@@ -276,7 +299,7 @@ class _VideoPageState extends State<VideoPage> {
               borderRadius: BorderRadius.circular(100),
             ),
             child: Icon(
-              iconList[index],
+              iconList[index]["icon"] as IconData,
               size: 22,
               color: DSColors.white,
             ),

@@ -1,0 +1,197 @@
+import 'dart:typed_data';
+import 'dart:ui';
+
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:logger/logger.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+import 'package:flutter/services.dart';
+
+export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
+
+/// create by 韦斌 on 2021/12/9 14:22
+/// 说明: 推广员邀请
+@GetXRouteGetPage(
+  name: UserPageKeys.promoterInvite,
+)
+class PromoterInvite extends StatefulWidget {
+  /// 推广员邀请
+  const PromoterInvite({Key? key}) : super(key: key);
+
+  @override
+  _PromoterInviteState createState() => _PromoterInviteState();
+}
+
+class _PromoterInviteState extends State<PromoterInvite> {
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
+  /// 邀请码
+  final promoterCode = "".obs;
+
+  /// 截图key
+  GlobalKey repaint = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (Get.arguments["code"] != null) {
+      promoterCode(Get.arguments["code"].toString());
+    }
+  }
+
+  /// 按钮
+  Widget btnView() {
+    final width = MediaQuery.of(context).size.width * 0.8;
+    return DSTouchable(
+      onPress: click,
+      child: Container(
+        height: 40,
+        width: width,
+        alignment: Alignment.center,
+        margin: const EdgeInsets.only(
+          left: 30,
+          right: 30,
+        ),
+        decoration: BoxDecoration(
+          color: context.color_ffffff,
+          borderRadius: BorderRadius.circular(context.wbSize.radius8),
+        ),
+        child: Text(
+          "保存至相册",
+          style: context.t16,
+        ),
+      ),
+    );
+  }
+
+  /// 点击事件
+  Future<void> click() async {
+    try {
+      RenderRepaintBoundary boundary =
+          repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      var image = await boundary.toImage(pixelRatio: 3.0);
+      final byteData = await image.toByteData(format: ImageByteFormat.png);
+      if (byteData != null) {
+        Uint8List pngBytes = byteData.buffer.asUint8List();
+        await ImageGallerySaver.saveImage(pngBytes);
+        DSToast.show(
+          text: '海报已保存到相册',
+        );
+      }
+    } catch (e) {
+      Logger().i(e.toString());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width * 0.8;
+    final distance = MediaQuery.of(context).size.width * 0.6 / 2 -
+        MediaQuery.of(context).size.width * 0.1 / 2;
+    return PageWidget(
+      titleLabel: "推广员邀请",
+      action: [
+        DSTouchable(
+          onPress: () {
+            if (promoterCode.value.isNotEmpty) {
+              DSToast.show(text: "已复制邀请码");
+              Clipboard.setData(ClipboardData(text: promoterCode.value));
+            }
+          },
+          child: const Text("复制邀请码"),
+        ),
+      ],
+      body: Container(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        color: Colors.transparent,
+        child: Column(
+          children: [
+            RepaintBoundary(
+              key: repaint,
+              child: Container(
+                width: width,
+                padding: EdgeInsets.symmetric(
+                  vertical: context.wbSize.s24,
+                ),
+                margin: EdgeInsets.only(
+                  top: context.wbSize.s24,
+                ),
+                decoration: BoxDecoration(
+                  color: context.color_ffffff,
+                  borderRadius: BorderRadius.circular(context.wbSize.radius8),
+                ),
+                child: Column(
+                  children: [
+                    Stack(
+                      children: [
+                        Obx(() {
+                          if (_userController.userInfo.code == null) {
+                            return Container();
+                          }
+                          var qrDataStr = IndustryConstant.minCode_promoter +
+                              "?" +
+                              "user=" +
+                              _userController.userInfo.code! +
+                              "&code=" +
+                              promoterCode.value;
+
+                          return QrImage(
+                            data: qrDataStr,
+                            version: 4,
+                            padding: EdgeInsets.zero,
+                            size: MediaQuery.of(context).size.width * 0.6,
+                            gapless: false,
+                          );
+                        }),
+                        Positioned(
+                          left: distance,
+                          top: distance,
+                          child: DSImage.asset(
+                            CardCommon.logo,
+                            width: MediaQuery.of(context).size.width * 0.1,
+                            height: MediaQuery.of(context).size.width * 0.1,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: context.wbSize.s10,
+                    ),
+                    Text(
+                      "我的邀请码: ${promoterCode.value}",
+                      style: context.t16,
+                    ),
+                    SizedBox(
+                      height: context.wbSize.s10,
+                    ),
+                    Text(
+                      "掌创人生扫一扫成为推广员",
+                      style: context.t16,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: context.wbSize.s20,
+            ),
+            btnView(),
+          ],
+        ),
+      ),
+    );
+  }
+}
