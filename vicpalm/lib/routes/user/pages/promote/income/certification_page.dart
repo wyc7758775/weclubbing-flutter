@@ -12,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';

@@ -95,34 +95,154 @@ class _IncomePageState extends State<IncomePage>
       ),
       child: Column(
         children: [
-          Container(
-            height: 155,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(context.wbSize.radius8),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  DSColors.color_5ABDFF,
-                  DSColors.main_color_blue,
+          // Container(
+          //   height: 155,
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(context.wbSize.radius8),
+          //     gradient: LinearGradient(
+          //       begin: Alignment.topCenter,
+          //       end: Alignment.bottomCenter,
+          //       colors: [
+          //         DSColors.color_5ABDFF,
+          //         DSColors.main_color_blue,
+          //       ],
+          //     ),
+          //   ),
+          //   child: Column(
+          //     children: [
+          //       Padding(
+          //         padding: EdgeInsets.symmetric(
+          //           horizontal: context.wbSize.s12,
+          //           vertical: context.wbSize.s12,
+          //         ),
+          //         child: Row(
+          //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //           children: [
+          //             Text(
+          //               "可提现推广收益(元)",
+          //               style: context.t12.color_ffffff(context),
+          //             ),
+          //             DSTouchable(
+          //               onPress: () {
+          //                 Get.toNamed<dynamic>(
+          //                   ProtocolPageKeys.protocolPage,
+          //                   arguments: {
+          //                     "title": "金额问题", // 标题
+          //                     "url":
+          //                         IndustryConstant.promoter_wallet_money // url
+          //                   },
+          //                 );
+          //               },
+          //               child: Row(
+          //                 children: [
+          //                   Icon(
+          //                     Icons.help_outline,
+          //                     color: Colors.white,
+          //                     size: context.wbSize.s14,
+          //                   ),
+          //                   SizedBox(
+          //                     width: context.wbSize.s8,
+          //                   ),
+          //                   Text(
+          //                     "金额问题",
+          //                     style: context.t12.color_ffffff(context),
+          //                   ),
+          //                 ],
+          //               ),
+          //             )
+          //           ],
+          //         ),
+          //       ),
+          //       Container(
+          //         height: 0.5,
+          //         color: context.color_ffffff.withOpacity(0.1),
+          //       ),
+          //       Expanded(
+          //         child: Column(
+          //           mainAxisAlignment: MainAxisAlignment.spaceAround,
+          //           children: [
+          //             Padding(
+          //               padding: EdgeInsets.symmetric(horizontal: 20),
+          //               child: Obx(() {
+          //                 return Text(
+          //                   _promoteController.settlementSum.merchantWaiting !=
+          //                           null
+          //                       ? Util.getPriceInFen2yuan(_promoteController
+          //                           .settlementSum.merchantWaiting!
+          //                           .toString())
+          //                       : "0.0",
+          //                   overflow: TextOverflow.ellipsis,
+          //                   style: const TextStyle(
+          //                     fontSize: 160 / 4,
+          //                     color: Colors.white,
+          //                   ),
+          //                 );
+          //               }),
+          //             ),
+          //             DSButtonTheme(
+          //               data: DSButtonThemeData(
+          //                 buttonLargeSizeHeight: 32,
+          //                 buttonPrimaryTypeBackgroundColor:
+          //                     context.color_ffffff,
+          //                 buttonPrimaryTypeColor: context.color_primary,
+          //                 buttonLargeSizePaddingHorizontal: 29,
+          //               ),
+          //               child: DSButton(
+          //                 type: DSButtonType.primary,
+          //                 size: DSButtonSize.large,
+          //                 onPress: () async {
+          //                   final dynamic result = await Get.toNamed<dynamic>(
+          //                     UserPageKeys.settlement,
+          //                     arguments: "merchant",
+          //                   );
+          //                   if (result == "refresh") {
+          //                     _promoteController.incomeRequest();
+          //                   }
+          //                 },
+          //                 text: "结算提现",
+          //               ),
+          //             ),
+          //           ],
+          //         ),
+          //       )
+          //     ],
+          //   ),
+          // ),
+          AspectRatio(
+            aspectRatio: 315 / 155,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                gradient: const LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [
+                    Color(0xff2E6DFF),
+                    Color(0xff5ABDFF),
+                  ],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: DSColors.color_EE,
+                    offset: const Offset(0, 5),
+                    blurRadius: 5,
+                    spreadRadius: 3,
+                  )
                 ],
               ),
-            ),
-            child: Column(
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: context.wbSize.s12,
-                    vertical: context.wbSize.s12,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "可提现推广收益(元)",
-                        style: context.t12.color_ffffff(context),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AspectRatio(
+                    aspectRatio: 315 / 40,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        border: Border(
+                            bottom: BorderSide(
+                                color: DSColors.white.withOpacity(0.1))),
                       ),
-                      DSTouchable(
+                      child: DSTouchable(
                         onPress: () {
                           Get.toNamed<dynamic>(
                             ProtocolPageKeys.protocolPage,
@@ -135,77 +255,102 @@ class _IncomePageState extends State<IncomePage>
                         },
                         child: Row(
                           children: [
-                            Icon(
-                              Icons.help_outline,
-                              color: Colors.white,
-                              size: context.wbSize.s14,
+                            Expanded(
+                              child: Text(
+                                "可提现金额(元)",
+                                style: TextStyle(
+                                  color: DSColors.white,
+                                  fontSize: 13,
+                                ),
+                              ),
                             ),
-                            SizedBox(
-                              width: context.wbSize.s8,
-                            ),
-                            Text(
-                              "金额问题",
-                              style: context.t12.color_ffffff(context),
-                            ),
+                            Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 1),
+                                  child: Icon(
+                                    Icons.help_outline,
+                                    color: DSColors.white,
+                                    size: 16,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 2,
+                                ),
+                                Text(
+                                  "金额问题",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: DSColors.white,
+                                  ),
+                                )
+                              ],
+                            )
                           ],
                         ),
-                      )
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 0.5,
-                  color: context.color_ffffff.withOpacity(0.1),
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20),
-                        child: Obx(() {
-                          return Text(
-                            _promoteController.settlementSum.merchantWaiting !=
-                                    null
-                                ? Util.getPriceInFen2yuan(_promoteController
-                                    .settlementSum.merchantWaiting!
-                                    .toString())
-                                : "0.0",
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 160 / 4,
-                              color: Colors.white,
-                            ),
-                          );
-                        }),
                       ),
-                      DSButtonTheme(
-                        data: DSButtonThemeData(
-                          buttonLargeSizeHeight: 32,
-                          buttonPrimaryTypeBackgroundColor:
-                              context.color_ffffff,
-                          buttonPrimaryTypeColor: context.color_primary,
-                          buttonLargeSizePaddingHorizontal: 29,
-                        ),
-                        child: DSButton(
-                          type: DSButtonType.primary,
-                          size: DSButtonSize.large,
-                          onPress: () async {
-                            final dynamic result = await Get.toNamed<dynamic>(
-                              UserPageKeys.settlement,
-                              arguments: "merchant",
-                            );
-                            if (result == "refresh") {
-                              _promoteController.incomeRequest();
-                            }
-                          },
-                          text: "结算提现",
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
-                )
-              ],
+                  Expanded(
+                      child: Container(
+                    alignment: Alignment.center,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Obx(() => Text(
+                              _promoteController
+                                          .settlementSum.merchantWaiting !=
+                                      null
+                                  ? Util.getPriceInFen2yuan(_promoteController
+                                      .settlementSum.merchantWaiting!
+                                      .toString())
+                                  : "0.0",
+                              style: TextStyle(
+                                color: DSColors.white,
+                                fontSize: 32,
+                              ),
+                            )),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: DSTouchable(
+                                onPress: () async {
+                                  final dynamic result =
+                                      await Get.toNamed<dynamic>(
+                                    UserPageKeys.settlement,
+                                    arguments: "merchant",
+                                  );
+
+                                  if (result == "refresh") {
+                                    _promoteController.incomeRequest();
+                                  }
+                                },
+                                child: Container(
+                                  height: 32,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 115,
+                                  ),
+                                  decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.all(
+                                          Radius.circular(20)),
+                                      color: DSColors.white),
+                                  child: Center(
+                                    child: Text(
+                                      "收益提现",
+                                      style: context.t16.color_primary(context),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
+                  ))
+                ],
+              ),
             ),
           ),
           Padding(
@@ -292,51 +437,29 @@ class _IncomePageState extends State<IncomePage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  DSImage.asset(
+                    url,
+                    width: context.wbSize.s20,
+                    height: context.wbSize.s20,
+                  ),
+                  SizedBox(
+                    width: context.wbSize.s8,
+                  ),
                   Expanded(
-                    child: Row(
-                      children: [
-                        DSImage.asset(
-                          url,
-                          width: context.wbSize.s20,
-                          height: context.wbSize.s20,
-                        ),
-                        SizedBox(
-                          width: context.wbSize.s8,
-                        ),
-                        Flexible(
-                          child: Text(
-                            labelLeft ?? "",
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.normal,
-                              color: context.color_000000,
-                            ),
-                          ),
-                        ),
-                      ],
+                    child: Text(
+                      labelLeft ?? "",
+                      overflow: TextOverflow.ellipsis,
+                      style: context.t15.color_000000(context),
                     ),
                   ),
-                  Flexible(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 5,
-                            ),
-                            // color: Colors.red,
-                            alignment: Alignment.centerRight,
-                            child: labelRight ?? Container(),
-                          ),
-                        ),
-                        Icon(
-                          Icons.arrow_forward_ios_outlined,
-                          color: context.color_858c96,
-                          size: 12,
-                        ),
-                      ],
-                    ),
+                  labelRight ?? Container(),
+                  SizedBox(
+                    width: context.wbSize.s8,
+                  ),
+                  Icon(
+                    Icons.keyboard_arrow_right,
+                    size: 20,
+                    color: DSColors.black6,
                   ),
                 ],
               ),
@@ -419,20 +542,21 @@ class _IncomePageState extends State<IncomePage>
     } else if (status == 1) {
       text = '审核中';
       textColor = DSColors.color_FF3B30;
-      bgColors = DSColors.white;
+      bgColors = DSColors.color_F8;
     } else if (status == 2) {
       text = "已认证";
       textColor = context.color_primary;
-      bgColors = DSColors.white;
+      bgColors = DSColors.color_F8;
     }
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: 5,
+        horizontal: 4,
+        vertical: 1,
       ),
       decoration: BoxDecoration(
         color: bgColors,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(3),
       ),
       child: DSText(
         data: text,
