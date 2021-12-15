@@ -29,8 +29,8 @@ class LocationManager {
 
   /// 初始化
   Future<void> init() async {
-    AMapFlutterLocation.updatePrivacyAgree(true);
-    AMapFlutterLocation.updatePrivacyShow(true, true);
+    // AMapFlutterLocation.updatePrivacyAgree(true);
+    // AMapFlutterLocation.updatePrivacyShow(true, true);
 
     AMapFlutterLocation.setApiKey(
         AppConfig.aMapKey.androidKey!, AppConfig.aMapKey.iosKey!);

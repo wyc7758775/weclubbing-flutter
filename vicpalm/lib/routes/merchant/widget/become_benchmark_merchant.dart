@@ -5,11 +5,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -58,14 +57,16 @@ class BecomeBenchmarkMerchant extends StatelessWidget {
                     child: Icon(Icons.arrow_back_ios, color: DSColors.white)),
               ),
             ),
-            // 第一步 870  第二步 2097    图高度 2757
+            // 第一步 205  第二步 475    图高度 610
             Positioned(
               // 企业续费按钮在图片的高度
               top: (205 / 610) * height,
               right: 36.0,
               child: DSTouchable(
                 onPress: () {
-                  DSToast.show(text: "去入驻");
+                  controller.btText.value == "去入驻/升级"
+                      ? Get.toNamed<dynamic>(SettlePageKeys.settleIn)
+                      : Get.toNamed<dynamic>(SettlePageKeys.settleInUpgrade);
                 },
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(6.0, 4.0, 6.0, 3.0),
