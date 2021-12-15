@@ -1405,8 +1405,8 @@ class JsonConvert<T> {
 				return paySubmitCommitParamsFromJson(data as PaySubmitCommitParams, json) as T;
 			case MemberCardListEntity:
 				return memberCardListEntityFromJson(data as MemberCardListEntity, json) as T;
-			case MemberCardListList:
-				return memberCardListListFromJson(data as MemberCardListList, json) as T;
+			case MemberCardListItem:
+				return memberCardListItemFromJson(data as MemberCardListItem, json) as T;
 			case RechargeCpoponListEntity:
 				return rechargeCpoponListEntityFromJson(data as RechargeCpoponListEntity, json) as T;
 			case MerchantClerk:
@@ -2742,8 +2742,8 @@ class JsonConvert<T> {
 				return paySubmitCommitParamsToJson(data as PaySubmitCommitParams);
 			case MemberCardListEntity:
 				return memberCardListEntityToJson(data as MemberCardListEntity);
-			case MemberCardListList:
-				return memberCardListListToJson(data as MemberCardListList);
+			case MemberCardListItem:
+				return memberCardListItemToJson(data as MemberCardListItem);
 			case RechargeCpoponListEntity:
 				return rechargeCpoponListEntityToJson(data as RechargeCpoponListEntity);
 			case MerchantClerk:
@@ -4533,8 +4533,8 @@ class JsonConvert<T> {
 		if(type == (MemberCardListEntity).toString()){
 			return MemberCardListEntity().fromJson(json);
 		}
-		if(type == (MemberCardListList).toString()){
-			return MemberCardListList().fromJson(json);
+		if(type == (MemberCardListItem).toString()){
+			return MemberCardListItem().fromJson(json);
 		}
 		if(type == (RechargeCpoponListEntity).toString()){
 			return RechargeCpoponListEntity().fromJson(json);
@@ -6537,8 +6537,8 @@ class JsonConvert<T> {
 		if(<MemberCardListEntity>[] is M){
 			return data.map<MemberCardListEntity>((e) => MemberCardListEntity().fromJson(e)).toList() as M;
 		}
-		if(<MemberCardListList>[] is M){
-			return data.map<MemberCardListList>((e) => MemberCardListList().fromJson(e)).toList() as M;
+		if(<MemberCardListItem>[] is M){
+			return data.map<MemberCardListItem>((e) => MemberCardListItem().fromJson(e)).toList() as M;
 		}
 		if(<RechargeCpoponListEntity>[] is M){
 			return data.map<RechargeCpoponListEntity>((e) => RechargeCpoponListEntity().fromJson(e)).toList() as M;

@@ -141,10 +141,10 @@ class MerchantInfoResponseData with JsonConvert<MerchantInfoResponseData> {
   String? nameSrc;
 
   MerchantInfoResponseDataMerchantCity? merchantCity;
-  List<MerchantInfoResponseDataTemplates>? templates;
-  List<MerchantInfoResponseDataServices>? services;
-  List<MerchantInfoResponseDataCheckProducts>? checkProducts;
-  List<MerchantInfoResponseDataProducts>? products;
+  // List<MerchantInfoResponseDataTemplates>? templates;
+  // List<MerchantInfoResponseDataServices>? services;
+  // List<MerchantInfoResponseDataCheckProducts>? checkProducts;
+  // List<MerchantInfoResponseDataProducts>? products;
 }
 
 class MerchantInfoResponseDataMerchantCity
