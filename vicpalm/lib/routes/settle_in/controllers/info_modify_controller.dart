@@ -119,6 +119,9 @@ class InfoModifyController extends GetxController with SettleInService {
 
   /// 监听每个变量变化，然后
   void addInfoListener() {
+    ever<int>(nature, (value) {
+      checkIsEdit();
+    });
     ever<String>(chooseType, (value) {
       checkIsEdit();
     });
