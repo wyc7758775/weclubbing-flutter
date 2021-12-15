@@ -92,6 +92,7 @@ class _BusinessCardMapState extends State<BusinessCardMap> {
         return Container(
           padding: EdgeInsets.all(context.wbSize.s12),
           child: MerchantMap(
+            province: "",
             dataList: merchantMapData.value.xList!,
             width: MediaQuery.of(context).size.width - 48,
             height: MediaQuery.of(context).size.width - 48 - 30,

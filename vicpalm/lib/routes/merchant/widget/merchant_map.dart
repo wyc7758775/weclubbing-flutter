@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:ui';
 
+import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/merchant_map_info_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -20,6 +20,7 @@ class MerchantMap extends StatefulWidget {
     required this.height,
     required this.dataList,
     required this.mainPoint,
+    required this.province,
   }) : super(key: key);
 
   /// 宽
@@ -33,6 +34,9 @@ class MerchantMap extends StatefulWidget {
 
   /// 起点
   final Point mainPoint;
+
+  /// 省
+  final String province;
 
   @override
   _MerchantMapState createState() => _MerchantMapState();
@@ -107,6 +111,9 @@ class _MerchantMapState extends State<MerchantMap>
           /// 如果是主店，它作为起点，就不添加进数据列表了
           continue;
         }
+        // if ((temp.addr ?? "").contains(widget.province.substring(0, 2))) {
+        //   continue;
+        // }
         if ((temp.amapGeo ?? "").isNotEmpty) {
           final map = json.decode(temp.amapGeo ?? "") as Map<String, dynamic>;
           final entity = MerchantTempEntity().fromJson(map);
@@ -481,6 +488,7 @@ class _MerchantMapState extends State<MerchantMap>
                             index: index,
                             center: start,
                             level: 0,
+                            province: widget.province,
                           ),
                         ),
                       )
@@ -512,6 +520,7 @@ class _MerchantMapState extends State<MerchantMap>
                       //     TestPaint(animation, Listenable.merge([animation])),
                       painter: dataIndex == -1
                           ? AnimationPaint(
+                              province: widget.province,
                               animation: animation,
                               dataList: amapGeoList,
                               scale: scale,
@@ -733,6 +742,9 @@ class AnimationPaint extends CustomPainter {
   /// 中心
   final Point center;
 
+  /// 起点省
+  final String province;
+
   ///
   AnimationPaint({
     required this.animation,
@@ -740,6 +752,7 @@ class AnimationPaint extends CustomPainter {
     required this.scale,
     required this.offset,
     required this.center,
+    required this.province,
   }) : super(repaint: MapListenable([animation, scale, offset]));
 
   @override
@@ -758,6 +771,10 @@ class AnimationPaint extends CustomPainter {
       ..strokeWidth = 2;
 
     for (final temp in dataList) {
+      if (province.isNotEmpty &&
+          (temp.name ?? "").contains(province.substring(0, 2))) {
+        continue;
+      }
       double p0x = center.x.toDouble();
       double p0y = center.y.toDouble();
 
@@ -865,6 +882,7 @@ class MapPaint extends CustomPainter {
     required this.center,
     required this.dataList,
     required this.level,
+    required this.province,
   }) : super(repaint: MapListenable([scale, index, offset]));
 
   /// 缩放
@@ -887,6 +905,9 @@ class MapPaint extends CustomPainter {
 
   /// 中心
   final Point center;
+
+  /// 起点省
+  final String province;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -954,6 +975,10 @@ class MapPaint extends CustomPainter {
 
     const circle = 1;
     for (final temp in dataList) {
+      if (province.isNotEmpty &&
+          (temp.name ?? "").contains(province.substring(0, 2))) {
+        continue;
+      }
       canvas.drawCircle(
           Offset(temp.lng!, temp.lat!),
           3 * (1 / scale.value) +
@@ -1185,13 +1210,15 @@ class MerchantMapController {
   }
 
   ///
-  void getMapDataById(
-      {int? code, required Function(Map<String, dynamic>) success}) {
+  Future<void> getMapDataById(
+      {int? code, required Function(Map<String, dynamic>) success}) async {
     final String url =
         "https://geo.datav.aliyun.com/areas_v3/bound/geojson?code=${code ?? 100000}_full";
-    HttpControl().requit<Map<String, dynamic>>(url).then((value) {
-      success(value);
-    });
+    // HttpControl().requit<Map<String, dynamic>>(url).then((value) {
+    //   success(value);
+    // });
+    final value = await ApiClient().get<Map<String, dynamic>>(url);
+    success(value.data ?? <String, dynamic>{});
   }
 }
 
