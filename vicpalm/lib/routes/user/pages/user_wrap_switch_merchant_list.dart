@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
@@ -136,7 +136,7 @@ class _SwitchMerchantListState extends State<SwitchMerchantList> {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              ProfileImage(
+              AvatarPreview(
                 src: item?.headimg,
                 width: 40,
                 height: 40,

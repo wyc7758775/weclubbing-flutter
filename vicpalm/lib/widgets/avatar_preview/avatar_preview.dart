@@ -1,17 +1,21 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/image/image.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-/// 企业和用户头像
-class ProfileImage extends StatelessWidget {
+/// 单张图片
+class AvatarPreview extends StatelessWidget {
   /// 初始化
-  const ProfileImage({
+  const AvatarPreview({
     this.src,
     this.width = 56,
     this.height = 56,
-    this.borderRadius = 12,
+    this.borderRadius,
+    this.isPreview = false,
     Key? key,
   }) : super(key: key);
 
@@ -25,7 +29,10 @@ class ProfileImage extends StatelessWidget {
   final double? height;
 
   ///
-  final double borderRadius;
+  final double? borderRadius;
+
+  /// 是否可以语言
+  final bool isPreview;
 
   // todo: 天骄替换src == '' 或者为空的时候的占位图标
   @override
@@ -33,10 +40,9 @@ class ProfileImage extends StatelessWidget {
     if (src == null) {
       return const SizedBox.shrink();
     }
+    final curBorderRadius = borderRadius ?? Get.context!.wbSize.s12;
     return DSTouchable(
-      onPress: () {
-        // Get.to<ShoppingCart>(ShoppingCart());
-      },
+      onPress: onTap,
       child: Container(
         height: width,
         width: height,
@@ -51,8 +57,21 @@ class ProfileImage extends StatelessWidget {
             color: DSColors.white,
             width: 1,
           ),
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(curBorderRadius),
         ),
+      ),
+    );
+  }
+
+  ///
+  void onTap() {
+    if (!isPreview) return;
+    showMaterialModalBottomSheet<void>(
+      backgroundColor: Colors.transparent,
+      enableDrag: false,
+      context: Get.context!,
+      builder: (_) => SimpleImages(
+        props: SimpleImagesProps(images: [src!], index: 0),
       ),
     );
   }

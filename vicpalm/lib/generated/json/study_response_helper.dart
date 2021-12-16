@@ -1,6 +1,5 @@
-import 'dart:core';
-
 import 'package:com_weclubbing_vicpalm/routes/user/models/study_response.dart';
+import 'dart:core';
 
 studyResponseFromJson(StudyResponse data, Map<String, dynamic> json) {
   if (json['modifiedTime'] != null) {

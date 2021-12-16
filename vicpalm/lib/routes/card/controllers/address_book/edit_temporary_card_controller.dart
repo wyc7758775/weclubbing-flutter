@@ -1,8 +1,10 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/regular.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/temp_clerk_aliyun_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/address_book_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/temporary_card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
@@ -12,6 +14,38 @@ import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dar
 import 'package:flutter/material.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+///
+enum tempPageType {
+  /// 新增
+  add,
+
+  /// 编辑
+  edit,
+}
+
+/// 路参
+class EditTemporaryCardProps {
+  ///
+  EditTemporaryCardProps({
+    required this.type,
+    this.item,
+    this.itemByAliyun,
+    this.tempUrl,
+  });
+
+  /// 界面类型
+  final tempPageType type;
+
+  /// 数据
+  final GetTemporaryClerkResponseDataList? item;
+
+  /// 解析名片数据
+  final List<TempClerkAliyunCardsinfo>? itemByAliyun;
+
+  /// 临时使用的头像
+  final String? tempUrl;
+}
 
 /// 控制器
 class EditTemporaryCardController extends GetxController
@@ -26,7 +60,7 @@ class EditTemporaryCardController extends GetxController
   final _temporaryCardController = Get.find<TemporaryCardController>();
 
   /// 路由参数
-  final info = (Get.arguments as Map<String, dynamic>).obs;
+  final props = Get.arguments as EditTemporaryCardProps;
 
   /// 临时名片信息
   final _itemInfo = GetTemporaryClerkResponseDataList().obs;
@@ -94,24 +128,81 @@ class EditTemporaryCardController extends GetxController
   @override
   void onInit() {
     super.onInit();
-    init();
+    initData();
   }
 
   /// 初始化控制器
-  Future<void> init() async {
-    if (info.isNotEmpty) {
-      if (info["item"] != null) {
-        final item = info["item"] as GetTemporaryClerkResponseDataList;
-        itemInfo = item;
-        headImg = item.headimg ?? "";
-        personalInfo[0].text = item.name ?? "";
-        personalInfo[1].text = item.phone ?? "";
-        personalInfo[2].text = item.wx ?? "";
-        companyInfo[0].text = item.company ?? "";
-        companyInfo[1].text = item.position ?? "";
-        companyInfo[2].text = item.addr ?? "";
+  void initData() {
+    if (props.item != null && props.type == tempPageType.edit) {
+      final item = props.item as GetTemporaryClerkResponseDataList;
+      itemInfo = item;
+      headImg = item.headimg ?? "";
+      personalInfo[0].text = item.name ?? "";
+      personalInfo[1].text = item.phone ?? "";
+      personalInfo[2].text = item.wx ?? "";
+      companyInfo[0].text = item.company ?? "";
+      companyInfo[1].text = item.position ?? "";
+      companyInfo[2].text = item.addr ?? "";
+    } else if (props.itemByAliyun != null && props.type == tempPageType.add) {
+      Map<String, String> item = resolvingClerkInfo();
+      headImg = item['headimg'] ?? "";
+      personalInfo[0].text = item['name'] ?? "";
+      personalInfo[1].text = item['phone'] ?? "";
+      personalInfo[2].text = item['wx'] ?? "";
+      companyInfo[0].text = item['company'] ?? "";
+      companyInfo[1].text = item['position'] ?? "";
+      companyInfo[2].text = item['addr'] ?? "";
+    }
+  }
+
+  /// 解析返回的临时名片数据
+  Map<String, String> resolvingClerkInfo() {
+    final data = props.itemByAliyun;
+    String name = '',
+        headimg = props.tempUrl ?? '',
+        phone = '',
+        addr = '',
+        company = '',
+        position = '',
+        wx = '',
+        landline = '';
+
+    /// 需要判断是否是中文还是英文的。 优先取中文
+    if (data?.first.items != null && data!.first.items!.isNotEmpty) {
+      for (var element in data.first.items!) {
+        switch (element.desc) {
+          case '姓名':
+            name = element.content.toString();
+            break;
+          case '职务/部门':
+            position = element.content.toString();
+            break;
+          case '手机':
+            phone = element.content.toString();
+            break;
+          case '公司':
+            company = element.content.toString();
+            break;
+          case '地址':
+            addr = element.content.toString();
+            break;
+          case '电话':
+            landline = element.content.toString();
+            break;
+          default:
+            break;
+        }
       }
     }
+    return {
+      'name': name,
+      'headimg': headimg,
+      'phone': phone == '' ? landline : phone,
+      'wx': wx,
+      'company': company,
+      'position': position,
+      'addr': addr,
+    };
   }
 
   /// 上传图片到oss
@@ -119,32 +210,14 @@ class EditTemporaryCardController extends GetxController
     List<AssetEntity>? assets, {
     String? type,
   }) async {
-    if (type == "image") {
-      // _pictureAlbumList.assignAll(assets!.toList());
-    } else if (type == "video") {
-      // _videoResourceList.assignAll(assets!.toList());
-    }
-    // _businessPartController.bgImgList.assignAll(assets!.toList());
-    // _assetEntityList(assets);
-    // _isAssetEntity(true);
-    // final cancel = DSOverlay.showLoading();
-    // assets ?? cancel();
     for (final AssetEntity entity in assets!) {
-      //   /// 不能小于5秒或者大于5分钟
-      //   if (entity.duration < 5 || entity.duration > 300) {
-      //     return;
-      //   }
-      // _assetEntity(entity);
       await entity.originFile.then(
         (value) async {
           AliyunController().upload(
             value!.path,
             AliyunListener(
               onError: (String uploadId, String error) {
-                // print('print 10:26: 3. 失败: ${uploadId}');
                 if (uploadId == headImgOssInfo.uploadId) {
-                  // avatarUploadInfo.state = 2;
-                  // avatarUploadInfo = avatarUploadInfo;
                   headImgOssInfo = FileInfo(
                     uploadId: uploadId,
                     state: 2,
@@ -153,26 +226,15 @@ class EditTemporaryCardController extends GetxController
               },
               onProgress: (String uploadId, int done, int total) {
                 if (uploadId == headImgOssInfo.uploadId) {
-                  // avatarUploadInfo.state = 1;
-                  // avatarUploadInfo.progress =
-                  //     done.toDouble() / total.toDouble() * 100;
-                  // avatarUploadInfo = avatarUploadInfo;
                   headImgOssInfo = FileInfo(
                     uploadId: uploadId,
                     state: 1,
                     progress: done.toDouble() / total.toDouble() * 100,
                   );
                 }
-                // print(
-                //     'print 10:24: 2. 上传: ${uploadId}, 上床进度: ${done / total * 100}');
               },
               onSuccess: (String uploadId, String url, String objectKey) {
-                // print('print 10:25: 3. 完成: ${uploadId}');
-
                 if (uploadId == headImgOssInfo.uploadId) {
-                  // avatarUploadInfo.state = 0;
-                  // avatarUploadInfo.url = url;
-                  // avatarUploadInfo = avatarUploadInfo;
                   headImg = url;
                   headImgOssInfo = FileInfo(
                     state: 0,
@@ -183,90 +245,17 @@ class EditTemporaryCardController extends GetxController
               },
               onCreate: (String uploadId) {
                 headImgOssInfo = FileInfo(uploadId: uploadId, state: 0);
-                // avatarUploadInfo.uploadId = uploadId;
-                // avatarUploadInfo = avatarUploadInfo;
-                // print('print 10:23: 1. 创建: ${uploadId}');
-                //
-                // print('print 10:32: ${avatarUploadInfo}');
               },
             ),
           );
-
-          // AliyunOssUpload().upload(AliyunOssUploadRequest(
-          //   bucketName: 'weclubbing',
-          //   filePath: value!.path,
-          //   uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
-          //   objectKey:
-          //       "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
-          //   callbackParam: AliyunOssCallbackParam(callbackUrl: ""),
-          // ));
-
-          // AliyunOssUpload().upload(AliyunOssUploadRequest(
-          //   uploadId: '123456',
-
-          // try {
-          //   AliyunOssUpload().upload(AliyunOssUploadRequest(
-          //     bucketName: 'test',
-          //     filePath: value.toString(),
-          //     uploadId: DateTime.now().millisecondsSinceEpoch.toString(),
-          //     objectKey:
-          //         "${_otherCardDetailsController.otherCardDetails.cardDetails?.id}_${DateTime.now().millisecondsSinceEpoch}.png",
-          //   ));
-          // } catch (error, stackTrace) {
-          //   Logger().debug(
-          //     'createOssStsUploadWithFile',
-          //     error: error,
-          //     stackTrace: stackTrace,
-          //   );
-          // }
-
-          // /// 单文件上传
-          // await AliyunOssUpload().upload(AliyunOssUploadRequest(
-          //   uploadId: '123456',
-          //   bucketName: 'weclubbing',
-          //   objectKey: 'test.png',
-          //   filePath: value?.path ?? '',
-          // ));
-
-          /// 分片上传
-          // final _uploadId = await AliyunOssUpload()
-          //     .initMultipartUpload(const AliyunOssInitMultipartUploadRequest(
-          //   bucketName: 'weclubbing',
-          //   objectKey: 'test.png',
-          // ));
-          // await AliyunOssUpload()
-          //     .multipartUpload(AliyunOssMultipartUploadRequest(
-          //   uploadId: _uploadId,
-
-          //   bucketName: 'weclubbing',
-          //   objectKey: 'test.png',
-          //   filePath: value?.path ?? '',
-          // ));
-
-          // final _data = await _appController.ossStsUploadWithFile(
-          //   value!,
-          //   "cover_${_userController.userInfo.value.teacherId}_${DateTime.now().millisecondsSinceEpoch}.png",
-          // );
-          //
-          // if (_data != null &&
-          //     _data.statusCode == 200 &&
-          //     _data.statusMessage == 'OK' &&
-          //     _data.fileUrl != null) {
-          //   // await Future<void>.delayed(const Duration(seconds: 1));
-          //   // _fileUrl(_data.fileUrl);
-          // } else {
-          //   // await cancel();
-          //   // DSOverlay.showText(text: _data?.statusMessage ?? "操作失败,请稍后重试!");
-          // }
         },
       );
     }
-    // await cancel();
   }
 
   /// 验证详细
   void verify({
-    String type = "",
+    required tempPageType type,
   }) {
     if ((_userController.userId ?? "").isEmpty) {
       DSToast.show(text: "用户id为空");
@@ -301,9 +290,9 @@ class EditTemporaryCardController extends GetxController
       return;
     }
 
-    if (type == "edit") {
+    if (type == tempPageType.edit) {
       updateTemporaryClerks();
-    } else if (type == "add") {
+    } else if (type == tempPageType.add) {
       addTemporaryClerks();
     }
   }
@@ -351,13 +340,14 @@ class EditTemporaryCardController extends GetxController
       return;
     }
 
-    if (pname.value.isEmpty) {
-      DSToast.show(text: "公司地址为空");
-      return;
-    }
+    final String addrDetail =
+        "${pname.value}${cityname.value}${adname.value}$addAddr";
+    final String tempAddr = companyInfo[2].text;
 
-    if (addAddr.isEmpty) {
-      DSToast.show(text: "详细地址为空");
+    final addr = pname.value.isNotEmpty ? addrDetail : tempAddr;
+
+    if (addr == '') {
+      DSToast.show(text: "公司地址不能为空！");
       return;
     }
 
@@ -370,14 +360,19 @@ class EditTemporaryCardController extends GetxController
       wx: personalInfo[2].text,
       company: companyInfo[0].text,
       position: companyInfo[1].text,
-      addr: "${pname.value}${cityname.value}${adname.value}$addAddr",
+      addr: addr,
       loading: true,
     ).then((value) {
       if (value != null) {
         if (value.result) {
           DSToast.show(text: "临时名片新增成功");
           _temporaryCardController.temporaryClerkController.refresh();
-          Get.back<dynamic>(result: value.data);
+          Get.offNamed<dynamic>(
+            CardPageKeys.temporaryCardDetails,
+            arguments: {
+              "item": value.data,
+            },
+          );
         } else {
           DSToast.show(text: "临时名片新增失败");
         }

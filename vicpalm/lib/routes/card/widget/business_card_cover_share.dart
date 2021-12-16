@@ -1,6 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_color_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -53,7 +53,7 @@ class BusinessCardCoverShare extends StatelessWidget {
         SizedBox(
           width: Get.context!.wbSize.s12,
         ),
-        ProfileImage(
+        AvatarPreview(
           src: cardDetail.headimg ?? '',
           width: 40,
           height: 40,
