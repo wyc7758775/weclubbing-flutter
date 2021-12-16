@@ -95,6 +95,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_tag_code_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/my_card_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/temp_clerk_aliyun_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/temp_clerk_aliyun_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_address_book_search_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_address_book_search_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/search/get_clerk_merchant_entity.dart';
@@ -717,6 +719,18 @@ class JsonConvert<T> {
             data as GetClerkTagCodeListResponseData, json) as T;
       case MyCardInfoData:
         return myCardInfoDataFromJson(data as MyCardInfoData, json) as T;
+      case TempClerkAliyunEntity:
+        return tempClerkAliyunEntityFromJson(
+            data as TempClerkAliyunEntity, json) as T;
+      case TempClerkAliyunCardsinfo:
+        return tempClerkAliyunCardsinfoFromJson(
+            data as TempClerkAliyunCardsinfo, json) as T;
+      case TempClerkAliyunCardsinfoItems:
+        return tempClerkAliyunCardsinfoItemsFromJson(
+            data as TempClerkAliyunCardsinfoItems, json) as T;
+      case TempClerkAliyunMessage:
+        return tempClerkAliyunMessageFromJson(
+            data as TempClerkAliyunMessage, json) as T;
       case GetAddressBookSearchData:
         return getAddressBookSearchDataFromJson(
             data as GetAddressBookSearchData, json) as T;
@@ -2648,6 +2662,15 @@ class JsonConvert<T> {
             data as GetClerkTagCodeListResponseData);
       case MyCardInfoData:
         return myCardInfoDataToJson(data as MyCardInfoData);
+      case TempClerkAliyunEntity:
+        return tempClerkAliyunEntityToJson(data as TempClerkAliyunEntity);
+      case TempClerkAliyunCardsinfo:
+        return tempClerkAliyunCardsinfoToJson(data as TempClerkAliyunCardsinfo);
+      case TempClerkAliyunCardsinfoItems:
+        return tempClerkAliyunCardsinfoItemsToJson(
+            data as TempClerkAliyunCardsinfoItems);
+      case TempClerkAliyunMessage:
+        return tempClerkAliyunMessageToJson(data as TempClerkAliyunMessage);
       case GetAddressBookSearchData:
         return getAddressBookSearchDataToJson(data as GetAddressBookSearchData);
       case GetClerkMerchantData:
@@ -4405,6 +4428,18 @@ class JsonConvert<T> {
     }
     if (type == (MyCardInfoData).toString()) {
       return MyCardInfoData().fromJson(json);
+    }
+    if (type == (TempClerkAliyunEntity).toString()) {
+      return TempClerkAliyunEntity().fromJson(json);
+    }
+    if (type == (TempClerkAliyunCardsinfo).toString()) {
+      return TempClerkAliyunCardsinfo().fromJson(json);
+    }
+    if (type == (TempClerkAliyunCardsinfoItems).toString()) {
+      return TempClerkAliyunCardsinfoItems().fromJson(json);
+    }
+    if (type == (TempClerkAliyunMessage).toString()) {
+      return TempClerkAliyunMessage().fromJson(json);
     }
     if (type == (GetAddressBookSearchData).toString()) {
       return GetAddressBookSearchData().fromJson(json);
@@ -6724,6 +6759,30 @@ class JsonConvert<T> {
     if (<MyCardInfoData>[] is M) {
       return data
           .map<MyCardInfoData>((e) => MyCardInfoData().fromJson(e))
+          .toList() as M;
+    }
+    if (<TempClerkAliyunEntity>[] is M) {
+      return data
+          .map<TempClerkAliyunEntity>(
+              (e) => TempClerkAliyunEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<TempClerkAliyunCardsinfo>[] is M) {
+      return data
+          .map<TempClerkAliyunCardsinfo>(
+              (e) => TempClerkAliyunCardsinfo().fromJson(e))
+          .toList() as M;
+    }
+    if (<TempClerkAliyunCardsinfoItems>[] is M) {
+      return data
+          .map<TempClerkAliyunCardsinfoItems>(
+              (e) => TempClerkAliyunCardsinfoItems().fromJson(e))
+          .toList() as M;
+    }
+    if (<TempClerkAliyunMessage>[] is M) {
+      return data
+          .map<TempClerkAliyunMessage>(
+              (e) => TempClerkAliyunMessage().fromJson(e))
           .toList() as M;
     }
     if (<GetAddressBookSearchData>[] is M) {

@@ -260,7 +260,6 @@ class _DSFilePickerState extends State<DSFilePicker> {
   Widget getContent() {
     return Obx(() {
       List<Widget> list = [];
-
       for (int i = 0; i < fileList.length; i++) {
         list.add(Obx(() {
           final item = fileList[i];

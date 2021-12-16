@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/constants/interface.dart';
@@ -36,10 +35,11 @@ export 'package:com_weclubbing_vicpalm/routes/order/bindings/order_list_binding.
 /// 订单详情路由参数
 class OrderDetailProps {
   ///
-  OrderDetailProps(
-      {required this.code,
-      required this.listController,
-      required this.orderBelongType});
+  OrderDetailProps({
+    required this.code,
+    required this.listController,
+    required this.orderBelongType,
+  });
 
   /// 订单code
   final String code;

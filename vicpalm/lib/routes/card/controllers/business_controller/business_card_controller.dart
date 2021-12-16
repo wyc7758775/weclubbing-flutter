@@ -1,3 +1,4 @@
+import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
@@ -6,11 +7,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
@@ -18,10 +22,15 @@ import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:wechat_assets_picker/wechat_assets_picker.dart';
+import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
@@ -296,9 +305,9 @@ class BusinessCardController extends GetxController
 
   /// 功能按钮的主要操作
   void handleFunction(String type) {
-    if (type == BusinessFunctions.share) {
+    if (type == BusinessFunctions.share.tr) {
       share();
-    } else if (type == BusinessFunctions.market) {
+    } else if (type == BusinessFunctions.market.tr) {
       scrollMarket();
     }
   }
@@ -309,6 +318,8 @@ class BusinessCardController extends GetxController
       DSToast.show(text: '该企业设置了不可分享');
       return;
     }
+
+    Share.show(action: 3);
   }
 
   /// 名片商城
@@ -489,7 +500,82 @@ class BusinessCardController extends GetxController
 
   ///
   void navTakeClerk() {
-    Get.toNamed<dynamic>(CardPageKeys.takeClerk);
+    showCupertinoModalPopup<dynamic>(
+      context: Get.context!,
+      builder: (context) {
+        return CupertinoActionSheet(
+          actions: <Widget>[
+            CupertinoActionSheetAction(
+              onPressed: () => takeClerkByAlbum(context),
+              child: Text('photo_by_album'.tr),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: () => takeClerkByTakePhone(context),
+              child: Text('take_a_picture'.tr),
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () {
+              Navigator.of(context).pop('cancel');
+            },
+            child: Text('cancel'.tr),
+          ),
+        );
+      },
+    );
+  }
+
+  /// 从相册中选择名片来识别
+  Future<void> takeClerkByAlbum(BuildContext context) async {
+    Navigator.of(context).pop();
+    final List<AssetEntity>? assets = await AssetPicker.pickAssets(
+      context,
+      maxAssets: 1,
+    );
+    if (assets != null && assets.isNotEmpty) {
+      uploadAliyun(assets[0]);
+    }
+  }
+
+  /// 拍照来获取名片识别的信息 （临时名片）
+  Future<void> takeClerkByTakePhone(BuildContext context) async {
+    Navigator.of(context).pop();
+    final AssetEntity? entity = await CameraPicker.pickFromCamera(
+      context,
+    );
+    if (entity == null) return;
+    uploadAliyun(entity);
+  }
+
+  ///
+  void uploadAliyun(AssetEntity assets) async {
+    final value = await assets.originFile;
+    final loadingStatus = DSToast.show(
+      type: DSToastType.loading,
+      text: 'recognition'.tr,
+    );
+    AliyunController().upload(
+      value!.path,
+      AliyunListener(
+        onError: (String uploadId, String error) {
+          loadingStatus();
+        },
+        onProgress: (String uploadId, int done, int total) {},
+        onSuccess: (String uploadId, String url, String objectKey) async {
+          final _tempClerkResult = await getFilterClerkInfoByAliyun(url: url);
+          loadingStatus();
+          Get.toNamed<dynamic>(
+            CardPageKeys.editTemporaryCard,
+            arguments: EditTemporaryCardProps(
+              type: tempPageType.add,
+              itemByAliyun: _tempClerkResult,
+              tempUrl: url,
+            ),
+          );
+        },
+        onCreate: (String uploadId) {},
+      ),
+    );
   }
 
   ///
