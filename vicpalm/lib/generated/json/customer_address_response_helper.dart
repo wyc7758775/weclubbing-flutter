@@ -1,5 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address_response.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 
 customerAddressResponseFromJson(
     CustomerAddressResponse data, Map<String, dynamic> json) {

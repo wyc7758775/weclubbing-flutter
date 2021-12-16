@@ -89,7 +89,7 @@ class LiveShortVideoListItemWidget extends StatelessWidget {
                         selected
                             ? Icons.check_circle_outline
                             : Icons.circle_outlined,
-                        size: 12,
+                        size: 20,
                         color: context.color_white,
                       ),
                 ],

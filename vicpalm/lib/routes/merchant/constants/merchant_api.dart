@@ -99,4 +99,8 @@ class MerchantApi {
   /// 商家动态取消在名片显示
   static const String merchantNewsClerkCancel =
       "/remote/biz/user/merchant/news/clerk/cancel";
+
+  ///  标杆商家
+  static const String benchmarking =
+      "/remote/biz/recommend/merchant/list/filter";
 }

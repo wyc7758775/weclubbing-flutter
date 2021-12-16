@@ -2,7 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_goods_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -32,7 +32,7 @@ class AgentGoodsListItem extends StatelessWidget {
   AgentGoodsListItem({
     Key? key,
     required this.item,
-  }) : super(key: key){
+  }) : super(key: key) {
     itemData.initData(item);
   }
 
@@ -44,7 +44,8 @@ class AgentGoodsListItem extends StatelessWidget {
         messageText: "是否退出该商品的代理商代理",
         confirmText: '确定',
         onConfirm: () {
-          _goodsManageController.productCancelAgent(item.code!, _goodsManageController.agentGoodsType);
+          _goodsManageController.productCancelAgent(
+              item.code!, _goodsManageController.agentGoodsType);
         },
       );
     }
@@ -68,15 +69,13 @@ class AgentGoodsListItem extends StatelessWidget {
   /// 1. 商家信息 跳转商家主页
   Widget _buildMerchantInfo(BuildContext context) {
     return DSTouchable(
-      onPress: () {
-
-      },
+      onPress: () {},
       child: Container(
         margin: EdgeInsets.only(top: context.wbSize.s10),
         padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
         child: Row(
           children: [
-            ProfileImage(
+            AvatarPreview(
               src: itemData.merchantHeadImg,
               width: 18,
               height: 18,
@@ -86,7 +85,8 @@ class AgentGoodsListItem extends StatelessWidget {
               itemData.merchantName,
               style: context.t12.color_27292b(context),
             ),
-            const Icon(Icons.arrow_forward_ios, size: 10, color: Color(0xff858C96))
+            const Icon(Icons.arrow_forward_ios,
+                size: 10, color: Color(0xff858C96))
           ],
         ),
       ),
@@ -104,7 +104,7 @@ class AgentGoodsListItem extends StatelessWidget {
       if (Util.entityProduct.contains(item.product!.typeCode!)) {
         //实体商品图标
         imgString = 'assets/images/goods_manage/product_e.png';
-      }else if (Util.entityProduct.contains(item.product!.typeCode!)) {
+      } else if (Util.entityProduct.contains(item.product!.typeCode!)) {
         //虚拟商品图标
         imgString = 'assets/images/goods_manage/product_v.png';
       }
@@ -124,7 +124,7 @@ class AgentGoodsListItem extends StatelessWidget {
           style: context.t11.color_dadee2(context),
         ),
       ];
-    }else {
+    } else {
       rowChildren = [
         if (imgString.isNotEmpty)
           DSImage.asset(
@@ -135,11 +135,12 @@ class AgentGoodsListItem extends StatelessWidget {
         SizedBox(width: context.wbSize.s4),
         Text(
           itemData.goodsTypeText,
-          style:
-          TextStyle(color: itemData.goodsTypeFontColor),
+          style: TextStyle(color: itemData.goodsTypeFontColor),
         ),
         Expanded(child: Container()),
-        if (item.product!.orderLogisticsTemple != null && item.product!.orderLogisticsTemple!.name != null && item.product!.orderLogisticsTemple!.name!.isNotEmpty)
+        if (item.product!.orderLogisticsTemple != null &&
+            item.product!.orderLogisticsTemple!.name != null &&
+            item.product!.orderLogisticsTemple!.name!.isNotEmpty)
           Text(
             "运费模板：${item.product!.orderLogisticsTemple!.name}",
             style: context.t12.color_abb1b8(context),
@@ -152,8 +153,7 @@ class AgentGoodsListItem extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
         child: Row(
           children: rowChildren,
-        )
-    );
+        ));
   }
 
   /// 3. 商品信息主体信息
@@ -177,7 +177,8 @@ class AgentGoodsListItem extends StatelessWidget {
     if (item.status == 4 && item.currentAuditEventSub != null) {
       childrenWidget.add(
         Container(
-          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          margin:
+              EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
           child: Text(
             "下架原因：${item.currentAuditEventSub!.reasonName}",
             style: context.t11.color_red(context),
@@ -189,7 +190,8 @@ class AgentGoodsListItem extends StatelessWidget {
     if (item.status == 2 && item.memo != null && item.memo!.isNotEmpty) {
       childrenWidget.add(
         Container(
-          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          margin:
+              EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
           child: Text(
             item.memo!,
             style: context.t11.color_red(context),
@@ -201,7 +203,8 @@ class AgentGoodsListItem extends StatelessWidget {
     if (item.status == 5) {
       childrenWidget.add(
         Container(
-          margin: EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
+          margin:
+              EdgeInsets.only(top: context.wbSize.s6, left: context.wbSize.s12),
           child: Text(
             "待客服审核",
             style: context.t11.color_red(context),
@@ -220,7 +223,8 @@ class AgentGoodsListItem extends StatelessWidget {
     return Container(
       height: 1,
       color: const Color(0xffF1F2F5),
-      margin: EdgeInsets.symmetric(horizontal: context.wbSize.s16, vertical: context.wbSize.s12),
+      margin: EdgeInsets.symmetric(
+          horizontal: context.wbSize.s16, vertical: context.wbSize.s12),
     );
   }
 
@@ -268,13 +272,12 @@ class AgentGoodsListItem extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
       child: Obx(() => Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const SizedBox(),
-          agentOptions[_goodsManageController.agentGoodsType] ??
-              Container()
-        ],
-      )),
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const SizedBox(),
+              agentOptions[_goodsManageController.agentGoodsType] ?? Container()
+            ],
+          )),
     );
   }
 }

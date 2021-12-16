@@ -108,4 +108,7 @@ class MyCardApi {
 
   /// 获取管理企业的名片列表
   static String getMerchantListBindClerk = '/cloud/clerk/group/getClerkList';
+
+  /// 识别照片 return解析名片信息
+  static String aliyunBusinessCard = '/remote/aliyun/businessCard';
 }

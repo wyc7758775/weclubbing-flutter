@@ -19,7 +19,7 @@ import './user_wrap_switch_merchant.dart';
 // ignore: directives_ordering
 import '../widgets/grid_title.dart';
 import '../widgets/income_item.dart';
-import '../widgets/profile_image.dart';
+import '../../../widgets/avatar_preview/avatar_preview.dart';
 
 /// 工作台 : 想要查看的哪个模块的话，直接搜索对应标题
 class UserWrap extends StatefulWidget {
@@ -296,7 +296,7 @@ class _UserWrapState extends State<UserWrap> {
                   },
                   child: Row(
                     children: [
-                      ProfileImage(src: headImg),
+                      AvatarPreview(src: headImg),
                       Expanded(
                         child: Container(
                           margin: const EdgeInsets.only(left: 8),

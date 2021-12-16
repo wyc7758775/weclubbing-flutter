@@ -7,7 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_cover_share.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -96,7 +96,7 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildShareCover(),
-        ProfileImage(
+        AvatarPreview(
           src: _cardDetailController.cardDetails.headimg ?? '',
           width: 40,
           height: 40,

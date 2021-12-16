@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 
@@ -36,6 +37,29 @@ mixin LiveStartVideoListService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getShortVideoListService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 删除短视频草稿
+  ///
+  /// 参数：
+  /// * [ids] : [String] - id列表字符串(以 , 拼接)
+  ///
+  Future<ApiClientResult<dynamic>?> removeShortVideoDraftService({
+    required String ids,
+  }) async {
+    try {
+      final _query = <String, dynamic>{'ids': ids};
+      return ApiClient().postResult<dynamic>(
+        path: LiveShortVideoApiKeys.removeShortVideoDraft,
+        query: _query,
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'removeShortVideoDraftService',
         error: error,
         stackTrace: stackTrace,
       );

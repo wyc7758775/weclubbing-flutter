@@ -7,10 +7,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/benchmark_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/benchmark_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/widget/benchmarking_business_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
@@ -72,13 +72,9 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
             SizedBox(height: 10 + MediaQuery.of(context).padding.top),
             getTitle(),
             getTab(),
-            Obx(() {
-              if (controller.dataList.isNotEmpty) {
-                return Expanded(child: getBody());
-              } else {
-                return Container();
-              }
-            }),
+            Expanded(
+              child: getBody(),
+            ),
             SizedBox(
               height: MediaQuery.of(context).padding.bottom,
             ),
@@ -124,7 +120,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
               placeholder: "搜索标杆商家",
               onChange: (val) {
                 controller.keyword = val;
-                getData();
+                controller.listController.refresh();
               },
             ),
           ),
@@ -157,7 +153,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                     controller: tabController,
                     onTap: (val) {
                       controller.tabIndex = val;
-                      getData();
+                      controller.listController.refresh();
                     },
                     tabs: controller.tabList.map((item) {
                       return Tab(
@@ -170,13 +166,18 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                   width: 8,
                 ),
                 DSTouchable(
-                  onPress: () {
-                    // print('more');
+                  onPress: () async {
+                    final typeIndex = (await Get.toNamed<dynamic>(
+                        CompanyPageKeys.chooseMerchantType,
+                        arguments: controller.tabList)) as int;
+                    tabController?.index = typeIndex;
+                    controller.tabIndex = typeIndex;
+                    controller.listController.refresh();
                   },
-                  child: Icon(
-                    Icons.clear_all,
-                    size: 15,
-                    color: DSColors.black9,
+                  child: DSImage.asset(
+                    "assets/images/merchant/icon_merchant_class_more.png",
+                    width: 16,
+                    height: 16,
                   ),
                 ),
                 const SizedBox(
@@ -204,7 +205,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                               child: const ChooseCityNotReturn(),
                             );
                           });
-                      controller.getData();
+                      controller.listController.refresh();
                     },
                     child: Row(
                       children: [
@@ -237,7 +238,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                           title: '距离最近',
                           click: () {
                             controller.sortIndex = 0;
-                            getData();
+                            controller.listController.refresh();
                           },
                         ),
                       ))),
@@ -260,7 +261,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                           title: '最新上架',
                           click: () {
                             controller.sortIndex = 1;
-                            getData();
+                            controller.listController.refresh();
                           },
                         ),
                       ))),
@@ -275,59 +276,54 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
   }
 
   Widget getBody() {
-    return Obx(() {
-      return Container(
+    return Container(
         padding:
-            const EdgeInsets.only(left: 15, right: 15, bottom: 10, top: 10),
-        child: EasyRefresh(
-          onRefresh: refresh,
-          child: ListView.builder(
-              itemCount: controller.dataList.length,
-              itemBuilder: (context, index) {
-                return Column(
-                  children: [
-                    const SizedBox(height: 10),
-                    BenchmarkingBusinessItem(
-                      benchmarkEntity: controller.dataList[index],
+            const EdgeInsets.only(left: 12, right: 12, bottom: 10, top: 10),
+        child: DSList<BenchmarkEntity>.list(
+            listController: controller.listController,
+            requestNetworkData: (int page) async {
+              final result = await controller.getBenchmark(
+                  page: page,
+                  sort: controller.sortIndex,
+                  keyword: controller.keyword,
+                  tagCode: controller.tabList[controller.tabIndex].code,
+                  cityID: controller.cityController.selectCity.id);
+              return DSListRequestNetworkResult<BenchmarkEntity>(
+                noMore: result.length < 10,
+                data: result,
+              );
+            },
+            itemBuilder: (BenchmarkEntity item, int index) {
+              return Column(
+                children: [
+                  const SizedBox(height: 10),
+                  BenchmarkingBusinessItem(
+                    benchmarkEntity: item,
+                  ),
+                  if (index == 2 ||
+                      (index == controller.listController.list.length - 1 &&
+                          controller.listController.list.length < 3))
+                    Container(
+                      padding: const EdgeInsets.only(top: 20),
+                      child: DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(
+                              CompanyPageKeys.becomeBenchmarkMerchant);
+                        },
+                        child: DSImage.asset(
+                            'assets/images/mainhome/recommend_merchant_ad@3x.png'),
+                      ),
                     ),
-                    if (index == 2 ||
-                        (index == controller.dataList.length - 1 &&
-                            controller.dataList.length < 3))
-                      Container(
-                        padding: const EdgeInsets.only(top: 20),
-                        child: DSTouchable(
-                          onPress: () {
-                            Get.toNamed<dynamic>(
-                                CompanyPageKeys.becomeBenchmarkMerchant);
-                          },
-                          child: DSImage.asset(
-                              'assets/images/mainhome/recommend_merchant_ad@3x.png'),
-                        ),
+                  if (index == controller.listController.list.length - 1)
+                    Container(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: DSText(
+                        data: '没有更多了~',
+                        style: TextStyle(color: DSColors.black9),
                       ),
-                    if (index == controller.dataList.length - 1)
-                      Container(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: DSText(
-                          data: '没有更多了~',
-                          style: TextStyle(color: DSColors.black9),
-                        ),
-                      ),
-                  ],
-                );
-              }),
-        ),
-      );
-    });
-  }
-
-  /// 刷新
-  Future<bool> refresh() async {
-    setState(() {});
-    return true;
-  }
-
-  /// 读取数据
-  Future<void> getData() async {
-    await controller.getData();
+                    ),
+                ],
+              );
+            }));
   }
 }
