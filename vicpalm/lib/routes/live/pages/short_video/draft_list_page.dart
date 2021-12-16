@@ -55,12 +55,13 @@ class _LiveShortVideoDraftListPageState
         () {
           final _draftCount = _shortVideoController.draftCount;
           final _isDraftListSelectable =
-              _shortVideoListController.isDraftListSelectable;
+              _shortVideoListController.isDraftListSelectable &&
+                  _draftCount > 0;
           final _draftListSelectableList =
               _shortVideoListController.draftListSelectableList;
           final _draftListSelectableListCount = _draftListSelectableList.length;
 
-          final _selectedAll =
+          final _selectedAll = _draftCount > 0 &&
               _listController.itemCount == _draftListSelectableListCount;
 
           final _actionText =
@@ -102,29 +103,33 @@ class _LiveShortVideoDraftListPageState
                     return [
                       DSSliverNavBar(
                         titleText: '草稿箱($_draftCount)',
-                        actions: [
-                          DSButtonTheme.merge(
-                            data: DSButtonThemeData(
-                              buttonNormalTypeBackgroundColor:
-                                  Colors.transparent,
-                              buttonNormalTypeColor: context.color_primary,
-                              buttonNormalTypeHighlightColor:
-                                  Colors.transparent,
-                              buttonMediumSizeFontSize: context.t15.fontSize,
-                            ),
-                            child: DSButton(
-                              text: _actionText,
-                              onPress: _draftCount > 0
-                                  ? () {
-                                      _shortVideoListController
-                                              .isDraftListSelectable =
-                                          !_isDraftListSelectable;
-                                    }
-                                  : null,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                        ],
+                        actions: _draftCount > 0
+                            ? [
+                                DSButtonTheme.merge(
+                                  data: DSButtonThemeData(
+                                    buttonNormalTypeBackgroundColor:
+                                        Colors.transparent,
+                                    buttonNormalTypeColor:
+                                        context.color_primary,
+                                    buttonNormalTypeHighlightColor:
+                                        Colors.transparent,
+                                    buttonMediumSizeFontSize:
+                                        context.t15.fontSize,
+                                  ),
+                                  child: DSButton(
+                                    text: _actionText,
+                                    onPress: _draftCount > 0
+                                        ? () {
+                                            _shortVideoListController
+                                                    .isDraftListSelectable =
+                                                !_isDraftListSelectable;
+                                          }
+                                        : null,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                              ]
+                            : null,
                         showSafeArea: true,
                         toolbarHeight: 44,
                         toolbarActiveBackgroundColor: const Color(0xff252537),
@@ -174,11 +179,11 @@ class _LiveShortVideoDraftListPageState
                           onPress: () {
                             final _ids = <String>[];
                             if (!_selectedAll) {
-                              _listController.list.map((e) {
+                              for (final e in _listController.list) {
                                 if (e.id != null) {
                                   _ids.add(e.id.toString());
                                 }
-                              });
+                              }
                             }
                             _shortVideoListController
                                 .selectDraftListSelectableListItems(_ids);
@@ -201,6 +206,13 @@ class _LiveShortVideoDraftListPageState
                         ),
                       ),
                       const Expanded(child: SizedBox.shrink()),
+                      DSButton(
+                        type: DSButtonType.primary,
+                        text: '删除',
+                        onPress: _draftListSelectableListCount > 0
+                            ? _removeDraft
+                            : null,
+                      ),
                     ],
                   ),
                 ),
@@ -208,6 +220,20 @@ class _LiveShortVideoDraftListPageState
           );
         },
       ),
+    );
+  }
+
+  void _removeDraft() {
+    DSDialog.show(
+      titleText: '删除草稿',
+      messageText: '确定删除选中的草稿?',
+      onConfirm: () async {
+        _shortVideoListController.removeDraft().then((value) {
+          if (value) {
+            _listController.refresh();
+          }
+        });
+      },
     );
   }
 }

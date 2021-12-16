@@ -36,6 +36,13 @@ class LiveStartShortVideoController extends GetxController
     getShortVideoDraftInfo();
   }
 
+  /// 清除草稿数据
+  void clearDraft() {
+    _draftCount(0);
+    _draftVideo('');
+    _draftVideoImage('');
+  }
+
   /// 获取短视频草稿信息
   Future<void> getShortVideoDraftInfo({
     bool forceRefresh = false,
@@ -49,6 +56,10 @@ class LiveStartShortVideoController extends GetxController
         final _count = _result.count ?? 0;
         if (_count != draftCount) {
           _draftCount(_count);
+        }
+        if (_count == 0) {
+          clearDraft();
+          return;
         }
         if (_result.jsonUrl != null && _result.jsonUrl!.isNotEmpty) {
           final _videoUrl = _result.jsonUrl!.videoUrl;

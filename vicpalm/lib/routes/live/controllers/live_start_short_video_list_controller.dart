@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_video_list_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -12,6 +15,9 @@ class LiveStartShortVideoListController extends GetxController
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
+
+  /// 短视频控制器
+  final _shortVideoController = Get.find<LiveStartShortVideoController>();
 
   /// 短视频草稿列表是否可选择
   bool get isDraftListSelectable => _isDraftListSelectable.value;
@@ -66,6 +72,9 @@ class LiveStartShortVideoListController extends GetxController
     bool isDraft = false,
   }) async {
     if (_userController.merchantCodeValid) {
+      if (index == 1) {
+        _shortVideoController.getShortVideoDraftInfo(forceRefresh: true);
+      }
       final _result = await getShortVideoListService(
         merchantCode: _userController.merchantCode!,
         isDraft: isDraft ? 1 : 0,
@@ -82,5 +91,24 @@ class LiveStartShortVideoListController extends GetxController
       success: true,
       noMore: true,
     );
+  }
+
+  /// 删除草稿
+  Future<bool> removeDraft() async {
+    if (draftListSelectableList.isNotEmpty) {
+      final _cancelToast = DSToast.show(type: DSToastType.loading);
+      final ids = draftListSelectableList.join(',');
+      final _result = await removeShortVideoDraftService(ids: ids);
+      await _cancelToast();
+      String _message = '删除草稿成功';
+      if (_result == null || !_result.success) {
+        _message = _result?.message ?? '删除草稿失败';
+      }
+      DSToast.show(text: _message);
+      _draftListSelectableList.assignAll([]);
+      _shortVideoController.getShortVideoDraftInfo(forceRefresh: true);
+      return _result?.success ?? false;
+    }
+    return false;
   }
 }

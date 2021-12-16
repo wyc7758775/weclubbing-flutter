@@ -6,4 +6,7 @@ class LiveShortVideoApiKeys {
 
   /// 获取短视频列表
   static const String getShortVideoList = "/remote/biz/video/getBVideoList";
+
+  /// 删除短视频草稿
+  static const String removeShortVideoDraft = "/remote/biz/video/delete";
 }
