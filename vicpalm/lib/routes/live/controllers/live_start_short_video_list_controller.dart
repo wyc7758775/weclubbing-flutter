@@ -1,0 +1,75 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_video_list_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
+/// 视频列表控制器
+class LiveStartShortVideoListController extends GetxController
+    with LiveStartVideoListService {
+  /// 构造
+  LiveStartShortVideoListController();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
+  /// 短视频草稿列表是否可选择
+  bool get isDraftListSelectable => _isDraftListSelectable.value;
+  final _isDraftListSelectable = false.obs;
+
+  /// 设置短视频草稿列表是否可选择
+  set isDraftListSelectable(bool value) {
+    _isDraftListSelectable(value);
+  }
+
+  /// 短视频草稿列表-id选择列表
+  List<String> get draftListSelectableList => _draftListSelectableList;
+  final _draftListSelectableList = <String>[].obs;
+
+  /// 设置短视频草稿列表是否可选择
+  void toggleDraftListSelectableListItem(String id) {
+    if (draftListSelectableList.contains(id)) {
+      _draftListSelectableList.remove(id);
+      _draftListSelectableList.refresh();
+    } else {
+      _draftListSelectableList.add(id);
+    }
+  }
+
+  /// 初始化
+  @override
+  void onInit() {
+    super.onInit();
+    init();
+  }
+
+  /// 初始化控制器
+  Future<void> init() async {
+    getShortVideoList(0);
+  }
+
+  /// 获取短视频列表
+  Future<DSListRequestNetworkResult<LiveGetShortVideoListItem>>
+      getShortVideoList(
+    int index, {
+    bool isDraft = false,
+  }) async {
+    if (_userController.merchantCodeValid) {
+      final _result = await getShortVideoListService(
+        merchantCode: _userController.merchantCode!,
+        isDraft: isDraft ? 1 : 0,
+        pageIndex: index,
+      );
+      final _list = _result?.xList ?? [];
+      return DSListRequestNetworkResult<LiveGetShortVideoListItem>(
+        success: true,
+        data: _list,
+        noMore: _list.isEmpty,
+      );
+    }
+    return DSListRequestNetworkResult<LiveGetShortVideoListItem>(
+      success: true,
+      noMore: true,
+    );
+  }
+}

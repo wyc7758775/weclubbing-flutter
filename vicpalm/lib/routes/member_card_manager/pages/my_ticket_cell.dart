@@ -22,7 +22,7 @@ class MyTicketCell extends StatelessWidget {
 
   const MyTicketCell(
       {Key? key,
-        required this.onTapItem,
+      required this.onTapItem,
       required this.cellStatus,
       required this.selected,
       required this.index,
@@ -87,7 +87,9 @@ class MyTicketCell extends StatelessWidget {
                     overflow: TextOverflow.clip,
                     maxLines: 9,
                     style: TextStyle(
-                      color: cellStatus!=1?Color(0xffffffff):Color(0xff808080), //设置字体颜色
+                      color: cellStatus != 1
+                          ? Color(0xffffffff)
+                          : Color(0xff808080), //设置字体颜色
                       fontSize: 11, //设置字体大小
                     )),
               ),
@@ -103,9 +105,9 @@ class MyTicketCell extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Container(
-                padding:
-                    EdgeInsets.only( top: 24, bottom: 0),
-                color: cellStatus!=1?Colors.grey.withAlpha(50):Colors.white,
+                padding: EdgeInsets.only(top: 24, bottom: 0),
+                color:
+                    cellStatus != 1 ? Colors.grey.withAlpha(50) : Colors.white,
                 child: Stack(
                   // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -122,7 +124,8 @@ class MyTicketCell extends StatelessWidget {
                               left: 0,
                               right: 0,
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   DSText(
                                       data: couponListModel != null &&
@@ -132,7 +135,10 @@ class MyTicketCell extends StatelessWidget {
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
                                       style: TextStyle(
-                                        color: cellStatus!=1?Color(0xffffffff):Color(0xff37424D), //设置字体颜色
+                                        color: cellStatus != 1
+                                            ? Color(0xffffffff)
+                                            : Color(0xff37424D),
+                                        //设置字体颜色
                                         fontSize: 16, //设置字体大小
                                       )),
                                   Row(
@@ -142,7 +148,10 @@ class MyTicketCell extends StatelessWidget {
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
-                                            color: cellStatus!=1?Color(0xffffffff):Color(0xff2F95FB), //设置字体颜色
+                                            color: cellStatus != 1
+                                                ? Color(0xffffffff)
+                                                : Color(0xff2F95FB),
+                                            //设置字体颜色
                                             fontSize: 11, //设置字体大小
                                           )),
                                       DSText(
@@ -156,7 +165,10 @@ class MyTicketCell extends StatelessWidget {
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
-                                            color: cellStatus!=1?Color(0xffffffff):Color(0xff2F95FB), //设置字体颜色
+                                            color: cellStatus != 1
+                                                ? Color(0xffffffff)
+                                                : Color(0xff2F95FB),
+                                            //设置字体颜色
                                             fontSize: 28, //设置字体大小
                                           ))
                                     ],
@@ -169,7 +181,8 @@ class MyTicketCell extends StatelessWidget {
                               left: 0,
                               right: 0,
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   DSText(
                                       data: couponListModel.stime
@@ -190,7 +203,10 @@ class MyTicketCell extends StatelessWidget {
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
                                       style: TextStyle(
-                                        color: cellStatus!=1?Color(0xffffffff):Color(0xff37424D), //设置字体颜色
+                                        color: cellStatus != 1
+                                            ? Color(0xffffffff)
+                                            : Color(0xff37424D),
+                                        //设置字体颜色
                                         fontSize: 10, //设置字体大小
                                       )),
                                   DSText(
@@ -198,7 +214,10 @@ class MyTicketCell extends StatelessWidget {
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
                                       style: TextStyle(
-                                        color: cellStatus!=1?Color(0xffffffff):Color(0xffA0A0A0), //设置字体颜色
+                                        color: cellStatus != 1
+                                            ? Color(0xffffffff)
+                                            : Color(0xffA0A0A0),
+                                        //设置字体颜色
                                         fontSize: 10, //设置字体大小
                                       ))
                                 ],
@@ -253,13 +272,13 @@ class MyTicketCell extends StatelessWidget {
                               // ), // 边色与边宽度
                               // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
                               borderRadius: BorderRadius.circular(10) //单独加某一边圆角
-                            // boxShadow: const [BoxShadow(
-                            //   color: Color(0xfff0f0f0), //阴影颜色
-                            //   blurRadius: 2, //阴影范围
-                            //   spreadRadius: 12, //阴影浓度
-                            // ),
-                            // ]
-                          ),
+                              // boxShadow: const [BoxShadow(
+                              //   color: Color(0xfff0f0f0), //阴影颜色
+                              //   blurRadius: 2, //阴影范围
+                              //   spreadRadius: 12, //阴影浓度
+                              // ),
+                              // ]
+                              ),
                         ),
                       ),
                       bottom: 30,
@@ -270,20 +289,22 @@ class MyTicketCell extends StatelessWidget {
                     Positioned(
                         left: 16,
                         right: 16,
-                      bottom: 40,
+                        bottom: 40,
                         child: Container(
-                      height: 1,
-                      width: MediaQuery.of(context).size.width - 40,
-                      color: Color(0xffEEEEEE),
-                    )),
+                          height: 1,
+                          width: MediaQuery.of(context).size.width - 40,
+                          color: Color(0xffEEEEEE),
+                        )),
                     // Container(width: 10,height: 10,color: Color(0xffeeeeee),),
 // ]),
                     Positioned(
-                      left: cellStatus!=1?0:12,
-                      right: cellStatus!=1?0:12,
+                      left: cellStatus != 1 ? 0 : 12,
+                      right: cellStatus != 1 ? 0 : 12,
                       bottom: 0,
                       child: Container(
-                        padding: EdgeInsets.only(left: cellStatus!=1?12:0,right: cellStatus!=1?12:0),
+                        padding: EdgeInsets.only(
+                            left: cellStatus != 1 ? 12 : 0,
+                            right: cellStatus != 1 ? 12 : 0),
                         color: Colors.white,
                         height: 40,
                         child: Row(
@@ -300,7 +321,9 @@ class MyTicketCell extends StatelessWidget {
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
                                       style: TextStyle(
-                                        color: cellStatus!=1?Colors.grey:Color(0xff808080), //设置字体颜色
+                                        color: cellStatus != 1
+                                            ? Colors.grey
+                                            : Color(0xff808080), //设置字体颜色
                                         fontSize: 11, //设置字体大小
                                       )),
                                   Icon(
@@ -344,7 +367,9 @@ class MyTicketCell extends StatelessWidget {
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
-                                            color: cellStatus!=1?Color(0xffffffff):Color(0xff2F95FB), //设置字体颜色
+                                            color: cellStatus != 1
+                                                ? Color(0xffffffff)
+                                                : Color(0xff2F95FB), //设置字体颜色
                                             fontSize: 12, //设置字体大小
                                           )),
                                     ),
@@ -360,7 +385,9 @@ class MyTicketCell extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: Colors.white, // 底色
                                         border: Border.all(
-                                          color:  cellStatus!=1?Colors.grey:Color(0xff2F95FB), //边框颜色
+                                          color: cellStatus != 1
+                                              ? Colors.grey
+                                              : Color(0xff2F95FB), //边框颜色
                                           width: 0.5, //边框宽度
                                         ), // 边色与边宽度
                                         borderRadius: BorderRadius.circular(
@@ -374,7 +401,9 @@ class MyTicketCell extends StatelessWidget {
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
-                                            color: cellStatus!=1?Colors.grey:Color(0xff2F95FB), //设置字体颜色
+                                            color: cellStatus != 1
+                                                ? Colors.grey
+                                                : Color(0xff2F95FB), //设置字体颜色
                                             fontSize: 12, //设置字体大小
                                           )),
                                     ),
@@ -409,7 +438,8 @@ class MyTicketCell extends StatelessWidget {
                     width: 38,
                     height: 16,
                     decoration: BoxDecoration(
-                        color: Color(0xff2f95fb), // 底色
+                        color: Color(0xff2f95fb),
+                        // 底色
                         // border: Border.all(
                         //   color: const Color(0xff2F95FB), //边框颜色
                         //   width: 0.5, //边框宽度
@@ -431,7 +461,9 @@ class MyTicketCell extends StatelessWidget {
                         overflow: TextOverflow.clip,
                         maxLines: 9,
                         style: TextStyle(
-                          color: cellStatus!=1?Color(0xffffffff):Color(0xffF6F6F6), //设置字体颜色
+                          color: cellStatus != 1
+                              ? Color(0xffffffff)
+                              : Color(0xffF6F6F6), //设置字体颜色
                           fontSize: 11, //设置字体大小
                         )),
                   ),
@@ -440,165 +472,165 @@ class MyTicketCell extends StatelessWidget {
                 )
               : SizedBox(),
 
-          cellStatus==1?
-              SizedBox()
-              :
-          Positioned(
-            child: Opacity(
-              opacity: 0.3,
-              child: Container(
-                alignment: Alignment.center,
-                width:MediaQuery.of(context).size.width-32,
-                height: 128,
-                decoration: BoxDecoration(
-                    color: Colors.grey, // 底色
-                    // border: Border.all(
-                    //   color: const Color(0xff2F95FB), //边框颜色
-                    //   width: 0.5, //边框宽度
-                    // ), // 边色与边宽度
-                    // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
-                    borderRadius: BorderRadius.circular(12) //单独加某一边圆角
-                  // boxShadow: const [BoxShadow(
-                  //   color: Color(0xfff0f0f0), //阴影颜色
-                  //   blurRadius: 2, //阴影范围
-                  //   spreadRadius: 12, //阴影浓度
-                  // ),
-                  // ]
-                ),
-                // color: Color(0xfffcfcfc),
-                child: Stack(
-                  children: [
-
-
-
-                  ],
-                )
-              ),
-            ),top: 10,
-            left: 16,
-
-          ),
-          cellStatus==1?
-          SizedBox()
-              :
-          Positioned(
-            child: Opacity(
-              opacity: 1,
-              child: Container(
-                  alignment: Alignment.center,
-                  width:MediaQuery.of(context).size.width-32,
-                  height: 128,
-                  decoration: BoxDecoration(
-                      color: Colors.transparent, // 底色
-                      // border: Border.all(
-                      //   color: const Color(0xff2F95FB), //边框颜色
-                      //   width: 0.5, //边框宽度
-                      // ), // 边色与边宽度
-                      // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
-                      borderRadius: BorderRadius.circular(12) //单独加某一边圆角
-                    // boxShadow: const [BoxShadow(
-                    //   color: Color(0xfff0f0f0), //阴影颜色
-                    //   blurRadius: 2, //阴影范围
-                    //   spreadRadius: 12, //阴影浓度
-                    // ),
-                    // ]
+          cellStatus == 1
+              ? SizedBox()
+              : Positioned(
+                  child: Opacity(
+                    opacity: 0.3,
+                    child: Container(
+                        alignment: Alignment.center,
+                        width: MediaQuery.of(context).size.width - 32,
+                        height: 128,
+                        decoration: BoxDecoration(
+                            color: Colors.grey, // 底色
+                            // border: Border.all(
+                            //   color: const Color(0xff2F95FB), //边框颜色
+                            //   width: 0.5, //边框宽度
+                            // ), // 边色与边宽度
+                            // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                            borderRadius: BorderRadius.circular(12) //单独加某一边圆角
+                            // boxShadow: const [BoxShadow(
+                            //   color: Color(0xfff0f0f0), //阴影颜色
+                            //   blurRadius: 2, //阴影范围
+                            //   spreadRadius: 12, //阴影浓度
+                            // ),
+                            // ]
+                            ),
+                        // color: Color(0xfffcfcfc),
+                        child: Stack(
+                          children: [],
+                        )),
                   ),
-                  // color: Color(0xfffcfcfc),
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        right: 40,
-                        bottom: 10,
-                        child: Container(width: 104,height: 104,alignment: Alignment.center,
-                          // decoration: BoxDecoration(
-                          //     color: Colors.grey.withAlpha(20), // 底色
-                          //     border: Border.all(
-                          //       color: const Color(0xff000000), //边框颜色
-                          //       width: 0, //边框宽度
-                          //     ),
-                          //     borderRadius: BorderRadius.circular(52)// 边色与边宽度
-                          // ),
-                          child:Image.asset(
-                            cellStatus==2?'assets/images/membercard/已失效印章.png':"assets/images/membercard/已失效印章.png",
-                            width: 104,
-                            height: 104,
-                          )
-
-                          // DSText(
-                          //   data: cellStatus==2?"已使用":"已失效",
-                          //   overflow: TextOverflow.clip,
-                          //   maxLines: 1,
-                          //   style: TextStyle(
-                          //     color: Color(0xffffffff), //设置字体颜色
-                          //     fontSize: 14, //设置字体大小
-                          //   ))
-
-
-                          ,),
-                      ),
-                      Positioned(
-                        child: Opacity(
-                          opacity: 1,
-                          child: Container(
-                            alignment: Alignment.center,
-                            width:20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                                color: Color(0xffF6F6F6), // 底色
-                                // border: Border.all(
-                                //   color: const Color(0xff2F95FB), //边框颜色
-                                //   width: 0.5, //边框宽度
-                                // ), // 边色与边宽度
-                                // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
-                                borderRadius: BorderRadius.circular(10) //单独加某一边圆角
-                              // boxShadow: const [BoxShadow(
-                              //   color: Color(0xfff0f0f0), //阴影颜色
-                              //   blurRadius: 2, //阴影范围
-                              //   spreadRadius: 12, //阴影浓度
-                              // ),
-                              // ]
+                  top: 10,
+                  left: 16,
+                ),
+          cellStatus == 1
+              ? SizedBox()
+              : Positioned(
+                  child: Opacity(
+                    opacity: 1,
+                    child: Container(
+                        alignment: Alignment.center,
+                        width: MediaQuery.of(context).size.width - 32,
+                        height: 128,
+                        decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            // 底色
+                            // border: Border.all(
+                            //   color: const Color(0xff2F95FB), //边框颜色
+                            //   width: 0.5, //边框宽度
+                            // ), // 边色与边宽度
+                            // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                            borderRadius: BorderRadius.circular(12) //单独加某一边圆角
+                            // boxShadow: const [BoxShadow(
+                            //   color: Color(0xfff0f0f0), //阴影颜色
+                            //   blurRadius: 2, //阴影范围
+                            //   spreadRadius: 12, //阴影浓度
+                            // ),
+                            // ]
                             ),
+                        // color: Color(0xfffcfcfc),
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              right: 40,
+                              bottom: 10,
+                              child: Container(
+                                width: 104,
+                                height: 104,
+                                alignment: Alignment.center,
+                                // decoration: BoxDecoration(
+                                //     color: Colors.grey.withAlpha(20), // 底色
+                                //     border: Border.all(
+                                //       color: const Color(0xff000000), //边框颜色
+                                //       width: 0, //边框宽度
+                                //     ),
+                                //     borderRadius: BorderRadius.circular(52)// 边色与边宽度
+                                // ),
+                                child: Image.asset(
+                                  cellStatus == 2
+                                      ? 'assets/images/membercard/已失效印章.png'
+                                      : "assets/images/membercard/已失效印章.png",
+                                  width: 104,
+                                  height: 104,
+                                )
 
-                          ),
-                        ),top: 78,
-                        left: -12,
+                                // DSText(
+                                //   data: cellStatus==2?"已使用":"已失效",
+                                //   overflow: TextOverflow.clip,
+                                //   maxLines: 1,
+                                //   style: TextStyle(
+                                //     color: Color(0xffffffff), //设置字体颜色
+                                //     fontSize: 14, //设置字体大小
+                                //   ))
 
-                      ),
-                      Positioned(
-                        child: Opacity(
-                          opacity: 1,
-                          child: Container(
-                            alignment: Alignment.center,
-                            width:20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                                color: Color(0xffF6F6F6), // 底色
-                                // border: Border.all(
-                                //   color: const Color(0xff2F95FB), //边框颜色
-                                //   width: 0.5, //边框宽度
-                                // ), // 边色与边宽度
-                                // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
-                                borderRadius: BorderRadius.circular(10) //单独加某一边圆角
-                              // boxShadow: const [BoxShadow(
-                              //   color: Color(0xfff0f0f0), //阴影颜色
-                              //   blurRadius: 2, //阴影范围
-                              //   spreadRadius: 12, //阴影浓度
-                              // ),
-                              // ]
+                                ,
+                              ),
                             ),
-
-                          ),
-                        ),top: 78,
-                        right: -12,
-
-                      )
-                    ],
-                  )
-              ),
-            ),top: 10,
-            left: 16,
-
-          )
+                            Positioned(
+                              child: Opacity(
+                                opacity: 1,
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                      color: Color(0xffF6F6F6),
+                                      // 底色
+                                      // border: Border.all(
+                                      //   color: const Color(0xff2F95FB), //边框颜色
+                                      //   width: 0.5, //边框宽度
+                                      // ), // 边色与边宽度
+                                      // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                                      borderRadius:
+                                          BorderRadius.circular(10) //单独加某一边圆角
+                                      // boxShadow: const [BoxShadow(
+                                      //   color: Color(0xfff0f0f0), //阴影颜色
+                                      //   blurRadius: 2, //阴影范围
+                                      //   spreadRadius: 12, //阴影浓度
+                                      // ),
+                                      // ]
+                                      ),
+                                ),
+                              ),
+                              top: 78,
+                              left: -12,
+                            ),
+                            Positioned(
+                              child: Opacity(
+                                opacity: 1,
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  width: 20,
+                                  height: 20,
+                                  decoration: BoxDecoration(
+                                      color: Color(0xffF6F6F6),
+                                      // 底色
+                                      // border: Border.all(
+                                      //   color: const Color(0xff2F95FB), //边框颜色
+                                      //   width: 0.5, //边框宽度
+                                      // ), // 边色与边宽度
+                                      // borderRadius: BorderRadius.circular(12), // 圆角也可控件一边圆角大小
+                                      borderRadius:
+                                          BorderRadius.circular(10) //单独加某一边圆角
+                                      // boxShadow: const [BoxShadow(
+                                      //   color: Color(0xfff0f0f0), //阴影颜色
+                                      //   blurRadius: 2, //阴影范围
+                                      //   spreadRadius: 12, //阴影浓度
+                                      // ),
+                                      // ]
+                                      ),
+                                ),
+                              ),
+                              top: 78,
+                              right: -12,
+                            )
+                          ],
+                        )),
+                  ),
+                  top: 10,
+                  left: 16,
+                )
         ],
       ),
     );
