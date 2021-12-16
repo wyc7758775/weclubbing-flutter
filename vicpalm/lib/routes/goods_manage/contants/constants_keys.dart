@@ -25,3 +25,20 @@ enum EventType {
   /// 名片商城
   inreward
 }
+
+/// 商品/货源发布场景类型
+enum GoodsPublishSceneType {
+  /// 新增商品
+  eventNew,
+  /// 商品编辑
+  eventEdit,
+
+  /// 新增货源
+  productNew,
+  /// 货源编辑
+  productEdit,
+
+  /// 使用货源发布商品
+  productEventNew,
+}
+

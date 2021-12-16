@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/controllers/city_choose/city_choose_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/services/benchmarking_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -11,6 +12,9 @@ class BenchmarkController extends GetxController
     with UserService, BenchmarkingService {
   ///构造
   BenchmarkController();
+
+  ///  城市控制器
+  final cityController = Get.find<CityChooseController>();
 
   ///  企业类型
   var merchantType = [
@@ -101,8 +105,9 @@ class BenchmarkController extends GetxController
 
     ///
     final userController = Get.find<UserController>();
-    final status = userController.merchantInfo.status;
-    if (merchantType.contains(userController.merchantInfo.merchantType) &&
+    final merchantInfo = await userController.getMerchantInfo();
+    final status = merchantInfo?.status;
+    if (merchantType.contains(merchantInfo?.merchantType) &&
         (status == 1 || status == 2 || status == 3 || status == 4)) {
       if (userController.userInfo.myMerchant?.upgradeAble ?? false) {
         btText("去入驻/升级");
@@ -117,10 +122,16 @@ class BenchmarkController extends GetxController
     _dataList.clear();
     final cancel = DSToast.show(type: DSToastType.loading, text: '加载中');
     if (tabIndex == 0) {
-      _dataList(await getBenchmark(sort: sortIndex, keyword: keyword));
+      _dataList(await getBenchmark(
+          sort: sortIndex,
+          keyword: keyword,
+          cityID: cityController.selectCity.id));
     } else {
       _dataList(await getBenchmark(
-          sort: sortIndex, keyword: keyword, tagCode: tabList[tabIndex].code));
+          sort: sortIndex,
+          keyword: keyword,
+          tagCode: tabList[tabIndex].code,
+          cityID: cityController.selectCity.id));
     }
     await cancel();
   }

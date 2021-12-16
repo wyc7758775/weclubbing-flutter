@@ -344,6 +344,7 @@ class _BonusPageState extends State<BonusPage> {
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
+                    width: 0.5,
                     color: context.color_f1f2f5,
                   ),
                 ),
@@ -371,15 +372,21 @@ class _BonusPageState extends State<BonusPage> {
                             ),
                             Text(
                               "￥${Util.getPriceInFen2yuan((item.income ?? 0).toString())}",
-                              style: context.t14.color_ff3b30(context),
+                              style: context.t17.color_ff3b30(context),
                             )
                           ],
+                        ),
+                        SizedBox(
+                          height: context.wbSize.s2,
                         ),
                         Text(
                           DateTime.fromMillisecondsSinceEpoch(item.timeST ?? 0)
                               .format(format: "yyyy年MM月dd日 HH:mm:ss"),
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 12),
+                        ),
+                        SizedBox(
+                          height: context.wbSize.s2,
                         ),
                         Row(
                           children: [

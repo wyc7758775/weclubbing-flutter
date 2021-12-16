@@ -72,6 +72,10 @@ class UserPageKeys {
   /// 说明: 邀请智能名片
   static const String inviteIntelligentCard = "/InviteIntelligentCard";
 
+  /// create by 韦斌 on 2021/12/15 16:34
+  /// 说明: 成为推广人
+  static const String applyPromote = "/applyPromote";
+
   /// 我的收益
   static const String myProfit = "/myProfit";
 

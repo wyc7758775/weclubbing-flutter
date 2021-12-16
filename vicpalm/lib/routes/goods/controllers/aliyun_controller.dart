@@ -62,7 +62,7 @@ class AliyunController {
       PickerType pickerType = PickerType.all,
       int max = 9,
       AliyunListener? listener,
-      Function(List<String> path)? pickBack}) async {
+      Function(List<FileInfo> path)? pickBack}) async {
     Map<Permission, PermissionStatus> statuses = await [
       Permission.camera,
       Permission.storage,
@@ -132,23 +132,47 @@ class AliyunController {
 
   ///
   void _pickerCamera(BuildContext context, AliyunListener? listener,
-      Function(List<String> path)? pickBack) async {
+      Function(List<FileInfo> path)? pickBack) async {
     final entity = await CameraPicker.pickFromCamera(context);
     Get.back<dynamic>();
     if (entity != null) {
       final file = await entity.file;
       if (file != null) {
+        List<FileInfo> files = [];
+        final info = FileInfo(state: 0, path: file.path);
+        files.add(info);
         upload(
             file.path,
             AliyunListener(
-                onCreate: (String taskId) {},
-                onProgress: (String uploadId, int done, int total) {},
-                onSuccess: (String uploadId, String url, String objectKey) {
-                  if (url.isNotEmpty) {
-                    if (pickBack != null) {
-                      pickBack([url]);
+                onCreate: (String taskId) {
+                  info.uploadId = taskId;
+                },
+                onProgress: (String uploadId, int done, int total) {
+                  for (final temp in files) {
+                    if (temp.uploadId == uploadId) {
+                      temp.state = 1;
+                      temp.progress = done.toDouble() / total.toDouble() * 100;
+                      if (pickBack != null) {
+                        pickBack(files);
+                      }
                     }
                   }
+                },
+                onSuccess: (String uploadId, String url, String objectKey) {
+                  for (final temp in files) {
+                    if (temp.uploadId == uploadId) {
+                      temp.state = 0;
+                      temp.url = url;
+                      if (pickBack != null) {
+                        pickBack(files);
+                      }
+                    }
+                  }
+                  // if (url.isNotEmpty) {
+                  //   if (pickBack != null) {
+                  //     pickBack([url]);
+                  //   }
+                  // }
                 },
                 onError: (String uploadId, String error) {}));
       }
@@ -157,7 +181,7 @@ class AliyunController {
 
   ///
   void _pickerGallery(BuildContext context, FileType type, int max,
-      AliyunListener? listener, Function(List<String> path)? pickBack) async {
+      AliyunListener? listener, Function(List<FileInfo> path)? pickBack) async {
     final List<AssetEntity>? assets = await AssetPicker.pickAssets(
       context,
       maxAssets: max,
@@ -172,6 +196,7 @@ class AliyunController {
     Get.back<dynamic>();
 
     List<String> pathList = [];
+    List<FileInfo> files = [];
     for (final element in (assets ?? <AssetEntity>[])) {
       final file = await element.file;
       if (file != null) {
@@ -186,17 +211,43 @@ class AliyunController {
          */
 
         // pathList.add(file.path);
+        final info = FileInfo(state: 0, path: file.path);
+        files.add(info);
+        if (pickBack != null) {
+          pickBack(files);
+        }
         upload(
             file.path,
             AliyunListener(
-                onCreate: (String taskId) {},
-                onProgress: (String uploadId, int done, int total) {},
-                onSuccess: (String uploadId, String url, String objectKey) {
-                  if (url.isNotEmpty) {
-                    if (pickBack != null) {
-                      pickBack([url]);
+                onCreate: (String taskId) {
+                  info.uploadId = taskId;
+                },
+                onProgress: (String uploadId, int done, int total) {
+                  for (final temp in files) {
+                    if (temp.uploadId == uploadId) {
+                      temp.state = 1;
+                      temp.progress = done.toDouble() / total.toDouble() * 100;
+                      if (pickBack != null) {
+                        pickBack(files);
+                      }
                     }
                   }
+                },
+                onSuccess: (String uploadId, String url, String objectKey) {
+                  for (final temp in files) {
+                    if (temp.uploadId == uploadId) {
+                      temp.state = 0;
+                      temp.url = url;
+                      if (pickBack != null) {
+                        pickBack(files);
+                      }
+                    }
+                  }
+                  // if (url.isNotEmpty) {
+                  //   if (pickBack != null) {
+                  //     pickBack([url]);
+                  //   }
+                  // }
                 },
                 onError: (String uploadId, String error) {}));
         // if (listener != null) {
@@ -265,7 +316,7 @@ class AliyunController {
   // oss设置的bucket的名字
   static String bucket = 'weclubbing';
   // 发送请求的url,根据你自己设置的是哪个城市的
-  static String url = 'https://$bucket.oss-cn-hangzhou.aliyuncs.com';
+  static String url = 'https://$bucket.oss-cn-shenzhen.aliyuncs.com';
 
   static Future<void> initBase() async {
     String url = Env().data.apiBaseUrl;
@@ -328,12 +379,13 @@ class AliyunController {
       response = await dio
           .post<dynamic>(url, data: data, cancelToken: uploadCancelToken,
               onSendProgress: (int count, int data) {
-        print("$count    $data      ${count / data}");
+        // print("$count    $data      ${count / data}");
         if (onSendProgress != null) {
           onSendProgress(count, data);
         }
       });
       // 成功后返回文件访问路径
+      print('$url/$pathName');
       return '$url/$pathName';
     } catch (e) {
       print(e);

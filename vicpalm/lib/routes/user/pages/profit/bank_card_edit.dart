@@ -1,4 +1,3 @@
-import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
@@ -421,15 +420,17 @@ class _BankCardEditState extends State<BankCardEdit> {
         max: 1,
         pickBack: (urls) {
           if (urls.isNotEmpty) {
-            controller.getScanBankcard(url: urls[0]).then((value) {
-              if (value.containsKey("card_num")) {
-                if (isPersonal) {
-                  cardNo.text = value["card_num"].toString();
-                } else {
-                  companyCardNo.text = value["card_num"].toString();
+            if (urls[0].url != null) {
+              controller.getScanBankcard(url: urls[0].url ?? "").then((value) {
+                if (value.containsKey("card_num")) {
+                  if (isPersonal) {
+                    cardNo.text = value["card_num"].toString();
+                  } else {
+                    companyCardNo.text = value["card_num"].toString();
+                  }
                 }
-              }
-            });
+              });
+            }
           }
         });
   }
@@ -442,9 +443,13 @@ class _BankCardEditState extends State<BankCardEdit> {
         pickBack: (urls) {
           if (urls.isNotEmpty) {
             if (urls.isNotEmpty) {
-              profitController.getIdMsgByImage(urls[0], 0).then((value) {
-                id.text = value?.num ?? "";
-              });
+              if (urls[0].url != null) {
+                profitController
+                    .getIdMsgByImage(urls[0].url ?? "", 0)
+                    .then((value) {
+                  id.text = value?.num ?? "";
+                });
+              }
             }
           }
         });

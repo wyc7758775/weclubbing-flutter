@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/get_settlement_sum_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_manage_all_data_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_promoter_relation_merchant_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,17 @@ class InviteIntelligentCardController extends GetxController {
 
   /// 基础信息
   final basisInfo = List.generate(5, (index) => TextEditingController());
+
+  /// 行业分类
+  final _category = TagTreeSubsSubs().obs;
+
+  /// 获取行业分类
+  TagTreeSubsSubs get category => _category.value;
+
+  /// 设置行业分类
+  set category(TagTreeSubsSubs value) {
+    _category(value);
+  }
 
   /// 省
   final pname = "".obs;

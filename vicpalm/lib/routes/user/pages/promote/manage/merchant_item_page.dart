@@ -95,11 +95,9 @@ class MerchantItemPage extends StatelessWidget {
             ),
             Row(
               children: [
-                const Text(
+                Text(
                   "入驻始末时间",
-                  style: TextStyle(
-                    fontSize: 13,
-                  ),
+                  style: context.t15,
                 ),
                 const SizedBox(
                   width: 12,
@@ -130,16 +128,16 @@ class MerchantItemPage extends StatelessWidget {
                 Text(
                   DateTime.fromMillisecondsSinceEpoch(checkInST ?? 0)
                       .format(format: "yyyy年MM月dd日 HH:mm:ss"),
-                  style: context.t12.color_858c96(context),
+                  style: context.t13.color_858c96(context),
                 ),
                 Text(
                   " 至 ",
-                  style: context.t12.color_858c96(context),
+                  style: context.t13.color_858c96(context),
                 ),
                 Text(
                   DateTime.fromMillisecondsSinceEpoch(checkInET ?? 0)
                       .format(format: "yyyy年MM月dd日 HH:mm:ss"),
-                  style: context.t12.color_858c96(context),
+                  style: context.t13.color_858c96(context),
                 ),
               ],
             ),

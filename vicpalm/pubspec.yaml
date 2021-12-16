@@ -4,12 +4,12 @@ dependencies:
     path: ../deps/aliyun_push
   aliyun_oss:
     path: ../deps/aliyun_oss
-  amap_flutter_map:
-    path: ../deps/amap_flutter_map
-  amap_flutter_location:
-    path: ../deps/amap_flutter_location
-#  amap_flutter_location: ^2.0.0
-#  amap_flutter_map: ^2.0.1
+#  amap_flutter_map:
+#    path: ../deps/amap_flutter_map
+#  amap_flutter_location:
+#    path: ../deps/amap_flutter_location
+  amap_flutter_location: ^3.0.0
+  amap_flutter_map: ^3.0.0
   azlistview: ^2.0.0-nullsafety.0
   back_to_desktop:
     path: ../deps/back_to_desktop

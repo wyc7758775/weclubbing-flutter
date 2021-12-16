@@ -221,10 +221,13 @@ class _CardItemPageState extends State<CardItemPage> {
                     // widget.item?.merchantName ?? "",
                     company ?? "",
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: color,
-                    ),
+                    style: context.t16.bold
+                        .color_primary(context)
+                        .copyWith(color: color),
+                    // style: TextStyle(
+                    //   fontWeight: FontWeight.bold,
+                    //   color: color,
+                    // ),
                   ),
                 ),
                 if (!widget.isVerify!)
@@ -242,62 +245,66 @@ class _CardItemPageState extends State<CardItemPage> {
                   ),
               ],
             ),
-            Row(
+            Column(
               children: [
-                Flexible(
-                  child: Text(
-                    mName ?? "公司",
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: color,
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        mName ?? "公司",
+                        overflow: TextOverflow.ellipsis,
+                        style: context.t14
+                            .color_primary(context)
+                            .copyWith(color: color),
+                      ),
                     ),
-                  ),
+                    if (widget.item?.role == 1 || widget.item?.role == 0)
+                      Text(
+                        widget.item?.role == 1 ? " 事业合伙人" : " 共享合伙人",
+                        overflow: TextOverflow.ellipsis,
+                        style: context.t14
+                            .color_primary(context)
+                            .copyWith(color: color),
+                      ),
+                    merchant365LogoText(),
+                  ],
                 ),
-                if (widget.item?.role == 1 || widget.item?.role == 0)
-                  Text(
-                    widget.item?.role == 1 ? " 事业合伙人" : " 共享合伙人",
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: color,
+                SizedBox(
+                  height: context.wbSize.s2,
+                ),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        position,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.t14
+                            .color_primary(context)
+                            .copyWith(color: color),
+                      ),
                     ),
-                  ),
-                merchant365LogoText(),
+                    if (isShowMyTeam())
+                      Container(
+                        margin: const EdgeInsets.only(left: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(20),
+                          ),
+                          color: Colors.white.withOpacity(0.2),
+                        ),
+                        child: Text(
+                          '我的团队${widget.item?.memberCount}人',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: color,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             ),
-            Row(
-              children: [
-                Flexible(
-                  child: Text(
-                    position,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: color,
-                    ),
-                  ),
-                ),
-                if (isShowMyTeam())
-                  Container(
-                    margin: const EdgeInsets.only(left: 10),
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(
-                        Radius.circular(20),
-                      ),
-                      color: Colors.white.withOpacity(0.2),
-                    ),
-                    child: Text(
-                      '我的团队${widget.item?.memberCount}人',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: color,
-                      ),
-                    ),
-                  ),
-              ],
-            )
           ],
         ),
       ),

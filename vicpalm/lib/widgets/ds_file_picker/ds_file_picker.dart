@@ -6,6 +6,7 @@ import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -632,6 +633,15 @@ class _DSFilePickerState extends State<DSFilePicker> {
     for (final element in assets) {
       final file = await element.file;
       if (file != null) {
+        /*
+        await AliyunController.initBase();
+        AliyunController.uploadFile(
+            file: file,
+            callback: (CancelToken url) {},
+            onSendProgress: (int count, int data) {});
+
+         */
+
         final info = FileInfo(state: 0);
         if ((element.mimeType ?? "").startsWith("video") ||
             checkVideo(file.path) ||
