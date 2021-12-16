@@ -6,6 +6,10 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -333,7 +337,31 @@ class ShareDialog extends StatelessWidget {
   void showCardPost() {}
 
   /// 商品对话
-  void showGoodsWechat() {}
+  void showGoodsWechat() {
+    ///分享参数拼接控制器,先放这里测试一下，急用测试
+    final _shareController = Get.put(ShareController());
+
+    ///用户信息
+    final _userController = Get.find<UserController>();
+
+    final goods = goodsData;
+    if (goods != null) {
+      final param = ShareProductEntity(
+        code: goodsData!.code,
+        eventCode: goodsData!.code,
+        merchantCode: goodsData!.merchant!.code,
+        userId: _userController.userInfo.id,
+        clerkCode: _userController.userInfo.code,
+      );
+      _shareController.getShareProduct(
+          type: ShareType.product,
+          path: SharePath.mini,
+          model: param,
+          callBack: (ShareCallbackEntity result) {
+            if (result.webPageUrl != null && result.userName != null) {}
+          });
+    }
+  }
 
   /// 企业对话
   void showMerchantWechat() {}

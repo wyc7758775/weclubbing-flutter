@@ -1,8 +1,11 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
+import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/share_path.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/services/share_service.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
@@ -75,80 +78,430 @@ class ShareController extends GetxController with ShareService {
     super.onInit();
   }
 
-  /// 提交支付, 传类型和参数
+  ///分享主页
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareMerchant(
+      {required ShareType type,
+      required SharePath path,
+      required ShareMerchantEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    if (type == ShareType.merchant) {}
+    final userId = model.userId ?? "";
+    final merchantCode = model.merchantCode ?? "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+
+    switch (path) {
+      case SharePath.mini:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
+      case SharePath.h5:
+        //H5加上独立小程序的id和路径
+        model.wxMinId = wxMinId;
+        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+        model.higherLevelCode = userInfo.code;
+        break;
+      default:
+        break;
+    }
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+    }
+  }
+
+  /// 分享商品
   ///
   /// * [type] 分享类型
   /// * [path] 分享途径，min,h5
   /// * [model] 对应的数据model
   /// * [callBack] 回调函数
-  void getSharePathWithType(
+  void getShareProduct(
       {required ShareType type,
       required SharePath path,
-      required dynamic model,
-      Function(bool result)? callBack}) {
-    Map<String, dynamic> param;
-    switch (type) {
-      case ShareType.merchant:
+      required ShareProductEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    final merchantCode = model.merchantCode ?? "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+
+    switch (path) {
+      case SharePath.mini:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.h5:
+        //H5加上独立小程序的id和路径
+        model.wxMinId = wxMinId;
+        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+        model.higherLevelCode = userInfo.code;
+        break;
+      default:
+        break;
+    }
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+    }
+  }
+
+  /// 分享名片
+  ///
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareCard(
+      {required ShareType type,
+      required SharePath path,
+      required ShareCardEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    final merchantCode = model.merchantCode ?? "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+
+    switch (path) {
+      case SharePath.mini:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
+      case SharePath.h5:
+        //H5加上独立小程序的id和路径
+        model.wxMinId = wxMinId;
+        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+        model.higherLevelCode = userInfo.code;
+        break;
+      default:
+        break;
+    }
+
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+    }
+  }
+
+  ///分享直播间
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareLive(
+      {required ShareType type,
+      required SharePath path,
+      required ShareLiveEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    final merchantCode = model.merchantCode ?? "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+
+    switch (path) {
+      case SharePath.mini:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
+      case SharePath.h5:
+        //H5加上独立小程序的id和路径
+        model.wxMinId = wxMinId;
+        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+        model.higherLevelCode = userInfo.code;
+        break;
+      default:
+        break;
+    }
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+    }
+  }
+
+  ///分享动态
+  /// * [type] 分享类型
+  /// * [path] 分享途径，min,h5
+  /// * [model] 对应的数据model
+  /// * [callBack] 回调函数
+  void getShareDynamic(
+      {required ShareType type,
+      required SharePath path,
+      required ShareLiveEntity model,
+      required Function(ShareCallbackEntity result)? callBack}) async {
+    final userId = model.userId ?? "";
+    final merchantCode = model.merchantCode ?? "";
+    final clerkCode = model.clerkCode ?? "";
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final userInfo = _userController.userInfo;
+
+    ///判断是否必须userCode，不必要就拿了
+    if (SharePathKeys.requireUserCode[miniShareKey] == true) {
+      ///如果没传，且必要传的时候，没有就用用户的code
+      if (clerkCode == "") {
+        if (userId != "") {
+          final code = await getUserCode(userId: userId);
+          model.clerkCode = code;
+          model.clerk_code = code;
+        } else {
+          model.clerkCode = userInfo.code;
+          model.clerk_code = userInfo.code;
+        }
+      } else {
+        //防止只传了一个
+        model.clerk_code = model.clerkCode;
+      }
+    }
+    model.batchShare = Util.getBatchShare(userId: userId);
+
+    ///获取wxMinId
+    final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+
+    switch (path) {
+      case SharePath.mini:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
+      case SharePath.h5:
+        //H5加上独立小程序的id和路径
+        model.wxMinId = wxMinId;
+        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+        model.higherLevelCode = userInfo.code;
+        break;
+      default:
+        break;
+    }
+    if (callBack != null) {
+      callBack(await packParams(
+          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
     }
   }
 
   ///merchant组合参数,返回batchId
-  Future<String> packMerchant({
+  Future<ShareCallbackEntity> packParams({
     required ShareType type,
     required SharePath path,
-    required dynamic model,
+    required String wxMinId,
+    required Map<String, dynamic> model,
   }) async {
-    final params = model as ShareMerchantEntity;
-    final userId = params.userId ?? "";
-    final merchantCode = params.merchantCode ?? "";
-    final userInfo = _userController.userInfo;
-    final clerkCode = params.clerkCode ?? "";
-    params.batchShare = Util.getBatchShare(userId: userId);
+    final rModel = ShareCallbackEntity();
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
 
-    ///没有就用用户的code
-    if (clerkCode == "") {
-      params.clerkCode = userInfo.code;
-      params.clerk_code = userInfo.code;
-    } else {
-      params.clerk_code = params.clerkCode;
+    final param = model;
+    final batchId = await getBatchId(param);
+
+    if (batchId != "") {
+      rModel.userName = wxMinId;
+      final pathMini = SharePathKeys.miniPath[miniShareKey] ?? "";
+      final pathH5 = getH5Path(type: type);
+      if (pathMini != "") {
+        rModel.webPageUrl = pathMini + "?batchId=" + batchId;
+      }
+      if (pathH5 != "") {
+        rModel.link = pathH5 + "?batchId=" + batchId;
+      }
     }
 
+    return rModel;
+  }
+
+  ///获取微信是否分享到独立小程序
+  Future<String> getWxMinId(
+      {required ShareType type, required String merchantCode}) async {
+    String wxMinId = AppConfig.wxMinId;
+    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+
+    ///batch
     ///获取到微信信息
     final result = await getWechatAppId(
         key: "merchantCode", value: merchantCode, type: "wxml");
-    String wxMinId = AppConfig.wxMinId;
     int sameSubject = 0; //是否同一个主体
     bool sameSubjectPathsReal = false; //是否配置有路径
-    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
-    final h5ShareKey = getShareKey(type: type, path: SharePath.h5);
     if (result != null &&
         result.mpId != null &&
         result.mpId != "" &&
         result.json != null) {
       sameSubject = result.sameSubject ?? 0;
-      wxMinId = result.mpId ?? "";
+
       final projects = result.json ?? "";
 
       final typeKey = SharePathKeys.miniConfigKey[miniShareKey] ?? "";
       if (typeKey != "" && projects.indexOf(typeKey) > 0) {
         sameSubjectPathsReal = true;
       }
-    }
 
-    switch (path) {
-      case SharePath.mini:
-        params.path = SharePathKeys.miniPath[miniShareKey];
-        params.key = SharePathKeys.miniPageKeys[miniShareKey];
+      if (sameSubject == 1 && sameSubjectPathsReal) {
+        wxMinId = result.mpId ?? "";
+      }
+    }
+    return wxMinId;
+  }
+
+  ///获取用户code
+  Future<String> getUserCode({required String userId}) async {
+    String userCode = _userController.userInfo.code ?? "";
+    String minUserId = _userController.userInfo.id ?? "";
+
+    //不是自己本人情况下获取新的
+    if (userId != "" && minUserId != userId) {
+      final info = await _userController.getUserInfoByIdService(userId: userId);
+      if (info != null && info.data != null) {
+        userCode = info.data!.code ?? "";
+      }
+    }
+    return userCode;
+  }
+
+  ///获取H5路径
+  String getH5Path({required ShareType type}) {
+    String? key = "";
+
+    ///判断是测试服还是正式服
+    final devOrPro = Urls.mediaPrefix.indexOf("test") > 0 ? 'dev' : 'pro';
+
+    switch (type) {
+      case ShareType.merchant:
+        key = SharePathKeys.h5ShopMerchant[devOrPro] ?? "";
         break;
-      case SharePath.h5:
-        params.wxMinId = SharePathKeys.miniPath[h5ShareKey];
-        params.wxMinId = SharePathKeys.miniPageKeys[h5ShareKey];
+      case ShareType.estateMerchant:
+        key = SharePathKeys.h5EstateMerchant[devOrPro] ?? "";
+        break;
+      case ShareType.clerk:
+        key = SharePathKeys.h5Clerk[devOrPro] ?? "";
+        break;
+      case ShareType.temporaryClerk:
+        key = SharePathKeys.h5Clerk[devOrPro] ?? "";
+        break;
+      case ShareType.dynamic:
+        key = SharePathKeys.h5Dynamic[devOrPro] ?? "";
+        break;
+      case ShareType.clerkShop:
+        key = "";
+        break;
+      case ShareType.product:
+        key = SharePathKeys.h5shopProduct[devOrPro] ?? "";
+        break;
+      case ShareType.estateProduct:
+        key = SharePathKeys.h5estateProduct[devOrPro] ?? "";
+        break;
+      case ShareType.estateLayout:
+        key = SharePathKeys.h5estateLayout[devOrPro] ?? "";
+        break;
+      case ShareType.pushLive:
+        key = SharePathKeys.h5PushLive[devOrPro] ?? "";
+        break;
+      case ShareType.pullLive:
+        key = SharePathKeys.h5PullLive[devOrPro] ?? "";
+        break;
+      case ShareType.invite:
+        key = "";
+        break;
+      case ShareType.learn:
+        key = SharePathKeys.h5Learn[devOrPro] ?? "";
+        break;
+      case ShareType.preShow:
+        key = SharePathKeys.h5PreShow[devOrPro] ?? "";
         break;
       default:
         break;
     }
-    return "";
+
+    return key;
   }
 
   ///分享key
