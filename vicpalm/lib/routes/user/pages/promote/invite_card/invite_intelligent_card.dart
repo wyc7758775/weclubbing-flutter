@@ -650,7 +650,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                         'print 14:37: 成功了: ${uploadId}, url: ${url}, objectKey: ${objectKey}');
                   },
                 ),
-                pickBack: (List<String> path) {
+                pickBack: (List<FileInfo> path) {
                   print('print 16:16: ${path}');
                 },
               );

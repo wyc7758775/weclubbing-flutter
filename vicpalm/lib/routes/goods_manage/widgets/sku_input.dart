@@ -33,7 +33,7 @@ class SKUField extends StatefulWidget {
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
       this.laberText = '名片商城收益 0.00',
-      this.onChanged})
+      this.onChanged, this.textEditingController})
       : super(key: key);
 
   /// 键名name
@@ -53,6 +53,9 @@ class SKUField extends StatefulWidget {
 
   ///
   final ValueChanged<String>? onChanged;
+
+  ///
+  final TextEditingController? textEditingController;
 
   @override
   _SKUFieldState createState() => _SKUFieldState();
@@ -105,6 +108,7 @@ class _SKUFieldState extends State<SKUField> {
                   SizedBox(width: context.wbSize.s8),
                   Expanded(
                     child: TextField(
+                      controller: widget.textEditingController,
                       keyboardType: TextInputType.number,
                       style: context.t13.color_27292b(context),
                       decoration: InputDecoration(
@@ -157,6 +161,7 @@ class _SKUFieldState extends State<SKUField> {
               ),
               Expanded(
                 child: TextField(
+                  controller: widget.textEditingController,
                   keyboardType: TextInputType.number,
                   style: context.t13.color_27292b(context),
                   decoration: InputDecoration(
@@ -173,14 +178,6 @@ class _SKUFieldState extends State<SKUField> {
                   inputFormatters: [
                     DSTextInputMaskFormatter(mask: '[999999].[99]')
                   ],
-                //   inputFormatters: <TextInputFormatter>[
-                //     // LengthLimitingTextInputFormatter(18),
-                //     // FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
-                //     FilteringTextInputFormatter(
-                //       RegExp("^([1-9]\d{0,9}|0)([.]?|(\.\d{1,2})?)$"),
-                //       allow: true,
-                //     ), //只允许输入数字，字母
-                //   ],
                 ),
               ),
             ],
@@ -224,6 +221,7 @@ class _SKUFieldState extends State<SKUField> {
                 SizedBox(
                   width: 100,
                   child: TextField(
+                    controller: widget.textEditingController,
                     keyboardType: TextInputType.number,
                     style: context.t13.color_27292b(context),
                     decoration: InputDecoration(
