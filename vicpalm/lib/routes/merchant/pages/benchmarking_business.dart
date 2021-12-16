@@ -174,10 +174,10 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                     controller.tabIndex = typeIndex;
                     controller.listController.refresh();
                   },
-                  child: Icon(
-                    Icons.clear_all,
-                    size: 15,
-                    color: DSColors.black9,
+                  child: DSImage.asset(
+                    "assets/images/merchant/icon_merchant_class_more.png",
+                    width: 16,
+                    height: 16,
                   ),
                 ),
                 const SizedBox(
