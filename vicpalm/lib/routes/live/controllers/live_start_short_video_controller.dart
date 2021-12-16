@@ -1,0 +1,70 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/commons/short_video_utils.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_short_video_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+
+/// 短视频控制器
+class LiveStartShortVideoController extends GetxController
+    with LiveStartShortVideoService {
+  /// 构造
+  LiveStartShortVideoController();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
+  /// 草稿数量
+  int get draftCount => _draftCount.value;
+  final _draftCount = 0.obs;
+
+  /// 草稿视频
+  String get draftVideo => _draftVideo.value;
+  final _draftVideo = ''.obs;
+
+  /// 草稿视频图片
+  String get draftVideoImage => _draftVideoImage.value;
+  final _draftVideoImage = ''.obs;
+
+  /// 初始化
+  @override
+  void onInit() {
+    super.onInit();
+    init();
+  }
+
+  /// 初始化控制器
+  Future<void> init() async {
+    getShortVideoDraftInfo();
+  }
+
+  /// 获取短视频草稿信息
+  Future<void> getShortVideoDraftInfo({
+    bool forceRefresh = false,
+  }) async {
+    if (_userController.merchantCodeValid) {
+      final _result = await getShortVideoDraftInfoService(
+        merchantCode: _userController.merchantCode!,
+        forceRefresh: forceRefresh,
+      );
+      if (_result != null) {
+        final _count = _result.count ?? 0;
+        if (_count != draftCount) {
+          _draftCount(_count);
+        }
+        if (_result.jsonUrl != null && _result.jsonUrl!.isNotEmpty) {
+          final _videoUrl = _result.jsonUrl!.videoUrl;
+          if (_videoUrl != null &&
+              _videoUrl.isNotEmpty &&
+              _videoUrl != draftVideo) {
+            _draftVideo(_videoUrl);
+          }
+          final _videoImageUrl = _result.jsonUrl!.imageUrl;
+          if (_videoImageUrl != null &&
+              _videoImageUrl.isNotEmpty &&
+              _videoImageUrl != draftVideo) {
+            _draftVideoImage(_videoImageUrl);
+          }
+        }
+      }
+    }
+  }
+}

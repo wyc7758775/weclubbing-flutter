@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -33,7 +32,7 @@ part 'list_controller.dart';
 /// [List] [Widget] 分片列表
 ///
 typedef DSListSliversBuilder = List<Widget> Function(
-    BuildContext context, Widget list);
+    BuildContext context, Widget sliverList);
 
 /// 渲染列表子元素函数类型
 ///
@@ -739,7 +738,14 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   bool get hasHeader => widget.header != null;
 
   /// 是否含有空视图
-  bool get hasEmpty => _listController.itemCount == 0;
+  /// 若非普通列表且[isSliver]且有头部或尾部，无空视图
+  bool get hasEmpty =>
+      _listController.itemCount == 0 &&
+      (!widget.isSliver ||
+          (widget.isSliver &&
+              widget.listType != DSListType.listView &&
+              !hasHeader &&
+              !hasFooter));
 
   /// 是否含有尾部
   bool get hasFooter => widget.footer != null;
@@ -878,9 +884,7 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       // () async {},
       onLoad: widget.loadable ? _load : null,
       // () async {},
-      builder: (_) => _firstRefreshed
-          ? (widget.isSliver ? _sliverListBuilder() : _listBuilder())
-          : const SizedBox.shrink(),
+      builder: _dynamicListbuilder,
     );
     if (widget.frameRendering &&
         (widget.listType != DSListType.listView ||
@@ -891,8 +895,24 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     return _buildWidget;
   }
 
+  ///
+  Widget _dynamicListbuilder(BuildContext context) {
+    if (!_firstRefreshed) {
+      return const SizedBox.shrink();
+    }
+
+    // 空列表
+    if (hasEmpty) {
+      return _emptyListBuilder(context);
+    }
+
+    return widget.isSliver
+        ? _sliverListBuilder(context)
+        : _listBuilder(context);
+  }
+
   /// 空列表渲染
-  Widget _emptyListBuilder() {
+  Widget _emptyListBuilder(BuildContext context) {
     final _itemCount = _getItemCount();
     final _slivers = List<Widget>.generate(
       _itemCount,
@@ -920,14 +940,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   /// 列表渲染
-  Widget _listBuilder() {
+  Widget _listBuilder(BuildContext context) {
     final _itemCount = _getItemCount();
-
-    // 空列表
-    if (hasEmpty) {
-      return _emptyListBuilder();
-    }
-
     final _listDelegate = DSListDelegate(
       closeToTrailing: widget.closeToTrailing,
       lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,
@@ -1026,14 +1040,8 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
   }
 
   /// 分片列表渲染
-  Widget _sliverListBuilder() {
+  Widget _sliverListBuilder(BuildContext context) {
     final _itemCount = _getItemCount();
-
-    // 空列表
-    if (hasEmpty) {
-      return _emptyListBuilder();
-    }
-
     final _listDelegate = DSListDelegate(
       closeToTrailing: widget.closeToTrailing,
       lastChildLayoutTypeBuilder: widget.lastChildLayoutTypeBuilder,
@@ -1120,12 +1128,15 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
       }
       index -= 1;
     }
+    // 空视图
     if (hasEmpty) {
       if (index == 0) {
         return widget.emptyWidget ??
-            DSLoaderWidget.empty(onReload: () {
-              _listController.callRefresh();
-            });
+            DSLoaderWidget.empty(
+              onReload: () {
+                _listController.callRefresh();
+              },
+            );
       }
       index -= 1;
     }
