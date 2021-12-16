@@ -35,10 +35,14 @@ class _LiveShortVideoDraftListPageState
   final _shortVideoListController =
       Get.find<LiveStartShortVideoListController>();
 
+  /// 列表控制器
+  final _listController = DSListController<LiveGetShortVideoListItem>();
+
   @override
   void dispose() {
     super.dispose();
-    _shortVideoListController.isDraftListSelectable = false;
+    _shortVideoListController.clearShortVideoDraftPage();
+    _listController.dispose();
   }
 
   @override
@@ -56,89 +60,151 @@ class _LiveShortVideoDraftListPageState
               _shortVideoListController.draftListSelectableList;
           final _draftListSelectableListCount = _draftListSelectableList.length;
 
+          final _selectedAll =
+              _listController.itemCount == _draftListSelectableListCount;
+
           final _actionText =
               '选择${_isDraftListSelectable ? '($_draftListSelectableListCount)' : ''}';
 
-          return DSList<LiveGetShortVideoListItem>.sliver(
-            listType: DSListType.waterfallFlowView,
-            waterfallFlowMainAxisSpacing: 12,
-            waterfallFlowCrossAxisSpacing: 12,
-            waterfallFlowCrossAxisCount: 3,
-            requestNetworkData: (index) =>
-                _shortVideoListController.getShortVideoList(
-              index,
-              isDraft: true,
-            ),
-            itemBuilder: (LiveGetShortVideoListItem item, int index) {
-              final _id = item.id.toString();
-              final _selected = _draftListSelectableList.contains(_id);
-              return GestureDetector(
-                onTap: _isDraftListSelectable
-                    ? () {
-                        _shortVideoListController
-                            .toggleDraftListSelectableListItem(_id);
-                      }
-                    : null,
-                child: LiveShortVideoListItemWidget(
-                  selectable: _isDraftListSelectable,
-                  selected: _selected,
-                  item: item,
-                  index: index,
+          return Column(
+            children: [
+              Expanded(
+                child: DSList<LiveGetShortVideoListItem>.sliver(
+                  listController: _listController,
+                  listType: DSListType.waterfallFlowView,
+                  waterfallFlowMainAxisSpacing: 12,
+                  waterfallFlowCrossAxisSpacing: 12,
+                  waterfallFlowCrossAxisCount: 3,
+                  requestNetworkData: (index) =>
+                      _shortVideoListController.getShortVideoList(
+                    index,
+                    isDraft: true,
+                  ),
+                  itemBuilder: (LiveGetShortVideoListItem item, int index) {
+                    final _id = item.id.toString();
+                    final _selected = _draftListSelectableList.contains(_id);
+                    return GestureDetector(
+                      onTap: _isDraftListSelectable
+                          ? () {
+                              _shortVideoListController
+                                  .toggleDraftListSelectableListItem(_id);
+                            }
+                          : null,
+                      child: LiveShortVideoListItemWidget(
+                        selectable: _isDraftListSelectable,
+                        selected: _selected,
+                        item: item,
+                        index: index,
+                      ),
+                    );
+                  },
+                  sliversBuilder: (context, list) {
+                    return [
+                      DSSliverNavBar(
+                        titleText: '草稿箱($_draftCount)',
+                        actions: [
+                          DSButtonTheme.merge(
+                            data: DSButtonThemeData(
+                              buttonNormalTypeBackgroundColor:
+                                  Colors.transparent,
+                              buttonNormalTypeColor: context.color_primary,
+                              buttonNormalTypeHighlightColor:
+                                  Colors.transparent,
+                              buttonMediumSizeFontSize: context.t15.fontSize,
+                            ),
+                            child: DSButton(
+                              text: _actionText,
+                              onPress: _draftCount > 0
+                                  ? () {
+                                      _shortVideoListController
+                                              .isDraftListSelectable =
+                                          !_isDraftListSelectable;
+                                    }
+                                  : null,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        showSafeArea: true,
+                        toolbarHeight: 44,
+                        toolbarActiveBackgroundColor: const Color(0xff252537),
+                        toolbarInactiveBackgroundColor: const Color(0xff252537),
+                        toolbarInactiveIconColor: context.color_white,
+                        toolbarActiveIconColor: context.color_white,
+                        toolbarInactiveTextColor: context.color_white,
+                        toolbarActiveTextColor: context.color_white,
+                        background: Container(
+                          padding: EdgeInsets.only(
+                            top: MediaQuery.of(context).padding.top + 44 + 12,
+                            bottom: 12,
+                          ),
+                          color: const Color(0xff252537),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '温馨提示: 草稿箱中的视频仅对自己可见',
+                            style: context.t12.color_white(context),
+                          ),
+                        ),
+                      ),
+                      SliverPadding(
+                        padding:
+                            const EdgeInsets.only(top: 12, left: 12, right: 12),
+                        sliver: list,
+                      ),
+                    ];
+                  },
                 ),
-              );
-            },
-            sliversBuilder: (context, list) {
-              return [
-                DSSliverNavBar(
-                  titleText: '草稿箱($_draftCount)',
-                  actions: [
-                    DSButtonTheme.merge(
-                      data: DSButtonThemeData(
-                        buttonNormalTypeBackgroundColor: Colors.transparent,
-                        buttonNormalTypeColor: context.color_primary,
-                        buttonNormalTypeHighlightColor: Colors.transparent,
-                        buttonMediumSizeFontSize: context.t15.fontSize,
+              ),
+              if (_isDraftListSelectable)
+                Container(
+                  height: 56,
+                  color: const Color(0xff252537),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      DSButtonTheme.merge(
+                        data: DSButtonThemeData(
+                          buttonNormalTypeBackgroundColor: Colors.transparent,
+                          buttonNormalTypeColor: context.color_primary,
+                          buttonNormalTypeHighlightColor: Colors.transparent,
+                          buttonMediumSizeFontSize: context.t15.fontSize,
+                        ),
+                        child: DSButton(
+                          onPress: () {
+                            final _ids = <String>[];
+                            if (!_selectedAll) {
+                              _listController.list.map((e) {
+                                if (e.id != null) {
+                                  _ids.add(e.id.toString());
+                                }
+                              });
+                            }
+                            _shortVideoListController
+                                .selectDraftListSelectableListItems(_ids);
+                          },
+                          padding: EdgeInsets.zero,
+                          children: [
+                            Icon(
+                              _selectedAll
+                                  ? Icons.check_circle_outline
+                                  : Icons.circle_outlined,
+                              size: 20,
+                              color: context.color_white,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '全选',
+                              style: context.t14.color_white(context),
+                            ),
+                          ],
+                        ),
                       ),
-                      child: DSButton(
-                        text: _actionText,
-                        onPress: _draftCount > 0
-                            ? () {
-                                _shortVideoListController
-                                        .isDraftListSelectable =
-                                    !_isDraftListSelectable;
-                              }
-                            : null,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                  showSafeArea: true,
-                  toolbarHeight: 44,
-                  toolbarActiveBackgroundColor: const Color(0xff252537),
-                  toolbarInactiveBackgroundColor: const Color(0xff252537),
-                  toolbarInactiveIconColor: context.color_white,
-                  toolbarActiveIconColor: context.color_white,
-                  toolbarInactiveTextColor: context.color_white,
-                  toolbarActiveTextColor: context.color_white,
-                  background: Container(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.of(context).padding.top + 44 + 12,
-                      bottom: 12,
-                    ),
-                    color: const Color(0xff252537),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '温馨提示: 草稿箱中的视频仅对自己可见',
-                      style: context.t12.color_white(context),
-                    ),
+                      const Expanded(child: SizedBox.shrink()),
+                    ],
                   ),
                 ),
-                SliverPadding(
-                  padding: const EdgeInsets.only(top: 12, left: 12, right: 12),
-                  sliver: list,
-                ),
-              ];
-            },
+            ],
           );
         },
       ),

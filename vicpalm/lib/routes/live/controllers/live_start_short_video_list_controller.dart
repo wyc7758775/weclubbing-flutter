@@ -36,6 +36,17 @@ class LiveStartShortVideoListController extends GetxController
     }
   }
 
+  /// 设置短视频草稿列表是否可选择
+  void selectDraftListSelectableListItems(List<String> ids) {
+    _draftListSelectableList.assignAll(ids);
+  }
+
+  /// 重置短视频草稿列表页面
+  void clearShortVideoDraftPage() {
+    isDraftListSelectable = false;
+    _draftListSelectableList.assignAll([]);
+  }
+
   /// 初始化
   @override
   void onInit() {
