@@ -114,6 +114,7 @@ class ShareController extends GetxController with ShareService {
       params.clerk_code = params.clerkCode;
     }
 
+    ///获取到微信信息
     final result = await getWechatAppId(
         key: "merchantCode", value: merchantCode, type: "wxml");
     String wxMinId = AppConfig.wxMinId;
