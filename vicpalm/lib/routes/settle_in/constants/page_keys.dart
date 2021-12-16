@@ -24,6 +24,9 @@ class SettlePageKeys {
   /// 选择企业类型
   static const String chooseMerchantType = '/chooseMerchantType';
 
+  /// 修改企业简介
+  static const String introMerchant = '/introMerchant';
+
   /// 输入企业优惠券
   static const String inputMerchantCoupon = '/inputMerchantCoupon';
 

@@ -113,7 +113,7 @@ class _ChooseMerchantType extends State<ChooseMerchantType> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   const SizedBox(width: 16),
-                  Text("修改理由", style: context.t16.normal),
+                  Text("请填写修改理由", style: context.t16.normal),
                 ],
               ),
               Container(
@@ -134,7 +134,7 @@ class _ChooseMerchantType extends State<ChooseMerchantType> {
                   textAlign: TextAlign.start,
                   style: context.t16.normal,
                   decoration: InputDecoration(
-                    contentPadding: EdgeInsets.zero,
+                    contentPadding: const EdgeInsets.all(10),
                     hintText: "请填写修改理由",
                     counterText: '',
                     hintStyle: context.t12.light,
