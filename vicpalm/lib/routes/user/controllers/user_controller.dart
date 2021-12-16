@@ -86,6 +86,13 @@ class UserController extends GetxController with UserService, UserTabService {
           MerchantInfoResponseData())
       .obs;
 
+  /// 登录用户企业代码
+  String? get merchantCode => _merchantInfo.value.code;
+
+  /// 登录用户企业代码是否有效
+  bool get merchantCodeValid =>
+      merchantCode != null && merchantCode!.isNotEmpty;
+
   /// 获取用户详情
   Future<MerchantInfoResponseData?> getMerchantInfo() async {
     if (userId != null) {
@@ -120,6 +127,7 @@ class UserController extends GetxController with UserService, UserTabService {
   void deleteUserMerchantFunctionEntity() {
     _userMerchantFunctionEntity(UserMerchantFunctionEntity());
   }
+
   /// 删除缓存人员管理数据
   void deleteUserManagementSasReponseEntity() {
     _managementSasData(ManagementSasReponseEntity());
@@ -570,7 +578,5 @@ class UserController extends GetxController with UserService, UserTabService {
     deleteCachedSettlement();
     deleteUserMerchantFunctionEntity();
     deleteUserManagementSasReponseEntity();
-    // _overviewData(OverviewUserResponseEntity());
-    // _overviewData(OverviewUserResponseEntity());
   }
 }

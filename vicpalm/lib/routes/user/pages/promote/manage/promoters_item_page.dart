@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/11/1 20:29
 /// 说明: 旗下推广员item
@@ -83,17 +84,11 @@ class PromotersItemView extends StatelessWidget {
                         Text(
                           nickname ?? "",
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: context.t16.bold,
                         ),
                         Text(
                           "Tel: ${mobile ?? "--"}",
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: DSColors.color_767676,
-                          ),
+                          style: context.t13,
                         ),
                       ],
                     ),
@@ -113,14 +108,14 @@ class PromotersItemView extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: DSColors.primaryColor,
+                        color: context.color_primary,
                       ),
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: Text(
                       "临时",
                       style: TextStyle(
-                        color: DSColors.primaryColor,
+                        color: context.color_primary,
                       ),
                     ),
                   ),
@@ -132,7 +127,7 @@ class PromotersItemView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: isPartner
                         ? DSColors.color_FF6300.withOpacity(0.1)
-                        : DSColors.primaryColor.withOpacity(0.1),
+                        : context.color_primary.withOpacity(0.1),
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(9),
                       topRight: Radius.circular(2),
@@ -145,33 +140,27 @@ class PromotersItemView extends StatelessWidget {
                     style: TextStyle(
                       color: isPartner
                           ? DSColors.color_FF6300
-                          : DSColors.primaryColor,
+                          : context.color_primary,
                     ),
                   ),
                 ),
               ],
             ),
             SizedBox(
-              height: DSCommonStyles.spacingMd,
+              height: context.wbSize.s8,
             ),
             Row(
               children: [
                 Text(
                   "旗下推广员: ${promoters ?? "0"}人",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.black6,
-                  ),
+                  style: context.t14.color_858c96(context),
                 ),
                 SizedBox(
                   width: DSCommonStyles.spacingMd * 2,
                 ),
                 Text(
                   "入驻企业: ${merchants ?? "0"} 家",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: DSColors.black6,
-                  ),
+                  style: context.t14.color_858c96(context),
                 ),
               ],
             ),

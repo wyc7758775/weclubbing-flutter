@@ -13,7 +13,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/widgets/paly_widgets/live_pla
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/wb_socket/utils/types.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -88,74 +88,7 @@ class _LivePlayPageState extends State<LivePlayPage>
       showDialog<dynamic>(
           context: Get.context!,
           builder: (BuildContext context) {
-            return AlertDialogs(
-                actionHidden: true,
-                leftText: "忽略",
-                view: Container(
-                  height: 160,
-                  width: 250,
-                  alignment: Alignment.center,
-                  color: context.color_white,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 20),
-                      Text('房间密码', style: context.t16.fw500),
-                      Container(
-                        height: 30,
-                        margin: const EdgeInsets.fromLTRB(12, 20, 12, 20),
-                        // alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            border: Border.all(
-                                color: context.color_black_50, width: 0.5)),
-                        child: TextField(
-                          onChanged: (v) {
-                            passWord = v;
-                          },
-                          maxLines: 1,
-                          maxLength: 6,
-                          keyboardType: TextInputType.text,
-                          decoration: InputDecoration(
-                            contentPadding:
-                                const EdgeInsets.symmetric(vertical: 0.0),
-                            hintText: '请输入0~6位密码',
-                            counterText: "",
-                            border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide.none),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        margin: const EdgeInsets.only(top: 8),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            DSTouchable(
-                                onPress: () {
-                                  Get.back<dynamic>();
-                                  Get.back<dynamic>();
-                                },
-                                child: const Text("忽略")),
-                            DSTouchable(
-                                onPress: () async {
-                                  if (passWord ==
-                                      controller.chatroomInfo.password) {
-                                    Get.back<dynamic>();
-                                    controller.url = await controller.getUrl(
-                                        chatroomId:
-                                            controller.chatroomInfo.id ?? "");
-                                  } else {
-                                    DSToast.show(text: '密码错误');
-                                  }
-                                },
-                                child: const Text("确定")),
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
-                ));
+            return dialogs(passWord);
           });
     } else {
       controller.url =
@@ -278,5 +211,74 @@ class _LivePlayPageState extends State<LivePlayPage>
         return Container();
       }),
     );
+  }
+
+  ///  弹出密码验证
+  AlertDialogs dialogs(String passWord) {
+    return AlertDialogs(
+        actionHidden: true,
+        leftText: "忽略",
+        view: Container(
+          height: 160,
+          width: 250,
+          alignment: Alignment.center,
+          color: context.color_white,
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              Text('房间密码', style: context.t16.fw500),
+              Container(
+                height: 30,
+                margin: const EdgeInsets.fromLTRB(12, 20, 12, 20),
+                // alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    border:
+                        Border.all(color: context.color_black_50, width: 0.5)),
+                child: TextField(
+                  onChanged: (v) {
+                    passWord = v;
+                  },
+                  maxLines: 1,
+                  maxLength: 6,
+                  keyboardType: TextInputType.text,
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0.0),
+                    hintText: '请输入0~6位密码',
+                    counterText: "",
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide.none),
+                  ),
+                ),
+              ),
+              Container(
+                margin: const EdgeInsets.only(top: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    DSTouchable(
+                        onPress: () {
+                          Get.back<dynamic>();
+                          Get.back<dynamic>();
+                        },
+                        child: const Text("忽略")),
+                    DSTouchable(
+                        onPress: () async {
+                          if (passWord == controller.chatroomInfo.password) {
+                            Get.back<dynamic>();
+                            controller.url = await controller.getUrl(
+                                chatroomId: controller.chatroomInfo.id ?? "");
+                          } else {
+                            DSToast.show(text: '密码错误');
+                          }
+                        },
+                        child: const Text("确定")),
+                  ],
+                ),
+              )
+            ],
+          ),
+        ));
   }
 }

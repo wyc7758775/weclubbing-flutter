@@ -24,6 +24,12 @@ class DSTouchable extends ButtonStyleButton {
     /// 长按
     VoidCallback? onLongPress,
 
+    /// 悬停
+    ValueChanged<bool>? onHover,
+
+    /// 焦点改变
+    ValueChanged<bool>? onFocusChange,
+
     /// 样式
     ButtonStyle? style,
 
@@ -37,15 +43,17 @@ class DSTouchable extends ButtonStyleButton {
     Clip clipBehavior = Clip.none,
     required Widget child,
   }) : super(
-    key: key,
-    onPressed: onPress,
-    onLongPress: onLongPress,
-    style: style,
-    focusNode: focusNode,
-    autofocus: autofocus,
-    clipBehavior: clipBehavior,
-    child: child,
-  );
+          key: key,
+          onPressed: onPress,
+          onLongPress: onLongPress,
+          onHover: onHover,
+          onFocusChange: onFocusChange,
+          style: style,
+          focusNode: focusNode,
+          autofocus: autofocus,
+          clipBehavior: clipBehavior,
+          child: child,
+        );
 
   /// 图标
   factory DSTouchable.icon({
@@ -132,18 +140,18 @@ class DSTouchable extends ButtonStyleButton {
     InteractiveInkFeatureFactory? splashFactory,
   }) {
     final MaterialStateProperty<Color?>? foregroundColor =
-    (disabledColor == null && primaryColor == null)
-        ? null
-        : _DSTouchableDefaultForeground(primaryColor, disabledColor);
+        (disabledColor == null && primaryColor == null)
+            ? null
+            : _DSTouchableDefaultForeground(primaryColor, disabledColor);
     final MaterialStateProperty<Color?>? overlayColor = (primaryColor == null)
         ? null
         : _DSTouchableDefaultOverlay(
-        primaryColor, hoverColor, focusColor, highlightColor);
+            primaryColor, hoverColor, focusColor, highlightColor);
     final MaterialStateProperty<MouseCursor>? mouseCursor =
-    (enabledMouseCursor == null && disabledMouseCursor == null)
-        ? null
-        : _DSTouchableDefaultMouseCursor(
-        enabledMouseCursor!, disabledMouseCursor!);
+        (enabledMouseCursor == null && disabledMouseCursor == null)
+            ? null
+            : _DSTouchableDefaultMouseCursor(
+                enabledMouseCursor!, disabledMouseCursor!);
     return ButtonStyle(
       textStyle: ButtonStyleButton.allOrNull<TextStyle>(textStyle),
       backgroundColor: ButtonStyleButton.allOrNull<Color>(backgroundColor),
@@ -176,9 +184,7 @@ class DSTouchable extends ButtonStyleButton {
       const EdgeInsets.all(0),
       const EdgeInsets.symmetric(),
       const EdgeInsets.symmetric(),
-      MediaQuery
-          .maybeOf(context)
-          ?.textScaleFactor ?? 1,
+      MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
     );
     return styleFrom(
       primaryColor: colorSchemeData.primary,
@@ -206,17 +212,17 @@ class DSTouchable extends ButtonStyleButton {
   /// 上下文样式
   @override
   ButtonStyle? themeStyleOf(BuildContext context) {
-    return DSTouchableTheme
-        .of(context)
-        .style;
+    return DSTouchableTheme.of(context).style;
   }
 }
 
 /// 默认前景色
 @immutable
 class _DSTouchableDefaultForeground extends MaterialStateProperty<Color?> {
-  _DSTouchableDefaultForeground(this.primaryColor,
-      this.disabledColor,);
+  _DSTouchableDefaultForeground(
+    this.primaryColor,
+    this.disabledColor,
+  );
 
   final Color? primaryColor;
   final Color? disabledColor;
@@ -237,10 +243,12 @@ class _DSTouchableDefaultForeground extends MaterialStateProperty<Color?> {
 
 @immutable
 class _DSTouchableDefaultOverlay extends MaterialStateProperty<Color?> {
-  _DSTouchableDefaultOverlay(this.primaryColor,
-      this.hoverColor,
-      this.focusColor,
-      this.highlightColor,);
+  _DSTouchableDefaultOverlay(
+    this.primaryColor,
+    this.hoverColor,
+    this.focusColor,
+    this.highlightColor,
+  );
 
   final Color? primaryColor;
   final Color? hoverColor;
@@ -294,15 +302,15 @@ class _DSTouchableWithIcon extends DSTouchable {
     required Widget icon,
     required Widget label,
   }) : super(
-    key: key,
-    onPress: onPress,
-    onLongPress: onLongPress,
-    style: style,
-    focusNode: focusNode,
-    autofocus: autofocus ?? false,
-    clipBehavior: clipBehavior ?? Clip.none,
-    child: _DSTouchableWithIconChild(icon: icon, label: label),
-  );
+          key: key,
+          onPress: onPress,
+          onLongPress: onLongPress,
+          style: style,
+          focusNode: focusNode,
+          autofocus: autofocus ?? false,
+          clipBehavior: clipBehavior ?? Clip.none,
+          child: _DSTouchableWithIconChild(icon: icon, label: label),
+        );
 
   @override
   ButtonStyle defaultStyleOf(BuildContext context) {
@@ -310,13 +318,11 @@ class _DSTouchableWithIcon extends DSTouchable {
       const EdgeInsets.all(8),
       const EdgeInsets.symmetric(horizontal: 4),
       const EdgeInsets.symmetric(horizontal: 4),
-      MediaQuery
-          .maybeOf(context)
-          ?.textScaleFactor ?? 1,
+      MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
     );
     return super.defaultStyleOf(context).copyWith(
-      padding: MaterialStateProperty.all<EdgeInsetsGeometry>(scaledPadding),
-    );
+          padding: MaterialStateProperty.all<EdgeInsetsGeometry>(scaledPadding),
+        );
   }
 }
 
@@ -332,9 +338,7 @@ class _DSTouchableWithIconChild extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double scale = MediaQuery
-        .maybeOf(context)
-        ?.textScaleFactor ?? 1;
+    final double scale = MediaQuery.maybeOf(context)?.textScaleFactor ?? 1;
     final double gap = scale <= 1 ? 8 : lerpDouble(8, 4, min(scale - 1, 1))!;
     return Row(
       mainAxisSize: MainAxisSize.min,

@@ -1,191 +1,148 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/commons/utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_list_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_list_cell.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/member_card_list_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
-///
+/// 会员卡列表
 @GetXRouteGetPage(
-    name: MemberCardManagerKeys.memberCardListManager,
-    binding: MemberCardListPageBinding)
-class MemberCardListPage extends GetView<MemberCardListController>
-    with WidgetsBindingObserver {
-  // const MemberCardListPage({Key? key}) : super(key: key);
-
-  /// 设置控制器
-  MemberCardListController get _memberCardListController => controller;
-
-  /// 用户详情
-  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
-
-  final searchStr = "".obs;
-
-  int pageIndex = 1;
-  int limit = 20;
+  name: MemberCardManagerKeys.memberCardListManager,
+  binding: MemberCardListPageBinding,
+)
+class MemberCardListPage extends GetView<MemberCardListController> {
+  /// 构造
+  const MemberCardListPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    getDataFromService();
-
-    ///键盘监听
-    WidgetsBinding.instance!.addObserver(this);
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
-      if (MediaQuery.of(context).viewInsets.bottom == 0) {
-        //关闭键盘
-        print("关闭键盘");
-        pageIndex = 1;
-        // if (this.searchStr.value.length > 0) {
-        getDataFromService();
-        // }
-      } else {
-        //显示键盘
-        print("显示键盘");
-      }
-    });
-    return GestureDetector(
-        onTap: () {
-          FocusManager.instance.primaryFocus!.unfocus();
-        },
-        // child: Container(
-        // decoration: BoxDecoration(
-        //   color: Colors.white,
-        //   image: DecorationImage(
-        //     alignment: Alignment.topCenter,
-        //     image: AssetImage('assets/images/bg.png'),
-        //     fit: BoxFit.fitWidth,
-        //   ),
-        // ),
-        child: Scaffold(
-          backgroundColor: Color(0xffF6F6F6),
-          appBar: AppBar(
-            leading: new IconButton(
-              icon: new Icon(
-                Icons.arrow_back_ios,
-                color: Color(0xff37424D),
-                size: 16.0,
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: context.color_bg,
+      appBar: DSNavBar(
+        titleText: '会员卡',
+        centerTitle: false,
+        actions: [
+          Container(
+            width: MediaQuery.of(context).size.width - 200,
+            height: 30,
+            margin: EdgeInsets.only(right: context.wbSize.s12),
+            alignment: Alignment.centerLeft,
+            child: TextField(
+              controller: controller.searchTextController,
+              style: context.t14,
+              maxLength: 20,
+              scrollPadding: EdgeInsets.zero,
+              textAlignVertical: TextAlignVertical.center,
+              textInputAction: TextInputAction.done,
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                hintText: '搜索公司名寻找会员卡',
+                enabledBorder: OutlineInputBorder(
+                  borderSide:
+                      BorderSide(color: context.color_grey4, width: 0.5),
+                  borderRadius: const BorderRadius.all(Radius.circular(15)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide:
+                      BorderSide(color: context.color_grey4, width: 0.5),
+                  borderRadius: const BorderRadius.all(Radius.circular(15)),
+                ),
               ),
-              onPressed: () => {Navigator.of(context).pop('刷新')},
+              buildCounter: (
+                BuildContext context, {
+                required int currentLength,
+                required int? maxLength,
+                required bool isFocused,
+              }) =>
+                  null,
+              onSubmitted: controller.search,
             ),
-            elevation: 0,
-            backgroundColor: Colors.white,
-            centerTitle: false,
-            title: const Text(
-              "会员卡",
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.black,
-              ),
-            ),
-            actions: [
-              Container(
-                width: MediaQuery.of(context).size.width - 150,
-                height: 30,
-                color: Colors.white,
-                alignment: Alignment.center,
-                padding: EdgeInsets.only(right: 12),
-                child: Container(
-                    color: Colors.white,
-                    width: MediaQuery.of(context).size.width - 150,
-                    height: 30,
-                    // alignment: Alignment.center,
-                    child: Container(
-                      width: MediaQuery.of(context).size.width - 150,
-                      height: 30,
-                      padding: EdgeInsets.only(left: 10, top: 12),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white, // 底色
-                        border: Border.all(
-                          color: const Color(0xfff0f0f0), //边框颜色
-                          width: 1, //边框宽度
-                        ), // 边色与边宽度
-                        borderRadius: BorderRadius.circular(30), // 圆角也可控件一边圆角大小
-                      ),
-                      child: TextField(
-                        onChanged: (String text) => {
-                          this.searchStr(text),
-                          print(text),
-                        },
-                        // key: tfKey ,
-                        style: TextStyle(fontSize: 14),
-                        maxLength: 20,
-                        textAlignVertical: TextAlignVertical.center,
-                        decoration: const InputDecoration(
-                            border: InputBorder.none,
-                            hintText: "搜索公司名寻找会员卡",
-                            counterText: "",
-                            enabledBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(color: Colors.transparent),
-                            ),
-                            focusedBorder: UnderlineInputBorder(
-                              borderSide: BorderSide(color: Colors.transparent),
-                            )),
-                      ),
-                    )),
-              ),
-            ],
-          ),
-          body: Obx(() {
-            return EasyRefresh(
-              onRefresh: () async {
-                pageIndex = 1;
-                getDataFromService();
-              },
-              onLoad: () async {
-                pageIndex = pageIndex + 1;
-                getDataFromService();
-              },
-              child: ListView.separated(
-                  padding: const EdgeInsets.only(left: 12, right: 12, top: 10),
-                  itemCount: _memberCardListController.memberCardList.length,
-                  separatorBuilder: (context, index) {
-                    return Container(
-                      // color: const Color(0xfff5f5f5),
-                      height: 10,
-                    );
-                  },
-                  itemBuilder: (context, index) {
-                    // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                    // if (index == list.length - 1 && list.length < 100) {
-                    //   _getMoreData(index);
-                    // }
-
-                    return GestureDetector(
-                      onTap: () {
-//                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
-                        Get.toNamed<dynamic>(
-                            MemberCardManagerKeys.memberCardDetailsManager,
-                            arguments: _memberCardListController
-                                .memberCardList[index]);
-                      },
-                      child: MemberCardListCell(
-                        index: index,
-                        model: _memberCardListController.memberCardList[index],
-                      ),
-                    ); //layoutCell(context,index);
-                  }),
-            );
-          }),
-        )
-        // ),
-        );
-
-    // );
+          )
+        ],
+      ),
+      body: DSList<MemberCardListItem>.list(
+        listController: controller.listController,
+        requestNetworkData: controller.getMemberCardList,
+        itemBuilder: _itemBuilder,
+      ),
+    );
   }
 
-  void getDataFromService() {
-    _memberCardListController.getMemberCardListAction(
-        userCode: userInfo.code.toString(),
-        index: pageIndex,
-        limit: 20,
-        filter: this.searchStr.value);
+  Widget _itemBuilder(MemberCardListItem? item, int index) {
+    if (item == null) {
+      return const SizedBox.shrink();
+    }
+    return Builder(
+      builder: (BuildContext context) {
+        final _textColor = getTextColorByRemarks(context, item.remarks);
+        return GestureDetector(
+          onTap: () {
+            Get.toNamed<void>(
+              MemberCardManagerKeys.memberCardDetailsManager,
+              arguments: item,
+            );
+          },
+          child: Container(
+            height: 88,
+            margin: EdgeInsets.only(
+              top: context.wbSize.s12,
+              left: context.wbSize.s12,
+              right: context.wbSize.s12,
+            ),
+            decoration: BoxDecoration(
+              color: context.color_white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Stack(
+              alignment: Alignment.centerLeft,
+              children: [
+                if (item.mainImg != null && item.mainImg!.isNotEmpty)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: DSImage.network(
+                      item.mainImg!,
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    SizedBox(width: context.wbSize.s12),
+                    if (item.headImg != null && item.headImg!.isNotEmpty)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: DSImage.network(
+                          item.headImg!,
+                          width: 48,
+                          height: 48,
+                        ),
+                      ),
+                    SizedBox(width: context.wbSize.s10),
+                    Expanded(
+                      child: DSText(
+                        data: item.name,
+                        style: context.t14.copyWith(color: _textColor),
+                      ),
+                    ),
+                    SizedBox(width: context.wbSize.s12),
+                  ],
+                )
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

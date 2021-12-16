@@ -22,10 +22,13 @@ export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 // ignore: must_be_immutable
 class GoodsPlayTypeSelect extends GetView<dynamic> {
   ///
-  final _goodsManageTypeSelectController = Get.put(GoodsManageTypeSelectController());
+  final _goodsManageTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前标题的名称
   late String _currentTitle;
+
+  ///
+  GoodsPlayTypeSelect({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +94,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           overlayColor: MaterialStateProperty.all(DSColors.black26),
         ),
         onPress: () {
-          _goodsManageTypeSelectController.navRoutes(type);
+          _goodsManageTypeSelectController.eventTypeSelectNavRoutes(type);
         },
         child: Container(
           width: double.infinity,
@@ -182,7 +185,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           overlayColor: MaterialStateProperty.all(DSColors.black26),
         ),
         onPress: () {
-          _goodsManageTypeSelectController.navRoutes(type);
+          _goodsManageTypeSelectController.eventTypeSelectNavRoutes(type);
         },
         child: Container(
           padding: const EdgeInsets.all(16),

@@ -1,10 +1,7 @@
 import 'dart:collection';
 
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/api_constants.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/constants/dict_data.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/city_classification_response_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/repositories/address_repository.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
 import 'package:lpinyin/lpinyin.dart';
 
@@ -91,6 +88,7 @@ mixin CityChooseService {
     final _result = await HttpControl().get<List<ProvinceClassifyData>>(
       AddressApi.getCityChildrenClassification,
       data: params,
+      loading: false,
     );
 
     if (_result != null) {

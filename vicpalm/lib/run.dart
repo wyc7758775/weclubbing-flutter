@@ -1,4 +1,5 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:aliyun_push/aliyun_push.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/pages/app.dart';
 import 'package:flutter/foundation.dart';
@@ -20,18 +21,29 @@ Future<void> run() async {
     DeviceOrientation.portraitUp,
   ]);
 
+  // 初始化阿里云消息推送
   try {
-    AliyunOssClient().enableLog();
-    AliyunOssClient().init(
-      const AliyunOssInitRequest(
-        serverUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
-        endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
-      ),
+    if (!kReleaseMode) {
+      await AliyunPushClient().enableLog(true);
+    }
+    AliyunPushClient().register(
+      appKey: AppConfig.aliyunPushKey,
+      appSecret: AppConfig.aliyunPushSecret,
     );
-    // AliyunController().init(
-    //   serviceUrl: 'https://test.vicpalm.com/weclubbing/remote/oss/sts/url',
-    //   endpoint: 'https://oss-cn-shenzhen.aliyuncs.com',
-    // );
+  } catch (error, stackTrace) {
+    Logger().debug(
+      'init aliyun push',
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+
+  // 初始化阿里云oss
+  try {
+    if (!kReleaseMode) {
+      AliyunOssClient().enableLog();
+    }
+    AliyunOssClient().init(AppConfig.aliyunOssInitRequest);
   } catch (error, stackTrace) {
     Logger().debug(
       'init aliyun oss',
@@ -67,7 +79,7 @@ Future<void> run() async {
     );
   }
 
-// 运行APP
+  // 运行APP
   runApp();
 }
 

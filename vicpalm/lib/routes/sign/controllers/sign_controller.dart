@@ -1,3 +1,4 @@
+import 'package:aliyun_push/aliyun_push.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
@@ -349,6 +350,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
 
   /// 登录成功调用，用于清理临时数据
   Future<void> _signInSuccessCallback() async {
+    AliyunPushClient().bindAccount(userId!);
     _wechatOpenId = '';
     _wechatUnionId = '';
     _isCheckAgreement(false);
@@ -364,6 +366,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
 
   /// 退出登录调用，用于清理临时数据
   Future<void> _signOutCallback() async {
+    AliyunPushClient().unbindAccount();
     // 退出im
     Get.find<IMController>().signOutEaseMod();
     // 清除用户数据

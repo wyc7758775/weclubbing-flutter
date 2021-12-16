@@ -209,6 +209,10 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_chat_send_red_env
 import 'package:com_weclubbing_vicpalm/generated/json/live_chat_send_red_envelope_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_detail_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_draft_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_get_short_video_draft_info_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_get_short_video_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_account_manage_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/live_push_account_manage_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
@@ -1225,6 +1229,18 @@ class JsonConvert<T> {
         return liveDetailEntityFromJson(data as LiveDetailEntity, json) as T;
       case LiveDetailList:
         return liveDetailListFromJson(data as LiveDetailList, json) as T;
+      case LiveGetShortVideoDraftInfoEntity:
+        return liveGetShortVideoDraftInfoEntityFromJson(
+            data as LiveGetShortVideoDraftInfoEntity, json) as T;
+      case LiveGetShortVideoListEntity:
+        return liveGetShortVideoListEntityFromJson(
+            data as LiveGetShortVideoListEntity, json) as T;
+      case LiveGetShortVideoListItem:
+        return liveGetShortVideoListItemFromJson(
+            data as LiveGetShortVideoListItem, json) as T;
+      case LiveGetShortVideoListItemOrderEvent:
+        return liveGetShortVideoListItemOrderEventFromJson(
+            data as LiveGetShortVideoListItemOrderEvent, json) as T;
       case LivePushAccountManageEntity:
         return livePushAccountManageEntityFromJson(
             data as LivePushAccountManageEntity, json) as T;
@@ -1305,8 +1321,8 @@ class JsonConvert<T> {
       case MemberCardListEntity:
         return memberCardListEntityFromJson(data as MemberCardListEntity, json)
             as T;
-      case MemberCardListList:
-        return memberCardListListFromJson(data as MemberCardListList, json)
+      case MemberCardListItem:
+        return memberCardListItemFromJson(data as MemberCardListItem, json)
             as T;
       case RechargeCpoponListEntity:
         return rechargeCpoponListEntityFromJson(
@@ -3104,6 +3120,18 @@ class JsonConvert<T> {
         return liveDetailEntityToJson(data as LiveDetailEntity);
       case LiveDetailList:
         return liveDetailListToJson(data as LiveDetailList);
+      case LiveGetShortVideoDraftInfoEntity:
+        return liveGetShortVideoDraftInfoEntityToJson(
+            data as LiveGetShortVideoDraftInfoEntity);
+      case LiveGetShortVideoListEntity:
+        return liveGetShortVideoListEntityToJson(
+            data as LiveGetShortVideoListEntity);
+      case LiveGetShortVideoListItem:
+        return liveGetShortVideoListItemToJson(
+            data as LiveGetShortVideoListItem);
+      case LiveGetShortVideoListItemOrderEvent:
+        return liveGetShortVideoListItemOrderEventToJson(
+            data as LiveGetShortVideoListItemOrderEvent);
       case LivePushAccountManageEntity:
         return livePushAccountManageEntityToJson(
             data as LivePushAccountManageEntity);
@@ -3172,8 +3200,8 @@ class JsonConvert<T> {
             data as MemberCardDetailsNextVipLevelInfo);
       case MemberCardListEntity:
         return memberCardListEntityToJson(data as MemberCardListEntity);
-      case MemberCardListList:
-        return memberCardListListToJson(data as MemberCardListList);
+      case MemberCardListItem:
+        return memberCardListItemToJson(data as MemberCardListItem);
       case RechargeCpoponListEntity:
         return rechargeCpoponListEntityToJson(data as RechargeCpoponListEntity);
       case RecordListEntity:
@@ -4966,6 +4994,18 @@ class JsonConvert<T> {
     if (type == (LiveDetailList).toString()) {
       return LiveDetailList().fromJson(json);
     }
+    if (type == (LiveGetShortVideoDraftInfoEntity).toString()) {
+      return LiveGetShortVideoDraftInfoEntity().fromJson(json);
+    }
+    if (type == (LiveGetShortVideoListEntity).toString()) {
+      return LiveGetShortVideoListEntity().fromJson(json);
+    }
+    if (type == (LiveGetShortVideoListItem).toString()) {
+      return LiveGetShortVideoListItem().fromJson(json);
+    }
+    if (type == (LiveGetShortVideoListItemOrderEvent).toString()) {
+      return LiveGetShortVideoListItemOrderEvent().fromJson(json);
+    }
     if (type == (LivePushAccountManageEntity).toString()) {
       return LivePushAccountManageEntity().fromJson(json);
     }
@@ -5050,8 +5090,8 @@ class JsonConvert<T> {
     if (type == (MemberCardListEntity).toString()) {
       return MemberCardListEntity().fromJson(json);
     }
-    if (type == (MemberCardListList).toString()) {
-      return MemberCardListList().fromJson(json);
+    if (type == (MemberCardListItem).toString()) {
+      return MemberCardListItem().fromJson(json);
     }
     if (type == (RechargeCpoponListEntity).toString()) {
       return RechargeCpoponListEntity().fromJson(json);
@@ -7751,6 +7791,30 @@ class JsonConvert<T> {
           .map<LiveDetailList>((e) => LiveDetailList().fromJson(e))
           .toList() as M;
     }
+    if (<LiveGetShortVideoDraftInfoEntity>[] is M) {
+      return data
+          .map<LiveGetShortVideoDraftInfoEntity>(
+              (e) => LiveGetShortVideoDraftInfoEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LiveGetShortVideoListEntity>[] is M) {
+      return data
+          .map<LiveGetShortVideoListEntity>(
+              (e) => LiveGetShortVideoListEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<LiveGetShortVideoListItem>[] is M) {
+      return data
+          .map<LiveGetShortVideoListItem>(
+              (e) => LiveGetShortVideoListItem().fromJson(e))
+          .toList() as M;
+    }
+    if (<LiveGetShortVideoListItemOrderEvent>[] is M) {
+      return data
+          .map<LiveGetShortVideoListItemOrderEvent>(
+              (e) => LiveGetShortVideoListItemOrderEvent().fromJson(e))
+          .toList() as M;
+    }
     if (<LivePushAccountManageEntity>[] is M) {
       return data
           .map<LivePushAccountManageEntity>(
@@ -7908,9 +7972,9 @@ class JsonConvert<T> {
           .map<MemberCardListEntity>((e) => MemberCardListEntity().fromJson(e))
           .toList() as M;
     }
-    if (<MemberCardListList>[] is M) {
+    if (<MemberCardListItem>[] is M) {
       return data
-          .map<MemberCardListList>((e) => MemberCardListList().fromJson(e))
+          .map<MemberCardListItem>((e) => MemberCardListItem().fromJson(e))
           .toList() as M;
     }
     if (<RechargeCpoponListEntity>[] is M) {

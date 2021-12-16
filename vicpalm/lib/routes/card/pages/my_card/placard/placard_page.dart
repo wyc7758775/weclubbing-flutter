@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -33,6 +34,9 @@ class PlacardPage extends StatefulWidget {
   /// item 数据项
   final CardInfoResponseData? item;
 
+  /// 显示模块
+  final CardIconShow? show;
+
   /// 编辑回调
   final Function? editCallBack;
 
@@ -54,6 +58,7 @@ class PlacardPage extends StatefulWidget {
   /// 构造函数
   const PlacardPage({
     this.item,
+    this.show,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
@@ -197,39 +202,54 @@ class _PlacardPageState extends State<PlacardPage> {
     );
   }
 
-  /// 处理icon点击事件
-  void handleIconTap({int? index}) {
-    if (index == 0) {
-      handleEditOrDelete();
-    } else if (index == 1) {
-      CustomizePopUpsPage.popUps(builder: shareCardView);
-    } else if (index == 2) {
-      if (widget.callUpCallBack != null) {
-        widget.callUpCallBack!();
-      }
-    } else if (index == 3) {
-      if (widget.shareCallBack != null) {
-        widget.shareCallBack!();
-      }
-    }
-  }
-
   /// icon列表
   Widget handleIconList() {
-    final List<IconData> iconList = [
-      Icons.more_horiz,
-      Icons.contact_phone_sharp,
-      Icons.smartphone_sharp,
-      Icons.screen_share_rounded,
-    ];
+    final iconList = <Map<String, Object>>[];
+
+    if (widget.show != null) {
+      if (widget.show!.isEditBtn) {
+        iconList.add(<String, Object>{
+          "icon": Icons.more_horiz,
+          "onTap": () {
+            handleEditOrDelete();
+          },
+        });
+      }
+      if (widget.show!.isShare) {
+        iconList.add(<String, Object>{
+          "icon": Icons.contact_phone_sharp,
+          "onTap": () {
+            CustomizePopUpsPage.popUps(builder: shareCardView);
+          },
+        });
+      }
+      if (widget.show!.isPhone) {
+        iconList.add(<String, Object>{
+          "icon": Icons.smartphone_sharp,
+          "onTap": () {
+            if (widget.callUpCallBack != null) {
+              widget.callUpCallBack!();
+            }
+          },
+        });
+      }
+      if (widget.show!.isShare) {
+        iconList.add(<String, Object>{
+          "icon": Icons.screen_share_rounded,
+          "onTap": () {
+            if (widget.shareCallBack != null) {
+              widget.shareCallBack!();
+            }
+          },
+        });
+      }
+    }
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: iconList.asMap().keys.map((index) {
         return DSTouchable(
-          onPress: () {
-            handleIconTap(index: index);
-          },
+          onPress: iconList[index]['onTap'] as Function(),
           child: Container(
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
@@ -237,7 +257,7 @@ class _PlacardPageState extends State<PlacardPage> {
               borderRadius: BorderRadius.circular(100),
             ),
             child: Icon(
-              iconList[index],
+              iconList[index]["icon"] as IconData,
               size: 22,
               color: DSColors.white,
             ),
@@ -474,7 +494,8 @@ class _PlacardPageState extends State<PlacardPage> {
               ),
               Obx(() {
                 return _placardController.isShowMerchandiseItem &&
-                        _shoppingPanelController.cardMallGoodsList.isNotEmpty
+                        _shoppingPanelController.cardMallGoodsList.isNotEmpty &&
+                        (widget.show?.isMall ?? false)
                     ? DSTouchable(
                         onPress: () {
                           // handleMallGoods();
@@ -506,22 +527,24 @@ class _PlacardPageState extends State<PlacardPage> {
                 children: [
                   Flexible(
                     flex: 3,
-                    child: DSTouchable(
-                      onPress: () {
-                        if (_shoppingPanelController
-                            .cardMallGoodsList.isEmpty) {
-                          DSToast.show(text: "该商家没有发布商品!");
-                          return;
-                        }
-                        _placardController.isShowMerchandiseItem =
-                            !_placardController.isShowMerchandiseItem;
-                      },
-                      child: Icon(
-                        Icons.shopping_bag_outlined,
-                        size: 50,
-                        color: DSColors.white,
-                      ),
-                    ),
+                    child: widget.show?.isMall ?? false
+                        ? DSTouchable(
+                            onPress: () {
+                              if (_shoppingPanelController
+                                  .cardMallGoodsList.isEmpty) {
+                                DSToast.show(text: "该商家没有发布商品!");
+                                return;
+                              }
+                              _placardController.isShowMerchandiseItem =
+                                  !_placardController.isShowMerchandiseItem;
+                            },
+                            child: Icon(
+                              Icons.shopping_bag_outlined,
+                              size: 50,
+                              color: DSColors.white,
+                            ),
+                          )
+                        : Container(),
                   ),
                   Flexible(
                     flex: 3,

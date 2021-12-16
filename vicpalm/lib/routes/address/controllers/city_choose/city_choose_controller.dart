@@ -85,6 +85,18 @@ class CityChooseController extends GetxController with CityChooseService {
     _tabIndex(value);
   }
 
+  ///  用户选中的城市
+  final _selectCity = CityClassifyData().obs;
+
+  ///  用户选中的城市
+  CityClassifyData get selectCity => _selectCity.value;
+
+  ///  用户选中的城市
+  set selectCity(CityClassifyData value) {
+    _selectCity(value);
+    _selectCity.refresh();
+  }
+
   /// 赋值数据
   Future<void> getCountyOrAreaMap() async {
     _countyOrAreaMapData(countyOrAreaMap);

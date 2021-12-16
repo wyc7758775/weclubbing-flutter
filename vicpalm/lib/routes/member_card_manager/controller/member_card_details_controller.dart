@@ -1,73 +1,68 @@
-
 import 'dart:async';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/models/agent_details_data_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/models/goods_analysis_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/agent_details/services/agent_details_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_details_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/member_card_details_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/member_card_list_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_merchant_list_model_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_manager/services/customer_merchant_list_model_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/models/subbranch_list_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/subbranch/services/subbranch_service.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:flutter/foundation.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+
 /// 控制器
-class MemberCardDetailsController extends GetxController with MemberCardDetailsService  {
-
-
-  final memberCardDetailsEntity = MemberCardDetailsEntity().obs;
-
-
-
+class MemberCardDetailsController extends GetxController
+    with MemberCardDetailsService {
   /// 构造
   MemberCardDetailsController();
 
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
+  /// 详情
+  MemberCardDetailsEntity get memberCardDetails => _memberCardDetails.value;
+  final _memberCardDetails = MemberCardDetailsEntity().obs;
 
-  /// 获取商家客户列表
-  Future<ApiClientResult<MemberCardDetailsEntity>> getMemberCardDetailsAction(
-      {
-        String userCode="",
-        String vipStoreCode="",
-      }) async {
-    final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
-    Timer(Duration(seconds: 2), ()  {
-      print("2秒后执行");
-      _toastCancel();
-    });
-    try {
-
-      final result = await getMemberCardListService(userCode: userCode,vipStoreCode:vipStoreCode);
-      _toastCancel();
-      print("会员卡详情"+result.toJson().toString());
-      ApiClientResult<MemberCardDetailsEntity> model = result;
-      final MemberCardDetailsEntity entity = model.data!;
-      this.memberCardDetailsEntity(entity);
-      // if (entity.xList!.length > 0){
-      //   memberCardList.addAll(entity.xList!);
-      //   print("clerkList"+memberCardList.toString());
-      // }
-
-      return result;
-    } catch (error, stackTrace) {
-      _toastCancel();
-      Logger().debug(
-        '会员卡详情',
-        error: error,
-        stackTrace: stackTrace,
+  @override
+  void onInit() {
+    super.onInit();
+    if (Get.arguments != null && Get.arguments is MemberCardListItem) {
+      _memberCardDetails(
+        MemberCardDetailsEntity()
+            .fromJson((Get.arguments as MemberCardListItem).toJson()),
       );
     }
-
-    return ApiClientResult<MemberCardDetailsEntity>();
   }
 
+  /// 获取会员卡详情
+  Future<DSLoaderEvent> getMemberCardDetails({
+    bool forceRefresh = false,
+  }) async {
+    final _userCode = _userController.userInfo.code;
+    if (_userCode == null || _userCode.isEmpty) {
+      return const DSLoaderEvent.error(message: '无权限访问');
+    }
+    final _vipStoreCode = memberCardDetails.vipStoreCode;
+    if (_vipStoreCode == null || _vipStoreCode.isEmpty) {
+      return const DSLoaderEvent.error(message: '会员卡不存在');
+    }
 
+    final _result = await getMemberCardDetailsService(
+      userCode: _userCode,
+      vipStoreCode: _vipStoreCode,
+      forceRefresh: forceRefresh,
+    );
+
+    if (_result == null || !_result.isDataValid) {
+      return DSLoaderEvent.error(message: _result?.message ?? '获取会员卡失败');
+    }
+
+    _memberCardDetails(_result.data);
+
+    return const DSLoaderEvent.done();
+  }
+
+  /// 刷新会员卡详情
+  Future<void> refreshMemberCardDetails({
+    bool forceRefresh = false,
+  }) {
+    return getMemberCardDetails(forceRefresh: forceRefresh);
+  }
 }
-

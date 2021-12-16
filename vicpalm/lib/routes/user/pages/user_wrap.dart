@@ -553,7 +553,7 @@ class _UserWrapState extends State<UserWrap> {
           margin: EdgeInsets.only(top: context.wbSize.s12),
           child: DSTouchable(
             onPress: () {
-              Get.toNamed<dynamic>(UserPageKeys.promoter);
+              Get.toNamed<dynamic>(UserPageKeys.applyPromote);
             },
             child: DSImage.asset(
               'assets/images/becomepromoter.png',

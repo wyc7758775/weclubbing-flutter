@@ -2,6 +2,13 @@
 /// 说明: 我的推广接口
 class PromoteApi {
   /// ----------
+  /// 成为推广人
+  /// ----------
+
+  /// 成为推广人
+  static String createPromoterApi = "/remote/biz/promoter/relation/user";
+
+  /// ----------
   /// 收益提现
   /// ----------
 

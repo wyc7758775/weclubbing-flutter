@@ -5,8 +5,8 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_control
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_video_list_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_list_controller.dart';
 
 /// C端直播用户端播放页面绑定类
 class LivePlayBinding implements Bindings {
@@ -34,9 +34,10 @@ class LiveStartBinding implements Bindings {
   @override
   void dependencies() {
     Get.lazyPut<LiveStartController>(() => LiveStartController());
-    Get.lazyPut<LiveStartVideoListController>(
-        () => LiveStartVideoListController());
-    Get.lazyPut<LiveStartVideoController>(() => LiveStartVideoController());
+    Get.lazyPut<LiveStartShortVideoListController>(
+        () => LiveStartShortVideoListController());
+    Get.lazyPut<LiveStartShortVideoController>(
+        () => LiveStartShortVideoController());
     Get.lazyPut<LiveStartPushController>(() => LiveStartPushController());
   }
 }

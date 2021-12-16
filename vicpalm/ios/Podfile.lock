@@ -14,38 +14,51 @@ PODS:
   - AFNetworking/Serialization (4.0.1)
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
+  - AlicloudPush (1.9.9.6):
+    - AlicloudSender
+    - AlicloudUT
+    - AlicloudUtils
+  - AlicloudSender (1.0.0.3):
+    - AlicloudUTDID
+    - EMASRest
+  - AlicloudUT (5.2.0.16):
+    - AlicloudUTDID
+  - AlicloudUTDID (1.5.0.94)
+  - AlicloudUtils (1.3.9):
+    - AlicloudUTDID
   - AliPlayerSDK_iOS (5.4.0):
     - AliPlayerSDK_iOS/AliPlayerSDK (= 5.4.0)
   - AliPlayerSDK_iOS/AliPlayerSDK (5.4.0)
   - aliyun_oss (0.0.1):
     - AliyunOSSiOS
     - Flutter
-  - AliyunOSSiOS (2.10.10)
-  - AMap3DMap (8.0.1):
-    - AMapFoundation (~> 1.6.8)
+  - aliyun_push (0.0.1):
+    - AlicloudPush (~> 1.9.9)
+    - Flutter
+  - AliyunOSSiOS (2.10.11)
+  - AMap3DMap (8.1.0):
+    - AMapFoundation (~> 1.6.9)
   - amap_flutter_location (0.0.1):
-    - AMapLocation (~> 2.6.7)
+    - AMapLocation
     - Flutter
   - amap_flutter_map (0.0.1):
     - AMap3DMap
     - Flutter
-  - AMapFoundation (1.6.8)
-  - AMapLocation (2.6.9):
-    - AMapFoundation (~> 1.6.8)
-  - AMapSearch (7.9.0):
-    - AMapFoundation (~> 1.6.6)
+  - AMapFoundation (1.6.9)
+  - AMapLocation (2.8.0):
+    - AMapFoundation (~> 1.6.9)
+  - AMapSearch (8.1.0):
+    - AMapFoundation (~> 1.6.9)
   - back_to_desktop (0.0.1):
     - Flutter
   - camera (0.0.1):
     - Flutter
-  - connectivity (0.0.1):
-    - Flutter
-    - Reachability
   - connectivity_plus (0.0.1):
     - Flutter
-    - Reachability
-  - device_info (0.0.1):
+    - ReachabilitySwift
+  - device_info_plus (0.0.1):
     - Flutter
+  - EMASRest (11.1.1.2)
   - Flutter (1.0.0)
   - flutter_aliplayer (0.0.1):
     - AliPlayerSDK_iOS (= 5.4.0)
@@ -94,7 +107,7 @@ PODS:
   - libwebp/webp (1.2.1)
   - Masonry (1.1.0)
   - MBProgressHUD (1.1.0)
-  - MJExtension (3.3.0)
+  - MJExtension (3.4.1)
   - MMKV (1.2.11):
     - MMKVCore (~> 1.2.11)
   - mmkv_plugin (1.2.12):
@@ -102,8 +115,6 @@ PODS:
     - MMKV (>= 1.2.10)
   - MMKVCore (1.2.11)
   - MTBBarcodeScanner (5.0.11)
-  - package_info (0.0.1):
-    - Flutter
   - package_info_plus (0.4.5):
     - Flutter
   - path_provider_ios (0.0.1):
@@ -116,19 +127,19 @@ PODS:
   - qr_code_scanner (0.2.0):
     - Flutter
     - MTBBarcodeScanner
-  - Reachability (3.2)
+  - ReachabilitySwift (5.0.0)
   - SDWebImage (5.0.6):
     - SDWebImage/Core (= 5.0.6)
   - SDWebImage/Core (5.0.6)
   - sensors_plus (0.0.1):
     - Flutter
-  - Sentry (7.1.4):
-    - Sentry/Core (= 7.1.4)
-  - Sentry/Core (7.1.4)
+  - Sentry (7.5.4):
+    - Sentry/Core (= 7.5.4)
+  - Sentry/Core (7.5.4)
   - sentry_flutter (0.0.1):
     - Flutter
     - FlutterMacOS
-    - Sentry (~> 7.1.3)
+    - Sentry (~> 7.5.1)
   - shared_preferences_ios (0.0.1):
     - Flutter
   - sqflite (0.0.2):
@@ -137,7 +148,7 @@ PODS:
   - tx_lite_av_sdk (0.0.1):
     - Flutter
     - TXLiteAVSDK_Professional
-  - TXLiteAVSDK_Professional (9.3.10763)
+  - TXLiteAVSDK_Professional (9.4.10918)
   - url_launcher_ios (0.0.1):
     - Flutter
   - video_compress (0.3.0):
@@ -157,6 +168,7 @@ PODS:
 
 DEPENDENCIES:
   - aliyun_oss (from `.symlinks/plugins/aliyun_oss/ios`)
+  - aliyun_push (from `.symlinks/plugins/aliyun_push/ios`)
   - AMap3DMap
   - amap_flutter_location (from `.symlinks/plugins/amap_flutter_location/ios`)
   - amap_flutter_map (from `.symlinks/plugins/amap_flutter_map/ios`)
@@ -164,9 +176,8 @@ DEPENDENCIES:
   - AMapSearch
   - back_to_desktop (from `.symlinks/plugins/back_to_desktop/ios`)
   - camera (from `.symlinks/plugins/camera/ios`)
-  - connectivity (from `.symlinks/plugins/connectivity/ios`)
   - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
-  - device_info (from `.symlinks/plugins/device_info/ios`)
+  - device_info_plus (from `.symlinks/plugins/device_info_plus/ios`)
   - Flutter (from `Flutter`)
   - flutter_aliplayer (from `.symlinks/plugins/flutter_aliplayer/ios`)
   - flutter_esign (from `.symlinks/plugins/flutter_esign/ios`)
@@ -179,7 +190,6 @@ DEPENDENCIES:
   - image_picker (from `.symlinks/plugins/image_picker/ios`)
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
   - mmkv_plugin (from `.symlinks/plugins/mmkv_plugin/ios`)
-  - package_info (from `.symlinks/plugins/package_info/ios`)
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider_ios (from `.symlinks/plugins/path_provider_ios/ios`)
   - permission_handler (from `.symlinks/plugins/permission_handler/ios`)
@@ -198,7 +208,14 @@ DEPENDENCIES:
   - webview_flutter_wkwebview (from `.symlinks/plugins/webview_flutter_wkwebview/ios`)
 
 SPEC REPOS:
-  trunk:
+  https://github.com/aliyun/aliyun-specs.git:
+    - AlicloudPush
+    - AlicloudSender
+    - AlicloudUT
+    - AlicloudUTDID
+    - AlicloudUtils
+    - EMASRest
+  https://github.com/CocoaPods/Specs.git:
     - AFNetworking
     - AliPlayerSDK_iOS
     - AliyunOSSiOS
@@ -216,7 +233,7 @@ SPEC REPOS:
     - MMKV
     - MMKVCore
     - MTBBarcodeScanner
-    - Reachability
+    - ReachabilitySwift
     - SDWebImage
     - Sentry
     - TXLiteAVSDK_Professional
@@ -227,6 +244,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   aliyun_oss:
     :path: ".symlinks/plugins/aliyun_oss/ios"
+  aliyun_push:
+    :path: ".symlinks/plugins/aliyun_push/ios"
   amap_flutter_location:
     :path: ".symlinks/plugins/amap_flutter_location/ios"
   amap_flutter_map:
@@ -235,12 +254,10 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/back_to_desktop/ios"
   camera:
     :path: ".symlinks/plugins/camera/ios"
-  connectivity:
-    :path: ".symlinks/plugins/connectivity/ios"
   connectivity_plus:
     :path: ".symlinks/plugins/connectivity_plus/ios"
-  device_info:
-    :path: ".symlinks/plugins/device_info/ios"
+  device_info_plus:
+    :path: ".symlinks/plugins/device_info_plus/ios"
   Flutter:
     :path: Flutter
   flutter_aliplayer:
@@ -265,8 +282,6 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
   mmkv_plugin:
     :path: ".symlinks/plugins/mmkv_plugin/ios"
-  package_info:
-    :path: ".symlinks/plugins/package_info/ios"
   package_info_plus:
     :path: ".symlinks/plugins/package_info_plus/ios"
   path_provider_ios:
@@ -302,20 +317,26 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AFNetworking: 7864c38297c79aaca1500c33288e429c3451fdce
+  AlicloudPush: ab6e76dd02cec791bb9ab789a58ab855b4f33243
+  AlicloudSender: 1f468b6bd962a099ffc19d45e3608b0fe98f259d
+  AlicloudUT: 6d1cf30d57d096b7e9bb4b069dd0ba6ad59a3338
+  AlicloudUTDID: 7323c443dcdf9a73e2224dc6ce51703671d7a765
+  AlicloudUtils: 66e0ba6ece62d7dd05e9dd95674b2c7811624c2f
   AliPlayerSDK_iOS: adb99e9427d1ee5357053fe49b9c1dfe25af1ef8
   aliyun_oss: 9e0be307eea3f762b3261d7eeb6d73c01906201f
-  AliyunOSSiOS: b8f1dfc229cd9abf68c8ee0cb245c2d66e00dd96
-  AMap3DMap: d903e03e7bf1c51bb6448b66cdebb4a18608a29f
-  amap_flutter_location: 3e33b57f1aad80b0dfb4b399de857a1a9f071e62
+  aliyun_push: 0efc6a08708d4d9b64e3a3ce67132d44c61dbb32
+  AliyunOSSiOS: 7bc7ca588207ce536c1dffe732c3d4fe342e23cf
+  AMap3DMap: 135eaaf64a29aeb2f0bca07670db26fbf3271245
+  amap_flutter_location: 44ff5beb64f42e0bf5feb402fe299dac0013af6f
   amap_flutter_map: 979e54d227cedac6c7504a2151bfbf3bcf96760a
-  AMapFoundation: 32e9a0264ee62f5aa2aaf82bdafdda7985ce09c7
-  AMapLocation: 3ec0e9bf53800b40cceb313cbd047743f75e2483
-  AMapSearch: 94cff5f6ab7233c1639111e486861ac2acea6d4b
+  AMapFoundation: 8d8ecbb0b2e9ce5487995360d26c885d94642bfd
+  AMapLocation: 5ef44a1117be7dc541cb7a7d43d03c5ee91e4387
+  AMapSearch: 5c1cc07429f04b9cc76438fcb2411c66fdbbb178
   back_to_desktop: 2408d7568af37c6635d49c2d278bde4bebe5bcd5
-  camera: 3164201dc344383e62282964016528c4f5a9ad50
-  connectivity: c4130b2985d4ef6fd26f9702e886bd5260681467
-  connectivity_plus: 5f0eb61093bec56935f21a1699dd2758bc895587
-  device_info: d7d233b645a32c40dfdc212de5cf646ca482f175
+  camera: fe33292aff715a981eb34d7ce7b35b54337ff34c
+  connectivity_plus: 413a8857dd5d9f1c399a39130850d02fe0feaf7e
+  device_info_plus: e5c5da33f982a436e103237c0c85f9031142abed
+  EMASRest: 8df6f87836767a9415ad5cc4af739bc9d215b475
   Flutter: 50d75fe2f02b26cc09d224853bb45737f8b3214a
   flutter_aliplayer: ceb07021f2af6498550bd2726d1e1bfeda36627a
   flutter_esign: 14f071dfc2c66dc104272aecd24e3dc631842f0c
@@ -329,30 +350,29 @@ SPEC CHECKSUMS:
   im_flutter_sdk: 5c18ea8a555c109660c3f172e3df0cb3d13fea2f
   image_gallery_saver: 259eab68fb271cfd57d599904f7acdc7832e7ef2
   image_picker: 9aa50e1d8cdacdbed739e925b7eea16d014367e6
-  integration_test: 7db6d89f336f671dcbc7563ee27a5b08f6f8aee1
+  integration_test: a1e7d09bd98eca2fc37aefd79d4f41ad37bdbbe5
   libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MBProgressHUD: e7baa36a220447d8aeb12769bf0585582f3866d9
-  MJExtension: 01704cca2b60a214c10761b6491eab74069d68a9
+  MJExtension: 21c5f6f8c4d5d8844b7ae8fbae08fed0b501f961
   MMKV: 217b643c181c3d2f71983206ca1972d0a6e99881
   mmkv_plugin: b4f55c86da4ce38f3ec3d157bff06e7651dc8bce
   MMKVCore: f9e4f56742fdebbd042f7a273e278927f182cee7
   MTBBarcodeScanner: f453b33c4b7dfe545d8c6484ed744d55671788cb
-  package_info: 873975fc26034f0b863a300ad47e7f1ac6c7ec62
   package_info_plus: 6c92f08e1f853dc01228d6f553146438dafcd14e
   path_provider_ios: 7d7ce634493af4477d156294792024ec3485acd5
   permission_handler: ccb20a9fad0ee9b1314a52b70b76b473c5f8dab0
   photo_manager: 84fa94fbeb82e607333ea9a13c43b58e0903a463
   qr_code_scanner: bb67d64904c3b9658ada8c402e8b4d406d5d796e
-  Reachability: 33e18b67625424e47b6cde6d202dce689ad7af96
+  ReachabilitySwift: 985039c6f7b23a1da463388634119492ff86c825
   SDWebImage: 920f1a2ff1ca8296ad34f6e0510a1ef1d70ac965
   sensors_plus: 5717760720f7e6acd96fdbd75b7428f5ad755ec2
-  Sentry: 1d3eb1a25f8c5333c88dd5603904a6d461cd9fcf
-  sentry_flutter: f20d4f199442900fbdab2b8496f1d2091d8b94d9
+  Sentry: 5c5dd4005f3b7b9765d5a8871232cddbd0d888b7
+  sentry_flutter: 4cd99764f9fe01c9415790d1f3fb1c7fd3a5cbe9
   shared_preferences_ios: aef470a42dc4675a1cdd50e3158b42e3d1232b32
   sqflite: 6d358c025f5b867b29ed92fc697fd34924e11904
   tx_lite_av_sdk: 9fa7020b957954c7a0574570ff79c1f339b28a63
-  TXLiteAVSDK_Professional: ffce98ab1e0e202e9795712318220d77739f11d0
+  TXLiteAVSDK_Professional: e04a6e2582dcc5e7d1f57ab54d7ff24d6158d808
   url_launcher_ios: 02f1989d4e14e998335b02b67a7590fa34f971af
   video_compress: fce97e4fb1dfd88175aa07d2ffc8a2f297f87fbe
   video_player: ecd305f42e9044793efd34846e1ce64c31ea6fcb
@@ -363,6 +383,6 @@ SPEC CHECKSUMS:
   YYCache: 8105b6638f5e849296c71f331ff83891a4942952
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
 
-PODFILE CHECKSUM: 7e93f99d52b60769b4dbb3a3fd47c2298bc79c61
+PODFILE CHECKSUM: d58b5a21b0e6fb13b199e9449d1dcd82abd278b2
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.10.2

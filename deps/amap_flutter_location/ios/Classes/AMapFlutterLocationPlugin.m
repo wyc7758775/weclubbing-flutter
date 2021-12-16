@@ -52,7 +52,9 @@
 }
 
 - (void)handleMethodCall:(FlutterMethodCall*)call result:(FlutterResult)result {
-    if ([@"getPlatformVersion" isEqualToString:call.method]) {
+    if([@"allow" isEqualToString:call.method]){
+        [self allow];
+    }else if ([@"getPlatformVersion" isEqualToString:call.method]) {
         result([@"iOS " stringByAppendingString:[[UIDevice currentDevice] systemVersion]]);
     } else if ([@"startLocation" isEqualToString:call.method]){
         [self startLocation:call result:result];
@@ -90,6 +92,13 @@
         result(@(0));//如果不是iOS14,则定位精度权限默认为高精度
     }
 #endif
+}
+
+- (void)allow{
+
+    [AMapLocationManager updatePrivacyAgree:AMapPrivacyAgreeStatusDidAgree];
+    [AMapLocationManager updatePrivacyShow:AMapPrivacyShowStatusDidShow privacyInfo:AMapPrivacyInfoStatusDidContain];
+
 }
 
 - (void)startLocation:(FlutterMethodCall*)call result:(FlutterResult)result

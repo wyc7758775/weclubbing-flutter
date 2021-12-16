@@ -341,7 +341,7 @@ class LivePlayStack extends StatelessWidget {
                             : Container();
                       }),
                     ),
-                    // 没有身份才显示申请名片入口
+
                     DSTouchable(
                       onPress: () {
                         Get.toNamed<dynamic>(
@@ -359,10 +359,11 @@ class LivePlayStack extends StatelessWidget {
                         );
                       },
                       child: Obx(() {
-                        return controller.merchantInfo.role == "-1"
-                            ? littleIcon(
-                                "assets/images/im/icon_manager.png", "成为合伙人")
-                            : Container();
+                        return littleIcon(
+                            "assets/images/im/icon_manager.png",
+                            controller.merchantInfo.role == "-1"
+                                ? "成为合伙人"
+                                : "已是合伙人");
                       }),
                     ),
                     DSTouchable(
