@@ -26,4 +26,7 @@ class CompanyPageKeys {
 
   /// 企业货源列表
   static const String merchantSourceList = "/merchantSourceList";
+
+  ///  企业分类选择
+  static const String chooseMerchantType = "/chooseMerchantType";
 }
