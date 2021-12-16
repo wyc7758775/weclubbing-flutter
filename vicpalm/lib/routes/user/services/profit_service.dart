@@ -163,10 +163,10 @@ mixin ProfitService {
       data["id"] = id;
     }
 
-    bool tag = false;
-
     try {
       final result = await ApiClient().postResult<ApiClientResult>(
+        showErrorToast: true,
+        showLoading: true,
         path: ApiProfit.companyBankCardAdd,
         query: data,
       );
@@ -181,7 +181,10 @@ mixin ProfitService {
   Future<ApiClientResult?> delBandCard(String id) async {
     try {
       final result = await ApiClient().postResult<ApiClientResult>(
-          path: ApiProfit.bankCardDel, query: <String, String>{"id": id});
+          showErrorToast: true,
+          showLoading: true,
+          path: ApiProfit.bankCardDel,
+          query: <String, String>{"id": id});
       return result;
     } catch (e) {
       Logger().debug(e);
@@ -257,7 +260,10 @@ mixin ProfitService {
     UserPayAllSum _userPayALLSum = UserPayAllSum();
     try {
       final result = await ApiClient().postResult<UserPayAllSum>(
-          path: ApiProfit.userPayAllSum, query: <String, String>{"mode": mode});
+          showErrorToast: true,
+          showLoading: true,
+          path: ApiProfit.userPayAllSum,
+          query: <String, String>{"mode": mode});
 
       if (result.data != null) {
         return result.data!;
@@ -369,13 +375,16 @@ mixin ProfitService {
         .format(format: "yyyy-MM-dd HH:mm:ss");
 
     try {
-      final result = await ApiClient()
-          .postResult<bool>(path: ApiProfit.userPayAll, query: <String, String>{
-        "mode": "order",
-        "memo": '掌创人生个人提现',
-        "bankCardId": bankCardId,
-        "time": time,
-      });
+      final result = await ApiClient().postResult<bool>(
+          showLoading: true,
+          showErrorToast: true,
+          path: ApiProfit.userPayAll,
+          query: <String, String>{
+            "mode": "order",
+            "memo": '掌创人生个人提现',
+            "bankCardId": bankCardId,
+            "time": time,
+          });
 
       if (result.data != null) {
         return result.data!;
@@ -395,6 +404,8 @@ mixin ProfitService {
 
     try {
       final result = await ApiClient().postResult<bool>(
+          showErrorToast: true,
+          showLoading: true,
           path: ApiProfit.merchantPayAll,
           query: <String, String>{
             "mode": "merchant",
@@ -703,6 +714,7 @@ mixin ProfitService {
       final result = await ApiClient().postResult<IdCardInfo>(
           path: ApiProfit.scanIdCard,
           showLoading: true,
+          showErrorToast: true,
           query: <String, String>{
             "imageUrl": url,
             "configure": configure == 0 ? "face" : "back"
@@ -723,6 +735,7 @@ mixin ProfitService {
     try {
       final result = await ApiClient().postResult<Map>(
         path: ApiProfit.scanBankcard,
+        showErrorToast: true,
         query: <String, String>{"imageUrl": url},
         showLoading: true,
       );
