@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_contro
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_list_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 
 /// C端直播用户端播放页面绑定类
 class LivePlayBinding implements Bindings {
@@ -15,6 +16,7 @@ class LivePlayBinding implements Bindings {
   void dependencies() {
     Get.lazyPut<LiveChatController>(() => LiveChatController());
     Get.lazyPut<LivePlayController>(() => LivePlayController());
+    Get.lazyPut<ShareController>(() => ShareController());
   }
 }
 
