@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/industry_constant.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/goods_info_controller.dart';
@@ -102,7 +103,8 @@ class _GoodsMessageState extends State<GoodsMessage> {
     }
 
     /// 折扣
-    final String _price = (minPrice / 100).toDouble().toString();
+    final String _price = Util.getPriceInFen2yuan(
+        minPrice.toString()); //(minPrice / 100).toDouble().toString();
 
     /// 原价
     final String _originalPrice = (goods.product?.skus ?? []).length == 1
