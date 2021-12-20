@@ -2,15 +2,7 @@
 class ShareMerchantEntity {
   ///merchantCode和userId必传
   ShareMerchantEntity(
-      this.shareCtx,
-      this.merchantCode,
-      this.userId,
-      this.clerkCode,
-      this.clerk_code,
-      this.shareType,
-      this.key,
-      this.path,
-      this.batchShare)
+      this.merchantCode, this.userId, this.clerkCode, this.shareType)
       : assert(merchantCode != null && merchantCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 
