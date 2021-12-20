@@ -168,7 +168,7 @@ class AliyunOssUpload {
     final _result = map?[AliyunOssMethod.onUploading] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssOnUploadingResponse.fromJson(_result);
-      AliyunOssLog.v('AliyunOssUpload onUploading: ${_data.toString()}');
+      // AliyunOssLog.v('AliyunOssUpload onUploading: ${_data.toString()}');
       for (final listener in _uploadListeners) {
         listener.onUploading(_data);
       }
@@ -207,8 +207,8 @@ class AliyunOssUpload {
         map?[AliyunOssMethod.onMultipartUploading] as Map<String, dynamic>?;
     if (_result != null) {
       final _data = AliyunOssOnMultipartUploadingResponse.fromJson(_result);
-      AliyunOssLog.v(
-          'AliyunOssUpload onMultipartUploading: ${_data.toString()}');
+      // AliyunOssLog.v(
+      //     'AliyunOssUpload onMultipartUploading: ${_data.toString()}');
       for (final listener in _multipartUploadListeners) {
         listener.onMultipartUploading(_data);
       }
