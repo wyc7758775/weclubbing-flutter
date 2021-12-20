@@ -46,9 +46,6 @@ class SettingPageKeys {
   ///账户注销
   static const String accountDelete = '/AccountDelete';
 
-  ///使用协议页面
-  static const String applyAgreement = '/ApplyAgreement';
-
   ///关于我们页面
   static const String aboutUs = '/AboutUs';
 
