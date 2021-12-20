@@ -137,25 +137,26 @@ class OrderDetailAfter extends StatelessWidget {
     for (int i = 0; i < _orderDetailAfter.images.length; i++) {
       imagesWidget.add(
         DSTouchable(
-            onPress: () {
-              showMaterialModalBottomSheet<void>(
-                  backgroundColor: Colors.transparent,
-                  enableDrag: false,
-                  context: context,
-                  builder: (_) => SimpleImages(
-                        props: SimpleImagesProps(
-                            images: _orderDetailAfter.images, index: i),
-                      ));
-            },
-            child: DSImage.network(
-              _orderDetailAfter.images[i],
-              width: 60,
-              height: 60,
-              fit: BoxFit.fill,
-              shape: BoxShape.rectangle,
-              borderRadius:
-                  BorderRadius.all(Radius.circular(context.wbSize.s12)),
-            )),
+          onPress: () {
+            showMaterialModalBottomSheet<void>(
+              backgroundColor: Colors.transparent,
+              enableDrag: false,
+              context: context,
+              builder: (_) => SimpleImages(
+                props: SimpleImagesProps(
+                    images: _orderDetailAfter.images, index: i),
+              ),
+            );
+          },
+          child: DSImage.network(
+            _orderDetailAfter.images[i],
+            width: 60,
+            height: 60,
+            fit: BoxFit.fill,
+            shape: BoxShape.rectangle,
+            borderRadius: BorderRadius.all(Radius.circular(context.wbSize.s12)),
+          ),
+        ),
       );
     }
     if (imagesWidget.isEmpty) {

@@ -118,6 +118,141 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "inputFormatters": TextInputType.none,
         "controller": _controller.basisInfo[4],
       },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "姓名",
+        "hintText": "客户姓名",
+        "isRequired": true,
+        "keyboardType": TextInputType.text,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[0],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "微信",
+        "hintText": "客户微信号",
+        "isRequired": false,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[1],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "公司",
+        "hintText": "客户的公司名称",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[2],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "职位",
+        "hintText": "客户的职位",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[3],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "邀请码",
+        "hintText": "您的邀请码",
+        "isRequired": true,
+        "keyboardType": TextInputType.number,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[4],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "姓名",
+        "hintText": "客户姓名",
+        "isRequired": true,
+        "keyboardType": TextInputType.text,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[0],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "微信",
+        "hintText": "客户微信号",
+        "isRequired": false,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[1],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "公司",
+        "hintText": "客户的公司名称",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[2],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "职位",
+        "hintText": "客户的职位",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[3],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "邀请码",
+        "hintText": "您的邀请码",
+        "isRequired": true,
+        "keyboardType": TextInputType.number,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[4],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "姓名",
+        "hintText": "客户姓名",
+        "isRequired": true,
+        "keyboardType": TextInputType.text,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[0],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "微信",
+        "hintText": "客户微信号",
+        "isRequired": false,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[1],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "公司",
+        "hintText": "客户的公司名称",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[2],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "职位",
+        "hintText": "客户的职位",
+        "isRequired": true,
+        "keyboardType": TextInputType.none,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[3],
+      },
+      {
+        "img": "assets/images/card/tempCard/icon_manager-head.png",
+        "hint": "邀请码",
+        "hintText": "您的邀请码",
+        "isRequired": true,
+        "keyboardType": TextInputType.number,
+        "inputFormatters": TextInputType.none,
+        "controller": _controller.basisInfo[4],
+      },
     ];
   }
 
@@ -515,7 +650,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                         'print 14:37: 成功了: ${uploadId}, url: ${url}, objectKey: ${objectKey}');
                   },
                 ),
-                pickBack: (List<String> path) {
+                pickBack: (List<FileInfo> path) {
                   print('print 16:16: ${path}');
                 },
               );
@@ -758,21 +893,21 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                 SizedBox(
                   height: context.wbSize.s12,
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: context.wbSize.s12,
-                    vertical: context.wbSize.s12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: DSColors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    children: [
-                      addCompanyAddr(),
-                    ],
-                  ),
-                ),
+                // Container(
+                //   padding: EdgeInsets.symmetric(
+                //     horizontal: context.wbSize.s12,
+                //     vertical: context.wbSize.s12,
+                //   ),
+                //   decoration: BoxDecoration(
+                //     color: DSColors.white,
+                //     borderRadius: BorderRadius.circular(8),
+                //   ),
+                //   child: Column(
+                //     children: [
+                //       addCompanyAddr(),
+                //     ],
+                //   ),
+                // ),
                 Container(
                   padding: EdgeInsets.symmetric(
                     vertical: context.wbSize.s12,

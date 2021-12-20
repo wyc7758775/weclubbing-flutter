@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
@@ -61,39 +61,37 @@ class GoodsInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Stack(
-          children: [
-            if (goodsHeadImg.isNotEmpty)
-              ProfileImage(
-                src: goodsHeadImg,
-                width: 90,
-                height: 90,
-              )
-            else
-              Container(
-                height: 90,
-                width: 90,
-                decoration: BoxDecoration(
-                  color: context.color_grey3,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+        Stack(children: [
+          if (goodsHeadImg.isNotEmpty)
+            AvatarPreview(
+              src: goodsHeadImg,
+              width: 90,
+              height: 90,
+            )
+          else
+            Container(
+              height: 90,
+              width: 90,
+              decoration: BoxDecoration(
+                color: context.color_grey3,
+                borderRadius: BorderRadius.circular(12),
               ),
-            if (strStatus != null && strStatus!.isNotEmpty)
-              Container(
-                width: 90,
-                height: 90,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: context.color_black_80,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  strStatus!,
-                  style: context.t14.color_white(context),
-                ),
+            ),
+          if (strStatus != null && strStatus!.isNotEmpty)
+            Container(
+              width: 90,
+              height: 90,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: context.color_black_80,
+                borderRadius: BorderRadius.circular(12),
               ),
-          ]
-        ),
+              child: Text(
+                strStatus!,
+                style: context.t14.color_white(context),
+              ),
+            ),
+        ]),
         SizedBox(width: context.wbSize.s8),
         Expanded(
           child: SizedBox(
@@ -139,18 +137,21 @@ class GoodsInfoWidget extends StatelessWidget {
       children: [
         if (goodsType == GoodsItemType.agent)
           Text(
-            '出厂价：', style: TextStyle(color: DSColors.red, fontSize: 13),
+            '出厂价：',
+            style: TextStyle(color: DSColors.red, fontSize: 13),
           ),
         if (goodsType == GoodsItemType.agent)
           const SizedBox(
             width: 4,
           ),
         RichText(
-          text: TextSpan(
-              children: <InlineSpan>[
-                TextSpan(text: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
-                TextSpan(text: goodsPrice, style: TextStyle(color: DSColors.red, fontSize: 13)),
-              ]),
+          text: TextSpan(children: <InlineSpan>[
+            TextSpan(
+                text: '¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
+            TextSpan(
+                text: goodsPrice,
+                style: TextStyle(color: DSColors.red, fontSize: 13)),
+          ]),
         )
       ],
     );

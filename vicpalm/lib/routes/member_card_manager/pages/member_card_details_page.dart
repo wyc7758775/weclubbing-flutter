@@ -35,6 +35,8 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
           final _memberCardDetails = controller.memberCardDetails;
           final _hasCoverImg = _memberCardDetails.coverImg != null &&
               _memberCardDetails.coverImg!.isNotEmpty;
+          final _hasStoreCode = _memberCardDetails.storeCode != null &&
+              _memberCardDetails.storeCode!.isNotEmpty;
           final _textColor =
               getTextColorByRemarks(context, _memberCardDetails.remarks);
           const _coverImgHeight = 300.0;
@@ -42,6 +44,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
           const _headerPadding = 12.0;
           const _headerTop = 100.0;
           return CustomScrollView(
+            physics: physics,
             slivers: [
               if (header != null) header,
               DSSliverNavBar(
@@ -95,8 +98,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                             ? _memberCardDetails.couponCount!.toString()
                             : null,
                         onPress: () {
-                          if (_memberCardDetails.storeCode != null &&
-                              _memberCardDetails.storeCode!.isNotEmpty) {
+                          if (_hasStoreCode) {
                             Get.toNamed<void>(
                                 MemberCardManagerKeys.ticketListPage);
                           }
@@ -113,8 +115,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                         title: '商家首页',
                         arrowDirection: DSCellArrowDirection.right,
                         onPress: () {
-                          if (_memberCardDetails.storeCode != null &&
-                              _memberCardDetails.storeCode!.isNotEmpty) {
+                          if (_hasStoreCode) {
                             Get.toNamed<void>(
                               CompanyPageKeys.companyDetailsPage,
                               arguments: _memberCardDetails.storeCode,

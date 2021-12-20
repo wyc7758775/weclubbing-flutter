@@ -6,7 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/animated_spread_widget.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/profile_image.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -183,7 +183,7 @@ class BusinessCardCover extends StatelessWidget {
                           _cardDetailController.cardDetails.styleId ?? 'blue'),
                       width: 1,
                       style: BorderStyle.solid)),
-              child: ProfileImage(
+              child: AvatarPreview(
                 src: cardDetail?.headimg ?? '',
                 width: 66,
                 height: 66,

@@ -167,6 +167,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/cart_logistics_temple
 import 'package:com_weclubbing_vicpalm/generated/json/cart_logistics_temple_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/delegate_response.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/delegate_response_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_draft_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_get_short_video_draft_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk_book_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_book_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_overview_entity.dart';
@@ -177,6 +179,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_services_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/models/get_advert_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_advert_list_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_goods_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_get_short_video_goods_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_config_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_reply_entity.dart';
@@ -309,6 +313,8 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_action_after_en
 import 'package:com_weclubbing_vicpalm/generated/json/order_action_after_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_sale_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_team_sale_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/live_get_short_video_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/pay_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/pay_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/models/sign_in_response_entity.dart';
@@ -963,6 +969,8 @@ class JsonConvert<T> {
 				return delegateResponseListProductSkusFromJson(data as DelegateResponseListProductSkus, json) as T;
 			case DelegateResponseListProductFileJsonObj:
 				return delegateResponseListProductFileJsonObjFromJson(data as DelegateResponseListProductFileJsonObj, json) as T;
+			case LiveGetShortVideoDraftInfoEntity:
+				return liveGetShortVideoDraftInfoEntityFromJson(data as LiveGetShortVideoDraftInfoEntity, json) as T;
 			case GetClerkBookResponseData:
 				return getClerkBookResponseDataFromJson(data as GetClerkBookResponseData, json) as T;
 			case CustomerOverviewEntity:
@@ -979,6 +987,14 @@ class JsonConvert<T> {
 				return feePayServicesEntityFromJson(data as FeePayServicesEntity, json) as T;
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataFromJson(data as GetAdvertListResponseData, json) as T;
+			case LiveGetShortVideoGoodsListEntity:
+				return liveGetShortVideoGoodsListEntityFromJson(data as LiveGetShortVideoGoodsListEntity, json) as T;
+			case LiveGetShortVideoGoodsListItem:
+				return liveGetShortVideoGoodsListItemFromJson(data as LiveGetShortVideoGoodsListItem, json) as T;
+			case LiveGetShortVideoGoodsListItemProduct:
+				return liveGetShortVideoGoodsListItemProductFromJson(data as LiveGetShortVideoGoodsListItemProduct, json) as T;
+			case LiveGetShortVideoGoodsListItemMerchant:
+				return liveGetShortVideoGoodsListItemMerchantFromJson(data as LiveGetShortVideoGoodsListItemMerchant, json) as T;
 			case GetConfigResponseData:
 				return getConfigResponseDataFromJson(data as GetConfigResponseData, json) as T;
 			case OrderReplyEntity:
@@ -1385,6 +1401,12 @@ class JsonConvert<T> {
 				return orderActionAfterOrderAfterFromJson(data as OrderActionAfterOrderAfter, json) as T;
 			case BusinessTeamSaleEntity:
 				return businessTeamSaleEntityFromJson(data as BusinessTeamSaleEntity, json) as T;
+			case LiveGetShortVideoListEntity:
+				return liveGetShortVideoListEntityFromJson(data as LiveGetShortVideoListEntity, json) as T;
+			case LiveGetShortVideoListItem:
+				return liveGetShortVideoListItemFromJson(data as LiveGetShortVideoListItem, json) as T;
+			case LiveGetShortVideoListItemOrderEvent:
+				return liveGetShortVideoListItemOrderEventFromJson(data as LiveGetShortVideoListItemOrderEvent, json) as T;
 			case PayResponseData:
 				return payResponseDataFromJson(data as PayResponseData, json) as T;
 			case PayResponseDataParams:
@@ -2300,6 +2322,8 @@ class JsonConvert<T> {
 				return delegateResponseListProductSkusToJson(data as DelegateResponseListProductSkus);
 			case DelegateResponseListProductFileJsonObj:
 				return delegateResponseListProductFileJsonObjToJson(data as DelegateResponseListProductFileJsonObj);
+			case LiveGetShortVideoDraftInfoEntity:
+				return liveGetShortVideoDraftInfoEntityToJson(data as LiveGetShortVideoDraftInfoEntity);
 			case GetClerkBookResponseData:
 				return getClerkBookResponseDataToJson(data as GetClerkBookResponseData);
 			case CustomerOverviewEntity:
@@ -2316,6 +2340,14 @@ class JsonConvert<T> {
 				return feePayServicesEntityToJson(data as FeePayServicesEntity);
 			case GetAdvertListResponseData:
 				return getAdvertListResponseDataToJson(data as GetAdvertListResponseData);
+			case LiveGetShortVideoGoodsListEntity:
+				return liveGetShortVideoGoodsListEntityToJson(data as LiveGetShortVideoGoodsListEntity);
+			case LiveGetShortVideoGoodsListItem:
+				return liveGetShortVideoGoodsListItemToJson(data as LiveGetShortVideoGoodsListItem);
+			case LiveGetShortVideoGoodsListItemProduct:
+				return liveGetShortVideoGoodsListItemProductToJson(data as LiveGetShortVideoGoodsListItemProduct);
+			case LiveGetShortVideoGoodsListItemMerchant:
+				return liveGetShortVideoGoodsListItemMerchantToJson(data as LiveGetShortVideoGoodsListItemMerchant);
 			case GetConfigResponseData:
 				return getConfigResponseDataToJson(data as GetConfigResponseData);
 			case OrderReplyEntity:
@@ -2722,6 +2754,12 @@ class JsonConvert<T> {
 				return orderActionAfterOrderAfterToJson(data as OrderActionAfterOrderAfter);
 			case BusinessTeamSaleEntity:
 				return businessTeamSaleEntityToJson(data as BusinessTeamSaleEntity);
+			case LiveGetShortVideoListEntity:
+				return liveGetShortVideoListEntityToJson(data as LiveGetShortVideoListEntity);
+			case LiveGetShortVideoListItem:
+				return liveGetShortVideoListItemToJson(data as LiveGetShortVideoListItem);
+			case LiveGetShortVideoListItemOrderEvent:
+				return liveGetShortVideoListItemOrderEventToJson(data as LiveGetShortVideoListItemOrderEvent);
 			case PayResponseData:
 				return payResponseDataToJson(data as PayResponseData);
 			case PayResponseDataParams:
@@ -3870,6 +3908,9 @@ class JsonConvert<T> {
 		if(type == (DelegateResponseListProductFileJsonObj).toString()){
 			return DelegateResponseListProductFileJsonObj().fromJson(json);
 		}
+		if(type == (LiveGetShortVideoDraftInfoEntity).toString()){
+			return LiveGetShortVideoDraftInfoEntity().fromJson(json);
+		}
 		if(type == (GetClerkBookResponseData).toString()){
 			return GetClerkBookResponseData().fromJson(json);
 		}
@@ -3893,6 +3934,18 @@ class JsonConvert<T> {
 		}
 		if(type == (GetAdvertListResponseData).toString()){
 			return GetAdvertListResponseData().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoGoodsListEntity).toString()){
+			return LiveGetShortVideoGoodsListEntity().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoGoodsListItem).toString()){
+			return LiveGetShortVideoGoodsListItem().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoGoodsListItemProduct).toString()){
+			return LiveGetShortVideoGoodsListItemProduct().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoGoodsListItemMerchant).toString()){
+			return LiveGetShortVideoGoodsListItemMerchant().fromJson(json);
 		}
 		if(type == (GetConfigResponseData).toString()){
 			return GetConfigResponseData().fromJson(json);
@@ -4502,6 +4555,15 @@ class JsonConvert<T> {
 		}
 		if(type == (BusinessTeamSaleEntity).toString()){
 			return BusinessTeamSaleEntity().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoListEntity).toString()){
+			return LiveGetShortVideoListEntity().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoListItem).toString()){
+			return LiveGetShortVideoListItem().fromJson(json);
+		}
+		if(type == (LiveGetShortVideoListItemOrderEvent).toString()){
+			return LiveGetShortVideoListItemOrderEvent().fromJson(json);
 		}
 		if(type == (PayResponseData).toString()){
 			return PayResponseData().fromJson(json);
@@ -5874,6 +5936,9 @@ class JsonConvert<T> {
 		if(<DelegateResponseListProductFileJsonObj>[] is M){
 			return data.map<DelegateResponseListProductFileJsonObj>((e) => DelegateResponseListProductFileJsonObj().fromJson(e)).toList() as M;
 		}
+		if(<LiveGetShortVideoDraftInfoEntity>[] is M){
+			return data.map<LiveGetShortVideoDraftInfoEntity>((e) => LiveGetShortVideoDraftInfoEntity().fromJson(e)).toList() as M;
+		}
 		if(<GetClerkBookResponseData>[] is M){
 			return data.map<GetClerkBookResponseData>((e) => GetClerkBookResponseData().fromJson(e)).toList() as M;
 		}
@@ -5897,6 +5962,18 @@ class JsonConvert<T> {
 		}
 		if(<GetAdvertListResponseData>[] is M){
 			return data.map<GetAdvertListResponseData>((e) => GetAdvertListResponseData().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoGoodsListEntity>[] is M){
+			return data.map<LiveGetShortVideoGoodsListEntity>((e) => LiveGetShortVideoGoodsListEntity().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoGoodsListItem>[] is M){
+			return data.map<LiveGetShortVideoGoodsListItem>((e) => LiveGetShortVideoGoodsListItem().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoGoodsListItemProduct>[] is M){
+			return data.map<LiveGetShortVideoGoodsListItemProduct>((e) => LiveGetShortVideoGoodsListItemProduct().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoGoodsListItemMerchant>[] is M){
+			return data.map<LiveGetShortVideoGoodsListItemMerchant>((e) => LiveGetShortVideoGoodsListItemMerchant().fromJson(e)).toList() as M;
 		}
 		if(<GetConfigResponseData>[] is M){
 			return data.map<GetConfigResponseData>((e) => GetConfigResponseData().fromJson(e)).toList() as M;
@@ -6506,6 +6583,15 @@ class JsonConvert<T> {
 		}
 		if(<BusinessTeamSaleEntity>[] is M){
 			return data.map<BusinessTeamSaleEntity>((e) => BusinessTeamSaleEntity().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoListEntity>[] is M){
+			return data.map<LiveGetShortVideoListEntity>((e) => LiveGetShortVideoListEntity().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoListItem>[] is M){
+			return data.map<LiveGetShortVideoListItem>((e) => LiveGetShortVideoListItem().fromJson(e)).toList() as M;
+		}
+		if(<LiveGetShortVideoListItemOrderEvent>[] is M){
+			return data.map<LiveGetShortVideoListItemOrderEvent>((e) => LiveGetShortVideoListItemOrderEvent().fromJson(e)).toList() as M;
 		}
 		if(<PayResponseData>[] is M){
 			return data.map<PayResponseData>((e) => PayResponseData().fromJson(e)).toList() as M;

@@ -8,4 +8,5 @@ final Map<String, String> appEnUSLocaleMap = {
   'company': 'company',
   'address': 'address',
   'navigation': 'navigation',
+  'cancel': 'cancel',
 };

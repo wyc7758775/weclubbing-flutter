@@ -22,7 +22,50 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/qualification_
 
 /// 我的推广相关服务
 mixin PromoteService {
-  /// 推广接口实例
+  /// ----------
+  /// 成为推广员
+  /// ----------
+
+  /// 新增推广员关系,用户扫个人代理
+  ///
+  /// * 参数
+  ///
+  /// * [ownerId] 类型: [String], 选填, 个人代理ID(三选一)
+  /// * [ownerPhone] 类型: [String], 选填, 个人代理手机(三选一)
+  /// * [ownerCode] 类型: [String], 选填, 个人代理推广码(三选一)
+  ///
+  /// * [showLoading] 类型: bool, 选填, 是否显示loading
+  ///
+  Future<Map?> createPromoter({
+    String? ownerId,
+    String? ownerPhone,
+    String? ownerCode,
+    bool? showLoading,
+  }) async {
+    try {
+      final _result = await ApiClient().getResult<Map>(
+        path: PromoteApi.createPromoterApi,
+        showLoading: showLoading ?? false,
+        query: <String, dynamic>{
+          "ownerId": ownerId,
+          "ownerPhone": ownerPhone,
+          "ownerCode": ownerCode,
+        },
+      );
+
+      if (_result.isDataValid) {
+        // return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'createPromoter',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return null;
+  }
 
   /// ----------
   /// 收益提现

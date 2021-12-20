@@ -24,7 +24,7 @@ Future<void> run() async {
   // 初始化阿里云消息推送
   try {
     if (!kReleaseMode) {
-      AliyunPushClient().enableLog(true);
+      await AliyunPushClient().enableLog(true);
     }
     AliyunPushClient().register(
       appKey: AppConfig.aliyunPushKey,
@@ -40,7 +40,9 @@ Future<void> run() async {
 
   // 初始化阿里云oss
   try {
-    AliyunOssClient().enableLog();
+    if (!kReleaseMode) {
+      AliyunOssClient().enableLog();
+    }
     AliyunOssClient().init(AppConfig.aliyunOssInitRequest);
   } catch (error, stackTrace) {
     Logger().debug(

@@ -1,15 +1,20 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_images.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/temporary_card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/temporary_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/temporary_card_details_draw.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/temporary_card_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -57,28 +62,24 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
     final position = _detailsController.detailsInfo.position ?? "";
 
     return Container(
-      padding: EdgeInsets.all(DSCommonStyles.spacingSm),
-      margin: EdgeInsets.only(
-        left: DSCommonStyles.spacingSm,
-        right: DSCommonStyles.spacingSm,
+      padding: EdgeInsets.all(context.wbSize.s12),
+      margin: EdgeInsets.symmetric(
+        horizontal: context.wbSize.s12,
       ),
       decoration: BoxDecoration(
         color: DSColors.white,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(context.wbSize.radius12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: DSImage.network(
-                  headImg,
-                  width: 68,
-                  height: 68,
-                  fit: BoxFit.cover,
-                ),
+              AvatarPreview(
+                width: 68,
+                height: 68,
+                src: headImg,
+                isPreview: true,
               ),
               SizedBox(
                 width: DSCommonStyles.spacingSm,
@@ -166,25 +167,22 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
         onPress: onTap,
         child: Container(
           padding: EdgeInsets.symmetric(
-            vertical: DSCommonStyles.spacingSm,
+            vertical: Get.context!.wbSize.s12,
           ),
-          // color: Colors.pink,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               DSImage.asset(
                 img,
-                width: 32,
-                height: 32,
+                width: Get.context!.wbSize.iconSize24,
+                height: Get.context!.wbSize.iconSize24,
               ),
-              const SizedBox(
-                width: 8,
+              SizedBox(
+                width: Get.context!.wbSize.s8,
               ),
               Text(
                 title,
-                style: TextStyle(
-                  color: DSColors.black,
-                ),
+                style: Get.context!.t13.fw400.color_27292b(context),
               ),
             ],
           ),
@@ -201,7 +199,7 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
       ),
       decoration: BoxDecoration(
         color: DSColors.white,
-        borderRadius: BorderRadius.circular(4),
+        borderRadius: BorderRadius.circular(Get.context!.wbSize.radius12),
       ),
       child: Row(
         children: [
@@ -211,10 +209,10 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
             onTap: () {
               Get.toNamed<dynamic>(
                 CardPageKeys.editTemporaryCard,
-                arguments: {
-                  "item": _detailsController.detailsInfo,
-                  "type": "edit",
-                },
+                arguments: EditTemporaryCardProps(
+                  type: tempPageType.edit,
+                  item: _detailsController.detailsInfo,
+                ),
               )!
                   .then((dynamic value) {
                 if (value != null) {
@@ -238,7 +236,7 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
   Widget build(BuildContext context) {
     return PageWidget(
       showAppBar: false,
-      backgroundColor: Colors.grey,
+      titleLabel: _detailsController.detailsInfo.name ?? "",
       body: Stack(
         children: [
           const TemporaryCardDetailsDraw(),
@@ -255,12 +253,12 @@ class _TemporaryCardDetailsState extends State<TemporaryCardDetails> {
                     ),
                   );
                 }),
-                backgroundColor: Colors.transparent,
+                backgroundColor: context.color_primary,
                 elevation: 0,
               ),
-              SizedBox(
-                height: DSCommonStyles.spacingSm,
-              ),
+              // SizedBox(
+              //   height: DSCommonStyles.spacingSm,
+              // ),
               Obx(() {
                 return itemView();
               }),

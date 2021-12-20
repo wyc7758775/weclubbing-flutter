@@ -26,4 +26,9 @@ final Map<String, String> cardZhCNLocaleMap = {
   'takeClerk': '拍名片',
   'linkPhone': '联系电话',
   'exchange': '交换名片',
+
+  /// 4. 其他
+  'take_a_picture': '拍照',
+  'photo_by_album': '从相册中选择',
+  'recognition': '识别中',
 };

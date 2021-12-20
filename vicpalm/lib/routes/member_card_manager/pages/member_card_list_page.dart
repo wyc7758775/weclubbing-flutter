@@ -31,10 +31,7 @@ class MemberCardListPage extends GetView<MemberCardListController> {
         centerTitle: false,
         actions: [
           Container(
-            width: MediaQuery
-                .of(context)
-                .size
-                .width - 200,
+            width: MediaQuery.of(context).size.width - 200,
             height: 30,
             margin: EdgeInsets.only(right: context.wbSize.s12),
             alignment: Alignment.centerLeft,
@@ -50,21 +47,22 @@ class MemberCardListPage extends GetView<MemberCardListController> {
                 hintText: '搜索公司名寻找会员卡',
                 enabledBorder: OutlineInputBorder(
                   borderSide:
-                  BorderSide(color: context.color_grey4, width: 0.5),
+                      BorderSide(color: context.color_grey4, width: 0.5),
                   borderRadius: const BorderRadius.all(Radius.circular(15)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderSide:
-                  BorderSide(color: context.color_grey4, width: 0.5),
+                      BorderSide(color: context.color_grey4, width: 0.5),
                   borderRadius: const BorderRadius.all(Radius.circular(15)),
                 ),
               ),
-              buildCounter: (BuildContext context, {
+              buildCounter: (
+                BuildContext context, {
                 required int currentLength,
                 required int? maxLength,
                 required bool isFocused,
               }) =>
-              null,
+                  null,
               onSubmitted: controller.search,
             ),
           )

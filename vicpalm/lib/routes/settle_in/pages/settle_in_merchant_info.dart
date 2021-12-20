@@ -1,12 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods/constants/type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/Info_modify_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/info_modify_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_bg.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/quick_map_address.dart';
@@ -20,7 +18,6 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
@@ -75,9 +72,6 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         if (merchantType == SettleTypeKeys.merchant)
                           getMerchantType(),
                         getHeadImg(),
-                        const SizedBox(
-                          height: 12,
-                        ),
                         getMerchant(merchantType),
                         const SizedBox(
                           height: 12,
@@ -245,7 +239,18 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   arrowRight: true,
                   rightStyle: context.t12.light,
                   rightText: _controller.intro.value,
-                  arrowPress: () {},
+                  arrowPress: () {
+                    Get.toNamed<dynamic>(SettlePageKeys.introMerchant,
+                            parameters: {"intro": _controller.intro.value})!
+                        .then((dynamic value) {
+                      if (value != null) {
+                        String intro = value as String;
+
+                        ///重新赋值
+                        _controller.intro.value = intro;
+                      }
+                    });
+                  },
                 )
               ],
             ),
@@ -295,8 +300,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///选择企业类型
   Widget getMerchantType() {
     return Obx(() {
-      String typeName =
-          _controller.chooseType.value == "merchant" ? "企业入驻" : '个人入驻';
+      String typeName = _controller.nature.value == 1 ? "企业入驻" : '个人入驻';
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -323,12 +327,19 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         _userController.merchantInfo.natureAudit == 2,
                     arrowPress: () {
                       Get.toNamed<dynamic>(SettlePageKeys.chooseMerchantType,
-                          arguments: {
+                              arguments: {
                             "nature": _controller.nature.value,
                             "reason": _controller.reason.value
-                          });
-
-                      //showMerchantType();
+                          })!
+                          .then((dynamic value) {
+                        if (value != null && value["nature"] != null) {
+                          _controller.nature.value = value["nature"] as int;
+                          if (value["reason"] != null) {
+                            _controller.reason.value =
+                                value["reason"] as String;
+                          }
+                        }
+                      });
                     },
                   )
                 ],
@@ -346,6 +357,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///头像
   Widget getHeadImg() {
     return Obx(() {
+      final name = _userController.merchantInfo.merchantType == "merchant"
+          ? "企业头像"
+          : "头像";
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -377,7 +391,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                                 child: Row(
                                   children: [
                                     Text(
-                                      "头像",
+                                      name,
                                       style: context.t16.normal,
                                     ),
                                     if (_controller.getFailDetail("nature") !=
@@ -424,8 +438,8 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                           children: [
                             Text('上传头像', style: context.t12.light),
                             SizedBox(
-                              width: 33,
-                              height: 33,
+                              width: 50,
+                              height: 50,
                               child: DSFilePicker(
                                 cellWidth: 33,
                                 fileList: _controller.headImg.value == ""
@@ -462,6 +476,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   ),
                 ],
               ),
+            ),
+            const SizedBox(
+              height: 12,
             ),
           ],
         ),
@@ -502,9 +519,16 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                           ? []
                           : _controller.albumBg,
                       callBack: (value) {
-                        //_controller.albumBg(value);
-                        // _editCardController.albumUrlList = value;
-                        // print('print 19:45: ${value}');
+                        if (value.isNotEmpty) {
+                          final array = <String>[];
+                          for (int i = 0; i < value.length; i++) {
+                            final item = value[i];
+                            if (item.url != null && item.url != "") {
+                              array.add(item.url ?? "");
+                            }
+                          }
+                          //_controller.albumBg = array;
+                        }
                       },
                     ),
                   ],
@@ -551,9 +575,16 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                           ? []
                           : _controller.identificationImg,
                       callBack: (value) {
-                        //_controller.albumBg(value);
-                        // _editCardController.albumUrlList = value;
-                        // print('print 19:45: ${value}');
+                        if (value.isNotEmpty) {
+                          final array = <String>[];
+                          for (int i = 0; i < value.length; i++) {
+                            final item = value[i].url ?? "";
+                            if (item != "") {
+                              array.add(item);
+                            }
+                          }
+                          _controller.identificationImg(array);
+                        }
                       },
                     ),
                   ],
@@ -602,6 +633,9 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                             value: _controller.commitment.value,
                             onChanged: (val) {
                               ///赋值
+                              if (val != null) {
+                                _controller.commitment.value = val;
+                              }
                             },
                           ),
                         ),
@@ -648,54 +682,5 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
         ),
       );
     });
-  }
-
-  ///企业选择
-  Widget getSelected() {
-    return Obx(() {
-      return Container(
-        padding: const EdgeInsets.only(top: 8, bottom: 8, right: 16, left: 16),
-        decoration: BoxDecoration(
-            color: context.color_ffffff,
-            borderRadius: const BorderRadius.all(
-              Radius.circular(12),
-            )),
-        height: 160,
-        child: Column(
-          children: [
-            CheckRightLeftBg(
-              rightStyle: context.t16.normal,
-              rightText: "个人入驻",
-              leftText: "",
-              check: _controller.chooseType != "merchant",
-              checkCallback: (bool value) {
-                if (value == true) {}
-              },
-            ),
-            CheckRightLeftBg(
-              rightStyle: context.t16.normal,
-              rightText: "企业入驻",
-              leftText: "",
-              check: _controller.chooseType == "merchant",
-              checkCallback: (bool value) {
-                if (value == true) {}
-              },
-            ),
-          ],
-        ),
-      );
-    });
-  }
-
-  ///展示选择企业类型
-  void showMerchantType() {
-    showMaterialModalBottomSheet<dynamic>(
-      context: context,
-      enableDrag: false,
-      backgroundColor: Colors.transparent,
-      builder: (BuildContext context) {
-        return getSelected();
-      },
-    );
   }
 }

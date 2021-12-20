@@ -5,7 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/services/benchmarking_ser
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/services/user_service.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/widgets/list/list.dart';
 
 ///标杆商家控制器
 class BenchmarkController extends GetxController
@@ -49,11 +49,7 @@ class BenchmarkController extends GetxController
   /// 标签索引
   set tabIndex(int value) {
     _tabIndex(value);
-    pageIndex = 1;
   }
-
-  /// 页码
-  int pageIndex = 1;
 
   /// 排序
   final _sortIndex = 0.obs;
@@ -64,7 +60,6 @@ class BenchmarkController extends GetxController
   /// 排序
   set sortIndex(int value) {
     _sortIndex(value);
-    pageIndex = 1;
   }
 
   ///关键词
@@ -78,19 +73,11 @@ class BenchmarkController extends GetxController
     _keyword(val);
   }
 
-  /// 标杆企业数据
-  final _dataList = <BenchmarkEntity>[].obs;
-
-  /// 标杆企业数据
-  List<BenchmarkEntity> get dataList => _dataList;
-
-  /// 标杆企业数据
-  set dataList(List<BenchmarkEntity> value) {
-    _dataList(value);
-  }
-
   ///  按钮的字
   final btText = '去入驻/升级'.obs;
+
+  ///  列表控制器
+  final listController = DSListController<BenchmarkEntity>();
 
   /// 初始化
   Future<void> init() async {
@@ -100,8 +87,7 @@ class BenchmarkController extends GetxController
     final all = TagTreeSubs();
     all.name = '全部';
     _tabList.insert(0, all);
-
-    _dataList(await getBenchmark());
+    listController.refresh();
 
     ///
     final userController = Get.find<UserController>();
@@ -118,22 +104,13 @@ class BenchmarkController extends GetxController
   }
 
   /// 获取数据
-  Future<void> getData() async {
-    _dataList.clear();
-    final cancel = DSToast.show(type: DSToastType.loading, text: '加载中');
-    if (tabIndex == 0) {
-      _dataList(await getBenchmark(
-          sort: sortIndex,
-          keyword: keyword,
-          cityID: cityController.selectCity.id));
-    } else {
-      _dataList(await getBenchmark(
-          sort: sortIndex,
-          keyword: keyword,
-          tagCode: tabList[tabIndex].code,
-          cityID: cityController.selectCity.id));
-    }
-    await cancel();
+  Future<List<BenchmarkEntity>> getData(int page) async {
+    return await getBenchmark(
+        page: page,
+        sort: sortIndex,
+        keyword: keyword,
+        tagCode: tabList[tabIndex].code,
+        cityID: cityController.selectCity.id);
   }
 
   /// 初始化

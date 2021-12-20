@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/9/30 16:18
 /// 说明: 试验性界面
@@ -24,12 +25,11 @@ class _TemporaryCardDetailsDrawState extends State<TemporaryCardDetailsDraw> {
     final height = kToolbarHeight + MediaQuery.of(context).padding.top;
     return Container(
       color: Colors.transparent,
-      height: height * 2,
       child: ClipPath(
         clipper: Clipper(),
         child: Container(
-          color: DSColors.primaryColor,
-          height: height * 2,
+          color: context.color_primary,
+          height: height * 2 + 24,
           child: widget.appBar,
         ),
       ),
@@ -44,9 +44,8 @@ class Clipper extends CustomClipper<Path> {
     Path path = Path();
     path.lineTo(0, 0);
     path.lineTo(0, size.height / 2);
-    path.lineTo(20, size.height / 2);
     var firstControlPoint = Offset(size.width / 2, size.height);
-    var firstEndPoint = Offset(size.width - 20, size.height / 2);
+    var firstEndPoint = Offset(size.width, size.height / 2);
 
     path.quadraticBezierTo(
       firstControlPoint.dx,

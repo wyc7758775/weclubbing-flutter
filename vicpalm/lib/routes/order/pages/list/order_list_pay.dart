@@ -82,11 +82,14 @@ class _OrderListPayState extends State<OrderListPay>
   Widget _itemBuilder(OrderInfoEntity item, int index) {
     return DSTouchable(
       onPress: () {
-        Get.toNamed<dynamic>(OrderPageKeys.orderDetail,
-            arguments: OrderDetailProps(
-                code: item.code.toString(),
-                orderBelongType: widget.orderBelongToType,
-                listController: payGoodSListController));
+        Get.toNamed<dynamic>(
+          OrderPageKeys.orderDetail,
+          arguments: OrderDetailProps(
+            code: item.code.toString(),
+            orderBelongType: widget.orderBelongToType,
+            listController: payGoodSListController,
+          ),
+        );
       },
       child: OrderItem(
           order: item,
