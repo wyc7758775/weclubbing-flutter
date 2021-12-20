@@ -48,8 +48,8 @@ class _LiveStartPageShortVideoListState
         waterfallFlowCrossAxisCount: 3,
         requestNetworkData: _shortVideoListController.getShortVideoList,
         itemBuilder: (LiveGetShortVideoListItem item, int index) => DSTouchable(
-            onPress: () async {
-              await Get.toNamed<dynamic>(
+            onPress: () {
+              Get.toNamed<dynamic>(
                 LiveShortVideoPageKeys.liveShortVideoPreviewPage,
                 arguments: item,
               )!
