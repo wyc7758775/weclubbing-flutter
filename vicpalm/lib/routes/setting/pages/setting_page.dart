@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/constants/protocol_urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -9,7 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -31,7 +30,7 @@ class SettingPage extends GetView<SettingController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomTheme.gray_4,
+      backgroundColor: context.color_bg,
       appBar: const DSNavBar(titleText: '设置'),
       body: SingleChildScrollView(
         child: Column(
@@ -43,26 +42,39 @@ class SettingPage extends GetView<SettingController> {
                 DSCell(
                   border: false,
                   title: '基本信息',
-                  onPress: () => _pressAction(0),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(SettingPageKeys.settingUserInfo);
+                  },
                 ),
               ],
             ),
-            // const SizedBox(height: 10),
+            const SizedBox(height: 10),
             DSCellGroup(
               border: false,
               children: [
                 DSCell(
                   title: '密码修改',
-                  onPress: () => _pressAction(1),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(SettingPageKeys.settingChangePassword);
+                  },
                 ),
                 DSCell(
                   title: '支付密码',
-                  onPress: () => _pressAction(2),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(SettingPageKeys.settingChangePayPassword);
+                  },
                 ),
                 DSCell(
                   border: false,
                   title: '认证中心',
-                  onPress: () => _pressAction(3),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(
+                        SettingPageKeys.settingAuthenticationCenter);
+                  },
                 ),
               ],
             ),
@@ -72,27 +84,35 @@ class SettingPage extends GetView<SettingController> {
               children: [
                 DSCell(
                   title: '使用手册',
-                  onPress: () => _pressAction(4),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(SettingPageKeys.settingInstructionManual);
+                  },
                 ),
                 DSCell(
                   border: false,
                   title: '隐私政策',
-                  onPress: () => _pressAction(5),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: ProtocolUrls.privacyProtocol.gotoSimpleWebView,
                 ),
               ],
             ),
-            // const SizedBox(height: 10),
+            const SizedBox(height: 10),
             DSCellGroup(
               border: false,
               children: [
                 DSCell(
                   title: '清除缓存',
-                  onPress: () => _pressAction(6),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {},
                 ),
                 DSCell(
                   border: false,
                   title: '版本说明',
-                  onPress: () => _pressAction(7),
+                  arrowDirection: DSCellArrowDirection.right,
+                  onPress: () {
+                    Get.toNamed<void>(SettingPageKeys.settingVersionInfo);
+                  },
                 ),
               ],
             ),
@@ -104,33 +124,16 @@ class SettingPage extends GetView<SettingController> {
                 type: DSButtonType.primary,
                 size: DSButtonSize.large,
                 mainAxisSize: MainAxisSize.max,
-                onPress: () => _pressAction(8),
+                onPress: () {
+                  Get.find<SignController>()
+                      .signOut()
+                      .then((value) => Get.back<void>());
+                },
               ),
             ),
           ],
         ),
       ),
     );
-  }
-
-  void _pressAction(int index) {
-    if (index == 0) {
-      Get.toNamed<void>(SettingPageKeys.info);
-    } else if (index == 1) {
-      Get.toNamed<void>(SettingPageKeys.pswChange);
-    } else if (index == 2) {
-      Get.toNamed<void>(SettingPageKeys.payPswSet);
-    } else if (index == 3) {
-      Get.toNamed<void>(SettingPageKeys.authenticationCenter);
-    } else if (index == 4) {
-      Get.toNamed<void>(SettingPageKeys.instructionManual);
-    } else if (index == 5) {
-      ProtocolUrls.privacyProtocol.gotoSimpleWebView();
-    } else if (index == 6) {
-    } else if (index == 7) {
-      Get.toNamed<void>(SettingPageKeys.versionDsc);
-    } else if (index == 8) {
-      Get.find<SignController>().signOut().then((value) => Get.back<void>());
-    }
   }
 }

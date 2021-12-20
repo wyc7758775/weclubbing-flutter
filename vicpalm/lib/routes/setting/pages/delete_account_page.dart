@@ -7,26 +7,24 @@ import 'package:com_weclubbing_vicpalm/routes/setting/controller/account_delete_
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/count_down/count_down.dart';
-import 'package:weclubbing_design/widgets/dialog/dialog.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/account_delete_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-///
+/// 注销账户
 @GetXRouteGetPage(
-    name: SettingPageKeys.accountDelete, binding: AccountDeleteBinding)
-class AccountDeletePage extends GetView<AccountDeleteController> {
-  ///
-  const AccountDeletePage({Key? key}) : super(key: key);
+  name: SettingPageKeys.settingDeleteAccount,
+  binding: AccountDeleteBinding,
+)
+class SettingDeleteAccountPage extends GetView<AccountDeleteController> {
+  /// 构造
+  const SettingDeleteAccountPage({Key? key}) : super(key: key);
 
   ///
   static const list = ['注销的账户', '验证码', '提交并注销'];
@@ -41,15 +39,8 @@ class AccountDeletePage extends GetView<AccountDeleteController> {
   Widget build(BuildContext context) {
     _accountDeleteController.phoneString(userInfo.phone);
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: const DSNavBar(
-          title: Text("账户注销",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-
+      backgroundColor: context.color_white,
+      appBar: const DSNavBar(titleText: '账户注销'),
       body:
           // Center(
           //   child:

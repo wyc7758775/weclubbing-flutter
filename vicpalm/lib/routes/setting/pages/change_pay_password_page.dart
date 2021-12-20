@@ -2,20 +2,22 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/pay_psw_setting_controller.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/pay_psw_setting_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
+//
 @GetXRouteGetPage(
-    name: SettingPageKeys.payPswSet, binding: PayPswChangePageBinding)
-class PayPswSettingPage extends GetView<dynamic> {
+    name: SettingPageKeys.settingChangePayPassword,
+    binding: PayPswChangePageBinding)
+class SettingChangePayPasswordPage extends GetView<dynamic> {
   // const PayPswSettingPage({Key? key}) : super(key: key);
   final _payPswSettingController = Get.find<PayPswSettingController>();
   final pswOldStr = "".obs;
@@ -51,7 +53,10 @@ class PayPswSettingPage extends GetView<dynamic> {
                 return Text(
                     _payPswSettingController.hasPin.value == false
                         ? (pswStr.value.length != 6 ? "设置支付密码" : "确认支付密码")
-                        : (pswOldStr.value.length != 6 || (pswOldStr.value.length == 6 && _payPswSettingController.hasPinTrue.value==false)
+                        : (pswOldStr.value.length != 6 ||
+                                (pswOldStr.value.length == 6 &&
+                                    _payPswSettingController.hasPinTrue.value ==
+                                        false)
                             ? "验证支付密码"
                             : pswStr.value.length != 6
                                 ? "设置新支付密码"
@@ -64,10 +69,14 @@ class PayPswSettingPage extends GetView<dynamic> {
               SizedBox(height: 12),
               Obx(() {
                 return Text(
-                    _payPswSettingController.hasPin.value == false?"请输入6位数字密码":
-                            pswOldStr.value.length != 6 || (pswOldStr.value.length == 6 && _payPswSettingController.hasPinTrue.value==false)
-                        ? "请输入当前支付密码验证身份"
-                        : "请输入6位数字密码",
+                    _payPswSettingController.hasPin.value == false
+                        ? "请输入6位数字密码"
+                        : pswOldStr.value.length != 6 ||
+                                (pswOldStr.value.length == 6 &&
+                                    _payPswSettingController.hasPinTrue.value ==
+                                        false)
+                            ? "请输入当前支付密码验证身份"
+                            : "请输入6位数字密码",
                     style: const TextStyle(
                         color: Color(0xffA0A0A0), fontSize: 14.0),
                     maxLines: 1,
@@ -80,25 +89,23 @@ class PayPswSettingPage extends GetView<dynamic> {
                 width: MediaQuery.of(context).size.width,
                 child: Obx(() {
                   return Stack(children: [
-
                     // Positioned(
                     //   left:0,
                     //   right:0,
                     //   top: 0,
                     //   bottom: 0,
                     //   child:
-                      Container(
-                        color: Colors.orange,
-                        child: DSField.password(
-                          maxLength: 6,
-                          value: "",
-                          visible: false,
-                          change: (text) {
-
-                            //
-                          },
-                        ),
+                    Container(
+                      color: Colors.orange,
+                      child: DSField.password(
+                        maxLength: 6,
+                        value: "",
+                        visible: false,
+                        change: (text) {
+                          //
+                        },
                       ),
+                    ),
 
                     // ),
 
@@ -109,8 +116,8 @@ class PayPswSettingPage extends GetView<dynamic> {
                                 _payPswSettingController.hasPin.value == true &&
                                 pswOldStr.value.length == 6)
                         ? Container(
-                      color:Colors.yellow,
-                          child: (DSField.password(
+                            color: Colors.yellow,
+                            child: (DSField.password(
                               maxLength: 6,
                               value: pswOldStr.value,
                               visible: false,
@@ -123,22 +130,24 @@ class PayPswSettingPage extends GetView<dynamic> {
                                         .personPinRightAction(
                                             pin: pswOldStr.value,
                                             block: (dynamic v) {
-
-                                              _payPswSettingController.hasPinTrue.value==false?pswOldStr(""):print("object");
-
+                                              _payPswSettingController
+                                                          .hasPinTrue.value ==
+                                                      false
+                                                  ? pswOldStr("")
+                                                  : print("object");
                                             })
                                     : print("object");
                                 //
                               },
                             )),
-                        )
+                          )
                         : (SizedBox()),
                     pswOldStr.value.length == 6 &&
                             pswStr.value.length != 6 &&
                             _payPswSettingController.hasPinTrue.value == true
                         ? Container(
-                      color:Colors.blue,
-                          child: (DSField.password(
+                            color: Colors.blue,
+                            child: (DSField.password(
                               maxLength: 6,
                               value: pswStr.value,
                               visible: false,
@@ -148,7 +157,7 @@ class PayPswSettingPage extends GetView<dynamic> {
                                 print("1密码" + text);
                               },
                             )),
-                        )
+                          )
                         : (SizedBox()),
 
                     (_payPswSettingController.hasPin.value == true &&
@@ -156,8 +165,8 @@ class PayPswSettingPage extends GetView<dynamic> {
                                 pswStr.value.length == 6) ||
                             pswStr.value.length == 6
                         ? Container(
-                      color:Colors.pink,
-                          child: DSField.password(
+                            color: Colors.pink,
+                            child: DSField.password(
                               maxLength: 6,
                               value: psw2Str.value,
                               visible: false,
@@ -185,7 +194,7 @@ class PayPswSettingPage extends GetView<dynamic> {
                                 ///
                               },
                             ),
-                        )
+                          )
                         : SizedBox()
 
                     // (pswStr.value.length != 6?DSField.password(
@@ -245,7 +254,8 @@ class PayPswSettingPage extends GetView<dynamic> {
                     ? ElevatedButton(
                         // color: Colors.blue,
                         onPressed: () {
-                          Get.toNamed<dynamic>(SettingPageKeys.payPswRetrieve);
+                          Get.toNamed<dynamic>(
+                              SettingPageKeys.settingResetPayPassword);
                         },
                         // () =>
                         // Navigator.pop(context, "我是返回值"),

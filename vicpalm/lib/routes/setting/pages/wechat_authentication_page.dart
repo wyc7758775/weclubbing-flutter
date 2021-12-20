@@ -1,22 +1,24 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/wechat_ac_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/wechat_ac_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
-@GetXRouteGetPage(name: SettingPageKeys.wechatAc, binding: WechatACBinding)
-class WechatACPage extends GetView<WechatACController> {
+@GetXRouteGetPage(
+  name: SettingPageKeys.settingWechatAuthentication,
+  binding: WechatACBinding,
+)
+class SettingWechatAuthenticationPage extends GetView<WechatACController> {
   ///
   // const WechatACPage({Key? key}) : super(key: key);
   // dynamic model = Get.arguments as dynamic;
@@ -76,14 +78,8 @@ class WechatACPage extends GetView<WechatACController> {
         ? _wechatACController.binding(true)
         : _wechatACController.binding(false);
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
-      appBar: const DSNavBar(
-          title: Text("微信认证",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
+      backgroundColor: context.color_bg,
+      appBar: const DSNavBar(titleText: '微信认证'),
       body: Center(
         child: Column(
           children: [

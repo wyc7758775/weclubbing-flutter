@@ -12,12 +12,12 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 /// 使用手册
 @GetXRouteGetPage(
-  name: SettingPageKeys.instructionManual,
+  name: SettingPageKeys.settingInstructionManual,
   binding: InstructionManualBinding,
 )
-class InstructionManualPage extends StatelessWidget {
+class SettingInstructionManualPage extends StatelessWidget {
   /// 构造
-  const InstructionManualPage({Key? key}) : super(key: key);
+  const SettingInstructionManualPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,8 @@ class InstructionManualPage extends StatelessWidget {
               title: '账户注销',
               arrowDirection: DSCellArrowDirection.right,
               onPress: () {
-                Get.toNamed<dynamic>(SettingPageKeys.accountCancel);
+                Get.toNamed<dynamic>(
+                    SettingPageKeys.settingDeleteAccountAction);
               },
             ),
           ],

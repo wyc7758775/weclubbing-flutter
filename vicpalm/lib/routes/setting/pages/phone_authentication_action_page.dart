@@ -18,10 +18,12 @@ export 'package:com_weclubbing_vicpalm/routes/setting/bindings/ac_action_binding
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
-@GetXRouteGetPage(name: SettingPageKeys.phoneAcAction, binding: AcActionBinding)
-class AcActionPage extends GetView<AcActionController> {
+@GetXRouteGetPage(
+    name: SettingPageKeys.settingPhoneAuthenticationAction,
+    binding: AcActionBinding)
+class SettingPhoneAuthenticationActionPage extends GetView<AcActionController> {
   ///
-  const AcActionPage({Key? key}) : super(key: key);
+  const SettingPhoneAuthenticationActionPage({Key? key}) : super(key: key);
 
   /// 设置控制器
   AcActionController get _acActionController => controller;
