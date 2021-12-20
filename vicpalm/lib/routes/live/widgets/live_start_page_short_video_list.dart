@@ -55,7 +55,7 @@ class _LiveStartPageShortVideoListState
               )!
                   .then((dynamic value) {
                 if (value != null) {
-                  _shortVideoListController.refresh();
+                  _shortVideoListController.refreshShortVideoListOfStartPage();
                 }
               });
             },
