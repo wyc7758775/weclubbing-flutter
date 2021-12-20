@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_draft_info_entity.dart';
@@ -44,6 +45,28 @@ mixin LiveStartShortVideoService {
         error: error,
         stackTrace: stackTrace,
       );
+    }
+  }
+
+  /// 删除短视频
+  /// wzj 2021/12/20 9:21
+  ///
+  /// 参数：
+  ///
+  /// * [id] 类型: [String], 必填 id，批量删除例子 1,2,3
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult?> deleteVoid({required String id}) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: LiveShortVideoApiKeys.removeShortVideoDraft,
+          query: <String, String>{"ids": id});
+      return _result;
+    } catch (e) {
+      Logger().debug("deleteVoid", error: e);
     }
   }
 }

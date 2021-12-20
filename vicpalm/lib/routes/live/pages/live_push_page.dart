@@ -74,8 +74,9 @@ class LivePushPage extends GetView<LivePushController> {
             margin: const EdgeInsets.only(top: 5, right: 10),
             child: DSTouchable(
               onPress: controller.closePushRoom,
-              child: const Padding(
-                padding: EdgeInsets.all(10),
+              child: const SizedBox(
+                width: 50,
+                height: 50,
                 child: Icon(
                   Icons.close,
                   size: 24,

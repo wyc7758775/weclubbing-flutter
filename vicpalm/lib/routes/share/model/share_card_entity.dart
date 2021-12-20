@@ -5,7 +5,6 @@ class ShareCardEntity {
     this.workId,
     this.workerId,
     this.merchantCode,
-    this.shareId,
     this.userId,
     this.clerkCode,
   })  : assert(workId != null && workId.isNotEmpty),

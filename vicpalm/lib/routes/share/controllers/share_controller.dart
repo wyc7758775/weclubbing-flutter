@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/wechat_appId_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/share_path.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
@@ -63,6 +66,9 @@ enum SharePath {
 
   ///h5
   h5,
+
+  ///海报
+  poster,
 }
 
 ///分享控制器
@@ -70,6 +76,12 @@ class ShareController extends GetxController with ShareService {
   ///
   ShareController();
   final _userController = Get.find<UserController>();
+
+  ///
+  final _wechatParams = WechatAppIdEntity().obs;
+
+  ///
+  WechatAppIdEntity get wechatParams => _wechatParams.value;
 
   ///  初始化
   @override
@@ -122,6 +134,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;
@@ -133,7 +149,11 @@ class ShareController extends GetxController with ShareService {
     }
     if (callBack != null) {
       callBack(await packParams(
-          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          model: model.toMap()));
     }
   }
 
@@ -181,6 +201,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;
@@ -190,9 +214,16 @@ class ShareController extends GetxController with ShareService {
       default:
         break;
     }
+
+    final params = await packParams(
+        type: type,
+        path: path,
+        userId: userId,
+        wxMinId: wxMinId,
+        model: model.toMap());
+
     if (callBack != null) {
-      callBack(await packParams(
-          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+      callBack(params);
     }
   }
 
@@ -240,6 +271,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;
@@ -252,7 +287,11 @@ class ShareController extends GetxController with ShareService {
 
     if (callBack != null) {
       callBack(await packParams(
-          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          model: model.toMap()));
     }
   }
 
@@ -299,6 +338,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;
@@ -310,7 +353,11 @@ class ShareController extends GetxController with ShareService {
     }
     if (callBack != null) {
       callBack(await packParams(
-          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          model: model.toMap()));
     }
   }
 
@@ -357,6 +404,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;
@@ -368,7 +419,11 @@ class ShareController extends GetxController with ShareService {
     }
     if (callBack != null) {
       callBack(await packParams(
-          type: type, path: path, wxMinId: wxMinId, model: model.toMap()));
+          type: type,
+          path: path,
+          userId: userId,
+          wxMinId: wxMinId,
+          model: model.toMap()));
     }
   }
 
@@ -377,6 +432,7 @@ class ShareController extends GetxController with ShareService {
     required ShareType type,
     required SharePath path,
     required String wxMinId,
+    required String userId,
     required Map<String, dynamic> model,
   }) async {
     final rModel = ShareCallbackEntity();
@@ -386,6 +442,7 @@ class ShareController extends GetxController with ShareService {
     final batchId = await getBatchId(param);
 
     if (batchId != "") {
+      rModel.batchId = batchId;
       rModel.userName = wxMinId;
       final pathMini = SharePathKeys.miniPath[miniShareKey] ?? "";
       final pathH5 = getH5Path(type: type);
@@ -394,6 +451,37 @@ class ShareController extends GetxController with ShareService {
       }
       if (pathH5 != "") {
         rModel.link = pathH5 + "?batchId=" + batchId;
+      }
+    }
+
+    ///如果是海报的话
+    if (path == SharePath.poster) {
+      String wxId = AppConfig.wxAppId;
+      String miniPath = SharePathKeys.miniPath[miniShareKey] ?? "";
+      if (wechatParams.appId != null &&
+          wechatParams.appId != "" &&
+          wechatParams.sameSubject != null &&
+          wechatParams.json != null) {
+        String appId = wechatParams.appId ?? "";
+        final sameProject = wechatParams.sameSubject;
+        dynamic json = jsonDecode(wechatParams.json ?? "");
+        final posterType = SharePathKeys.miniConfigKey[miniShareKey];
+        if (sameProject == 1 &&
+            json[posterType] != null &&
+            json[posterType] != "") {
+          wxId = appId;
+          miniPath = json[posterType] as String;
+        }
+      }
+      if (batchId != "") {
+        final qrCode = await getWxmlQrcodeMap(
+            userId: userId,
+            scene: "batchId=" + batchId,
+            appId: wxId,
+            size: "500",
+            page: miniPath,
+            loading: true);
+        rModel.miniQrcode = qrCode;
       }
     }
 
@@ -410,6 +498,7 @@ class ShareController extends GetxController with ShareService {
     ///获取到微信信息
     final result = await getWechatAppId(
         key: "merchantCode", value: merchantCode, type: "wxml");
+    _wechatParams(result);
     int sameSubject = 0; //是否同一个主体
     bool sameSubjectPathsReal = false; //是否配置有路径
     if (result != null &&
@@ -419,6 +508,8 @@ class ShareController extends GetxController with ShareService {
       sameSubject = result.sameSubject ?? 0;
 
       final projects = result.json ?? "";
+
+      ///dynamic mapSameObject = jsonDecode(projects);
 
       final typeKey = SharePathKeys.miniConfigKey[miniShareKey] ?? "";
       if (typeKey != "" && projects.indexOf(typeKey) > 0) {

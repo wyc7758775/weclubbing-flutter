@@ -10,4 +10,7 @@ class LiveShortVideoPageKeys {
 
   /// 直播-短视频-编辑
   static const String liveShortVideoEditPage = '/liveShortVideoEditPage';
+
+  /// 直播-短视频-视频预览页
+  static const String liveShortVideoPreviewPage = '/liveShortVideoPreviewPage';
 }

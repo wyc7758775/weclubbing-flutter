@@ -218,4 +218,10 @@ class LiveStartShortVideoController extends GetxController
       LiveShortVideoPageKeys.liveShortVideoEditPage,
     );
   }
+
+  ///  删除短视频
+  Future<void> shortVoidDelete({required String id}) async {
+    final result = await deleteVoid(id: id);
+    DSToast.show(text: result?.message);
+  }
 }

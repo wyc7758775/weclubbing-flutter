@@ -8,4 +8,10 @@ class ShareCallbackEntity {
 
   ///小程序id  gh开头
   String? userName;
+
+  ///小程序二维码图片
+  String? miniQrcode;
+
+  ///暂存一个id
+  String? batchId;
 }
