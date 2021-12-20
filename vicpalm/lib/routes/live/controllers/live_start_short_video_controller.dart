@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/commons/short_video_utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_short_video_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 短视频控制器
 class LiveStartShortVideoController extends GetxController
@@ -77,5 +78,11 @@ class LiveStartShortVideoController extends GetxController
         }
       }
     }
+  }
+
+  ///  删除短视频
+  Future<void> shortVoidDelete({required String id}) async {
+    final result = await deleteVoid(id: id);
+    DSToast.show(text: result?.message);
   }
 }
