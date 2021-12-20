@@ -162,9 +162,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                     }).toList(),
                   ),
                 ),
-                const SizedBox(
-                  width: 8,
-                ),
+                const SizedBox(width: 8),
                 DSTouchable(
                   onPress: () async {
                     final typeIndex = (await Get.toNamed<dynamic>(
@@ -191,9 +189,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
               height: 40,
               child: Row(
                 children: [
-                  const SizedBox(
-                    width: 10,
-                  ),
+                  const SizedBox(width: 10),
                   DSTouchable(
                     onPress: () async {
                       await showDialog<dynamic>(
