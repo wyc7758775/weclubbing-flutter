@@ -421,24 +421,24 @@ class ShareDialog extends StatelessWidget {
 
     final goods = goodsData;
     if (goods != null) {
-      final param = ShareMerchantEntity(
-        code: goodsData!.code,
-        eventCode: goodsData!.code,
-        merchantCode: goodsData!.merchant!.code,
-        userId: _userController.userInfo.id,
-        clerkCode: _userController.userInfo.code,
-      );
-      _shareController.getShareMerchant(
-          type: ShareType.product,
-          path: SharePath.mini,
-          model: param,
-          callBack: (ShareCallbackEntity result) async {
-            switch (types) {
-              case ShareTypes.wechat:
-                showGoodsWechat(result);
-                break;
-            }
-          });
+      // final param = ShareMerchantEntity(
+      //   code: goodsData!.code,
+      //   eventCode: goodsData!.code,
+      //   merchantCode: goodsData!.merchant!.code,
+      //   userId: _userController.userInfo.id,
+      //   clerkCode: _userController.userInfo.code,
+      // );
+      // _shareController.getShareMerchant(
+      //     type: ShareType.product,
+      //     path: SharePath.mini,
+      //     model: param,
+      //     callBack: (ShareCallbackEntity result) async {
+      //       switch (types) {
+      //         case ShareTypes.wechat:
+      //           showGoodsWechat(result);
+      //           break;
+      //       }
+      //     });
     }
   }
 
@@ -477,7 +477,6 @@ class ShareDialog extends StatelessWidget {
         break;
       case ShareTypes.wechat:
         if (action == 0) {
-          showGoodsWechat();
         } else if (action == 1) {
           showMerchantWechat();
         } else if (action == 2) {
