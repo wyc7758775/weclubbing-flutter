@@ -178,11 +178,11 @@ class ProductManageController extends GetxController with GoodsManageService {
   /// 路由跳转 1. key 2.params
   void navRouters(String key) {
     if (key == "新增实体商品") {
-      _goodsManageTypeSelectController.eventNewNavRoutes(false);
+      // _goodsManageTypeSelectController.eventNewNavRoutes(false);
     }else if (key == "新增虚拟商品") {
-      _goodsManageTypeSelectController.eventNewNavRoutes(true);
+      // _goodsManageTypeSelectController.eventNewNavRoutes(true);
     }else if (key == "从货源中新建") {
-      _goodsManageTypeSelectController.productEventNewNavRoutes(true);
+
     }else if (key == "企业货源广场") {
       Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
     }

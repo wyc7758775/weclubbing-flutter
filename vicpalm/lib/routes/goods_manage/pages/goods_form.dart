@@ -17,7 +17,6 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
@@ -31,22 +30,33 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
     MustSignIn,
   ],
 )
-class GoodsForm extends StatefulWidget {
-  ///
-  const GoodsForm({Key? key}) : super(key: key);
-
-  @override
-  _GoodsFormState createState() => _GoodsFormState();
-}
-
-class _GoodsFormState extends State<GoodsForm> {
+class GoodsForm extends GetView<dynamic> {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
+
+  ///
+  GoodsForm({Key? key}) : super(key: key) {
+    if (Get.arguments != null) {
+      // 当前正在发布的商品类型 EventType
+      final dynamic eventType = Get.arguments['eventType'];
+      // 当前使用场景 GoodsPublishSceneType
+      final dynamic sceneType = Get.arguments['sceneType'];
+      // 是否是发布虚拟商品
+      final dynamic isVirtual = Get.arguments['isVirtual'];
+      if (eventType != null) {
+        _goodsFormController.eventType = eventType as EventType;
+      }
+      if (sceneType != null) {
+        _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
+      }
+      if (isVirtual != null) {
+        _goodsFormController.isVirtual = isVirtual as bool;
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +109,7 @@ class _GoodsFormState extends State<GoodsForm> {
   }
 
   Widget _buildTitleBar(BuildContext context) {
-    String title = _goodsTypeSelectController.titles[_goodsTypeSelectController.eventType] ?? "";
+    String title = GoodsManageConstantsKeys.titles[_goodsFormController.eventType] ?? "";
     Widget mainTitle = Text(title,
         style: const TextStyle(
             color: CustomTheme.naviBarTitleColor, //设置字体颜色
@@ -107,7 +117,7 @@ class _GoodsFormState extends State<GoodsForm> {
             fontFamily: CustomTheme.fontFamily //设置字体大小ß
         ));
 
-    String subTitle = _goodsTypeSelectController.eventType == EventType.inreward ? "公域流量" : "私域流量+直播";
+    String subTitle = _goodsFormController.eventType == EventType.inreward ? "公域流量" : "私域流量+直播";
     return Column(
       children: [
         mainTitle,
