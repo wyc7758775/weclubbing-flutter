@@ -39,6 +39,8 @@ class _LiveStartPageShortVideoListState
       backgroundColor: context.color_white,
       resizeToAvoidBottomInset: false,
       body: DSList<LiveGetShortVideoListItem>.sliver(
+        listController:
+            _shortVideoListController.shortVideoListControllerOfStartPage,
         header: _draftItem,
         listType: DSListType.waterfallFlowView,
         waterfallFlowMainAxisSpacing: 12,

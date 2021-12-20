@@ -41,10 +41,12 @@ class AliyunOssUpload {
       final argMap =
           (call.arguments ?? <String, dynamic>{}) as Map<String, dynamic>;
 
-      analysisResult(
-        call: call,
-        result: argMap,
-      );
+      try {
+        analysisResult(
+          call: call,
+          result: argMap,
+        );
+      } catch (_) {}
 
       if (call.method == AliyunOssMethod.onUploading) {
         return _onUploading(argMap);
@@ -248,7 +250,7 @@ class AliyunOssUpload {
 
     final uploadId = temp?["uploadId"].toString();
 
-    if (uploadId == null) {
+    if (uploadId == null || uploadId.isEmpty) {
       return;
     }
 

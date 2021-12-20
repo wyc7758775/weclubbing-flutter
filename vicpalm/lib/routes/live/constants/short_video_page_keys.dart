@@ -3,4 +3,11 @@ class LiveShortVideoPageKeys {
   /// 直播-短视频-草稿箱列表
   static const String liveShortVideoDraftListPage =
       '/liveShortVideoDraftListPage';
+
+  /// 直播-短视频-选择商品列表
+  static const String liveShortVideoSelectGoodsListPage =
+      '/liveShortVideoSelectGoodsListPage';
+
+  /// 直播-短视频-编辑
+  static const String liveShortVideoEditPage = '/liveShortVideoEditPage';
 }

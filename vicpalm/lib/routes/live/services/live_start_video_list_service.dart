@@ -1,8 +1,13 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_cache_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_goods_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
+import 'package:dio_http_cache/dio_http_cache.dart';
 
 /// 视频列表数据层服务
 mixin LiveStartVideoListService {
@@ -60,6 +65,46 @@ mixin LiveStartVideoListService {
     } catch (error, stackTrace) {
       Logger().debug(
         'removeShortVideoDraftService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  /// 获取短视频商品列表
+  Future<LiveGetShortVideoGoodsListEntity?> getShortVideoGoodsListService({
+    int pageIndex = 1,
+    int pageLimit = 20,
+    required String storeCode,
+    bool forceRefresh = false,
+  }) async {
+    try {
+      final _query = <String, dynamic>{
+        'pageIndex': pageIndex,
+        'pageLimit': pageLimit,
+        'storeCode': storeCode,
+        'statuses': json.encode([1]),
+        'productStatus': json.encode([1]),
+        // 排除名片商城
+        'excludedTypeCodes': json.encode(['inreward']),
+      };
+      final _result =
+          await ApiClient().getResult<LiveGetShortVideoGoodsListEntity>(
+        path: LiveShortVideoApiKeys.getShortVideoGoodsList,
+        query: _query,
+        options: buildCacheOptions(
+          const Duration(minutes: 5),
+          primaryKey: LiveShortVideoCacheKeys.getShortVideoGoodsList,
+          subKey: _query.toString(),
+          forceRefresh: forceRefresh,
+        ),
+      );
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getShortVideoGoodsListService',
         error: error,
         stackTrace: stackTrace,
       );
