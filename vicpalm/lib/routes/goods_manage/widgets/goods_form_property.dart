@@ -75,6 +75,7 @@ class GoodsFormProperty extends StatelessWidget {
                           SizedBox(
                             width: 100,
                             child: TextField(
+                              controller: _goodsFormController.discountPriceController,
                               keyboardType: TextInputType.number,
                               style: context.t14.color_27292b(context),
                               decoration: InputDecoration(
@@ -209,6 +210,7 @@ class GoodsFormProperty extends StatelessWidget {
                           SizedBox(
                             width: 100,
                             child: TextField(
+                              controller: _goodsFormController.autoFinishTimeController,
                               keyboardType: TextInputType.number,
                               textAlign: TextAlign.end,
                               style: context.t14.color_27292b(context),
@@ -223,9 +225,7 @@ class GoodsFormProperty extends StatelessWidget {
                                 contentPadding:
                                     EdgeInsets.all(context.wbSize.s10),
                               ),
-                              onChanged: (value) {
-                                _goodsFormController.autoFinishTime = value;
-                              },
+                              onChanged: (value) {},
                               inputFormatters: [
                                 DSTextInputMaskFormatter(mask: '[999]')
                               ],

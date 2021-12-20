@@ -4,19 +4,15 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_sku_custom_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/batch_sku_input.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -25,7 +21,6 @@ import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
@@ -49,32 +44,28 @@ enum SKUPropertyType {
     MustSignIn,
   ],
 )
-class GoodsFormSkuCustom extends StatefulWidget {
-  ///
-  const GoodsFormSkuCustom({Key? key}) : super(key: key);
-
-  @override
-  _GoodsFormSkuCustomState createState() => _GoodsFormSkuCustomState();
-}
-
-class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
+class GoodsFormSkuCustom extends GetView<dynamic> {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
 
   /// sku 控制器
   final _goodsFormSkuCustomController =
-      Get.find<GoodsFormSkuCustomController>();
+  Get.find<GoodsFormSkuCustomController>();
 
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
-
-  /// sku 控制器
-  final _userController = Get.find<UserController>();
-
-  @override
-  void initState() {
-    super.initState();
-    /// 获取规格清单
+  ///
+  GoodsFormSkuCustom({Key? key}) : super(key: key) {
+    if (_goodsFormController.skuPropertyList.isNotEmpty) {
+      _goodsFormSkuCustomController.skuPropertyList
+          .addAll(_goodsFormController.skuPropertyList);
+    }
+    if (_goodsFormController.skuInputList.isNotEmpty) {
+      _goodsFormSkuCustomController.skuInputList
+          .addAll(_goodsFormController.skuInputList);
+    }
+    if (_goodsFormController.rebateBonusSkuController.text.isNotEmpty) {
+      _goodsFormSkuCustomController.rebateBonusSkuController.text =
+          _goodsFormController.rebateBonusSkuController.text;
+    }
     _goodsFormSkuCustomController.getSpecList().then((value) {
       skuPop();
     });
@@ -183,6 +174,8 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
 
   /// 已选择的规格数组item
   Widget _buildSkuProperty(int mIndex) {
+    final BuildContext context = Get.context!;
+
     final item = _goodsFormSkuCustomController.skuPropertyList[mIndex];
     final List<Widget> skuProperty = [];
     for (int sIndex = 0; sIndex < item.customSkuList.length; sIndex++) {
@@ -289,6 +282,7 @@ class _GoodsFormSkuCustomState extends State<GoodsFormSkuCustom> {
 
   /// sku规格弹框
   void skuPop() {
+    final BuildContext context = Get.context!;
     showModalBottomSheet<Widget>(
         context: context,
         enableDrag: false,
