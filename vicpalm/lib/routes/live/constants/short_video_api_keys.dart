@@ -9,4 +9,7 @@ class LiveShortVideoApiKeys {
 
   /// 删除短视频草稿
   static const String removeShortVideoDraft = "/remote/biz/video/delete";
+
+  /// 获取选择商品列表
+  static const String getShortVideoGoodsList = '/order/fastevent/storePage';
 }

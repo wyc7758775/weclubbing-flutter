@@ -527,7 +527,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                               array.add(item.url ?? "");
                             }
                           }
-                          _controller.albumBg.value = array;
+                          //_controller.albumBg = array;
                         }
                       },
                     ),

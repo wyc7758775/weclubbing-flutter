@@ -62,10 +62,25 @@ class Util {
     return 'EntityProduct';
   }
 
-  /// fen2yuan
-  static String getPriceInFen2yuan(String paramsPrice, {bool sample = false}) {
-    final double tempPrice = double.parse(paramsPrice);
-    final double filterYuan = tempPrice / 100;
+  /// yuan2fen kg2g
+  static String getPriceInYuan2Fen(String paramsPrice, {int coefficient = 100}) {
+    final double? tempPrice = double.tryParse(paramsPrice);
+    if (tempPrice == null) {
+      return "";
+    }
+    final double filterFen = tempPrice * coefficient;
+    final String finalPrice = filterFen.toString();
+
+    return finalPrice;
+  }
+
+  /// fen2yuan kg2g
+  static String getPriceInFen2yuan(String paramsPrice, {bool sample = false, int coefficient = 100}) {
+    final double? tempPrice = double.tryParse(paramsPrice);
+    if (tempPrice == null) {
+      return "";
+    }
+    final double filterYuan = tempPrice / coefficient;
     final String finalPrice = sample
         ? filterRadixPoint(filterYuan).toString()
         : filterZeroPoint(filterYuan);

@@ -1,5 +1,52 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+
+import 'goods_play_type.dart';
+
 /// 常量
 class GoodsManageConstantsKeys {
+
+  /// 商品发布/编辑场景 数组列举
+  static List<GoodsPublishSceneType> eventSceneList = [
+    GoodsPublishSceneType.eventNew,
+    GoodsPublishSceneType.eventEdit,
+    GoodsPublishSceneType.productEventNew
+  ];
+
+  ///
+  static Map<EventType, String> titles = {
+    EventType.orginal: GoodsManageCopywriting.orginalText,
+    EventType.universalRebate: GoodsManageCopywriting.universalRebateText,
+    EventType.inreward: GoodsManageCopywriting.inrewardText
+  };
+
+  ///
+  static Map<EventType, String> subNames = {
+    EventType.orginal: GoodsManageCopywriting.originalSubhead,
+    EventType.universalRebate: GoodsManageCopywriting.universalRebateSubhead,
+    EventType.inreward: GoodsManageCopywriting.inrewardSubhead
+  };
+
+  ///
+  static Map<EventType, String> tags = {
+    EventType.orginal: GoodsManageCopywriting.publicDomainTraffic,
+    EventType.universalRebate: GoodsManageCopywriting.publicDomainTraffic,
+    EventType.inreward: '${GoodsManageCopywriting.privateTraffic}+直播'
+  };
+
+  ///
+  static Map<EventType, Object> tagsColors = {
+    EventType.orginal: DSColors.black6,
+    EventType.universalRebate: DSColors.black6,
+    EventType.inreward: DSColors.color_FF6300
+  };
+
+  ///
+  static Map<EventType, Object> titleColors = {
+    EventType.orginal: DSColors.color_F8CA93,
+    EventType.universalRebate: DSColors.blue,
+    EventType.inreward: DSColors.color_FF6300
+  };
+
 }
 
 /// 列表类别
@@ -41,4 +88,3 @@ enum GoodsPublishSceneType {
   /// 使用货源发布商品
   productEventNew,
 }
-

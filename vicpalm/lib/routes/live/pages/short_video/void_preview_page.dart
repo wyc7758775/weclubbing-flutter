@@ -2,12 +2,12 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
@@ -19,9 +19,10 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 
-@GetXRouteGetPage(name: LiveShortVideoPageKeys.liveShortVideoPreviewPage)
-
 ///  视频预览
+@GetXRouteGetPage(
+  name: LiveShortVideoPageKeys.liveShortVideoPreviewPage,
+)
 class VoidPreviewPage extends StatefulWidget {
   ///  构造
   const VoidPreviewPage({Key? key}) : super(key: key);
@@ -37,6 +38,9 @@ class _VoidPreviewPageState extends State<VoidPreviewPage> {
   ///  阿里播放控制器
   late AliPlayerController playController;
 
+  ///  控制器
+  final controller = Get.find<LiveStartShortVideoController>();
+
   String url = "";
 
   @override
@@ -50,9 +54,18 @@ class _VoidPreviewPageState extends State<VoidPreviewPage> {
       Logger().debug("URL 转化失败", error: e);
     }
     if (url != "") {
-      playController =
-          AliPlayerController(url: url, autoPlay: true, looping: true);
+      playController = AliPlayerController(
+          url: url,
+          autoPlay: true,
+          looping: true,
+          playerId: item.id.toString());
     }
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    playController.dispose();
   }
 
   @override
@@ -119,7 +132,13 @@ class _VoidPreviewPageState extends State<VoidPreviewPage> {
   Widget delete() {
     return DSTouchable(
       onPress: () {
-        print("删除");
+        DSDialog.show(
+            titleText: "温馨提示",
+            contentWidget: const Text("删除选中视频?"),
+            onConfirm: () {
+              controller.shortVoidDelete(id: item.id.toString());
+              Get.back<dynamic>(result: true);
+            });
       },
       child: Column(
         children: [
@@ -147,7 +166,11 @@ class CommodityItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var headImg = Commons.getGoodsImg(orderEvent?.image)[0].toString();
+    String headImg = "";
+    String? typeCode = orderEvent?.typeCode;
+    if (orderEvent?.image != "") {
+      headImg = Commons.getGoodsImg(orderEvent?.image)[0].toString();
+    }
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(GoodsPageKeys.goodsDetailsPage,
@@ -167,7 +190,7 @@ class CommodityItem extends StatelessWidget {
                     margin: const EdgeInsets.all(5),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8.0),
-                      child: DSImage.network(headImg),
+                      child: DSImage.network(headImg, width: 75, height: 75),
                     ),
                   ),
                   Expanded(
@@ -186,16 +209,19 @@ class CommodityItem extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        (Util.getGoodsTypeText(
-                                    orderEvent?.eventTypeName ?? "") ==
-                                "EntityProduct")
-                            ? "实体商品"
-                            : (Util.getGoodsTypeText(
-                                        orderEvent?.eventTypeName ?? "") ==
-                                    "VirtualProduct")
-                                ? "虚拟商品"
-                                : "定金商品",
-                        style: context.t14.color_black(context),
+                        typeCode == 'virtual'
+                            ? '虚拟商品'
+                            : typeCode == 'deposit'
+                                ? '定金商品'
+                                : typeCode == 'logistics'
+                                    ? '物流商品'
+                                    : typeCode == 'service'
+                                        ? '到店商品'
+                                        : typeCode == 'estate'
+                                            ? '定金商品'
+                                            : "",
+                        style:
+                            context.t12.copyWith(color: DSColors.color_FFB74D),
                       ),
                     ],
                   ))

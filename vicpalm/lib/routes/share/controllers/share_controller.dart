@@ -404,6 +404,10 @@ class ShareController extends GetxController with ShareService {
         //小程序加上路由的key
         model.key = SharePathKeys.miniPageKeys[miniShareKey];
         break;
+      case SharePath.poster:
+        //小程序加上路由的key
+        model.key = SharePathKeys.miniPageKeys[miniShareKey];
+        break;
       case SharePath.h5:
         //H5加上独立小程序的id和路径
         model.wxMinId = wxMinId;

@@ -1,15 +1,12 @@
-import 'dart:async';
-
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/constants/protocol_urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
-import 'package:flutter/material.dart';
-
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/setting_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
+import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
@@ -18,7 +15,7 @@ export 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 
-///
+/// 设置
 @GetXRouteGetPage(
   name: SettingPageKeys.setting,
   binding: SettingPageBinding,
@@ -118,45 +115,22 @@ class SettingPage extends GetView<SettingController> {
 
   void _pressAction(int index) {
     if (index == 0) {
-      Get.toNamed<dynamic>(SettingPageKeys.info);
+      Get.toNamed<void>(SettingPageKeys.info);
     } else if (index == 1) {
-      Get.toNamed<dynamic>(SettingPageKeys.pswChange);
+      Get.toNamed<void>(SettingPageKeys.pswChange);
     } else if (index == 2) {
-      Get.toNamed<dynamic>(SettingPageKeys.payPswSet);
+      Get.toNamed<void>(SettingPageKeys.payPswSet);
     } else if (index == 3) {
-      Get.toNamed<dynamic>(SettingPageKeys.authenticationCenter);
+      Get.toNamed<void>(SettingPageKeys.authenticationCenter);
     } else if (index == 4) {
-      Get.toNamed<dynamic>(SettingPageKeys.instructionManual);
+      Get.toNamed<void>(SettingPageKeys.instructionManual);
     } else if (index == 5) {
-      Get.toNamed<dynamic>(SettingPageKeys.applyAgreement,parameters: {"title":"隐私政策"});
+      ProtocolUrls.privacyProtocol.gotoSimpleWebView();
     } else if (index == 6) {
-      DSDialog.show(
-          titleText: "预充值说明",
-          labelText:
-          "确定清除缓存吗？",
-          confirmText: "确定",
-          onConfirm: (){
-            final _toastCancel = DSToast.show(type: DSToastType.loading, text: '正在清理缓存……');
-            Timer(Duration(seconds: 2), ()  {
-              print("2秒后执行");
-              _toastCancel();
-              DSToast.show(text:  "清除成功" as String);
-            });
-
-      }
-      );
-
     } else if (index == 7) {
-      Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
+      Get.toNamed<void>(SettingPageKeys.versionDsc);
     } else if (index == 8) {
       Get.find<SignController>().signOut().then((value) => Get.back<void>());
     }
   }
-
-
-
-
-
-
-
 }

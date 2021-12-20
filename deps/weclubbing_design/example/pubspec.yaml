@@ -3,7 +3,7 @@ dependencies:
   cupertino_icons: ^1.0.2
   flutter:
     sdk: flutter
-  get: ^4.1.4
+  get: ^4.6.1
   get_x_route_annotation:
     path: ../../get_x_route/annotation
   weclubbing_design:

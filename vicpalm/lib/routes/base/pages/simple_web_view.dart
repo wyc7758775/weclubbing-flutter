@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -28,7 +26,13 @@ class SimpleWebViewProps {
 @GetXRouteGetPage(name: BasePageKeys.simpleWebView)
 class SimpleWebView extends StatefulWidget {
   ///
-  const SimpleWebView({Key? key}) : super(key: key);
+  const SimpleWebView({
+    Key? key,
+    this.props,
+  }) : super(key: key);
+
+  /// 参数
+  final SimpleWebViewProps? props;
 
   /// 创建状态
   @override
@@ -38,13 +42,23 @@ class SimpleWebView extends StatefulWidget {
 class _SimpleWebViewState extends State<SimpleWebView> {
   @override
   Widget build(BuildContext context) {
-    final _props = Get.arguments as SimpleWebViewProps;
-    if (_props.url == null) {
-      return const SizedBox.shrink();
+    final _arguments = Get.arguments as SimpleWebViewProps?;
+    final _props = widget.props ?? _arguments;
+
+    PreferredSizeWidget? _appBar;
+    if (_props != null && _props.title != null) {
+      _appBar = DSNavBar(titleText: _props.title);
     }
+
+    Widget _body = const SizedBox.shrink();
+    if (_props != null && _props.url != null) {
+      _body = WebView(initialUrl: _props.url);
+    }
+
     return Scaffold(
-      appBar: DSNavBar(titleText: _props.title),
-      body: WebView(initialUrl: _props.url),
+      resizeToAvoidBottomInset: false,
+      appBar: _appBar,
+      body: _body,
     );
   }
 }

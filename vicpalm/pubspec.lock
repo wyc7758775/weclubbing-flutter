@@ -379,6 +379,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.2"
+  date_format:
+    dependency: "direct main"
+    description:
+      name: date_format
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.4"
   dbus:
     dependency: transitive
     description:
@@ -920,6 +927,13 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0"
+  nanoid:
+    dependency: "direct main"
+    description:
+      name: nanoid
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.0"
   nested:
     dependency: transitive
     description:

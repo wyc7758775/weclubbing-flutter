@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -58,6 +57,7 @@ class DSToast extends StatelessWidget {
     AlignmentGeometry? align,
     DSToastPosition? position,
     String? text,
+    Widget? textWidget,
     IconData? icon,
     TextAlign? textAlign,
     bool multiline = false,
@@ -131,6 +131,7 @@ class DSToast extends StatelessWidget {
           cancel: cancel,
           type: type,
           text: text,
+          textWidget: textWidget,
           icon: icon,
           textAlign: textAlign,
           multiline: multiline,
@@ -190,6 +191,7 @@ class DSToast extends StatelessWidget {
     Key? key,
     required this.cancel,
     this.type = DSToastType.text,
+    this.textWidget,
     this.text,
     this.icon,
     this.textAlign,
@@ -208,6 +210,9 @@ class DSToast extends StatelessWidget {
 
   /// 文本
   final String? text;
+
+  /// 文本组件
+  final Widget? textWidget;
 
   /// 图标
   final IconData? icon;
@@ -311,15 +316,18 @@ class DSToast extends StatelessWidget {
               if (_iconWidget != null) _iconWidget,
               if (_iconWidget != null)
                 SizedBox(height: _toastThemeData.iconTextSpacer),
-              if (text != null && text!.isNotEmpty)
-                DSText(
-                  data: text,
-                  style: _textStyle,
-                  textAlign: textAlign ?? TextAlign.center,
-                  softWrap: _maxLines > 1,
-                  maxLines: _maxLines,
-                  overflow: TextOverflow.clip,
-                ),
+              if (textWidget != null || (text != null && text!.isNotEmpty))
+                if (textWidget != null)
+                  textWidget!
+                else
+                  DSText(
+                    data: text,
+                    style: _textStyle,
+                    textAlign: textAlign ?? TextAlign.center,
+                    softWrap: _maxLines > 1,
+                    maxLines: _maxLines,
+                    overflow: TextOverflow.clip,
+                  ),
             ],
           ),
         );
