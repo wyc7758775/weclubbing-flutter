@@ -157,21 +157,20 @@ class LiveStartShortVideoController extends GetxController
         stream: uploadController.uploadProgressStream,
         builder: (context, snapshot) {
           final _item = snapshot.data;
-          final _progress = max<double>(
+          final _progress = min<double>(
               1,
               _item != null && _item.uploadId == shortVideoUploadItem.uploadId
                   ? _item.progress
                   : 0);
           if (_item != null &&
-              (_item.progress >= 1 ||
-                  _item.status == AliyunOssUploadStatus.successed ||
+              (_item.status == AliyunOssUploadStatus.successed ||
                   _item.status == AliyunOssUploadStatus.failed)) {
             _shortVideoUploadItem(_item);
             _cancelToast?.call();
             _cancelToast = null;
           }
           return Text(
-            '上传中${(_progress * 100).toInt().toString()}%',
+            '上传${(_progress * 100).toInt().toString()}%',
             style: context.t12.color_white(context),
           );
         },
