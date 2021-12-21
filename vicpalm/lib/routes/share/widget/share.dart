@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
@@ -23,7 +23,6 @@ import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
-import 'package:get/get.dart';
 
 /// 分享
 enum ShareTypes {
@@ -44,6 +43,9 @@ enum ShareTypes {
 
   /// 短信
   msg,
+
+  /// 名片商城
+  cardShop,
 }
 
 /// 分享对话框
@@ -57,6 +59,7 @@ class Share {
     CompanyInfo? merchantData,
     ChatroomInfo? chatroomInfo,
     MerchantInfo? liveMerchantInfo,
+    CardInfoResponseData? cardInfoResponseData,
   }) {
     types ??= [
       ShareTypes.post,
@@ -72,6 +75,7 @@ class Share {
       merchantData: merchantData,
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
+      cardInfoResponseData: cardInfoResponseData,
     ));
   }
 
@@ -86,8 +90,19 @@ class Share {
   }
 
   /// 分享名片
-  static void shareCard({required String cardCode}) {
-    show(action: 2);
+  static void shareCard({required CardInfoResponseData cardData}) {
+    show(
+      action: 3,
+      cardInfoResponseData: cardData,
+      types: [
+        ShareTypes.cardShop,
+        ShareTypes.post,
+        ShareTypes.wechat,
+        ShareTypes.moments,
+        ShareTypes.link,
+        ShareTypes.team,
+      ],
+    );
   }
 
   /// 分享直播间
@@ -121,6 +136,7 @@ class ShareDialog extends StatelessWidget {
     this.merchantData,
     this.chatroomInfo,
     this.liveMerchantInfo,
+    this.cardInfoResponseData,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -143,6 +159,9 @@ class ShareDialog extends StatelessWidget {
   /// 直播间的企业数据
   final MerchantInfo? liveMerchantInfo;
 
+  /// 名片数据
+  final CardInfoResponseData? cardInfoResponseData;
+
   ///
   final GlobalKey repaintKey = GlobalKey();
 
@@ -161,6 +180,10 @@ class ShareDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     _context = context;
     const shareData = {
+      ShareTypes.cardShop: {
+        "title": "名片商城",
+        "icon": "assets/images/share/sharePoster@3x.png"
+      },
       ShareTypes.post: {
         "title": "海报",
         "icon": "assets/images/share/sharePoster@3x.png"
@@ -290,11 +313,16 @@ class ShareDialog extends StatelessWidget {
       return getShareGoodsView();
     } else if (action == 1) {
       return getShareMerchantView();
+    } else if (action == 2) {
+      return getShareLiveView();
+    } else if (action == 3) {
+      return getShareCardView();
     } else {
       return Container();
     }
   }
 
+  /// 读取图片信息
   void loadImage(String url, Function loadBack) {
     final Image image = Image.network(url);
     image.image
@@ -427,7 +455,7 @@ class ShareDialog extends StatelessWidget {
           return Container(
             width: 240,
             child: AspectRatio(
-              aspectRatio: 1.4,
+              aspectRatio: 1.2,
               child: CustomPaint(
                 painter: MerchantPaintView(
                     bg,
@@ -487,6 +515,74 @@ class ShareDialog extends StatelessWidget {
     );
   }
 
+  /// 直播间分享内容
+  Widget getShareLiveView() {
+    final headImage = (merchantData?.merchant?.bgUrls ?? []).isNotEmpty
+        ? merchantData!.merchant!.bgUrls![0]
+        : "";
+
+    loadImage(headImage, (ImageInfo info) {
+      temp(info.image.width);
+      bg = info.image;
+    });
+
+    return SizedBox(
+      width: 240,
+      child: RepaintBoundary(
+        key: repaintKey,
+        child: Obx(() {
+          if (temp.value == 0) {
+            return Container();
+          }
+          return SizedBox(
+            width: 240,
+            child: AspectRatio(
+              aspectRatio: 1.2,
+              child: DSImage.network(
+                headImage,
+                fit: BoxFit.fill,
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  ///
+  Widget getShareCardView() {
+    final headImage = (merchantData?.merchant?.bgUrls ?? []).isNotEmpty
+        ? merchantData!.merchant!.bgUrls![0]
+        : "";
+
+    loadImage(headImage, (ImageInfo info) {
+      temp(info.image.width);
+      bg = info.image;
+    });
+
+    return SizedBox(
+      width: 240,
+      child: RepaintBoundary(
+        key: repaintKey,
+        child: Obx(() {
+          if (temp.value == 0) {
+            return Container();
+          }
+          return SizedBox(
+            width: 240,
+            child: AspectRatio(
+              aspectRatio: 1.2,
+              child: DSImage.network(
+                headImage,
+                fit: BoxFit.fill,
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
   /// 获取商品分享数据
   void getGoodsShareData(ShareTypes types) {
     final _shareController = Get.put(ShareController());
@@ -541,7 +637,7 @@ class ShareDialog extends StatelessWidget {
             : merchant.merchant?.userId ?? "",
       );
       _shareController.getShareMerchant(
-          type: ShareType.product,
+          type: ShareType.merchant,
           path: SharePath.mini,
           model: param,
           callBack: (ShareCallbackEntity result) async {
@@ -580,7 +676,7 @@ class ShareDialog extends StatelessWidget {
         clerkCode: _userController.userInfo.code,
       );
       _shareController.getShareLive(
-          type: ShareType.product,
+          type: ShareType.pullLive,
           path: SharePath.mini,
           model: param,
           callBack: (ShareCallbackEntity result) async {
@@ -607,26 +703,41 @@ class ShareDialog extends StatelessWidget {
 
   ///
   void getCardShareData(ShareTypes types) {
-    final live = liveMerchantInfo;
-    if (live != null) {
-      // final param = ShareCardEntity(
-      //   merchantCode: live.merchant?.code ?? "",
-      //   userId: goods.merchant?.role == "-1"
-      //       ? _userController.userInfo.id
-      //       : goods?.merchant?.userId ?? "",
-      //   clerkCode: _userController.userInfo.code,
-      // );
-      // _shareController.getShareCard(
-      //     type: ShareType.product,
-      //     path: SharePath.mini,
-      //     model: param,
-      //     callBack: (ShareCallbackEntity result) async {
-      //       switch (types) {
-      //         case ShareTypes.wechat:
-      //           showMerchantWechat(result);
-      //           break;
-      //       }
-      //     });
+    final cardData = cardInfoResponseData;
+    if (cardData != null) {
+      final param = ShareCardEntity(
+        merchantCode: cardData.merchantCode ?? "",
+        userId: cardData.role == -1
+            ? _userController.userInfo.id
+            : cardData.userId ?? "",
+        clerkCode: cardData.clerkId,
+      );
+      _shareController.getShareCard(
+          type: ShareType.clerk,
+          path: SharePath.mini,
+          model: param,
+          callBack: (ShareCallbackEntity result) async {
+            switch (types) {
+              case ShareTypes.cardShop:
+                showCardPost(result);
+                break;
+              case ShareTypes.post:
+                showLivePost(result);
+                break;
+              case ShareTypes.wechat:
+                showLiveWechat(result);
+                break;
+              case ShareTypes.moments:
+                showLiveMoments(result);
+                break;
+              case ShareTypes.link:
+                showLiveLink(result);
+                break;
+              case ShareTypes.team:
+                showLiveTeam();
+                break;
+            }
+          });
     }
   }
 
@@ -673,7 +784,14 @@ class ShareDialog extends StatelessWidget {
   }
 
   /// 名片海报
-  void showCardPost() {}
+  void showCardPost(ShareCallbackEntity result) {
+    Get.toNamed<dynamic>(SharePageKeys.merchantPost, arguments: {
+      "action": 3,
+      "data": cardInfoResponseData?.merchantCode ?? "",
+      "clerkId": cardInfoResponseData?.clerkId ?? "",
+      "shareData": result
+    });
+  }
 
   /// 商品对话
   void showGoodsWechat(ShareCallbackEntity result) async {
@@ -750,7 +868,13 @@ class ShareDialog extends StatelessWidget {
   }
 
   /// 名片朋友圈
-  void showCardLive() {}
+  void showCardLive(ShareCallbackEntity result) {
+    ShareUtil().shareLink(
+      link: result.webPageUrl!,
+      title: merchantData?.merchant?.name ?? "",
+      scene: WXScene.TIMELINE,
+    );
+  }
 
   /// 商品链接
   void showGoodsLink(ShareCallbackEntity result) {
@@ -776,8 +900,30 @@ class ShareDialog extends StatelessWidget {
     );
   }
 
+  /// 名片商城
+  void showCardShop(ShareCallbackEntity result) async {
+    if (result.webPageUrl != null && result.userName != null) {
+      RenderRepaintBoundary boundary = repaintKey.currentContext!
+          .findRenderObject() as RenderRepaintBoundary;
+      var image = await boundary.toImage(pixelRatio: 1.0);
+      final byteData = await image.toByteData(format: ImageByteFormat.png);
+      final uInt8List = byteData!.buffer.asUint8List();
+      ShareUtil().shareMiniProgram(
+        webPageUrl: result.webPageUrl!,
+        userName: result.userName!,
+        title: merchantData?.merchant?.name ?? "",
+        source: uInt8List,
+      );
+    }
+  }
+
   /// 名片链接
-  void showCardLink() {}
+  void showCardLink(ShareCallbackEntity result) {
+    ShareUtil().shareLink(
+      link: result.webPageUrl!,
+      title: merchantData?.merchant?.name ?? "",
+    );
+  }
 
   /// 商品企业群
   void showGoodsTeam() {}
