@@ -35,8 +35,9 @@ class SettleIn extends StatelessWidget {
           children: [
             Center(
               child: Container(
-                height: 100,
+                height: 80,
                 color: context.color_2e6dff,
+                padding: const EdgeInsets.only(top: 16),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -66,6 +67,7 @@ class SettleIn extends StatelessWidget {
                     DSTouchable(
                         onPress: () {
                           DSToast.show(text: "公共事务");
+                          Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
                         },
                         child: Row(
                           children: [

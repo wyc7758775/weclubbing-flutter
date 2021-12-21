@@ -1,8 +1,5 @@
-import 'dart:typed_data';
 import 'dart:ui';
-import 'dart:ui' as ui;
 
-import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
@@ -17,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
@@ -77,11 +73,25 @@ class _MerchantPostState extends State<MerchantPost> {
 
   final eventCodes = <String>[];
 
+  late DSOverlayFutureFunc loading;
+
   @override
   void initState() {
     super.initState();
 
     getData();
+  }
+
+  /// 读取图片信息
+  void loadImage(String url, Function loadBack) {
+    final Image image = Image.network(url);
+    image.image
+        .resolve(const ImageConfiguration())
+        .addListener(ImageStreamListener(
+      (ImageInfo info, bool _) {
+        loadBack(info);
+      },
+    ));
   }
 
   void getData() {
@@ -110,16 +120,27 @@ class _MerchantPostState extends State<MerchantPost> {
         showName: showPartnerName.value ? "1" : "0",
       );
 
-      final temp = DSToast.show(
+      if ((poster.url ?? "").isEmpty) {
+        DSToast.show(text: "生成海报失败，请稍后再试");
+        return;
+      }
+
+      loading = DSToast.show(
           type: DSToastType.loading,
           text: "正在制作...",
           duration: const Duration(seconds: 10));
 
-      Future.delayed(const Duration(seconds: 10), () {
-        temp();
-        posterUrl(poster.url ?? "");
-      });
+      checkPostBack(poster.url ?? "");
     }
+  }
+
+  void checkPostBack(String poster) {
+    loadImage(poster, (ImageInfo info) {
+      if (info.image.width > 0) {
+        loading();
+        posterUrl(poster);
+      }
+    });
   }
 
   @override

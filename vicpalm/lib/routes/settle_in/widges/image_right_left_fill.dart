@@ -31,6 +31,7 @@ class ImageRightLeftFill extends StatelessWidget {
       this.textInputType = TextInputType.text,
       this.examineStatus = false,
       this.warnText = "",
+      this.onChanged,
       required this.textController})
       : super(key: key);
 
@@ -82,6 +83,9 @@ class ImageRightLeftFill extends StatelessWidget {
 
   ///警告信息
   final String? warnText;
+
+  ///
+  final Function? onChanged;
   @override
   Widget build(BuildContext context) {
     ///如果不传就用默认的
@@ -168,6 +172,9 @@ class ImageRightLeftFill extends StatelessWidget {
               ),
               onChanged: (val) {
                 ///
+                if (onChanged != null) {
+                  onChanged!(val);
+                }
               },
             ),
           )

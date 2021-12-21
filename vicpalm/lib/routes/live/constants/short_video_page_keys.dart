@@ -13,4 +13,7 @@ class LiveShortVideoPageKeys {
 
   /// 直播-短视频-视频预览页
   static const String liveShortVideoPreviewPage = '/liveShortVideoPreviewPage';
+
+  ///  直播-短视频-选择封面
+  static const String selectImagePage = "/selectImagePage";
 }

@@ -519,7 +519,7 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('renewPay', error: e);
@@ -657,7 +657,7 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('servicePay', error: e);
