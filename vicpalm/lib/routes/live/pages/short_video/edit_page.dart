@@ -38,11 +38,11 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
   /// 标题输入框控制器
   final titleController = TextEditingController();
 
+  ///  item
   late LiveGetShortVideoListItem item;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     item = (Get.arguments ?? LiveGetShortVideoListItem())
         as LiveGetShortVideoListItem;
@@ -132,10 +132,11 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
                   child: TextField(
                     controller: titleController,
                     maxLength: 28,
-                    maxLines: 2,
-                    decoration: const InputDecoration(
+                    maxLines: 1,
+                    decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: "请添加视频标题",
+                        hintStyle: context.t16.color_white(context),
                         counterText: ""),
                   ))),
         ],
@@ -150,103 +151,106 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
     if (item.orderEvent?.image != "") {
       headImg = Commons.getGoodsImg(item.orderEvent?.image)[0].toString();
     }
-    return Container(
-      height: 120,
-      width: MediaQuery.of(context).size.width - 24,
-      margin: const EdgeInsets.fromLTRB(0, 12, 0, 20),
-      decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 92, 94, 109),
-          borderRadius: BorderRadius.circular(12.0)),
-      child: Row(
-        children: [
-          const SizedBox(width: 12),
-          ClipRRect(
-              borderRadius: BorderRadius.circular(12.0),
-              child: Stack(
-                children: [
-                  DSImage.network(
-                    headImg,
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.fitWidth,
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    child: Container(
-                      decoration: const BoxDecoration(
-                          color: Colors.black38,
-                          borderRadius: BorderRadius.only(
-                              topRight: Radius.circular(8),
-                              bottomRight: Radius.circular(8))),
-                      padding: const EdgeInsets.fromLTRB(8, 3, 8, 4),
-                      child: Text(
-                        "更换商品",
-                        style: context.t11.color_white(context),
-                      ),
+    return DSTouchable(
+      onPress: _changeGoods,
+      child: Container(
+        height: 120,
+        width: MediaQuery.of(context).size.width - 24,
+        margin: const EdgeInsets.fromLTRB(0, 12, 0, 20),
+        decoration: BoxDecoration(
+            color: const Color.fromARGB(255, 92, 94, 109),
+            borderRadius: BorderRadius.circular(12.0)),
+        child: Row(
+          children: [
+            const SizedBox(width: 12),
+            ClipRRect(
+                borderRadius: BorderRadius.circular(12.0),
+                child: Stack(
+                  children: [
+                    DSImage.network(
+                      headImg,
+                      width: 100,
+                      height: 100,
+                      fit: BoxFit.fitWidth,
                     ),
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      child: Container(
+                        decoration: const BoxDecoration(
+                            color: Colors.black38,
+                            borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(8),
+                                bottomRight: Radius.circular(8))),
+                        padding: const EdgeInsets.fromLTRB(8, 3, 8, 4),
+                        child: Text(
+                          "更换商品",
+                          style: context.t11.color_white(context),
+                        ),
+                      ),
+                    )
+                  ],
+                )),
+            Expanded(
+                child: Container(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.orderEvent?.name ?? "",
+                    style: context.t16.color_white(context),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "￥${(item.orderEvent?.minPrice ?? 0) / 100}0",
+                    style: context.t14.color_red(context),
+                  ),
+                  Expanded(child: Container()),
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: DSColors.black12),
+                        child: Text(
+                          typeCode == 'virtual'
+                              ? '虚拟商品'
+                              : typeCode == 'deposit'
+                                  ? '定金商品'
+                                  : typeCode == 'logistics'
+                                      ? '物流商品'
+                                      : typeCode == 'service'
+                                          ? '到店商品'
+                                          : typeCode == 'estate'
+                                              ? '定金商品'
+                                              : "",
+                          style: context.t12.color_white(context),
+                        ),
+                      ),
+                      //用户裂变 字段里面没有
+                      /*
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: DSColors.black12),
+                        child: Text(
+                          typeCode == 'original'
+                              ? '原价商品'
+                              : item.orderEvent?.eventTypeName ?? "",
+                          style: context.t12.color_white(context),
+                        ),
+                      ),
+                      */
+                    ],
                   )
                 ],
-              )),
-          Expanded(
-              child: Container(
-            padding: const EdgeInsets.all(12.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.orderEvent?.name ?? "",
-                  style: context.t14.color_white(context),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  "￥${(item.orderEvent?.minPrice ?? 0) / 100}0",
-                  style: context.t14.color_red(context),
-                ),
-                Expanded(child: Container()),
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: DSColors.black12),
-                      child: Text(
-                        typeCode == 'virtual'
-                            ? '虚拟商品'
-                            : typeCode == 'deposit'
-                                ? '定金商品'
-                                : typeCode == 'logistics'
-                                    ? '物流商品'
-                                    : typeCode == 'service'
-                                        ? '到店商品'
-                                        : typeCode == 'estate'
-                                            ? '定金商品'
-                                            : "",
-                        style: context.t12.color_white(context),
-                      ),
-                    ),
-                    //用户裂变 字段里面没有
-                    /*
-                    Container(
-                      padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: DSColors.black12),
-                      child: Text(
-                        typeCode == 'original'
-                            ? '原价商品'
-                            : item.orderEvent?.eventTypeName ?? "",
-                        style: context.t12.color_white(context),
-                      ),
-                    ),
-                    */
-                  ],
-                )
-              ],
-            ),
-          ))
-        ],
+              ),
+            ))
+          ],
+        ),
       ),
     );
   }
@@ -299,14 +303,35 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
   }
 
   void _confirm() {
-    print("a");
+    print("_confirm");
   }
 
   void _draft() {
-    print("b");
+    print("_draft");
   }
 
-  void _changeImage() {
-    print("b");
+  void _changeImage() async {
+    await Get.toNamed<dynamic>(LiveShortVideoPageKeys.selectImagePage)!
+        .then((dynamic value) {
+      if (value != null) {
+        _shortVideoController.draftVideoImage = (value as String);
+      }
+    });
+  }
+
+  void _changeGoods() {
+    Get.toNamed<dynamic>(
+        LiveShortVideoPageKeys.liveShortVideoSelectGoodsListPage);
+    final selectedGoods = _shortVideoController.selectedGoods;
+    final temp = LiveGetShortVideoListItemOrderEvent();
+    temp.name = selectedGoods.title;
+    temp.image = selectedGoods.fileJson;
+    temp.minPrice = selectedGoods.minPrice;
+    temp.eventType = selectedGoods.typeCode;
+    temp.code = selectedGoods.code;
+    temp.typeCode = selectedGoods.product?.typeCode;
+    temp.eventTypeName = selectedGoods.typeCode;
+    item.orderEvent = temp;
+    setState(() {});
   }
 }

@@ -422,8 +422,8 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       if (widget.maxDate != null) {
         _maxDate = widget.maxDate!;
       }
-      assert(_date.isAfter(_minDate), "默认时间必须在最小时间之后");
-      assert(_date.isBefore(_maxDate), "默认时间必须在最大时间之前");
+      assert(_date.isAfter(_minDate) || _date == _minDate, "默认时间必须在最小时间之后");
+      assert(_date.isBefore(_maxDate) || _date == _maxDate, "默认时间必须在最大时间之前");
       assert(_minDate.isBefore(_maxDate), "最小时间必须在最大时间之前");
     } else {
       if (_date.isBefore(_minDate)) {
