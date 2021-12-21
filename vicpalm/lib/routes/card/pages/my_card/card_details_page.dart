@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
@@ -14,7 +15,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festiv
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -43,6 +43,9 @@ class CardDetailsPage extends StatefulWidget {
 }
 
 class _CardDetailsPageState extends State<CardDetailsPage> {
+  /// 控制器
+  final _soundController = Get.find<CardSoundController>();
+
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
@@ -74,6 +77,18 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     // } else {
     //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
     // }
+
+    // 监听播放器初始化完成，仅调用一次
+    once<bool>(_soundController.isInitValue, (isInit) {
+      debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
+      // && _allCardData.value.bgmUrl != null
+      if (isInit) {
+        _soundController.start(
+          remotePath:
+              'https://oss.vicpalm.com/upload/biz/clerk/style/2020/01/20/16/01/25/860587.mp3',
+        );
+      }
+    });
   }
 
   /// 请求数据
@@ -573,6 +588,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    // 路由监听绑定，仅调用一次
+    _soundController.subscribeRouter(context);
     return PageWidget(
       showAppBar: false,
       body: DSLoader(

@@ -10,51 +10,51 @@ class MusicController {
 
   /// 初始化
   static void init() {
-    if (recordPlugin == null) {
-      recordPlugin = FlutterPluginRecord();
-
-      recordPlugin!.initRecordMp3();
-
-      recordPlugin!.responsePlayStateController.listen((data) {
-        if (data.playState == "complete") {
-          recordPlugin!.playByPath(
-            bgmUrl!,
-            "url",
-          );
-        }
-      });
-    }
+    // if (recordPlugin == null) {
+    //   recordPlugin = FlutterPluginRecord();
+    //
+    //   recordPlugin!.initRecordMp3();
+    //
+    //   recordPlugin!.responsePlayStateController.listen((data) {
+    //     if (data.playState == "complete") {
+    //       recordPlugin!.playByPath(
+    //         bgmUrl!,
+    //         "url",
+    //       );
+    //     }
+    //   });
+    // }
   }
 
   /// 停止
   static void stop() async {
-    recordPlugin?.stopPlay();
+    // recordPlugin?.stopPlay();
   }
 
   /// 暂停
   static void pause() async {
-    if (recordPlugin != null) {
-      recordPlugin!.pausePlay();
-    }
+    // if (recordPlugin != null) {
+    //   recordPlugin!.pausePlay();
+    // }
   }
 
   /// 播放
   static void play({required String url}) async {
-    init();
-
-    bgmUrl = url;
-
-    Future.delayed(const Duration(seconds: 1), () {
-      recordPlugin!.playByPath(
-        bgmUrl!,
-        "url",
-      );
-    });
+    // init();
+    //
+    // bgmUrl = url;
+    //
+    // Future.delayed(const Duration(seconds: 1), () {
+    //   recordPlugin!.playByPath(
+    //     bgmUrl!,
+    //     "url",
+    //   );
+    // });
   }
 
   /// 销毁
   static void dispose() {
-    recordPlugin?.stopPlay();
-    recordPlugin?.dispose();
+    // recordPlugin?.stopPlay();
+    // recordPlugin?.dispose();
   }
 }

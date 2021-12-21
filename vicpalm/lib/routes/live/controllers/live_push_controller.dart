@@ -21,7 +21,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:tx_lite_av_sdk/tx_lite_av_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
 
 import 'live_start_push_controller.dart';
 

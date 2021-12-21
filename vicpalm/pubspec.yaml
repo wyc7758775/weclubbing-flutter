@@ -98,6 +98,8 @@ dependencies:
     path: ../deps/weclubbing_design
   weclubbing_helper:
     path: ../deps/weclubbing_helper
+  weclubbing_icons:
+    path: ../deps/weclubbing_icons
   weclubbing_storage:
     path: ../deps/weclubbing_storage
   weclubbing_theme:
