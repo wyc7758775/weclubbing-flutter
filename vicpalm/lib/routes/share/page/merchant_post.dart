@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/bindings/company_bindings
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/merchant_poster_template_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -70,6 +71,10 @@ class _MerchantPostState extends State<MerchantPost> {
   /// 名片ID，
   final clerkId = ((Get.arguments as Map)["clerkId"] ?? "").toString();
 
+  /// 分享数据
+  final ShareCallbackEntity shareData =
+      Get.arguments["shareData"] as ShareCallbackEntity;
+
   final eventCodes = <String>[];
 
   @override
@@ -108,9 +113,9 @@ class _MerchantPostState extends State<MerchantPost> {
       final temp = DSToast.show(
           type: DSToastType.loading,
           text: "正在制作...",
-          duration: const Duration(seconds: 5));
+          duration: const Duration(seconds: 10));
 
-      Future.delayed(const Duration(seconds: 5), () {
+      Future.delayed(const Duration(seconds: 10), () {
         temp();
         posterUrl(poster.url ?? "");
       });
@@ -769,6 +774,7 @@ class _MerchantPostState extends State<MerchantPost> {
                 image: DecorationImage(
               image: NetworkImage(posterUrl.value),
             )),
+            alignment: Alignment.bottomRight,
           );
         }),
       ),

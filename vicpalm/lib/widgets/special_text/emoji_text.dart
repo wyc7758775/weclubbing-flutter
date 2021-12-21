@@ -32,7 +32,7 @@ class EmojiText extends SpecialText {
           _key = key;
         }
       });
-      final _fontSize = textStyle.fontSize!;
+      final _fontSize = textStyle!.fontSize!;
       return CustomImageSpan(
         AssetImage(
           EmojiUtil().emojiFilePathMap[_key]!,

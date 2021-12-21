@@ -126,7 +126,6 @@ class _BusinessPageState extends State<BusinessPage>
                   Get.toNamed<dynamic>(
                     CardPageKeys.editTemporaryCard,
                     arguments: {
-                      // "item": _detailsController.detailsInfo,
                       "type": "add",
                     },
                   )!
@@ -303,9 +302,9 @@ class _BusinessPageState extends State<BusinessPage>
               BusinessCardFunctions(
                 editCallBack: widget.editCallBack,
               ),
-              const BusinessCardStatistics(),
+              // const BusinessCardStatistics(),
               BusinessCardSign(),
-              const BusinessCardMap(),
+              // const BusinessCardMap(),
               BusinessCardCopartner(),
               BusinessCardLive(),
             ],

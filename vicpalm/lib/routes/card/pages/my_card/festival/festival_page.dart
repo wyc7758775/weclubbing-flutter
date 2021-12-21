@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/music_play.dart';
@@ -85,6 +86,9 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  /// 控制器
+  final _soundController = Get.find<CardSoundController>();
+
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
@@ -260,6 +264,8 @@ class _FestivalPageState extends State<FestivalPage>
       onSelect: (item, index) {
         if (index == 0) {
           if (widget.editCallBack != null) {
+            // _animationController.stop();
+            // recordPlugin.stopPlay();
             widget.editCallBack!();
           }
         } else if (index == 1) {
@@ -651,6 +657,15 @@ class _FestivalPageState extends State<FestivalPage>
                       if (widget.musicPlayCallBack != null) {
                         widget.musicPlayCallBack!();
                       }
+                      if (_animationController.isAnimating) {
+                        _animationController.stop();
+                      } else {
+                        _animationController.repeat();
+                      }
+                      // recordPlugin.pausePlay();
+                      // MusicController.pause();
+
+                      _soundController.toggle();
                     },
                     child: MusicPlay(
                       controller: widget.musicPlayController,

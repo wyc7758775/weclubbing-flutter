@@ -13,6 +13,7 @@ mixin MemberCardDetailsService {
       getMemberCardDetailsService({
     required String userCode,
     required String vipStoreCode,
+    bool forceRefresh = false,
   }) async {
     try {
       final _query = <String, dynamic>{
@@ -26,6 +27,7 @@ mixin MemberCardDetailsService {
           const Duration(minutes: 5),
           primaryKey: MemberCardManagerCacheKeys.getMemberCardDetails,
           subKey: _query.toString(),
+          forceRefresh: forceRefresh,
         ),
       );
     } catch (error, stackTrace) {

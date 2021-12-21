@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/temp_clerk_aliyun_entity.dart';
 
 import 'dart:io';
 
@@ -528,24 +529,51 @@ mixin BusinessCardService {
   }
 
   /// 获取关联企业列表数据
+  /// @merchantCode: 名片详情上面的企业code
+  /// @userId: 当前登陆的userId
   Future<List<BusinessMerchantsBindClerkList>?> getMerchantBindClerkList({
     required String merchantCode,
     required String userId,
   }) async {
     try {
-      final _result = await ApiClient()
-          .getResult<BusinessMerchantsBindClerkEntity>(
-              path: MyCardApi.getMerchantListBindClerk,
-              query: <String, String>{
-            'merchantCode': merchantCode,
-            'userId': userId,
-          });
+      final _result =
+          await ApiClient().getResult<BusinessMerchantsBindClerkEntity>(
+        path: MyCardApi.getMerchantListBindClerk,
+        query: <String, String>{
+          'merchantCode': merchantCode,
+          'userId': userId,
+        },
+      );
       if (_result.data != null && _result.data!.xList != null) {
         return _result.data!.xList!;
       }
     } catch (error) {
       Logger().debug(
         'getMerchantBindClerkList',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取解析的零食名片数据
+  /// @url: 图片url 可选
+  /// @image: 图片base64 可选 ，和图片url二选一
+  Future<List<TempClerkAliyunCardsinfo>?> getFilterClerkInfoByAliyun({
+    required String url,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<TempClerkAliyunEntity>(
+        path: MyCardApi.aliyunBusinessCard,
+        query: <String, String>{
+          'url': url,
+        },
+      );
+      if (_result.data != null && _result.data!.cardsinfo != null) {
+        return _result.data!.cardsinfo;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getFilterClerkInfoByAliyun',
         error: error,
       );
     }

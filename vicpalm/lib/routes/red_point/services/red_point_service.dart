@@ -9,7 +9,7 @@ mixin RedPointService {
   Future<GetRedPointsEntity?> getRedPointsService() async {
     try {
       final _result = await ApiClient().getResult<GetRedPointsEntity>(
-        path: RedPointCacheKeys.getRedPoints,
+        path: RedPointApiKeys.getRedPoints,
       );
       if (_result.isDataValid) {
         return _result.data;

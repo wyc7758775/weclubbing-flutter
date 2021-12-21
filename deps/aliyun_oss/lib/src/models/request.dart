@@ -61,6 +61,7 @@ class AliyunOssInitRequest {
   const AliyunOssInitRequest({
     required this.serverUrl,
     required this.endpoint,
+    this.bucketName,
     this.maxRetryCount = 3,
     this.maxConcurrentRequestCount = 5,
     this.timeoutIntervalForRequest = 30,
@@ -72,6 +73,9 @@ class AliyunOssInitRequest {
 
   /// 上传地址
   final String endpoint;
+
+  /// 仓库名称
+  final String? bucketName;
 
   /// 最大重试次数
   final int maxRetryCount;
@@ -86,10 +90,10 @@ class AliyunOssInitRequest {
   final int timeoutIntervalForResource;
 
   /// 序列化为 [Map]
-  Map<String, dynamic> toJson() =>
-      <String, dynamic>{
+  Map<String, dynamic> toJson() => <String, dynamic>{
         'serverUrl': serverUrl,
         'endpoint': endpoint,
+        'bucketName': bucketName,
         'maxRetryCount': maxRetryCount,
         'maxConcurrentRequestCount': maxConcurrentRequestCount,
         'timeoutIntervalForRequest': timeoutIntervalForRequest,

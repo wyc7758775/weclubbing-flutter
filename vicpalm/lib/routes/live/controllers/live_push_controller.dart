@@ -21,7 +21,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:tx_lite_av_sdk/tx_lite_av_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/list/list.dart';
 
 import 'live_start_push_controller.dart';
 
@@ -140,7 +139,20 @@ class LivePushController extends GetxController
         _socketController.joinGroup(_liveStartController.chatroomData.id!);
       }
     });
-
+    //监听红包推送  sid唯一 与上一次不一样才处理 置空商品
+    // var sid = 0;
+    // _socketController.onFileFromGroup((old, next, json) {
+    //   if (next.textData != null && next.sid != sid) {
+    //     sid = next.sid ?? 0;
+    //     try {
+    //
+    //     } on Exception catch (e) {
+    //       Logger().debug(
+    //           "LivePushGetFileListItem().fromJson(next.textData!) error",
+    //           error: e);
+    //     }
+    //   }
+    // });
     // 开启socket
     _socketController.start();
 
@@ -281,6 +293,44 @@ class LivePushController extends GetxController
   /// 录播列表控制器
   final livePushVideoListCtr = DSListController<LivePushVideoManageList>();
 
+  ///  文件推送
+  final _fileMsg = LivePushGetFileListItem().obs;
+
+  ///  文件推送
+  LivePushGetFileListItem get fileMsg => _fileMsg.value;
+
+  ///  文件推送
+  set fileMsg(LivePushGetFileListItem value) {
+    _fileMsg(value);
+    _fileMsg.refresh();
+  }
+
+  ///  推送商品
+  final _productsMsg = LivePushProductsList().obs;
+
+  ///  推送商品
+  LivePushProductsList get productsMsg => _productsMsg.value;
+
+  ///  推送商品
+  set productsMsg(LivePushProductsList value) {
+    _productsMsg(value);
+    _productsMsg.refresh();
+  }
+
+  /// 推送文件点击事件
+  void onPressPushFile(LivePushGetFileListItem item) {
+    fileMsg = item;
+    productsMsg = LivePushProductsList();
+  }
+
+  /// 推送商品点击事件
+  void onPressPushProducts(LivePushProductsList item) {
+    productsMsg = item;
+    fileMsg = LivePushGetFileListItem();
+  }
+
+  DSOverlayFutureFunc? _cancelToast;
+
   void _listener(TxLiteAvSdkListenerType type, dynamic params) {
     if (!isInitView) {
       return;
@@ -289,7 +339,28 @@ class LivePushController extends GetxController
     // 直播网络状态通知
     if (type == TxLiteAvSdkListenerType.onNetStatus) {}
     // 推流事件通知
-    if (type == TxLiteAvSdkListenerType.onPushEvent) {}
+    if (type == TxLiteAvSdkListenerType.onPushEvent) {
+      String code = "0";
+      if (params["code"] != null) {
+        code = params["code"].toString();
+      }
+      if (code == '1002') {
+        isStartPushValue = true;
+        isPushOrPauseValue = true;
+        _cancelToast?.call();
+        DSToast.show(
+            text: '开启成功，直播开始',
+            position: DSToastPosition.center,
+            duration: const Duration(seconds: 3));
+      } else if (code == '1102') {
+        isStartPushValue = false;
+        isPushOrPauseValue = false;
+        // DSToast.show(
+        //     text: '直播结束',
+        //     position: DSToastPosition.center,
+        //     duration: const Duration(seconds: 3));
+      }
+    }
   }
 
   /// 视图创建回调
@@ -389,8 +460,10 @@ class LivePushController extends GetxController
   void startPushOnConfirm() {
     // 开始推流
     startPush();
-    isStartPushValue = true;
-    isPushOrPauseValue = true;
+    _cancelToast = DSToast.show(
+        type: DSToastType.loading,
+        duration: const Duration(seconds: 3),
+        text: '开启中...');
   }
 
   /// 开始推流

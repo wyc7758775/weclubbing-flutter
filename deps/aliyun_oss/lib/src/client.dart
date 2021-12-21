@@ -9,6 +9,9 @@ import 'package:flutter/services.dart';
 
 /// 客户端类
 class AliyunOssClient {
+  /// 初始化参数
+  static AliyunOssInitRequest? initRequest;
+
   /// 通道前缀
   static const _channelPrefix = 'aliyun_oss';
 

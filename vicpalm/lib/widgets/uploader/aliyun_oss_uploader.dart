@@ -1,5 +1,5 @@
+import 'dart:async';
 import 'dart:typed_data';
-import 'dart:ui';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:collection/collection.dart';
@@ -7,26 +7,19 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:photo_manager/photo_manager.dart';
 import 'package:random_string/random_string.dart';
 import 'package:uuid/uuid.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
-
-// import 'package:wechat_camera_picker/src/widget/camera_picker_viewer.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
+part 'aliyun_oss_uploader_action_sheet.dart';
 part 'aliyun_oss_uploader_controller.dart';
-
 part 'aliyun_oss_uploader_hook.dart';
-
 part 'aliyun_oss_uploader_item.dart';
-
 part 'aliyun_oss_uploader_props.dart';
 
 const _uuid = Uuid();

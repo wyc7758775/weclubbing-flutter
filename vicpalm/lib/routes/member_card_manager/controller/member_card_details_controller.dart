@@ -32,7 +32,9 @@ class MemberCardDetailsController extends GetxController
   }
 
   /// 获取会员卡详情
-  Future<DSLoaderEvent> getMemberCardDetails() async {
+  Future<DSLoaderEvent> getMemberCardDetails({
+    bool forceRefresh = false,
+  }) async {
     final _userCode = _userController.userInfo.code;
     if (_userCode == null || _userCode.isEmpty) {
       return const DSLoaderEvent.error(message: '无权限访问');
@@ -45,6 +47,7 @@ class MemberCardDetailsController extends GetxController
     final _result = await getMemberCardDetailsService(
       userCode: _userCode,
       vipStoreCode: _vipStoreCode,
+      forceRefresh: forceRefresh,
     );
 
     if (_result == null || !_result.isDataValid) {
@@ -57,7 +60,9 @@ class MemberCardDetailsController extends GetxController
   }
 
   /// 刷新会员卡详情
-  Future<void> refreshMemberCardDetails() {
-    return getMemberCardDetails();
+  Future<void> refreshMemberCardDetails({
+    bool forceRefresh = false,
+  }) {
+    return getMemberCardDetails(forceRefresh: forceRefresh);
   }
 }

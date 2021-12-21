@@ -15,7 +15,7 @@ class Loading extends Dialog {
               height: MediaQuery.of(context).size.height,
               child: Center(
                 child: Image.asset(
-                  "assets/images/loadings.gif",
+                  "assets/images/icon_loadings.gif",
                   width: 100,
                 ),
               )),

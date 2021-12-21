@@ -4,10 +4,10 @@ dependencies:
     path: ../deps/aliyun_push
   aliyun_oss:
     path: ../deps/aliyun_oss
-#  amap_flutter_map:
-#    path: ../deps/amap_flutter_map
-#  amap_flutter_location:
-#    path: ../deps/amap_flutter_location
+  #  amap_flutter_map:
+  #    path: ../deps/amap_flutter_map
+  #  amap_flutter_location:
+  #    path: ../deps/amap_flutter_location
   amap_flutter_location: ^3.0.0
   amap_flutter_map: ^3.0.0
   azlistview: ^2.0.0-nullsafety.0
@@ -23,6 +23,7 @@ dependencies:
   crypton: ^2.0.2
   cupertino_icons: ^1.0.2
   dartx: ^1.0.0
+  date_format: ^2.0.4
   device_info_plus: ^3.1.1
   dio: ^4.0.3
   dio_http_cache: ^0.3.0
@@ -50,7 +51,7 @@ dependencies:
   fluwx: ^3.6.1+2
   gallery_saver:
     path: ../deps/gallery_saver
-  get: ^4.1.4
+  get: ^4.6.1
   get_x_route_annotation:
     path: ../deps/get_x_route/annotation
   hex: ^0.2.0
@@ -64,6 +65,7 @@ dependencies:
   meta: ^1.2.4
   mime: ^1.0.1
   modal_bottom_sheet: ^2.0.0
+  nanoid: ^1.0.0
   package_info_plus: ^1.3.0
   path: ^1.8.0
   path_provider: ^2.0.8
@@ -78,7 +80,7 @@ dependencies:
   sentry_flutter: ^6.2.1
   sensors_plus: ^1.2.1
   shared_preferences: ^2.0.11
-#  sign_in_with_apple: ^3.0.0
+  #  sign_in_with_apple: ^3.0.0
   sticky_headers: ^0.2.0
   tx_lite_av_sdk:
     path: ../deps/tx_lite_av_sdk
@@ -96,15 +98,17 @@ dependencies:
     path: ../deps/weclubbing_design
   weclubbing_helper:
     path: ../deps/weclubbing_helper
+  weclubbing_icons:
+    path: ../deps/weclubbing_icons
   weclubbing_storage:
     path: ../deps/weclubbing_storage
   weclubbing_theme:
     path: ../deps/weclubbing_theme
-#  wtbase:
-#    path: ./wtbase
-#  临时添加,将中文转为拼音
+  #  wtbase:
+  #    path: ./wtbase
+  #  临时添加,将中文转为拼音
   lpinyin: ^2.0.2
-#  虚线组件
+  #  虚线组件
   dash_painter: ^1.0.2
   # 扫码
   qr_code_scanner: ^0.6.1

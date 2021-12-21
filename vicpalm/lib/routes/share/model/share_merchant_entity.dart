@@ -1,18 +1,26 @@
 ///分享普通企业实体
 class ShareMerchantEntity {
   ///merchantCode和userId必传
-  ShareMerchantEntity(
-      this.shareCtx,
-      this.merchantCode,
-      this.userId,
-      this.clerkCode,
-      this.clerk_code,
-      this.shareType,
-      this.key,
-      this.path,
-      this.batchShare)
+  ShareMerchantEntity({this.merchantCode, this.userId, this.clerkCode})
       : assert(merchantCode != null && merchantCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
+
+  ///对象转实体Map
+  Map<String, dynamic> toMap() {
+    final data = <String, dynamic>{};
+    data['shareCtx'] = shareCtx;
+    data['merchantCode'] = merchantCode;
+    data['userId'] = userId;
+    data['clerkCode'] = clerkCode;
+    data['higherLevelCode'] = higherLevelCode;
+    data['clerk_code'] = clerk_code;
+    data['shareType'] = shareType;
+    data['key'] = key;
+    data['batchShare'] = batchShare;
+    data['wxMinId'] = wxMinId;
+    data['wxRouter'] = wxRouter;
+    return data;
+  }
 
   ///分享项目名称
   String? shareCtx;

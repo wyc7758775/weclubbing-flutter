@@ -17,7 +17,7 @@ class AliyunOssUploaderController extends GetxController
   AliyunOssUploaderController({
     this.pickAssetsProps = const AliyunOssUploaderPickAssetsProps(),
     this.pickFromCameraProps = const AliyunOssUploaderPickFromCameraProps(),
-    this.uploadPath = 'upload/temp',
+    this.uploadPath,
     this.renameForObjectKey,
     this.onAliyunUploadError,
     this.onAliyunUploadSuccess,
@@ -30,8 +30,8 @@ class AliyunOssUploaderController extends GetxController
   /// 拍照参数
   final AliyunOssUploaderPickFromCameraProps pickFromCameraProps;
 
-  /// 上传目录，如upload/temp
-  final String uploadPath;
+  /// 上传目录，默认temp
+  final String? uploadPath;
 
   /// 重命名文件路径
   final AliyunOssUploaderRenameForObjectKey? renameForObjectKey;

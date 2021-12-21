@@ -22,6 +22,9 @@ dependencies:
   extended_sliver: ^2.0.1
   extended_text: ^7.0.0
   extended_text_field: ^8.0.0
+  extended_nested_scroll_view: ^5.0.0
+  flutter_swiper_null_safety: ^1.0.2
+
   flutter:
     sdk: flutter
   flutter_easyrefresh: ^2.2.1

@@ -125,6 +125,11 @@ userInfoResponseDataFromJson(
         ? int.tryParse(json['status'])
         : json['status'].toInt();
   }
+  if (json['birthday'] != null) {
+    data.birthday = json['birthday'] is String
+        ? int.tryParse(json['birthday'])
+        : json['birthday'].toInt();
+  }
   if (json['assetMark'] != null) {
     data.assetMark = json['assetMark'].toString();
   }
@@ -244,6 +249,7 @@ Map<String, dynamic> userInfoResponseDataToJson(UserInfoResponseData entity) {
   data['locationAddr'] = entity.locationAddr;
   data['merchantTagCode'] = entity.merchantTagCode;
   data['status'] = entity.status;
+  data['birthday'] = entity.birthday;
   data['assetMark'] = entity.assetMark;
   data['myBuy365'] = entity.myBuy365;
   data['code'] = entity.code;

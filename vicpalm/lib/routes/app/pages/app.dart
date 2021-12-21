@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/commons/l10n/l10n.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/not_find.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -101,9 +100,9 @@ class _AppState extends State<App> {
               ...navigatorObservers,
               routerObserver,
             ],
+            useInheritedMediaQuery: true,
             builder: (BuildContext context, Widget? child) {
-              final Widget _child = transitionBuilder(context, child);
-              return WBTheme(child: _child);
+              return transitionBuilder(context, child);
             },
           );
         },

@@ -36,6 +36,9 @@ class CardPageKeys {
   /// 说明: 编辑临时名片
   static const String editTemporaryCard = "/editTemporaryCard";
 
+  /// 新增临时名片
+  static const String temporaryCardAdd = '/temporaryCardAdd ';
+
   /// 浏览记录
   static const String browsingRecords = '/browsingRecords';
 

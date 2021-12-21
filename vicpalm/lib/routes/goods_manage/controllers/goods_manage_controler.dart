@@ -387,9 +387,15 @@ class GoodsManageController extends GetxController with GoodsManageService {
   /// 路由跳转 1. key 2.params
   void navRouters(String key) {
     if (key == "新增实体商品") {
-      _goodsManageTypeSelectController.eventNewNavRoutes(false);
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.eventNew,
+        'isVirtual': false
+      });
     }else if (key == "新增虚拟商品") {
-      _goodsManageTypeSelectController.eventNewNavRoutes(true);
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.eventNew,
+        'isVirtual': true
+      });
     }else if (key == "企业货源广场") {
       Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
     }
