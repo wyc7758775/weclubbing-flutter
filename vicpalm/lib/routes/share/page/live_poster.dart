@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -52,6 +53,10 @@ class _LivePosterState extends State<LivePoster> {
   List<Size> sizeList = [];
 
   List<GlobalKey> keysList = [];
+
+  /// 分享数据
+  final ShareCallbackEntity shareData =
+      Get.arguments["shareData"] as ShareCallbackEntity;
 
   @override
   void initState() {
@@ -335,7 +340,7 @@ class _LivePosterState extends State<LivePoster> {
                   Column(
                     children: [
                       Image.network(
-                        CardCommon.squareImage,
+                        shareData.miniQrcode ?? "",
                         width: qrCodeImg,
                         height: qrCodeImg,
                       ),

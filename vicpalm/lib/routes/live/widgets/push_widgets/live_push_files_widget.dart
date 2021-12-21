@@ -312,6 +312,7 @@ class LivePushFilesWidget extends GetView<LivePushController> {
     }
     if (_success) {
       controller.pushFile = item;
+      controller.onPressPushFile(item);
     }
     await _cancelToast?.call();
     DSToast.show(text: '推送${_success ? '成功' : '失败'}');
