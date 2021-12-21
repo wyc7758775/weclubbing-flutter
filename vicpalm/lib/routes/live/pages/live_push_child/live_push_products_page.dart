@@ -219,6 +219,7 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
                 onPress: () {
                   if (fromHeader) {
                     _livePushController.pushProducts = LivePushProductsList();
+                    _livePushController.onPressPushProducts(null);
                     return;
                   }
                   _pushToGroup(item);

@@ -318,15 +318,23 @@ class LivePushController extends GetxController
   }
 
   /// 推送文件点击事件
-  void onPressPushFile(LivePushGetFileListItem item) {
-    fileMsg = item;
-    productsMsg = LivePushProductsList();
+  void onPressPushFile(LivePushGetFileListItem? item) {
+    if (item != null) {
+      fileMsg = item;
+      productsMsg = LivePushProductsList();
+    } else {
+      fileMsg = LivePushGetFileListItem();
+    }
   }
 
   /// 推送商品点击事件
-  void onPressPushProducts(LivePushProductsList item) {
-    productsMsg = item;
-    fileMsg = LivePushGetFileListItem();
+  void onPressPushProducts(LivePushProductsList? item) {
+    if (item != null) {
+      productsMsg = item;
+      fileMsg = LivePushGetFileListItem();
+    } else {
+      productsMsg = LivePushProductsList();
+    }
   }
 
   DSOverlayFutureFunc? _cancelToast;

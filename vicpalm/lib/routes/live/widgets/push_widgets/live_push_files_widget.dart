@@ -170,6 +170,7 @@ class LivePushFilesWidget extends GetView<LivePushController> {
             onTap: () {
               if (fromHeader) {
                 controller.pushFile = LivePushGetFileListItem();
+                controller.onPressPushFile(null);
                 return;
               }
               _pushToGroup(item);
