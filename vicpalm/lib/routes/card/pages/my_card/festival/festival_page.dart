@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -10,21 +8,15 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_plugin_record/flutter_plugin_record.dart';
-import 'package:flutter_sound_lite/public/flutter_sound_player.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:logger/logger.dart' as logger;
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -83,6 +75,9 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  /// 控制器
+  final _soundController = Get.find<CardSoundController>();
+
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
@@ -769,7 +764,9 @@ class _FestivalPageState extends State<FestivalPage>
                         _animationController.repeat();
                       }
                       // recordPlugin.pausePlay();
-                      MusicController.pause();
+                      // MusicController.pause();
+
+                      _soundController.toggle();
                     },
                     child: RotationTransition(
                       turns: _animationController,
