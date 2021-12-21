@@ -39,14 +39,27 @@ class _LiveStartPageShortVideoListState
       backgroundColor: context.color_white,
       resizeToAvoidBottomInset: false,
       body: DSList<LiveGetShortVideoListItem>.sliver(
+        listController:
+            _shortVideoListController.shortVideoListControllerOfStartPage,
         header: _draftItem,
         listType: DSListType.waterfallFlowView,
         waterfallFlowMainAxisSpacing: 12,
         waterfallFlowCrossAxisSpacing: 12,
         waterfallFlowCrossAxisCount: 3,
         requestNetworkData: _shortVideoListController.getShortVideoList,
-        itemBuilder: (LiveGetShortVideoListItem item, int index) =>
-            LiveShortVideoListItemWidget(item: item, index: index),
+        itemBuilder: (LiveGetShortVideoListItem item, int index) => DSTouchable(
+            onPress: () {
+              Get.toNamed<dynamic>(
+                LiveShortVideoPageKeys.liveShortVideoPreviewPage,
+                arguments: item,
+              )!
+                  .then((dynamic value) {
+                if (value != null) {
+                  _shortVideoListController.refreshShortVideoListOfStartPage();
+                }
+              });
+            },
+            child: LiveShortVideoListItemWidget(item: item, index: index)),
         sliversBuilder: (context, list) {
           return [
             DSSliverNavBar(

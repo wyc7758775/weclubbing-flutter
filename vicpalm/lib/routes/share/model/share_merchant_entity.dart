@@ -1,7 +1,7 @@
 ///分享普通企业实体
 class ShareMerchantEntity {
   ///merchantCode和userId必传
-  ShareMerchantEntity(this.merchantCode, this.userId, this.clerkCode)
+  ShareMerchantEntity({this.merchantCode, this.userId, this.clerkCode})
       : assert(merchantCode != null && merchantCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 

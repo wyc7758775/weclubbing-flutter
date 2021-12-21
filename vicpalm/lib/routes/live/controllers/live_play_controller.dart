@@ -200,8 +200,8 @@ class LivePlayController extends GetxController with CService, LivePushService {
   @override
   void onClose() {
     aliPlayerController.dispose();
-    // 关闭socket
-    socketController.stop();
+    // // 关闭socket
+    // socketController.stop();
     super.onClose();
   }
 

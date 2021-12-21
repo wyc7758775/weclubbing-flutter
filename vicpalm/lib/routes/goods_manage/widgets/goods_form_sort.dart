@@ -18,8 +18,6 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class GoodsFormSort extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
@@ -105,7 +103,7 @@ class GoodsFormSort extends StatelessWidget {
                   onPress: () {
                     if (_userController.merchantInfo.code != null) {
                       final Map<String, dynamic> params = <String, dynamic>{};
-                      String paramsKey = _goodsTypeSelectController.isEventScene() ? 'eventTypeParams' : 'productTypeParams';
+                      String paramsKey = _goodsFormController.isEventScene() ? 'eventTypeParams' : 'productTypeParams';
                       params[paramsKey] = <String, dynamic>{
                         "storeCode": _userController.merchantInfo.code,
                         "countEvent": 0,

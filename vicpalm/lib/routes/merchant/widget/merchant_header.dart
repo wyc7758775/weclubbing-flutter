@@ -166,7 +166,7 @@ class MerchantHeader extends StatelessWidget {
                   ),
                 DSTouchable(
                   onPress: () {
-                    Share.shareMerchant(merchantData: merchantInfo.merchant!);
+                    Share.shareMerchant(merchantData: merchantInfo);
                   },
                   child: Container(
                     margin: const EdgeInsets.only(left: 10, right: 12),

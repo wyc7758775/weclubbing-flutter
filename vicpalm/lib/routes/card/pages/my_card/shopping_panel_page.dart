@@ -1,11 +1,11 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/shopping_panel_item_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/payment/models/sms_popup_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -31,10 +31,14 @@ class CardMallPopup {
 class ShoppingPanelPage extends StatefulWidget {
   /// 构造函数
   const ShoppingPanelPage({
+    this.itemData,
     this.companyCallBack,
     this.goodsCallBack,
     Key? key,
   }) : super(key: key);
+
+  /// item 数据项
+  final CardInfoResponseData? itemData;
 
   /// 企业回调
   final Function()? companyCallBack;
@@ -48,6 +52,9 @@ class ShoppingPanelPage extends StatefulWidget {
 
 class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   /// 头部视图
   Widget headView() {
@@ -153,8 +160,35 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
             child: DSList<GetCardMallGoodsListResponseDataList>.list(
               listController: _shoppingPanelController.refreshController,
               requestNetworkData: _shoppingPanelController.getCardMallList,
-              itemBuilder:
-                  (GetCardMallGoodsListResponseDataList item, int index) {
+              itemBuilder: (
+                GetCardMallGoodsListResponseDataList item,
+                int index,
+              ) {
+                var isMine = false;
+                if (widget.itemData?.userId == _userController.userId) {
+                  isMine = true;
+                }
+
+                dynamic parentUserId;
+                var isParent = false;
+
+                if (widget.itemData?.parentUserId != null) {
+                  parentUserId = widget.itemData?.parentUserId;
+
+                  if (_userController.userId == widget.itemData?.parentUserId) {
+                    isParent = true;
+                  }
+                }
+
+                String clerkNode = '';
+                if (widget.itemData?.userCode != null) {
+                  clerkNode = widget.itemData!.userCode!;
+                }
+                int role = 0;
+                if (widget.itemData?.role != null) {
+                  role = widget.itemData!.role!;
+                }
+
                 return Container(
                   margin: const EdgeInsets.only(
                     top: 12,
@@ -162,6 +196,11 @@ class _ShoppingPanelPageState extends State<ShoppingPanelPage> {
                     right: 16,
                   ),
                   child: ShoppingPanelItemPage(
+                    clerkNode: clerkNode,
+                    isParent: isParent,
+                    isMineClerk: isMine,
+                    parentUserId: parentUserId,
+                    role: role,
                     item: _shoppingPanelController.cardMallGoodsList[index],
                     onItem: widget.goodsCallBack,
                   ),

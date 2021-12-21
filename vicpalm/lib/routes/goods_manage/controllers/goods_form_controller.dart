@@ -16,13 +16,13 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
-
-import 'goods_manage_type_select_controller.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 ///
-class GoodsFormController extends GetxController with GoodsManageService, GoodsPublishService {
+class GoodsFormController extends GetxController
+    with GoodsManageService, GoodsPublishService {
   /// 构造函数初始化
-  GoodsFormController(){
+  GoodsFormController() {
     if (_userController.merchantInfo.tagCode != null &&
         _userController.merchantInfo.tagName != null) {
       tagCode = _userController.merchantInfo.tagCode!;
@@ -35,14 +35,23 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
       lng = _userController.merchantInfo.lng!;
       lat = _userController.merchantInfo.lat!;
     }
+    check365AllowPushEvent();
   }
+
+  /// 当前正在发布的商品类型
+  EventType eventType = EventType.orginal;
+
+  /// 当前使用场景
+  GoodsPublishSceneType sceneType = GoodsPublishSceneType.eventNew;
+
+  /// 是否是虚拟商品
+  bool isVirtual = false;
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
+
   /// 登录控制器
   final _signController = Get.find<SignController>();
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前商品表单页面的标题 商品新增 - 商品编辑 - 商品复制发布 - 货源新镇 - 货源编辑
   final _formTitle = '商品新增'.obs;
@@ -78,8 +87,10 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   ///商品分类
   final _categoryList = <CategoryListItemEntity>[].obs;
+
   ///
   List<CategoryListItemEntity> get categoryList => _categoryList;
+
   set categoryList(List<CategoryListItemEntity> value) {
     _categoryList(value);
   }
@@ -141,40 +152,50 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   /// 到店地址
   final _address = "".obs;
+
   ///
   String get address => _address.value;
+
   set address(String value) {
     _address(value);
   }
 
   /// 到店地址经度
   final _lng = 0.0.obs;
+
   ///
   double get lng => _lng.value;
+
   set lng(double value) {
     _lng(value);
   }
 
   /// 到店地址纬度
   final _lat = 0.0.obs;
+
   ///
   double get lat => _lat.value;
+
   set lat(double value) {
     _lat(value);
   }
 
   ///选择的物流模板
   final _logisticsTempleData = FerightEbtityList().obs;
+
   ///
   FerightEbtityList get logisticsTempleData => _logisticsTempleData.value;
+
   set logisticsTempleData(FerightEbtityList value) {
     _logisticsTempleData(value);
   }
 
   /// 是否将已填写sku列表完全展示
   final _showAllSkuList = false.obs;
+
   ///
   bool get showAllSkuList => _showAllSkuList.value;
+
   set showAllSkuList(bool value) {
     _showAllSkuList(value);
   }
@@ -184,21 +205,26 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   ///
   bool get switchPreferentialValue => _switchPreferentialValue.value;
+
   set switchPreferentialValue(bool value) {
     _switchPreferentialValue(value);
   }
+
+  /// 输入框（分享优惠价格）
+  final discountPriceController = TextEditingController();
 
   /// 是否支持退款
   final _switchReturnValue = false.obs;
 
   ///
   bool get switchReturnValue => _switchReturnValue.value;
+
   set switchReturnValue(bool value) {
     _switchReturnValue(value);
   }
 
   /// 设置截止时间
-  final _deadline = DateTime.now().obs;
+  final _deadline = DateTime.utc(DateTime.now().year + 1).obs;
 
   ///
   DateTime get deadline => _deadline.value;
@@ -212,18 +238,16 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   ///
   String get switchCommodityRoute => _switchCommodityRoute.value;
+
   set switchCommodityRoute(String value) {
     _switchCommodityRoute(value);
   }
 
-  ///自动核销时间
-  final _autoFinishTime = ''.obs;
+  /// 输入框（自动核销时间）
+  final autoFinishTimeController = TextEditingController();
 
-  ///
-  String get autoFinishTime => _autoFinishTime.value;
-  set autoFinishTime(String value) {
-    _autoFinishTime(value);
-  }
+  /// 是否可以发布智能名片商品
+  bool? _allowPublish365;
 
   /// 商品途径结合
   Map<String, String> commodityRoutes = {
@@ -236,40 +260,52 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   ///
   List<SpecListItemEntity> get popSkuSelect => _popSkuSelect;
+
   set popSkuSelect(List<SpecListItemEntity> value) {
     _popSkuSelect(value);
   }
 
   /// 已选中的规格数组
   final _skuPropertyList = <SkuCustomPropertyListItem>[].obs;
+
   ///
   List<SkuCustomPropertyListItem> get skuPropertyList => _skuPropertyList;
+
   set skuPropertyList(List<SkuCustomPropertyListItem> value) {
     _skuPropertyList(value);
   }
 
   /// sku价格输入框组 list
   final _skuInputList = <SkuPriceInputListItem>[].obs;
+
   ///
   List<SkuPriceInputListItem> get skuInputList => _skuInputList;
+
   set skuInputList(List<SkuPriceInputListItem> value) {
     _skuInputList(value);
   }
 
   /// 输入框（价格）
   final priceSkuController = TextEditingController();
+
   /// 输入框（库存）
   final stockSkuController = TextEditingController();
+
   /// 输入框（全民赚佣返利）
   final rebateBonusSkuController = TextEditingController();
+
   /// 输入框（共享合伙人返利）
   final bonusSkuController = TextEditingController();
+
   /// 输入框（事业合伙人返利）
   final managerBonusSkuController = TextEditingController();
+
   /// 输入框（建议价）
   final suggestedPriceSkuController = TextEditingController();
+
   /// 输入框（重量/件数）
   final weightSkuController = TextEditingController();
+
   /// 输入框（参考价）
   final referencePriceSkuController = TextEditingController();
 
@@ -281,7 +317,9 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   /// 路由跳转
   void navRoute(String key) {
-    Get.toNamed<dynamic>(GoodsManagePageKeys.shelfGoodsManage);
+    if (key == "自定义sku") {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.shelfGoodsManage);
+    }
   }
 
   /// 取消所选物流模板
@@ -289,11 +327,16 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     logisticsTempleData = FerightEbtityList();
   }
 
+  /// 是否是商品发布/编辑场景
+  bool isEventScene() {
+    return GoodsManageConstantsKeys.eventSceneList.contains(sceneType);
+  }
+
   ///需要输入重量sku
   bool needToInputWeightSku() {
-    if (switchCommodityRoute == "logistice" && logisticsTempleData.id != null
-        && logisticsTempleData.chargeType == 1
-    ) {
+    if (switchCommodityRoute == "logistice" &&
+        logisticsTempleData.id != null &&
+        logisticsTempleData.chargeType == 1) {
       return true;
     }
     return false;
@@ -302,11 +345,11 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
   ///需要输入名片商城返利sku
   bool needToInputInrewardSku() {
     //发布商品且是名片商城商品，且不是智能名片企业
-    if (_goodsTypeSelectController.isEventScene() && _goodsTypeSelectController.eventType == EventType.inreward &&
-      _userController.merchantInfo.merchantType != null &&
-      _userController.merchantInfo.merchantType !=
-      SettleTypeKeys.personal365
-    ) {
+    if (isEventScene() &&
+        eventType == EventType.inreward &&
+        _userController.merchantInfo.merchantType != null &&
+        _userController.merchantInfo.merchantType !=
+            SettleTypeKeys.personal365) {
       return true;
     }
     return false;
@@ -315,7 +358,7 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
   ///需要输入全民赚佣sku
   bool needToInputRebateSku() {
     //发布商品且是全民赚佣
-    if (_goodsTypeSelectController.isEventScene() && _goodsTypeSelectController.eventType == EventType.universalRebate) {
+    if (isEventScene() && eventType == EventType.universalRebate) {
       return true;
     }
     return false;
@@ -323,12 +366,14 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
 
   /// 智能名片发布检查
   Future<bool> check365AllowPushEvent() async {
-    if (_signController.isSignIn && _userController.merchantInfo.code != null &&
+    if (_signController.isSignIn &&
+        _userController.merchantInfo.code != null &&
         _userController.userInfo.merchantType != null) {
       if (_userController.userInfo.merchantType == SettleTypeKeys.personal365) {
-        final result = await check365AllowPushEventReq(_userController.merchantInfo.code!);
+        final result =
+            await check365AllowPushEventReq(_userController.merchantInfo.code!);
+        _allowPublish365 = result;
         if (!result) {
-          DSToast.show(text: '当前已经超过可以上架的商品，请选择保存草稿箱或者下架其他商品。');
           return false;
         }
       }
@@ -336,101 +381,187 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     return true;
   }
 
+  /// 检查sku输入是否合法
+  bool checkSkuInput(List<Map<String, dynamic>> skuList) {
+    return true;
+  }
+
   /// 是否能发布
-  Future<bool> checkAllowPublish() async {
-    if (!await check365AllowPushEvent()) {
-      return false;
-    }
-    if (_userController.merchantInfo.code == null) {
-      DSToast.show(text: '未获取到企业信息');
-      return false;
-    }
-    if (tagCode.isEmpty) {
-      DSToast.show(text: '未获取到行业分类，请选择');
-      return false;
-    }
-    if (title.isEmpty) {
-      DSToast.show(text: '请填写商品标题');
-      return false;
-    }
-    if (title.isNotEmpty && Util.isEmojiCharacter(title)) {
-      DSToast.show(text: '商品标题不能包含表情符');
-      return false;
-    }
-    if (description.isNotEmpty && Util.isEmojiCharacter(description)) {
-      DSToast.show(text: '内容详情不能包含表情符');
-      return false;
-    }
-    if (pictureList.isEmpty) {
-      DSToast.show(text: '请上传商品轮播图');
-      return false;
-    }
-    if (videoList.isNotEmpty && !Util.isVoid(videoList[0])) {
-      DSToast.show(text: '商品视频不能为图片');
-      return false;
-    }
-    if (detailPictureList.isEmpty) {
-      DSToast.show(text: '请上传商品详情图');
-      return false;
-    }
-    if (switchCommodityRoute.isEmpty) {
-      DSToast.show(text: '请选择商品途径');
-      return false;
-    }
+  Future<bool> checkAllowPublish(List<Map<String, dynamic>> skuList) async {
+    // if (_allowPublish365 == false || (_allowPublish365 == null && !await check365AllowPushEvent())) {
+    //   DSToast.show(text: '当前已经超过可以上架的商品，请选择保存草稿箱或者下架其他商品。');
+    //   return false;
+    // }
+    // if (_userController.merchantInfo.code == null) {
+    //   DSToast.show(text: '未获取到企业信息');
+    //   return false;
+    // }
+    // if (tagCode.isEmpty) {
+    //   DSToast.show(text: '未获取到行业分类，请选择');
+    //   return false;
+    // }
+    // if (title.isEmpty) {
+    //   DSToast.show(text: '请填写商品标题');
+    //   return false;
+    // }
+    // if (title.isNotEmpty && Util.isEmojiCharacter(title)) {
+    //   DSToast.show(text: '商品标题不能包含表情符');
+    //   return false;
+    // }
+    // if (description.isNotEmpty && Util.isEmojiCharacter(description)) {
+    //   DSToast.show(text: '内容详情不能包含表情符');
+    //   return false;
+    // }
+    // if (pictureList.isEmpty) {
+    //   DSToast.show(text: '请上传商品轮播图');
+    //   return false;
+    // }
+    // if (videoList.isNotEmpty && !Util.isVoid(videoList[0])) {
+    //   DSToast.show(text: '商品视频不能为图片');
+    //   return false;
+    // }
+    // if (detailPictureList.isEmpty) {
+    //   DSToast.show(text: '请上传商品详情图');
+    //   return false;
+    // }
+    // if (switchCommodityRoute.isEmpty) {
+    //   DSToast.show(text: '请选择商品途径');
+    //   return false;
+    // }
+    //
+    // if (deadline.isBefore(DateTime.now())) {
+    //   DSToast.show(text: '截止时间必须大于当前时间');
+    //   return false;
+    // }
+    //
+    // if (switchCommodityRoute == 'service') {
+    //   if (autoFinishTimeController.text.isEmpty) {
+    //     DSToast.show(text: '请填写自动核销时间');
+    //     return false;
+    //   }
+    //   int? time = int.tryParse(autoFinishTimeController.text);
+    //   if (time == null) {
+    //     DSToast.show(text: '核销时间必须为数字');
+    //     return false;
+    //   }
+    //   if (time <= 0) {
+    //     DSToast.show(text: '核销时间必须大于0');
+    //     return false;
+    //   }
+    // }
 
-    if (deadline.isBefore(DateTime.now())) {
-      DSToast.show(text: '截止时间必须大于当前时间');
+    if (!checkSkuInput(skuList)) {
       return false;
-    }
-
-    if (switchCommodityRoute == 'service') {
-      if (autoFinishTime.isEmpty) {
-        DSToast.show(text: '请填写自动核销时间');
-        return false;
-      }
-      int? time = int.tryParse(autoFinishTime);
-      if (time == null) {
-        DSToast.show(text: '核销时间必须为数字');
-        return false;
-      }
-      if (time <= 0) {
-        DSToast.show(text: '核销时间必须大于0');
-        return false;
-      }
     }
 
     return true;
   }
 
+  /// 组建sku提交参数
+  List<Map<String, dynamic>> getSkuInputParams() {
+    List<Map<String, dynamic>> skuList = [];
+    if (skuInputList.isNotEmpty) {
+      //自定义sku页面填写的sku列表
+      for (var item in skuInputList) {
+        Map<String, dynamic> itemParams = <String, dynamic>{};
+        itemParams["price"] = item.price.text;
+        itemParams["stock"] = item.stock.text;
+        itemParams["rebateBonus"] = rebateBonusSkuController.text;
+        itemParams["bonus"] = item.managerBonus.text;
+        itemParams["managerBonus"] = item.managerBonus.text;
+        itemParams["suggestedPrice"] = item.suggestedPrice.text;
+        itemParams["weight"] = item.weight.text;
+        itemParams["referencePrice"] = item.referencePrice.text;
+        itemParams["url"] = item.url;
+        List<Map<String, String>> listProductSpecs = [];
+        for (int i = 0; i < item.productSpecs.length; i++) {
+          listProductSpecs.add({
+            "specCode": item.productSpecs[i].specCode,
+            "value": item.productSpecs[i].value
+          });
+        }
+        itemParams["productSpecs"] = listProductSpecs;
+      }
+    } else {
+      //当前页面填写的sku
+      Map<String, dynamic> item = <String, dynamic>{};
+      item["price"] = priceSkuController.text;
+      item["stock"] = stockSkuController.text;
+      item["rebateBonus"] = rebateBonusSkuController.text;
+      item["bonus"] = bonusSkuController.text;
+      item["managerBonus"] = managerBonusSkuController.text;
+      item["suggestedPrice"] = suggestedPriceSkuController.text;
+      item["weight"] = weightSkuController.text;
+      item["referencePrice"] = referencePriceSkuController.text;
+      item["url"] = "";
+      item["productSpecs"] = [
+        {"specCode": "default", "value": "默认"}
+      ];
+      skuList.add(item);
+    }
+
+    List<Map<String, dynamic>> skuListParams = [];
+    for (var item in skuList) {
+      if (isEventScene()) {
+        Map<String, dynamic> itemParams = <String, dynamic>{};
+        itemParams["price"] = Util.getPriceInYuan2Fen(item["price"] as String);
+        itemParams["stock"] = item["stock"];
+        itemParams["url"] = item["url"];
+        itemParams["referencePrice"] =
+            Util.getPriceInYuan2Fen(item["referencePrice"] as String);
+        itemParams["productSpecs"] = item["productSpecs"];
+        if (eventType == EventType.universalRebate) {
+          // 全民赚佣参数
+          itemParams["bonus"] =
+              Util.getPriceInYuan2Fen(item["rebateBonus"] as String);
+        } else if (eventType == EventType.inreward) {
+          // 名片商城参数
+          itemParams["bonus"] = needToInputInrewardSku()
+              ? Util.getPriceInYuan2Fen(item["bonus"] as String)
+              : "0";
+          itemParams["managerBonus"] = needToInputInrewardSku()
+              ? Util.getPriceInYuan2Fen(item["managerBonus"] as String)
+              : "0";
+        }
+        // 分享优惠
+        if (switchPreferentialValue) {
+          itemParams["discountPrice"] =
+              Util.getPriceInYuan2Fen(discountPriceController.text);
+        }
+        // 物流模板相关参数
+        if (switchCommodityRoute == "logistice" &&
+            logisticsTempleData.id != null) {
+          if (logisticsTempleData.chargeType == 1) {
+            itemParams["weight"] = Util.getPriceInYuan2Fen(
+                item["weight"] as String,
+                coefficient: 1000);
+          } else if (logisticsTempleData.chargeType == 2) {
+            itemParams["weight"] = '1';
+          }
+        }
+        skuListParams.add(itemParams);
+      }
+    }
+
+    return skuListParams;
+  }
+
   /// 组建提交参数
-  Map<String, dynamic> getParams() {
+  Map<String, dynamic> getPublishParams(List<Map<String, dynamic>> skuList, {bool draft = false}) {
     final params = <String, dynamic>{};
+
     ///图片/视频
     final illustrationList = <String>[];
     final longPictureList = <String>[];
+    illustrationList.addAll(pictureList);
+    //视频放在轮播图片数组最后一个
     if (videoList.isNotEmpty) {
       illustrationList.add(videoList[0]);
     }
-    illustrationList.addAll(pictureList);
     longPictureList.addAll(detailPictureList);
     final fileUrls = <String, dynamic>{};
     fileUrls["illustration"] = illustrationList;
     fileUrls["longPicture"] = longPictureList;
-
-    ///到店情况
-    if (switchCommodityRoute == 'service') {
-
-      // 有物流模板的话，判断包不包邮
-      if (logisticsTempleData.code != null) {
-        // if (this.receiveAddressRdf) {
-        //   var addressData = this.receiveAddressRdf.backAddress();
-        //   if (addressData) {
-        //     var provinceCode = addressData.provinceCode;
-        //     bFreeShipp = this.canFreeShippFromLogistictemp(provinceCode);
-        //   }
-        // }
-      }
-    }
 
     params["eventFileJson"] = json.encode(fileUrls);
     params["productFileJson"] = json.encode(fileUrls);
@@ -438,15 +569,58 @@ class GoodsFormController extends GetxController with GoodsManageService, GoodsP
     params["description"] = description;
     params["tagCode"] = tagCode;
     params["tagName"] = tagName;
+    if (categoryList.isNotEmpty) {
+      params["categoryCodes"] = json.encode(categoryList);
+    }
+    params["skus"] = json.encode(skuList);
+    params["startTime"] = DateTime.now().format(format: "yyyy-MM-dd HH:mm").toString() + ":00";
+    params["endTime"] = deadline.format(format: "yyyy-MM-dd HH:mm").toString() + ":00";
+    params["returnAble"] = switchReturnValue;
+    params["autoDrawback"] = 1;
+    params["productTypeCode"] = switchCommodityRoute;
+    params["addressType"] = switchCommodityRoute == "service" ? "merchant" : "user";
+    params["address"] = address;
+    params["lng"] = lng;
+    params["lat"] = lat;
+    params["numPerUser"] = 0;
+    params["storeCode"] = _userController.merchantInfo.code;
+    params["draft"] = draft;
+    if (switchCommodityRoute == "logistice" && logisticsTempleData.code != null) {
+      params["logistictempCode"] = logisticsTempleData.code;
+    }
+    if (switchCommodityRoute == "service") {
+      params["autoFinishTime"] = autoFinishTimeController.text;
+    }
     return params;
   }
 
   /// 商品发布
   Future<void> eventPublish(int draft) async {
-    if (!await checkAllowPublish()) {
+    List<Map<String, dynamic>> skuList = getSkuInputParams();
+    if (!await checkAllowPublish(skuList)) {
       return;
     }
 
-
+    /// 发布商品
+    final params = getPublishParams(skuList);
+    if (eventType == EventType.orginal) {
+      newOriginalEvent(params).then((value) {
+        if (value) {
+          Get.back<dynamic>();
+        }
+      });
+    }else if (eventType == EventType.universalRebate) {
+      newRebateEvent(params).then((value) {
+        if (value) {
+          Get.back<dynamic>();
+        }
+      });
+    }else if (eventType == EventType.inreward) {
+      newInternalEvent(params).then((value) {
+        if (value) {
+          Get.back<dynamic>();
+        }
+      });
+    }
   }
 }

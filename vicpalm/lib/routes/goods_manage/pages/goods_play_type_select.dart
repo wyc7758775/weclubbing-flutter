@@ -10,8 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/icon/icon.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
@@ -28,7 +26,20 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   late String _currentTitle;
 
   ///
-  GoodsPlayTypeSelect({Key? key}) : super(key: key);
+  GoodsPlayTypeSelect({Key? key}) : super(key: key) {
+    if (Get.arguments != null) {
+      // 当前使用场景 GoodsPublishSceneType
+      final dynamic sceneType = Get.arguments['sceneType'];
+      // 是否是发布虚拟商品
+      final dynamic isVirtual = Get.arguments['isVirtual'];
+      if (sceneType != null) {
+        _goodsManageTypeSelectController.sceneType = sceneType as GoodsPublishSceneType;
+      }
+      if (isVirtual != null) {
+        _goodsManageTypeSelectController.isVirtual = isVirtual as bool;
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +134,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
   Widget _buildPlayContainerLeftIcon(EventType type) {
     return DSIcon(
       icon: Iconfont.iconSaleValume,
-      color: _goodsManageTypeSelectController.titleColors[type]! as Color,
+      color: GoodsManageConstantsKeys.titleColors[type]! as Color,
       sizeType: DSIconSizeTypes.size24,
     );
   }
@@ -138,11 +149,11 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           Row(
             children: [
               DSText(
-                data: _goodsManageTypeSelectController.titles[type] ??
+                data: GoodsManageConstantsKeys.titles[type] ??
                     GoodsManageCopywriting.orginalText,
                 type: DSTextType.title3,
                 style: TextStyle(
-                    color: _goodsManageTypeSelectController.titleColors[type]!
+                    color: GoodsManageConstantsKeys.titleColors[type]!
                         as Color),
               ),
               const SizedBox(
@@ -153,14 +164,14 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   border: Border.all(
-                      color: _goodsManageTypeSelectController.tagsColors[type]!
+                      color: GoodsManageConstantsKeys.tagsColors[type]!
                           as Color),
                 ),
                 child: DSText(
                   style: TextStyle(
-                      color: _goodsManageTypeSelectController.tagsColors[type]!
+                      color: GoodsManageConstantsKeys.tagsColors[type]!
                           as Color),
-                  data: _goodsManageTypeSelectController.tags[type],
+                  data: GoodsManageConstantsKeys.tags[type],
                 ),
               )
             ],
@@ -170,7 +181,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           ),
           DSText(
             style: TextStyle(color: DSColors.black6),
-            data: _goodsManageTypeSelectController.subNames[type] ??
+            data: GoodsManageConstantsKeys.subNames[type] ??
                 GoodsManageCopywriting.originalSubhead,
           )
         ],

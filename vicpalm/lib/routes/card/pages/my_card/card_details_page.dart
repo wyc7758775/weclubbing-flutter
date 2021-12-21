@@ -18,6 +18,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -167,50 +168,52 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理分享
   void handleShare() {
-    late DSOverlayFutureFunc cancel;
-    cancel = DSActionSheet.show(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          DSGrid(
-            scrollable: true,
-            showScrollBar: false,
-            scrollableLineNum: 10,
-            children: List<DSGridItem>.filled(
-              10,
-              DSGridItem(
-                text: "文字",
-                icon: DSIcons.photoO,
-                onPress: () {
-                  cancel();
-                },
-                onLongPress: () {
-                  cancel();
-                },
-              ),
-            ),
-          ),
-          const DSDivider(),
-          DSGrid(
-            scrollable: true,
-            showScrollBar: false,
-            scrollableLineNum: 10,
-            children: List<DSGridItem>.filled(
-              10,
-              DSGridItem(
-                text: "文字",
-                icon: DSIcons.photoO,
-                onPress: () {},
-                onLongPress: () {},
-              ),
-            ),
-          ),
-        ],
-      ),
-      titleText: '分享名片',
-      cancelText: '取消',
-      fullWidth: true,
-    );
+    // late DSOverlayFutureFunc cancel;
+    // cancel = DSActionSheet.show(
+    //   child: Column(
+    //     mainAxisSize: MainAxisSize.min,
+    //     children: [
+    //       DSGrid(
+    //         scrollable: true,
+    //         showScrollBar: false,
+    //         scrollableLineNum: 10,
+    //         children: List<DSGridItem>.filled(
+    //           10,
+    //           DSGridItem(
+    //             text: "文字",
+    //             icon: DSIcons.photoO,
+    //             onPress: () {
+    //               cancel();
+    //             },
+    //             onLongPress: () {
+    //               cancel();
+    //             },
+    //           ),
+    //         ),
+    //       ),
+    //       const DSDivider(),
+    //       DSGrid(
+    //         scrollable: true,
+    //         showScrollBar: false,
+    //         scrollableLineNum: 10,
+    //         children: List<DSGridItem>.filled(
+    //           10,
+    //           DSGridItem(
+    //             text: "文字",
+    //             icon: DSIcons.photoO,
+    //             onPress: () {},
+    //             onLongPress: () {},
+    //           ),
+    //         ),
+    //       ),
+    //     ],
+    //   ),
+    //   titleText: '分享名片',
+    //   cancelText: '取消',
+    //   fullWidth: true,
+    // );
+
+    Share.shareCard(cardData: _allCardData.value);
   }
 
   /// 电话面板

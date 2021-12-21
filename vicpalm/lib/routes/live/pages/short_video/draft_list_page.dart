@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/commons/short_video_utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_list_controller.dart';
@@ -85,12 +86,15 @@ class _LiveShortVideoDraftListPageState
                     final _id = item.id.toString();
                     final _selected = _draftListSelectableList.contains(_id);
                     return GestureDetector(
-                      onTap: _isDraftListSelectable
-                          ? () {
-                              _shortVideoListController
-                                  .toggleDraftListSelectableListItem(_id);
-                            }
-                          : null,
+                      onTap: () {
+                        if (_isDraftListSelectable) {
+                          _shortVideoListController
+                              .toggleDraftListSelectableListItem(_id);
+                        } else {
+                          _shortVideoController.setShortVideoUploadItemByPath(
+                              item.videoUrl ?? '', item);
+                        }
+                      },
                       child: LiveShortVideoListItemWidget(
                         selectable: _isDraftListSelectable,
                         selected: _selected,
@@ -162,58 +166,63 @@ class _LiveShortVideoDraftListPageState
               ),
               if (_isDraftListSelectable)
                 Container(
-                  height: 56,
                   color: const Color(0xff252537),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      DSButtonTheme.merge(
-                        data: DSButtonThemeData(
-                          buttonNormalTypeBackgroundColor: Colors.transparent,
-                          buttonNormalTypeColor: context.color_primary,
-                          buttonNormalTypeHighlightColor: Colors.transparent,
-                          buttonMediumSizeFontSize: context.t15.fontSize,
-                        ),
-                        child: DSButton(
-                          onPress: () {
-                            final _ids = <String>[];
-                            if (!_selectedAll) {
-                              for (final e in _listController.list) {
-                                if (e.id != null) {
-                                  _ids.add(e.id.toString());
+                  padding: const EdgeInsets.all(12),
+                  child: SafeArea(
+                    left: false,
+                    top: false,
+                    right: false,
+                    bottom: true,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        DSButtonTheme.merge(
+                          data: DSButtonThemeData(
+                            buttonNormalTypeBackgroundColor: Colors.transparent,
+                            buttonNormalTypeColor: context.color_primary,
+                            buttonNormalTypeHighlightColor: Colors.transparent,
+                            buttonMediumSizeFontSize: context.t15.fontSize,
+                          ),
+                          child: DSButton(
+                            onPress: () {
+                              final _ids = <String>[];
+                              if (!_selectedAll) {
+                                for (final e in _listController.list) {
+                                  if (e.id != null) {
+                                    _ids.add(e.id.toString());
+                                  }
                                 }
                               }
-                            }
-                            _shortVideoListController
-                                .selectDraftListSelectableListItems(_ids);
-                          },
-                          padding: EdgeInsets.zero,
-                          children: [
-                            Icon(
-                              _selectedAll
-                                  ? Icons.check_circle_outline
-                                  : Icons.circle_outlined,
-                              size: 20,
-                              color: context.color_white,
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              '全选',
-                              style: context.t14.color_white(context),
-                            ),
-                          ],
+                              _shortVideoListController
+                                  .selectDraftListSelectableListItems(_ids);
+                            },
+                            padding: EdgeInsets.zero,
+                            children: [
+                              Icon(
+                                _selectedAll
+                                    ? Icons.check_circle_outline
+                                    : Icons.circle_outlined,
+                                size: 20,
+                                color: context.color_white,
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                '全选',
+                                style: context.t14.color_white(context),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const Expanded(child: SizedBox.shrink()),
-                      DSButton(
-                        type: DSButtonType.primary,
-                        text: '删除',
-                        onPress: _draftListSelectableListCount > 0
-                            ? _removeDraft
-                            : null,
-                      ),
-                    ],
+                        const Expanded(child: SizedBox.shrink()),
+                        DSButton(
+                          type: DSButtonType.primary,
+                          text: '删除',
+                          onPress: _draftListSelectableListCount > 0
+                              ? _removeDraft
+                              : null,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
             ],

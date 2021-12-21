@@ -2,10 +2,7 @@
 dependencies:
   flutter:
     sdk: flutter
-  get:
-    git:
-      ref: null-safety
-      url: git://github.com/jonataslaw/getx.git
+  get: ^4.6.1
   get_x_route_annotation:
     path: ../annotation
 description: example

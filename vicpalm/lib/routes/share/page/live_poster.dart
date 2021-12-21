@@ -3,11 +3,11 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -52,6 +52,10 @@ class _LivePosterState extends State<LivePoster> {
   List<Size> sizeList = [];
 
   List<GlobalKey> keysList = [];
+
+  /// 分享数据
+  final ShareCallbackEntity shareData =
+      Get.arguments["shareData"] as ShareCallbackEntity;
 
   @override
   void initState() {
@@ -334,11 +338,12 @@ class _LivePosterState extends State<LivePoster> {
                   ),
                   Column(
                     children: [
-                      Image.network(
-                        CardCommon.squareImage,
-                        width: qrCodeImg,
-                        height: qrCodeImg,
-                      ),
+                      if ((shareData.miniQrcode ?? "").isNotEmpty)
+                        Image.network(
+                          shareData.miniQrcode ?? "",
+                          width: qrCodeImg,
+                          height: qrCodeImg,
+                        ),
                       Text(
                         "【扫码看直播】",
                         style: TextStyle(color: DSColors.black6, fontSize: 11),
