@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/html_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
@@ -128,20 +129,33 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
     final merchantType = _controller.chooseItem.merchantType ?? "";
     return Container(
         padding: const EdgeInsets.only(left: 8, right: 8),
-        child: Row(
+        child: Column(
           children: [
-            if (merchantType != "")
-              DSTouchable(
-                  onPress: () {
-                    //提交
-                    _controller.submit();
-                  },
-                  child: DSImage.network(
-                      "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
-                          merchantType +
-                          "/btn.png",
-                      width: 343,
-                      height: 44)),
+            Row(
+              children: [
+                if (merchantType != "")
+                  DSTouchable(
+                      onPress: () {
+                        //提交
+                        _controller.submit();
+                      },
+                      child: DSImage.network(
+                          "https://oss.vicpalm.com/static/weclubbing/checkin/img/" +
+                              merchantType +
+                              "/btn.png",
+                          width: 343,
+                          height: 44)),
+              ],
+            ),
+            const SizedBox(
+              height: 12,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                getProtocol(),
+              ],
+            )
           ],
         ));
   }
@@ -275,6 +289,11 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               leftStyle: context.t16.normal,
               hintStyle: context.t12.light,
               textInputType: TextInputType.visiblePassword,
+              onChanged: (String val) {
+                _controller.promoterCode(val);
+                _controller.getFeeInfo(
+                    val, _controller.ticketCode.value, _controller.couponArray);
+              },
               hintText: "您的推邀请码"),
           Obx(() {
             String payWayStr = "";
@@ -361,6 +380,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 array.add(entity);
               }
             }
+            _controller.couponArray = array;
             //刷新费率
             _controller.getFeeInfo(_controller.promoterCode.value,
                 _controller.ticketCode.value, array);
@@ -664,5 +684,67 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
         ],
       ),
     );
+  }
+
+  Widget getProtocol() {
+    return Obx(() {
+      final choose = _controller.agreement.value;
+      final protocol = _controller.feedPayInfo.protocol ?? "";
+      final services = _controller.servicesSelected.isNotEmpty;
+      return DSTouchable(
+          onPress: () {
+            _controller.agreement(!choose);
+          },
+          child: Row(
+            children: [
+              const SizedBox(height: 50),
+              if (choose)
+                DSImage.asset(
+                  "assets/images/settlein/icon_checkbox.png",
+                  width: 18,
+                  height: 18,
+                ),
+              if (!choose)
+                DSImage.asset(
+                  "assets/images/settlein/icon_checkbox_e.png",
+                  width: 18,
+                  height: 18,
+                ),
+              const SizedBox(width: 8),
+              Text("同意", style: context.t12.color_primary(context)),
+              if (services)
+                DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                        parameters: {
+                          "url": SettleHtmlKeys.merchantServices,
+                          "title": "掌创人生工具包服务协议"
+                        });
+                  },
+                  child: Text("《掌创人生工具包服务协议》、",
+                      style: context.t12.color_primary(context)),
+                ),
+              DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                        parameters: {
+                          "url": SettleHtmlKeys.merchantServices,
+                          "title": "企业入驻协议"
+                        });
+                  },
+                  child: Text("《企业入驻协议》",
+                      style: context.t12.color_primary(context))),
+              if (protocol != "")
+                DSTouchable(
+                  onPress: () {
+                    Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                        parameters: {"url": protocol, "title": "购买合同协议"});
+                  },
+                  child: Text("、《购买合同协议》",
+                      style: context.t12.color_primary(context)),
+                ),
+            ],
+          ));
+    });
   }
 }

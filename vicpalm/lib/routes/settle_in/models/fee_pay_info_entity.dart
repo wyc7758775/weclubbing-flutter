@@ -14,7 +14,7 @@ class FeePayInfoEntity with JsonConvert<FeePayInfoEntity> {
   String? type;
   dynamic errorMessage;
   String? url;
-  dynamic protocol;
+  String? protocol;
   dynamic agreement;
   String? promoterCode;
   int? merchant;

@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/quick_map_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
@@ -139,7 +140,16 @@ class SettleInController extends GetxController with SettleInService {
   final services = <FeePayInfoServices>[].obs;
 
   ///优惠券列表
-  final couponArray = <FeePayServicesEntity>[].obs;
+  final _couponArray = <FeePayServicesEntity>[].obs;
+
+  /// get
+  List<FeePayServicesEntity> get couponArray => _couponArray;
+
+  /// set
+  set couponArray(List<FeePayServicesEntity> val) {
+    _couponArray.clear();
+    _couponArray.addAll(val);
+  }
 
   ///增值服务
   final servicesSelected = <FeeItemDefaultSelect>[].obs;
@@ -149,6 +159,9 @@ class SettleInController extends GetxController with SettleInService {
 
   ///缴费方式
   final selectPayType = "stepOnlineOnce".obs;
+
+  ///同意协议
+  final agreement = false.obs;
 
   ///  初始化
   @override
@@ -184,6 +197,7 @@ class SettleInController extends GetxController with SettleInService {
         entity.code = defaultSelect.code;
         array.add(entity);
       }
+      _couponArray(array);
 
       ///请求资费
       getFeeInfo(promoterCode.value, ticketCode.value, array);
@@ -286,6 +300,10 @@ class SettleInController extends GetxController with SettleInService {
       DSToast.show(text: '请填写详细地址');
       return false;
     }
+    if (!agreement.value) {
+      DSToast.show(text: '请阅读且同意入驻协议');
+      return false;
+    }
     return true;
   }
 
@@ -341,6 +359,11 @@ class SettleInController extends GetxController with SettleInService {
       return false;
     }
 
+    if (!agreement.value) {
+      DSToast.show(text: '请阅读且同意入驻协议');
+      return false;
+    }
+
     return true;
   }
 
@@ -349,6 +372,20 @@ class SettleInController extends GetxController with SettleInService {
     ///增值服务为空，就是没有购买的项目
     if (feedPayInfo.xList == null && feedPayInfo.xList!.isEmpty) {
       DSToast.show(text: '未获取到入驻费用，请重新选择');
+      return;
+    }
+
+    final stepInfo = _userController.userInfo.stepInfo;
+    if (stepInfo != null &&
+        stepInfo.stepType != null &&
+        stepInfo.stepType == SettleTypeKeys.stepOnlineOnce) {
+      DSDialog.show(
+          titleText: "提示",
+          cancelText: null,
+          messageText: "您有未完成的线上入驻支付订单",
+          onConfirm: () {
+            /// 直接调起支付
+          });
       return;
     }
 
@@ -407,14 +444,30 @@ class SettleInController extends GetxController with SettleInService {
               _payController.paySubmit(
                   model: params365,
                   type: BuyType.checkInClerk365,
-                  callBack: (value) {});
+                  callBack: (value) {
+                    if (value) {
+                      _userController.getUserInfo();
+                      _userController.getMerchantInfo();
+                      DSToast.show(text: '支付成功');
+
+                      Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+                    }
+                  });
             });
       } else {
         /// 直接调起支付
         _payController.paySubmit(
             model: params365,
             type: BuyType.checkInClerk365,
-            callBack: (value) {});
+            callBack: (value) {
+              if (value) {
+                _userController.getUserInfo();
+                _userController.getMerchantInfo();
+                DSToast.show(text: '支付成功');
+
+                Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+              }
+            });
       }
     } else {
       ///校验普通企业

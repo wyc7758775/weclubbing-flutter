@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/base/json_field.dart';
 
 class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
   int? merchantPermissions;
@@ -30,7 +31,7 @@ class UserInfoResponseData with JsonConvert<UserInfoResponseData> {
   String? creditS;
   String? name;
   String? unionid;
-  // dynamic? stepInfo;
+  UserInfoResponseDataStepInfo? stepInfo;
   String? locationAddr;
   String? merchantTagCode;
   int? status;
@@ -142,4 +143,58 @@ class UserInfoResponseDataMerchants
   String? name;
   String? merchantType;
   int? status;
+}
+
+class UserInfoResponseDataStepInfo
+    with JsonConvert<UserInfoResponseDataStepInfo> {
+  int? feeUnpay;
+  int? fee;
+  int? steps;
+  int? feePay;
+  int? stepIndex;
+  String? createdTime;
+  String? stepType;
+  String? stepTypeName;
+  String? step;
+  int? status;
+  String? text;
+  List<UserInfoResponseDataStepInfoStepList>? stepList;
+  @JSONField(name: "list")
+  List<UserInfoResponseDataStepInfoXList>? xlist;
+}
+
+class UserInfoResponseDataStepInfoStepList
+    with JsonConvert<UserInfoResponseDataStepInfoStepList> {
+  String? modifiedTime;
+  String? merchantCode;
+  String? code;
+  String? batchCode;
+  int? fee;
+  String? memo;
+  int? steps;
+  String? payType;
+  String? createdTime;
+  String? json;
+  int? online;
+  int? step;
+  String? id;
+  String? merchantType;
+  int? status;
+
+  ///settles:
+}
+
+class UserInfoResponseDataStepInfoXList
+    with JsonConvert<UserInfoResponseDataStepInfoXList> {
+  String? code;
+  int? fee;
+  String? timeField;
+  String? name;
+  String? timeType;
+  String? timeTypeName;
+  String? text;
+  int? timeValue;
+  String? ticketCode;
+  int? feeRaw;
+  String? promoterCode;
 }

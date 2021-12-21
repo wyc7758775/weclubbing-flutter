@@ -1,7 +1,9 @@
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/Info_modify_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/html_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/info_modify_controller.dart';
@@ -230,28 +232,30 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   examineStatus: _userController.merchantInfo.phoneAudit == 2,
                   textController: _controller.phoneController,
                 ),
-                ImageRightLeftRow(
-                  imagePath: "assets/images/settlein/icon_name.png",
-                  leftText: "企业介绍",
-                  leftStyle: context.t16.normal,
-                  warnText: _controller.getFailDetail("intro"),
-                  examineStatus: _userController.merchantInfo.introAudit == 2,
-                  arrowRight: true,
-                  rightStyle: context.t12.light,
-                  rightText: _controller.intro.value,
-                  arrowPress: () {
-                    Get.toNamed<dynamic>(SettlePageKeys.introMerchant,
-                            parameters: {"intro": _controller.intro.value})!
-                        .then((dynamic value) {
-                      if (value != null) {
-                        String intro = value as String;
+                Obx(() {
+                  return ImageRightLeftRow(
+                    imagePath: "assets/images/settlein/icon_name.png",
+                    leftText: "企业介绍",
+                    leftStyle: context.t16.normal,
+                    warnText: _controller.getFailDetail("intro"),
+                    examineStatus: _userController.merchantInfo.introAudit == 2,
+                    arrowRight: true,
+                    rightStyle: context.t12.light,
+                    rightText: _controller.intro.value,
+                    arrowPress: () {
+                      Get.toNamed<dynamic>(SettlePageKeys.introMerchant,
+                              parameters: {"intro": _controller.intro.value})!
+                          .then((dynamic value) {
+                        if (value != null) {
+                          String intro = value as String;
 
-                        ///重新赋值
-                        _controller.intro.value = intro;
-                      }
-                    });
-                  },
-                )
+                          ///重新赋值
+                          _controller.intro.value = intro;
+                        }
+                      });
+                    },
+                  );
+                })
               ],
             ),
           ),
@@ -437,11 +441,12 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                         Row(
                           children: [
                             Text('上传头像', style: context.t12.light),
+                            const SizedBox(width: 8),
                             SizedBox(
-                              width: 50,
+                              width: 40,
                               height: 50,
                               child: DSFilePicker(
-                                cellWidth: 33,
+                                cellWidth: 40,
                                 fileList: _controller.headImg.value == ""
                                     ? []
                                     : [_controller.headImg.value],
@@ -462,7 +467,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                                     },
                                     child: Icon(
                                       Icons.image_outlined,
-                                      size: 33,
+                                      size: 40,
                                       color: DSColors.black9,
                                     ),
                                   );
@@ -489,6 +494,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///企业宣传图
   Widget getImgBg() {
     return Obx(() {
+      final imgs = _controller.albumBg;
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -515,9 +521,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                       fileType: FileType.image,
                       cellWidth: 100,
                       max: 6,
-                      fileList: _controller.albumBg.isEmpty
-                          ? []
-                          : _controller.albumBg,
+                      fileList: imgs,
                       callBack: (value) {
                         if (value.isNotEmpty) {
                           final array = <String>[];
@@ -527,8 +531,11 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                               array.add(item.url ?? "");
                             }
                           }
-                          //_controller.albumBg = array;
+                          _controller.albumBg = array;
                         }
+                      },
+                      delBack: (index, path) {
+                        _controller.albumBg.removeAt(index);
                       },
                     ),
                   ],
@@ -545,6 +552,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///营业执照
   Widget getDocs() {
     return Obx(() {
+      final img = _controller.identificationImg;
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -571,9 +579,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                       fileType: FileType.image,
                       cellWidth: 100,
                       max: 6,
-                      fileList: _controller.identificationImg.isEmpty
-                          ? []
-                          : _controller.identificationImg,
+                      fileList: img,
                       callBack: (value) {
                         if (value.isNotEmpty) {
                           final array = <String>[];
@@ -583,8 +589,11 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                               array.add(item);
                             }
                           }
-                          _controller.identificationImg(array);
+                          _controller.identificationImg = array;
                         }
+                      },
+                      delBack: (index, path) {
+                        _controller.identificationImg.removeAt(index);
                       },
                     ),
                   ],
@@ -601,6 +610,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///承诺书
   Widget getCommitment() {
     return Obx(() {
+      if (_controller.nature.value == 0) return Row();
       return Container(
         padding: EdgeInsets.zero,
         child: Column(
@@ -649,30 +659,37 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                       height: 8,
                     ),
                     DSTouchable(
+                        onPress: () {
+                          Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                              parameters: {
+                                "url": SettleHtmlKeys.commitmentLetter,
+                                "title": "合法经营承诺书"
+                              });
+                        },
                         child: SizedBox(
-                      width: 327,
-                      height: 123,
-                      child: Stack(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                          width: 327,
+                          height: 123,
+                          child: Stack(
                             children: [
-                              DSImage.asset(
-                                  "assets/images/settlein/commitmentLetter.png",
-                                  width: 327,
-                                  height: 123),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  DSImage.asset(
+                                      "assets/images/settlein/commitmentLetter.png",
+                                      width: 327,
+                                      height: 123),
+                                ],
+                              ),
+                              Align(
+                                alignment: Alignment.bottomCenter,
+                                child: Text(
+                                  "点击查看",
+                                  style: context.t14.light,
+                                ),
+                              ),
                             ],
                           ),
-                          Align(
-                            alignment: Alignment.bottomCenter,
-                            child: Text(
-                              "点击查看",
-                              style: context.t14.light,
-                            ),
-                          ),
-                        ],
-                      ),
-                    )),
+                        )),
                   ],
                 )),
             const SizedBox(
