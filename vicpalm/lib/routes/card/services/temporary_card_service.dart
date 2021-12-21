@@ -212,7 +212,7 @@ mixin TemporaryCardService {
         showLoading: loading ?? false,
         query: <String, dynamic>{
           "operatorUserId": operatorUserId,
-          "ids	": ids,
+          "ids": ids,
         },
       );
 
