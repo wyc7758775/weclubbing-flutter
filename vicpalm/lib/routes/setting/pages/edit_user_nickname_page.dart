@@ -50,7 +50,6 @@ class _SettingEditUserNicknamePageState
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
@@ -96,7 +95,7 @@ class _SettingEditUserNicknamePageState
             ),
             const SizedBox(height: 30),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: DSButton(
                 text: '保存',
                 type: DSButtonType.primary,

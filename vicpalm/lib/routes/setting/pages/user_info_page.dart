@@ -62,7 +62,6 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const SizedBox(height: 12),
             Obx(() {
               final _userInfo = controller.userController.userInfo;
               final _headImage = _userInfo.headimg;
@@ -127,7 +126,6 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                   DSCell(
                     title: '个人简介',
                     labelWidget: Container(
-                      height: 150,
                       margin: const EdgeInsets.only(top: 12),
                       decoration: BoxDecoration(
                           color: context.color_bg,
@@ -136,7 +134,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                       child: AutoHideKeyboard.single(
                         child: TextField(
                           controller: controller.editUserIntroTextController,
-                          maxLines: 10,
+                          maxLines: 5,
                           style: context.t15,
                           maxLength: 50,
                           decoration: InputDecoration(
@@ -166,7 +164,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
             }),
             const SizedBox(height: 30),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: DSButton(
                 text: '保存',
                 type: DSButtonType.primary,
@@ -259,7 +257,6 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
         return;
       }
     }
-    DSToast.show(text: '选择失败');
   }
 
   void _gotoEditNickname() {
