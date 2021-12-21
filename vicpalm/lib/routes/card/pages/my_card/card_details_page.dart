@@ -78,6 +78,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
     // }
 
+    // 监听播放器初始化完成，仅调用一次
     once<bool>(_soundController.isInitValue, (isInit) {
       debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
       // && _allCardData.value.bgmUrl != null
@@ -587,6 +588,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    // 路由监听绑定，仅调用一次
     _soundController.subscribeRouter(context);
     return PageWidget(
       showAppBar: false,
