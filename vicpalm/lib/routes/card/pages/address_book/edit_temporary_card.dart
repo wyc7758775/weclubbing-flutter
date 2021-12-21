@@ -289,7 +289,7 @@ class _EditTemporaryCardState extends State<EditTemporaryCard> {
         ),
         DSTouchable(
           onPress: () {
-            AddrPopup.show();
+            // AddrPopup.show();
           },
           child: Row(
             children: [
