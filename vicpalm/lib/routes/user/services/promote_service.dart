@@ -36,25 +36,25 @@ mixin PromoteService {
   ///
   /// * [showLoading] 类型: bool, 选填, 是否显示loading
   ///
-  Future<Map?> createPromoter({
+  Future<bool?> createPromoter({
     String? ownerId,
     String? ownerPhone,
     String? ownerCode,
-    bool? showLoading,
+    bool? showLoading = true,
   }) async {
     try {
-      final _result = await ApiClient().getResult<Map>(
+      final _result = await ApiClient().postResult<bool>(
         path: PromoteApi.createPromoterApi,
         showLoading: showLoading ?? false,
+        showErrorToast: true,
         query: <String, dynamic>{
           "ownerId": ownerId,
           "ownerPhone": ownerPhone,
           "ownerCode": ownerCode,
         },
       );
-
       if (_result.isDataValid) {
-        // return _result.data;
+        return _result.data;
       }
     } catch (error, stackTrace) {
       Logger().debug(

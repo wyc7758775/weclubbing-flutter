@@ -4,13 +4,13 @@ class HomePageKeys {
   static const String home = '/home';
 
   /// 主页-图标测试页
-  static const String homeIconfont = '/homeIconfont';
+  static const String homeIcons = '/homeIcons';
 
   /// 主页-字体测试页
   static const String homeTextFont = '/homeTextFont';
 
   /// 主页
-  static const String shoppingCart = '/shoppingcart';
+  static const String shoppingCart = '/shoppingCart';
 
   /// create by 韦斌 on 2021/11/10 09:59
   /// 说明: 搜索页

@@ -17,7 +17,7 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 /// 设置
 @GetXRouteGetPage(
   name: SettingPageKeys.setting,
-  binding: SettingPageBinding,
+  binding: SettingBinding,
   middlewares: [
     MustSignIn,
   ],

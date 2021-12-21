@@ -17,8 +17,8 @@ mixin SettingService {
   Future<ApiClientResult<void>?> changeUserProfileService({
     String? headimg,
     String? nickname,
-    String? birthday,
     String? sex,
+    String? birthday,
   }) async {
     try {
       final _result = await ApiClient().postResult<void>(
@@ -26,8 +26,8 @@ mixin SettingService {
         query: <String, dynamic>{
           'headimg': headimg,
           'nickname': nickname,
-          'birthday': birthday,
           'sex': sex,
+          'birthday': birthday,
         },
       );
       if (_result.success) {

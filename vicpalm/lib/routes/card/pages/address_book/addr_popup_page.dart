@@ -10,21 +10,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-/// 支付密码弹窗
+/// 地址弹窗
 class AddrPopup {
   ///
   static void show({
-    // required SmsPopupModel data,
-    // required Function(bool value) result,
-    Function()? getSmsTap,
+    String? data,
+    Function(String update)? callBack,
   }) {
     final BuildContext context = Get.context!;
-    Get.put(PayController()).inputController.text = "";
     final res = AddrPopupPage(
-      // data: data,
-      // callBack: result,
-      getSmsTap: getSmsTap, callBack: (bool value) {},
+      defaultData: data,
+      update: callBack,
     );
     showMaterialModalBottomSheet<dynamic>(
       context: context,
@@ -37,42 +35,34 @@ class AddrPopup {
   }
 }
 
-/// 短信验证弹窗
+/// 地址弹窗
 class AddrPopupPage extends StatefulWidget {
   /// 构造函数
-  AddrPopupPage({
-    required this.callBack,
-    // required this.data,
-    this.getSmsTap,
+  const AddrPopupPage({
+    this.defaultData,
+    this.update,
     Key? key,
   }) : super(key: key);
 
-  /// 界面展示数据
-  // AddrPopupModel data;
+  /// 默认值
+  final String? defaultData;
 
   /// 验证回调
-  final Function(bool value) callBack;
-
-  /// 验证回调
-  final Function()? getSmsTap;
+  final Function(String upd)? update;
 
   @override
   _AddrPopupPageState createState() => _AddrPopupPageState();
 }
 
 class _AddrPopupPageState extends State<AddrPopupPage> {
-  /// 控制器
-  final _editController = Get.find<EditTemporaryCardController>();
-
-  /// 地址
+  /// 地址(算字数)
   final addr = "".obs;
 
   @override
   void initState() {
     super.initState();
-    _inputController.text = _editController.addAddr;
-    addr(_editController.addAddr);
-    setState(() {});
+    _inputController.text = widget.defaultData ?? "";
+    addr(widget.defaultData ?? "");
   }
 
   /// 线
@@ -86,9 +76,6 @@ class _AddrPopupPageState extends State<AddrPopupPage> {
 
   /// 输入框控制器，一般用于获取文本、修改文本等
   final TextEditingController _inputController = TextEditingController();
-
-  ///焦点节点，一般用于自动获取焦点，取消焦点以便隐藏键盘等
-  final FocusNode _inputFocusNode = FocusNode();
 
   final _outlineInputBorder = const OutlineInputBorder(
     gapPadding: 0,
@@ -113,12 +100,9 @@ class _AddrPopupPageState extends State<AddrPopupPage> {
           ),
           child: Column(
             children: [
-              const Text(
+              Text(
                 "详细地址",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: context.t18.bold,
               ),
               const SizedBox(
                 height: 8,
@@ -186,54 +170,53 @@ class _AddrPopupPageState extends State<AddrPopupPage> {
               const SizedBox(
                 height: 8,
               ),
-              GestureDetector(
-                onTap: submit,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 40,
-                          alignment: Alignment.center,
-                          color: Colors.transparent,
-                          child: Text(
-                            "取消",
-                            style: TextStyle(
-                              color: DSColors.black,
-                            ),
+              Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 40,
+                        alignment: Alignment.center,
+                        color: Colors.transparent,
+                        child: Text(
+                          "取消",
+                          style: TextStyle(
+                            color: DSColors.black,
                           ),
                         ),
                       ),
                     ),
-                    Container(
-                      width: 1,
-                      height: 30,
-                      color: DSColors.red,
-                    ),
-                    Expanded(
-                      child: DSTouchable(
-                        onPress: () {
-                          _editController.addAddr = _inputController.text;
-                          Navigator.pop(context);
-                        },
-                        child: Container(
-                          height: 40,
-                          alignment: Alignment.center,
-                          color: Colors.transparent,
-                          child: Text(
-                            "确定",
-                            style: TextStyle(
-                              color: DSColors.primaryColor,
-                            ),
+                  ),
+                  Container(
+                    width: 1,
+                    height: 30,
+                    color: DSColors.red,
+                  ),
+                  Expanded(
+                    child: DSTouchable(
+                      onPress: () {
+                        if (widget.update != null) {
+                          widget.update!(_inputController.text);
+                        }
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        height: 40,
+                        alignment: Alignment.center,
+                        color: Colors.transparent,
+                        child: Text(
+                          "确定",
+                          style: TextStyle(
+                            color: DSColors.primaryColor,
                           ),
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -273,9 +256,6 @@ class _AddrPopupPageState extends State<AddrPopupPage> {
       ),
     );
   }
-
-  /// 提交数据
-  void submit() {}
 
   @override
   void dispose() {

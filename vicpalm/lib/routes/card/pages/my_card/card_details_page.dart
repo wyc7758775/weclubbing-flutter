@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
@@ -6,23 +7,27 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_details_common_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
@@ -42,11 +47,18 @@ class CardDetailsPage extends StatefulWidget {
   State<CardDetailsPage> createState() => _CardDetailsPageState();
 }
 
-class _CardDetailsPageState extends State<CardDetailsPage> {
+class _CardDetailsPageState extends State<CardDetailsPage>
+    with WidgetsBindingObserver, RouteAware {
+  /// 控制器
+  final _soundController = Get.find<CardSoundController>();
+
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -55,6 +67,18 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
   final _allCardData = CardInfoResponseData().obs;
 
   final offsetA = const Offset(15, kToolbarHeight + 100).obs;
+
+  /// 阿里云播放器控制器
+  AliPlayerController? _controller;
+
+  // /// 音乐播放控制器
+  // MusicPlayController _musicPlayController = MusicPlayController();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routerObserver.subscribe(this, ModalRoute.of(context)!);
+  }
 
   @override
   void initState() {
@@ -74,6 +98,18 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     // } else {
     //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
     // }
+
+    // 监听播放器初始化完成，仅调用一次
+    once<bool>(_soundController.isInitValue, (isInit) {
+      debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
+      // && _allCardData.value.bgmUrl != null
+      if (isInit) {
+        _soundController.start(
+          remotePath:
+              'https://oss.vicpalm.com/upload/biz/clerk/style/2020/01/20/16/01/25/860587.mp3',
+        );
+      }
+    });
   }
 
   /// 请求数据
@@ -127,9 +163,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理编辑
   void handleEdit() async {
-    if (_allCardData.value.styleType == "festival") {
-      MusicController.stop();
-    }
+    // handleAccidents();
 
     Get.toNamed<dynamic>(CardPageKeys.chooseCardTemplate)!
         .then((dynamic value) async {
@@ -143,6 +177,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理删除名片操作
   void handleDel() {
+    // handleAccidents();
+
     DSDialog.show(
       titleText: '提示',
       messageText: '是否要删除该名片',
@@ -167,6 +203,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 处理分享
   void handleShare() {
+    // handleAccidents();
+
     late DSOverlayFutureFunc cancel;
     cancel = DSActionSheet.show(
       child: Column(
@@ -215,11 +253,13 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   /// 电话面板
   void handleCallPhone() {
+    // handleAccidents();
+
     DSActionSheet.show(
       actions: <DSActionSheetItem>[
         DSActionSheetItem(
           name: '呼叫 ${_allCardData.value.phone}',
-          color: DSColors.blue,
+          color: context.color_primary,
         ),
       ],
       onSelect: (item, index) async {
@@ -259,6 +299,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     //   return;
     // }
 
+    // handleAccidents();
+
     showModalBottomSheet<Widget>(
       context: context,
       enableDrag: false,
@@ -275,6 +317,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
               topRight: Radius.circular(context.wbSize.s12),
             ),
             child: ShoppingPanelPage(
+              itemData: _allCardData.value,
               companyCallBack: () {
                 handleCompany(index: 1);
               },
@@ -315,40 +358,10 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     // );
   }
 
-  /// 邀请合伙人item
-  Widget invitePopupItem({
-    String url = "assets/images/merchant/icon_merchant_call.png",
-    Function()? onTap,
-    String? text,
-  }) {
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          children: [
-            DSImage.asset(
-              url,
-              width: 48,
-              height: 48,
-            ),
-            SizedBox(
-              height: context.wbSize.s6,
-            ),
-            Text(
-              text ?? "邀请",
-              maxLines: 1,
-              style: context.t12,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// 处理弹窗
   void handleInvitePopup() {
     if (_allCardData.value.styleType == "festival") {
-      MusicController.stop();
+      MusicController.pause();
     }
 
     final role = _allCardData.value.role;
@@ -370,7 +383,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
               Row(
                 children: [
                   if (role == 2 || role == 3)
-                    invitePopupItem(
+                    InvitePopupItem(
                       text: "事业合伙人海报",
                       url: "assets/images/share/sharePoster@3x.png",
                       onTap: () {
@@ -387,7 +400,7 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
                         );
                       },
                     ),
-                  invitePopupItem(
+                  InvitePopupItem(
                     text: "共享合伙人海报",
                     url: "assets/images/share/sharePoster@3x.png",
                     onTap: () {
@@ -405,12 +418,12 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
                     },
                   ),
                   if (role == 2 || role == 3)
-                    invitePopupItem(
+                    InvitePopupItem(
                       text: "邀请事业合伙人",
                       url: "assets/images/share/IMBusinessManager.png",
                       onTap: () {},
                     ),
-                  invitePopupItem(
+                  InvitePopupItem(
                     text: "邀请共享合伙人",
                     url: "assets/images/share/IMsalesman.png",
                     onTap: () {},
@@ -503,18 +516,33 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
     );
   }
 
+  // /// 处理特殊情况
+  // void handleAccidents() {
+  //   final styleType = _allCardData.value.styleType;
+  //
+  //   if (styleType == "festival") {
+  //     MusicController.pause();
+  //   }
+  //   // else if (styleType == "video") {
+  //   //   _controller?.pause();
+  //   // }
+  // }
+
   /// 处理界面显示
   Widget handleInterfaceShow() {
     final styleType = _allCardData.value.styleType;
+
     final temp = _allCardData.value;
+
     if ((temp.id ?? "").isEmpty) {
       return Container();
     }
+
     switch (styleType) {
       case "business":
         return BusinessPage(
           type: type.value,
-          item: _allCardData.value,
+          item: temp,
           show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
@@ -524,10 +552,11 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           clerkMallCallBack: handleMallGoods,
         );
       case "festival":
-        MusicController.play(url: _allCardData.value.bgmUrl!);
+        // MusicController.play(url: temp.bgmUrl!);
+
         return FestivalPage(
           type: type.value,
-          item: _allCardData.value,
+          item: temp,
           show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
@@ -537,9 +566,32 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
           clerkMallCallBack: handleMallGoods,
         );
       case "video":
+        String? _snapshot;
+
+        if (_allCardData.value.videoUrl != null) {
+          if (_controller != null) {
+            _controller?.setUrl(_allCardData.value.videoUrl!);
+          } else {
+            _controller = AliPlayerController(
+              url: _allCardData.value.videoUrl!,
+              autoPlay: true,
+              looping: true,
+            );
+          }
+
+          /// 获取第一帧封面
+          _snapshot = OssHelper.snapshotVideo(_controller!.url);
+        }
+
+        if (_snapshot == null) {
+          return Container();
+        }
+
         return VideoPage(
-          item: _allCardData.value,
+          item: temp,
           show: CardIconShow(),
+          aliPlayerController: _controller,
+          snapshot: _snapshot,
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
@@ -549,11 +601,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
         );
       case "placard":
         return PlacardPage(
-          item: _allCardData.value,
-          show: CardIconShow(
-              // isEditBtn: false,
-              // isMall: false,
-              ),
+          item: temp,
+          show: CardIconShow(),
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
@@ -573,6 +622,8 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    // 路由监听绑定，仅调用一次
+    _soundController.subscribeRouter(context);
     return PageWidget(
       showAppBar: false,
       body: DSLoader(
@@ -593,14 +644,16 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
               Obx(() {
                 return handleInterfaceShow();
               }),
-              Obx(() {
-                return handleInviteView();
-              }),
+              if (_allCardData.value.userId == _userController.userInfo.id &&
+                  _allCardData.value.status != 2 &&
+                  (_allCardData.value.role == 1 ||
+                      _allCardData.value.role == 2) &&
+                  _allCardData.value.merchantType != "365")
+                Obx(() {
+                  return handleInviteView();
+                }),
             ],
           );
-          // return Obx(() {
-          //
-          // });
         },
       ),
     );
@@ -608,7 +661,19 @@ class _CardDetailsPageState extends State<CardDetailsPage> {
 
   @override
   void dispose() {
-    MusicController.dispose();
+    routerObserver.unsubscribe(this);
+    // MusicController.dispose();
+    _controller?.dispose();
     super.dispose();
+  }
+
+  @override
+  void didPushNext() {
+    _controller?.pause();
+  }
+
+  @override
+  void didPopNext() {
+    _controller?.play();
   }
 }

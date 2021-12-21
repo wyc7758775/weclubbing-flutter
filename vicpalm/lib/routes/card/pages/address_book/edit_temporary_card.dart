@@ -254,7 +254,7 @@ class EditTemporaryCard extends GetView<dynamic> {
         ),
         DSTouchable(
           onPress: () {
-            AddrPopup.show();
+            // AddrPopup.show();
           },
           child: Row(
             children: [

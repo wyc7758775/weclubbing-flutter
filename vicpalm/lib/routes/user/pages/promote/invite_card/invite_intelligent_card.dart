@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/addr_popup_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
@@ -14,6 +15,9 @@ import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_intelligent_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/invite_card/invite_intelligent_card_map.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_btn_item_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_input_item_common.dart';
 import 'package:com_weclubbing_vicpalm/widgets/bottom_shell/bottom_shell.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/cupertino.dart';
@@ -43,6 +47,7 @@ class InviteIntelligentCard extends StatefulWidget {
 }
 
 class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
+  /// 控制器
   final _controller = Get.find<InviteIntelligentCardController>();
 
   /// 用户控制器
@@ -87,7 +92,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "hint": "微信",
         "hintText": "客户微信号",
         "isRequired": false,
-        "keyboardType": TextInputType.none,
+        "keyboardType": TextInputType.text,
         "inputFormatters": TextInputType.none,
         "controller": _controller.basisInfo[1],
       },
@@ -95,152 +100,17 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         "img": "assets/images/card/tempCard/icon_manager-head.png",
         "hint": "公司",
         "hintText": "客户的公司名称",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[2],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "职位",
-        "hintText": "客户的职位",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[3],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "邀请码",
-        "hintText": "您的邀请码",
-        "isRequired": true,
-        "keyboardType": TextInputType.number,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[4],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "姓名",
-        "hintText": "客户姓名",
         "isRequired": true,
         "keyboardType": TextInputType.text,
         "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[0],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "微信",
-        "hintText": "客户微信号",
-        "isRequired": false,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[1],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "公司",
-        "hintText": "客户的公司名称",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
         "controller": _controller.basisInfo[2],
       },
       {
         "img": "assets/images/card/tempCard/icon_manager-head.png",
         "hint": "职位",
         "hintText": "客户的职位",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[3],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "邀请码",
-        "hintText": "您的邀请码",
-        "isRequired": true,
-        "keyboardType": TextInputType.number,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[4],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "姓名",
-        "hintText": "客户姓名",
         "isRequired": true,
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[0],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "微信",
-        "hintText": "客户微信号",
-        "isRequired": false,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[1],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "公司",
-        "hintText": "客户的公司名称",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[2],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "职位",
-        "hintText": "客户的职位",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[3],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "邀请码",
-        "hintText": "您的邀请码",
-        "isRequired": true,
-        "keyboardType": TextInputType.number,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[4],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "姓名",
-        "hintText": "客户姓名",
-        "isRequired": true,
-        "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[0],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "微信",
-        "hintText": "客户微信号",
-        "isRequired": false,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[1],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "公司",
-        "hintText": "客户的公司名称",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
-        "inputFormatters": TextInputType.none,
-        "controller": _controller.basisInfo[2],
-      },
-      {
-        "img": "assets/images/card/tempCard/icon_manager-head.png",
-        "hint": "职位",
-        "hintText": "客户的职位",
-        "isRequired": true,
-        "keyboardType": TextInputType.none,
         "inputFormatters": TextInputType.none,
         "controller": _controller.basisInfo[3],
       },
@@ -408,7 +278,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
       text =
           "(上传进度: ${_controller.headImgOssInfo.progress!.toStringAsFixed(1)} %)";
     } else if (_controller.headImgOssInfo.state == 2) {
-      text = "(上传失败, 将使用原旧头像)";
+      text = "(上传失败)";
     } else {
       text = "(可替换)";
     }
@@ -432,6 +302,8 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         height: MediaQuery.of(context).size.height / 8,
         child: AMapWidget(
           apiKey: AppConfig.aMapKey,
+          privacyStatement: const base.AMapPrivacyStatement(
+              hasAgree: true, hasContains: true, hasShow: true),
           // onMapCreated: onMapCreated,
           // onCameraMoveEnd: _onCameraMoveEnd,
           // onCameraMove: _onCameraMove,
@@ -496,15 +368,15 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                   final locations = value.location!.split(",");
 
                   if (locations[0].isNotEmpty && locations[1].isNotEmpty) {
-                    // lat(double.parse(locations[0]));
-                    // lng(double.parse(locations[1]));
+                    lat(double.parse(locations[0]));
+                    lng(double.parse(locations[1]));
                   }
                 }
 
-                // _editController.pname(value.pname);
-                // _editController.cityname(value.cityname);
-                // _editController.adname(value.adname);
-                // _editController.addAddr = value.address ?? "";
+                _controller.pname(value.pname);
+                _controller.cityname(value.cityname);
+                _controller.adname(value.adname);
+                _controller.addAddr = value.address ?? "";
               }
             });
           },
@@ -544,7 +416,12 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
         ),
         DSTouchable(
           onPress: () {
-            // AddrPopup.show();
+            AddrPopup.show(
+              data: _controller.addAddr,
+              callBack: (value) {
+                _controller.addAddr = value;
+              },
+            );
           },
           child: Row(
             children: [
@@ -565,9 +442,7 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                         : "请填写详细地址",
                     overflow: TextOverflow.ellipsis,
                     maxLines: 3,
-                    style: TextStyle(
-                      color: DSColors.black,
-                    ),
+                    style: context.t14.color_858c96(context),
                   );
                 }),
               ),
@@ -588,8 +463,15 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
             left: 34,
             top: context.wbSize.s12,
           ),
-          child: getMap(context),
+          // child: getMap(context),
         ),
+        // Padding(
+        //   padding: EdgeInsets.only(
+        //     left: 34,
+        //     top: context.wbSize.s12,
+        //   ),
+        //   child: const InviteIntelligentCardMap(),
+        // ),
       ],
     );
   }
@@ -629,156 +511,49 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
               );
             }),
           ),
-          DSTouchable(
-            onPress: () async {
-              AliyunController().pickerFile(
-                context: context,
-                fileType: FileType.image,
-                listener: AliyunListener(
-                  onCreate: (String uploadId) {
-                    print('print 14:37: 创建了: ${uploadId}');
+          RepaintBoundary(
+            child: DSTouchable(
+              onPress: () async {
+                AliyunController().pickerFile(
+                  context: context,
+                  max: 1,
+                  fileType: FileType.image,
+                  pickBack: (List<FileInfo> path) {
+                    if (path.isNotEmpty) {
+                      _controller.headImgOssInfo = path[0];
+                      if (path[0].state == 0 && path[0].url != null) {
+                        _controller.headImg = path[0].url!;
+                      }
+                    }
                   },
-                  onProgress: (String uploadId, int done, int total) {
-                    print(
-                        'print 14:37: 开始了: ${uploadId}, done: ${done}, total: ${total}');
-                  },
-                  onError: (String uploadId, String error) {
-                    print('print 14:37: 报错了: ${uploadId}, error: ${error}');
-                  },
-                  onSuccess: (String uploadId, String url, String objectKey) {
-                    print(
-                        'print 14:37: 成功了: ${uploadId}, url: ${url}, objectKey: ${objectKey}');
-                  },
-                ),
-                pickBack: (List<FileInfo> path) {
-                  print('print 16:16: ${path}');
-                },
-              );
-              // Get.bottomSheet<Widget>(
-              //   BottomShellView(
-              //     items: [
-              //       BottomShellItem(
-              //         title: "从相册选取",
-              //         tap: () async {
-              //           Navigator.of(context).pop();
-              //           final List<AssetEntity>? assets =
-              //               await AssetPicker.pickAssets(
-              //             context,
-              //             maxAssets: 1,
-              //           );
-              //           if (assets != null) {
-              //             // _editController
-              //             //     .createOssStsUploadWithFile(assets);
-              //           }
-              //         },
-              //       ),
-              //       BottomShellItem(
-              //         title: "拍照",
-              //         tap: () async {
-              //           Navigator.of(context).pop();
-              //
-              //           final AssetEntity? entity =
-              //               await CameraPicker.pickFromCamera(
-              //             context,
-              //           );
-              //           final List<AssetEntity> listEntity = [];
-              //           if (entity != null) {
-              //             listEntity.add(entity);
-              //
-              //             if (listEntity.isNotEmpty) {
-              //               // _liveRoomSettingsController
-              //               //     .createOssStsUploadWithFile(listEntity);
-              //             }
-              //           }
-              //         },
-              //       ),
-              //       BottomShellItem(
-              //         title: "取消",
-              //         tap: () {
-              //           Get.back<dynamic>();
-              //         },
-              //       ),
-              //     ],
-              //   ),
-              // );
-              // showCupertinoModalPopup<dynamic>(
-              //   context: context,
-              //   builder: (context) {
-              //     return CupertinoActionSheet(
-              //       actions: <Widget>[
-              //         CupertinoActionSheetAction(
-              //           onPressed: () async {
-              //             Navigator.of(context).pop();
-              //             final List<AssetEntity>? assets =
-              //                 await AssetPicker.pickAssets(
-              //               context,
-              //               maxAssets: 1,
-              //             );
-              //             if (assets != null) {
-              //               // _editController
-              //               //     .createOssStsUploadWithFile(assets);
-              //             }
-              //           },
-              //           child: const Text('从相册选取'),
-              //           // isDefaultAction: true,
-              //         ),
-              //         CupertinoActionSheetAction(
-              //           onPressed: () async {
-              //             Navigator.of(context).pop();
-              //
-              //             final AssetEntity? entity =
-              //                 await CameraPicker.pickFromCamera(
-              //               context,
-              //             );
-              //             final List<AssetEntity> listEntity = [];
-              //             if (entity != null) {
-              //               listEntity.add(entity);
-              //
-              //               if (listEntity.isNotEmpty) {
-              //                 // _liveRoomSettingsController
-              //                 //     .createOssStsUploadWithFile(listEntity);
-              //               }
-              //             }
-              //           },
-              //           child: const Text('拍照'),
-              //           // isDestructiveAction: true,
-              //         ),
-              //       ],
-              //       cancelButton: CupertinoActionSheetAction(
-              //         onPressed: () {
-              //           Navigator.of(context).pop('cancel');
-              //         },
-              //         child: const Text('取消'),
-              //       ),
-              //     );
-              //   },
-              // );
-            },
-            child: Obx(
-              () {
-                return _controller.headImg.isNotEmpty
-                    ? DSImage.network(
-                        _controller.headImg,
-                        width: 36,
-                        height: 36,
-                        fit: BoxFit.fill,
-                      )
-                    : Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: DSColors.borderColor,
-                          ),
-                          borderRadius: BorderRadius.circular(5),
-                        ),
-                        child: Icon(
-                          Icons.crop_original,
-                          size: 20,
-                          color: DSColors.color_9E,
-                        ),
-                      );
+                );
               },
+              child: Obx(
+                () {
+                  return _controller.headImg.isNotEmpty
+                      ? DSImage.network(
+                          _controller.headImg,
+                          width: 36,
+                          height: 36,
+                          fit: BoxFit.fill,
+                        )
+                      : Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: DSColors.borderColor,
+                            ),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Icon(
+                            Icons.crop_original,
+                            size: 20,
+                            color: DSColors.color_9E,
+                          ),
+                        );
+                },
+              ),
             ),
           ),
         ],
@@ -819,10 +594,10 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
 
   /// 处理基础item
   Widget handleBaseItemView() {
-    final viewList = List.generate(
+    List<Widget> viewList = List.generate(
       itemList.length,
       (index) {
-        return inputItemView(
+        return InputItemFirst(
           hint: itemList[index]["hint"] as String,
           hintText: itemList[index]["hintText"] as String,
           isRequired: itemList[index]["isRequired"] as bool,
@@ -844,6 +619,25 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
     return Column(
       children: viewList,
     );
+    // final length = itemList.length + 1;
+    //
+    // return ListView.builder(
+    //   itemCount: length,
+    //   itemBuilder: (BuildContext context, int index) {
+    //     if (index == 0) {
+    //       return handleHeadImgView();
+    //     } else {
+    //       index = index - 1;
+    //       return inputItemView(
+    //         hint: itemList[index]["hint"] as String,
+    //         hintText: itemList[index]["hintText"] as String,
+    //         isRequired: itemList[index]["isRequired"] as bool,
+    //         controller: itemList[index]["controller"] as TextEditingController,
+    //         keyboardType: itemList[index]["keyboardType"] as TextInputType,
+    //       );
+    //     }
+    //   },
+    // );
   }
 
   /// 按钮
@@ -868,12 +662,12 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
   Widget build(BuildContext context) {
     return PageWidget(
       titleLabel: "邀请智能名片",
-      backgroundColor: Colors.deepOrange,
-      body: Container(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom,
-        ),
-        child: SingleChildScrollView(
+      // backgroundColor: Colors.deepOrange,
+      body: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
           child: Container(
             margin: EdgeInsets.only(
               left: context.wbSize.s12,
@@ -893,21 +687,24 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                 SizedBox(
                   height: context.wbSize.s12,
                 ),
-                // Container(
-                //   padding: EdgeInsets.symmetric(
-                //     horizontal: context.wbSize.s12,
-                //     vertical: context.wbSize.s12,
-                //   ),
-                //   decoration: BoxDecoration(
-                //     color: DSColors.white,
-                //     borderRadius: BorderRadius.circular(8),
-                //   ),
-                //   child: Column(
-                //     children: [
-                //       addCompanyAddr(),
-                //     ],
-                //   ),
-                // ),
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: context.wbSize.s12,
+                    vertical: context.wbSize.s12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: DSColors.white,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Column(
+                    children: [
+                      addCompanyAddr(),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: context.wbSize.s12,
+                ),
                 Container(
                   padding: EdgeInsets.symmetric(
                     vertical: context.wbSize.s12,
@@ -917,7 +714,9 @@ class _InviteIntelligentCardState extends State<InviteIntelligentCard> {
                     style: context.t14.color_red(context),
                   ),
                 ),
-                btnView(),
+                BtnItemFirst(
+                  onTap: () {},
+                ),
               ],
             ),
           ),
