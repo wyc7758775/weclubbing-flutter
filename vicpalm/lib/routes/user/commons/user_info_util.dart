@@ -18,13 +18,39 @@ extension UserInfoExtension on UserInfoResponseData {
   }
 
   /// 性别字符串
-  String? get birthdayString {
+  DateTime? get birthdayDateTime {
     if (birthday == null) {
       return null;
     }
-    return formatDate(
-      DateTime.fromMillisecondsSinceEpoch(birthday!),
-      [yyyy, '-', mm, '-', dd],
-    );
+    return DateTime.fromMillisecondsSinceEpoch(birthday!);
+  }
+
+  /// 性别字符串
+  String? get birthdayString {
+    if (birthdayDateTime == null) {
+      return null;
+    }
+    return formatDate(birthdayDateTime!, [yyyy, '-', mm, '-', dd]);
+  }
+}
+
+/// 用户模型扩展
+extension UserInfoStringExtension on String {
+  /// 性别字符串
+  String? get sexString {
+    if (this == 'male') {
+      return '男';
+    }
+    if (this == 'female') {
+      return '女';
+    }
+  }
+}
+
+/// 用户模型扩展
+extension UserInfoDateTimeExtension on DateTime {
+  /// 性别字符串
+  String? get birthdayString {
+    return formatDate(this, [yyyy, '-', mm, '-', dd]);
   }
 }
