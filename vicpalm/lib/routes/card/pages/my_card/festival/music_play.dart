@@ -22,6 +22,7 @@ class MusicPlay extends StatefulWidget {
 
 class _MusicPlayState extends State<MusicPlay>
     with SingleTickerProviderStateMixin {
+  /// 动画控制器
   AnimationController? _controller;
 
   @override
@@ -33,14 +34,14 @@ class _MusicPlayState extends State<MusicPlay>
     );
 
     if (widget.controller?.animating ?? false) {
-      _controller!.repeat();
+      _controller?.repeat();
     }
 
     widget.controller?.addListener((animating) {
       if (animating) {
-        _controller!.repeat();
+        _controller?.repeat();
       } else {
-        _controller!.stop();
+        _controller?.stop();
       }
     });
   }
@@ -69,8 +70,8 @@ class _MusicPlayState extends State<MusicPlay>
 
   @override
   void dispose() {
-    _controller?.dispose();
     widget.controller?.dispose();
+    _controller?.dispose();
     super.dispose();
   }
 }
@@ -122,7 +123,8 @@ class MusicPlayController {
     }
   }
 
+  /// 销毁
   void dispose() {
-    animating = false;
+    stop();
   }
 }

@@ -1,9 +1,10 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/services/promote_service.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 成为推广人控制器
-class ApplyPromoteController extends GetxController {
+class ApplyPromoteController extends GetxController with PromoteService {
   /// 构造
   ApplyPromoteController();
 
@@ -27,5 +28,7 @@ class ApplyPromoteController extends GetxController {
       DSToast.show(text: "请填写邀请码");
       return;
     }
+
+    createPromoter(ownerCode: basisInfo[1].text).then((value) {});
   }
 }

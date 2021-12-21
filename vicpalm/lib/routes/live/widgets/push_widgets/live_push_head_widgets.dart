@@ -127,65 +127,65 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Stack(
-                    children: [
-                      ...List<int>.generate(6, (int index) => index)
-                          .map<Widget>(
-                            (e) => Container(
-                              margin: EdgeInsets.only(left: e * 18),
-                              child: Container(
-                                width: 26,
-                                height: 26,
-                                // margin: const EdgeInsets.only(left: -7),
-                                decoration: BoxDecoration(
-                                  color: Colors.green,
-                                  borderRadius: BorderRadius.circular(13),
-                                ),
-                                clipBehavior: Clip.hardEdge,
-                              ),
-                            ),
-                          )
-                          .toList(),
-                      Container(
-                        margin: const EdgeInsets.only(left: 6 * 18),
-                        child: Container(
-                          width: 26,
-                          height: 26,
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            borderRadius: BorderRadius.circular(13),
-                          ),
-                          clipBehavior: Clip.hardEdge,
-                          child: const Icon(
-                            Icons.close,
-                            size: 24,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Container(
-                    height: 26,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    margin: const EdgeInsets.only(left: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.6),
-                      borderRadius: BorderRadius.circular(13),
-                    ),
-                    clipBehavior: Clip.hardEdge,
-                    alignment: Alignment.center,
-                    child: Text(
-                      '已有5040人浏览',
-                      maxLines: 1,
-                      style: CustomTheme.caption1.copyWith(color: Colors.white),
-                    ),
-                  ),
-                ],
-              ),
+              // const SizedBox(height: 10),
+              // Row(
+              //   children: [
+              //     Stack(
+              //       children: [
+              //         ...List<int>.generate(6, (int index) => index)
+              //             .map<Widget>(
+              //               (e) => Container(
+              //                 margin: EdgeInsets.only(left: e * 18),
+              //                 child: Container(
+              //                   width: 26,
+              //                   height: 26,
+              //                   // margin: const EdgeInsets.only(left: -7),
+              //                   decoration: BoxDecoration(
+              //                     color: Colors.green,
+              //                     borderRadius: BorderRadius.circular(13),
+              //                   ),
+              //                   clipBehavior: Clip.hardEdge,
+              //                 ),
+              //               ),
+              //             )
+              //             .toList(),
+              //         Container(
+              //           margin: const EdgeInsets.only(left: 6 * 18),
+              //           child: Container(
+              //             width: 26,
+              //             height: 26,
+              //             decoration: BoxDecoration(
+              //               color: Colors.green,
+              //               borderRadius: BorderRadius.circular(13),
+              //             ),
+              //             clipBehavior: Clip.hardEdge,
+              //             child: const Icon(
+              //               Icons.close,
+              //               size: 24,
+              //               color: Colors.white,
+              //             ),
+              //           ),
+              //         ),
+              //       ],
+              //     ),
+              //     Container(
+              //       height: 26,
+              //       padding: const EdgeInsets.symmetric(horizontal: 8),
+              //       margin: const EdgeInsets.only(left: 2),
+              //       decoration: BoxDecoration(
+              //         color: Colors.black.withOpacity(0.6),
+              //         borderRadius: BorderRadius.circular(13),
+              //       ),
+              //       clipBehavior: Clip.hardEdge,
+              //       alignment: Alignment.center,
+              //       child: Text(
+              //         '已有5040人浏览',
+              //         maxLines: 1,
+              //         style: CustomTheme.caption1.copyWith(color: Colors.white),
+              //       ),
+              //     ),
+              //   ],
+              // ),
               Obx(() {
                 final _isStartPush = _pushController.isStartPushValue;
                 final _isRecording = _pushController.isRecording;

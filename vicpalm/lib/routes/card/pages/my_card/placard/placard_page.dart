@@ -161,7 +161,7 @@ class _PlacardPageState extends State<PlacardPage> {
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return SafeArea(
-      child: ShareCardPage(
+      child: ShareCardBoxPage(
         headimg: widget.item?.headimg,
         name: widget.item?.name,
         position: widget.item?.position,

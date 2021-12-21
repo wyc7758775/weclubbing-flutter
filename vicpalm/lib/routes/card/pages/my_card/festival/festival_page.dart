@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
@@ -10,21 +8,18 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_control
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/music_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/music_play.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_plugin_record/flutter_plugin_record.dart';
-import 'package:flutter_sound_lite/public/flutter_sound_player.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:logger/logger.dart' as logger;
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -45,6 +40,9 @@ class FestivalPage extends StatefulWidget {
   /// 页面类型
   final CardJumpType type;
 
+  /// 音乐控制器
+  final MusicPlayController? musicPlayController;
+
   /// 编辑回调
   final Function()? editCallBack;
 
@@ -63,18 +61,23 @@ class FestivalPage extends StatefulWidget {
   /// 名片商城回调
   final Function? clerkMallCallBack;
 
+  /// 名片商城回调
+  final Function? musicPlayCallBack;
+
   /// 构造函数
   const FestivalPage({
     Key? key,
     this.item,
     this.show,
     this.type = CardJumpType.card,
+    this.musicPlayController,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
     this.shareCallBack,
     this.companyCallBack,
     this.clerkMallCallBack,
+    this.musicPlayCallBack,
   }) : super(key: key);
 
   @override
@@ -84,12 +87,15 @@ class FestivalPage extends StatefulWidget {
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
   /// 控制器
+  final _soundController = Get.find<CardSoundController>();
+
+  /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   /// 动画控制器
-  late AnimationController _animationController;
+  // late AnimationController _animationController;
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -127,10 +133,10 @@ class _FestivalPageState extends State<FestivalPage>
     //   _cardDetails(Get.arguments["params"] as CardInfoResponseData);
     // }
 
-    _animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 5),
-    )..repeat();
+    // _animationController = AnimationController(
+    //   vsync: this,
+    //   duration: const Duration(seconds: 5),
+    // )..repeat();
 
     MusicController.init();
   }
@@ -345,139 +351,6 @@ class _FestivalPageState extends State<FestivalPage>
     );
   }
 
-  // Widget getTemp() {
-  //   return Stack(
-  //     children: [
-  //       Image.network(
-  //         CardCommon.longImage,
-  //         fit: BoxFit.cover,
-  //         width: MediaQuery.of(context).size.width,
-  //         height: MediaQuery.of(context).size.height,
-  //       ),
-  //       SafeArea(
-  //         child: Column(
-  //           children: [
-  //             appBar = AppBar(
-  //               elevation: 0,
-  //               backgroundColor: Colors.transparent,
-  //               title: const Text(
-  //                 "智能名片",
-  //                 style: TextStyle(
-  //                   fontSize: 16,
-  //                 ),
-  //               ),
-  //               actions: [
-  //                 if (_otherCardDetailsController.info["type"] == "card")
-  //                   GestureDetector(
-  //                     onTap: () {},
-  //                     child: Container(
-  //                       alignment: Alignment.center,
-  //                       padding: const EdgeInsets.only(
-  //                         right: 16,
-  //                       ),
-  //                       child: DSTouchable(
-  //                         onPress: handleEditOrDelete,
-  //                         child: Text(
-  //                           "编辑/删除",
-  //                           style: TextStyle(
-  //                             color: DSColors.white,
-  //                           ),
-  //                         ),
-  //                       ),
-  //                     ),
-  //                   )
-  //                 else
-  //                   const SizedBox(),
-  //               ],
-  //             ),
-  //             Expanded(
-  //                 child: SingleChildScrollView(
-  //               child: Column(
-  //                 children: [
-  //                   IntrinsicHeight(
-  //                     child: Stack(
-  //                       alignment: Alignment.topCenter,
-  //                       children: [
-  //                         Positioned(
-  //                           left: 0,
-  //                           right: 0,
-  //                           top: 0,
-  //                           bottom: 0,
-  //                           child: Image.network(
-  //                             _otherCardDetailsController
-  //                                     .otherCardDetails.cardDetails?.boxUrl ??
-  //                                 "",
-  //                           ),
-  //                         ),
-  //                         Container(
-  //                           padding: EdgeInsets.only(top: 50),
-  //                           color: Colors.blue,
-  //                           child: Column(
-  //                             children: [
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.yellow,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.blueGrey,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.yellow,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.blueGrey,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.yellow,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.blueGrey,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.yellow.withAlpha(10),
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.blueGrey,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.yellow,
-  //                               ),
-  //                               Container(
-  //                                 height: 100,
-  //                                 color: Colors.blueGrey,
-  //                               ),
-  //                             ],
-  //                           ),
-  //                         ),
-  //                         avatarViews(),
-  //                         Positioned(
-  //                           top: 0,
-  //                           right: 0,
-  //                           child: Icon(Icons.music_note),
-  //                         )
-  //                       ],
-  //                     ),
-  //                   ),
-  //                 ],
-  //               ),
-  //             )),
-  //             editAndSaveView(),
-  //           ],
-  //         ),
-  //       ),
-  //       // PlayMusicItemPage(),
-  //     ],
-  //   );
-  // }
-
   /// 大背景图片
   Widget bigBgView() {
     return widget.item?.bgskinUrl != null
@@ -490,34 +363,42 @@ class _FestivalPageState extends State<FestivalPage>
         : const SizedBox();
   }
 
+  ///
+  Widget handleBoxUrlView() {
+    if (widget.item?.boxUrl != null) {
+      return Image.network(
+        widget.item?.boxUrl ?? "",
+        // CardCommon.imgUrlOne,
+        fit: BoxFit.contain,
+        width: MediaQuery.of(context).size.width,
+        // height: MediaQuery.of(context).size.height,
+      );
+    } else {
+      return const SizedBox();
+    }
+  }
+
   /// 正面
   Widget frontView() {
-    return Column(
-      children: [
-        IntrinsicHeight(
-          child: Stack(
-            alignment: Alignment.topCenter,
+    return Container(
+      color: Colors.orange,
+      child: Column(
+        children: [
+          Stack(
+            // alignment: Alignment.topCenter,
             children: [
               /// 主要信息
               Padding(
                 padding: const EdgeInsets.only(
-                  top: 40,
-                ),
-                child: Stack(
-                  children: [
-                    if (widget.item?.boxUrl != null)
-                      DSImage.network(
-                        widget.item?.boxUrl ?? "",
-                        fit: BoxFit.contain,
-                        width: MediaQuery.of(context).size.width,
-                        // height: MediaQuery.of(context).size.height,
-                      )
-                    else
-                      const SizedBox(),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 40),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    // top: 40,
+                    ),
+                child: Container(
+                  color: Colors.green,
+                  child: Stack(
+                    children: [
+                      handleBoxUrlView(),
+                      Column(
+                        // mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           Column(
                             children: [
@@ -545,24 +426,26 @@ class _FestivalPageState extends State<FestivalPage>
                                 ),
                                 child: Text(
                                   widget.item?.merchantName ?? "",
-                                  style: const TextStyle(
-                                    color: Colors.blue,
-                                  ),
+                                  style: context.t14.color_primary(context),
                                 ),
                               ),
                             ],
                           ),
-                          DSImage.network(
-                            widget.item?.imgUrl ?? "",
-                            // widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
-                            width: MediaQuery.of(context).size.width - 200,
-                            height: MediaQuery.of(context).size.width - 200,
-                            fit: BoxFit.fill,
+                          Container(
+                            color: Colors.blue,
+                            child: DSImage.network(
+                              widget.item?.imgUrl ?? "",
+                              // widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
+                              width: MediaQuery.of(context).size.width - 200,
+                              height: MediaQuery.of(context).size.width - 200,
+                              fit: BoxFit.fill,
+                            ),
                           ),
-                          Padding(
+                          Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 15,
                             ),
+                            color: Colors.indigo,
                             child: Text(
                               widget.item?.blessing ?? "",
                               maxLines: 2,
@@ -574,20 +457,20 @@ class _FestivalPageState extends State<FestivalPage>
                           pressFlipView(),
                         ],
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
 
               /// 头像
-              avatarView(),
+              // avatarView(),
             ],
           ),
-        ),
 
-        /// icon列表视图
-        iconView(),
-      ],
+          /// icon列表视图
+          iconView(),
+        ],
+      ),
     );
   }
 
@@ -691,14 +574,15 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   Widget build(BuildContext context) {
-    // return getTemp();
-
     return Scaffold(
       body: Stack(
         children: [
           /// 大背景图片
           bigBgView(),
-          SafeArea(
+          Container(
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).padding.bottom,
+            ),
             child: Column(
               children: [
                 /// 标题栏
@@ -742,7 +626,8 @@ class _FestivalPageState extends State<FestivalPage>
                           return TranslateContainerPage(
                             isTranslate: _isBack.value,
                             frontView: frontView(),
-                            backView: backView(),
+                            // backView: backView(),
+                            backView: Container(),
                           );
                         }),
                       ],
@@ -759,35 +644,31 @@ class _FestivalPageState extends State<FestivalPage>
           Positioned(
             top: MediaQuery.of(context).padding.top +
                 appBar.preferredSize.height,
-            right: 20,
+            right: 0,
             child: widget.item?.bgmUrl != null
                 ? DSTouchable(
                     onPress: () {
-                      if (_animationController.isAnimating) {
-                        _animationController.stop();
-                      } else {
-                        _animationController.repeat();
-                      }
+                      // if (_animationController.isAnimating) {
+                      //   _animationController.stop();
+                      // } else {
+                      //   _animationController.repeat();
+                      // }
+                      // MusicController.pause();
+                      // if (widget.musicPlayCallBack != null) {
+                      //   widget.musicPlayCallBack!();
+                      // }
+                      // if (_animationController.isAnimating) {
+                      //   _animationController.stop();
+                      // } else {
+                      //   _animationController.repeat();
+                      // }
                       // recordPlugin.pausePlay();
-                      MusicController.pause();
+                      // MusicController.pause();
+
+                      _soundController.toggle();
                     },
-                    child: RotationTransition(
-                      turns: _animationController,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Colors.white,
-                            width: 1.5,
-                          ),
-                          borderRadius: BorderRadius.circular(100),
-                          color: Colors.deepOrangeAccent,
-                        ),
-                        child: const Icon(
-                          Icons.music_note,
-                          color: Colors.white,
-                        ),
-                      ),
+                    child: MusicPlay(
+                      controller: widget.musicPlayController,
                     ),
                   )
                 : Container(),
@@ -799,11 +680,8 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void dispose() {
-    // recordPlugin.stopPlay();
-    // recordPlugin.dispose();
-
     MusicController.dispose();
-    _animationController.dispose();
+    // _animationController.dispose();
     super.dispose();
   }
 }

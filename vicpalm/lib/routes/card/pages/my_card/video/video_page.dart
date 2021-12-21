@@ -6,11 +6,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
@@ -22,7 +20,6 @@ import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
@@ -37,6 +34,12 @@ class VideoPage extends StatefulWidget {
 
   /// 显示模块
   final CardIconShow? show;
+
+  /// 视频控制器
+  final AliPlayerController? aliPlayerController;
+
+  /// 第一帧封面
+  final String? snapshot;
 
   /// 编辑回调
   final Function? editCallBack;
@@ -60,6 +63,8 @@ class VideoPage extends StatefulWidget {
   const VideoPage({
     this.item,
     this.show,
+    this.aliPlayerController,
+    this.snapshot,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
@@ -76,13 +81,10 @@ class VideoPage extends StatefulWidget {
 class _VideoPageState extends State<VideoPage> {
   VideoPlayerController? _videoPlayerController;
 
-  AliPlayerController? _controller;
-
-  String? _snapshot;
-
   ///
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
+  ///
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
 
   @override
@@ -92,63 +94,7 @@ class _VideoPageState extends State<VideoPage> {
     Future.delayed(Duration.zero, () {
       _otherCardDetailsController.getBrowseByClerkIds();
     });
-
-    if ((widget.item?.videoUrl ?? "").isNotEmpty) {
-      _controller = AliPlayerController(
-        url: widget.item!.videoUrl!,
-        autoPlay: true,
-        looping: true,
-      );
-      _snapshot = OssHelper.snapshotVideo(_controller!.url);
-      setState(() {});
-    }
-
-    // Future.delayed(Duration.zero, () {
-    //   _otherCardDetailsController.getBrowseByClerkIds();
-    // });
-    // _videoPlayerController = VideoPlayerController.network(
-    //   widget.item?.videoUrl ??
-    //       ""
-    //           'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-    // )..initialize().then((_) {
-    //     /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
-    //     setState(() {});
-    //
-    //     _videoPlayerController!.play();
-    //   });
-    // Future.delayed(Duration.zero, () {
-    //   _otherCardDetailsController.getCardDetails().then((value) {
-    //     _videoPlayerController = VideoPlayerController.network(
-    //         widget.item?.cardDetails?.videoUrl ?? ""
-    //         // 'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-    //         )
-    //       ..initialize().then((_) {
-    //         /// 确保在视频初始化后显示第一帧，甚至在按下播放按钮之前。
-    //         setState(() {});
-    //
-    //         _videoPlayerController!.play();
-    //       });
-    //
-    //     // _videoPlayerController.setLooping(true);
-    //   });
-    // });
   }
-
-  // @override
-  // void didUpdateWidget(VideoPage oldWidget) {
-  //   super.didUpdateWidget(oldWidget);
-  //   if ((widget.item?.videoUrl ?? "").isNotEmpty) {
-  //     if (widget.item?.videoUrl != oldWidget.item?.videoUrl) {
-  //       _controller = AliPlayerController(
-  //         url: widget.item!.videoUrl!,
-  //         autoPlay: true,
-  //         looping: true,
-  //       );
-  //       _snapshot = OssHelper.snapshotVideo(_controller!.url);
-  //       setState(() {});
-  //     }
-  //   }
-  // }
 
   /// 编辑/删除
   final editOrDeleteList = <DSActionSheetItem>[
@@ -159,7 +105,7 @@ class _VideoPageState extends State<VideoPage> {
   /// 分享名片
   Widget shareCardView(DSOverlayFutureFunc cancel) {
     return SafeArea(
-      child: ShareCardPage(
+      child: ShareCardBoxPage(
         headimg: widget.item?.headimg,
         name: widget.item?.name,
         position: widget.item?.position,
@@ -288,7 +234,8 @@ class _VideoPageState extends State<VideoPage> {
         return DSTouchable(
           onPress: () {
             /// 暂停播放
-            _controller!.pause();
+            // _controller!.pause();
+            // widget.aliPlayerController?.pause();
             final onTap = iconList[index]['onTap'] as Function();
             onTap();
           },
@@ -437,6 +384,7 @@ class _VideoPageState extends State<VideoPage> {
                           DSToast.show(text: "该商家没有发布商品!");
                           return;
                         }
+
                         _otherCardDetailsController.isShowMerchandiseItem =
                             !_otherCardDetailsController.isShowMerchandiseItem;
                       },
@@ -490,9 +438,9 @@ class _VideoPageState extends State<VideoPage> {
         body: Stack(
           children: [
             Container(
-              child: _controller != null
+              child: widget.aliPlayerController != null
                   ? AliPlayer(
-                      controller: _controller!,
+                      controller: widget.aliPlayerController!,
                       allowFullScreen: false,
                       showControlsBottomBar: false,
                       deviceOrientationsOnEnterFullScreen: const [
@@ -502,7 +450,7 @@ class _VideoPageState extends State<VideoPage> {
                       deviceOrientationsAfterFullScreen: const [
                         DeviceOrientation.portraitUp,
                       ],
-                      firstFrameImage: _snapshot,
+                      firstFrameImage: widget.snapshot,
                     )
                   : Container(
                       alignment: Alignment.center,
@@ -513,32 +461,6 @@ class _VideoPageState extends State<VideoPage> {
                     ),
             ),
             operationLayer(),
-            // Positioned(
-            //   top: (MediaQuery.of(context).size.height - 5) / 2,
-            //   left: (MediaQuery.of(context).size.width - 5) / 2,
-            //   child: DSTouchable(
-            //     onPress: () {
-            //       setState(() {
-            //         _videoPlayerController.value.isPlaying
-            //             ? _videoPlayerController.pause()
-            //             : _videoPlayerController.play();
-            //       });
-            //     },
-            //     child: Container(
-            //       padding: EdgeInsets.all(10),
-            //       decoration: BoxDecoration(
-            //         color: DSColors.black.withOpacity(0.5),
-            //         borderRadius: BorderRadius.circular(100),
-            //       ),
-            //       child: Icon(
-            //         _videoPlayerController.value.isPlaying
-            //             ? Icons.pause
-            //             : Icons.play_arrow,
-            //         color: DSColors.white,
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       ),
@@ -549,15 +471,6 @@ class _VideoPageState extends State<VideoPage> {
   void dispose() {
     _videoPlayerController?.dispose();
 
-    _controller?.dispose();
     super.dispose();
-  }
-
-  @override
-  void didUpdateWidget(VideoPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.item?.videoUrl != null) {
-      _controller?.setUrl(widget.item!.videoUrl!);
-    }
   }
 }

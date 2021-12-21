@@ -219,6 +219,7 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
                 onPress: () {
                   if (fromHeader) {
                     _livePushController.pushProducts = LivePushProductsList();
+                    _livePushController.onPressPushProducts(null);
                     return;
                   }
                   _pushToGroup(item);
@@ -294,6 +295,7 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
     }
     if (_success) {
       _livePushController.pushProducts = item;
+      _livePushController.onPressPushProducts(item);
     }
     await _cancelToast?.call();
     DSToast.show(text: '推送${_success ? '成功' : '失败'}');
