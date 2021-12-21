@@ -198,6 +198,7 @@ class _FestivalPageState extends State<FestivalPage>
 
   /// 头像
   Widget avatarView() {
+    final avatarWidth = context.wbSize.copyWith(s2: 80).s2;
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -211,8 +212,8 @@ class _FestivalPageState extends State<FestivalPage>
               borderRadius: BorderRadius.circular(100),
               child: DSImage.network(
                 widget.item?.headimg ?? "",
-                width: 80,
-                height: 80,
+                width: avatarWidth,
+                height: avatarWidth,
                 fit: BoxFit.fill,
               ),
             )
@@ -223,8 +224,8 @@ class _FestivalPageState extends State<FestivalPage>
   /// 列表item视图
   Widget listItemView({String? title, String? text}) {
     return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: 40,
+      margin: EdgeInsets.symmetric(
+        horizontal: context.wbSize.s12,
       ),
       padding: const EdgeInsets.only(
         bottom: 10,
@@ -371,6 +372,7 @@ class _FestivalPageState extends State<FestivalPage>
         // CardCommon.imgUrlOne,
         fit: BoxFit.contain,
         width: MediaQuery.of(context).size.width,
+        // height: 200,
         // height: MediaQuery.of(context).size.height,
       );
     } else {
@@ -380,97 +382,107 @@ class _FestivalPageState extends State<FestivalPage>
 
   /// 正面
   Widget frontView() {
-    return Container(
-      color: Colors.orange,
-      child: Column(
-        children: [
-          Stack(
-            // alignment: Alignment.topCenter,
-            children: [
-              /// 主要信息
-              Padding(
-                padding: const EdgeInsets.only(
-                    // top: 40,
-                    ),
-                child: Container(
-                  color: Colors.green,
-                  child: Stack(
+    return Column(
+      children: [
+        Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            /// 主要信息
+            Container(
+              // color: Colors.green,
+              padding: EdgeInsets.only(top: context.wbSize.copyWith(s2: 40).s2),
+              child: LayoutBuilder(
+                builder: (
+                  BuildContext context,
+                  BoxConstraints constraints,
+                ) {
+                  final width = constraints.maxWidth;
+                  final height = width * 1080 / 718;
+                  final top = height * (25 + 100) / 1080;
+                  final bottom = height * 80 / 1080;
+                  final left = width * 33 * 2 / 718;
+
+                  return Stack(
                     children: [
                       handleBoxUrlView(),
-                      Column(
-                        // mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    widget.item?.name ?? "",
-                                    style: const TextStyle(
-                                      fontSize: 20,
+                      Positioned(
+                        left: left,
+                        right: left,
+                        top: top,
+                        bottom: bottom,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      widget.item?.name ?? "",
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    widget.item?.position ?? "",
-                                  ),
-                                ],
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 10,
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      widget.item?.position ?? "",
+                                    ),
+                                  ],
                                 ),
-                                child: Text(
-                                  widget.item?.merchantName ?? "",
-                                  style: context.t14.color_primary(context),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 10,
+                                  ),
+                                  child: Text(
+                                    widget.item?.merchantName ?? "",
+                                    style: context.t14.color_primary(context),
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          Container(
-                            color: Colors.blue,
-                            child: DSImage.network(
+                              ],
+                            ),
+                            DSImage.network(
                               widget.item?.imgUrl ?? "",
                               // widget.item?.imgUrl ?? CardCommon.imgUrlTwo,
                               width: MediaQuery.of(context).size.width - 200,
                               height: MediaQuery.of(context).size.width - 200,
                               fit: BoxFit.fill,
                             ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 15,
-                            ),
-                            color: Colors.indigo,
-                            child: Text(
-                              widget.item?.blessing ?? "",
-                              maxLines: 2,
-                              style: const TextStyle(
-                                height: 2,
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 15,
+                              ),
+                              // color: Colors.indigo,
+                              child: Text(
+                                widget.item?.blessing ?? "",
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  height: 2,
+                                ),
                               ),
                             ),
-                          ),
-                          pressFlipView(),
-                        ],
+                            pressFlipView(),
+                          ],
+                        ),
                       ),
                     ],
-                  ),
-                ),
+                  );
+                },
               ),
+            ),
 
-              /// 头像
-              // avatarView(),
-            ],
-          ),
+            /// 头像
+            avatarView(),
+          ],
+        ),
 
-          /// icon列表视图
-          iconView(),
-        ],
-      ),
+        /// icon列表视图
+        iconView(),
+      ],
     );
   }
 
@@ -478,92 +490,95 @@ class _FestivalPageState extends State<FestivalPage>
   Widget backView() {
     return Column(
       children: [
-        IntrinsicHeight(
-          child: Stack(
-            alignment: Alignment.topCenter,
-            children: [
-              /// 主要信息
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: 40,
-                ),
-                child: Stack(
-                  children: [
-                    if (widget.item?.boxUrl != null)
-                      DSImage.network(
-                        widget.item?.boxUrl ?? "",
-                        fit: BoxFit.contain,
-                        width: MediaQuery.of(context).size.width,
-                        // height: MediaQuery.of(context).size.height,
-                      )
-                    else
-                      const SizedBox(),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 40),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        children: [
-                          Column(
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Text(
-                                    widget.item?.name ?? "",
-                                    style: const TextStyle(
-                                      fontSize: 20,
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    width: 10,
-                                  ),
-                                  Text(
-                                    widget.item?.position ?? "",
-                                  ),
-                                ],
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(
-                                  top: 10,
-                                ),
-                                child: Text(
-                                  widget.item?.merchantName ?? "",
-                                  style: TextStyle(
-                                    color: DSColors.blue,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          listItemView(
-                            title: "电话",
-                            text: widget.item?.phone,
-                          ),
-                          listItemView(
-                            title: "微信",
-                            text: widget.item?.wx,
-                          ),
-                          listItemView(
-                            title: "地址",
-                            text: widget.item?.merchantAddr,
-                          ),
-                          listItemView(
-                            title: "签名",
-                            text: widget.item?.signature,
-                          ),
-                          pressFlipView(),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+        Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            /// 主要信息
+            Container(
+              // color: Colors.green,
+              padding: EdgeInsets.only(top: context.wbSize.copyWith(s2: 40).s2),
+              child: LayoutBuilder(
+                builder: (
+                  BuildContext context,
+                  BoxConstraints constraints,
+                ) {
+                  final width = constraints.maxWidth;
+                  final height = width * 1080 / 718;
+                  final top = height * (25 + 100) / 1080;
+                  final bottom = height * 80 / 1080;
+                  final left = width * 33 * 2 / 718;
 
-              /// 头像
-              avatarView(),
-            ],
-          ),
+                  return Stack(
+                    children: [
+                      handleBoxUrlView(),
+                      Positioned(
+                        left: left,
+                        right: left,
+                        top: top,
+                        bottom: bottom,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      widget.item?.name ?? "",
+                                      style: const TextStyle(
+                                        fontSize: 20,
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    Text(
+                                      widget.item?.position ?? "",
+                                    ),
+                                  ],
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    top: 10,
+                                  ),
+                                  child: Text(
+                                    widget.item?.merchantName ?? "",
+                                    style: context.t14.color_primary(context),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            listItemView(
+                              title: "电话",
+                              text: widget.item?.phone,
+                            ),
+                            listItemView(
+                              title: "微信",
+                              text: widget.item?.wx,
+                            ),
+                            listItemView(
+                              title: "地址",
+                              text: widget.item?.merchantAddr,
+                            ),
+                            listItemView(
+                              title: "签名",
+                              text: widget.item?.signature,
+                            ),
+                            pressFlipView(),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+
+            /// 头像
+            avatarView(),
+          ],
         ),
 
         /// icon列表视图
@@ -626,8 +641,8 @@ class _FestivalPageState extends State<FestivalPage>
                           return TranslateContainerPage(
                             isTranslate: _isBack.value,
                             frontView: frontView(),
-                            // backView: backView(),
-                            backView: Container(),
+                            backView: backView(),
+                            // backView: Container(),
                           );
                         }),
                       ],
@@ -644,7 +659,7 @@ class _FestivalPageState extends State<FestivalPage>
           Positioned(
             top: MediaQuery.of(context).padding.top +
                 appBar.preferredSize.height,
-            right: 0,
+            right: context.wbSize.s20,
             child: widget.item?.bgmUrl != null
                 ? DSTouchable(
                     onPress: () {

@@ -99,17 +99,17 @@ class _CardDetailsPageState extends State<CardDetailsPage>
     //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
     // }
 
-    // 监听播放器初始化完成，仅调用一次
-    once<bool>(_soundController.isInitValue, (isInit) {
-      debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
-      // && _allCardData.value.bgmUrl != null
-      if (isInit) {
-        _soundController.start(
-          remotePath:
-              'https://oss.vicpalm.com/upload/biz/clerk/style/2020/01/20/16/01/25/860587.mp3',
-        );
-      }
-    });
+    // // 监听播放器初始化完成，仅调用一次
+    // once<bool>(_soundController.isInitValue, (isInit) {
+    //   debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
+    //   // && _allCardData.value.bgmUrl != null
+    //   if (isInit) {
+    //     _soundController.start(
+    //       remotePath:
+    //           'https://oss.vicpalm.com/upload/biz/clerk/style/2020/01/20/16/01/25/860587.mp3',
+    //     );
+    //   }
+    // });
   }
 
   /// 请求数据
