@@ -2,14 +2,14 @@ import 'package:back_to_desktop/back_to_desktop.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/bindings/home_binding.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/home/controllers/home_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_icons_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/widgets/floating_port/floating_port.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/home_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/user_tab_page.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -36,8 +36,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   Offset? _floatingPortInitOffset;
 
-  final _homeController = Get.find<HomeController>();
-
   /// 标签控制器
   late TabController _tabController;
 
@@ -46,6 +44,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     const HomeTabPage(),
     const IMHomeTabPage(),
     const UserHomeTabPage(),
+    if (!kReleaseMode) const HomeTabIconsPage(),
   ];
 
   /// 标签栏列表
@@ -85,6 +84,12 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
       );
       return _isMerchantMode ? _workbenchTab : _userTab;
     }),
+    if (!kReleaseMode)
+      const DSTabBarTab(
+        text: '图标',
+        icon: DSIcon(icon: Iconfont.iconMessage, size: 24),
+        iconMargin: EdgeInsets.only(bottom: 2.0),
+      ),
   ];
 
   ///
