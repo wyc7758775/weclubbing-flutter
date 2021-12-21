@@ -1,5 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/order/models/order_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dart';
 
 orderListResponseEntityFromJson(
     OrderListResponseEntity data, Map<String, dynamic> json) {

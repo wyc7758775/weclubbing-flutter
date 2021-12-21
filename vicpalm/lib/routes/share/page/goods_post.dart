@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -35,6 +36,10 @@ class SharePost extends StatelessWidget {
   // final String? liveCode;
   /// 海报类型
   final int action = Get.arguments["action"] as int;
+
+  /// 分享数据
+  final ShareCallbackEntity shareData =
+      Get.arguments["shareData"] as ShareCallbackEntity;
 
   /// 截图key
   GlobalKey repaint = GlobalKey();
@@ -137,6 +142,7 @@ class SharePost extends StatelessWidget {
         ));
   }
 
+  ///
   Widget getContent() {
     if (action == 0) {
       return getGoodsContent();
@@ -397,7 +403,8 @@ class SharePost extends StatelessWidget {
                                 children: [
                                   Obx(() {
                                     return DSImage.network(
-                                      codeImageUrl.value,
+                                      // codeImageUrl.value,
+                                      shareData.miniQrcode ?? "",
                                       width: codeImage,
                                       height: codeImage,
                                     );
