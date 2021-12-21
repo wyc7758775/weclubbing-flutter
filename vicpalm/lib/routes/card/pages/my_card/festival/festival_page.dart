@@ -653,15 +653,15 @@ class _FestivalPageState extends State<FestivalPage>
                       // } else {
                       //   _animationController.repeat();
                       // }
-                      MusicController.pause();
-                      if (widget.musicPlayCallBack != null) {
-                        widget.musicPlayCallBack!();
-                      }
-                      if (_animationController.isAnimating) {
-                        _animationController.stop();
-                      } else {
-                        _animationController.repeat();
-                      }
+                      // MusicController.pause();
+                      // if (widget.musicPlayCallBack != null) {
+                      //   widget.musicPlayCallBack!();
+                      // }
+                      // if (_animationController.isAnimating) {
+                      //   _animationController.stop();
+                      // } else {
+                      //   _animationController.repeat();
+                      // }
                       // recordPlugin.pausePlay();
                       // MusicController.pause();
 
