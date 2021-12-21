@@ -140,33 +140,20 @@ class LivePushController extends GetxController
         _socketController.joinGroup(_liveStartController.chatroomData.id!);
       }
     });
-    //监听文件推送  sid唯一 与上一次不一样才处理 置空商品
-    var sid = 0;
-    _socketController.onFileFromGroup((old, next, json) {
-      if (next.textData != null && next.sid != sid) {
-        sid = next.sid ?? 0;
-        try {
-          fileMsg = LivePushGetFileListItem().fromJson(next.textData!);
-          productsMsg = LivePushProductsList();
-        } on Exception catch (e) {
-          Logger().debug(
-              "LivePushGetFileListItem().fromJson(next.textData!) error",
-              error: e);
-        }
-      }
-    });
-    // 监听商品推送 sid唯一 与上一次不一样才处理 置空文件
-    _socketController.onProductFromGroup((old, next, json) {
-      if (next.textData != null && next.sid != sid) {
-        sid = next.sid ?? 0;
-        try {
-          productsMsg = LivePushProductsList().fromJson(next.textData!);
-          fileMsg = LivePushGetFileListItem();
-        } on Exception catch (e) {
-          Logger().debug("onProductFromGroup error", error: e);
-        }
-      }
-    });
+    //监听红包推送  sid唯一 与上一次不一样才处理 置空商品
+    // var sid = 0;
+    // _socketController.onFileFromGroup((old, next, json) {
+    //   if (next.textData != null && next.sid != sid) {
+    //     sid = next.sid ?? 0;
+    //     try {
+    //
+    //     } on Exception catch (e) {
+    //       Logger().debug(
+    //           "LivePushGetFileListItem().fromJson(next.textData!) error",
+    //           error: e);
+    //     }
+    //   }
+    // });
     // 开启socket
     _socketController.start();
 
@@ -311,7 +298,7 @@ class LivePushController extends GetxController
   final _fileMsg = LivePushGetFileListItem().obs;
 
   ///  文件推送
-  LivePushGetFileListItem get msg => _fileMsg.value;
+  LivePushGetFileListItem get fileMsg => _fileMsg.value;
 
   ///  文件推送
   set fileMsg(LivePushGetFileListItem value) {
@@ -329,6 +316,18 @@ class LivePushController extends GetxController
   set productsMsg(LivePushProductsList value) {
     _productsMsg(value);
     _productsMsg.refresh();
+  }
+
+  /// 推送文件点击事件
+  void onPressPushFile(LivePushGetFileListItem item) {
+    fileMsg = item;
+    productsMsg = LivePushProductsList();
+  }
+
+  /// 推送商品点击事件
+  void onPressPushProducts(LivePushProductsList item) {
+    productsMsg = item;
+    fileMsg = LivePushGetFileListItem();
   }
 
   DSOverlayFutureFunc? _cancelToast;
