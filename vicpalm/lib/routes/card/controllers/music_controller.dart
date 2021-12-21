@@ -31,6 +31,9 @@ class MusicController {
     // recordPlugin?.stopPlay();
   }
 
+  /// 暂停/播放
+  static void togglePause() async {}
+
   /// 暂停
   static void pause() async {
     // if (recordPlugin != null) {

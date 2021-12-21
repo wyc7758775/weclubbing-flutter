@@ -75,6 +75,7 @@ class InviteIntelligentCardController extends GetxController {
   /// 设置头像-临时上传列表
   set headImgOssInfo(FileInfo value) {
     _headImgOssInfo(value);
+    _headImgOssInfo.refresh();
   }
 
   /// 头像
