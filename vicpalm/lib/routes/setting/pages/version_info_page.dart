@@ -4,26 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-///
-@GetXRouteGetPage(name: SettingPageKeys.versionDsc)
-class VersionDscPage extends StatelessWidget {
-  ///
-  const VersionDscPage({Key? key}) : super(key: key);
+/// 版本信息页
+@GetXRouteGetPage(name: SettingPageKeys.settingVersionInfo)
+class SettingVersionInfoPage extends StatelessWidget {
+  /// 构造
+  const SettingVersionInfoPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffffffff),
-      appBar: const DSNavBar(
-          title: Text("版本说明",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
+      backgroundColor: context.color_white,
+      appBar: const DSNavBar(titleText: '版本说明'),
       body: Center(
         child: Column(
           children: [

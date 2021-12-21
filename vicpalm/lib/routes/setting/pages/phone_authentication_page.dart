@@ -15,10 +15,11 @@ export 'package:com_weclubbing_vicpalm/routes/setting/bindings/phone_ac_bindings
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 ///
-@GetXRouteGetPage(name: SettingPageKeys.phoneAc, binding: PhoneACBinding)
-class PhoneACPage extends GetView<PhoneACController> {
+@GetXRouteGetPage(
+    name: SettingPageKeys.settingPhoneAuthentication, binding: PhoneACBinding)
+class SettingPhoneAuthenticationPage extends GetView<PhoneACController> {
   ///
-  const PhoneACPage({Key? key}) : super(key: key);
+  const SettingPhoneAuthenticationPage({Key? key}) : super(key: key);
 
   ///
   Map<String, dynamic> get dic => Get.parameters;
@@ -88,7 +89,8 @@ class PhoneACPage extends GetView<PhoneACController> {
                 // color: Colors.blue,
                 onTap: () =>
                     // Navigator.pop(context, "我是返回值"),
-                    Get.toNamed<dynamic>(SettingPageKeys.phoneAcAction),
+                    Get.toNamed<dynamic>(
+                        SettingPageKeys.settingPhoneAuthenticationAction),
 
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(22),

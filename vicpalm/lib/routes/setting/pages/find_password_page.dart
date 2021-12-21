@@ -6,24 +6,23 @@ import 'package:com_weclubbing_vicpalm/routes/setting/controller/retrieve_psw_co
 import 'package:com_weclubbing_vicpalm/routes/setting/pages/setting_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/count_down/count_down.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/retrieve_psw_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-///
+/// 找回密码
 @GetXRouteGetPage(
-    name: SettingPageKeys.pswRetrieve, binding: RetrievePswPageBinding)
-class RetrievePswPage extends GetView<RetrievePswController> {
-  ///
-  const RetrievePswPage({Key? key}) : super(key: key);
+  name: SettingPageKeys.settingFindPassword,
+  binding: RetrievePswPageBinding,
+)
+class SettingFindPasswordPage extends GetView<RetrievePswController> {
+  /// 构造
+  const SettingFindPasswordPage({Key? key}) : super(key: key);
 
   RetrievePswController get _retrievePswController => controller;
 
@@ -40,38 +39,8 @@ class RetrievePswPage extends GetView<RetrievePswController> {
   Widget build(BuildContext context) {
     _retrievePswController.phoneString(userInfo.phone.toString());
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: const DSNavBar(
-          title: Text("设置",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-//       AppBar(
-//         title: const Text("",style: TextStyle(
-//           color: Colors.black,//设置字体颜色
-//           fontSize: 20,//设置字体大小
-//         )),
-//         leading: IconButton(
-//           icon: const Icon(
-//             Icons.arrow_back_ios,
-//             color: Colors.black,
-//           ),
-//           onPressed: () =>
-//               // Navigator.pushAndRemoveUntil<dynamic>(context, MaterialPageRoute<dynamic>(builder: (context) => UserInfoPage()), (route) => route == null),
-//               // Navigator.pop(context, "我是返回值"),
-//             // Navigator.popUntil(context,  ModalRoute.withName('/settingPage')),
-// // Get.back<dynamic>(id: 2),
-// //             Navigator.popUntil(context, ModalRoute.withName("PswChangePageName")),
-// //             Navigator.pushAndRemoveUntil(newRoute, ModalRoute.withName("PswChangePageName")),
-//           Get.back<dynamic>(),
-//           // Navigator.of(context)..pop()..pop();
-//         ),
-//         shadowColor: Colors.white,
-//         backgroundColor: Colors.white,
-//         centerTitle: true,
-//       ),
+      backgroundColor: context.color_white,
+      appBar: const DSNavBar(titleText: '设置'),
       body:
 
           // Center(
@@ -413,9 +382,10 @@ class RetrievePswPage extends GetView<RetrievePswController> {
                                                               color: Color(
                                                                   0xff2F95FB), //边框颜色
                                                               width: 1, //边框宽度
-                                                            ), // 边色与边宽度
-                                                            color: Colors
-                                                                .white, // 底色
+                                                            ),
+                                                            // 边色与边宽度
+                                                            color: Colors.white,
+                                                            // 底色
                                                             // boxShadow: [
                                                             //   BoxShadow(
                                                             //     blurRadius: 2, //阴影范围

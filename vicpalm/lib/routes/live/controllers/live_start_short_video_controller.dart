@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dar
 import 'package:com_weclubbing_vicpalm/routes/live/commons/short_video_utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_goods_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_short_video_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/widgets.dart';
@@ -106,6 +107,12 @@ class LiveStartShortVideoController extends GetxController
   /// 商品//////////////////////////////////////////////////////////////////////
 
   /// 选中的商品
+  set selectedGoods(LiveGetShortVideoGoodsListItem val) {
+    _selectedGoods(val);
+    _selectedGoods.refresh();
+  }
+
+  /// 选中的商品
   LiveGetShortVideoGoodsListItem get selectedGoods => _selectedGoods.value;
   final _selectedGoods = LiveGetShortVideoGoodsListItem().obs;
 
@@ -199,7 +206,8 @@ class LiveStartShortVideoController extends GetxController
   }
 
   /// 设置短视频文件路径
-  Future<void> setShortVideoUploadItemByPath(String path) async {
+  Future<void> setShortVideoUploadItemByPath(
+      String path, LiveGetShortVideoListItem item) async {
     if (path.isEmpty) {
       return;
     }
@@ -215,6 +223,7 @@ class LiveStartShortVideoController extends GetxController
     );
     Get.toNamed<void>(
       LiveShortVideoPageKeys.liveShortVideoEditPage,
+      arguments: item,
     );
   }
 

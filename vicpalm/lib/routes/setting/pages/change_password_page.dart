@@ -1,25 +1,25 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/psw_change_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/psw_change_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/pages/retrieve_psw_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/pages/find_password_page.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
-import 'package:encrypt/encrypt.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/psw_change_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(
-    name: SettingPageKeys.pswChange, binding: PswChangePageBinding)
-class PswChangePage extends GetView<dynamic> {
+  name: SettingPageKeys.settingChangePassword,
+  binding: PswChangePageBinding,
+)
+class SettingChangePasswordPage extends GetView<dynamic> {
   // const PswChangePage({Key? key}) : super(key: key);
   final _pswChangeController = Get.find<PswChangeController>();
   final oldPsw = "".obs;
@@ -30,20 +30,14 @@ class PswChangePage extends GetView<dynamic> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffF5F5F5),
+      backgroundColor: context.color_bg,
       appBar: DSNavBar(
-        title: const Text("修改密码",
-            style: TextStyle(
-                color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                fontSize: CustomTheme.fontSize18,
-                fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                )),
+        titleText: '修改密码',
         actions: <Widget>[
           InkWell(
             onTap: () {
-              Get.toNamed<dynamic>(SettingPageKeys.pswRetrieve);
+              Get.toNamed<dynamic>(SettingPageKeys.settingFindPassword);
               // Get.toNamed<dynamic>(SignPageKeys.signResetPassword);
-
             },
             child: const Text("找回密码",
                 style: TextStyle(
@@ -56,7 +50,6 @@ class PswChangePage extends GetView<dynamic> {
           )
         ],
       ),
-
       body:
 
           // Center(
@@ -77,9 +70,7 @@ class PswChangePage extends GetView<dynamic> {
                     separatorBuilder: (context, index) {
                       return Container(
                         color: Color(0xfff5f5f5),
-                        height: index == 2
-                                ? 40
-                                : 0.5,
+                        height: index == 2 ? 40 : 0.5,
                       );
                     },
                     itemBuilder: (context, index) {
@@ -96,51 +87,56 @@ class PswChangePage extends GetView<dynamic> {
                                 // width: MediaQuery.of(context).size.width - 100,
                                 height: 40,
                                 child: GestureDetector(
-                                    // color: Colors.blue,
-                                    onTap: () {
-                                      FocusManager.instance.primaryFocus!.unfocus();
-                                      if (oldPsw.value.length==0||oldPsw.value=="") {
-                                        DSToast.show(text:  "请输入旧密码");
-                                        return;
-                                      } else if (newPsw.value.length==0||oldPsw.value=="") {
-                                        DSToast.show(text:  "密码不能为空");
-                                        return;
-                                      }else if (newPsw2.value.length==0||newPsw2.value==""){
-                                        DSToast.show(text:  "请确认密码");
-                                        return;
-                                      }else if (newPsw.value!=newPsw2.value){
-                                        DSToast.show(text:  "新密码不一致");
-                                        return;
-                                      }                                    _pswChangeController.loginPswChangeAction(
-                                          passwordo: oldPsw.value,
-                                          password: newPsw.value,
-                                          block: (dynamic v) {
-                                            Navigator.pop(context, "我是返回值");
-                                          });
-                                    },
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(22),
-                                      child: Container(
-                                        width: MediaQuery.of(context).size.width-24,
-                                        height: 44,
-                                        alignment: Alignment.center,
-                                        color: Color(0xff2E6DFF),
-                                        child: Text(list[index],
-                                            style: const TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 14.0)),
-                                      ),
+                                  // color: Colors.blue,
+                                  onTap: () {
+                                    FocusManager.instance.primaryFocus!
+                                        .unfocus();
+                                    if (oldPsw.value.length == 0 ||
+                                        oldPsw.value == "") {
+                                      DSToast.show(text: "请输入旧密码");
+                                      return;
+                                    } else if (newPsw.value.length == 0 ||
+                                        oldPsw.value == "") {
+                                      DSToast.show(text: "密码不能为空");
+                                      return;
+                                    } else if (newPsw2.value.length == 0 ||
+                                        newPsw2.value == "") {
+                                      DSToast.show(text: "请确认密码");
+                                      return;
+                                    } else if (newPsw.value != newPsw2.value) {
+                                      DSToast.show(text: "新密码不一致");
+                                      return;
+                                    }
+                                    _pswChangeController.loginPswChangeAction(
+                                        passwordo: oldPsw.value,
+                                        password: newPsw.value,
+                                        block: (dynamic v) {
+                                          Navigator.pop(context, "我是返回值");
+                                        });
+                                  },
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(22),
+                                    child: Container(
+                                      width: MediaQuery.of(context).size.width -
+                                          24,
+                                      height: 44,
+                                      alignment: Alignment.center,
+                                      color: Color(0xff2E6DFF),
+                                      child: Text(list[index],
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 14.0)),
                                     ),
-                                    // shape: const RoundedRectangleBorder(
-                                    //     side: BorderSide.none,
-                                    //     borderRadius:
-                                    //     BorderRadius.all(Radius.circular(20))),
-                                    ),
+                                  ),
+                                  // shape: const RoundedRectangleBorder(
+                                  //     side: BorderSide.none,
+                                  //     borderRadius:
+                                  //     BorderRadius.all(Radius.circular(20))),
+                                ),
                               ),
                             )
                           : InkWell(
                               onTap: () => tapAction(index, context),
-
                               child: Container(
                                 color: Colors.white,
                                 height: 48,
@@ -181,13 +177,18 @@ class PswChangePage extends GetView<dynamic> {
                                               child: Obx(() {
                                                 return TextField(
                                                   onChanged: (String text) => {
-                                                    index == 0 ? oldPsw(text) : (index==1?newPsw(text):newPsw2(text)),
+                                                    index == 0
+                                                        ? oldPsw(text)
+                                                        : (index == 1
+                                                            ? newPsw(text)
+                                                            : newPsw2(text)),
                                                     print(text),
                                                     print(_pswChangeController
                                                         .passwordVisible.value
                                                         .toString()),
                                                   },
-                                                  keyboardType: TextInputType.emailAddress,
+                                                  keyboardType: TextInputType
+                                                      .emailAddress,
                                                   maxLength: 20,
                                                   obscureText:
                                                       !_pswChangeController
@@ -254,15 +255,9 @@ class PswChangePage extends GetView<dynamic> {
     );
   }
 
-
-
-
   void _getMoreData(int index) {}
 
   void tapAction(int index, BuildContext context) {
     print("546464684");
   }
-
-
-
 }

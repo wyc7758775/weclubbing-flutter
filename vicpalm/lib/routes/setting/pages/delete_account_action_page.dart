@@ -1,56 +1,28 @@
-import 'dart:async';
-
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/apple_ac_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.accountCancel)
-class AccountCancelPage extends StatelessWidget {
-  const AccountCancelPage({Key? key}) : super(key: key);
+/// 删除账户
+@GetXRouteGetPage(name: SettingPageKeys.settingDeleteAccountAction)
+class SettingDeleteAccountActionPage extends StatelessWidget {
+  /// 构造
+  const SettingDeleteAccountActionPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xffffffff),
-      appBar: const DSNavBar(
-          title: Text("账户注销",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-      // AppBar(
-      //   title: const Text("手机认证",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: const Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
-
+      backgroundColor: context.color_white,
+      appBar: const DSNavBar(titleText: '账户注销'),
       body: Center(
         child: Column(
           children: [
-            // Expanded(
-            //     child:
-                Column(
+            Column(
               children: [
                 const SizedBox(height: 37),
                 Image.asset(
@@ -76,8 +48,8 @@ class AccountCancelPage extends StatelessWidget {
                       )),
                 ),
               ],
-            // )
-    ),
+              // )
+            ),
             const SizedBox(height: 40),
             ClipRRect(
               borderRadius: BorderRadius.circular(22),
@@ -89,7 +61,7 @@ class AccountCancelPage extends StatelessWidget {
                 child: GestureDetector(
                   // color: Colors.blue,
                   onTap: () {
-                    Get.toNamed<dynamic>(SettingPageKeys.accountDelete);
+                    Get.toNamed<dynamic>(SettingPageKeys.settingDeleteAccount);
                   },
                   child: Text("申请注销",
                       style:

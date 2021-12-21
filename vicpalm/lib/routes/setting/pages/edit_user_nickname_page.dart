@@ -1,4 +1,3 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/set_nicname_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -7,13 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_view.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/set_nicname_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: SettingPageKeys.nickName, binding: SetNicNameBinding)
-class NickChangePage extends GetView<dynamic> {
+///
+@GetXRouteGetPage(
+  name: SettingPageKeys.settingEditUserNickname,
+  binding: SetNicNameBinding,
+)
+class SettingEditUserNicknamePage extends GetView<dynamic> {
   // NickChangePage({Key? key,required this.dic}) : super(key: key);
   // final Map<String, String> dic ;
   final PublicCallback tapOnSaveButton = Get.arguments as PublicCallback;
@@ -24,30 +28,13 @@ class NickChangePage extends GetView<dynamic> {
 
   /// 设置控制器
   final _setNicNameController = Get.find<SetNicNameController>();
+
   @override
   Widget build(BuildContext context) {
     nickName(this.dic["name"] as String);
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: const DSNavBar(
-          title: Text("修改昵称",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-      // AppBar(
-      //   title: Text("修改昵称",style: TextStyle(
-      //     color: Colors.black,//设置字体颜色
-      //     fontSize: 20,//设置字体大小
-      //   )),
-      //   leading: IconButton(
-      //     icon: Icon(Icons.arrow_back_ios,color: Colors.black,),
-      //     onPressed:() => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
+      backgroundColor: context.color_white,
+      appBar: const DSNavBar(titleText: '修改昵称'),
       body:
 
           // Center(
@@ -107,22 +94,28 @@ class NickChangePage extends GetView<dynamic> {
                                     style: ButtonStyle(
                                       backgroundColor:
                                           MaterialStateProperty.all(
-                                              Colors.blue), //背景颜色
+                                              Colors.blue),
+                                      //背景颜色
                                       foregroundColor:
                                           MaterialStateProperty.all(
-                                              Colors.black), //字体颜色
+                                              Colors.black),
+                                      //字体颜色
                                       overlayColor: MaterialStateProperty.all(
-                                          Color(0xffffffff)), // 高亮色
+                                          Color(0xffffffff)),
+                                      // 高亮色
                                       shadowColor: MaterialStateProperty.all(
-                                          Color(0xffffffff)), //阴影颜色
-                                      elevation:
-                                          MaterialStateProperty.all(0), //阴影值
+                                          Color(0xffffffff)),
+                                      //阴影颜色
+                                      elevation: MaterialStateProperty.all(0),
+                                      //阴影值
                                       textStyle: MaterialStateProperty.all(
-                                          TextStyle(fontSize: 12)), //字体
+                                          TextStyle(fontSize: 12)),
+                                      //字体
                                       side: MaterialStateProperty.all(
                                           BorderSide(
                                               width: 1,
-                                              color: Color(0xffCAD0DB))), //边框
+                                              color: Color(0xffCAD0DB))),
+                                      //边框
                                       shape: MaterialStateProperty.all(
                                           const StadiumBorder(
                                               side: BorderSide(
