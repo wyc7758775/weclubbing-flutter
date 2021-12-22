@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_list_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -23,15 +22,7 @@ class LiveShortVideoEditPage extends StatefulWidget {
   _LiveShortVideoEditPageState createState() => _LiveShortVideoEditPageState();
 }
 
-class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
-  /// 短视频列表控制器
-  final _shortVideoListController =
-      Get.find<LiveStartShortVideoListController>();
-
+class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage> {
   /// 短视频控制器
   final _shortVideoController = Get.find<LiveStartShortVideoController>();
 
@@ -46,18 +37,11 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
     super.initState();
     item = (Get.arguments ?? LiveGetShortVideoListItem())
         as LiveGetShortVideoListItem;
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    _shortVideoController.clearDraft();
-    _shortVideoListController.clearShortVideoDraftPage();
+    item.title != null ? titleController.text = item.title! : null;
   }
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     return PageWidget(
       titleLabel: "发布",
       titleStyle: context.t16.color_white(context),
@@ -133,6 +117,7 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
                     controller: titleController,
                     maxLength: 28,
                     maxLines: 1,
+                    style: context.t16.color_white(context),
                     decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: "请添加视频标题",
@@ -148,8 +133,11 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
   Widget goods() {
     String headImg = "";
     String? typeCode = item.orderEvent?.typeCode;
-    if (item.orderEvent?.image != "") {
-      headImg = Commons.getGoodsImg(item.orderEvent?.image)[0].toString();
+    if (item.orderEvent?.image != null) {
+      final list = Commons.getGoodsImg(item.orderEvent?.image);
+      if (list.isNotEmpty) {
+        headImg = list[0].toString();
+      }
     }
     return DSTouchable(
       onPress: _changeGoods,
@@ -303,11 +291,36 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
   }
 
   void _confirm() {
-    print("_confirm");
+    if (item.id != null) {
+      _shortVideoController.shortVoidEdit(
+          eventCodes: item.orderEvent?.code ?? "",
+          description: titleController.text,
+          id: item.id.toString(),
+          merchantCode: item.merchantCode ?? "",
+          isDraft: 0);
+    } else {
+      _shortVideoController.shortVoidPublish(
+        merchantCode: item.merchantCode ?? "",
+        eventCodes: item.orderEvent?.code ?? "",
+        description: titleController.text,
+      );
+    }
   }
 
   void _draft() {
-    print("_draft");
+    if (item.id != null) {
+      _shortVideoController.shortVoidEdit(
+          eventCodes: item.orderEvent?.code ?? "",
+          description: titleController.text,
+          id: item.id.toString(),
+          merchantCode: item.merchantCode ?? "");
+    } else {
+      _shortVideoController.shortVoidPublish(
+          merchantCode: item.merchantCode ?? "",
+          eventCodes: item.orderEvent?.code ?? "",
+          description: titleController.text,
+          isDraft: 1);
+    }
   }
 
   void _changeImage() async {
@@ -319,8 +332,8 @@ class _LiveShortVideoEditPageState extends State<LiveShortVideoEditPage>
     });
   }
 
-  void _changeGoods() {
-    Get.toNamed<dynamic>(
+  void _changeGoods() async {
+    await Get.toNamed<dynamic>(
         LiveShortVideoPageKeys.liveShortVideoSelectGoodsListPage);
     final selectedGoods = _shortVideoController.selectedGoods;
     final temp = LiveGetShortVideoListItemOrderEvent();
