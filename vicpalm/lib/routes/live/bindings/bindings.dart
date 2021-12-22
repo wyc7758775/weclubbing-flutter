@@ -44,6 +44,18 @@ class LiveStartBinding implements Bindings {
   }
 }
 
+/// B端短视频页面绑定类
+class ShortVoidBinding implements Bindings {
+  /// 绑定控制器
+  @override
+  void dependencies() {
+    Get.lazyPut<LiveStartShortVideoListController>(
+        () => LiveStartShortVideoListController());
+    Get.lazyPut<LiveStartShortVideoController>(
+        () => LiveStartShortVideoController());
+  }
+}
+
 /// B端直播主播端推流页面绑定类
 class LivePushBinding implements Bindings {
   /// 绑定控制器

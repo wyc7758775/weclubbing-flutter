@@ -3,7 +3,6 @@ import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
@@ -339,11 +338,12 @@ class _LivePosterState extends State<LivePoster> {
                   ),
                   Column(
                     children: [
-                      Image.network(
-                        shareData.miniQrcode ?? "",
-                        width: qrCodeImg,
-                        height: qrCodeImg,
-                      ),
+                      if ((shareData.miniQrcode ?? "").isNotEmpty)
+                        Image.network(
+                          shareData.miniQrcode ?? "",
+                          width: qrCodeImg,
+                          height: qrCodeImg,
+                        ),
                       Text(
                         "【扫码看直播】",
                         style: TextStyle(color: DSColors.black6, fontSize: 11),

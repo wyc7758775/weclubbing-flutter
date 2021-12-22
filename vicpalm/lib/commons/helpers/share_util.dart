@@ -8,7 +8,16 @@ import 'package:fluwx/fluwx.dart' as fluwx;
 ///[WXScene.SESSION]会话
 ///[WXScene.TIMELINE]朋友圈
 ///[WXScene.FAVORITE]收藏
-enum WXScene { SESSION, TIMELINE, FAVORITE }
+enum WXScene {
+  ///
+  SESSION,
+
+  ///
+  TIMELINE,
+
+  ///
+  FAVORITE,
+}
 
 /// 分享工具
 class ShareUtil {
@@ -24,9 +33,7 @@ class ShareUtil {
   }
 
   /// 初始化
-  void init() {
-    // initFluWx();
-  }
+  void init() {}
 
   /// 初始化
   Future<void> initFluWx() async {
@@ -35,7 +42,7 @@ class ShareUtil {
         doOnAndroid: true,
         doOnIOS: true,
         universalLink: AppConfig.wxUniversalLink);
-    final result = await fluwx.isWeChatInstalled;
+    await fluwx.isWeChatInstalled;
   }
 
   /// 分享

@@ -123,18 +123,18 @@ class LivePushLeftWidget extends GetView<LivePushController> {
                     ),
                   ],
                 ),
-                Positioned(
-                    right: 6,
-                    top: 0,
-                    child: DSTouchable(
-                        onPress: () {
-                          controller.fileMsg = LivePushGetFileListItem();
-                        },
-                        child: Icon(
-                          Icons.close,
-                          size: 16,
-                          color: DSColors.black,
-                        )))
+                // Positioned(
+                //     right: 6,
+                //     top: 0,
+                //     child: DSTouchable(
+                //         onPress: () {
+                //           controller.fileMsg = LivePushGetFileListItem();
+                //         },
+                //         child: Icon(
+                //           Icons.close,
+                //           size: 16,
+                //           color: DSColors.black,
+                //         )))
               ],
             )),
       );
@@ -219,16 +219,16 @@ class LivePushLeftWidget extends GetView<LivePushController> {
                 child: Row(
                   children: [
                     Text("·讲解中", style: context.t11.color_white(context)),
-                    Expanded(child: Container()),
-                    DSTouchable(
-                        onPress: () {
-                          controller.productsMsg = LivePushProductsList();
-                        },
-                        child: Icon(
-                          Icons.close,
-                          size: 16,
-                          color: DSColors.white,
-                        )),
+                    // Expanded(child: Container()),
+                    // DSTouchable(
+                    //     onPress: () {
+                    //       controller.productsMsg = LivePushProductsList();
+                    //     },
+                    //     child: Icon(
+                    //       Icons.close,
+                    //       size: 16,
+                    //       color: DSColors.white,
+                    //     )),
                   ],
                 ),
               )),

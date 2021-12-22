@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/html_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/upgrade_renew_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_services_entity.dart';
@@ -85,6 +86,7 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
                                   merchantServices(context),
                                   merchantPayServices(context),
                                   getButtonImage(),
+                                  getProtocol(),
                                 ],
                               )
                             ],
@@ -817,5 +819,46 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
       height: 1,
       color: DSColors.color_E5,
     );
+  }
+
+  Widget getProtocol() {
+    return Obx(() {
+      final choose = _controller.agreement.value;
+      return DSTouchable(
+          onPress: () {
+            _controller.agreement(!choose);
+          },
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 50),
+              if (choose)
+                DSImage.asset(
+                  "assets/images/settlein/icon_checkbox.png",
+                  width: 18,
+                  height: 18,
+                ),
+              if (!choose)
+                DSImage.asset(
+                  "assets/images/settlein/icon_checkbox_e.png",
+                  width: 18,
+                  height: 18,
+                ),
+              const SizedBox(width: 8),
+              Text("同意", style: context.t12.normal),
+              DSTouchable(
+                onPress: () {
+                  Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                      parameters: {
+                        "url": SettleHtmlKeys.merchantServices,
+                        "title": "掌创人生工具包服务协议"
+                      });
+                },
+                child: Text("《掌创人生工具包服务协议》",
+                    style: context.t12.color_primary(context)),
+              ),
+            ],
+          ));
+    });
   }
 }
