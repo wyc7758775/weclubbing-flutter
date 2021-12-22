@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
@@ -70,6 +68,7 @@ mixin ShareService {
     required String userId,
     required String scene,
     required String page,
+    required String merchantCode,
     String? appId,
     String? size,
     bool? loading,
@@ -83,6 +82,7 @@ mixin ShareService {
           "scene": scene,
           "page": page,
           "appId": appId,
+          "merchantCode": merchantCode,
           "size": size,
         },
       );

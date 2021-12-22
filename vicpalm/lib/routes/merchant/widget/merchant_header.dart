@@ -284,7 +284,7 @@ class MerchantHeader extends StatelessWidget {
           : 1;
 
       final company = merchantInfo.merchant;
-      if (company == null) {
+      if (company == null || (company.albumBg ?? []).isEmpty) {
         return Container(
           height: 270,
         );
@@ -615,7 +615,10 @@ class MerchantHeader extends StatelessWidget {
             ],
           ),
           MerchantTypeImage(
-            merchantType: merchantInfo.merchant?.merchantType ?? "",
+            merchantType:
+                (merchantInfo.merchant?.tagCodeBig ?? "").contains("official")
+                    ? "official"
+                    : merchantInfo.merchant?.merchantType ?? "",
           ),
         ],
       ),
