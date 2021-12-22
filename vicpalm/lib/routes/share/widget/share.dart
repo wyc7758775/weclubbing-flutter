@@ -729,7 +729,7 @@ class _ShareDialogState extends State<ShareDialog> {
       );
       _shareController.getShareLive(
           type: ShareType.pullLive,
-          path: SharePath.mini,
+          path: SharePath.poster,
           model: param,
           callBack: (ShareCallbackEntity result) async {
             shareConfig = result;

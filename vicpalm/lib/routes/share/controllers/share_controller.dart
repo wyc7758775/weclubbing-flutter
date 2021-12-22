@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/urls.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/wechat_appId_entity.dart';
@@ -11,8 +13,6 @@ import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/services/share_service.dart';
-import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 
 ///分享 类型
@@ -154,6 +154,7 @@ class ShareController extends GetxController with ShareService {
           path: path,
           userId: userId,
           wxMinId: wxMinId,
+          merchantCode: merchantCode,
           model: model.toMap()));
     }
   }
@@ -221,6 +222,7 @@ class ShareController extends GetxController with ShareService {
         path: path,
         userId: userId,
         wxMinId: wxMinId,
+        merchantCode: merchantCode,
         model: model.toMap());
 
     if (callBack != null) {
@@ -292,6 +294,7 @@ class ShareController extends GetxController with ShareService {
           path: path,
           userId: userId,
           wxMinId: wxMinId,
+          merchantCode: merchantCode,
           model: model.toMap()));
     }
   }
@@ -358,6 +361,7 @@ class ShareController extends GetxController with ShareService {
           path: path,
           userId: userId,
           wxMinId: wxMinId,
+          merchantCode: merchantCode,
           model: model.toMap()));
     }
   }
@@ -424,6 +428,7 @@ class ShareController extends GetxController with ShareService {
           path: path,
           userId: userId,
           wxMinId: wxMinId,
+          merchantCode: merchantCode,
           model: model.toMap()));
     }
   }
@@ -434,6 +439,7 @@ class ShareController extends GetxController with ShareService {
     required SharePath path,
     required String wxMinId,
     required String userId,
+    required String merchantCode,
     required Map<String, dynamic> model,
   }) async {
     final rModel = ShareCallbackEntity();
@@ -457,7 +463,7 @@ class ShareController extends GetxController with ShareService {
 
     ///如果是海报的话
     if (path == SharePath.poster) {
-      String wxId = AppConfig.wxAppId;
+      String wxId = AppConfig.wxAppId1;
       String miniPath = SharePathKeys.miniPath[miniShareKey] ?? "";
       if (wechatParams.appId != null &&
           wechatParams.appId != "" &&
@@ -481,6 +487,7 @@ class ShareController extends GetxController with ShareService {
             appId: wxId,
             size: "500",
             page: miniPath,
+            merchantCode: merchantCode,
             loading: true);
         rModel.miniQrcode = qrCode;
       }
