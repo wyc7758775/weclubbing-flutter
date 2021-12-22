@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
@@ -382,7 +383,47 @@ class _ShareDialogState extends State<ShareDialog> {
 
   /// 获取名片海报
   Widget getCardPoster() {
-    return Container();
+    final item = widget.cardInfoResponseData;
+
+    switch (item?.styleType) {
+      case "business":
+        return Container();
+
+      case "festival":
+        return FestivalShareCardPage(
+          headimg: item?.headimg,
+          bgskinUrl: item?.bgskinUrl,
+          imgUrl: item?.imgUrl,
+          name: item?.name,
+          position: item?.position,
+          merchantName: item?.merchantName,
+        );
+
+      case "video":
+        return ShareCardPage(
+          headimg: item?.headimg,
+          name: item?.name,
+          position: item?.position,
+          phone: item?.phone,
+          wx: item?.wx,
+          merchantName: item?.merchantName,
+          merchantAddr: item?.merchantAddr,
+        );
+
+      case "placard":
+        return ShareCardPage(
+          headimg: item?.headimg,
+          name: item?.name,
+          position: item?.position,
+          phone: item?.phone,
+          wx: item?.wx,
+          merchantName: item?.merchantName,
+          merchantAddr: item?.merchantAddr,
+        );
+
+      default:
+        return Container();
+    }
   }
 
   /// 获取分享的截图？
