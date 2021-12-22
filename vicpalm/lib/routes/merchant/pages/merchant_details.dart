@@ -352,6 +352,7 @@ class _NewsTabViewState extends State<NewsTabView>
           ),
         ],
       ),
+      // child: getList(""),
     );
   }
 

@@ -142,6 +142,9 @@ class _CompanyDetailsState extends State<CompanyDetails>
                       (tabAction.value == 1 && tabIndex.value == 0)) &&
                   (merchantInfo.companyNewsTypes ?? []).length > 1) {
                 return getNewsTab();
+              } else if (tabAction.value == 2 &&
+                  (merchantInfo.companyNewsTypes ?? []).length > 1) {
+                return getNewsTab();
               } else {
                 return Container();
               }
@@ -171,9 +174,7 @@ class _CompanyDetailsState extends State<CompanyDetails>
               ],
       );
     } else if (tabAction.value == 2) {
-      return Column(
-        children: [getNewsView()],
-      );
+      return getNewsView();
     } else {
       return Container();
     }
@@ -331,10 +332,10 @@ class _CompanyDetailsState extends State<CompanyDetails>
                         onPress: () {
                           classIndex.value = index;
                           goodsTabController.index = index;
-                          if (goodsTabScroll.position.maxScrollExtent -
-                                  index * 90 >
+                          final offset = index * 105;
+                          if (goodsTabScroll.position.maxScrollExtent - offset >
                               MediaQuery.of(context).size.width) {
-                            goodsTabScroll.animateTo(index * 90,
+                            goodsTabScroll.animateTo(offset.toDouble(),
                                 duration: const Duration(milliseconds: 300),
                                 curve: Curves.ease);
                           } else {
@@ -378,9 +379,18 @@ class _CompanyDetailsState extends State<CompanyDetails>
                 if (value != null) {
                   classIndex.value = value as int;
                   goodsTabController.index = classIndex.value;
-                  goodsTabScroll.animateTo(classIndex.value * 90,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.ease);
+                  final offset = classIndex.value * 105;
+                  if (goodsTabScroll.position.maxScrollExtent - offset >
+                      MediaQuery.of(context).size.width) {
+                    goodsTabScroll.animateTo(offset.toDouble(),
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.ease);
+                  } else {
+                    goodsTabScroll.animateTo(
+                        goodsTabScroll.position.maxScrollExtent,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.ease);
+                  }
                 }
               });
             },

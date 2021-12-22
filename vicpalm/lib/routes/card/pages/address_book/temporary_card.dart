@@ -137,6 +137,7 @@ class _TemporaryCardState extends State<TemporaryCard> {
                       headImg: item.headimg,
                       name: item.name,
                       phone: item.phone,
+                      id: item.id ?? 0,
                       onTap: () {
                         Get.toNamed<dynamic>(
                           CardPageKeys.temporaryCardDetails,

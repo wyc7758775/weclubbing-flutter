@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
@@ -13,6 +15,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -834,11 +837,17 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   /// 喜欢
   void likeAction() async {
-    final temp = await Get.find<CompanyController>().collectionNews(
-        newId: news.id ?? "", collection: !(news.isLike ?? false));
+    dynamic params = json.decode(news.params ?? "");
+    String isFavorite = "0";
+    if (params["isFavorites"] != null) {
+      isFavorite = params["isFavorites"].toString();
+    }
+
+    final temp = await Get.find<CompanyController>()
+        .collectionNews(newId: news.id ?? "", collection: isFavorite != "1");
 
     if (temp) {
-      if (!(news.isLike ?? false)) {
+      if (isFavorite == "0") {
         DSToast.show(text: "已收藏");
       } else {
         DSToast.show(text: "已取消收藏");
@@ -861,7 +870,15 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
   void share() {}
 
   /// 联系
-  void contact() {}
+  void contact() {
+    Get.toNamed<void>(
+      IMPageKeys.imChatDetail,
+      arguments: IMChatDetailPageProps(
+        id: news.merchant!.id!,
+        type: EMConversationType.GroupChat,
+      ),
+    );
+  }
 }
 
 /// 企业类型动态 action = "merchant"
