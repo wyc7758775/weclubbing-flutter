@@ -4,85 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-/// create by 韦斌 on 2021/8/5 15:33
-/// 说明: 基础组件-分享名片
-class ShareCardBoxPage extends StatelessWidget {
-  /// 头像
-  final String? headimg;
-
-  /// 名字
-  final String? name;
-
-  /// 职位
-  final String? position;
-
-  /// 电话
-  final String? phone;
-
-  /// 微信
-  final String? wx;
-
-  ///公司名字
-  final String? merchantName;
-
-  /// 公司地址
-  final String? merchantAddr;
-
-  /// 提示文字
-  final String? sharePromptText;
-
-  /// 点击电话按钮回调
-  final Function? onPhonePress;
-
-  /// 点击分享回调
-  final Function? onShareCard;
-
-  /// 构造函数
-  const ShareCardBoxPage({
-    Key? key,
-    this.headimg,
-    this.name,
-    this.position,
-    this.phone,
-    this.wx,
-    this.merchantName,
-    this.merchantAddr,
-    this.sharePromptText = "分享名片",
-    this.onPhonePress,
-    this.onShareCard,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ShareCardPage(
-            headimg: headimg,
-            name: name,
-            position: position,
-            phone: phone,
-            wx: wx,
-            merchantName: merchantName,
-            merchantAddr: merchantAddr,
-            onPhonePress: onPhonePress,
-          ),
-          BtnPage(
-            sharePromptText: sharePromptText,
-            onShareCard: onShareCard,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// create by 韦斌 on 2021/12/21 11:33
-/// 说明: 卡片
+/// 说明: 海报和视频名片分享卡片
 class ShareCardPage extends StatelessWidget {
   /// 头像
   final String? headimg;
@@ -263,44 +186,14 @@ class ShareCardPage extends StatelessWidget {
   }
 }
 
-/// create by 韦斌 on 2021/12/21 11:33
-/// 说明: 按钮
-class BtnPage extends StatelessWidget {
+/// create by 韦斌 on 2021/12/22 15:49
+/// 说明: 贺卡名片分享卡片
+class FestivalShareCardPage extends StatelessWidget {
   /// 构造函数
-  const BtnPage({
-    this.sharePromptText,
-    this.onShareCard,
-    Key? key,
-  }) : super(key: key);
-
-  /// 提示文字
-  final String? sharePromptText;
-
-  /// 点击分享回调
-  final Function? onShareCard;
+  const FestivalShareCardPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return DSTouchable(
-      onPress: () {
-        if (onShareCard != null) {
-          onShareCard!();
-        }
-      },
-      child: Container(
-        margin: const EdgeInsets.only(top: 30),
-        padding: const EdgeInsets.symmetric(
-          vertical: 5,
-        ),
-        width: MediaQuery.of(context).size.width,
-        // height: 100,
-        color: context.color_primary,
-        alignment: Alignment.center,
-        child: Text(
-          sharePromptText ?? "分享名片",
-          style: context.t16.color_ffffff(context),
-        ),
-      ),
-    );
+    return Container();
   }
 }

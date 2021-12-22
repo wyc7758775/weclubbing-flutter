@@ -12,6 +12,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_cont
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/music_play.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/cupertino.dart';
@@ -40,9 +41,6 @@ class FestivalPage extends StatefulWidget {
   /// 页面类型
   final CardJumpType type;
 
-  /// 音乐控制器
-  final MusicPlayController? musicPlayController;
-
   /// 编辑回调
   final Function()? editCallBack;
 
@@ -70,7 +68,6 @@ class FestivalPage extends StatefulWidget {
     this.item,
     this.show,
     this.type = CardJumpType.card,
-    this.musicPlayController,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
@@ -93,6 +90,9 @@ class _FestivalPageState extends State<FestivalPage>
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
+  /// 音乐控制器
+  final _musicPlayController = MusicPlayController();
 
   /// 动画控制器
   // late AnimationController _animationController;
@@ -682,8 +682,11 @@ class _FestivalPageState extends State<FestivalPage>
 
                       _soundController.toggle();
                     },
-                    child: MusicPlay(
-                      controller: widget.musicPlayController,
+                    // child: MusicPlay(
+                    //   controller: _musicPlayController,
+                    // ),
+                    child: PlayMusicItemPage(
+                      animating: _soundController.playing,
                     ),
                   )
                 : Container(),
@@ -695,6 +698,7 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void dispose() {
+    print('print 11:20: 销毁了');
     MusicController.dispose();
     // _animationController.dispose();
     super.dispose();
