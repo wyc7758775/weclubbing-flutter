@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart' as get_x;
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
 import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 /// 公共请求结果
@@ -83,6 +85,17 @@ class ApiClientResult<DataType> {
     if (json['data'] != null) {
       // 因使用 is 关键字判断动态类型不准确，这里先转换为字符串再判断相应类型
       final _dataType = DataType.toString();
+
+      // [dynamic] 类型
+      if (_dataType == 'dynamic') {
+        return _result.copyWith(data: json['data'] as DataType);
+      }
+
+      // [void] 类型
+      if (_dataType == 'dynamic' || _dataType == 'void') {
+        return _result;
+      }
+
       // 是否 Map 类型
       final _isMap = _dataType == 'Map';
       // Map<T, V> 类型
@@ -212,13 +225,22 @@ class ApiClientResult<DataType> {
   }
 
   /// 获取缓存 data
-  DataType? dataFromCache({String? cacheKey}) {
+  DataType? dataFromCache({
+    required String cacheKey,
+    bool shouldAddUserIdPrefix = false,
+  }) {
     return fromCache(cacheKey: cacheKey).data;
   }
 
   /// 获取缓存, 失败则返回原值
-  ApiClientResult<DataType> fromCache({String? cacheKey}) {
-    final _cacheKey = cacheKey ?? toString();
+  ApiClientResult<DataType> fromCache({
+    required String cacheKey,
+    bool shouldAddUserIdPrefix = false,
+  }) {
+    final _cacheKey = _cacheKeyWrapper(
+      cacheKey: cacheKey,
+      shouldAddUserIdPrefix: shouldAddUserIdPrefix,
+    );
     try {
       // 从缓存获取
       final jsonString = _cacheKey.cacheKeyFromCache;
@@ -239,8 +261,14 @@ class ApiClientResult<DataType> {
   }
 
   /// 缓存本地, 返回是否成功
-  bool toCache({String? cacheKey}) {
-    final _cacheKey = cacheKey ?? toString();
+  bool toCache({
+    required String cacheKey,
+    bool shouldAddUserIdPrefix = false,
+  }) {
+    final _cacheKey = _cacheKeyWrapper(
+      cacheKey: cacheKey,
+      shouldAddUserIdPrefix: shouldAddUserIdPrefix,
+    );
     try {
       // 序列化
       final jsonString = json.encode(toJson());
@@ -256,8 +284,35 @@ class ApiClientResult<DataType> {
   }
 
   /// 删除本地缓存, 返回是否成功
-  bool removeCache({String? cacheKey}) {
-    final _cacheKey = cacheKey ?? toString();
+  bool removeCache({
+    required String cacheKey,
+    bool shouldAddUserIdPrefix = false,
+  }) {
+    final _cacheKey = _cacheKeyWrapper(
+      cacheKey: cacheKey,
+      shouldAddUserIdPrefix: shouldAddUserIdPrefix,
+    );
     return _cacheKey.cacheKeyRemoveCache;
+  }
+
+  /// 缓存字段
+  String _cacheKeyWrapper({
+    required String cacheKey,
+    bool shouldAddUserIdPrefix = false,
+  }) {
+    if (shouldAddUserIdPrefix) {
+      final _isSignRegistered = get_x.Get.isRegistered<SignController>();
+      SignController? _signController;
+      if (_isSignRegistered) {
+        _signController = get_x.Get.find<SignController>();
+      }
+      // 若已登录，添加用户id缓存字段前缀
+      if (_signController != null &&
+          _signController.isSignIn &&
+          _signController.userId != null) {
+        return 'user_${_signController.userId}_$cacheKey';
+      }
+    }
+    return cacheKey;
   }
 }

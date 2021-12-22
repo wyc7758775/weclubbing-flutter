@@ -114,13 +114,23 @@ class UserController extends GetxController with UserService, UserTabService {
   /// 删除缓存用户信息统计
   void deleteCachedUserStatistics() {
     _userStatisticsEntity(UserStatisticsEntity());
-    UserCacheKeys.userStatisticsCacheKey.cacheKeyRemoveCache;
+    // 修改适配缓存，避免数据错乱
+    const ApiClientResult<UserStatisticsEntity>().removeCache(
+      cacheKey: UserCacheKeys.userStatisticsCacheKey,
+      shouldAddUserIdPrefix: true,
+    );
+    // UserCacheKeys.userStatisticsCacheKey.cacheKeyRemoveCache;
   }
 
   /// 删除缓存我的收益实体
   void deleteCachedSettlement() {
     _settlementEntity(SettlementEntity());
-    UserCacheKeys.userSettlementEntity.cacheKeyRemoveCache;
+    // 修改适配缓存，避免数据错乱
+    const ApiClientResult<SettlementEntity>().removeCache(
+      cacheKey: UserCacheKeys.userSettlementEntity,
+      shouldAddUserIdPrefix: true,
+    );
+    // UserCacheKeys.userSettlementEntity.cacheKeyRemoveCache;
   }
 
   /// 删除缓存个人企业功能
@@ -168,10 +178,13 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 我的收益实体
-  final _settlementEntity = (const ApiClientResult<SettlementEntity>()
-              .dataFromCache(cacheKey: UserCacheKeys.userSettlementEntity) ??
-          SettlementEntity())
-      .obs;
+  final _settlementEntity =
+      (const ApiClientResult<SettlementEntity>().dataFromCache(
+                cacheKey: UserCacheKeys.userSettlementEntity,
+                shouldAddUserIdPrefix: true,
+              ) ??
+              SettlementEntity())
+          .obs;
 
   /// 我的收益实体
   SettlementEntity get settlementEntity => _settlementEntity.value;
@@ -434,10 +447,13 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 用户信息统计实体
-  final _userStatisticsEntity = (const ApiClientResult<UserStatisticsEntity>()
-              .dataFromCache(cacheKey: UserCacheKeys.userStatisticsCacheKey) ??
-          UserStatisticsEntity())
-      .obs;
+  final _userStatisticsEntity =
+      (const ApiClientResult<UserStatisticsEntity>().dataFromCache(
+                cacheKey: UserCacheKeys.userStatisticsCacheKey,
+                shouldAddUserIdPrefix: true,
+              ) ??
+              UserStatisticsEntity())
+          .obs;
 
   /// 用户信息统计实体
   UserStatisticsEntity get userStatisticsEntity => _userStatisticsEntity.value;

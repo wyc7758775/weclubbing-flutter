@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
@@ -23,13 +21,17 @@ mixin IMService {
 
   /// 登陆 im sdk 的账号密码
   GetImAuthData get imAuth => _imAuth.value;
-  final _imAuth = (const ApiClientResult<GetImAuthData>()
-              .dataFromCache(cacheKey: IMCacheKeys.imAuthCacheKey) ??
+  final _imAuth = (const ApiClientResult<GetImAuthData>().dataFromCache(
+            cacheKey: IMCacheKeys.imAuthCacheKey,
+            shouldAddUserIdPrefix: true,
+          ) ??
           GetImAuthData())
       .obs;
 
-  final _selfIMInfo = (const ApiClientResult<GetSelfImInfoData>()
-              .dataFromCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey) ??
+  final _selfIMInfo = (const ApiClientResult<GetSelfImInfoData>().dataFromCache(
+            cacheKey: IMCacheKeys.selfIMInfoCacheKey,
+            shouldAddUserIdPrefix: true,
+          ) ??
           GetSelfImInfoData())
       .obs;
 
@@ -38,8 +40,10 @@ mixin IMService {
     // 更新
     _imAuth(GetImAuthData());
     // 缓存本地
-    ApiClientResult<GetImAuthData>(data: GetImAuthData())
-        .toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+    ApiClientResult<GetImAuthData>(data: GetImAuthData()).toCache(
+      cacheKey: IMCacheKeys.imAuthCacheKey,
+      shouldAddUserIdPrefix: true,
+    );
   }
 
   /// 清除im详情
@@ -47,8 +51,10 @@ mixin IMService {
     // 更新
     _selfIMInfo(GetSelfImInfoData());
     // 缓存本地
-    ApiClientResult<GetSelfImInfoData>(data: GetSelfImInfoData())
-        .toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+    ApiClientResult<GetSelfImInfoData>(data: GetSelfImInfoData()).toCache(
+      cacheKey: IMCacheKeys.selfIMInfoCacheKey,
+      shouldAddUserIdPrefix: true,
+    );
   }
 
   /// 清除im信息
@@ -67,7 +73,10 @@ mixin IMService {
           // 更新
           _imAuth(_result.data);
           // 缓存本地
-          _result.toCache(cacheKey: IMCacheKeys.imAuthCacheKey);
+          _result.toCache(
+            cacheKey: IMCacheKeys.imAuthCacheKey,
+            shouldAddUserIdPrefix: true,
+          );
           return true;
         }
       } catch (error, stackTrace) {
@@ -92,7 +101,10 @@ mixin IMService {
           // 更新
           _selfIMInfo(_result.data);
           // 缓存本地
-          _result.toCache(cacheKey: IMCacheKeys.selfIMInfoCacheKey);
+          _result.toCache(
+            cacheKey: IMCacheKeys.selfIMInfoCacheKey,
+            shouldAddUserIdPrefix: true,
+          );
           return true;
         }
       } catch (error, stackTrace) {
