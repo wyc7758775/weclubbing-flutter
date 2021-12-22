@@ -48,6 +48,12 @@ class SelfGoodsListItem extends StatelessWidget {
     }
   }
 
+  /// 编辑商品
+  void onPressEdit() {
+    _goodsManageController.navRouters("商品编辑",
+        typeCode: item.typeCode, code: item.code);
+  }
+
   /// 删除商品
   void onPressDel() {
     if (item.code != null && item.typeCode != null) {
@@ -223,7 +229,7 @@ class SelfGoodsListItem extends StatelessWidget {
     final Widget onSaleWidget = Row(
       children: [
         DSTouchable(
-          onPress: () {},
+          onPress: onPressEdit,
           child: Container(
             height: 28,
             width: 80,

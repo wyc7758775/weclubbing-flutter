@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dar
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'goods_manage_list_item.dart';
@@ -115,7 +114,7 @@ class GoodsInfoWidget extends StatelessWidget {
                 Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildVaild(),
+                      _buildVaild(context),
                       _buildAgentTags(),
                       if (goodsType == GoodsItemType.shelf)
                         TagTypeGoods(
@@ -158,12 +157,13 @@ class GoodsInfoWidget extends StatelessWidget {
   }
 
   /// 自卖商品的有效期
-  Widget _buildVaild() {
-    if (goodsType != GoodsItemType.shelf && endTime != '') {
+  Widget _buildVaild(BuildContext context) {
+    if (goodsType != GoodsItemType.shelf || endTime == null ||  endTime!.isEmpty) {
       return const SizedBox();
     }
-    return DSText(
-      data: endTime ?? '',
+    return Text(
+      endTime ?? "",
+      style: context.t14.color_27292b(context),
     );
   }
 

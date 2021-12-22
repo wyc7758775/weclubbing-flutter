@@ -1,28 +1,20 @@
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
-class GoodsFormSku extends StatelessWidget {
+class GoodsFormSkuNew extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
-
-  /// 用户控制器
-  final _userController = Get.find<UserController>();
-
   ///
-  GoodsFormSku({Key? key}) : super(key: key);
+  GoodsFormSkuNew({Key? key}) : super(key: key);
 
   @override
   Widget build (BuildContext context) {

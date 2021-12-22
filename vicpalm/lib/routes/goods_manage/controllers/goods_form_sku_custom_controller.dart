@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_custom_property_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
@@ -8,16 +9,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 import 'goods_form_controller.dart';
-import 'goods_manage_type_select_controller.dart';
 
 ///
 class GoodsFormSkuCustomController extends GetxController
     with GoodsManageService, GoodsPublishService {
   /// 构造函数初始化
   GoodsFormSkuCustomController();
-
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
@@ -62,6 +59,25 @@ class GoodsFormSkuCustomController extends GetxController
   List<SkuPriceInputListItem> get skuInputList => _skuInputList;
   set skuInputList(List<SkuPriceInputListItem> value) {
     _skuInputList(value);
+  }
+
+  /// sku价格输入框组 list（商品编辑时使用）
+  final _skuInputListEventEdit = <SkuPriceInputListItemEventEdit>[].obs;
+
+  ///
+  List<SkuPriceInputListItemEventEdit> get skuInputListEventEdit => _skuInputListEventEdit;
+
+  set skuInputListEventEdit(List<SkuPriceInputListItemEventEdit> value) {
+    _skuInputListEventEdit(value);
+  }
+
+  /// 已选中的规格数组（商品编辑时使用）
+  final _skuPropertyListEventEdit = <GetGoodsSpecListResponseData>[].obs;
+
+  ///
+  List<GetGoodsSpecListResponseData> get skuPropertyListEventEdit => _skuPropertyListEventEdit;
+  set skuPropertyListEventEdit(List<GetGoodsSpecListResponseData> value) {
+    _skuPropertyListEventEdit(value);
   }
 
   /// 输入框（全民赚佣返利）
@@ -376,5 +392,14 @@ class GoodsFormSkuCustomController extends GetxController
     _goodsFormController.skuInputList.addAll(skuInputList);
 
     _goodsFormController.rebateBonusSkuController.text = rebateBonusSkuController.text;
+  }
+
+
+  /// 商品详情
+  Future<void> getProductSpecList(String code) async {
+    final skuPropertyList = await getProductSpecListReq(code);
+    if (skuPropertyList != null) {
+      skuPropertyListEventEdit.addAll(skuPropertyList);
+    }
   }
 }

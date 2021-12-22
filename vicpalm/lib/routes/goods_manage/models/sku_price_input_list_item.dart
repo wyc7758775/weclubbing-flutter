@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
 /// sku输入框组
 class SkuPriceInputListItem {
@@ -26,6 +25,33 @@ class SkuPriceInputListItem {
 
   ///
   SkuPriceInputListItem();
+}
+
+/// sku输入框组
+class SkuPriceInputListItemEventEdit {
+  ///
+  TextEditingController price = TextEditingController();
+  ///
+  TextEditingController stock = TextEditingController();
+  ///
+  TextEditingController bonus = TextEditingController();
+  ///
+  TextEditingController managerBonus = TextEditingController();
+  ///
+  TextEditingController suggestedPrice = TextEditingController();
+  ///
+  TextEditingController weight = TextEditingController();
+  ///
+  TextEditingController referencePrice = TextEditingController();
+  ///
+  String name = "";
+  ///
+  String url = "";
+  ///
+  String properties = "";
+
+  ///
+  SkuPriceInputListItemEventEdit();
 }
 
 ///

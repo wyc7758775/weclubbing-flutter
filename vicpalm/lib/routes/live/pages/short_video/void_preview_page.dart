@@ -19,6 +19,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 
 @GetXRouteGetPage(
   name: LiveShortVideoPageKeys.liveShortVideoPreviewPage,

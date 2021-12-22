@@ -5,14 +5,13 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_context.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_media.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_property.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku_edit.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku_new.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sort.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -34,9 +33,6 @@ class GoodsForm extends GetView<dynamic> {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
 
-  /// 用户控制器
-  final _userController = Get.find<UserController>();
-
   ///
   GoodsForm({Key? key}) : super(key: key) {
     if (Get.arguments != null) {
@@ -51,6 +47,10 @@ class GoodsForm extends GetView<dynamic> {
       }
       if (sceneType != null) {
         _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
+        if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+          // 商品code
+          _goodsFormController.editEventCode = Get.arguments['eventCode'] as String;
+        }
       }
       if (isVirtual != null) {
         _goodsFormController.isVirtual = isVirtual as bool;
@@ -67,6 +67,9 @@ class GoodsForm extends GetView<dynamic> {
       ),
       body: DSLoader(
         request: () async {
+          if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit && _goodsFormController.editEventCode != null) {
+            await _goodsFormController.getEditEventData(_goodsFormController.editEventCode!);
+          }
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
@@ -80,7 +83,10 @@ class GoodsForm extends GetView<dynamic> {
                   // 视频、轮播图、详情图
                   GoodsFormMedia(),
                   // 规格及库存输入框，显示
-                  GoodsFormSku(),
+                  if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit)
+                    GoodsFormSkuEdit()
+                  else
+                    GoodsFormSkuNew(),
                   // 属性配置
                   GoodsFormProperty(),
                   _buildMainButton(context),
@@ -146,14 +152,14 @@ class GoodsForm extends GetView<dynamic> {
                 text: "发布新建",
                 type: DSButtonType.primary,
                 onPress: () {
-                  _goodsFormController.eventPublish(0);
+                  _goodsFormController.eventPublish(false);
                 },
               ),
               DSButton(
                 size: DSButtonSize.large,
                 text: "保存草稿箱",
                 onPress: () {
-                  _goodsFormController.eventPublish(1);
+                  _goodsFormController.eventPublish(true);
                 },
               )
             ],

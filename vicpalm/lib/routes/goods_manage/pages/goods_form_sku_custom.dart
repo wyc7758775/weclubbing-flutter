@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/alert_dialogs.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/goods_manage_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_sku_custom_controller.dart';
@@ -54,21 +55,25 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
 
   ///
   GoodsFormSkuCustom({Key? key}) : super(key: key) {
-    if (_goodsFormController.skuPropertyList.isNotEmpty) {
-      _goodsFormSkuCustomController.skuPropertyList
-          .addAll(_goodsFormController.skuPropertyList);
+    if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+      _goodsFormSkuCustomController.getProductSpecList(_goodsFormController.editEventCode!);
+    }else {
+      if (_goodsFormController.skuPropertyList.isNotEmpty) {
+        _goodsFormSkuCustomController.skuPropertyList
+            .addAll(_goodsFormController.skuPropertyList);
+      }
+      if (_goodsFormController.skuInputList.isNotEmpty) {
+        _goodsFormSkuCustomController.skuInputList
+            .addAll(_goodsFormController.skuInputList);
+      }
+      if (_goodsFormController.rebateBonusSkuController.text.isNotEmpty) {
+        _goodsFormSkuCustomController.rebateBonusSkuController.text =
+            _goodsFormController.rebateBonusSkuController.text;
+      }
+      _goodsFormSkuCustomController.getSpecList().then((value) {
+        skuPop();
+      });
     }
-    if (_goodsFormController.skuInputList.isNotEmpty) {
-      _goodsFormSkuCustomController.skuInputList
-          .addAll(_goodsFormController.skuInputList);
-    }
-    if (_goodsFormController.rebateBonusSkuController.text.isNotEmpty) {
-      _goodsFormSkuCustomController.rebateBonusSkuController.text =
-          _goodsFormController.rebateBonusSkuController.text;
-    }
-    _goodsFormSkuCustomController.getSpecList().then((value) {
-      skuPop();
-    });
   }
 
   @override
@@ -155,14 +160,20 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
   Widget _buildSkuPrototype(BuildContext context) {
     return Obx((){
       final childrenWidget = <Widget>[];
-      for (int i = 0; i < _goodsFormSkuCustomController.skuPropertyList.length; i++) {
+      List skuPropertyList = <dynamic>[];
+      if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+        skuPropertyList = _goodsFormSkuCustomController.skuPropertyListEventEdit;
+      }else {
+        skuPropertyList = _goodsFormSkuCustomController.skuPropertyList;
+      }
+      for (int i = 0; i < skuPropertyList.length; i++) {
         childrenWidget.add(_buildSkuProperty(i));
-        if (i < _goodsFormSkuCustomController.skuPropertyList.length - 1) {
+        if (i < skuPropertyList.length - 1) {
           childrenWidget.add(const DSDivider());
         }
       }
 
-      if (_goodsFormSkuCustomController.skuPropertyList.length < 2) {
+      if (skuPropertyList.length < 2) {
         childrenWidget.add(_buildAddSkuPrototype());
       }
 
