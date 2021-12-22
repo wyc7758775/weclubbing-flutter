@@ -436,7 +436,27 @@ class _CardDetailsPageState extends State<CardDetailsPage>
                   InvitePopupItem(
                     text: "邀请共享合伙人",
                     url: "assets/images/share/IMsalesman.png",
-                    onTap: () {},
+                    onTap: () {
+                      final item = _allCardData.value;
+                      showModalBottomSheet<Widget>(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              FestivalShareCardPage(
+                                headimg: item.headimg,
+                                bgskinUrl: item.bgskinUrl,
+                                imgUrl: item.imgUrl,
+                                name: item.name,
+                                position: item.position,
+                                merchantName: item.merchantName,
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
