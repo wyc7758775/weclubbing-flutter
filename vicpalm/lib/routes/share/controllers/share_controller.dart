@@ -463,7 +463,7 @@ class ShareController extends GetxController with ShareService {
 
     ///如果是海报的话
     if (path == SharePath.poster) {
-      String wxId = AppConfig.wxAppId1;
+      String wxId = AppConfig.miniAppId;
       String miniPath = SharePathKeys.miniPath[miniShareKey] ?? "";
       if (wechatParams.appId != null &&
           wechatParams.appId != "" &&
