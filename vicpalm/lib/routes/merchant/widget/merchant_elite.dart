@@ -44,7 +44,8 @@ class _MerchantEliteState extends State<MerchantElite> {
       countStr = countParent.toString();
     }
 
-    if (widget.merchantInfo.merchant?.code == SettleTypeKeys.personal365store) {
+    if (widget.merchantInfo.merchant?.merchantType ==
+        SettleTypeKeys.personal365store) {
       return Container();
     }
 

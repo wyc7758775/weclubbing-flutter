@@ -78,6 +78,9 @@ class CompanyNewsList with JsonConvert<CompanyNewsList> {
   // dynamic estateInfo;
   // dynamic isDraft;
   int? syncId;
+
+  /// 第一张图，可为空，分享专用
+  String? poster;
 }
 
 class CompanyNewsListEventList with JsonConvert<CompanyNewsListEventList> {

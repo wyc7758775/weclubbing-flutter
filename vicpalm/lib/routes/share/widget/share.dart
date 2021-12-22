@@ -8,13 +8,16 @@ import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_dynamic_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_normal_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'dart:ui' as ui;
@@ -60,6 +63,7 @@ class Share {
     ChatroomInfo? chatroomInfo,
     MerchantInfo? liveMerchantInfo,
     CardInfoResponseData? cardInfoResponseData,
+    CompanyNewsList? news,
   }) {
     types ??= [
       ShareTypes.post,
@@ -76,6 +80,7 @@ class Share {
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
       cardInfoResponseData: cardInfoResponseData,
+      news: news,
     ));
   }
 
@@ -123,6 +128,21 @@ class Share {
     );
   }
 
+  /// 分享动态
+  static void shareNews({
+    required CompanyNewsList news,
+  }) {
+    show(
+        action: 4,
+        types: [
+          ShareTypes.wechat,
+          ShareTypes.moments,
+          ShareTypes.link,
+          ShareTypes.team,
+        ],
+        news: news);
+  }
+
   /// 分享图片
   static void shareImage() {}
 }
@@ -137,6 +157,7 @@ class ShareDialog extends StatefulWidget {
     this.chatroomInfo,
     this.liveMerchantInfo,
     this.cardInfoResponseData,
+    this.news,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -144,7 +165,7 @@ class ShareDialog extends StatefulWidget {
   /// 分享类型对话框
   final List<ShareTypes> types;
 
-  /// 分享内容 0,商品，1，企业，2直播间,3,名片
+  /// 分享内容 0,商品，1，企业，2直播间,3,名片,4,动态
   final int action;
 
   /// 商品数据
@@ -161,6 +182,9 @@ class ShareDialog extends StatefulWidget {
 
   /// 名片数据
   final CardInfoResponseData? cardInfoResponseData;
+
+  /// 动态数据
+  final CompanyNewsList? news;
 
   @override
   _ShareDialogState createState() => _ShareDialogState();
@@ -237,6 +261,9 @@ class _ShareDialogState extends State<ShareDialog> {
         break;
       case 3:
         getCardShareData();
+        break;
+      case 4:
+        getNewsShareData();
         break;
     }
 
@@ -702,7 +729,7 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
-  ///
+  /// 获取名片分享数据
   void getCardShareData() {
     final cardData = widget.cardInfoResponseData;
     if (cardData != null) {
@@ -714,6 +741,25 @@ class _ShareDialogState extends State<ShareDialog> {
         clerkCode: cardData.clerkId,
       );
       _shareController.getShareCard(
+          type: ShareType.clerk,
+          path: SharePath.mini,
+          model: param,
+          callBack: (ShareCallbackEntity result) async {
+            shareConfig = result;
+          });
+    }
+  }
+
+  /// 获取动态分享数据
+  void getNewsShareData() {
+    final news = widget.news;
+    if (news != null) {
+      final param = ShareDynamicEntity(
+        merchantCode: news.merchantCode,
+        userId: _userController.userInfo.id,
+        newsId: news.id,
+      );
+      _shareController.getShareDynamic(
           type: ShareType.clerk,
           path: SharePath.mini,
           model: param,
@@ -829,15 +875,22 @@ class _ShareDialogState extends State<ShareDialog> {
         break;
       case 2:
       case 3:
+      case 4:
+        String title = action == 2
+            ? widget.chatroomInfo?.name ?? ""
+            : action == 3
+                ? widget.cardInfoResponseData?.merchantName ?? ""
+                : widget.news?.merchant?.name ?? "";
+        String image = action == 2
+            ? widget.liveMerchantInfo?.merchant?.headimg ?? ""
+            : action == 3
+                ? widget.cardInfoResponseData?.headimg ?? ""
+                : widget.news?.poster ?? widget.news?.merchant?.headimg ?? "";
         ShareUtil().shareMiniProgram(
           webPageUrl: shareConfig.webPageUrl!,
           userName: shareConfig.userName!,
-          title: action == 2
-              ? widget.chatroomInfo?.name ?? ""
-              : widget.cardInfoResponseData?.merchantName ?? "",
-          image: action == 2
-              ? widget.liveMerchantInfo?.merchant?.headimg ?? ""
-              : widget.cardInfoResponseData?.headimg ?? "",
+          title: title,
+          image: image,
         );
         break;
     }

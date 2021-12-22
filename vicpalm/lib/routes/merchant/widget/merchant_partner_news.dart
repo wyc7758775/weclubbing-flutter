@@ -17,7 +17,8 @@ class MerchantPartnerNews extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (merchantInfo.merchant?.code == SettleTypeKeys.personal365store) {
+    if (merchantInfo.merchant?.merchantType ==
+        SettleTypeKeys.personal365store) {
       return Container();
     }
 
