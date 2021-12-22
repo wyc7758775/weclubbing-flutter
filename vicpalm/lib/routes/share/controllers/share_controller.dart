@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/wechat_ap
 import 'package:com_weclubbing_vicpalm/routes/share/constants/share_path.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_dynamic_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
@@ -369,7 +370,7 @@ class ShareController extends GetxController with ShareService {
   void getShareDynamic(
       {required ShareType type,
       required SharePath path,
-      required ShareLiveEntity model,
+      required ShareDynamicEntity model,
       required Function(ShareCallbackEntity result)? callBack}) async {
     final userId = model.userId ?? "";
     final merchantCode = model.merchantCode ?? "";
