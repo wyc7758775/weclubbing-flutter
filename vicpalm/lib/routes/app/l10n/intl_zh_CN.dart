@@ -9,4 +9,6 @@ final Map<String, String> appZhCNLocaleMap = {
   'address': '地址',
   'navigation': '导航',
   'cancel': '取消',
+  'share': '分享',
+  'delete': '删除',
 };

@@ -6,6 +6,12 @@ class SettlePageKeys {
   /// 入驻详情介绍
   static const String settleInTypeDetail = '/settleInTypeDetail';
 
+  /// 入驻引导填写信息
+  static const String settleInExample = '/settleInExample';
+
+  /// 入驻引导填写信息
+  static const String settleInWebView = '/settleInWebView';
+
   /// 入驻提交页面
   static const String settleInSubmit = '/settleInSubmit';
 

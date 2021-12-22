@@ -40,7 +40,7 @@ feePayInfoEntityFromJson(FeePayInfoEntity data, Map<String, dynamic> json) {
     data.url = json['url'].toString();
   }
   if (json['protocol'] != null) {
-    data.protocol = json['protocol'];
+    data.protocol = json['protocol'].toString();
   }
   if (json['agreement'] != null) {
     data.agreement = json['agreement'];

@@ -60,6 +60,9 @@ class LiveStartShortVideoController extends GetxController
   /// 草稿视频图片
   String get draftVideoImage => _draftVideoImage.value;
   final _draftVideoImage = ''.obs;
+  set draftVideoImage(String val) {
+    _draftVideoImage(val);
+  }
 
   /// 清除草稿数据
   void clearDraft() {

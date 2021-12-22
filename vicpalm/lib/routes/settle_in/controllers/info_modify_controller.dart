@@ -75,10 +75,28 @@ class InfoModifyController extends GetxController with SettleInService {
   final _quickMapAddressController = Get.put(QuickMapAddressController());
 
   ///企业宣传图
-  final albumBg = <String>[].obs;
+  final _albumBg = <String>[].obs;
+
+  ///
+  List<String> get albumBg => _albumBg;
+
+  ///
+  set albumBg(List<String> list) {
+    _albumBg.clear();
+    _albumBg.addAll(list);
+  }
 
   ///营业执照备案
-  final identificationImg = <String>[].obs;
+  final _identificationImg = <String>[].obs;
+
+  ///
+  List<String> get identificationImg => _identificationImg;
+
+  ///
+  set identificationImg(List<String> list) {
+    _identificationImg.clear();
+    _identificationImg.addAll(list);
+  }
 
   ///承诺书
   final commitment = false.obs;
@@ -146,10 +164,10 @@ class InfoModifyController extends GetxController with SettleInService {
     ever<String>(intro, (value) {
       checkIsEdit();
     });
-    ever<List<String>>(albumBg, (value) {
+    ever<List<String>>(_albumBg, (value) {
       checkIsEdit();
     });
-    ever<List<String>>(identificationImg, (value) {
+    ever<List<String>>(_identificationImg, (value) {
       checkIsEdit();
     });
 
@@ -179,10 +197,12 @@ class InfoModifyController extends GetxController with SettleInService {
     final merchantInfo = _userController.merchantInfo;
     if (merchantInfo.code != null) {
       nature(merchantInfo.nature);
-      albumBg(merchantInfo.albumBg);
-      identificationImg(merchantInfo.docs);
+      _albumBg(merchantInfo.albumBg);
+      _identificationImg(merchantInfo.docs);
       merchantName(merchantInfo.name);
       merchantShortName(merchantInfo.shortName);
+      headImg(merchantInfo.headimg);
+
       final tag = merchantInfo.tagCode ?? "";
       final listTag = <String>[];
       listTag.add(tag);
@@ -391,7 +411,7 @@ class InfoModifyController extends GetxController with SettleInService {
       return;
     }
     params["docs"] = identificationImg;
-    if (commitment.value == false) {
+    if (nature.value == 0 && commitment.value == false) {
       DSToast.show(text: "");
       return;
     }

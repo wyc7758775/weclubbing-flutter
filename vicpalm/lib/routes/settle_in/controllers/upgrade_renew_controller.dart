@@ -77,6 +77,9 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
   ///
   final selectPayType = "stepOnlineOnce".obs;
 
+  ///
+  final agreement = false.obs;
+
   ///  初始化
   @override
   void onInit() {
@@ -102,7 +105,10 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
       DSToast.show(text: '资费信息为空，请退出后重新打开刷新页面');
       return;
     }
-
+    if (!agreement.value) {
+      DSToast.show(text: '请同意掌创人生工具包服务协议后购买');
+      return;
+    }
     final merchantType = chooseMerchantType.value;
     final service =
         feePayServicesList[merchantType] ?? <FeePayServicesEntity>[];
@@ -125,7 +131,12 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
         type: BuyType.renew,
         callBack: (value) {
           if (value) {
+            _userController.getUserInfo();
+            _userController.getMerchantInfo();
             DSToast.show(text: '购买成功');
+            Get.back<dynamic>();
+
+            ///Get.toNamed<dynamic>(GoodsPageKeys.paySuccess)
           }
         });
   }
@@ -136,7 +147,10 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
       DSToast.show(text: '请选择需要购买的增值服务');
       return;
     }
-
+    if (!agreement.value) {
+      DSToast.show(text: '请同意增值服务协议后购买');
+      return;
+    }
     final service = <FeePayServicesEntity>[];
     for (int i = 0; i < feeServicesMap.length; i++) {
       final item = feeServicesMap[i];
@@ -161,7 +175,10 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
         type: BuyType.service,
         callBack: (value) {
           if (value) {
+            _userController.getUserInfo();
+            _userController.getMerchantInfo();
             DSToast.show(text: '购买成功');
+            Get.back<dynamic>();
           }
         });
   }

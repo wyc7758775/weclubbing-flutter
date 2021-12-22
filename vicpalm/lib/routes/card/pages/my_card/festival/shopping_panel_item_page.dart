@@ -49,7 +49,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
   bool isMerchant;
 
   ///
-  bool? clerkNode;
+  String? clerkNode;
 
   /// 0 到店 1 物流
   var typeView = 0;

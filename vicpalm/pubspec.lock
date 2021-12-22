@@ -1779,13 +1779,6 @@ packages:
       relative: true
     source: path
     version: "0.0.1"
-  weclubbing_icons:
-    dependency: "direct main"
-    description:
-      path: "../deps/weclubbing_icons"
-      relative: true
-    source: path
-    version: "0.0.1"
   weclubbing_storage:
     dependency: "direct main"
     description:

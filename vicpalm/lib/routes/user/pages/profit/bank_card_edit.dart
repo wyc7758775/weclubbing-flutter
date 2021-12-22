@@ -442,14 +442,12 @@ class _BankCardEditState extends State<BankCardEdit> {
         max: 1,
         pickBack: (urls) {
           if (urls.isNotEmpty) {
-            if (urls.isNotEmpty) {
-              if (urls[0].url != null) {
-                profitController
-                    .getIdMsgByImage(urls[0].url ?? "", 0)
-                    .then((value) {
-                  id.text = value?.num ?? "";
-                });
-              }
+            if (urls[0].url != null) {
+              profitController
+                  .getIdMsgByImage(urls[0].url ?? "", 0)
+                  .then((value) {
+                id.text = value?.num ?? "";
+              });
             }
           }
         });
