@@ -13,11 +13,14 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/goods_source_header.d
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/shimmer.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -559,7 +562,12 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
                 children: [
                   ClipRRect(
                     borderRadius: const BorderRadius.all(Radius.circular(8)),
-                    child: Image.network(image),
+                    child: Image.network(
+                      image,
+                      fit: BoxFit.cover,
+                      width: 80,
+                      height: 80,
+                    ),
                   ),
                   const SizedBox(
                     width: 10,
@@ -614,13 +622,14 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
                 ],
               ),
             ),
+            Container(
+              height: 0.5,
+              color: DSColors.borderColor,
+            ),
             Column(
               children: specList.asMap().keys.map((index) {
-                return Container(
+                return SizedBox(
                   height: 80,
-                  decoration: BoxDecoration(
-                      border:
-                          Border(bottom: BorderSide(color: DSColors.color_E5))),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -916,7 +925,15 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
   }
 
   /// 跳转IM
-  void toIm() {}
+  void toIm() {
+    Get.toNamed<void>(
+      IMPageKeys.imChatDetail,
+      arguments: IMChatDetailPageProps(
+        id: goods.value.store!.id!,
+        type: EMConversationType.GroupChat,
+      ),
+    );
+  }
 
   /// 提示
   void showTips({bool isAll = false}) {

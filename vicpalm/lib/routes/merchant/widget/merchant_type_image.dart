@@ -27,16 +27,16 @@ class _MerchantTypeImageState extends State<MerchantTypeImage> {
   @override
   void initState() {
     super.initState();
-    final Image image = Image.network(
-        "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
-    image.image
-        .resolve(const ImageConfiguration())
-        .addListener(ImageStreamListener(
-      (ImageInfo info, bool _) {
-        imageUlr(
-            "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
-      },
-    ));
+    // final Image image = Image.network(
+    //     "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
+    // image.image
+    //     .resolve(const ImageConfiguration())
+    //     .addListener(ImageStreamListener(
+    //   (ImageInfo info, bool _) {
+    //     imageUlr(
+    //         "https://oss.vicpalm.com/static/weclubbing/checkin/img/${widget.merchantType}/icon.png");
+    //   },
+    // ));
   }
 
   @override

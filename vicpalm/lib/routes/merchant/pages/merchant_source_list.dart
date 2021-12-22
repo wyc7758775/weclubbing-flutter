@@ -142,160 +142,90 @@ class _MerchantSourceListState extends State<MerchantSourceList>
   }
 
   Widget getTab() {
-    // return Obx(() {
-    scrollController = ScrollController();
-    /*
-      List<Widget> list = [];
-      if (typeList.length > 4) {
-        scrollController = ScrollController();
-      }
-      for (int i = 0; i < typeList.length; i++) {
-        final item = typeList[i];
-        list.add(DSTouchable(onPress: () {
-          tabIndex(i);
-          tabController!.index = i;
+    return Obx(() {
+      scrollController = ScrollController();
 
-          if (scrollController != null) {
-            if ((typeList.length - tabIndex.value) * 60 >
-                MediaQuery.of(context).size.width) {
-              scrollController!.animateTo(tabIndex.value * 60,
-                  duration: const Duration(milliseconds: 500),
-                  curve: Curves.ease);
-            }
-          }
-        }, child: Obx(() {
-          return SizedBox(
-            width: typeList.length > 4 ? 60 : null,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  item.name ?? "",
-                  style: TextStyle(
-                      fontSize: 15,
-                      color: i == tabIndex.value
-                          ? DSColors.primaryColor
-                          : DSColors.black3),
-                ),
-                const SizedBox(height: 4),
-                if (i == tabIndex.value)
-                  Container(
-                    width: 20,
-                    height: 3,
-                    color: DSColors.primaryColor,
-                  )
-              ],
-            ),
-          );
-        })));
+      if (typeList.length <= 1) {
+        return Container();
       }
-       */
-    return Container(
-      padding: const EdgeInsets.only(top: 12, left: 12, right: 12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Obx(() {
-              return SingleChildScrollView(
-                controller: scrollController,
-                scrollDirection: Axis.horizontal,
-                child: Wrap(
-                  spacing: 15,
-                  children: typeList.asMap().keys.map((index) {
-                    return DSTouchable(
-                        onPress: () {
-                          tabIndex(index);
-                          tabController!.index = index;
+      return Container(
+        padding: const EdgeInsets.only(top: 12, left: 12, right: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Obx(() {
+                return SingleChildScrollView(
+                  controller: scrollController,
+                  scrollDirection: Axis.horizontal,
+                  child: Wrap(
+                    spacing: 15,
+                    children: typeList.asMap().keys.map((index) {
+                      return DSTouchable(
+                          onPress: () {
+                            tabIndex(index);
+                            tabController!.index = index;
 
-                          if (scrollController!.position.maxScrollExtent -
-                                  index * 90 >
-                              MediaQuery.of(context).size.width) {
-                            scrollController!.animateTo(index * 90,
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.ease);
-                          } else {
-                            scrollController!.animateTo(
-                                scrollController!.position.maxScrollExtent,
-                                duration: const Duration(milliseconds: 300),
-                                curve: Curves.ease);
-                          }
-                        },
-                        child: Container(
-                          width: 90,
-                          height: 30,
-                          decoration: BoxDecoration(
-                            color: tabIndex.value == index
-                                ? DSColors.primaryColor
-                                : DSColors.white,
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: Center(
-                            child: Text(
-                              typeList[index].name ?? "",
-                              style: TextStyle(
-                                color: tabIndex.value == index
-                                    ? DSColors.white
-                                    : DSColors.black,
+                            if (scrollController!.position.maxScrollExtent -
+                                    index * 90 >
+                                MediaQuery.of(context).size.width) {
+                              scrollController!.animateTo(index * 90,
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.ease);
+                            } else {
+                              scrollController!.animateTo(
+                                  scrollController!.position.maxScrollExtent,
+                                  duration: const Duration(milliseconds: 300),
+                                  curve: Curves.ease);
+                            }
+                          },
+                          child: Container(
+                            width: 90,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              color: tabIndex.value == index
+                                  ? DSColors.primaryColor
+                                  : DSColors.white,
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            child: Center(
+                              child: Text(
+                                typeList[index].name ?? "",
+                                style: TextStyle(
+                                  color: tabIndex.value == index
+                                      ? DSColors.white
+                                      : DSColors.black,
+                                ),
                               ),
                             ),
-                          ),
-                        ));
-                  }).toList(),
-                ),
-              );
-            }),
-          ),
-          const SizedBox(width: 12),
-          DSTouchable(
-            onPress: () {
-              Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
-                      arguments: typeList)!
-                  .then((dynamic value) {
-                if (value != null) {
-                  tabIndex.value = value as int;
-                  tabController!.index = tabIndex.value;
-                  scrollController!.animateTo(tabIndex.value * 90,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.ease);
-                }
-              });
-            },
-            child: Image.asset(
-              "assets/images/merchant/icon_merchant_class_more.png",
-              width: 20,
+                          ));
+                    }).toList(),
+                  ),
+                );
+              }),
             ),
-          )
-        ],
-      ),
-    );
-
-    /*
-      if (typeList.length > 4) {
-        return Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-          color: DSColors.white,
-          child: SingleChildScrollView(
-            controller: scrollController,
-            scrollDirection: Axis.horizontal,
-            child: Wrap(
-              children: list,
-            ),
-          ),
-        );
-      } else if (typeList.isEmpty) {
-        return Container();
-      } else {
-        return Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          color: DSColors.white,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: list,
-          ),
-        );
-      }
-
-       */
-    // });
+            const SizedBox(width: 12),
+            DSTouchable(
+              onPress: () {
+                Get.toNamed<dynamic>(CompanyPageKeys.merchantGoodsClass,
+                        arguments: typeList)!
+                    .then((dynamic value) {
+                  if (value != null) {
+                    tabIndex.value = value as int;
+                    tabController!.index = tabIndex.value;
+                    scrollController!.animateTo(tabIndex.value * 90,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.ease);
+                  }
+                });
+              },
+              child: Image.asset(
+                "assets/images/merchant/icon_merchant_class_more.png",
+                width: 20,
+              ),
+            )
+          ],
+        ),
+      );
+    });
   }
 }
