@@ -18,7 +18,6 @@ import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_dynamic_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/share/model/share_normal_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';

@@ -1,5 +1,5 @@
-import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 
 companyNewsFromJson(CompanyNews data, Map<String, dynamic> json) {
   if (json['condition'] != null) {
