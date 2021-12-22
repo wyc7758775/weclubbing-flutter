@@ -189,11 +189,134 @@ class ShareCardPage extends StatelessWidget {
 /// create by 韦斌 on 2021/12/22 15:49
 /// 说明: 贺卡名片分享卡片
 class FestivalShareCardPage extends StatelessWidget {
+  /// 头像
+  final String? headimg;
+
+  /// 大背景图
+  final String? bgskinUrl;
+
+  /// 动图
+  final String? imgUrl;
+
+  /// 名字
+  final String? name;
+
+  /// 职位
+  final String? position;
+
+  ///公司名字
+  final String? merchantName;
+
   /// 构造函数
-  const FestivalShareCardPage({Key? key}) : super(key: key);
+  const FestivalShareCardPage({
+    Key? key,
+    this.headimg,
+    this.bgskinUrl,
+    this.imgUrl,
+    this.name,
+    this.position,
+    this.merchantName,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return Container(
+      padding: EdgeInsets.all(context.wbSize.copyWith(s2: 36).s2),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: NetworkImage(bgskinUrl ?? ""),
+          fit: BoxFit.fitWidth,
+        ),
+      ),
+      child: AspectRatio(
+        aspectRatio: 1.2,
+        child: Container(
+          padding: EdgeInsets.all(context.wbSize.s12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(
+              color: const Color(0xffffd45a), //边框颜色 ffd45a
+              width: 2, //边框宽度
+            ),
+            borderRadius: BorderRadius.circular(context.wbSize.radius12),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              DSImage.network(
+                imgUrl ?? "",
+                width: 150,
+                // fit: BoxFit.fill,
+                height: 110,
+              ),
+              SizedBox(
+                height: context.wbSize.copyWith(s2: 43).s2,
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(context.wbSize.radius4),
+                      child: DSImage.network(
+                        headimg ?? "",
+                        width: context.wbSize.copyWith(s2: 43).s2,
+                        height: context.wbSize.copyWith(s2: 43).s2,
+                      ),
+                    ),
+                    SizedBox(
+                      width: context.wbSize.s12,
+                    ),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  name ?? "",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.t16,
+                                ),
+                              ),
+                              SizedBox(
+                                width: context.wbSize.s12,
+                              ),
+                              Text(
+                                position ?? "",
+                                style: context.t11,
+                              ),
+                            ],
+                          ),
+                          Text(
+                            merchantName ?? "",
+                            style: context.t11,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(left: context.wbSize.s12),
+                      width: 1,
+                      height: context.wbSize.copyWith(s2: 43).s2 - 10,
+                      color: context.color_858c96,
+                    ),
+                    SizedBox(
+                      width: 50,
+                      child: Icon(
+                        Icons.phone_enabled,
+                        color: context.color_primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
