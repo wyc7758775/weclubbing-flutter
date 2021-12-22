@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
@@ -17,7 +18,6 @@ import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -60,6 +60,7 @@ class Share {
     ChatroomInfo? chatroomInfo,
     MerchantInfo? liveMerchantInfo,
     CardInfoResponseData? cardInfoResponseData,
+    String? merchantCode,
   }) {
     types ??= [
       ShareTypes.post,
@@ -76,6 +77,7 @@ class Share {
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
       cardInfoResponseData: cardInfoResponseData,
+      merchantCode: merchantCode,
     ));
   }
 
@@ -106,9 +108,11 @@ class Share {
   }
 
   /// 分享直播间
+  /// merchantCode  要分享的商家身份
   static void shareLive(
       {required ChatroomInfo chatroomInfo,
-      required MerchantInfo liveMerchantInfo}) {
+      required MerchantInfo liveMerchantInfo,
+      required String merchantCode}) {
     show(
       action: 2,
       types: [
@@ -120,6 +124,7 @@ class Share {
       ],
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
+      merchantCode: merchantCode,
     );
   }
 
@@ -137,6 +142,7 @@ class ShareDialog extends StatefulWidget {
     this.chatroomInfo,
     this.liveMerchantInfo,
     this.cardInfoResponseData,
+    this.merchantCode,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -158,6 +164,9 @@ class ShareDialog extends StatefulWidget {
 
   /// 直播间的企业数据
   final MerchantInfo? liveMerchantInfo;
+
+  ///  分享直播间的身份
+  final String? merchantCode;
 
   /// 名片数据
   final CardInfoResponseData? cardInfoResponseData;
@@ -685,8 +694,8 @@ class _ShareDialogState extends State<ShareDialog> {
     if (live != null) {
       final param = ShareLiveEntity(
         roomId: (widget.chatroomInfo?.id ?? 0).toString(),
-        channelCode: (live.merchant?.channel ?? 0).toString(),
-        merchantCode: live.merchant?.code ?? "",
+        channelCode: live.merchant?.code ?? "",
+        merchantCode: widget.merchantCode,
         userId: live.role == "-1"
             ? _userController.userInfo.id
             : live.merchant?.userId ?? "",
