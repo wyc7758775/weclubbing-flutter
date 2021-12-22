@@ -114,6 +114,9 @@ userInfoResponseDataFromJson(
   if (json['unionid'] != null) {
     data.unionid = json['unionid'].toString();
   }
+  if (json['stepInfo'] != null) {
+    data.stepInfo = UserInfoResponseDataStepInfo().fromJson(json['stepInfo']);
+  }
   if (json['locationAddr'] != null) {
     data.locationAddr = json['locationAddr'].toString();
   }
@@ -246,6 +249,7 @@ Map<String, dynamic> userInfoResponseDataToJson(UserInfoResponseData entity) {
   data['creditS'] = entity.creditS;
   data['name'] = entity.name;
   data['unionid'] = entity.unionid;
+  data['stepInfo'] = entity.stepInfo?.toJson();
   data['locationAddr'] = entity.locationAddr;
   data['merchantTagCode'] = entity.merchantTagCode;
   data['status'] = entity.status;
@@ -541,5 +545,223 @@ Map<String, dynamic> userInfoResponseDataMerchantsToJson(
   data['name'] = entity.name;
   data['merchantType'] = entity.merchantType;
   data['status'] = entity.status;
+  return data;
+}
+
+userInfoResponseDataStepInfoFromJson(
+    UserInfoResponseDataStepInfo data, Map<String, dynamic> json) {
+  if (json['feeUnpay'] != null) {
+    data.feeUnpay = json['feeUnpay'] is String
+        ? int.tryParse(json['feeUnpay'])
+        : json['feeUnpay'].toInt();
+  }
+  if (json['fee'] != null) {
+    data.fee =
+        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+  }
+  if (json['steps'] != null) {
+    data.steps = json['steps'] is String
+        ? int.tryParse(json['steps'])
+        : json['steps'].toInt();
+  }
+  if (json['feePay'] != null) {
+    data.feePay = json['feePay'] is String
+        ? int.tryParse(json['feePay'])
+        : json['feePay'].toInt();
+  }
+  if (json['stepIndex'] != null) {
+    data.stepIndex = json['stepIndex'] is String
+        ? int.tryParse(json['stepIndex'])
+        : json['stepIndex'].toInt();
+  }
+  if (json['createdTime'] != null) {
+    data.createdTime = json['createdTime'].toString();
+  }
+  if (json['stepType'] != null) {
+    data.stepType = json['stepType'].toString();
+  }
+  if (json['stepTypeName'] != null) {
+    data.stepTypeName = json['stepTypeName'].toString();
+  }
+  if (json['step'] != null) {
+    data.step = json['step'].toString();
+  }
+  if (json['status'] != null) {
+    data.status = json['status'] is String
+        ? int.tryParse(json['status'])
+        : json['status'].toInt();
+  }
+  if (json['text'] != null) {
+    data.text = json['text'].toString();
+  }
+  if (json['stepList'] != null) {
+    data.stepList = (json['stepList'] as List)
+        .map((v) => UserInfoResponseDataStepInfoStepList().fromJson(v))
+        .toList();
+  }
+  if (json['list'] != null) {
+    data.xlist = (json['list'] as List)
+        .map((v) => UserInfoResponseDataStepInfoXList().fromJson(v))
+        .toList();
+  }
+  return data;
+}
+
+Map<String, dynamic> userInfoResponseDataStepInfoToJson(
+    UserInfoResponseDataStepInfo entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['feeUnpay'] = entity.feeUnpay;
+  data['fee'] = entity.fee;
+  data['steps'] = entity.steps;
+  data['feePay'] = entity.feePay;
+  data['stepIndex'] = entity.stepIndex;
+  data['createdTime'] = entity.createdTime;
+  data['stepType'] = entity.stepType;
+  data['stepTypeName'] = entity.stepTypeName;
+  data['step'] = entity.step;
+  data['status'] = entity.status;
+  data['text'] = entity.text;
+  data['stepList'] = entity.stepList?.map((v) => v.toJson())?.toList();
+  data['list'] = entity.xlist?.map((v) => v.toJson())?.toList();
+  return data;
+}
+
+userInfoResponseDataStepInfoStepListFromJson(
+    UserInfoResponseDataStepInfoStepList data, Map<String, dynamic> json) {
+  if (json['modifiedTime'] != null) {
+    data.modifiedTime = json['modifiedTime'].toString();
+  }
+  if (json['merchantCode'] != null) {
+    data.merchantCode = json['merchantCode'].toString();
+  }
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['batchCode'] != null) {
+    data.batchCode = json['batchCode'].toString();
+  }
+  if (json['fee'] != null) {
+    data.fee =
+        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+  }
+  if (json['memo'] != null) {
+    data.memo = json['memo'].toString();
+  }
+  if (json['steps'] != null) {
+    data.steps = json['steps'] is String
+        ? int.tryParse(json['steps'])
+        : json['steps'].toInt();
+  }
+  if (json['payType'] != null) {
+    data.payType = json['payType'].toString();
+  }
+  if (json['createdTime'] != null) {
+    data.createdTime = json['createdTime'].toString();
+  }
+  if (json['json'] != null) {
+    data.json = json['json'].toString();
+  }
+  if (json['online'] != null) {
+    data.online = json['online'] is String
+        ? int.tryParse(json['online'])
+        : json['online'].toInt();
+  }
+  if (json['step'] != null) {
+    data.step = json['step'] is String
+        ? int.tryParse(json['step'])
+        : json['step'].toInt();
+  }
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  if (json['merchantType'] != null) {
+    data.merchantType = json['merchantType'].toString();
+  }
+  if (json['status'] != null) {
+    data.status = json['status'] is String
+        ? int.tryParse(json['status'])
+        : json['status'].toInt();
+  }
+  return data;
+}
+
+Map<String, dynamic> userInfoResponseDataStepInfoStepListToJson(
+    UserInfoResponseDataStepInfoStepList entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['modifiedTime'] = entity.modifiedTime;
+  data['merchantCode'] = entity.merchantCode;
+  data['code'] = entity.code;
+  data['batchCode'] = entity.batchCode;
+  data['fee'] = entity.fee;
+  data['memo'] = entity.memo;
+  data['steps'] = entity.steps;
+  data['payType'] = entity.payType;
+  data['createdTime'] = entity.createdTime;
+  data['json'] = entity.json;
+  data['online'] = entity.online;
+  data['step'] = entity.step;
+  data['id'] = entity.id;
+  data['merchantType'] = entity.merchantType;
+  data['status'] = entity.status;
+  return data;
+}
+
+userInfoResponseDataStepInfoXListFromJson(
+    UserInfoResponseDataStepInfoXList data, Map<String, dynamic> json) {
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['fee'] != null) {
+    data.fee =
+        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+  }
+  if (json['timeField'] != null) {
+    data.timeField = json['timeField'].toString();
+  }
+  if (json['name'] != null) {
+    data.name = json['name'].toString();
+  }
+  if (json['timeType'] != null) {
+    data.timeType = json['timeType'].toString();
+  }
+  if (json['timeTypeName'] != null) {
+    data.timeTypeName = json['timeTypeName'].toString();
+  }
+  if (json['text'] != null) {
+    data.text = json['text'].toString();
+  }
+  if (json['timeValue'] != null) {
+    data.timeValue = json['timeValue'] is String
+        ? int.tryParse(json['timeValue'])
+        : json['timeValue'].toInt();
+  }
+  if (json['ticketCode'] != null) {
+    data.ticketCode = json['ticketCode'].toString();
+  }
+  if (json['feeRaw'] != null) {
+    data.feeRaw = json['feeRaw'] is String
+        ? int.tryParse(json['feeRaw'])
+        : json['feeRaw'].toInt();
+  }
+  if (json['promoterCode'] != null) {
+    data.promoterCode = json['promoterCode'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> userInfoResponseDataStepInfoXListToJson(
+    UserInfoResponseDataStepInfoXList entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['code'] = entity.code;
+  data['fee'] = entity.fee;
+  data['timeField'] = entity.timeField;
+  data['name'] = entity.name;
+  data['timeType'] = entity.timeType;
+  data['timeTypeName'] = entity.timeTypeName;
+  data['text'] = entity.text;
+  data['timeValue'] = entity.timeValue;
+  data['ticketCode'] = entity.ticketCode;
+  data['feeRaw'] = entity.feeRaw;
+  data['promoterCode'] = entity.promoterCode;
   return data;
 }
