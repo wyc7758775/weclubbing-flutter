@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/routes/base/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/simple_web_view.dart';
 
 /// 协议模型
