@@ -225,6 +225,16 @@ class ApiClientResult<DataType> {
   }
 
   /// 获取缓存 data
+  ///
+  /// 参数
+  ///
+  /// [cacheKey] - [String] : 缓存键
+  /// [shouldAddUserIdPrefix] - [bool] : 是否添加用户id前缀
+  ///
+  /// 结果
+  ///
+  /// [data] - [DataType] : 结果
+  ///
   DataType? dataFromCache({
     required String cacheKey,
     bool shouldAddUserIdPrefix = false,
@@ -233,6 +243,16 @@ class ApiClientResult<DataType> {
   }
 
   /// 获取缓存, 失败则返回原值
+  ///
+  /// 参数
+  ///
+  /// [cacheKey] - [String] : 缓存键
+  /// [shouldAddUserIdPrefix] - [bool] : 是否添加用户id前缀
+  ///
+  /// 结果
+  ///
+  /// [data] - [ApiClientResult] - [DataType] : 结果
+  ///
   ApiClientResult<DataType> fromCache({
     required String cacheKey,
     bool shouldAddUserIdPrefix = false,
@@ -261,6 +281,16 @@ class ApiClientResult<DataType> {
   }
 
   /// 缓存本地, 返回是否成功
+  ///
+  /// 参数
+  ///
+  /// [cacheKey] - [String] : 缓存键
+  /// [shouldAddUserIdPrefix] - [bool] : 是否添加用户id前缀
+  ///
+  /// 结果
+  ///
+  /// [bool] : 是否成功
+  ///
   bool toCache({
     required String cacheKey,
     bool shouldAddUserIdPrefix = false,
@@ -284,6 +314,16 @@ class ApiClientResult<DataType> {
   }
 
   /// 删除本地缓存, 返回是否成功
+  ///
+  /// 参数
+  ///
+  /// [cacheKey] - [String] : 缓存键
+  /// [shouldAddUserIdPrefix] - [bool] : 是否添加用户id前缀
+  ///
+  /// 结果
+  ///
+  /// [bool] : 是否成功
+  ///
   bool removeCache({
     required String cacheKey,
     bool shouldAddUserIdPrefix = false,
@@ -295,7 +335,17 @@ class ApiClientResult<DataType> {
     return _cacheKey.cacheKeyRemoveCache;
   }
 
-  /// 缓存字段
+  /// 缓存键
+  ///
+  /// 参数
+  ///
+  /// [cacheKey] - [String] : 缓存键
+  /// [shouldAddUserIdPrefix] - [bool] : 是否添加用户id前缀
+  ///
+  /// 结果
+  ///
+  /// [String] : 缓存键
+  ///
   String _cacheKeyWrapper({
     required String cacheKey,
     bool shouldAddUserIdPrefix = false,
@@ -306,7 +356,7 @@ class ApiClientResult<DataType> {
       if (_isSignRegistered) {
         _signController = get_x.Get.find<SignController>();
       }
-      // 若已登录，添加用户id缓存字段前缀
+      // 若已登录，添加用户id缓存键前缀
       if (_signController != null &&
           _signController.isSignIn &&
           _signController.userId != null) {

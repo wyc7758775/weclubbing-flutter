@@ -26,7 +26,7 @@ class CacheInterceptor extends Interceptor {
     if (_isSignRegistered) {
       _signController = get_x.Get.find<SignController>();
     }
-    // 若已登录，添加用户id缓存字段前缀
+    // 若已登录，添加用户id缓存键前缀
     if (_signController != null &&
         _signController.isSignIn &&
         _signController.userId != null &&
