@@ -1,9 +1,13 @@
+import 'dart:convert';
+
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/address_book_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/temporary_card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -125,4 +129,63 @@ class TemporaryCardController extends GetxController
       data: [],
     );
   }
+
+  /// 弹窗
+  void handleChange(int tempClerkId) {
+    showCupertinoModalPopup<dynamic>(
+      context: Get.context!,
+      builder: (context) {
+        return CupertinoActionSheet(
+          actions: <Widget>[
+            CupertinoActionSheetAction(
+              onPressed: () async {
+                shareTempClerk(tempClerkId);
+                Navigator.of(context).pop('cancel');
+              },
+              child: Text('share'.tr),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: () async {
+                deleteTempClerk(tempClerkId);
+
+                Navigator.of(context).pop('cancel');
+              },
+              child: Text('delete'.tr),
+              // isDestructiveAction: true,
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () {
+              Navigator.of(context).pop('cancel');
+            },
+            child: Text('cancel'.tr),
+          ),
+        );
+      },
+    );
+  }
+
+  ///
+  void deleteTempClerk(int tempClerkId) async {
+    final ids = <int>[];
+    ids.add(tempClerkId);
+    try {
+      await deleteTemporaryClerk(
+        operatorUserId: userInfo.id ?? '',
+        ids: json.encode(ids),
+        loading: true,
+      );
+      DSToast.show(text: '删除成功');
+    } catch (error) {
+      Logger().debug(
+        'deleteTempClerk',
+        error: error,
+      );
+    } finally {
+      temporaryClerkController.silentRefresh();
+    }
+  }
+
+  ///
+  void shareTempClerk(int tempClerkId) {}
 }
