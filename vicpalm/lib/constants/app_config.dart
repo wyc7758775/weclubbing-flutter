@@ -59,6 +59,9 @@ class AppConfig {
   /// 微信appid
   static const wxAppId = 'wxb76f085893553aa2';
 
+  ///  张创人生aapid
+  static const miniAppId = 'wx827e01ca3d4ec7d5';
+
   /// 微信注册的网址link
   static const wxUniversalLink =
       'https://www.vicpalm.com/.well-known/apple-app-site-association';

@@ -317,6 +317,15 @@ class LivePushController extends GetxController
     _productsMsg.refresh();
   }
 
+  /// 直播间消息输入框
+  final _liveMessageText = ''.obs;
+
+  String get liveMessageText => _liveMessageText.value;
+
+  set liveMessageText(String value) {
+    _liveMessageText(value);
+  }
+
   /// 推送文件点击事件
   void onPressPushFile(LivePushGetFileListItem? item) {
     if (item != null) {

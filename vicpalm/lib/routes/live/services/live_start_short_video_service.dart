@@ -69,4 +69,90 @@ mixin LiveStartShortVideoService {
       Logger().debug("deleteVoid", error: e);
     }
   }
+
+  /// 编辑视频
+  /// wzj 2021/12/22 9:59
+  ///
+  /// 参数：
+  ///
+  ///   * [id] 类型: [String], 必填 视频id
+  ///   * [merchantCode] 类型: [String], 必填 商家
+  ///   * [url] 类型: [String], 必填 视频地址
+  ///   * [eventCodes] 类型: [String], 必填 活动code
+  ///   * [description] 类型: [String], 选填 标题
+  ///   * [isDraft] 类型: [int], 选填 是否草稿
+  ///
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult] -
+  ///
+
+  Future<ApiClientResult?> editVoid({
+    required String id,
+    required String merchantCode,
+    required String url,
+    required String eventCodes,
+    required String jsonUrl,
+    String? description,
+    int? isDraft,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: LiveShortVideoApiKeys.shortVoidEdit,
+          query: <String, dynamic>{
+            "id": id,
+            "merchantCode": merchantCode,
+            "url": url,
+            "eventCodes": eventCodes,
+            "jsonUrl": jsonUrl,
+            "description": description,
+            "isDraft": isDraft ?? 1,
+          });
+      return _result;
+    } catch (e) {
+      Logger().debug("editVoid", error: e);
+    }
+  }
+
+  /// 发布视频
+  /// wzj 2021/12/22 10:51
+  ///
+  /// 参数：
+  ///
+  ///   * [merchantCode] 类型: [String], 必填 商家
+  ///   * [url] 类型: [String], 必填 视频地址
+  ///   * [eventCodes] 类型: [String], 必填 活动code
+  ///   * [description] 类型: [String], 选填 标题
+  ///   * [isDraft] 类型: [int], 选填 是否草稿
+  ///
+  /// 结果：
+  ///
+  /// * [ApiClientResult]
+  ///
+
+  Future<ApiClientResult?> publishVoid({
+    required String merchantCode,
+    required String url,
+    required String eventCodes,
+    required String jsonUrl,
+    String? description,
+    int? isDraft,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: LiveShortVideoApiKeys.shortVoidPublish,
+          query: <String, dynamic>{
+            "merchantCode": merchantCode,
+            "url": url,
+            "eventCodes": eventCodes,
+            "jsonUrl": jsonUrl,
+            "description": description,
+            "isDraft": isDraft ?? 0,
+          });
+      return _result;
+    } catch (e) {
+      Logger().debug("publishVoid", error: e);
+    }
+  }
 }

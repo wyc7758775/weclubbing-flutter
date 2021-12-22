@@ -1,6 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -12,19 +11,20 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/business_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_details_common_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/festival_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/music_play.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/shopping_panel_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/video/video_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
+import 'package:com_weclubbing_vicpalm/widgets/ali_player/index.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -74,8 +74,8 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   /// 阿里云播放器控制器
   AliPlayerController? _controller;
 
-  // /// 音乐播放控制器
-  // MusicPlayController _musicPlayController = MusicPlayController();
+  /// 音乐播放控制器
+  final MusicPlayController _musicPlayController = MusicPlayController();
 
   @override
   void didChangeDependencies() {
@@ -102,7 +102,7 @@ class _CardDetailsPageState extends State<CardDetailsPage>
     //   _allCardData.value = Get.arguments["params"] as CardInfoResponseData;
     // }
 
-    // // 监听播放器初始化完成，仅调用一次
+    // 监听播放器初始化完成，仅调用一次
     // once<bool>(_soundController.isInitValue, (isInit) {
     //   debugPrint('play: init($isInit) url(${_allCardData.value.bgmUrl})');
     //   // && _allCardData.value.bgmUrl != null
@@ -173,7 +173,10 @@ class _CardDetailsPageState extends State<CardDetailsPage>
       if (value == "refresh") {
         await loadData();
       } else if (_allCardData.value.styleType == "festival") {
-        MusicController.play(url: _allCardData.value.bgmUrl!);
+        // MusicController.play(url: _allCardData.value.bgmUrl!);
+        // _soundController.start(
+        //   remotePath: _allCardData.value.bgmUrl!,
+        // );
       }
     });
   }
@@ -206,52 +209,58 @@ class _CardDetailsPageState extends State<CardDetailsPage>
 
   /// 处理分享
   void handleShare() {
-    // late DSOverlayFutureFunc cancel;
-    // cancel = DSActionSheet.show(
-    //   child: Column(
-    //     mainAxisSize: MainAxisSize.min,
-    //     children: [
-    //       DSGrid(
-    //         scrollable: true,
-    //         showScrollBar: false,
-    //         scrollableLineNum: 10,
-    //         children: List<DSGridItem>.filled(
-    //           10,
-    //           DSGridItem(
-    //             text: "文字",
-    //             icon: DSIcons.photoO,
-    //             onPress: () {
-    //               cancel();
-    //             },
-    //             onLongPress: () {
-    //               cancel();
-    //             },
-    //           ),
-    //         ),
-    //       ),
-    //       const DSDivider(),
-    //       DSGrid(
-    //         scrollable: true,
-    //         showScrollBar: false,
-    //         scrollableLineNum: 10,
-    //         children: List<DSGridItem>.filled(
-    //           10,
-    //           DSGridItem(
-    //             text: "文字",
-    //             icon: DSIcons.photoO,
-    //             onPress: () {},
-    //             onLongPress: () {},
-    //           ),
-    //         ),
-    //       ),
-    //     ],
-    //   ),
-    //   titleText: '分享名片',
-    //   cancelText: '取消',
-    //   fullWidth: true,
-    // );
-
     Share.shareCard(cardData: _allCardData.value);
+  }
+
+  /// 处理卡片分享
+  void handleCardShare() {
+    final item = _allCardData.value;
+
+    showModalBottomSheet<Widget>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          margin: EdgeInsets.only(
+            left: context.wbSize.s16,
+            right: context.wbSize.s16,
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ShareCardPage(
+                headimg: item.headimg,
+                name: item.name,
+                position: item.position,
+                phone: item.phone,
+                wx: item.wx,
+                merchantName: item.merchantName,
+                merchantAddr: item.merchantAddr,
+                onPhonePress: handleCallPhone,
+              ),
+              DSTouchable(
+                onPress: handleShare,
+                child: Container(
+                  margin: const EdgeInsets.only(top: 30),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 5,
+                  ),
+                  width: MediaQuery.of(context).size.width,
+                  // height: 100,
+                  color: context.color_primary,
+                  alignment: Alignment.center,
+                  child: Text(
+                    "分享名片",
+                    style: context.t16.color_ffffff(context),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   /// 电话面板
@@ -364,7 +373,7 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   /// 处理弹窗
   void handleInvitePopup() {
     if (_allCardData.value.styleType == "festival") {
-      MusicController.pause();
+      // MusicController.pause();
     }
 
     final role = _allCardData.value.role;
@@ -429,7 +438,27 @@ class _CardDetailsPageState extends State<CardDetailsPage>
                   InvitePopupItem(
                     text: "邀请共享合伙人",
                     url: "assets/images/share/IMsalesman.png",
-                    onTap: () {},
+                    onTap: () {
+                      final item = _allCardData.value;
+                      showModalBottomSheet<Widget>(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              FestivalShareCardPage(
+                                headimg: item.headimg,
+                                bgskinUrl: item.bgskinUrl,
+                                imgUrl: item.imgUrl,
+                                name: item.name,
+                                position: item.position,
+                                merchantName: item.merchantName,
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    },
                   ),
                 ],
               ),
@@ -557,6 +586,13 @@ class _CardDetailsPageState extends State<CardDetailsPage>
       case "festival":
         // MusicController.play(url: temp.bgmUrl!);
 
+        // if (_soundController.isInitValue.value && temp.bgmUrl != null) {
+        //   _soundController.start(
+        //     remotePath: temp.bgmUrl,
+        //   );
+        //   _musicPlayController.play();
+        // }
+
         return FestivalPage(
           type: type.value,
           item: temp,
@@ -598,6 +634,7 @@ class _CardDetailsPageState extends State<CardDetailsPage>
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
+          cardShareCallBack: handleCardShare,
           callUpCallBack: handleCallPhone,
           companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
@@ -609,6 +646,7 @@ class _CardDetailsPageState extends State<CardDetailsPage>
           editCallBack: handleEdit,
           delCallBack: handleDel,
           shareCallBack: handleShare,
+          cardShareCallBack: handleCardShare,
           callUpCallBack: handleCallPhone,
           companyCallBack: handleCompany,
           clerkMallCallBack: handleMallGoods,
@@ -627,6 +665,7 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   Widget build(BuildContext context) {
     // 路由监听绑定，仅调用一次
     _soundController.subscribeRouter(context);
+
     return PageWidget(
       showAppBar: false,
       body: DSLoader(
@@ -667,16 +706,19 @@ class _CardDetailsPageState extends State<CardDetailsPage>
     routerObserver.unsubscribe(this);
     // MusicController.dispose();
     _controller?.dispose();
+    // _soundController.stop();
     super.dispose();
   }
 
   @override
   void didPushNext() {
     _controller?.pause();
+    // _musicPlayController.stop();
   }
 
   @override
   void didPopNext() {
     _controller?.play();
+    // _musicPlayController.play();
   }
 }

@@ -12,4 +12,10 @@ class LiveShortVideoApiKeys {
 
   /// 获取选择商品列表
   static const String getShortVideoGoodsList = '/order/fastevent/storePage';
+
+  /// 编辑视频
+  static const String shortVoidEdit = '/remote/biz/video/editVideo';
+
+  /// 发布视频
+  static const String shortVoidPublish = '/remote/biz/video/publishVideo';
 }

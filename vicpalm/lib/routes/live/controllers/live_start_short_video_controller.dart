@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:aliyun_oss/aliyun_oss.dart';
@@ -56,6 +57,9 @@ class LiveStartShortVideoController extends GetxController
   /// 草稿视频
   String get draftVideo => _draftVideo.value;
   final _draftVideo = ''.obs;
+  set draftVideo(String val) {
+    _draftVideo(val);
+  }
 
   /// 草稿视频图片
   String get draftVideoImage => _draftVideoImage.value;
@@ -182,14 +186,28 @@ class LiveStartShortVideoController extends GetxController
         // 重置上传控制器
         uploadController.dispose();
         uploadController = AliyunOssUploadController();
-
         if (shortVideoUploadItem.status == AliyunOssUploadStatus.successed) {
           await Get.toNamed<void>(
             LiveShortVideoPageKeys.liveShortVideoSelectGoodsListPage,
           );
-          Get.toNamed<void>(
-            LiveShortVideoPageKeys.liveShortVideoEditPage,
-          );
+          //拼接参数
+          var item = LiveGetShortVideoListItem();
+          item.merchantCode = _userController.merchantCode;
+          final temp = LiveGetShortVideoListItemOrderEvent();
+          temp.name = selectedGoods.title;
+          temp.image = selectedGoods.fileJson;
+          temp.minPrice = selectedGoods.minPrice;
+          temp.eventType = selectedGoods.typeCode;
+          temp.code = selectedGoods.code;
+          temp.typeCode = selectedGoods.product?.typeCode;
+          temp.eventTypeName = selectedGoods.typeCode;
+          item.orderEvent = temp;
+          item.url = shortVideoUploadItem.url;
+          draftVideo = shortVideoUploadItem.url ?? "";
+          draftVideoImage =
+              "$draftVideo?x-oss-process=video/snapshot,t_1000,f_jpg,ar_auto";
+          await Get.toNamed<void>(LiveShortVideoPageKeys.liveShortVideoEditPage,
+              arguments: item);
         } else if (shortVideoUploadItem.status ==
             AliyunOssUploadStatus.failed) {
           DSToast.show(text: '上传失败');
@@ -234,5 +252,68 @@ class LiveStartShortVideoController extends GetxController
   Future<void> shortVoidDelete({required String id}) async {
     final result = await deleteVoid(id: id);
     DSToast.show(text: result?.message);
+  }
+
+  ///  草稿箱编辑、发布视频
+  Future<void> shortVoidEdit(
+      {required String id,
+      required String merchantCode,
+      required String eventCodes,
+      String? description,
+      int? isDraft}) async {
+    // 数据封装
+    var list = <dynamic>[];
+    list.add(<String, dynamic>{
+      "type": "video",
+      "value": draftVideo,
+      "image": draftVideoImage
+    });
+    if (description != null && description != "") {
+      list.add({
+        "type": "text",
+        "value": description,
+      });
+    }
+    final result = await editVoid(
+        id: id,
+        merchantCode: merchantCode,
+        url: draftVideo,
+        jsonUrl: json.encode(list),
+        eventCodes: eventCodes,
+        description: description,
+        isDraft: isDraft);
+    DSToast.show(text: result?.message ?? "");
+    Get.back<dynamic>();
+  }
+
+  ///  发布视频
+  Future<void> shortVoidPublish({
+    required String merchantCode,
+    required String eventCodes,
+    int? isDraft,
+    String? description,
+  }) async {
+    // 数据封装
+    var list = <dynamic>[];
+    list.add(<String, dynamic>{
+      "type": "video",
+      "value": draftVideo,
+      "image": draftVideoImage
+    });
+    if (description != null && description != "") {
+      list.add({
+        "type": "text",
+        "value": description,
+      });
+    }
+    final result = await publishVoid(
+        merchantCode: merchantCode,
+        url: draftVideo,
+        jsonUrl: json.encode(list),
+        eventCodes: eventCodes,
+        description: description,
+        isDraft: isDraft);
+    DSToast.show(text: result?.message ?? "");
+    Get.back<dynamic>();
   }
 }

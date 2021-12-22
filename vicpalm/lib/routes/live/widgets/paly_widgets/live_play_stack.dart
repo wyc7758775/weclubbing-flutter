@@ -369,8 +369,14 @@ class LivePlayStack extends StatelessWidget {
                     DSTouchable(
                         onPress: () {
                           Share.shareLive(
-                              liveMerchantInfo: controller.merchantInfo,
-                              chatroomInfo: controller.chatroomInfo);
+                            liveMerchantInfo: controller.merchantInfo,
+                            chatroomInfo: controller.chatroomInfo,
+                            merchantCode: controller
+                                    .merchantList[controller.selectMerchant]
+                                    .merchant
+                                    ?.code ??
+                                "",
+                          );
                         },
                         child: littleIcon(
                             "assets/images/im/icon_videotape.png", "分享")),

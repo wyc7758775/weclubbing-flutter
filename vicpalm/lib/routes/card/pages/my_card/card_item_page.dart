@@ -230,19 +230,19 @@ class _CardItemPageState extends State<CardItemPage> {
                     // ),
                   ),
                 ),
-                if (!widget.isVerify!)
-                  DSTouchable(
-                    onPress: () {
-                      if (!isShowMask) {
-                        isShowMask = true;
-                      }
-                      setState(() {});
-                    },
-                    child: Icon(
-                      Icons.more_vert,
-                      color: color,
-                    ),
-                  ),
+                // if (!widget.isVerify!)
+                //   DSTouchable(
+                //     onPress: () {
+                //       if (!isShowMask) {
+                //         isShowMask = true;
+                //       }
+                //       setState(() {});
+                //     },
+                //     child: Icon(
+                //       Icons.more_vert,
+                //       color: color,
+                //     ),
+                //   ),
               ],
             ),
             Column(
