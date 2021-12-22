@@ -513,31 +513,33 @@ class _InvitePartnersState extends State<InvitePartners> {
                     },
                   ),
                 ),
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 30,
-                  // color: Colors.deepOrangeAccent,
-                  alignment: Alignment.center,
-                  child: Obx(() {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(dataList.length, (index) {
-                        return Container(
-                          width: 10,
-                          height: 10,
-                          margin: EdgeInsets.symmetric(
-                            horizontal: context.wbSize.s2,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                index == page.value ? Colors.blue : Colors.grey,
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                        );
-                      }),
-                    );
-                  }),
-                ),
+                if (dataList.isNotEmpty)
+                  Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 30,
+                    // color: Colors.deepOrangeAccent,
+                    alignment: Alignment.center,
+                    child: Obx(() {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(dataList.length, (index) {
+                          return Container(
+                            width: 10,
+                            height: 10,
+                            margin: EdgeInsets.symmetric(
+                              horizontal: context.wbSize.s2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: index == page.value
+                                  ? Colors.blue
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                          );
+                        }),
+                      );
+                    }),
+                  ),
                 Obx(() {
                   return Visibility(
                     visible: _invitePartnersController.isShare,
