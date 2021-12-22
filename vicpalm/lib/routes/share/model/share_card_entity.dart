@@ -2,13 +2,14 @@
 class ShareCardEntity {
   ///外部把必传的传进来就行
   ShareCardEntity({
-    this.workId,
+    // this.workId,
     this.workerId,
     this.merchantCode,
     this.userId,
     this.clerkCode,
-  })  : assert(workId != null && workId.isNotEmpty),
-        assert(workerId != null && workerId.isNotEmpty),
+  })  :
+        // assert(workId != null && workId.isNotEmpty),
+        // assert(workerId != null && workerId.isNotEmpty),
         assert(merchantCode != null && merchantCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 

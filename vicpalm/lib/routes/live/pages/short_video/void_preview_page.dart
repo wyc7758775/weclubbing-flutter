@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_short_video_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
@@ -21,12 +20,10 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 
+///  视频预览
 @GetXRouteGetPage(
   name: LiveShortVideoPageKeys.liveShortVideoPreviewPage,
-  binding: LiveStartBinding,
 )
-
-///  视频预览
 class VoidPreviewPage extends StatefulWidget {
   ///  构造
   const VoidPreviewPage({Key? key}) : super(key: key);

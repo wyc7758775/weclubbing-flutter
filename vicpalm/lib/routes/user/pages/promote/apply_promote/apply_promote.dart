@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/apply_promote_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/apply_promote_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_btn_item_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_input_item_common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -91,19 +92,10 @@ class _ApplyPromoteState extends State<ApplyPromote> {
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
-              child: ElevatedButton(
-                child: const Text('提交申请'),
-                style: ButtonStyle(
-                  minimumSize:
-                      MaterialStateProperty.all(const Size.fromHeight(40)),
-                  backgroundColor:
-                      MaterialStateProperty.all(context.color_primary),
-                  elevation: MaterialStateProperty.all(0),
-                  shape: MaterialStateProperty.all(
-                    const StadiumBorder(),
-                  ),
-                ),
-                onPressed: _controller.handleSubmit,
+              child: BtnItemFirst(
+                onTap: () {
+                  _controller.handleSubmit();
+                },
               ),
             ),
           ],

@@ -429,6 +429,8 @@ class GetGoodsInfoResponseDataMerchant
   ///
   int? modifiedTime;
 
+  String? role;
+
   ///
   // dynamic? reason;
 

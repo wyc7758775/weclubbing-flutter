@@ -8,7 +8,16 @@ import 'package:fluwx/fluwx.dart' as fluwx;
 ///[WXScene.SESSION]会话
 ///[WXScene.TIMELINE]朋友圈
 ///[WXScene.FAVORITE]收藏
-enum WXScene { SESSION, TIMELINE, FAVORITE }
+enum WXScene {
+  ///
+  SESSION,
+
+  ///
+  TIMELINE,
+
+  ///
+  FAVORITE,
+}
 
 /// 分享工具
 class ShareUtil {
@@ -24,9 +33,7 @@ class ShareUtil {
   }
 
   /// 初始化
-  void init() {
-    // initFluWx();
-  }
+  void init() {}
 
   /// 初始化
   Future<void> initFluWx() async {
@@ -35,7 +42,7 @@ class ShareUtil {
         doOnAndroid: true,
         doOnIOS: true,
         universalLink: AppConfig.wxUniversalLink);
-    final result = await fluwx.isWeChatInstalled;
+    await fluwx.isWeChatInstalled;
   }
 
   /// 分享
@@ -57,6 +64,7 @@ class ShareUtil {
     required String link,
     required String title,
     String? image,
+    Uint8List? source,
     String? imagePath,
     WXScene scene = WXScene.SESSION,
   }) {
@@ -65,7 +73,7 @@ class ShareUtil {
     final model = fluwx.WeChatShareWebPageModel(
       link,
       title: title,
-      thumbnail: getWeChatImage(image, imagePath),
+      thumbnail: getWeChatImage(image, imagePath, source),
       scene: fluwx.WeChatScene.values[scene.index],
     );
 
@@ -111,6 +119,7 @@ class ShareUtil {
     String? description,
     String? image,
     String? imagePath,
+    Uint8List? source,
     WXScene scene = WXScene.SESSION,
   }) {
     assert(imagePath == null || image == null);
@@ -118,7 +127,7 @@ class ShareUtil {
       videoUrl: videoUrl,
       title: title,
       description: description,
-      thumbnail: getWeChatImage(image, imagePath),
+      thumbnail: getWeChatImage(image, imagePath, source),
       scene: fluwx.WeChatScene.values[scene.index],
     );
 
@@ -132,13 +141,14 @@ class ShareUtil {
     String? description,
     String? image,
     String? imagePath,
+    Uint8List? source,
     WXScene scene = WXScene.SESSION,
   }) {
     final model = fluwx.WeChatShareMusicModel(
       musicUrl: musicUrl,
       title: title,
       description: description,
-      thumbnail: getWeChatImage(image, imagePath),
+      thumbnail: getWeChatImage(image, imagePath, source),
       scene: fluwx.WeChatScene.values[scene.index],
     );
 
@@ -154,6 +164,7 @@ class ShareUtil {
     String? description,
     String? image,
     String? imagePath,
+    Uint8List? source,
   }) {
     final model = fluwx.WeChatShareMiniProgramModel(
       webPageUrl: webPageUrl,
@@ -161,14 +172,18 @@ class ShareUtil {
       path: path ?? "/",
       title: title,
       description: description,
-      thumbnail: getWeChatImage(image, imagePath),
+      thumbnail: getWeChatImage(image, imagePath, source),
     );
 
     fluwx.shareToWeChat(model);
   }
 
   /// 获取图片
-  fluwx.WeChatImage? getWeChatImage(String? image, String? imagePath) {
+  fluwx.WeChatImage? getWeChatImage(
+    String? image,
+    String? imagePath,
+    Uint8List? source,
+  ) {
     fluwx.WeChatImage? thumbnail;
     if (image != null) {
       thumbnail = image.startsWith("http")
@@ -176,6 +191,8 @@ class ShareUtil {
           : fluwx.WeChatImage.asset(image);
     } else if (imagePath != null) {
       thumbnail = fluwx.WeChatImage.file(File(imagePath));
+    } else if (source != null) {
+      thumbnail = fluwx.WeChatImage.binary(source);
     } else {
       thumbnail = null;
     }

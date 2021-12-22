@@ -20,6 +20,18 @@ enum DateUnitType {
 
 /// util
 class Util {
+  ///
+  static const String squareImage =
+      "https://c-ssl.duitang.com/uploads/item/201907/20/20190720113610_hsthz.thumb.1000_0.jpeg";
+
+  ///
+  static const String verticalImage =
+      "http://5b0988e595225.cdn.sohucs.com/images/20171020/64a437300a65443993b5dbcc0791d81d.jpeg";
+
+  ///
+  static const String horizontalImage =
+      "http://5b0988e595225.cdn.sohucs.com/images/20171020/f79ec9f48fe842b2bc133100648c2ac4.jpeg";
+
   /// 单例
   factory Util() {
     _singleton ??= Util._();

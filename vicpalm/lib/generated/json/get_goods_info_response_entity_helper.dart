@@ -663,6 +663,9 @@ getGoodsInfoResponseDataMerchantFromJson(GetGoodsInfoResponseDataMerchant data, 
 				? int.tryParse(json['modifiedTime'])
 				: json['modifiedTime'].toInt();
 	}
+	if (json['role'] != null) {
+		data.role = json['role'].toString();
+	}
 	if (json['tagCode'] != null) {
 		data.tagCode = json['tagCode'].toString();
 	}
@@ -925,6 +928,7 @@ Map<String, dynamic> getGoodsInfoResponseDataMerchantToJson(GetGoodsInfoResponse
 	final Map<String, dynamic> data = new Map<String, dynamic>();
 	data['checkInET'] = entity.checkInET;
 	data['modifiedTime'] = entity.modifiedTime;
+	data['role'] = entity.role;
 	data['tagCode'] = entity.tagCode;
 	data['headimg'] = entity.headimg;
 	data['userPhone'] = entity.userPhone;

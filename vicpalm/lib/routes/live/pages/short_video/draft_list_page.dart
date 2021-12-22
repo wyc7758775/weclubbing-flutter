@@ -92,7 +92,7 @@ class _LiveShortVideoDraftListPageState
                               .toggleDraftListSelectableListItem(_id);
                         } else {
                           _shortVideoController.setShortVideoUploadItemByPath(
-                              item.videoUrl ?? '');
+                              item.videoUrl ?? '', item);
                         }
                       },
                       child: LiveShortVideoListItemWidget(

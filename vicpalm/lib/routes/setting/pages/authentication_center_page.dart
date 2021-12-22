@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/controller/authentication_center_controller.dart';
@@ -8,7 +7,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/authentication_center_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -23,12 +23,15 @@ export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 // ];
 var _list = ['手机认证', '实名认证', '微信认证'];
 
-///
+/// 认证中心
 @GetXRouteGetPage(
-    name: SettingPageKeys.authenticationCenter, binding: AuthenticCenterBinding)
-class AuthenticationCenterPage extends GetView<AuthenticCenterController> {
-  ///
-  const AuthenticationCenterPage({Key? key}) : super(key: key);
+  name: SettingPageKeys.settingAuthenticationCenter,
+  binding: AuthenticCenterBinding,
+)
+class SettingAuthenticationCenterPage
+    extends GetView<AuthenticCenterController> {
+  /// 构造
+  const SettingAuthenticationCenterPage({Key? key}) : super(key: key);
 
   /// 设置控制器
   AuthenticCenterController get _authenticCenterController => controller;
@@ -60,12 +63,12 @@ class AuthenticationCenterPage extends GetView<AuthenticCenterController> {
                 1 ||
             _authenticCenterController.personalPhoneAcEntity.value.status ==
                 0) {
-          Get.toNamed<dynamic>(SettingPageKeys.phoneAc,
+          Get.toNamed<dynamic>(SettingPageKeys.settingPhoneAuthentication,
               parameters: {},
               arguments:
                   _authenticCenterController.personalPhoneAcEntity.value);
         } else {
-          Get.toNamed<dynamic>(SettingPageKeys.phoneAcAction);
+          Get.toNamed<dynamic>(SettingPageKeys.settingPhoneAuthentication);
         }
       }
     } else if (index == 1) {
@@ -73,9 +76,9 @@ class AuthenticationCenterPage extends GetView<AuthenticCenterController> {
       //     arguments: _authenticCenterController.personalRealNameAcEntity.value);
       Get.toNamed<dynamic>(UserPageKeys.identityAuthentication);
     } else if (index == 2) {
-      Get.toNamed<dynamic>(SettingPageKeys.wechatAc);
+      Get.toNamed<dynamic>(SettingPageKeys.settingWechatAuthentication);
     } else if (index == 3) {
-      Get.toNamed<dynamic>(SettingPageKeys.appleAc);
+      Get.toNamed<dynamic>(SettingPageKeys.settingAppleAuthentication);
     } else {}
   }
 
@@ -89,31 +92,8 @@ class AuthenticationCenterPage extends GetView<AuthenticCenterController> {
     // _authenticCenterController.getPersonalPhoneCertFindAction(type: "license");
 
     return Scaffold(
-      backgroundColor: Color(0xffF5F5F5),
-      appBar: const DSNavBar(
-          title: Text("认证中心",
-              style: TextStyle(
-                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                  fontSize: CustomTheme.fontSize18,
-                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))),
-      // AppBar(
-      //   title: Text("认证中心",
-      //       style: TextStyle(
-      //         color: Colors.black, //设置字体颜色
-      //         fontSize: 20, //设置字体大小
-      //       )),
-      //   leading: IconButton(
-      //     icon: Icon(
-      //       Icons.arrow_back_ios,
-      //       color: Colors.black,
-      //     ),
-      //     onPressed: () => Navigator.pop(context, "我是返回值"),
-      //   ),
-      //   backgroundColor: Colors.white,
-      //   centerTitle: true,
-      // ),
-
+      backgroundColor: context.color_bg,
+      appBar: const DSNavBar(titleText: '认证中心'),
       body:
           // Center(
           //   child:

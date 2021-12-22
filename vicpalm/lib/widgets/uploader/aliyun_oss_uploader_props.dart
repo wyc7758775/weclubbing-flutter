@@ -4,8 +4,8 @@ part of 'aliyun_oss_uploader.dart';
 class AliyunOssUploaderPickAssetsProps {
   /// 构造
   const AliyunOssUploaderPickAssetsProps({
-    // this.selectedAssets,
-    // this.maxAssets = 9,
+    this.selectedAssets,
+    this.maxAssets = 9,
     this.pageSize = 80,
     this.gridThumbSize = 200,
     this.pathThumbSize = 80,
@@ -28,10 +28,10 @@ class AliyunOssUploaderPickAssetsProps {
   });
 
   ///
-  // final List<AssetEntity>? selectedAssets;
+  final List<AssetEntity>? selectedAssets;
 
   ///
-  // final int maxAssets;
+  final int maxAssets;
 
   ///
   final int pageSize;

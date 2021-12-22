@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dar
 import 'package:com_weclubbing_vicpalm/routes/live/commons/short_video_utils.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_goods_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/models/live_get_short_video_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_short_video_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/widgets.dart';
@@ -59,6 +60,9 @@ class LiveStartShortVideoController extends GetxController
   /// 草稿视频图片
   String get draftVideoImage => _draftVideoImage.value;
   final _draftVideoImage = ''.obs;
+  set draftVideoImage(String val) {
+    _draftVideoImage(val);
+  }
 
   /// 清除草稿数据
   void clearDraft() {
@@ -106,6 +110,12 @@ class LiveStartShortVideoController extends GetxController
   /// 商品//////////////////////////////////////////////////////////////////////
 
   /// 选中的商品
+  set selectedGoods(LiveGetShortVideoGoodsListItem val) {
+    _selectedGoods(val);
+    _selectedGoods.refresh();
+  }
+
+  /// 选中的商品
   LiveGetShortVideoGoodsListItem get selectedGoods => _selectedGoods.value;
   final _selectedGoods = LiveGetShortVideoGoodsListItem().obs;
 
@@ -150,21 +160,20 @@ class LiveStartShortVideoController extends GetxController
         stream: uploadController.uploadProgressStream,
         builder: (context, snapshot) {
           final _item = snapshot.data;
-          final _progress = max<double>(
+          final _progress = min<double>(
               1,
               _item != null && _item.uploadId == shortVideoUploadItem.uploadId
                   ? _item.progress
                   : 0);
           if (_item != null &&
-              (_item.progress >= 1 ||
-                  _item.status == AliyunOssUploadStatus.successed ||
+              (_item.status == AliyunOssUploadStatus.successed ||
                   _item.status == AliyunOssUploadStatus.failed)) {
             _shortVideoUploadItem(_item);
             _cancelToast?.call();
             _cancelToast = null;
           }
           return Text(
-            '上传中${(_progress * 100).toInt().toString()}%',
+            '上传${(_progress * 100).toInt().toString()}%',
             style: context.t12.color_white(context),
           );
         },
@@ -175,7 +184,7 @@ class LiveStartShortVideoController extends GetxController
         uploadController = AliyunOssUploadController();
 
         if (shortVideoUploadItem.status == AliyunOssUploadStatus.successed) {
-          await Get.toNamed<String>(
+          await Get.toNamed<void>(
             LiveShortVideoPageKeys.liveShortVideoSelectGoodsListPage,
           );
           Get.toNamed<void>(
@@ -200,7 +209,8 @@ class LiveStartShortVideoController extends GetxController
   }
 
   /// 设置短视频文件路径
-  Future<void> setShortVideoUploadItemByPath(String path) async {
+  Future<void> setShortVideoUploadItemByPath(
+      String path, LiveGetShortVideoListItem item) async {
     if (path.isEmpty) {
       return;
     }
@@ -216,6 +226,7 @@ class LiveStartShortVideoController extends GetxController
     );
     Get.toNamed<void>(
       LiveShortVideoPageKeys.liveShortVideoEditPage,
+      arguments: item,
     );
   }
 
