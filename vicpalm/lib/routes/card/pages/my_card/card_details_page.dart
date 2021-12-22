@@ -31,6 +31,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
+import 'card_details_common_page.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 
