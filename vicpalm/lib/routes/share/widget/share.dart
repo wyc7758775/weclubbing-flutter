@@ -203,7 +203,7 @@ class _ShareDialogState extends State<ShareDialog> {
   ///
   final GlobalKey repaintKey = GlobalKey();
 
-  final _shareController = Get.put(ShareController());
+  final _shareController = Get.find<ShareController>();
 
   ///用户信息
   final _userController = Get.find<UserController>();

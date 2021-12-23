@@ -325,10 +325,17 @@ class _InvitePartnersState extends State<InvitePartners> {
           /// 朋友圈
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
         } else if (index == 2) {
-          await ImageGallerySaver.saveImage(pngBytes);
-          DSToast.show(
-            text: '海报已保存到相册',
-          );
+          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
+
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '海报已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       }
     } catch (e) {
