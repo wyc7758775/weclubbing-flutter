@@ -26,6 +26,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
@@ -381,12 +382,12 @@ class _UpgradeRenewState extends State<UpgradeRenew> {
           final timeST = obj.timeST ?? 0;
           final timeET = obj.timeET ?? 0;
           final timeLT = timeET - timeST;
-          final formatST =
-              DateTime.fromMicrosecondsSinceEpoch(timeST).toLocal().toString();
-          final formatET =
-              DateTime.fromMicrosecondsSinceEpoch(timeET).toLocal().toString();
-          final formatLT =
-              DateTime.fromMicrosecondsSinceEpoch(timeLT).toLocal().toString();
+          final formatST = DateTime.fromMicrosecondsSinceEpoch(timeST)
+              .format(format: "yyyy年MM月dd日HH:mm");
+          final formatET = DateTime.fromMicrosecondsSinceEpoch(timeET)
+              .format(format: "yyyy年MM月dd日HH:mm");
+          final formatLT = DateTime.fromMicrosecondsSinceEpoch(timeLT)
+              .format(format: "yyyy年MM月dd日HH:mm");
           if (timeST > 0) {
             widgets.add(Row(
               children: [
