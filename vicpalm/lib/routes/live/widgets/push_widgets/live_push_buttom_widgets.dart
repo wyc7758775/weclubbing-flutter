@@ -159,7 +159,7 @@ class LivePushBottomWidgets extends GetView<LivePushController> {
                       height: 56,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(24),
-                        color: const Color(0xFF2F95FB),
+                        color: const Color(0xFF2057AD),
                       ),
                       child: DSImage.asset(
                         controller.isPushOrPauseValue
