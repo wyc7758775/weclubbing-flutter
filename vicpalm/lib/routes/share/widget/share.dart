@@ -861,8 +861,9 @@ class _ShareDialogState extends State<ShareDialog> {
 
   /// 分享名片商城
   void shareCardShop() {
-    String title = widget.cardInfoResponseData?.blessing ?? "";
-    String image = widget.cardInfoResponseData?.headimg ?? "";
+    String title = widget.cardInfoResponseData?.blessing ??
+        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存";
+    String image = widget.cardInfoResponseData?.merchantHeadimg ?? "";
     ShareUtil().shareMiniProgram(
       webPageUrl: shareConfig.webPageUrl!,
       userName: shareConfig.userName!,
@@ -906,23 +907,6 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
-  /// 名片商品海报
-  void shareCardPost() async {
-    if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
-      RenderRepaintBoundary boundary = repaintKey.currentContext!
-          .findRenderObject() as RenderRepaintBoundary;
-      var image = await boundary.toImage(pixelRatio: 1.0);
-      final byteData = await image.toByteData(format: ImageByteFormat.png);
-      final uInt8List = byteData!.buffer.asUint8List();
-      ShareUtil().shareMiniProgram(
-        webPageUrl: shareConfig.webPageUrl!,
-        userName: shareConfig.userName!,
-        title: widget.cardInfoResponseData?.merchantName ?? "",
-        source: uInt8List,
-      );
-    }
-  }
-
   /// 分享会话
   void shareWechat() async {
     switch (action) {
@@ -941,7 +925,8 @@ class _ShareDialogState extends State<ShareDialog> {
                 ? widget.goodsData?.title ?? ""
                 : action == 1
                     ? widget.merchantData?.merchant?.name ?? ""
-                    : widget.cardInfoResponseData?.blessing ?? "",
+                    : widget.cardInfoResponseData?.blessing ??
+                        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
             source: byteData!.buffer.asUint8List(),
           );
         }
@@ -949,12 +934,12 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
       case 4:
         String title = action == 2
-            ? widget.chatroomInfo?.name ?? ""
+            ? "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!"
             : action == 3
                 ? widget.cardInfoResponseData?.merchantName ?? ""
                 : widget.news?.merchant?.name ?? "";
         String image = action == 2
-            ? widget.liveMerchantInfo?.merchant?.headimg ?? ""
+            ? widget.chatroomInfo?.bgUrl ?? ""
             : action == 3
                 ? widget.cardInfoResponseData?.headimg ?? ""
                 : widget.news?.poster ?? widget.news?.merchant?.headimg ?? "";
@@ -988,14 +973,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
             link: shareConfig.link ?? "",
-            title: widget.chatroomInfo?.name ?? "",
+            title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
             image: widget.chatroomInfo?.bgUrl ?? "",
             scene: WXScene.TIMELINE);
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
           scene: WXScene.TIMELINE,
         );
@@ -1023,14 +1009,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
           link: shareConfig.link ?? "",
-          title: widget.chatroomInfo?.name ?? "",
+          title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
           image: widget.chatroomInfo?.bgUrl ?? "",
         );
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
         );
         break;
