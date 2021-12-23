@@ -4,9 +4,9 @@ import 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/address/models/customer_address.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -36,7 +36,7 @@ class AddAddressPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // id置空
-    _editAddressController.customerAddress.id = null;
+    _editAddressController.customerAddress = CustomerAddress();
     return PageWidget(
       backgroundColor: DSColors.color_F8,
       body: getContent(context),
@@ -88,7 +88,7 @@ class AddAddressPage extends StatelessWidget {
                     Expanded(
                       child: TextField(
                         maxLength: 11,
-                        keyboardType: TextInputType.phone,
+                        // keyboardType: TextInputType.phone,
                         decoration: InputDecoration(
                             hintText: '请输入手机号码',
                             hintStyle: hint,
