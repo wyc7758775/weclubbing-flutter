@@ -150,18 +150,11 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
   }
 
   Widget _titleContent(LivePushVideoManageList item, int index) {
-    /// 视频时长
-    late Duration livePushVideoLength =
-        DateTime.now().millisecondsSinceEpoch.milliseconds;
-    if (item.duration != null) {
-      livePushVideoLength = Duration(seconds: item.duration!);
-    }
-
     /// 视频创建时间
-    late Duration livePushVideoTime =
+    late Duration livePushVideoEndTime =
         DateTime.now().millisecondsSinceEpoch.milliseconds;
     if (item.endTime != null) {
-      livePushVideoTime = Duration(seconds: item.endTime!);
+      livePushVideoEndTime = Duration(seconds: item.endTime!);
     }
     return Obx(() {
       final aa = _livePushController.isOpenRecordedPlayValue;
@@ -203,7 +196,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
                       height: 15,
                     ),
                     Text(
-                      '时长：${livePushVideoLength.dateTime.format(format: 'HH:mm:ss')}',
+                      '时长：${liveDuration(item.duration as int)}',
                       style: TextStyle(
                         fontSize: 10,
                         color: DSColors.black6,
@@ -213,7 +206,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
                       height: 4,
                     ),
                     Text(
-                      livePushVideoTime.dateTime
+                      livePushVideoEndTime.dateTime
                           .format(format: 'yyyy-MM-dd HH:mm'),
                       style: TextStyle(
                         fontSize: 10,
@@ -340,5 +333,16 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
         }
       },
     );
+  }
+
+  String liveDuration(int duration) {
+    String h =
+        duration ~/ 3600 < 10 ? '0${duration ~/ 3600}' : '${duration ~/ 3600}';
+    String m = (duration ~/ 60 % 60) < 10
+        ? '0${duration ~/ 60 % 60}'
+        : '${duration ~/ 60 % 60}';
+    String s = (duration % 60) < 10 ? '0${duration % 60}' : '${duration % 60}';
+
+    return '$h:$m:$s';
   }
 }

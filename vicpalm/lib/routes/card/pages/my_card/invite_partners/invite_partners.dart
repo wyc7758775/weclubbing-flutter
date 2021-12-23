@@ -345,6 +345,7 @@ class _InvitePartnersState extends State<InvitePartners> {
     double bottomText = 0,
     double imgHead = 0,
     double qrCodeImg = 0,
+    double? zoom,
   }) {
     return SizedBox(
       width: width,
@@ -399,8 +400,8 @@ class _InvitePartnersState extends State<InvitePartners> {
                                             "名字",
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        style: TextStyle(
+                                          fontSize: 14 * (zoom ?? 1.0),
                                         ),
                                       ),
                                       Text(
@@ -408,7 +409,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                                                 .merchantInfo.tagName ??
                                             "标签",
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 12 * (zoom ?? 1.0),
                                           color: item["color"] as Color,
                                         ),
                                       ),
@@ -443,8 +444,8 @@ class _InvitePartnersState extends State<InvitePartners> {
                 alignment: Alignment.center,
                 child: Text(
                   "长按识别二维码, 成为 ${item["hint"]}",
-                  style: const TextStyle(
-                    fontSize: 13,
+                  style: TextStyle(
+                    fontSize: 13 * (zoom ?? 1.0),
                   ),
                 ),
               ),
@@ -498,6 +499,9 @@ class _InvitePartnersState extends State<InvitePartners> {
 
                           final bottomQr = 70 * height / 720;
 
+                          final zoom =
+                              width / MediaQuery.of(context).size.width;
+
                           return getShare(
                             item: item,
                             width: width,
@@ -507,6 +511,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                             bottomText: bottomText,
                             imgHead: imgHead,
                             qrCodeImg: qrCodeImg,
+                            zoom: zoom,
                           );
                         },
                       );

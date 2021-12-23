@@ -54,10 +54,26 @@ class _LivePushHeadWidgetsState extends State<LivePushHeadWidgets> {
         bottom: false,
         child: Container(
           margin: const EdgeInsets.only(top: 15, left: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (!_pushController.isPortrait)
+                DSTouchable(
+                  onPress: () {
+                    _pushController.toggleFullScreen();
+                  },
+                  child: const SizedBox(
+                    width: 50,
+                    height: 50,
+                    child: Icon(
+                      Icons.arrow_back_ios,
+                      size: 24,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
               GestureDetector(
                 onTap: () {
                   Get.toNamed<void>(

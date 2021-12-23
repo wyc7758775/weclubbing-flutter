@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/widgets/start_widgets/live_start_head_widgest.dart';
+import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -88,47 +89,51 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                               ),
                             );
                           }),
-                          Obx(() {
-                            final _isPrivate = _controller.openPrivate;
-                            if (!_isPrivate) {
-                              return const SizedBox.shrink();
-                            }
-                            return TextField(
-                              controller: _controller.privatePasswordCtrl,
-                              inputFormatters: [_controller.privatePasswordFt],
-                              autofocus: false,
-                              autocorrect: false,
-                              enableSuggestions: false,
-                              scrollPadding: EdgeInsets.zero,
-                              textInputAction: TextInputAction.done,
-                              style: CustomTheme.title3
-                                  .copyWith(color: Colors.white),
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 0),
-                                hintText: '请输入直播间密码',
-                                hintStyle: CustomTheme.title3
+                          AutoHideKeyboard.single(
+                            child: Obx(() {
+                              final _isPrivate = _controller.openPrivate;
+                              if (!_isPrivate) {
+                                return const SizedBox.shrink();
+                              }
+                              return TextField(
+                                controller: _controller.privatePasswordCtrl,
+                                inputFormatters: [
+                                  _controller.privatePasswordFt
+                                ],
+                                autofocus: false,
+                                autocorrect: false,
+                                enableSuggestions: false,
+                                scrollPadding: EdgeInsets.zero,
+                                textInputAction: TextInputAction.done,
+                                style: CustomTheme.title3
                                     .copyWith(color: Colors.white),
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                              ),
-                              buildCounter: (
-                                BuildContext context, {
-                                required int currentLength,
-                                required int? maxLength,
-                                required bool isFocused,
-                              }) =>
-                                  null,
-                              maxLength: 6,
-                              onChanged: (val) {
-                                _controller.privatePassword = val;
-                              },
-                              onSubmitted: (_) {
-                                _controller.openPrivate =
-                                    _controller.openPrivate;
-                              },
-                            );
-                          }),
+                                decoration: InputDecoration(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12, vertical: 0),
+                                  hintText: '请输入直播间密码',
+                                  hintStyle: CustomTheme.title3
+                                      .copyWith(color: Colors.white),
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                ),
+                                buildCounter: (
+                                  BuildContext context, {
+                                  required int currentLength,
+                                  required int? maxLength,
+                                  required bool isFocused,
+                                }) =>
+                                    null,
+                                maxLength: 6,
+                                onChanged: (val) {
+                                  _controller.privatePassword = val;
+                                },
+                                onSubmitted: (_) {
+                                  _controller.openPrivate =
+                                      _controller.openPrivate;
+                                },
+                              );
+                            }),
+                          ),
                           const Padding(
                             padding: EdgeInsets.only(left: 12),
                             child: DSDivider(),

@@ -68,7 +68,10 @@ mixin UserTabService {
         path: ApiProfit.getStatistics,
       );
       // 缓存
-      _result.toCache(cacheKey: UserCacheKeys.userStatisticsCacheKey);
+      _result.toCache(
+        cacheKey: UserCacheKeys.userStatisticsCacheKey,
+        shouldAddUserIdPrefix: true,
+      );
       return _result.data;
     } catch (error, stackTrace) {
       Logger().debug(

@@ -140,6 +140,20 @@ class ShoppingPanelItemPage extends StatelessWidget {
   Widget build(BuildContext context) {
     handleTypeCode();
 
+    var minPrice = item.minPrice != null
+        ? Util.getPriceInFen2yuan(item.minPrice.toString())
+        : "0";
+
+    var maxPrice = item.maxPrice != null
+        ? Util.getPriceInFen2yuan(item.maxPrice.toString())
+        : "0";
+
+    var stringPrice = minPrice;
+
+    if (minPrice != maxPrice) {
+      stringPrice += ' - ' + maxPrice;
+    }
+
     var total = item.total;
     var map = <String, Map<String, String>>{};
 
@@ -166,20 +180,6 @@ class ShoppingPanelItemPage extends StatelessWidget {
       }
     }
 
-    var minPrice = item.minPrice != null
-        ? Util.getPriceInFen2yuan(item.minPrice.toString())
-        : "0";
-
-    var maxPrice = item.maxPrice != null
-        ? Util.getPriceInFen2yuan(item.maxPrice.toString())
-        : "0";
-
-    var stringPrice = minPrice;
-
-    if (minPrice != maxPrice) {
-      stringPrice = "$stringPrice - ${maxPrice}";
-    }
-
     //内部商城 共享合伙人提成，事业合伙人提成
     var minBonus = 0;
     var maxBonus = 0;
@@ -190,7 +190,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
       if (minBonus == 0) {
         if (item.typeCode == "inreward") {
           minBonus = int.parse(value["bonus"] ?? "0");
-          minManagerBonus = int.parse(value["minManagerBonus"] ?? "0");
+          minManagerBonus = int.parse(value["managerBonus"] ?? "0");
         }
       }
 
@@ -235,7 +235,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
           if (minBonus != 0 && minManagerBonus != 0) {
             stringBonus = Util.getPriceInFen2yuan(minBonus.toString()) +
                 "+" +
-                Util.getPriceInFen2yuan(minBonus.toString());
+                Util.getPriceInFen2yuan(minManagerBonus.toString());
           }
         }
         if (minManagerBonus != 0) {
@@ -318,8 +318,8 @@ class ShoppingPanelItemPage extends StatelessWidget {
                         // margin: const EdgeInsets.only(top: 2),
                         padding: const EdgeInsets.symmetric(horizontal: 5),
                         color: typeView == 0
-                            ? Color(0xff2fb0fb)
-                            : Color(0xffffca27),
+                            ? const Color(0xff2fb0fb)
+                            : const Color(0xffffca27),
                         child: Text(
                           typeName,
                           style: TextStyle(
@@ -335,7 +335,7 @@ class ShoppingPanelItemPage extends StatelessWidget {
                               Row(
                                 children: [
                                   dividedIntoItem(
-                                    hint: "事业合伙人提成:",
+                                    hint: "事业合伙人提成1:",
                                     text: "¥ $orgiolManageBonus",
                                   ),
                                   dividedIntoItem(

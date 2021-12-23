@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
@@ -339,7 +340,7 @@ class _LivePosterState extends State<LivePoster> {
                   Column(
                     children: [
                       if ((shareData.miniQrcode ?? "").isNotEmpty)
-                        Image.network(
+                        DSImage.network(
                           shareData.miniQrcode ?? "",
                           width: qrCodeImg,
                           height: qrCodeImg,
@@ -446,16 +447,7 @@ class _LivePosterState extends State<LivePoster> {
             );
           }
         } else if (index == 3) {
-          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
-          if (result["isSuccess"] as bool) {
-            DSToast.show(
-              text: '海报已保存到相册',
-            );
-          } else {
-            DSToast.show(
-              text: '保存失败，请检查权限',
-            );
-          }
+          Util.save(url: shareData.miniQrcode ?? "");
         }
       }
     } catch (e) {
