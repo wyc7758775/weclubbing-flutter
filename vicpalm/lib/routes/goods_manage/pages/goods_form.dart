@@ -8,8 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_for
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_context.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_media.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_property.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku_edit.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku_new.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sort.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
@@ -83,10 +82,7 @@ class GoodsForm extends GetView<dynamic> {
                   // 视频、轮播图、详情图
                   GoodsFormMedia(),
                   // 规格及库存输入框，显示
-                  if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit)
-                    GoodsFormSkuEdit()
-                  else
-                    GoodsFormSkuNew(),
+                  GoodsFormSku(),
                   // 属性配置
                   GoodsFormProperty(),
                   _buildMainButton(context),

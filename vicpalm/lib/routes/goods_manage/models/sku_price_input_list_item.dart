@@ -19,39 +19,19 @@ class SkuPriceInputListItem {
   ///
   TextEditingController referencePrice = TextEditingController();
   ///
+  TextEditingController damagePrice = TextEditingController();
+  ///
   String url = "";
   ///
   List<ProductSpecsItem> productSpecs = [];
 
-  ///
-  SkuPriceInputListItem();
-}
-
-/// sku输入框组
-class SkuPriceInputListItemEventEdit {
-  ///
-  TextEditingController price = TextEditingController();
-  ///
-  TextEditingController stock = TextEditingController();
-  ///
-  TextEditingController bonus = TextEditingController();
-  ///
-  TextEditingController managerBonus = TextEditingController();
-  ///
-  TextEditingController suggestedPrice = TextEditingController();
-  ///
-  TextEditingController weight = TextEditingController();
-  ///
-  TextEditingController referencePrice = TextEditingController();
-  ///
+  /// 商品编辑时使用
   String name = "";
-  ///
-  String url = "";
-  ///
+  /// 商品编辑时使用
   String properties = "";
 
   ///
-  SkuPriceInputListItemEventEdit();
+  SkuPriceInputListItem();
 }
 
 ///

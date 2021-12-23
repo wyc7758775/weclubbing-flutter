@@ -10,11 +10,11 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
-class GoodsFormSkuNew extends StatelessWidget {
+class GoodsFormSku extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
   ///
-  GoodsFormSkuNew({Key? key}) : super(key: key);
+  GoodsFormSku({Key? key}) : super(key: key);
 
   @override
   Widget build (BuildContext context) {
@@ -44,34 +44,37 @@ class GoodsFormSkuNew extends StatelessWidget {
 
   /// 默认类型sku输入框，未填写自定义sku数组情况下显示
   Widget _buildSkuInput(BuildContext context) {
-    final List<SKUField> leftRights = [
-      SKUField('零售价',
-        placeholdText: '输入零售价', isShowLaber: true,
-        textEditingController: _goodsFormController.priceSkuController,
-      ),
-      SKUField('库存', placeholdText: '按照实际情况', textEditingController: _goodsFormController.stockSkuController),
-      SKUField('参考价', placeholdText: '(选填)', textEditingController: _goodsFormController.referencePriceSkuController)
-    ];
-    if (_goodsFormController.needToInputWeightSku()) {
-      leftRights.add(
-          SKUField('重量', placeholdText: '份/kg', textEditingController: _goodsFormController.weightSkuController)
-      );
-    }
+    List<SKUField> listRebate = [];
+    final List<SKUField> leftRights = [];
     final List<SKUField> inrewardFields = [];
-    if (_goodsFormController.needToInputInrewardSku()) {
-      inrewardFields.add(SKUField(
-          '共享合伙人',
-          type: SKUFieldType.topBottom,
-          placeholdText: '佣金金额(元)',
-          textEditingController: _goodsFormController.bonusSkuController
-      ));
-      inrewardFields.add(SKUField(
-          '事业合伙人',
-          type: SKUFieldType.topBottom,
-          placeholdText: '佣金金额(元)',
-          textEditingController: _goodsFormController.managerBonusSkuController
-      ));
-    }
+
+    final skuMap = _goodsFormController.getNeedToInputSkuMap();
+    skuMap.forEach((key, dynamic value) {
+      final map = value as Map;
+      if (map.containsKey("name")) {
+        String name = map["name"] as String;
+        if (map.containsKey("skuInputListType") &&
+            map.containsKey("textEditingController") &&
+            map.containsKey("placeholderText")) {
+          SKUFieldType fieldType = map["skuInputListType"] as SKUFieldType;
+          final item = SKUField(name,
+              type: fieldType,
+              laberText: key == "rebateBonus" ? '他人购买后分享人获得佣金' : "名片商城收益 0.00",
+              isShowLaber: key == "price" &&
+                  _goodsFormController.needToInputInrewardSku(),
+              placeholdText: map["placeholderText"] as String,
+              textEditingController:
+                  map["textEditingController"] as TextEditingController);
+          if (fieldType == SKUFieldType.leftRight) {
+            leftRights.add(item);
+          } else if (fieldType == SKUFieldType.topBottom) {
+            inrewardFields.add(item);
+          } else if (fieldType == SKUFieldType.line) {
+            listRebate.add(item);
+          }
+        }
+      }
+    });
 
     return Container(
         width: MediaQuery.of(context).size.width,
@@ -85,15 +88,10 @@ class GoodsFormSkuNew extends StatelessWidget {
               style: context.t12.color_grey3(context),
             ),
             const SizedBox(height: 8),
-            if (_goodsFormController.needToInputRebateSku())
-              SKUField(
-                  '全民赚佣',
-                  laberText: '他人购买后分享人获得佣金',
-                  placeholdText: '佣金金额',
-                  type: SKUFieldType.line,
-                  textEditingController: _goodsFormController.rebateBonusSkuController
-              ),
-            if (_goodsFormController.needToInputRebateSku())
+            SkuBox(
+              children: listRebate,
+            ),
+            if (listRebate.isNotEmpty)
               const SizedBox(
                 height: 16,
               ),
@@ -168,13 +166,35 @@ class GoodsFormSkuNew extends StatelessWidget {
       }
     }
 
-    String price = data.price.text;
-    String stock = data.stock.text;
-    String bonus = data.bonus.text;
-    String managerBonus = data.managerBonus.text;
-    String weight = data.weight.text;
-    String referencePrice = data.referencePrice.text.isNotEmpty ? data.referencePrice.text : "0";
-    String rebateBonus = _goodsFormController.rebateBonusSkuController.text;
+    List<Widget> list = [];
+
+    final skuMap =
+        _goodsFormController.getNeedToInputSkuMap(skuInputData: data);
+    skuMap.forEach((key, dynamic value) {
+      final map = value as Map;
+      if (map.containsKey("name")) {
+        String name = map["name"] as String;
+        String symbol =
+            map.containsKey("symbol") ? map["symbol"] as String : "";
+        String text = name + "：" + symbol;
+        String valueText = "";
+        if (map.containsKey("skuInputController")) {
+          TextEditingController controller = map["skuInputController"] as TextEditingController;
+          valueText = controller.text;
+        } else if (map.containsKey("textEditingController")) {
+          TextEditingController controller =
+              map["textEditingController"] as TextEditingController;
+          valueText = controller.text;
+        }
+        if (valueText.isNotEmpty) {
+          text += valueText;
+          list.add(
+            Text(text, style: context.t12.color_grey4(context)),
+          );
+        }
+      }
+    });
+
     return SizedBox(
       width: double.infinity,
       child: Column(
@@ -187,23 +207,10 @@ class GoodsFormSkuNew extends StatelessWidget {
           Wrap(
             runSpacing: 5,
             spacing: 30,
-            children: [
-              Text("零售价：¥$price", style: context.t12.color_grey4(context)),
-              Text("参考价：¥$referencePrice", style: context.t12.color_grey4(context)),
-              Text("库存：$stock", style: context.t12.color_grey4(context)),
-              if (_goodsFormController.needToInputWeightSku() && weight.isNotEmpty)
-                Text("重量：$weight", style: context.t12.color_grey4(context)),
-              if (_goodsFormController.needToInputRebateSku() && rebateBonus.isNotEmpty)
-                Text("全民赚佣金额：¥$stock", style: context.t12.color_grey4(context)),
-              if (_goodsFormController.needToInputInrewardSku() && bonus.isNotEmpty)
-                Text("共享合伙人：¥$bonus", style: context.t12.color_grey4(context)),
-              if (_goodsFormController.needToInputInrewardSku() && managerBonus.isNotEmpty)
-                Text("事业合伙人：¥$managerBonus", style: context.t12.color_grey4(context)),
-            ],
+            children: list,
           ),
         ],
       ),
     );
   }
-
 }

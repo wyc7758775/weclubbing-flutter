@@ -40,7 +40,8 @@ enum SKUPropertyType {
 /// 自定义sku
 /// /// 商品编辑生成表单
 @GetXRouteGetPage(
-    name: GoodsManagePageKeys.goodsFormSkuCustomEdit, binding: GoodsManageBinding,
+  name: GoodsManagePageKeys.goodsFormSkuCustomEdit,
+  binding: GoodsManageBinding,
   middlewares: [
     MustSignIn,
   ],
@@ -51,11 +52,24 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
 
   /// sku 控制器
   final _goodsFormSkuCustomController =
-  Get.find<GoodsFormSkuCustomEditController>();
+      Get.find<GoodsFormSkuCustomEditController>();
 
   ///
   GoodsFormSkuCustom({Key? key}) : super(key: key) {
-    _goodsFormSkuCustomController.getProductSpecList(_goodsFormController.editEventCode!);
+    if (_goodsFormController.editGoodsInfo != null &&
+        _goodsFormController.editGoodsInfo!.product != null &&
+        _goodsFormController.editGoodsInfo!.product!.code != null) {
+      _goodsFormSkuCustomController.getProductSpecList(
+          _goodsFormController.editGoodsInfo!.product!.code!);
+    }
+    if (_goodsFormController.rebateBonusSkuController.text.isNotEmpty) {
+      _goodsFormSkuCustomController.rebateBonusSkuController.text =
+          _goodsFormController.rebateBonusSkuController.text;
+    }
+    if (_goodsFormController.skuInputList.isNotEmpty) {
+      _goodsFormSkuCustomController.skuInputList
+          .addAll(_goodsFormController.skuInputList);
+    }
   }
 
   @override
@@ -110,7 +124,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
 
   /// 已选择的规格数组
   Widget _buildSkuPrototype(BuildContext context) {
-    return Obx((){
+    return Obx(() {
       final childrenWidget = <Widget>[];
       List skuPropertyList = <dynamic>[];
       skuPropertyList = _goodsFormSkuCustomController.skuPropertyListEventEdit;
@@ -132,7 +146,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
     final BuildContext context = Get.context!;
     final item = _goodsFormSkuCustomController.skuPropertyListEventEdit[mIndex];
     final List<Widget> skuProperty = [];
-    if (item.productSpecs!=null) {
+    if (item.productSpecs != null) {
       for (int sIndex = 0; sIndex < item.productSpecs!.length; sIndex++) {
         if (item.productSpecs![sIndex].value != null) {
           skuProperty.add(_buildSkuChanged(item.productSpecs![sIndex].value!));
@@ -167,7 +181,6 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           color: const Color(0xffE0EFFF),
           titleStyle: const TextStyle(color: Color(0xff2E6DFF))),
       child: DSTag(
-        showDel: true,
         title: title,
       ),
     );
@@ -214,25 +227,32 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                     Expanded(
                       child: SingleChildScrollView(
                         child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+                          padding: EdgeInsets.symmetric(
+                              horizontal: context.wbSize.s16),
                           child: Column(
                             children: [
                               BatchSkuField(
                                 '零售价',
                                 hintText: '输入零售价',
-                                textEditingController: _goodsFormSkuCustomController.priceBatchSkuController,
+                                textEditingController:
+                                    _goodsFormSkuCustomController
+                                        .priceBatchSkuController,
                               ),
                               const DSDivider(),
                               BatchSkuField(
                                 '库存',
                                 hintText: '请填写库存数',
-                                textEditingController: _goodsFormSkuCustomController.stockBatchSkuController,
+                                textEditingController:
+                                    _goodsFormSkuCustomController
+                                        .stockBatchSkuController,
                               ),
                               const DSDivider(),
                               BatchSkuField(
                                 '参考价',
                                 hintText: '请填写参考价',
-                                textEditingController: _goodsFormSkuCustomController.referencePriceBatchSkuController,
+                                textEditingController:
+                                    _goodsFormSkuCustomController
+                                        .referencePriceBatchSkuController,
                               ),
                               const DSDivider(),
                               if (_goodsFormController.needToInputWeightSku())
@@ -241,7 +261,9 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                                     BatchSkuField(
                                       '重量',
                                       hintText: '份/kg',
-                                      textEditingController: _goodsFormSkuCustomController.weightBatchSkuController,
+                                      textEditingController:
+                                          _goodsFormSkuCustomController
+                                              .weightBatchSkuController,
                                     ),
                                     const DSDivider(),
                                   ],
@@ -252,13 +274,17 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                                     BatchSkuField(
                                       '共享合伙人',
                                       hintText: '佣金金额',
-                                      textEditingController: _goodsFormSkuCustomController.bonusBatchSkuController,
+                                      textEditingController:
+                                          _goodsFormSkuCustomController
+                                              .bonusBatchSkuController,
                                     ),
                                     const DSDivider(),
                                     BatchSkuField(
                                       '事业合伙人',
                                       hintText: '佣金金额',
-                                      textEditingController: _goodsFormSkuCustomController.managerBonusBatchSkuController,
+                                      textEditingController:
+                                          _goodsFormSkuCustomController
+                                              .managerBonusBatchSkuController,
                                     ),
                                     const DSDivider(),
                                   ],
@@ -266,9 +292,12 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                               SizedBox(
                                 height: 60,
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text("上传图片", style: context.t14.color_27292b(context)),
+                                    Text("上传图片",
+                                        style:
+                                            context.t14.color_27292b(context)),
                                     SizedBox(
                                       width: 50,
                                       height: 50,
@@ -276,18 +305,28 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                                         column: 1,
                                         max: 1,
                                         fileType: FileType.image,
-                                        fileList: _goodsFormSkuCustomController.urlBatchSku.isNotEmpty ? [_goodsFormSkuCustomController.urlBatchSku] : [],
+                                        fileList: _goodsFormSkuCustomController
+                                                .urlBatchSku.isNotEmpty
+                                            ? [
+                                                _goodsFormSkuCustomController
+                                                    .urlBatchSku
+                                              ]
+                                            : [],
                                         delBack: (index, path) {
-                                          _goodsFormSkuCustomController.urlBatchSku = "";
+                                          _goodsFormSkuCustomController
+                                              .urlBatchSku = "";
                                         },
                                         callBack: (list) async {
                                           for (final temp in list) {
-                                            if (temp.state == 0 && temp.url != null) {
-                                              _goodsFormSkuCustomController.urlBatchSku = temp.url!;
+                                            if (temp.state == 0 &&
+                                                temp.url != null) {
+                                              _goodsFormSkuCustomController
+                                                  .urlBatchSku = temp.url!;
                                             }
                                           }
                                         },
-                                        addBuilder: (BuildContext context, Size size, Function action) {
+                                        addBuilder: (BuildContext context,
+                                            Size size, Function action) {
                                           return DSTouchable(
                                             onPress: () {
                                               action();
@@ -321,7 +360,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                       onPress: () {
                         Navigator.pop(context);
                         _goodsFormSkuCustomController.batchSetSkuInput();
-                        },
+                      },
                       child: const Text('确定'),
                     ),
                     const SizedBox(height: 16),
@@ -344,16 +383,20 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
 
   /// skus
   Widget _buildSkus(BuildContext context) {
-    return Obx((){
+    return Obx(() {
       List<Widget> childrenList = [];
       //添加全民赚佣输入框
-      if (_goodsFormController.needToInputRebateSku() && _goodsFormSkuCustomController.skuInputListEventEdit.isNotEmpty) {
+      if (_goodsFormController.needToInputRebateSku() &&
+          _goodsFormSkuCustomController.skuInputList.isNotEmpty) {
         childrenList.add(_buildRebateSkusInput(context));
       }
 
       // 添加各类型输入框
-      for (int i = 0; i < _goodsFormSkuCustomController.skuInputListEventEdit.length; i++) {
-        SkuPriceInputListItemEventEdit item = _goodsFormSkuCustomController.skuInputListEventEdit[i];
+      for (int i = 0;
+          i < _goodsFormSkuCustomController.skuInputList.length;
+          i++) {
+        SkuPriceInputListItem item =
+            _goodsFormSkuCustomController.skuInputList[i];
         childrenList.add(_buildSkuItem(context, item, i));
       }
       return Column(
@@ -363,7 +406,8 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
   }
 
   /// sku
-  Widget _buildSkuItem(BuildContext context, SkuPriceInputListItemEventEdit data, int index) {
+  Widget _buildSkuItem(
+      BuildContext context, SkuPriceInputListItem data, int index) {
     final List<SKUField> leftRights = [
       SKUField(
         '零售价',
@@ -380,25 +424,20 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           placeholdText: '(选填)', textEditingController: data.referencePrice)
     ];
     if (_goodsFormController.needToInputWeightSku()) {
-      leftRights.add(
-          SKUField('重量', placeholdText: '份/kg', textEditingController: data.weight)
-      );
+      leftRights.add(SKUField('重量',
+          placeholdText: '份/kg', textEditingController: data.weight));
     }
 
     final List<SKUField> inrewardFields = [];
     if (_goodsFormController.needToInputInrewardSku()) {
-      inrewardFields.add(SKUField(
-          '共享合伙人',
+      inrewardFields.add(SKUField('共享合伙人',
           type: SKUFieldType.topBottom,
           placeholdText: '佣金金额(元)',
-          textEditingController: data.bonus
-      ));
-      inrewardFields.add(SKUField(
-          '事业合伙人',
+          textEditingController: data.bonus));
+      inrewardFields.add(SKUField('事业合伙人',
           type: SKUFieldType.topBottom,
           placeholdText: '佣金金额(元)',
-          textEditingController: data.managerBonus
-      ));
+          textEditingController: data.managerBonus));
     }
 
     return FrameSeparateWidget(
@@ -434,7 +473,8 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                             }
                           }
                         },
-                        addBuilder: (BuildContext context, Size size, Function action) {
+                        addBuilder:
+                            (BuildContext context, Size size, Function action) {
                           return DSTouchable(
                             onPress: () {
                               action();
@@ -511,39 +551,37 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           SizedBox(
             height: context.wbSize.s8,
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("全民赚佣", style: context.t12.color_2e6dff(context)),
-              SizedBox(
-                width: 120,
-                child: Row(
-                  children: [
-                    Text("¥", style: context.t12.color_27292b(context)),
-                    Expanded(
-                      child: TextField(
-                        controller: _goodsFormSkuCustomController.rebateBonusSkuController,
-                        keyboardType: TextInputType.number,
-                        style: context.t13.color_27292b(context),
-                        decoration: InputDecoration(
-                          fillColor: Colors.white,
-                          filled: true,
-                          hintText: "佣金金额",
-                          hintStyle: context.t13.color_grey3(context),
-                          enabledBorder: InputBorder.none,
-                          border: InputBorder.none,
-                          isDense: true,
-                        ),
-                        inputFormatters: [
-                          DSTextInputMaskFormatter(mask: '[999999].[99]')
-                        ],
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text("全民赚佣", style: context.t12.color_2e6dff(context)),
+            SizedBox(
+              width: 120,
+              child: Row(
+                children: [
+                  Text("¥", style: context.t12.color_27292b(context)),
+                  Expanded(
+                    child: TextField(
+                      controller: _goodsFormSkuCustomController
+                          .rebateBonusSkuController,
+                      keyboardType: TextInputType.number,
+                      style: context.t13.color_27292b(context),
+                      decoration: InputDecoration(
+                        fillColor: Colors.white,
+                        filled: true,
+                        hintText: "佣金金额",
+                        hintStyle: context.t13.color_grey3(context),
+                        enabledBorder: InputBorder.none,
+                        border: InputBorder.none,
+                        isDense: true,
                       ),
+                      inputFormatters: [
+                        DSTextInputMaskFormatter(mask: '[999999].[99]')
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ]
-          ),
+            ),
+          ]),
         ],
       ),
     );
