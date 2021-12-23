@@ -81,6 +81,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response
 import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_card_exchange_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_menu_name_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
@@ -699,6 +701,9 @@ class JsonConvert<T> {
       case GetUserShareResponseData:
         return getUserShareResponseDataFromJson(
             data as GetUserShareResponseData, json) as T;
+      case BusinessCardExchangeListEntity:
+        return businessCardExchangeListEntityFromJson(
+            data as BusinessCardExchangeListEntity, json) as T;
       case BusinessCardMenuNameEntity:
         return businessCardMenuNameEntityFromJson(
             data as BusinessCardMenuNameEntity, json) as T;
@@ -2676,6 +2681,9 @@ class JsonConvert<T> {
         return getStyleAllResponseDataToJson(data as GetStyleAllResponseData);
       case GetUserShareResponseData:
         return getUserShareResponseDataToJson(data as GetUserShareResponseData);
+      case BusinessCardExchangeListEntity:
+        return businessCardExchangeListEntityToJson(
+            data as BusinessCardExchangeListEntity);
       case BusinessCardMenuNameEntity:
         return businessCardMenuNameEntityToJson(
             data as BusinessCardMenuNameEntity);
@@ -4473,6 +4481,9 @@ class JsonConvert<T> {
     }
     if (type == (GetUserShareResponseData).toString()) {
       return GetUserShareResponseData().fromJson(json);
+    }
+    if (type == (BusinessCardExchangeListEntity).toString()) {
+      return BusinessCardExchangeListEntity().fromJson(json);
     }
     if (type == (BusinessCardMenuNameEntity).toString()) {
       return BusinessCardMenuNameEntity().fromJson(json);
@@ -6811,6 +6822,12 @@ class JsonConvert<T> {
       return data
           .map<GetUserShareResponseData>(
               (e) => GetUserShareResponseData().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessCardExchangeListEntity>[] is M) {
+      return data
+          .map<BusinessCardExchangeListEntity>(
+              (e) => BusinessCardExchangeListEntity().fromJson(e))
           .toList() as M;
     }
     if (<BusinessCardMenuNameEntity>[] is M) {

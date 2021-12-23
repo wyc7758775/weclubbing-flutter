@@ -284,12 +284,17 @@ class BusinessCardCover extends StatelessWidget {
               SizedBox(
                 width: Get.context!.wbSize.s12,
               ),
-              Expanded(
+              Container(
+                constraints: const BoxConstraints(maxWidth: 275),
                 child: Text(
-                  '$company',
+                  company,
                   softWrap: true,
                   overflow: TextOverflow.ellipsis,
-                  style: Get.context!.t12.fw400.copyWith(color: mainColor),
+                  maxLines: 1,
+                  style: Get.context!.t12.fw400.copyWith(
+                    color: mainColor,
+                    height: 1.4,
+                  ),
                 ),
               ),
               SizedBox(
@@ -340,14 +345,19 @@ class BusinessCardCover extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: '${'address'.tr}：$addr',
-                        style:
-                            Get.context!.t12.fw400.copyWith(color: mainColor),
+                        style: Get.context!.t12.fw400.copyWith(
+                          color: mainColor,
+                          height: 1.4,
+                        ),
                       ),
                       const WidgetSpan(
                           child: SizedBox(
                         width: 8,
                       )),
                       WidgetSpan(
+                        style: const TextStyle(
+                          height: 1.4,
+                        ),
                         child: DSTouchable(
                           onPress: () => {
                             if (item != null)

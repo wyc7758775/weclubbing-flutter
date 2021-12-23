@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
@@ -33,7 +34,6 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -320,6 +320,7 @@ class BusinessCardController extends GetxController
         dialogThemeData: const DSDialogThemeData(
           contentPadding: EdgeInsets.all(0),
         ),
+        onConfirm: confirmExchangeClerk,
       );
     }
   }
@@ -448,7 +449,8 @@ class BusinessCardController extends GetxController
         BusinessCardRouteKeys.takeClerk: navTakeClerk,
         BusinessCardRouteKeys.colleagueAddressList: navColleagueAddressList,
         BusinessCardRouteKeys.goods: navGoodsDetail,
-        BusinessCardRouteKeys.signIn: navSignIn
+        BusinessCardRouteKeys.signIn: navSignIn,
+        BusinessCardRouteKeys.addPartner: navPartnerSearch,
       };
       routes[key]!();
     });
@@ -640,6 +642,7 @@ class BusinessCardController extends GetxController
     _cardDetailController.productSListController.silentRefresh();
   }
 
+  /// 交换名片
   final _currentExchangeItem = 0.obs;
 
   ///
@@ -650,9 +653,65 @@ class BusinessCardController extends GetxController
     _currentExchangeItem(value);
   }
 
+  ///
+  final _exchangeList = <BusinessCardExchangeListEntity>[].obs;
+
+  ///
+  List<BusinessCardExchangeListEntity> get exchangeList => _exchangeList;
+
+  ///
+  set exchangeList(List<BusinessCardExchangeListEntity> value) {
+    _exchangeList(value);
+  }
+
+  ///
+  Future<void> getExchangeList() async {
+    try {
+      final _result = await getClerkListByMine();
+      _exchangeList(_result);
+    } catch (error) {
+      Logger().debug('getExchangeList', error: error);
+    }
+  }
+
   /// 点击选择要交换的名片
   void handleExchangeItem(int index) {
     _currentExchangeItem(index);
-    print('item$index');
+  }
+
+  /// 跳转申请名片列表
+  void navPartnerSearch() {
+    Get.toNamed<dynamic>(CardPageKeys.partnerSearch);
+  }
+
+  /// 确认提交要交换的名片
+  void confirmExchangeClerk() async {
+    try {
+      final hisMerchantCode =
+          _cardDetailController.cardDetails.merchantCode ?? '';
+      final hisClerkId = _cardDetailController.cardDetails.clerkId ?? '';
+      final hisUserId = _cardDetailController.cardDetails.userId ?? '';
+      final clerkId =
+          _exchangeList.value[_currentExchangeItem.value].clerkId ?? '';
+      final merchantCode =
+          _exchangeList.value[_currentExchangeItem.value].merchantCode ?? '';
+      final userId =
+          _exchangeList.value[_currentExchangeItem.value].userId ?? '';
+
+      final _result = await updateExchangeClerkApply(
+        hisMerchantCode: hisMerchantCode,
+        hisClerkId: hisClerkId,
+        hisUserId: hisUserId,
+        clerkId: clerkId,
+        merchantCode: merchantCode,
+        userId: userId,
+      );
+      if (_result != null) {
+        DSToast.show(text: '提出交换名片成功');
+      }
+    } catch (error) {
+      Logger().debug('confirmExchangeClerk', error: error);
+      DSToast.show(text: '交换名片异常，错误码404');
+    }
   }
 }
