@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merch
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/animated_spread_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
+import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -261,21 +262,17 @@ class BusinessCardCover extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(
-            height: 12,
+          SizedBox(
+            height: Get.context!.wbSize.s12,
           ),
           Row(
             children: [
-              const SizedBox(
-                width: 12,
+              SizedBox(
+                width: Get.context!.wbSize.s12,
               ),
               Text(
                 position,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                  color: mainColor,
-                ),
+                style: Get.context!.t15.fw400.copyWith(color: mainColor),
               ),
             ],
           ),
@@ -287,16 +284,23 @@ class BusinessCardCover extends StatelessWidget {
               SizedBox(
                 width: Get.context!.wbSize.s12,
               ),
-              Text(
-                company,
-                style: Get.context!.t12.fw400.copyWith(color: mainColor),
+              Expanded(
+                child: Text(
+                  '$company',
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: Get.context!.t12.fw400.copyWith(color: mainColor),
+                ),
               ),
               SizedBox(
-                width: Get.context!.wbSize.s8,
+                width: Get.context!.wbSize.s4,
               ),
               DSImage.asset(
                 _businessCardController.getLogo(item?.merchantType),
                 width: Get.context!.wbSize.iconSize48,
+              ),
+              SizedBox(
+                width: Get.context!.wbSize.s12,
               ),
             ],
           ),
@@ -370,15 +374,15 @@ class BusinessCardCover extends StatelessWidget {
                               color: buttonBgColor,
                               border: Border.all(
                                 color: buttonFontColor,
-                                width: 1,
+                                width: 0.5,
                                 style: BorderStyle.solid,
                               ),
                             ),
                             child: Center(
                               child: Text(
                                 'navigation'.tr,
-                                style: TextStyle(
-                                    fontSize: 10, color: buttonFontColor),
+                                style: Get.context!.t11.fw400
+                                    .copyWith(color: buttonFontColor),
                               ),
                             ),
                           ),
