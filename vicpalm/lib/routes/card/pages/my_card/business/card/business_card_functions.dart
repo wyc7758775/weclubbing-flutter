@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -36,7 +37,7 @@ class BusinessCardFunctions extends StatelessWidget {
                 _businessCardController.navRoutes<dynamic>(
                     iconItem['router'] as BusinessCardRouteKeys);
               } else {
-                if (iconItem['text'] == BusinessFunctions.clerkEdit) {
+                if (iconItem['text'] == BusinessFunctions.clerkEdit.tr) {
                   if (editCallBack != null) {
                     editCallBack!();
                   }

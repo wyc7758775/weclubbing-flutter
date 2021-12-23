@@ -102,17 +102,19 @@ class EditAddressController extends GetxController with AddressService {
       if (customerAddress.phone != null &&
           Regular.isChinaPhoneLegal(customerAddress.phone ?? "")) {
         if (customerAddress.address != null) {
+          customerAddress.linkman?.trim();
           if (customerAddress.linkman != null &&
               customerAddress.linkman != "") {
             var _result =
                 await addCustomerAddress(customerAddress: customerAddress);
             DSToast.show(text: _result.message);
+
             if (_result.result) {
               //刷新地址列表并返回
               Get.back<dynamic>(result: 'refresh');
             }
           } else {
-            DSToast.show(text: '请填写收货人');
+            DSToast.show(text: '请输入收货人姓名且不能全为空格！', maxLines: 2);
           }
         } else {
           DSToast.show(text: '请填写详细地址');

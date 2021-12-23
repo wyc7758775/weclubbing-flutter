@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
@@ -41,10 +42,10 @@ class _EditAddressPageState extends State<EditAddressPage> {
   final _phoneController = TextEditingController();
 
   ///  小标题字体样式
-  TextStyle get title1 => TextStyle(color: DSColors.black3, fontSize: 16);
+  TextStyle get title1 => context.t16.color_black(context);
 
   ///  内容字体样式
-  TextStyle get content => TextStyle(color: DSColors.black3, fontSize: 16);
+  TextStyle get content => context.t16.color_black(context);
 
   @override
   void initState() {
@@ -124,7 +125,7 @@ class _EditAddressPageState extends State<EditAddressPage> {
                     child: TextField(
                       controller: _phoneController,
                       maxLength: 11,
-                      keyboardType: TextInputType.phone,
+                      // keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                           border: InputBorder.none, counterText: ''),
                       onChanged: (val) {

@@ -125,7 +125,8 @@ class UserGripController {
             arguments: {'index': 0, 'orderType': OrderBelongToType.business});
         break;
       case '收货地址':
-        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage);
+        Get.toNamed<dynamic>(AddressPageKeys.receivingAddressPage,
+            parameters: {"needBack": "true"});
         break;
       case '企业续费':
         Get.toNamed<dynamic>(SettlePageKeys.settleInUpgrade);

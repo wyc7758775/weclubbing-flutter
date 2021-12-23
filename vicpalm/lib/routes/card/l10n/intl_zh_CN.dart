@@ -31,4 +31,10 @@ final Map<String, String> cardZhCNLocaleMap = {
   'take_a_picture': '拍照',
   'photo_by_album': '从相册中选择',
   'recognition': '识别中',
+
+  /// 5. 交换名片
+  'exchange_title': '选择和TA交换名片',
+  'cancel_exchange': '取消交换',
+  'confirm_exchange': '确定交换',
+  'exchange_add_label': '新增名片，企业审核通过后方可交换',
 };

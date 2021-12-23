@@ -85,6 +85,9 @@ class ReceivingAddressPage extends StatelessWidget {
                           _props.callback(item);
                         } else {
                           _addressController.chooseAdder(index);
+                          Get.parameters.isNotEmpty
+                              ? null
+                              : Get.back<dynamic>();
                         }
                       },
                       child: Column(

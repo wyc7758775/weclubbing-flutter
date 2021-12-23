@@ -1,9 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/product_manage_controler.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/helpers/goods_manage_util.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
@@ -139,8 +137,8 @@ class ProductGoodsListItem extends StatelessWidget {
     for (int i = 0; i < imagesList.length; i++) {
       String url = imagesList[i] as String;
       String imageUrl = url;
-      if (GoodsManageUtil.isVideo(url)) {
-        imageUrl = GoodsManageUtil.videoShotImg(url);
+      if (Util.isVoid(url)) {
+        imageUrl = Util.getVideoShotImg(url, 1);
       }
       imagesListWidget.add(Container(
         margin: EdgeInsets.only(left: i > 0 ? context.wbSize.s12 : 0),
@@ -153,7 +151,7 @@ class ProductGoodsListItem extends StatelessWidget {
             width: 100,
             height: 100,
           ),
-          if (GoodsManageUtil.isVideo(url))
+          if (Util.isVoid(url))
             Container(
               width: 100,
               height: 100,
