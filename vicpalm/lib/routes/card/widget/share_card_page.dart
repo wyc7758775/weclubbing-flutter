@@ -105,11 +105,20 @@ class ShareCardPage extends StatelessWidget {
                       width: 2,
                       color: DSColors.white,
                     ),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        headimg ?? "",
-                      ),
-                      fit: BoxFit.fill,
+                    // image: DecorationImage(
+                    //   image: NetworkImage(
+                    //     headimg ?? "",
+                    //   ),
+                    //   fit: BoxFit.fill,
+                    // ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: DSImage.network(
+                      headimg ?? "",
+                      width: 60,
+                      height: 60,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),

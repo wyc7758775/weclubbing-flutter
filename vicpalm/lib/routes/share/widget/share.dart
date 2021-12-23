@@ -220,7 +220,7 @@ class _ShareDialogState extends State<ShareDialog> {
   final shareData = {
     ShareTypes.cardShop: {
       "title": "名片商城",
-      "icon": "assets/images/share/sharePoster@3x.png"
+      "icon": "assets/images/share/storeIcon@3x.png"
     },
     ShareTypes.post: {
       "title": "海报",
@@ -371,8 +371,8 @@ class _ShareDialogState extends State<ShareDialog> {
                   ],
                 ),
               ),
-              if (action == 3) //这里多一个名片海报，与名片的会话长得不同
-                Positioned(left: 400, child: getCardPoster()),
+              // if (action == 3) //这里多一个名片海报，与名片的会话长得不同
+              //   Positioned(left: 0, child: getCardPoster()),
               Positioned(right: 400, child: getShareView()),
             ],
           ),
@@ -387,6 +387,7 @@ class _ShareDialogState extends State<ShareDialog> {
 
     switch (item?.styleType) {
       case "business":
+        // TODO 村哥~！组件放这里
         return Container();
 
       case "festival":
@@ -437,6 +438,17 @@ class _ShareDialogState extends State<ShareDialog> {
       //   return getShareLiveView();
       // } else if (action == 3) {
       //   return getShareCardView();
+    } else if (action == 3) {
+      return SizedBox(
+        height: 230,
+        child: AspectRatio(
+          aspectRatio: 1.25,
+          child: RepaintBoundary(
+            key: repaintKey,
+            child: getCardPoster(),
+          ),
+        ),
+      );
     } else {
       return Container();
     }
@@ -822,12 +834,9 @@ class _ShareDialogState extends State<ShareDialog> {
   void click(ShareTypes types) {
     switch (types) {
       case ShareTypes.cardShop:
-        sharePoster();
+        shareCardShop();
         break;
       case ShareTypes.post:
-        if (action == 3) {
-          shareCardPost();
-        }
         sharePoster();
         break;
       case ShareTypes.wechat:
@@ -848,6 +857,18 @@ class _ShareDialogState extends State<ShareDialog> {
         // TODO: Handle this case.
         break;
     }
+  }
+
+  /// 分享名片商城
+  void shareCardShop() {
+    String title = widget.cardInfoResponseData?.blessing ?? "";
+    String image = widget.cardInfoResponseData?.headimg ?? "";
+    ShareUtil().shareMiniProgram(
+      webPageUrl: shareConfig.webPageUrl!,
+      userName: shareConfig.userName!,
+      title: title,
+      image: image,
+    );
   }
 
   /// 分享海报
@@ -907,6 +928,7 @@ class _ShareDialogState extends State<ShareDialog> {
     switch (action) {
       case 0:
       case 1:
+      case 3:
         if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
           RenderRepaintBoundary boundary = repaintKey.currentContext!
               .findRenderObject() as RenderRepaintBoundary;
@@ -917,13 +939,14 @@ class _ShareDialogState extends State<ShareDialog> {
             userName: shareConfig.userName!,
             title: action == 0
                 ? widget.goodsData?.title ?? ""
-                : widget.merchantData?.merchant?.name ?? "",
+                : action == 1
+                    ? widget.merchantData?.merchant?.name ?? ""
+                    : widget.cardInfoResponseData?.blessing ?? "",
             source: byteData!.buffer.asUint8List(),
           );
         }
         break;
       case 2:
-      case 3:
       case 4:
         String title = action == 2
             ? widget.chatroomInfo?.name ?? ""
