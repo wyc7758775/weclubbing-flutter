@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_type_select_controller.dart';
@@ -12,6 +13,8 @@ import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/widgets/cell/cell.dart';
 import 'package:weclubbing_design/widgets/cell/cell_group.dart';
+import 'package:weclubbing_design/widgets/divider/divider.dart';
+import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 行业分类、商品分类
@@ -31,6 +34,19 @@ class GoodsFormSort extends StatelessWidget {
       children: [
         DSCellGroup(
           children: [
+            if (_goodsFormController.isVirtual)
+              Obx(() {
+                String productTypeCodeName = GoodsManageConstantsKeys
+                    .virtualProductTypeCodeNames[_goodsFormController
+                    .virtualProductTypeCode] ?? "";
+                return DSCell(
+                    title: '商品属性',
+                    value: productTypeCodeName,
+                    arrowDirection: DSCellArrowDirection.right,
+                    onPress: () {
+                      _virtualProductTypeCodeSelect();
+                    });
+              }),
             Obx(() => DSCell(
                 title: '行业分类',
                 value: _goodsFormController.tagName,
@@ -49,6 +65,7 @@ class GoodsFormSort extends StatelessWidget {
                   });
                 })),
             Obx(() {
+              String titleStr = _goodsFormController.isEventScene() ? "商品分类" : "货源分类";
               List<Widget> childrenWidget = [];
               for (final item in _goodsFormController.categoryList) {
                 if (childrenWidget.length >= 2) {
@@ -94,7 +111,7 @@ class GoodsFormSort extends StatelessWidget {
               }
               return DSCell(
                   border: false,
-                  title: '商品分类',
+                  title: titleStr,
                   valueWidget: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: childrenWidget,
@@ -130,4 +147,81 @@ class GoodsFormSort extends StatelessWidget {
       ],
     );
   }
+
+  /// 虚拟商品属性选择. deposit - virtual
+  void _virtualProductTypeCodeSelect() {
+    final BuildContext context = Get.context!;
+    showModalBottomSheet<Widget>(
+      context: context,
+      enableDrag: false,
+      backgroundColor: Colors.transparent,
+      builder: (BuildContext context) {
+        return Container(
+          height: 132,
+          decoration: BoxDecoration(
+            color: context.color_white,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s24,
+            left: context.wbSize.s16,
+            right: context.wbSize.s16,
+          ),
+          child: Column(
+            children: [
+              DSTouchable(
+                onPress: () {
+                  Navigator.of(context).pop();
+                  _goodsFormController.virtualProductTypeCode = "virtual";
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  width: double.infinity,
+                  height: 44,
+                  child: Text(
+                      GoodsManageConstantsKeys
+                          .virtualProductTypeCodeNames["virtual"] ?? "",
+                      style: context.t16.color_27292b(context)
+                  ),
+                ),
+              ),
+              const DSDivider(),
+              DSTouchable(
+                onPress: () {
+                  Navigator.of(context).pop();
+                  _goodsFormController.virtualProductTypeCode = "deposit";
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  width: double.infinity,
+                  height: 44,
+                  child: Text(
+                      GoodsManageConstantsKeys
+                          .virtualProductTypeCodeNames["deposit"] ?? "",
+                      style: context.t16.color_27292b(context)
+                  ),
+                ),
+              ),
+              const DSDivider(),
+              DSTouchable(
+                onPress: () {
+                  Navigator.of(context).pop();
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  width: double.infinity,
+                  height: 44,
+                  child: Text(
+                      "取消",
+                      style: context.t14.color_grey3(context)
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
 }

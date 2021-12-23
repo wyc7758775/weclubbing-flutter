@@ -23,6 +23,10 @@ class GoodsManagePageKeys {
   /// 自定义sku界面
   static const String shelfGoodsManage = '/goodsFormSkuCustom';
 
+  /// 商品/货源编辑
+  /// 自定义sku界面
+  static const String goodsFormSkuCustomEdit = '/goodsFormSkuCustomEdit';
+
   /// 物流模版
   /// 运费模板
 

@@ -49,7 +49,7 @@ class GoodsManageUtil {
           goodsItemInfo.minPrice.toString(), goodsItemInfo.maxPrice.toString());
     }
 
-    params['endTimeText'] = Util.getEndTimeText(goodsItemInfo.endTime ?? 0);
+    params['endTimeText'] = getEndTimeSrt(goodsItemInfo.endTime ?? 0);
 
     if (goodsItemInfo.product != null &&
         goodsItemInfo.product!.typeCode != null) {
@@ -96,7 +96,7 @@ class GoodsManageUtil {
     params['goodsPrice'] = getProductPrice(productItemInfo)['price'].toString();
     params['suggestedPrice'] = getProductPrice(productItemInfo)['suggestedPrice'].toString();
 
-    params['endTimeText'] = Util.getEndTimeText(productItemInfo.endTime ?? 0);
+    params['endTimeText'] = getEndTimeSrt(productItemInfo.endTime ?? 0);
     params['returnAbleStr'] = productItemInfo.returnAble == 1 ? '支持退货' : '不可退货';
     params['autoAgentValue'] = productItemInfo.autoAgent == 1 ? '一键代理' : '';
     if (productItemInfo.fileJson != null && productItemInfo.fileJson!.isNotEmpty) {
@@ -271,30 +271,51 @@ class GoodsManageUtil {
     return {'price': finalPriceText, 'suggestedPrice': finalSuggestedPriceText};
   }
 
-  ///判断是否是视频
-  static bool isVideo(String url) {
-    if (url.toString().endsWith(".mp4") ||
-        url.toString().endsWith(".3gp") ||
-        url.toString().endsWith(".avi") ||
-        url.toString().endsWith(".mpeg") ||
-        url.toString().endsWith(".mov") ||
-        url.toString().endsWith(".m4v") ||
-        url.toString().endsWith(".flv") ||
-        url.toString().endsWith(".MP4") ||
-        url.toString().endsWith(".3GP") ||
-        url.toString().endsWith(".AVI") ||
-        url.toString().endsWith(".MPEG") ||
-        url.toString().endsWith(".MOV") ||
-        url.toString().endsWith(".M4V") ||
-        url.toString().endsWith(".FLV")) {
-      return true;
-    }
-    return false;
-  }
+  ///结束时间距离现在还有 XXX 结束 单位时间戳，毫秒
+  static String getEndTimeSrt(int endTime) {
+    int nowTime = DateTime.now().millisecondsSinceEpoch;
+    String strEndTime = "";
 
-  ///取图片第 x 帧
-  static String videoShotImg(String uri, {int x = 1}) {
-    int videoImageFrame = x * 1000;
-    return '$uri?x-oss-process=video/snapshot,t_$videoImageFrame,f_jpg,ar_auto';
+    int days = 0;
+    int hours = 0;
+    int minutes = 0;
+    int seconds = 0;
+
+    if (nowTime < endTime) {
+      days = ((endTime - nowTime) / (24 * 3600 * 1000)).floor();
+
+      //计算出小时数
+      int leave1 = (endTime - nowTime) % (24 * 3600 * 1000);//计算天数后剩余的毫秒数
+      hours = (leave1 / (3600 * 1000)).floor();
+      //计算相差分钟数
+      int leave2 = leave1 % (3600 * 1000);        //计算小时数后剩余的毫秒数
+      minutes = (leave2 / (60 * 1000)).floor();
+      //计算相差秒数
+      int leave3 = leave2 % (60 * 1000);      //计算分钟数后剩余的毫秒数
+      seconds = (leave3 / 1000).floor();
+      String dayStr = days > 0 ? days.toString() + '天 ' : '';
+      String hourStr = hours < 10 ? '0' + hours.toString() : hours.toString();
+      String minStr = minutes < 10 ? '0' + minutes.toString() : minutes.toString();
+      String secStr = seconds < 10 ? '0' + seconds.toString() : seconds.toString();
+      if (seconds == 60) {
+        minutes += 1;
+        seconds = 0;
+      }
+      if (minutes == 60) {
+        hours += 1;
+        minutes = 0;
+      }
+      if (hours == 24) {
+        days += 1;
+        hours = 0;
+      }
+
+      if (days > 365) {
+        strEndTime = '长期有效';
+      } else {
+        strEndTime = dayStr + hourStr + " : " + minStr + " : " + secStr;
+      }
+    }
+    return strEndTime;
   }
 }

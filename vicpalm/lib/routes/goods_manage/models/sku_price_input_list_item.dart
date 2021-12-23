@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 
 /// sku输入框组
 class SkuPriceInputListItem {
@@ -20,9 +19,16 @@ class SkuPriceInputListItem {
   ///
   TextEditingController referencePrice = TextEditingController();
   ///
+  TextEditingController damagePrice = TextEditingController();
+  ///
   String url = "";
   ///
   List<ProductSpecsItem> productSpecs = [];
+
+  /// 商品编辑时使用
+  String name = "";
+  /// 商品编辑时使用
+  String properties = "";
 
   ///
   SkuPriceInputListItem();
