@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/constants/cache_keys.dart';
@@ -16,10 +15,13 @@ mixin CheckInService {
 
   /// 入驻费用列表
   List<CheckInFeeListEntity> get checkInFeeList => _checkInFeeList.toList();
-  final _checkInFeeList = (const ApiClientResult<List<CheckInFeeListEntity>>()
-      .dataFromCache(cacheKey: CheckInCacheKeys.checkInFeeListCacheKey) ??
-      <CheckInFeeListEntity>[])
-      .obs;
+  final _checkInFeeList =
+      (const ApiClientResult<List<CheckInFeeListEntity>>().dataFromCache(
+                cacheKey: CheckInCacheKeys.checkInFeeListCacheKey,
+                shouldAddUserIdPrefix: true,
+              ) ??
+              <CheckInFeeListEntity>[])
+          .obs;
 
   /// 获取入驻费用列表
   Future<bool> getCheckInFeeList({CheckInFeeListEntity? request}) async {
@@ -29,7 +31,10 @@ mixin CheckInService {
         // 更新
         _checkInFeeList.assignAll(_result.data!);
         // 缓存
-        _result.toCache(cacheKey: CheckInCacheKeys.checkInFeeListCacheKey);
+        _result.toCache(
+          cacheKey: CheckInCacheKeys.checkInFeeListCacheKey,
+          shouldAddUserIdPrefix: true,
+        );
         return true;
       }
     } catch (error, stackTrace) {
@@ -56,12 +61,14 @@ mixin CheckInService {
     }
     return checkInSelectList;
   }
+
   final _serviceList = <CheckInServiceListEntity>[].obs;
 
   /// 获取增值服务列表
   Future<bool> getServiceList({CheckInServiceListEntity? request}) async {
     try {
-      final _result = await _checkInServiceRepository.getServiceList('merchant');
+      final _result =
+          await _checkInServiceRepository.getServiceList('merchant');
       if (_result.isDataValid && _result.data!.isNotEmpty) {
         // 更新
         _serviceList.assignAll(_result.data!);

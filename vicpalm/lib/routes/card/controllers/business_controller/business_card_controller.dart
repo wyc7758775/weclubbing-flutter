@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -32,6 +33,7 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -309,6 +311,16 @@ class BusinessCardController extends GetxController
       share();
     } else if (type == BusinessFunctions.market.tr) {
       scrollMarket();
+    } else if (type == BusinessFunctions.exchange.tr) {
+      DSDialog.show(
+        titleText: 'exchange_title'.tr,
+        contentWidget: const BusinessCardExchange(),
+        cancelText: 'cancel_exchange'.tr,
+        confirmText: 'confirm_exchange'.tr,
+        dialogThemeData: const DSDialogThemeData(
+          contentPadding: EdgeInsets.all(0),
+        ),
+      );
     }
   }
 
@@ -626,5 +638,21 @@ class BusinessCardController extends GetxController
     _cardDetailController.getMenuNames();
     newDSListController.silentRefresh();
     _cardDetailController.productSListController.silentRefresh();
+  }
+
+  final _currentExchangeItem = 0.obs;
+
+  ///
+  int get currentExchangeItem => _currentExchangeItem.value;
+
+  ///
+  set currentExchangeItem(int value) {
+    _currentExchangeItem(value);
+  }
+
+  /// 点击选择要交换的名片
+  void handleExchangeItem(int index) {
+    _currentExchangeItem(index);
+    print('item$index');
   }
 }

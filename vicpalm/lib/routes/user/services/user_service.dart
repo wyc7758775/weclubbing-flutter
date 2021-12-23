@@ -310,7 +310,10 @@ mixin UserService {
           .getResult<SettlementEntity>(path: ApiProfit.settlementSum);
       settlementEntity = _result.data ?? SettlementEntity();
       // 缓存
-      _result.toCache(cacheKey: UserCacheKeys.userSettlementEntity);
+      _result.toCache(
+        cacheKey: UserCacheKeys.userSettlementEntity,
+        shouldAddUserIdPrefix: true,
+      );
     } catch (e) {
       Logger().debug('getSettlementSum', error: e);
     }
