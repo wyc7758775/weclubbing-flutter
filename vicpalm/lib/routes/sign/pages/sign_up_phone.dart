@@ -115,7 +115,7 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
                     tag: SignPageKeys.signUpPhone,
                     child: TextField(
                       inputFormatters: [
-                        DSTextInputMaskFormatter(mask: '[000099]'),
+                        DSTextInputMaskFormatter(mask: '[000000]'),
                       ],
                       autocorrect: false,
                       enableSuggestions: false,
@@ -204,7 +204,7 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
                               ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                      hintText: '请输入账号密码',
+                      hintText: '请输入账号密码(6-18位字符)',
                       enabledBorder: const UnderlineInputBorder(
                         borderSide:
                             BorderSide(color: CustomTheme.gray, width: 0.5),
@@ -249,7 +249,7 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
                               ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                      hintText: '请确认账号密码',
+                      hintText: '请确认账号密码(6-18位字符)',
                       enabledBorder: const UnderlineInputBorder(
                         borderSide:
                             BorderSide(color: CustomTheme.gray, width: 0.5),
