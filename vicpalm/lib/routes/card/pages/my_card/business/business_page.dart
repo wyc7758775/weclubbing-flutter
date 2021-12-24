@@ -10,13 +10,12 @@ import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_detail
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_map.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_product.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'card/business_card_copartner.dart';
@@ -25,7 +24,6 @@ import 'card/business_card_functions.dart';
 import 'card/business_card_live.dart';
 import 'card/business_card_news.dart';
 import 'card/business_card_sign.dart';
-import 'card/business_card_statistics.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -99,6 +97,40 @@ class _BusinessPageState extends State<BusinessPage>
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
+    _askPermissions(null);
+  }
+
+  Future<void> _askPermissions(String? routeName) async {
+    PermissionStatus permissionStatus = await _getContactPermission();
+    if (permissionStatus == PermissionStatus.granted) {
+      if (routeName != null) {
+        Navigator.of(context).pushNamed(routeName);
+      }
+    } else {
+      _handleInvalidPermissions(permissionStatus);
+    }
+  }
+
+  Future<PermissionStatus> _getContactPermission() async {
+    PermissionStatus permission = await Permission.contacts.status;
+    if (permission != PermissionStatus.granted &&
+        permission != PermissionStatus.permanentlyDenied) {
+      PermissionStatus permissionStatus = await Permission.contacts.request();
+      return permissionStatus;
+    } else {
+      return permission;
+    }
+  }
+
+  void _handleInvalidPermissions(PermissionStatus permissionStatus) {
+    if (permissionStatus == PermissionStatus.denied) {
+      const snackBar = SnackBar(content: Text('Access to contact data denied'));
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    } else if (permissionStatus == PermissionStatus.permanentlyDenied) {
+      const snackBar =
+          SnackBar(content: Text('Contact data not available on device'));
+      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    }
   }
 
   /// 弹出窗口

@@ -18,7 +18,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -26,13 +25,13 @@ import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entit
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:contacts_service/contacts_service.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 import '../other_card_details_controller.dart';
@@ -322,17 +321,81 @@ class BusinessCardController extends GetxController
         ),
         onConfirm: confirmExchangeClerk,
       );
+    } else if (type == BusinessFunctions.linkPhone.tr) {
+      linkPhoneShow();
+    }
+  }
+
+  ///
+  void linkPhoneShow() {
+    DSActionSheet.show(
+      actions: <DSActionSheetItem>[
+        DSActionSheetItem(
+          name: 'call_up'.tr,
+        ),
+        DSActionSheetItem(
+          name: 'save_address_list'.tr,
+        ),
+      ],
+      onSelect: (item, index) async {
+        if (index == 0) {
+          callUp();
+        } else if (index == 1) {
+          saveLinkManToAddressList();
+        }
+      },
+      cancelText: 'cancel'.tr,
+      fullWidth: true,
+    );
+  }
+
+  /// 打电话
+  void callUp() async {
+    String url = 'tel: ${_cardDetailController.cardDetails.phone}';
+    if (await canLaunch(url)) {
+      await launch(url);
+    } else {
+      DSToast.show(text: "无法拨号，错误码304");
+    }
+  }
+
+  /// 保存新的通讯录到本地
+  void saveLinkManToAddressList() async {
+    try {
+      final newContact = Contact(
+        displayName: _cardDetailController.cardDetails.name,
+        givenName: _cardDetailController.cardDetails.name,
+        company: _cardDetailController.cardDetails.company,
+        phones: [
+          Item(
+            label: 'mobile',
+            value: _cardDetailController.cardDetails.phone,
+          ),
+        ],
+        emails: [
+          Item(
+            label: "work",
+            value: _cardDetailController.cardDetails.email,
+          )
+        ],
+      );
+      await ContactsService.addContact(
+        newContact,
+      );
+      DSToast.show(text: 'success_save_address_list'.tr);
+    } catch (error) {
+      Logger().debug('saveLinkManToAddressList', error: error);
     }
   }
 
   /// 分享名片
   void share() {
     if (!isLookEachOther()) {
-      DSToast.show(text: '该企业设置了不可分享');
+      DSToast.show(text: 'no_permissions_share'.tr);
       return;
     }
 
-    Share.show(action: 3);
+    Share.shareCard(cardData: _cardDetailController.cardDetails);
   }
 
   /// 名片商城
@@ -691,12 +754,10 @@ class BusinessCardController extends GetxController
           _cardDetailController.cardDetails.merchantCode ?? '';
       final hisClerkId = _cardDetailController.cardDetails.clerkId ?? '';
       final hisUserId = _cardDetailController.cardDetails.userId ?? '';
-      final clerkId =
-          _exchangeList.value[_currentExchangeItem.value].clerkId ?? '';
+      final clerkId = _exchangeList[_currentExchangeItem.value].clerkId ?? '';
       final merchantCode =
-          _exchangeList.value[_currentExchangeItem.value].merchantCode ?? '';
-      final userId =
-          _exchangeList.value[_currentExchangeItem.value].userId ?? '';
+          _exchangeList[_currentExchangeItem.value].merchantCode ?? '';
+      final userId = _exchangeList[_currentExchangeItem.value].userId ?? '';
 
       final _result = await updateExchangeClerkApply(
         hisMerchantCode: hisMerchantCode,
