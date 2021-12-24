@@ -24,11 +24,7 @@ class LiveShortVideoDraftListPage extends StatefulWidget {
 }
 
 class _LiveShortVideoDraftListPageState
-    extends State<LiveShortVideoDraftListPage>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
-
+    extends State<LiveShortVideoDraftListPage> {
   /// 短视频控制器
   final _shortVideoController = Get.find<LiveStartShortVideoController>();
 
@@ -48,7 +44,6 @@ class _LiveShortVideoDraftListPageState
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     return Scaffold(
       backgroundColor: context.color_white,
       resizeToAvoidBottomInset: false,

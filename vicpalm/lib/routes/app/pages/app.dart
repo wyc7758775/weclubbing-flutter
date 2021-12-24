@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:com_weclubbing_vicpalm/routes/base/pages/not_find.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -99,6 +100,7 @@ class _AppState extends State<App> {
             navigatorObservers: [
               ...navigatorObservers,
               routerObserver,
+              autoHideKeyboardRouteObserver,
             ],
             useInheritedMediaQuery: true,
             builder: (BuildContext context, Widget? child) {

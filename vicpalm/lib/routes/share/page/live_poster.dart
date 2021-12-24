@@ -2,6 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
@@ -297,13 +298,13 @@ class _LivePosterState extends State<LivePoster> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
                             child: DSImage.network(
-                              roomInfo.bgUrl ?? "",
+                              merchantInfo.merchant?.headimg ?? "",
                               width: imgHead,
                               height: imgHead,
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,22 +314,27 @@ class _LivePosterState extends State<LivePoster> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        roomInfo.name ?? "",
+                                        merchantInfo.merchant?.name ?? "",
                                         style: TextStyle(
                                             color: DSColors.black3,
-                                            fontSize: 13),
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                   ],
                                 ),
-                                Text(
-                                  merchantInfo.merchant?.tagName ?? "",
-                                  style: TextStyle(
-                                      color: DSColors.primaryColor,
-                                      fontSize: 10),
-                                )
+                                Obx(() {
+                                  return Text(
+                                    merchantInfo.merchant?.tagName ?? "",
+                                    style: TextStyle(
+                                        color: indicatorIndex.value == 0
+                                            ? DSColors.primaryColor
+                                            : Colors.deepPurple,
+                                        fontSize: 10),
+                                  );
+                                }),
                               ],
                             ),
                           )
@@ -339,7 +345,7 @@ class _LivePosterState extends State<LivePoster> {
                   Column(
                     children: [
                       if ((shareData.miniQrcode ?? "").isNotEmpty)
-                        Image.network(
+                        DSImage.network(
                           shareData.miniQrcode ?? "",
                           width: qrCodeImg,
                           height: qrCodeImg,
@@ -420,7 +426,6 @@ class _LivePosterState extends State<LivePoster> {
 
   ///
   Future<void> click(int index) async {
-    //TODO 大帝，在这里写分享直播
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;
@@ -446,16 +451,7 @@ class _LivePosterState extends State<LivePoster> {
             );
           }
         } else if (index == 3) {
-          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
-          if (result["isSuccess"] as bool) {
-            DSToast.show(
-              text: '海报已保存到相册',
-            );
-          } else {
-            DSToast.show(
-              text: '保存失败，请检查权限',
-            );
-          }
+          Util.save(url: shareData.miniQrcode ?? "");
         }
       }
     } catch (e) {

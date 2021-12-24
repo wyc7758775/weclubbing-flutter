@@ -4,85 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-/// create by 韦斌 on 2021/8/5 15:33
-/// 说明: 基础组件-分享名片
-class ShareCardBoxPage extends StatelessWidget {
-  /// 头像
-  final String? headimg;
-
-  /// 名字
-  final String? name;
-
-  /// 职位
-  final String? position;
-
-  /// 电话
-  final String? phone;
-
-  /// 微信
-  final String? wx;
-
-  ///公司名字
-  final String? merchantName;
-
-  /// 公司地址
-  final String? merchantAddr;
-
-  /// 提示文字
-  final String? sharePromptText;
-
-  /// 点击电话按钮回调
-  final Function? onPhonePress;
-
-  /// 点击分享回调
-  final Function? onShareCard;
-
-  /// 构造函数
-  const ShareCardBoxPage({
-    Key? key,
-    this.headimg,
-    this.name,
-    this.position,
-    this.phone,
-    this.wx,
-    this.merchantName,
-    this.merchantAddr,
-    this.sharePromptText = "分享名片",
-    this.onPhonePress,
-    this.onShareCard,
-  }) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ShareCardPage(
-            headimg: headimg,
-            name: name,
-            position: position,
-            phone: phone,
-            wx: wx,
-            merchantName: merchantName,
-            merchantAddr: merchantAddr,
-            onPhonePress: onPhonePress,
-          ),
-          BtnPage(
-            sharePromptText: sharePromptText,
-            onShareCard: onShareCard,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// create by 韦斌 on 2021/12/21 11:33
-/// 说明: 卡片
+/// 说明: 海报和视频名片分享卡片
 class ShareCardPage extends StatelessWidget {
   /// 头像
   final String? headimg;
@@ -124,7 +47,7 @@ class ShareCardPage extends StatelessWidget {
   ///
   Widget listView({String? text}) {
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: 8),
       child: Text(
         text ?? "",
         overflow: TextOverflow.ellipsis,
@@ -140,7 +63,7 @@ class ShareCardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width,
+      // width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         color: context.color_primary,
         borderRadius: BorderRadius.circular(context.wbSize.s10),
@@ -182,15 +105,25 @@ class ShareCardPage extends StatelessWidget {
                       width: 2,
                       color: DSColors.white,
                     ),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                        headimg ?? "",
-                      ),
-                      fit: BoxFit.fill,
+                    // image: DecorationImage(
+                    //   image: NetworkImage(
+                    //     headimg ?? "",
+                    //   ),
+                    //   fit: BoxFit.fill,
+                    // ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: DSImage.network(
+                      headimg ?? "",
+                      width: 60,
+                      height: 60,
+                      fit: BoxFit.cover,
                     ),
                   ),
                 ),
                 Expanded(
+                  flex: 2,
                   child: Container(
                     padding: const EdgeInsets.only(
                       left: 10,
@@ -225,25 +158,27 @@ class ShareCardPage extends StatelessWidget {
                   height: 50,
                   color: DSColors.white,
                 ),
-                DSTouchable(
-                  onPress: () {
-                    if (onPhonePress != null) {
-                      onPhonePress!();
-                    }
-                  },
-                  child: SizedBox(
-                    width: 60,
-                    child: Icon(
-                      Icons.phone_enabled,
-                      color: DSColors.white,
+                Expanded(
+                  flex: 1,
+                  child: Center(
+                    child: DSTouchable(
+                      onPress: () {
+                        if (onPhonePress != null) {
+                          onPhonePress!();
+                        }
+                      },
+                      child: Icon(
+                        Icons.phone_enabled,
+                        color: DSColors.white,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            // const SizedBox(
+            //   height: 8,
+            // ),
             if (wx != null)
               listView(
                 text: "微信: $wx",
@@ -263,42 +198,148 @@ class ShareCardPage extends StatelessWidget {
   }
 }
 
-/// create by 韦斌 on 2021/12/21 11:33
-/// 说明: 按钮
-class BtnPage extends StatelessWidget {
+/// create by 韦斌 on 2021/12/22 15:49
+/// 说明: 贺卡名片分享卡片
+class FestivalShareCardPage extends StatelessWidget {
+  /// 头像
+  final String? headimg;
+
+  /// 大背景图
+  final String? bgskinUrl;
+
+  /// 动图
+  final String? imgUrl;
+
+  /// 名字
+  final String? name;
+
+  /// 职位
+  final String? position;
+
+  ///公司名字
+  final String? merchantName;
+
   /// 构造函数
-  const BtnPage({
-    this.sharePromptText,
-    this.onShareCard,
+  const FestivalShareCardPage({
     Key? key,
+    this.headimg,
+    this.bgskinUrl,
+    this.imgUrl,
+    this.name,
+    this.position,
+    this.merchantName,
   }) : super(key: key);
-
-  /// 提示文字
-  final String? sharePromptText;
-
-  /// 点击分享回调
-  final Function? onShareCard;
 
   @override
   Widget build(BuildContext context) {
-    return DSTouchable(
-      onPress: () {
-        if (onShareCard != null) {
-          onShareCard!();
-        }
-      },
-      child: Container(
-        margin: const EdgeInsets.only(top: 30),
-        padding: const EdgeInsets.symmetric(
-          vertical: 5,
+    return Container(
+      padding: EdgeInsets.all(context.wbSize.copyWith(s2: 24).s2),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: NetworkImage(bgskinUrl ?? ""),
+          fit: BoxFit.fitWidth,
         ),
-        width: MediaQuery.of(context).size.width,
-        // height: 100,
-        color: context.color_primary,
-        alignment: Alignment.center,
-        child: Text(
-          sharePromptText ?? "分享名片",
-          style: context.t16.color_ffffff(context),
+      ),
+      child: Container(
+        padding: EdgeInsets.all(context.wbSize.s8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(
+            color: const Color(0xffffd45a), //边框颜色 ffd45a
+            width: 2, //边框宽度
+          ),
+          borderRadius: BorderRadius.circular(context.wbSize.radius12),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Expanded(
+              flex: 2,
+              child: DSImage.network(
+                imgUrl ?? "",
+                // width: 150,
+                // fit: BoxFit.fill,
+                // height: 110,
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(context.wbSize.radius4),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: DSImage.network(
+                          headimg ?? "",
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: context.wbSize.s6,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  name ?? "",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.t12,
+                                ),
+                              ),
+                              SizedBox(
+                                width: context.wbSize.s6,
+                              ),
+                              Text(
+                                position ?? "",
+                                style: context.t12,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  merchantName ?? "",
+                                  style: context.t11.copyWith(fontSize: 10),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(left: context.wbSize.s6),
+                      width: 1,
+                      height: context.wbSize.copyWith(s2: 43).s2 - 10,
+                      color: context.color_858c96,
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Icon(
+                        Icons.phone_enabled,
+                        color: context.color_primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -658,13 +658,15 @@ class OrderController extends GetxController with OrderMakeService {
               // maxLines: 3,
               // minLines: 1,
               decoration: InputDecoration(
-                  // isDense: true,
-                  border: InputBorder.none,
-                  hintText: OrderString.victualCode,
-                  hintStyle: TextStyle(
-                      color: DSColors.color_CC,
-                      fontSize: CustomTheme.fontSize14),
-                  contentPadding: EdgeInsets.zero),
+                // isDense: true,
+                border: InputBorder.none,
+                hintText: OrderString.victualCode,
+                hintStyle: TextStyle(
+                  color: DSColors.color_CC,
+                  fontSize: CustomTheme.fontSize14,
+                ),
+                contentPadding: EdgeInsets.zero,
+              ),
               onChanged: (String text) {
                 trackingNumber = text;
               },
@@ -673,10 +675,15 @@ class OrderController extends GetxController with OrderMakeService {
         ),
         onConfirm: () async {
           final loadingFn = DSToast.show(type: DSToastType.loading);
+          if (trackingNumber.trim() == '') {
+            DSToast.show(text: '串码不能为空');
+            return;
+          }
           try {
             await submitTrackingNumber(
-                orderCode: order.items?.first.code ?? '',
-                trackingNumber: trackingNumber);
+              orderCode: order.items?.first.code ?? '',
+              trackingNumber: trackingNumber,
+            );
             DSToast.show(text: '确认收货成功');
           } catch (error, stackTrace) {
             DSToast.show(text: '出现异常');

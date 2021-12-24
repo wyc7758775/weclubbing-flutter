@@ -13,10 +13,11 @@ import 'package:com_weclubbing_vicpalm/constants/env.dart';
 import 'package:dio/adapter.dart';
 import 'package:dio/dio.dart' hide LogInterceptor;
 import 'package:dio/native_imp.dart';
-import 'package:dio_http_cache/dio_http_cache.dart';
 import 'package:get/get.dart' as get_x;
 import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
+import 'interceptors/cache_interceptor.dart';
 
 /// api 客户端 dio
 class ApiClient extends DioForNative {
@@ -85,14 +86,7 @@ class ApiClient extends DioForNative {
     interceptors.add(RequestBadNetworkErrorInterceptor());
 
     /// 网络请求缓存
-    interceptors.add(
-      DioCacheManager(
-        CacheConfig(
-          baseUrl: options.baseUrl,
-          defaultMaxAge: const Duration(hours: 1),
-        ),
-      ).interceptor as Interceptor,
-    );
+    interceptors.add(CacheInterceptor());
 
     /// 设置 response 拦截器(请注意顺序)
     interceptors.add(ResponseInternalServerErrorInterceptor());

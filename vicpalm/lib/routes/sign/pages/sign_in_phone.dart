@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/check_agreement.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/sign_in_other.dart';
+import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -67,69 +68,76 @@ class SignInPhonePage extends GetView<SignController> {
               ),
             ],
           ),
-          TextField(
-            inputFormatters: [
-              DSTextInputMaskFormatter(mask: '[00000000000]'),
-            ],
-            autofocus: true,
-            autocorrect: false,
-            enableSuggestions: false,
-            scrollPadding: EdgeInsets.zero,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              contentPadding: EdgeInsets.symmetric(vertical: 16),
-              hintText: '请输入手机号码',
-              enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
-              ),
-              focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: CustomTheme.primary, width: 0.5),
-              ),
-            ),
-            buildCounter: (
-              BuildContext context, {
-              required int currentLength,
-              required int? maxLength,
-              required bool isFocused,
-            }) =>
-                null,
-            maxLength: 11,
-            onChanged: _handlePhoneChange,
-          ),
-          const SizedBox(height: 20),
-          Obx(
-            () => TextField(
-              obscureText: !controller.signInPasswordVisible,
+          AutoHideKeyboard.multi(
+            tag: SignPageKeys.signInPhone,
+            child: TextField(
+              inputFormatters: [
+                DSTextInputMaskFormatter(mask: '[00000000000]'),
+              ],
+              autofocus: true,
               autocorrect: false,
               enableSuggestions: false,
               scrollPadding: EdgeInsets.zero,
-              keyboardType: TextInputType.visiblePassword,
-              decoration: InputDecoration(
-                suffixIcon: DSTouchable(
-                  onPress: _toggleSignInPasswordVisible,
-                  child: !controller.signInPasswordVisible
-                      ? const DSIcon(
-                          icon: Icons.visibility_off_outlined,
-                          size: 20,
-                          color: CustomTheme.gray,
-                        )
-                      : const DSIcon(
-                          icon: Icons.visibility_outlined,
-                          size: 20,
-                          color: CustomTheme.gray,
-                        ),
-                ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                hintText: '请输入账号密码',
-                enabledBorder: const UnderlineInputBorder(
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                contentPadding: EdgeInsets.symmetric(vertical: 16),
+                hintText: '请输入手机号码',
+                enabledBorder: UnderlineInputBorder(
                   borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
                 ),
-                focusedBorder: const UnderlineInputBorder(
+                focusedBorder: UnderlineInputBorder(
                   borderSide:
                       BorderSide(color: CustomTheme.primary, width: 0.5),
                 ),
               ),
-              onChanged: _handlePasswordChange,
+              buildCounter: (
+                BuildContext context, {
+                required int currentLength,
+                required int? maxLength,
+                required bool isFocused,
+              }) =>
+                  null,
+              maxLength: 11,
+              onChanged: _handlePhoneChange,
+            ),
+          ),
+          const SizedBox(height: 20),
+          AutoHideKeyboard.multi(
+            tag: SignPageKeys.signInPhone,
+            child: Obx(
+              () => TextField(
+                obscureText: !controller.signInPasswordVisible,
+                autocorrect: false,
+                enableSuggestions: false,
+                scrollPadding: EdgeInsets.zero,
+                keyboardType: TextInputType.visiblePassword,
+                decoration: InputDecoration(
+                  suffixIcon: DSTouchable(
+                    onPress: _toggleSignInPasswordVisible,
+                    child: !controller.signInPasswordVisible
+                        ? const DSIcon(
+                            icon: Icons.visibility_off_outlined,
+                            size: 20,
+                            color: CustomTheme.gray,
+                          )
+                        : const DSIcon(
+                            icon: Icons.visibility_outlined,
+                            size: 20,
+                            color: CustomTheme.gray,
+                          ),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                  hintText: '请输入账号密码(6-18位字符)',
+                  enabledBorder: const UnderlineInputBorder(
+                    borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+                  ),
+                  focusedBorder: const UnderlineInputBorder(
+                    borderSide:
+                        BorderSide(color: CustomTheme.primary, width: 0.5),
+                  ),
+                ),
+                onChanged: _handlePasswordChange,
+              ),
             ),
           ),
           const SizedBox(height: 20),

@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_reset_password_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/check_agreement.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
+import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -62,45 +63,52 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
           ),
           Padding(
             padding: const EdgeInsets.only(top: 20),
-            child: TextField(
-              inputFormatters: [
-                DSTextInputMaskFormatter(mask: '[00000000000]'),
-              ],
-              autocorrect: false,
-              enableSuggestions: false,
-              scrollPadding: EdgeInsets.zero,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                contentPadding: EdgeInsets.symmetric(vertical: 16),
-                hintText: '请输入手机号码',
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+            child: AutoHideKeyboard.multi(
+              enabled: !controller.signController.isSignIn,
+              tag: SignPageKeys.signResetPassword,
+              child: TextField(
+                controller: controller.signResetPasswordPhoneController,
+                enabled: !controller.signController.isSignIn,
+                inputFormatters: [
+                  DSTextInputMaskFormatter(mask: '[00000000000]'),
+                ],
+                autocorrect: false,
+                enableSuggestions: false,
+                scrollPadding: EdgeInsets.zero,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(vertical: 16),
+                  hintText: '请输入手机号码',
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide:
+                        BorderSide(color: CustomTheme.primary, width: 0.5),
+                  ),
                 ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide:
-                      BorderSide(color: CustomTheme.primary, width: 0.5),
-                ),
+                buildCounter: (
+                  BuildContext context, {
+                  required int currentLength,
+                  required int? maxLength,
+                  required bool isFocused,
+                }) =>
+                    null,
+                maxLength: 11,
+                onChanged: _handlePhoneChange,
               ),
-              buildCounter: (
-                BuildContext context, {
-                required int currentLength,
-                required int? maxLength,
-                required bool isFocused,
-              }) =>
-                  null,
-              maxLength: 11,
-              onChanged: _handlePhoneChange,
             ),
           ),
-          Obx(
-            () {
-              final _textStyle =
-                  CustomTheme.body.copyWith(color: CustomTheme.primary);
-              return Padding(
-                padding: const EdgeInsets.only(top: 20),
-                child: TextField(
+          Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: AutoHideKeyboard.multi(
+              tag: SignPageKeys.signResetPassword,
+              child: Obx(() {
+                final _textStyle =
+                    CustomTheme.body.copyWith(color: CustomTheme.primary);
+                return TextField(
                   inputFormatters: [
-                    DSTextInputMaskFormatter(mask: '[000099]'),
+                    DSTextInputMaskFormatter(mask: '[000000]'),
                   ],
                   autocorrect: false,
                   enableSuggestions: false,
@@ -153,84 +161,92 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                       null,
                   maxLength: 6,
                   onChanged: _handlePhoneCodeChange,
-                ),
-              );
-            },
-          ),
-          Obx(
-            () => Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: TextField(
-                obscureText: !controller.signResetPasswordVisible,
-                autocorrect: false,
-                enableSuggestions: false,
-                scrollPadding: EdgeInsets.zero,
-                keyboardType: TextInputType.visiblePassword,
-                decoration: InputDecoration(
-                  suffixIcon: DSTouchable(
-                    onPress: _toggleSignInPasswordVisible,
-                    child: !controller.signResetPasswordVisible
-                        ? const DSIcon(
-                            icon: Icons.visibility_off_outlined,
-                            size: 20,
-                            color: CustomTheme.gray,
-                          )
-                        : const DSIcon(
-                            icon: Icons.visibility_outlined,
-                            size: 20,
-                            color: CustomTheme.gray,
-                          ),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  hintText: '请输入账号密码',
-                  enabledBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
-                  ),
-                  focusedBorder: const UnderlineInputBorder(
-                    borderSide:
-                        BorderSide(color: CustomTheme.primary, width: 0.5),
-                  ),
-                ),
-                onChanged: _handlePasswordChange,
-              ),
+                );
+              }),
             ),
           ),
-          Obx(
-            () => Padding(
-              padding: const EdgeInsets.only(top: 20),
-              child: TextField(
-                obscureText: !controller.signResetPassword2Visible,
-                autocorrect: false,
-                enableSuggestions: false,
-                scrollPadding: EdgeInsets.zero,
-                keyboardType: TextInputType.visiblePassword,
-                decoration: InputDecoration(
-                  suffixIcon: DSTouchable(
-                    onPress: _toggleSignInPassword2Visible,
-                    child: !controller.signResetPassword2Visible
-                        ? const DSIcon(
-                            icon: Icons.visibility_off_outlined,
-                            size: 20,
-                            color: CustomTheme.gray,
-                          )
-                        : const DSIcon(
-                            icon: Icons.visibility_outlined,
-                            size: 20,
-                            color: CustomTheme.gray,
-                          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: AutoHideKeyboard.multi(
+              tag: SignPageKeys.signResetPassword,
+              child: Obx(() {
+                return TextField(
+                  obscureText: !controller.signResetPasswordVisible,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.visiblePassword,
+                  decoration: InputDecoration(
+                    suffixIcon: DSTouchable(
+                      onPress: _toggleSignInPasswordVisible,
+                      child: !controller.signResetPasswordVisible
+                          ? const DSIcon(
+                              icon: Icons.visibility_off_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            )
+                          : const DSIcon(
+                              icon: Icons.visibility_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            ),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请输入账号密码(6-18位字符)',
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
+                    ),
                   ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  hintText: '请确认账号密码',
-                  enabledBorder: const UnderlineInputBorder(
-                    borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+                  onChanged: _handlePasswordChange,
+                );
+              }),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: AutoHideKeyboard.multi(
+              tag: SignPageKeys.signResetPassword,
+              child: Obx(() {
+                return TextField(
+                  obscureText: !controller.signResetPassword2Visible,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  scrollPadding: EdgeInsets.zero,
+                  keyboardType: TextInputType.visiblePassword,
+                  decoration: InputDecoration(
+                    suffixIcon: DSTouchable(
+                      onPress: _toggleSignInPassword2Visible,
+                      child: !controller.signResetPassword2Visible
+                          ? const DSIcon(
+                              icon: Icons.visibility_off_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            )
+                          : const DSIcon(
+                              icon: Icons.visibility_outlined,
+                              size: 20,
+                              color: CustomTheme.gray,
+                            ),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                    hintText: '请确认账号密码(6-18位字符)',
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.gray, width: 0.5),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide:
+                          BorderSide(color: CustomTheme.primary, width: 0.5),
+                    ),
                   ),
-                  focusedBorder: const UnderlineInputBorder(
-                    borderSide:
-                        BorderSide(color: CustomTheme.primary, width: 0.5),
-                  ),
-                ),
-                onChanged: _handlePassword2Change,
-              ),
+                  onChanged: _handlePassword2Change,
+                );
+              }),
             ),
           ),
           const SizedBox(height: 20),

@@ -95,7 +95,6 @@ class AddressController extends GetxController with AddressService {
   ///选择地址
   void chooseAdder(int index) {
     _customerChooseAddress(customerAddressList[index]);
-    Get.back<dynamic>();
   }
 
   ///编辑地址

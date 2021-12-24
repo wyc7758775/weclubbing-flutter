@@ -224,6 +224,11 @@ getGoodsInfoResponseDataFromJson(
   if (json['tagName'] != null) {
     data.tagName = json['tagName'].toString();
   }
+  if (json['categoryCodes'] != null) {
+    data.categoryCodes = (json['categoryCodes'] as List)
+        .map((v) => CategoryCodesEntity().fromJson(v))
+        .toList();
+  }
   if (json['url'] != null) {
     data.url = json['url'].toString();
   }
@@ -265,6 +270,11 @@ getGoodsInfoResponseDataFromJson(
   if (json['inRewardEventProduct'] != null) {
     data.inRewardEventProduct = (json['inRewardEventProduct'] as List)
         .map((v) => GetGoodsInfoInRewardEventProduct().fromJson(v))
+        .toList();
+  }
+  if (json['originalEventProducts'] != null) {
+    data.originalEventProducts = (json['originalEventProducts'] as List)
+        .map((v) => GetGoodsInfoOriginalEventProduct().fromJson(v))
         .toList();
   }
   return data;
@@ -332,6 +342,8 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(
   data['provinceCode'] = entity.provinceCode;
   data['eventSales'] = entity.eventSales?.toJson();
   data['tagName'] = entity.tagName;
+  data['categoryCodes'] =
+      entity.categoryCodes?.map((v) => v.toJson())?.toList();
   data['url'] = entity.url;
   data['typeCode'] = entity.typeCode;
   data['productCode'] = entity.productCode;
@@ -344,6 +356,8 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(
   data['discounPriceYuan'] = entity.discounPriceYuan;
   data['inRewardEventProduct'] =
       entity.inRewardEventProduct?.map((v) => v.toJson())?.toList();
+  data['originalEventProducts'] =
+      entity.originalEventProducts?.map((v) => v.toJson())?.toList();
   return data;
 }
 
@@ -410,6 +424,49 @@ Map<String, dynamic> getGoodsInfoInRewardEventProductToJson(
   data['causePartnerBonus'] = entity.causePartnerBonus;
   data['discountPrice'] = entity.discountPrice;
   data['inRewardEventCode'] = entity.inRewardEventCode;
+  data['id'] = entity.id;
+  return data;
+}
+
+getGoodsInfoOriginalEventProductFromJson(
+    GetGoodsInfoOriginalEventProduct data, Map<String, dynamic> json) {
+  if (json['skuProperties'] != null) {
+    data.skuProperties = json['skuProperties'].toString();
+  }
+  if (json['referencePrice'] != null) {
+    data.referencePrice = json['referencePrice'] is String
+        ? int.tryParse(json['referencePrice'])
+        : json['referencePrice'].toInt();
+  }
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['onshelfCode'] != null) {
+    data.onshelfCode = json['onshelfCode'].toString();
+  }
+  if (json['discountPrice'] != null) {
+    data.discountPrice = json['discountPrice'] is String
+        ? int.tryParse(json['discountPrice'])
+        : json['discountPrice'].toInt();
+  }
+  if (json['originalEventCode'] != null) {
+    data.originalEventCode = json['originalEventCode'].toString();
+  }
+  if (json['id'] != null) {
+    data.id = json['id'].toString();
+  }
+  return data;
+}
+
+Map<String, dynamic> getGoodsInfoOriginalEventProductToJson(
+    GetGoodsInfoOriginalEventProduct entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['skuProperties'] = entity.skuProperties;
+  data['referencePrice'] = entity.referencePrice;
+  data['code'] = entity.code;
+  data['onshelfCode'] = entity.onshelfCode;
+  data['discountPrice'] = entity.discountPrice;
+  data['originalEventCode'] = entity.originalEventCode;
   data['id'] = entity.id;
   return data;
 }
@@ -2056,5 +2113,29 @@ Map<String, dynamic> getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(
   data['name'] = entity.name;
   data['id'] = entity.id;
   data['lat'] = entity.lat;
+  return data;
+}
+
+categoryCodesEntityFromJson(
+    CategoryCodesEntity data, Map<String, dynamic> json) {
+  if (json['code'] != null) {
+    data.code = json['code'].toString();
+  }
+  if (json['name'] != null) {
+    data.name = json['name'].toString();
+  }
+  if (json['count'] != null) {
+    data.count = json['count'] is String
+        ? int.tryParse(json['count'])
+        : json['count'].toInt();
+  }
+  return data;
+}
+
+Map<String, dynamic> categoryCodesEntityToJson(CategoryCodesEntity entity) {
+  final Map<String, dynamic> data = new Map<String, dynamic>();
+  data['code'] = entity.code;
+  data['name'] = entity.name;
+  data['count'] = entity.count;
   return data;
 }

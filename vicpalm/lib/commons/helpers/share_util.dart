@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:fluwx/fluwx.dart' as fluwx;
+import 'package:fluwx/fluwx.dart';
 
 ///[WXScene.SESSION]会话
 ///[WXScene.TIMELINE]朋友圈
@@ -169,10 +170,11 @@ class ShareUtil {
     final model = fluwx.WeChatShareMiniProgramModel(
       webPageUrl: webPageUrl,
       userName: userName,
-      path: path ?? "/",
+      path: webPageUrl,
       title: title,
       description: description,
       thumbnail: getWeChatImage(image, imagePath, source),
+      miniProgramType: WXMiniProgramType.PREVIEW,
     );
 
     fluwx.shareToWeChat(model);

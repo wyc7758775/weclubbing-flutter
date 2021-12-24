@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/routes/sign/bindings/sign_bind_phone_bind
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_bind_phone_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/widgets/footer.dart';
+import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyboard.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -63,34 +64,37 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
           ),
           Padding(
             padding: const EdgeInsets.only(top: 20),
-            child: TextField(
-              inputFormatters: [
-                DSTextInputMaskFormatter(mask: '[00000000000]'),
-              ],
-              autocorrect: false,
-              enableSuggestions: false,
-              scrollPadding: EdgeInsets.zero,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                contentPadding: EdgeInsets.symmetric(vertical: 16),
-                hintText: '请输入手机号码',
-                enabledBorder: UnderlineInputBorder(
-                  borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+            child: AutoHideKeyboard.multi(
+              tag: SignPageKeys.signBindPhone,
+              child: TextField(
+                inputFormatters: [
+                  DSTextInputMaskFormatter(mask: '[00000000000]'),
+                ],
+                autocorrect: false,
+                enableSuggestions: false,
+                scrollPadding: EdgeInsets.zero,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  contentPadding: EdgeInsets.symmetric(vertical: 16),
+                  hintText: '请输入手机号码',
+                  enabledBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide:
+                        BorderSide(color: CustomTheme.primary, width: 0.5),
+                  ),
                 ),
-                focusedBorder: UnderlineInputBorder(
-                  borderSide:
-                      BorderSide(color: CustomTheme.primary, width: 0.5),
-                ),
+                buildCounter: (
+                  BuildContext context, {
+                  required int currentLength,
+                  required int? maxLength,
+                  required bool isFocused,
+                }) =>
+                    null,
+                maxLength: 11,
+                onChanged: _handlePhoneChange,
               ),
-              buildCounter: (
-                BuildContext context, {
-                required int currentLength,
-                required int? maxLength,
-                required bool isFocused,
-              }) =>
-                  null,
-              maxLength: 11,
-              onChanged: _handlePhoneChange,
             ),
           ),
           Obx(
@@ -99,61 +103,64 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
                   CustomTheme.body.copyWith(color: CustomTheme.primary);
               return Padding(
                 padding: const EdgeInsets.only(top: 20),
-                child: TextField(
-                  inputFormatters: [
-                    DSTextInputMaskFormatter(mask: '[000099]'),
-                  ],
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  scrollPadding: EdgeInsets.zero,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    suffixIcon: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        DSButton(
-                          disabled: controller.isCountDown,
-                          onPress: _getSignInWechatBindPhoneCode,
-                          type: DSButtonType.primary,
-                          plain: true,
-                          children: [
-                            if (!controller.isCountDown)
-                              DSText(data: '获取验证码', style: _textStyle)
-                            else
-                              Container(
-                                width: 24,
-                                alignment: Alignment.center,
-                                child: DSCountdown(
-                                  duration: controller.countDownDuration,
-                                  textStyle: _textStyle,
-                                  onChange: (value) {},
-                                  onFinished: controller.finishCountDown,
+                child: AutoHideKeyboard.multi(
+                  tag: SignPageKeys.signBindPhone,
+                  child: TextField(
+                    inputFormatters: [
+                      DSTextInputMaskFormatter(mask: '[000000]'),
+                    ],
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    scrollPadding: EdgeInsets.zero,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          DSButton(
+                            disabled: controller.isCountDown,
+                            onPress: _getSignInWechatBindPhoneCode,
+                            type: DSButtonType.primary,
+                            plain: true,
+                            children: [
+                              if (!controller.isCountDown)
+                                DSText(data: '获取验证码', style: _textStyle)
+                              else
+                                Container(
+                                  width: 24,
+                                  alignment: Alignment.center,
+                                  child: DSCountdown(
+                                    duration: controller.countDownDuration,
+                                    textStyle: _textStyle,
+                                    onChange: (value) {},
+                                    onFinished: controller.finishCountDown,
+                                  ),
                                 ),
-                              ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                      hintText: '请输入验证码',
+                      enabledBorder: const UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: CustomTheme.gray, width: 0.5),
+                      ),
+                      focusedBorder: const UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: CustomTheme.primary, width: 0.5),
+                      ),
                     ),
-                    contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                    hintText: '请输入验证码',
-                    enabledBorder: const UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: CustomTheme.gray, width: 0.5),
-                    ),
-                    focusedBorder: const UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: CustomTheme.primary, width: 0.5),
-                    ),
+                    buildCounter: (
+                      BuildContext context, {
+                      required int currentLength,
+                      required int? maxLength,
+                      required bool isFocused,
+                    }) =>
+                        null,
+                    maxLength: 6,
+                    onChanged: _handlePhoneCodeChange,
                   ),
-                  buildCounter: (
-                    BuildContext context, {
-                    required int currentLength,
-                    required int? maxLength,
-                    required bool isFocused,
-                  }) =>
-                      null,
-                  maxLength: 6,
-                  onChanged: _handlePhoneCodeChange,
                 ),
               );
             },

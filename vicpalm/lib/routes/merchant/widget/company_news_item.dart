@@ -1,18 +1,24 @@
 import 'dart:convert';
 
+import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/controllers/company_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/pages/merchant_details.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/tag_type_goods/tag_type_goods.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:im_flutter_sdk/im_flutter_sdk.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -69,6 +75,8 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   /// 图片横竖
   final isVertical = false.obs;
+
+  String isFavorite = "0";
 
   @override
   Widget build(BuildContext context) {
@@ -365,6 +373,8 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
       });
     }
 
+    news.poster = fileList[0]["image"].toString();
+
     return DSTouchable(
       onPress: () {
         Get.toNamed<dynamic>(CompanyPageKeys.merchantNewsDetails,
@@ -591,10 +601,15 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
   ///
   Widget getFoot() {
     /// 是否收藏的状态，是用实体的params里的isFavorite字段，小梁说的，前人就是这么做的
-    dynamic params = json.decode(news.params ?? "");
-    String isFavorite = "0";
-    if (params["isFavorites"] != null) {
-      isFavorite = params["isFavorites"].toString();
+    if (news.params != null) {
+      try {
+        dynamic params = json.decode(news.params ?? "");
+        if (params["isFavorites"] != null) {
+          isFavorite = params["isFavorites"].toString();
+        }
+      } catch (e) {
+        Logger().debug(e.toString());
+      }
     }
     return Row(
       children: [
@@ -829,16 +844,25 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
 
   /// 举报商家
   void reportMerchant() {
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
     Get.toNamed<dynamic>(UserPageKeys.promoter);
   }
 
   /// 喜欢
   void likeAction() async {
-    final temp = await Get.find<CompanyController>().collectionNews(
-        newId: news.id ?? "", collection: !(news.isLike ?? false));
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
+
+    final temp = await Get.find<CompanyController>()
+        .collectionNews(newId: news.id ?? "", collection: isFavorite != "1");
 
     if (temp) {
-      if (!(news.isLike ?? false)) {
+      if (isFavorite == "0") {
         DSToast.show(text: "已收藏");
       } else {
         DSToast.show(text: "已取消收藏");
@@ -858,10 +882,28 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
   }
 
   /// 分享
-  void share() {}
+  void share() {
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
+    Share.shareNews(news: news);
+  }
 
   /// 联系
-  void contact() {}
+  void contact() {
+    if (Get.find<UserController>().userInfo.id == null) {
+      Get.toNamed<dynamic>(SignPageKeys.signIn);
+      return;
+    }
+    Get.toNamed<void>(
+      IMPageKeys.imChatDetail,
+      arguments: IMChatDetailPageProps(
+        id: news.merchant!.id!,
+        type: EMConversationType.GroupChat,
+      ),
+    );
+  }
 }
 
 /// 企业类型动态 action = "merchant"

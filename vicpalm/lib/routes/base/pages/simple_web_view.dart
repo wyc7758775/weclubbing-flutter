@@ -40,6 +40,8 @@ class SimpleWebView extends StatefulWidget {
 }
 
 class _SimpleWebViewState extends State<SimpleWebView> {
+  late WebViewController _controller;
+
   @override
   Widget build(BuildContext context) {
     final _arguments = Get.arguments as SimpleWebViewProps?;
@@ -52,7 +54,20 @@ class _SimpleWebViewState extends State<SimpleWebView> {
 
     Widget _body = const SizedBox.shrink();
     if (_props != null && _props.url != null) {
-      _body = WebView(initialUrl: _props.url);
+      _body = WebView(
+        initialUrl: _props.url,
+        javascriptMode: JavascriptMode.unrestricted,
+        onPageFinished: (_) async {
+          await _controller.runJavascript(
+            "var meta = document.createElement('meta'); meta.setAttribute('name', 'viewport'); meta.setAttribute('content', 'width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover'); document.getElementsByTagName('head')[0].appendChild(meta);",
+          );
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+          _controller.scrollTo(0, 0);
+        },
+        onWebViewCreated: (controller) {
+          _controller = controller;
+        },
+      );
     }
 
     return Scaffold(

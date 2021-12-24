@@ -325,10 +325,17 @@ class _InvitePartnersState extends State<InvitePartners> {
           /// 朋友圈
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
         } else if (index == 2) {
-          await ImageGallerySaver.saveImage(pngBytes);
-          DSToast.show(
-            text: '海报已保存到相册',
-          );
+          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
+
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '海报已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       }
     } catch (e) {
@@ -345,6 +352,7 @@ class _InvitePartnersState extends State<InvitePartners> {
     double bottomText = 0,
     double imgHead = 0,
     double qrCodeImg = 0,
+    double? zoom,
   }) {
     return SizedBox(
       width: width,
@@ -399,8 +407,8 @@ class _InvitePartnersState extends State<InvitePartners> {
                                             "名字",
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 14,
+                                        style: TextStyle(
+                                          fontSize: 14 * (zoom ?? 1.0),
                                         ),
                                       ),
                                       Text(
@@ -408,7 +416,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                                                 .merchantInfo.tagName ??
                                             "标签",
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 12 * (zoom ?? 1.0),
                                           color: item["color"] as Color,
                                         ),
                                       ),
@@ -443,8 +451,8 @@ class _InvitePartnersState extends State<InvitePartners> {
                 alignment: Alignment.center,
                 child: Text(
                   "长按识别二维码, 成为 ${item["hint"]}",
-                  style: const TextStyle(
-                    fontSize: 13,
+                  style: TextStyle(
+                    fontSize: 13 * (zoom ?? 1.0),
                   ),
                 ),
               ),
@@ -498,6 +506,9 @@ class _InvitePartnersState extends State<InvitePartners> {
 
                           final bottomQr = 70 * height / 720;
 
+                          final zoom =
+                              width / MediaQuery.of(context).size.width;
+
                           return getShare(
                             item: item,
                             width: width,
@@ -507,37 +518,40 @@ class _InvitePartnersState extends State<InvitePartners> {
                             bottomText: bottomText,
                             imgHead: imgHead,
                             qrCodeImg: qrCodeImg,
+                            zoom: zoom,
                           );
                         },
                       );
                     },
                   ),
                 ),
-                Container(
-                  width: MediaQuery.of(context).size.width,
-                  height: 30,
-                  // color: Colors.deepOrangeAccent,
-                  alignment: Alignment.center,
-                  child: Obx(() {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(dataList.length, (index) {
-                        return Container(
-                          width: 10,
-                          height: 10,
-                          margin: EdgeInsets.symmetric(
-                            horizontal: context.wbSize.s2,
-                          ),
-                          decoration: BoxDecoration(
-                            color:
-                                index == page.value ? Colors.blue : Colors.grey,
-                            borderRadius: BorderRadius.circular(100),
-                          ),
-                        );
-                      }),
-                    );
-                  }),
-                ),
+                if (dataList.isNotEmpty)
+                  Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 30,
+                    // color: Colors.deepOrangeAccent,
+                    alignment: Alignment.center,
+                    child: Obx(() {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(dataList.length, (index) {
+                          return Container(
+                            width: 10,
+                            height: 10,
+                            margin: EdgeInsets.symmetric(
+                              horizontal: context.wbSize.s2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: index == page.value
+                                  ? Colors.blue
+                                  : Colors.grey,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                          );
+                        }),
+                      );
+                    }),
+                  ),
                 Obx(() {
                   return Visibility(
                     visible: _invitePartnersController.isShare,

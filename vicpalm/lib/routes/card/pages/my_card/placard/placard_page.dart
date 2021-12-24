@@ -49,6 +49,9 @@ class PlacardPage extends StatefulWidget {
   /// 分享回调
   final Function? shareCallBack;
 
+  /// 卡片分享
+  final Function? cardShareCallBack;
+
   /// 企业回调
   final Function()? companyCallBack;
 
@@ -63,6 +66,7 @@ class PlacardPage extends StatefulWidget {
     this.delCallBack,
     this.callUpCallBack,
     this.shareCallBack,
+    this.cardShareCallBack,
     this.companyCallBack,
     this.clerkMallCallBack,
     Key? key,
@@ -158,29 +162,6 @@ class _PlacardPageState extends State<PlacardPage> {
     }
   }
 
-  /// 分享名片
-  Widget shareCardView(DSOverlayFutureFunc cancel) {
-    return SafeArea(
-      child: ShareCardBoxPage(
-        headimg: widget.item?.headimg,
-        name: widget.item?.name,
-        position: widget.item?.position,
-        phone: widget.item?.phone,
-        wx: widget.item?.wx,
-        merchantName: widget.item?.merchantName,
-        merchantAddr: widget.item?.merchantAddr,
-        onPhonePress: () {
-          if (widget.callUpCallBack != null) {
-            widget.callUpCallBack!();
-          }
-        },
-        onShareCard: () async {
-          await cancel();
-        },
-      ),
-    );
-  }
-
   /// 处理商品弹出
   void handleMallGoods() {
     CustomizePopUpsPage.popUps(
@@ -219,7 +200,9 @@ class _PlacardPageState extends State<PlacardPage> {
         iconList.add(<String, Object>{
           "icon": Icons.contact_phone_sharp,
           "onTap": () {
-            CustomizePopUpsPage.popUps(builder: shareCardView);
+            if (widget.cardShareCallBack != null) {
+              widget.cardShareCallBack!();
+            }
           },
         });
       }

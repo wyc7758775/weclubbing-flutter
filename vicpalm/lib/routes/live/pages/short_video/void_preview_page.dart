@@ -18,6 +18,7 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/live/constants/short_video_page_keys.dart';
+export 'package:com_weclubbing_vicpalm/routes/live/bindings/bindings.dart';
 
 ///  视频预览
 @GetXRouteGetPage(
@@ -118,7 +119,20 @@ class _VoidPreviewPageState extends State<VoidPreviewPage> {
           Positioned(
               bottom: MediaQueryData.fromWindow(window).padding.bottom + 12,
               left: 12,
-              child: CommodityItem(orderEvent: item.orderEvent)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommodityItem(orderEvent: item.orderEvent),
+                  if (item.title != null)
+                    Container(
+                      margin: const EdgeInsets.only(top: 20),
+                      child: Text(
+                        item.title!,
+                        style: context.t16.color_white(context),
+                      ),
+                    ),
+                ],
+              )),
           Positioned(
               right: 12,
               bottom: MediaQueryData.fromWindow(window).padding.bottom + 12,

@@ -1,23 +1,27 @@
 import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_cover_share.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_news_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_dynamic_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_live_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_merchant_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_product_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
@@ -60,6 +64,8 @@ class Share {
     ChatroomInfo? chatroomInfo,
     MerchantInfo? liveMerchantInfo,
     CardInfoResponseData? cardInfoResponseData,
+    CompanyNewsList? news,
+    String? merchantCode,
   }) {
     types ??= [
       ShareTypes.post,
@@ -76,6 +82,8 @@ class Share {
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
       cardInfoResponseData: cardInfoResponseData,
+      merchantCode: merchantCode,
+      news: news,
     ));
   }
 
@@ -106,9 +114,11 @@ class Share {
   }
 
   /// 分享直播间
+  /// merchantCode  要分享的商家身份
   static void shareLive(
       {required ChatroomInfo chatroomInfo,
-      required MerchantInfo liveMerchantInfo}) {
+      required MerchantInfo liveMerchantInfo,
+      required String merchantCode}) {
     show(
       action: 2,
       types: [
@@ -120,7 +130,23 @@ class Share {
       ],
       chatroomInfo: chatroomInfo,
       liveMerchantInfo: liveMerchantInfo,
+      merchantCode: merchantCode,
     );
+  }
+
+  /// 分享动态
+  static void shareNews({
+    required CompanyNewsList news,
+  }) {
+    show(
+        action: 4,
+        types: [
+          ShareTypes.wechat,
+          ShareTypes.moments,
+          ShareTypes.link,
+          ShareTypes.team,
+        ],
+        news: news);
   }
 
   /// 分享图片
@@ -137,6 +163,8 @@ class ShareDialog extends StatefulWidget {
     this.chatroomInfo,
     this.liveMerchantInfo,
     this.cardInfoResponseData,
+    this.merchantCode,
+    this.news,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -144,7 +172,7 @@ class ShareDialog extends StatefulWidget {
   /// 分享类型对话框
   final List<ShareTypes> types;
 
-  /// 分享内容 0,商品，1，企业，2直播间,3,名片
+  /// 分享内容 0,商品，1，企业，2直播间,3,名片,4,动态
   final int action;
 
   /// 商品数据
@@ -159,8 +187,14 @@ class ShareDialog extends StatefulWidget {
   /// 直播间的企业数据
   final MerchantInfo? liveMerchantInfo;
 
+  ///  分享直播间的身份
+  final String? merchantCode;
+
   /// 名片数据
   final CardInfoResponseData? cardInfoResponseData;
+
+  /// 动态数据
+  final CompanyNewsList? news;
 
   @override
   _ShareDialogState createState() => _ShareDialogState();
@@ -170,7 +204,7 @@ class _ShareDialogState extends State<ShareDialog> {
   ///
   final GlobalKey repaintKey = GlobalKey();
 
-  final _shareController = Get.put(ShareController());
+  final _shareController = Get.find<ShareController>();
 
   ///用户信息
   final _userController = Get.find<UserController>();
@@ -187,7 +221,7 @@ class _ShareDialogState extends State<ShareDialog> {
   final shareData = {
     ShareTypes.cardShop: {
       "title": "名片商城",
-      "icon": "assets/images/share/sharePoster@3x.png"
+      "icon": "assets/images/share/storeIcon@3x.png"
     },
     ShareTypes.post: {
       "title": "海报",
@@ -237,6 +271,9 @@ class _ShareDialogState extends State<ShareDialog> {
         break;
       case 3:
         getCardShareData();
+        break;
+      case 4:
+        getNewsShareData();
         break;
     }
 
@@ -335,8 +372,8 @@ class _ShareDialogState extends State<ShareDialog> {
                   ],
                 ),
               ),
-              if (action == 3) //这里多一个名片海报，与名片的会话长得不同
-                Positioned(left: 400, child: getCardPoster()),
+              // if (action == 3) //这里多一个名片海报，与名片的会话长得不同
+              //   Positioned(left: 0, child: getCardPoster()),
               Positioned(right: 400, child: getShareView()),
             ],
           ),
@@ -347,7 +384,49 @@ class _ShareDialogState extends State<ShareDialog> {
 
   /// 获取名片海报
   Widget getCardPoster() {
-    return Container();
+    final item = widget.cardInfoResponseData;
+
+    switch (item?.styleType) {
+      case "business":
+        return BusinessCardCoverShare(
+          cardDetail: widget.cardInfoResponseData,
+        );
+
+      case "festival":
+        return FestivalShareCardPage(
+          headimg: item?.headimg,
+          bgskinUrl: item?.bgskinUrl,
+          imgUrl: item?.imgUrl,
+          name: item?.name,
+          position: item?.position,
+          merchantName: item?.merchantName,
+        );
+
+      case "video":
+        return ShareCardPage(
+          headimg: item?.headimg,
+          name: item?.name,
+          position: item?.position,
+          phone: item?.phone,
+          wx: item?.wx,
+          merchantName: item?.merchantName,
+          merchantAddr: item?.merchantAddr,
+        );
+
+      case "placard":
+        return ShareCardPage(
+          headimg: item?.headimg,
+          name: item?.name,
+          position: item?.position,
+          phone: item?.phone,
+          wx: item?.wx,
+          merchantName: item?.merchantName,
+          merchantAddr: item?.merchantAddr,
+        );
+
+      default:
+        return Container();
+    }
   }
 
   /// 获取分享的截图？
@@ -361,6 +440,16 @@ class _ShareDialogState extends State<ShareDialog> {
       //   return getShareLiveView();
       // } else if (action == 3) {
       //   return getShareCardView();
+    } else if (action == 3) {
+      return Container(
+        alignment: Alignment.center,
+        width: 250,
+        height: 200,
+        child: RepaintBoundary(
+          key: repaintKey,
+          child: Transform.scale(scale: 1, child: getCardPoster()),
+        ),
+      );
     } else {
       return Container();
     }
@@ -685,7 +774,7 @@ class _ShareDialogState extends State<ShareDialog> {
     if (live != null) {
       final param = ShareLiveEntity(
         roomId: (widget.chatroomInfo?.id ?? 0).toString(),
-        channelCode: (live.merchant?.channel ?? 0).toString(),
+        channelCode: widget.merchantCode,
         merchantCode: live.merchant?.code ?? "",
         userId: live.role == "-1"
             ? _userController.userInfo.id
@@ -694,7 +783,7 @@ class _ShareDialogState extends State<ShareDialog> {
       );
       _shareController.getShareLive(
           type: ShareType.pullLive,
-          path: SharePath.mini,
+          path: SharePath.poster,
           model: param,
           callBack: (ShareCallbackEntity result) async {
             shareConfig = result;
@@ -702,7 +791,7 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
-  ///
+  /// 获取名片分享数据
   void getCardShareData() {
     final cardData = widget.cardInfoResponseData;
     if (cardData != null) {
@@ -723,16 +812,32 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
+  /// 获取动态分享数据
+  void getNewsShareData() {
+    final news = widget.news;
+    if (news != null) {
+      final param = ShareDynamicEntity(
+        merchantCode: news.merchantCode,
+        userId: _userController.userInfo.id,
+        newsId: news.id,
+      );
+      _shareController.getShareDynamic(
+          type: ShareType.clerk,
+          path: SharePath.mini,
+          model: param,
+          callBack: (ShareCallbackEntity result) async {
+            shareConfig = result;
+          });
+    }
+  }
+
   /// 点击
   void click(ShareTypes types) {
     switch (types) {
       case ShareTypes.cardShop:
-        sharePoster();
+        shareCardShop();
         break;
       case ShareTypes.post:
-        if (action == 3) {
-          shareCardPost();
-        }
         sharePoster();
         break;
       case ShareTypes.wechat:
@@ -753,6 +858,19 @@ class _ShareDialogState extends State<ShareDialog> {
         // TODO: Handle this case.
         break;
     }
+  }
+
+  /// 分享名片商城
+  void shareCardShop() {
+    String title = widget.cardInfoResponseData?.blessing ??
+        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存";
+    String image = widget.cardInfoResponseData?.merchantHeadimg ?? "";
+    ShareUtil().shareMiniProgram(
+      webPageUrl: shareConfig.webPageUrl!,
+      userName: shareConfig.userName!,
+      title: title,
+      image: image,
+    );
   }
 
   /// 分享海报
@@ -790,28 +908,12 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
-  /// 名片商品海报
-  void shareCardPost() async {
-    if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
-      RenderRepaintBoundary boundary = repaintKey.currentContext!
-          .findRenderObject() as RenderRepaintBoundary;
-      var image = await boundary.toImage(pixelRatio: 1.0);
-      final byteData = await image.toByteData(format: ImageByteFormat.png);
-      final uInt8List = byteData!.buffer.asUint8List();
-      ShareUtil().shareMiniProgram(
-        webPageUrl: shareConfig.webPageUrl!,
-        userName: shareConfig.userName!,
-        title: widget.cardInfoResponseData?.merchantName ?? "",
-        source: uInt8List,
-      );
-    }
-  }
-
   /// 分享会话
   void shareWechat() async {
     switch (action) {
       case 0:
       case 1:
+      case 3:
         if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
           RenderRepaintBoundary boundary = repaintKey.currentContext!
               .findRenderObject() as RenderRepaintBoundary;
@@ -822,22 +924,31 @@ class _ShareDialogState extends State<ShareDialog> {
             userName: shareConfig.userName!,
             title: action == 0
                 ? widget.goodsData?.title ?? ""
-                : widget.merchantData?.merchant?.name ?? "",
+                : action == 1
+                    ? widget.merchantData?.merchant?.name ?? ""
+                    : widget.cardInfoResponseData?.blessing ??
+                        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
             source: byteData!.buffer.asUint8List(),
           );
         }
         break;
       case 2:
-      case 3:
+      case 4:
+        String title = action == 2
+            ? "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!"
+            : action == 3
+                ? widget.cardInfoResponseData?.merchantName ?? ""
+                : widget.news?.merchant?.name ?? "";
+        String image = action == 2
+            ? widget.chatroomInfo?.bgUrl ?? ""
+            : action == 3
+                ? widget.cardInfoResponseData?.headimg ?? ""
+                : widget.news?.poster ?? widget.news?.merchant?.headimg ?? "";
         ShareUtil().shareMiniProgram(
           webPageUrl: shareConfig.webPageUrl!,
           userName: shareConfig.userName!,
-          title: action == 2
-              ? widget.chatroomInfo?.name ?? ""
-              : widget.cardInfoResponseData?.merchantName ?? "",
-          image: action == 2
-              ? widget.liveMerchantInfo?.merchant?.headimg ?? ""
-              : widget.cardInfoResponseData?.headimg ?? "",
+          title: title,
+          image: image,
         );
         break;
     }
@@ -863,14 +974,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
             link: shareConfig.link ?? "",
-            title: widget.chatroomInfo?.name ?? "",
+            title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
             image: widget.chatroomInfo?.bgUrl ?? "",
             scene: WXScene.TIMELINE);
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
           scene: WXScene.TIMELINE,
         );
@@ -898,14 +1010,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
           link: shareConfig.link ?? "",
-          title: widget.chatroomInfo?.name ?? "",
+          title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
           image: widget.chatroomInfo?.bgUrl ?? "",
         );
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
         );
         break;

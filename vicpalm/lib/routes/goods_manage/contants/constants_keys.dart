@@ -12,11 +12,23 @@ class GoodsManageConstantsKeys {
     GoodsPublishSceneType.productEventNew
   ];
 
+  /// 商品/货源编辑场景 数组列举
+  static List<GoodsPublishSceneType> editSceneList = [
+    GoodsPublishSceneType.productEdit,
+    GoodsPublishSceneType.eventEdit,
+  ];
+
   ///
   static Map<EventType, String> titles = {
     EventType.orginal: GoodsManageCopywriting.orginalText,
     EventType.universalRebate: GoodsManageCopywriting.universalRebateText,
     EventType.inreward: GoodsManageCopywriting.inrewardText
+  };
+
+  ///
+  static Map<String, String> virtualProductTypeCodeNames = {
+    "virtual": "虚拟商品",
+    "deposit": "定金商品",
   };
 
   ///

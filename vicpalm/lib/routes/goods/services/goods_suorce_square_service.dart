@@ -214,9 +214,18 @@ mixin GoodsSourceSquareService {
         return false;
       }
     }
-    final _result = await HttpControl().post<ResultInfo>(GoodsApi.agentTheShop,
-        data: {'storeCode': storeCode});
-    return _result?.result ?? false;
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+          path: GoodsApi.agentTheShop,
+          query: <String, String>{'storeCode': storeCode},
+          showLoading: true);
+      if (_result.data != null) {
+        return _result.result;
+      }
+    } catch (e) {
+      Logger().debug(e.toString());
+    }
+    return false;
   }
 
   /// 缓存货源商品

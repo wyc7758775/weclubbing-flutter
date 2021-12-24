@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_pos
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/wechat_appId_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
@@ -574,6 +575,73 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'getFilterClerkInfoByAliyun',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取自己的名片列表
+  /// @status: 当前获取名片的状态
+  Future<List<BusinessCardExchangeListEntity>?> getClerkListByMine({
+    int index = 1,
+    int limit = 200,
+    String status = '1',
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<List<BusinessCardExchangeListEntity>>(
+        path: MyCardApi.getClerkListByMine,
+        query: <String, dynamic>{
+          'status': status,
+          'index': index,
+          'limit': limit,
+        },
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getMerchantBindClerkList',
+        error: error,
+      );
+    }
+  }
+
+  /// 交换名片
+  /// @hisMerchantCode: 当前名片的企业code
+  /// @hisClerkId: 当前名片的id
+  /// @hisUserId: 当面名片userId
+  /// @clerkId: 自己的名片id
+  /// @merchantCode: 自己的名片企业code
+  /// @userId: 自己名片的userId
+  Future<String?> updateExchangeClerkApply({
+    required String hisMerchantCode,
+    required String hisClerkId,
+    required String hisUserId,
+    required String clerkId,
+    required String merchantCode,
+    required String userId,
+  }) async {
+    try {
+      final _result = await ApiClient().postResult<String>(
+        path: MyCardApi.updateExchangeClerkApply,
+        query: <String, String>{
+          'hisMerchantCode': hisMerchantCode,
+          'hisClerkId': hisClerkId,
+          'hisUserId': hisUserId,
+          'clerkId': clerkId,
+          'merchantCode': merchantCode,
+          'userId': userId,
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'updateExchangeClerkApply ',
         error: error,
       );
     }
