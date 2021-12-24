@@ -10,11 +10,10 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 /// 分享出去的封面
 class BusinessCardCoverShare extends StatelessWidget {
   ///
-  BusinessCardCoverShare({Key? key, required this.cardDetail})
-      : super(key: key);
+  BusinessCardCoverShare({Key? key, this.cardDetail}) : super(key: key);
 
   ///
-  final CardInfoResponseData cardDetail;
+  final CardInfoResponseData? cardDetail;
 
   /// 名片主题控制器
   /// 长短高必须是按照5：4固定比例
@@ -26,10 +25,11 @@ class BusinessCardCoverShare extends StatelessWidget {
       height: 168,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: NetworkImage(cardDetail.clerkskinUrl ?? ''),
+          image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
           fit: BoxFit.cover,
         ),
         color: Colors.blue,
+        borderRadius: BorderRadius.circular(context.wbSize.radius12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,7 +46,7 @@ class BusinessCardCoverShare extends StatelessWidget {
 
   Widget _buildProfileInfo() {
     Color mainColor =
-        _businessCardColor.getMainColor(cardDetail.styleId ?? 'blue');
+        _businessCardColor.getMainColor(cardDetail?.styleId ?? 'blue');
 
     return Row(
       children: [
@@ -54,7 +54,7 @@ class BusinessCardCoverShare extends StatelessWidget {
           width: Get.context!.wbSize.s12,
         ),
         AvatarPreview(
-          src: cardDetail.headimg ?? '',
+          src: cardDetail?.headimg ?? '',
           width: 40,
           height: 40,
           borderRadius: Get.context!.wbSize.radius8,
@@ -66,14 +66,14 @@ class BusinessCardCoverShare extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              cardDetail.name ?? '',
+              cardDetail?.name ?? '',
               style: Get.context!.t14.fw500.copyWith(color: mainColor),
             ),
             SizedBox(
               height: Get.context!.wbSize.s4,
             ),
             Text(
-              cardDetail.position ?? '',
+              cardDetail?.position ?? '',
               style: Get.context!.t11.fw500.copyWith(color: mainColor),
             ),
           ],
@@ -83,7 +83,7 @@ class BusinessCardCoverShare extends StatelessWidget {
   }
 
   Widget _buildCardInfo() {
-    final String addr = cardDetail.merchantAddr ?? cardDetail.addr ?? '';
+    final String addr = cardDetail?.merchantAddr ?? cardDetail?.addr ?? '';
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: Get.context!.wbSize.s12),
       child: Column(
@@ -91,11 +91,11 @@ class BusinessCardCoverShare extends StatelessWidget {
           SizedBox(
             height: Get.context!.wbSize.s8,
           ),
-          _buildCell('微信:', cardDetail.phone ?? ''),
+          _buildCell('微信:', cardDetail?.phone ?? ''),
           SizedBox(
             height: Get.context!.wbSize.s8,
           ),
-          _buildCell('公司:', cardDetail.company ?? ''),
+          _buildCell('公司:', cardDetail?.company ?? ''),
           SizedBox(
             height: Get.context!.wbSize.s8,
           ),
@@ -108,7 +108,7 @@ class BusinessCardCoverShare extends StatelessWidget {
   ///
   Widget _buildCell(String name, String value) {
     Color mainColor =
-        _businessCardColor.getMainColor(cardDetail.styleId ?? 'blue');
+        _businessCardColor.getMainColor(cardDetail?.styleId ?? 'blue');
     TextStyle fontStyle = Get.context!.t11.fw500.copyWith(color: mainColor);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

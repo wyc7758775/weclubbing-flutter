@@ -37,5 +37,8 @@ enum BusinessCardRouteKeys {
   clerkQr,
 
   /// 拍名片
-  takeClerk
+  takeClerk,
+
+  /// 添加名片
+  addPartner,
 }

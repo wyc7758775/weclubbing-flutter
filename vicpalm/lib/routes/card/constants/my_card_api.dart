@@ -114,4 +114,12 @@ class MyCardApi {
 
   /// 旗下精英
   static String getMerchantClerkList = '/remote/biz/user/merchant/clerk/list';
+
+  /// 获取自己的所有名片
+  static String getClerkListByMine =
+      '/remote/biz/user/merchant/clerk/mine/list_status';
+
+  /// 提出交换名片
+  static String updateExchangeClerkApply =
+      '/remote/biz/clerkusermerchantrel/exchangeClerkApply';
 }

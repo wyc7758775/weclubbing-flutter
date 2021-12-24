@@ -47,7 +47,7 @@ class ShareCardPage extends StatelessWidget {
   ///
   Widget listView({String? text}) {
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: 8),
       child: Text(
         text ?? "",
         overflow: TextOverflow.ellipsis,
@@ -63,7 +63,7 @@ class ShareCardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width,
+      // width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         color: context.color_primary,
         borderRadius: BorderRadius.circular(context.wbSize.s10),
@@ -123,6 +123,7 @@ class ShareCardPage extends StatelessWidget {
                   ),
                 ),
                 Expanded(
+                  flex: 2,
                   child: Container(
                     padding: const EdgeInsets.only(
                       left: 10,
@@ -157,25 +158,27 @@ class ShareCardPage extends StatelessWidget {
                   height: 50,
                   color: DSColors.white,
                 ),
-                DSTouchable(
-                  onPress: () {
-                    if (onPhonePress != null) {
-                      onPhonePress!();
-                    }
-                  },
-                  child: SizedBox(
-                    width: 60,
-                    child: Icon(
-                      Icons.phone_enabled,
-                      color: DSColors.white,
+                Expanded(
+                  flex: 1,
+                  child: Center(
+                    child: DSTouchable(
+                      onPress: () {
+                        if (onPhonePress != null) {
+                          onPhonePress!();
+                        }
+                      },
+                      child: Icon(
+                        Icons.phone_enabled,
+                        color: DSColors.white,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            // const SizedBox(
+            //   height: 8,
+            // ),
             if (wx != null)
               listView(
                 text: "微信: $wx",
@@ -230,7 +233,7 @@ class FestivalShareCardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(context.wbSize.copyWith(s2: 36).s2),
+      padding: EdgeInsets.all(context.wbSize.copyWith(s2: 24).s2),
       decoration: BoxDecoration(
         image: DecorationImage(
           image: NetworkImage(bgskinUrl ?? ""),
@@ -238,7 +241,7 @@ class FestivalShareCardPage extends StatelessWidget {
         ),
       ),
       child: Container(
-        padding: EdgeInsets.all(context.wbSize.s12),
+        padding: EdgeInsets.all(context.wbSize.s8),
         decoration: BoxDecoration(
           color: Colors.white,
           border: Border.all(
@@ -250,73 +253,90 @@ class FestivalShareCardPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            DSImage.network(
-              imgUrl ?? "",
-              width: 150,
-              // fit: BoxFit.fill,
-              height: 110,
+            Expanded(
+              flex: 2,
+              child: DSImage.network(
+                imgUrl ?? "",
+                // width: 150,
+                // fit: BoxFit.fill,
+                // height: 110,
+              ),
             ),
-            SizedBox(
-              height: context.wbSize.copyWith(s2: 43).s2,
-              child: Row(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(context.wbSize.radius4),
-                    child: DSImage.network(
-                      headimg ?? "",
-                      width: context.wbSize.copyWith(s2: 43).s2,
-                      height: context.wbSize.copyWith(s2: 43).s2,
+            Expanded(
+              flex: 1,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(context.wbSize.radius4),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: DSImage.network(
+                          headimg ?? "",
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    width: context.wbSize.s12,
-                  ),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                name ?? "",
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.t16,
+                    SizedBox(
+                      width: context.wbSize.s6,
+                    ),
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  name ?? "",
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.t12,
+                                ),
                               ),
-                            ),
-                            SizedBox(
-                              width: context.wbSize.s12,
-                            ),
-                            Text(
-                              position ?? "",
-                              style: context.t11,
-                            ),
-                          ],
-                        ),
-                        Text(
-                          merchantName ?? "",
-                          style: context.t11,
-                        ),
-                      ],
+                              SizedBox(
+                                width: context.wbSize.s6,
+                              ),
+                              Text(
+                                position ?? "",
+                                style: context.t12,
+                              ),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  merchantName ?? "",
+                                  style: context.t11.copyWith(fontSize: 10),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(left: context.wbSize.s12),
-                    width: 1,
-                    height: context.wbSize.copyWith(s2: 43).s2 - 10,
-                    color: context.color_858c96,
-                  ),
-                  SizedBox(
-                    width: 50,
-                    child: Icon(
-                      Icons.phone_enabled,
-                      color: context.color_primary,
+                    Container(
+                      margin: EdgeInsets.only(left: context.wbSize.s6),
+                      width: 1,
+                      height: context.wbSize.copyWith(s2: 43).s2 - 10,
+                      color: context.color_858c96,
                     ),
-                  ),
-                ],
+                    Expanded(
+                      flex: 1,
+                      child: Icon(
+                        Icons.phone_enabled,
+                        color: context.color_primary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
