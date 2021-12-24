@@ -594,7 +594,20 @@ class _DSFilePickerState extends State<DSFilePicker> {
   ///
   void _pickerCamera() async {
     Navigator.pop(context);
-    final entity = await CameraPicker.pickFromCamera(context);
+    AssetEntity? entity;
+    if (widget.fileType == FileType.video) {
+      entity = await CameraPicker.pickFromCamera(
+        context,
+        enableRecording: true,
+        onlyEnableRecording: true,
+      );
+      if (entity?.type != AssetType.video) {
+        DSToast.show(text: "请拍摄视频");
+        return;
+      }
+    } else {
+      entity = await CameraPicker.pickFromCamera(context);
+    }
 
     if (entity != null) {
       uploadFile([entity]);
