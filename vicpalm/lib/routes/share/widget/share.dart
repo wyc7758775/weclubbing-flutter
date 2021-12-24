@@ -773,8 +773,8 @@ class _ShareDialogState extends State<ShareDialog> {
     if (live != null) {
       final param = ShareLiveEntity(
         roomId: (widget.chatroomInfo?.id ?? 0).toString(),
-        channelCode: live.merchant?.code ?? "",
-        merchantCode: widget.merchantCode,
+        channelCode: widget.merchantCode,
+        merchantCode: live.merchant?.code ?? "",
         userId: live.role == "-1"
             ? _userController.userInfo.id
             : live.merchant?.userId ?? "",
