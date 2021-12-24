@@ -255,12 +255,14 @@ class UserController extends GetxController with UserService, UserTabService {
   Future onRefresh() async {
     if (userId != null) {
       _currentMercChantInfo(userInfo.merchants?[0]);
+      getUserInfo();
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserStatistics();
       getUserMerchantFunction();
       getUserMoney();
-      getUserInfoByIdService(userId: userId!);
+      //刷新了没有赋值，用户数据不变，改成getUserInfo
+      //getUserInfoByIdService(userId: userId!);
       getMerchantInfo();
       getMainStoreRadarData();
     }

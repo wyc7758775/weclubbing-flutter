@@ -556,8 +556,7 @@ userInfoResponseDataStepInfoFromJson(
         : json['feeUnpay'].toInt();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['steps'] != null) {
     data.steps = json['steps'] is String
@@ -641,8 +640,7 @@ userInfoResponseDataStepInfoStepListFromJson(
     data.batchCode = json['batchCode'].toString();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['memo'] != null) {
     data.memo = json['memo'].toString();
@@ -667,9 +665,7 @@ userInfoResponseDataStepInfoStepListFromJson(
         : json['online'].toInt();
   }
   if (json['step'] != null) {
-    data.step = json['step'] is String
-        ? int.tryParse(json['step'])
-        : json['step'].toInt();
+    data.step = json['step'].toString();
   }
   if (json['id'] != null) {
     data.id = json['id'].toString();
@@ -712,8 +708,7 @@ userInfoResponseDataStepInfoXListFromJson(
     data.code = json['code'].toString();
   }
   if (json['fee'] != null) {
-    data.fee =
-        json['fee'] is String ? int.tryParse(json['fee']) : json['fee'].toInt();
+    data.fee = json['fee'].toString();
   }
   if (json['timeField'] != null) {
     data.timeField = json['timeField'].toString();
