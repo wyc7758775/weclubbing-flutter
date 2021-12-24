@@ -198,7 +198,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? tagName;
 
   ///
-  // List<dynamic>? categoryCodes;
+  List<CategoryCodesEntity>? categoryCodes;
 
   ///
   String? url;
@@ -240,7 +240,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   List<GetGoodsInfoInRewardEventProduct>? inRewardEventProduct;
 
   ///
-  // List<Map>? originalEventProducts;
+  List<GetGoodsInfoOriginalEventProduct>? originalEventProducts;
 }
 
 ///
@@ -256,6 +256,17 @@ class GetGoodsInfoInRewardEventProduct
   int? causePartnerBonus;
   int? discountPrice;
   String? inRewardEventCode;
+  String? id;
+}
+///
+class GetGoodsInfoOriginalEventProduct
+    with JsonConvert<GetGoodsInfoOriginalEventProduct> {
+  String? skuProperties;
+  int? referencePrice;
+  String? code;
+  String? onshelfCode;
+  int? discountPrice;
+  String? originalEventCode;
   String? id;
 }
 
@@ -1380,4 +1391,14 @@ class GetGoodsInfoResponseDataProductStoreMerchantProvince
 
   ///
   int? lat;
+}
+
+///货源/商品分类实体
+class CategoryCodesEntity with JsonConvert<CategoryCodesEntity> {
+  ///
+  String? code;
+  ///
+  String? name;
+  ///
+  int? count;
 }

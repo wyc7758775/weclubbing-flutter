@@ -203,7 +203,7 @@ class _ShareDialogState extends State<ShareDialog> {
   ///
   final GlobalKey repaintKey = GlobalKey();
 
-  final _shareController = Get.put(ShareController());
+  final _shareController = Get.find<ShareController>();
 
   ///用户信息
   final _userController = Get.find<UserController>();
@@ -220,7 +220,7 @@ class _ShareDialogState extends State<ShareDialog> {
   final shareData = {
     ShareTypes.cardShop: {
       "title": "名片商城",
-      "icon": "assets/images/share/sharePoster@3x.png"
+      "icon": "assets/images/share/storeIcon@3x.png"
     },
     ShareTypes.post: {
       "title": "海报",
@@ -371,8 +371,8 @@ class _ShareDialogState extends State<ShareDialog> {
                   ],
                 ),
               ),
-              if (action == 3) //这里多一个名片海报，与名片的会话长得不同
-                Positioned(left: 400, child: getCardPoster()),
+              // if (action == 3) //这里多一个名片海报，与名片的会话长得不同
+              //   Positioned(left: 0, child: getCardPoster()),
               Positioned(right: 400, child: getShareView()),
             ],
           ),
@@ -387,6 +387,7 @@ class _ShareDialogState extends State<ShareDialog> {
 
     switch (item?.styleType) {
       case "business":
+        // TODO 村哥~！组件放这里
         return Container();
 
       case "festival":
@@ -437,6 +438,16 @@ class _ShareDialogState extends State<ShareDialog> {
       //   return getShareLiveView();
       // } else if (action == 3) {
       //   return getShareCardView();
+    } else if (action == 3) {
+      return Container(
+        alignment: Alignment.center,
+        width: 250,
+        height: 200,
+        child: RepaintBoundary(
+          key: repaintKey,
+          child: Transform.scale(scale: 1, child: getCardPoster()),
+        ),
+      );
     } else {
       return Container();
     }
@@ -761,8 +772,8 @@ class _ShareDialogState extends State<ShareDialog> {
     if (live != null) {
       final param = ShareLiveEntity(
         roomId: (widget.chatroomInfo?.id ?? 0).toString(),
-        channelCode: live.merchant?.code ?? "",
-        merchantCode: widget.merchantCode,
+        channelCode: widget.merchantCode,
+        merchantCode: live.merchant?.code ?? "",
         userId: live.role == "-1"
             ? _userController.userInfo.id
             : live.merchant?.userId ?? "",
@@ -822,12 +833,9 @@ class _ShareDialogState extends State<ShareDialog> {
   void click(ShareTypes types) {
     switch (types) {
       case ShareTypes.cardShop:
-        sharePoster();
+        shareCardShop();
         break;
       case ShareTypes.post:
-        if (action == 3) {
-          shareCardPost();
-        }
         sharePoster();
         break;
       case ShareTypes.wechat:
@@ -848,6 +856,19 @@ class _ShareDialogState extends State<ShareDialog> {
         // TODO: Handle this case.
         break;
     }
+  }
+
+  /// 分享名片商城
+  void shareCardShop() {
+    String title = widget.cardInfoResponseData?.blessing ??
+        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存";
+    String image = widget.cardInfoResponseData?.merchantHeadimg ?? "";
+    ShareUtil().shareMiniProgram(
+      webPageUrl: shareConfig.webPageUrl!,
+      userName: shareConfig.userName!,
+      title: title,
+      image: image,
+    );
   }
 
   /// 分享海报
@@ -885,28 +906,12 @@ class _ShareDialogState extends State<ShareDialog> {
     }
   }
 
-  /// 名片商品海报
-  void shareCardPost() async {
-    if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
-      RenderRepaintBoundary boundary = repaintKey.currentContext!
-          .findRenderObject() as RenderRepaintBoundary;
-      var image = await boundary.toImage(pixelRatio: 1.0);
-      final byteData = await image.toByteData(format: ImageByteFormat.png);
-      final uInt8List = byteData!.buffer.asUint8List();
-      ShareUtil().shareMiniProgram(
-        webPageUrl: shareConfig.webPageUrl!,
-        userName: shareConfig.userName!,
-        title: widget.cardInfoResponseData?.merchantName ?? "",
-        source: uInt8List,
-      );
-    }
-  }
-
   /// 分享会话
   void shareWechat() async {
     switch (action) {
       case 0:
       case 1:
+      case 3:
         if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
           RenderRepaintBoundary boundary = repaintKey.currentContext!
               .findRenderObject() as RenderRepaintBoundary;
@@ -917,21 +922,23 @@ class _ShareDialogState extends State<ShareDialog> {
             userName: shareConfig.userName!,
             title: action == 0
                 ? widget.goodsData?.title ?? ""
-                : widget.merchantData?.merchant?.name ?? "",
+                : action == 1
+                    ? widget.merchantData?.merchant?.name ?? ""
+                    : widget.cardInfoResponseData?.blessing ??
+                        "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
             source: byteData!.buffer.asUint8List(),
           );
         }
         break;
       case 2:
-      case 3:
       case 4:
         String title = action == 2
-            ? widget.chatroomInfo?.name ?? ""
+            ? "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!"
             : action == 3
                 ? widget.cardInfoResponseData?.merchantName ?? ""
                 : widget.news?.merchant?.name ?? "";
         String image = action == 2
-            ? widget.liveMerchantInfo?.merchant?.headimg ?? ""
+            ? widget.chatroomInfo?.bgUrl ?? ""
             : action == 3
                 ? widget.cardInfoResponseData?.headimg ?? ""
                 : widget.news?.poster ?? widget.news?.merchant?.headimg ?? "";
@@ -965,14 +972,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
             link: shareConfig.link ?? "",
-            title: widget.chatroomInfo?.name ?? "",
+            title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
             image: widget.chatroomInfo?.bgUrl ?? "",
             scene: WXScene.TIMELINE);
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
           scene: WXScene.TIMELINE,
         );
@@ -1000,14 +1008,15 @@ class _ShareDialogState extends State<ShareDialog> {
       case 2:
         ShareUtil().shareLink(
           link: shareConfig.link ?? "",
-          title: widget.chatroomInfo?.name ?? "",
+          title: "${widget.chatroomInfo?.description ?? ""}的直播间,快来看!",
           image: widget.chatroomInfo?.bgUrl ?? "",
         );
         break;
       case 3:
         ShareUtil().shareLink(
           link: shareConfig.webPageUrl!,
-          title: widget.cardInfoResponseData?.merchantName ?? "",
+          title: widget.cardInfoResponseData?.blessing ??
+              "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
         );
         break;

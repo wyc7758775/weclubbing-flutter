@@ -32,7 +32,7 @@ class SKUField extends StatefulWidget {
       this.placeholdText = '',
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
-      this.laberText = '名片商城收益 0.00',
+      this.laberText = '',
       this.onChanged, this.textEditingController})
       : super(key: key);
 

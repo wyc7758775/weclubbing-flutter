@@ -21,7 +21,8 @@ mixin SignResetPasswordService {
     final _url =
         '${Urls.apiUrl}/remote/auth/user/profile/reset/password/captcha/client';
     try {
-      if (_appController.rsaEncryptedSalt16 == null) {
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaEncryptedSalt16 == null) {
         return DC.error(message: '获取加密信息失败');
       }
       // 加密
@@ -31,7 +32,7 @@ mixin SignResetPasswordService {
         path: SignApiKeys.getCaptchaSecret,
         query: <String, dynamic>{
           'url': _encryptedUrl,
-          'key': _appController.rsaEncryptedSalt16!,
+          'key': _rsaEncryptedSalt16,
         },
       );
       // 有效判断
@@ -85,18 +86,19 @@ mixin SignResetPasswordService {
     required String password,
   }) async {
     try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
+      final _rsaPK = await _appController.computedRSAPublicKeyAsync;
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaPK == null || _rsaEncryptedSalt16 == null) {
         return DC.error(message: '获取加密信息失败');
       }
-      final _encryptedPassword = rsaPK.encrypt(password);
+      final _encryptedPassword = _rsaPK.encrypt(password);
       final _result = await ApiClient().postResult<String>(
         path: SignApiKeys.signResetPassword,
         query: <String, dynamic>{
           'phone': phone,
           'captcha': captcha,
           'password': _encryptedPassword,
-          'key': _appController.rsaEncryptedSalt16!,
+          'key': _rsaEncryptedSalt16,
         },
       );
       // 有效判断, 成功与否 data 为空，所以这里使用 success

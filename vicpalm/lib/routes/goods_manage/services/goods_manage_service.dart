@@ -2,7 +2,10 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
@@ -10,13 +13,10 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_r
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_tag_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_type_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/goods_manage/repositories/goods_manage_repository.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// 商品管理数据层服务
 mixin GoodsManageService {
-  final _goodsManageRepository = GoodsManageRepository();
-
   /// 获取自卖商品列表的数据
   Future<GoodsManageReponseData?> getStorePageByFilter({
     required int pageIndex,
@@ -500,5 +500,47 @@ mixin GoodsManageService {
       );
     }
     return false;
+  }
+
+  /// 获取商品信息
+  Future<GetGoodsInfoResponseData?> getGoodsInfoReq(
+      String eventCode) async {
+    try {
+      // 获取商品信息
+      final _result = await ApiClient().getResult<GetGoodsInfoResponseData>(
+          path: GoodsApi.goodsInfo,
+          query: <String, String>{"eventCode": eventCode});
+      if (_result.data != null) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getGoodsInfoReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取商品sku信息
+  Future<List<GetGoodsSpecListResponseData>?> getProductSpecListReq(
+      String productCode) async {
+    try {
+      // 获取商品信息
+      final _result = await ApiClient().getResult<List<GetGoodsSpecListResponseData>>(
+          path: GoodsApi.goodsSkuList,
+          query: <String, String>{"productCode": productCode});
+      if (_result.data != null) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getProductSpecListReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
   }
 }

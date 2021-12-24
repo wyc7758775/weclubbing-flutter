@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_custom_property_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_input_list_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/spec_list_item_entity.dart';
@@ -8,7 +9,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 import 'goods_form_controller.dart';
-import 'goods_manage_type_select_controller.dart';
 
 ///
 class GoodsFormSkuCustomController extends GetxController
@@ -16,16 +16,15 @@ class GoodsFormSkuCustomController extends GetxController
   /// 构造函数初始化
   GoodsFormSkuCustomController();
 
-  /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
-
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
 
   /// 规格清单
   final _specList = <SpecListItemEntity>[].obs;
+
   ///
   List<SpecListItemEntity> get specList => _specList;
+
   set specList(List<SpecListItemEntity> value) {
     _specList(value);
   }
@@ -35,14 +34,17 @@ class GoodsFormSkuCustomController extends GetxController
 
   ///
   List<SpecListItemEntity> get popSkuSelect => _popSkuSelect;
+
   set popSkuSelect(List<SpecListItemEntity> value) {
     _popSkuSelect(value);
   }
 
   /// 已选中的规格数组
   final _skuPropertyList = <SkuCustomPropertyListItem>[].obs;
+
   ///
   List<SkuCustomPropertyListItem> get skuPropertyList => _skuPropertyList;
+
   set skuPropertyList(List<SkuCustomPropertyListItem> value) {
     _skuPropertyList(value);
   }
@@ -58,8 +60,10 @@ class GoodsFormSkuCustomController extends GetxController
 
   /// sku价格输入框组 list
   final _skuInputList = <SkuPriceInputListItem>[].obs;
+
   ///
   List<SkuPriceInputListItem> get skuInputList => _skuInputList;
+
   set skuInputList(List<SkuPriceInputListItem> value) {
     _skuInputList(value);
   }
@@ -69,18 +73,25 @@ class GoodsFormSkuCustomController extends GetxController
 
   /// 批量输入框（价格）
   final priceBatchSkuController = TextEditingController();
+
   /// 批量输入框（库存）
   final stockBatchSkuController = TextEditingController();
+
   /// 批量输入框（共享合伙人返利）
   final bonusBatchSkuController = TextEditingController();
+
   /// 批量输入框（事业合伙人返利）
   final managerBonusBatchSkuController = TextEditingController();
+
   /// 批量输入框（建议价）
   final suggestedPriceBatchSkuController = TextEditingController();
+
   /// 批量输入框（重量/件数）
   final weightBatchSkuController = TextEditingController();
+
   /// 批量输入框（参考价）
   final referencePriceBatchSkuController = TextEditingController();
+
   /// 批量Sku配图
   String urlBatchSku = "";
 
@@ -166,7 +177,8 @@ class GoodsFormSkuCustomController extends GetxController
     }
     // skuPropertyList
     if (_inputSkuPropertyListIndex != null) {
-      final customSkuList = skuPropertyList[_inputSkuPropertyListIndex!].customSkuList;
+      final customSkuList =
+          skuPropertyList[_inputSkuPropertyListIndex!].customSkuList;
       for (var i = 0; i < customSkuList.length; i++) {
         if (customSkuPopTextFieldController.text == customSkuList[i]) {
           DSToast.show(text: '不能添加重名');
@@ -175,12 +187,13 @@ class GoodsFormSkuCustomController extends GetxController
       }
       //编辑
       if (_inputSkuPropertyListSubIndex != null) {
-        customSkuList[_inputSkuPropertyListSubIndex!] = customSkuPopTextFieldController.text;
-      }else {
+        customSkuList[_inputSkuPropertyListSubIndex!] =
+            customSkuPopTextFieldController.text;
+      } else {
         //新增
         customSkuList.add(customSkuPopTextFieldController.text);
       }
-    }else {
+    } else {
       return false;
     }
     resetSkuInputList();
@@ -197,7 +210,8 @@ class GoodsFormSkuCustomController extends GetxController
   void editShowCustomSkuPop(int mIndex, int sIndex) {
     _inputSkuPropertyListIndex = mIndex;
     _inputSkuPropertyListSubIndex = sIndex;
-    customSkuPopTextFieldController.text = skuPropertyList[mIndex].customSkuList[sIndex];
+    customSkuPopTextFieldController.text =
+        skuPropertyList[mIndex].customSkuList[sIndex];
   }
 
   /// 打开自定义sku弹窗(新增sku)
@@ -213,7 +227,7 @@ class GoodsFormSkuCustomController extends GetxController
         }
         if (totalLength == 0) {
           totalLength = itemLength;
-        }else {
+        } else {
           totalLength *= itemLength;
         }
       }
@@ -236,7 +250,8 @@ class GoodsFormSkuCustomController extends GetxController
   }
 
   /// 重新赋值不需要改变的sku数据
-  SkuPriceInputListItem setSkuInputItem(Map<String, dynamic> specsCodeMap, String key, List<ProductSpecsItem> productSpecs) {
+  SkuPriceInputListItem setSkuInputItem(Map<String, dynamic> specsCodeMap,
+      String key, List<ProductSpecsItem> productSpecs) {
     final skuInputItem = SkuPriceInputListItem();
     // 不需要变的数组保留原来填写的数据
     if (specsCodeMap.containsKey(key)) {
@@ -244,9 +259,12 @@ class GoodsFormSkuCustomController extends GetxController
       skuInputItem.stock.text = specsCodeMap[key]["stock"] as String;
       skuInputItem.priceDis.text = specsCodeMap[key]["priceDis"] as String;
       skuInputItem.bonus.text = specsCodeMap[key]["bonus"] as String;
-      skuInputItem.managerBonus.text = specsCodeMap[key]["managerBonus"] as String;
-      skuInputItem.suggestedPrice.text = specsCodeMap[key]["suggestedPrice"] as String;
-      skuInputItem.referencePrice.text = specsCodeMap[key]["referencePrice"] as String;
+      skuInputItem.managerBonus.text =
+          specsCodeMap[key]["managerBonus"] as String;
+      skuInputItem.suggestedPrice.text =
+          specsCodeMap[key]["suggestedPrice"] as String;
+      skuInputItem.referencePrice.text =
+          specsCodeMap[key]["referencePrice"] as String;
       skuInputItem.weight.text = specsCodeMap[key]["weight"] as String;
       skuInputItem.url = specsCodeMap[key]["url"] as String;
     }
@@ -282,8 +300,12 @@ class GoodsFormSkuCustomController extends GetxController
 
     // 重新生成sku输入框数组
     final newSkuInputList = <SkuPriceInputListItem>[];
-    final textList1 = skuPropertyList.isNotEmpty ? skuPropertyList[0].customSkuList : <String>[];
-    final textList2 = skuPropertyList.length > 1 ? skuPropertyList[1].customSkuList : <String>[];
+    final textList1 = skuPropertyList.isNotEmpty
+        ? skuPropertyList[0].customSkuList
+        : <String>[];
+    final textList2 = skuPropertyList.length > 1
+        ? skuPropertyList[1].customSkuList
+        : <String>[];
     for (var mItem in textList1) {
       if (textList2.isEmpty) {
         // 所填写的sku组合
@@ -297,7 +319,7 @@ class GoodsFormSkuCustomController extends GetxController
         // 不需要变的数组保留原来填写的数据
         final skuInputItem = setSkuInputItem(specsCodeMap, key, productSpecs);
         newSkuInputList.add(skuInputItem);
-      }else {
+      } else {
         for (var sItem in textList2) {
           // 所填写的sku组合
           final productSpecs = <ProductSpecsItem>[];
@@ -311,7 +333,6 @@ class GoodsFormSkuCustomController extends GetxController
           productSpecsItem2.value = sItem;
           productSpecsItem2.specCode = skuPropertyList[1].code;
           productSpecs.add(productSpecsItem2);
-
 
           String key = mItem + '_' + sItem + '_';
           // 不需要变的数组保留原来填写的数据
@@ -375,6 +396,7 @@ class GoodsFormSkuCustomController extends GetxController
     _goodsFormController.skuInputList.clear();
     _goodsFormController.skuInputList.addAll(skuInputList);
 
-    _goodsFormController.rebateBonusSkuController.text = rebateBonusSkuController.text;
+    _goodsFormController.rebateBonusSkuController.text =
+        rebateBonusSkuController.text;
   }
 }

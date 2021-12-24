@@ -69,7 +69,7 @@ class _SettingEditUserNicknamePageState
                         textAlignVertical: TextAlignVertical.center,
                         decoration: InputDecoration(
                           helperStyle: context.t12.color_grey3(context),
-                          helperText: '昵称为2-12字符长度',
+                          helperText: '昵称为2-12位字符',
                           contentPadding: const EdgeInsets.all(12),
                           counterText: '',
                           hintText: '编辑个人昵称',
