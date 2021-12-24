@@ -439,14 +439,13 @@ class _ShareDialogState extends State<ShareDialog> {
       // } else if (action == 3) {
       //   return getShareCardView();
     } else if (action == 3) {
-      return SizedBox(
-        height: 230,
-        child: AspectRatio(
-          aspectRatio: 1.25,
-          child: RepaintBoundary(
-            key: repaintKey,
-            child: getCardPoster(),
-          ),
+      return Container(
+        alignment: Alignment.center,
+        width: 250,
+        height: 200,
+        child: RepaintBoundary(
+          key: repaintKey,
+          child: Transform.scale(scale: 1, child: getCardPoster()),
         ),
       );
     } else {
