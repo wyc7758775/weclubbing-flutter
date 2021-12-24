@@ -1,4 +1,5 @@
 import 'package:aliyun_oss/aliyun_oss.dart';
+import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
@@ -10,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colleague_card_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
@@ -18,6 +20,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
@@ -28,12 +31,14 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:im_flutter_sdk/im_flutter_sdk.dart';
+import 'package:lpinyin/lpinyin.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
+import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../other_card_details_controller.dart';
 
@@ -138,6 +143,7 @@ class BusinessCardController extends GetxController
     _cardWx(tempWx);
     _cardDetailController.signContextLast = signContextDefault();
     getCountByParentUserIdAndCode();
+    getTheEliteMemberList(skip: 1, limit: 10000);
   }
 
   /// 是否有查看联系方式的权限
@@ -430,6 +436,75 @@ class BusinessCardController extends GetxController
         error: error,
         stackTrace: stackTrace,
       );
+    }
+  }
+
+  final ItemScrollController itemScrollController = ItemScrollController();
+  final originList = <Languages>[].obs;
+  final dataList = <Languages>[].obs;
+
+  /// 获取旗下精英列表
+  void getTheEliteMemberList({
+    required int skip,
+    required int limit,
+    String? filter,
+  }) async {
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    try {
+      final _result = await getMerchantClerkLists(
+          skip: skip,
+          limit: limit,
+          merchantCode: cardDetail.merchantCode ?? '',
+          filter: filter);
+      if (_result != null && _result.data != null) {
+        if (_result.data!.isNotEmpty) {
+          List<BusinessColleagueCardItemData> groupsClerks = _result.data ?? [];
+          originList.assignAll(groupsClerks.map((v) {
+            Languages model = Languages.fromJson(v.toJson());
+            final String tag = PinyinHelper.getFirstWordPinyin(model.name)
+                .substring(0, 1)
+                .toUpperCase();
+            model.id = v.id as int?;
+            model.headimg = v.headimg;
+            model.merchantCode = v.merchantCode;
+            model.userId = v.userId;
+            if (RegExp("[A-Z]").hasMatch(tag)) {
+              model.tagIndex = tag;
+            } else {
+              model.tagIndex = "#";
+            }
+            return model;
+          }).toList());
+
+          _handleList(originList);
+        }
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getTheEliteMemberList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
+
+  void _handleList(List<Languages> list) {
+    dataList.clear();
+    if (ObjectUtil.isEmpty(list)) {
+      return;
+    }
+    dataList.addAll(list);
+
+    // A-Z sort.
+    SuspensionUtil.sortListBySuspensionTag(dataList);
+
+    // show sus tag.
+    SuspensionUtil.setShowSuspensionStatus(dataList);
+
+    // setState(() {});
+
+    if (itemScrollController.isAttached) {
+      itemScrollController.jumpTo(index: 0);
     }
   }
 
