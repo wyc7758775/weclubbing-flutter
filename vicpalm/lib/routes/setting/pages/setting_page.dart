@@ -125,9 +125,7 @@ class SettingPage extends GetView<SettingController> {
                 size: DSButtonSize.large,
                 mainAxisSize: MainAxisSize.max,
                 onPress: () {
-                  Get.find<SignController>()
-                      .signOut()
-                      .then((value) => Get.back<void>());
+                  Get.find<SignController>().signOut();
                 },
               ),
             ),

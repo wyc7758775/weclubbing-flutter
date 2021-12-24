@@ -127,7 +127,7 @@ class SignInPhonePage extends GetView<SignController> {
                           ),
                   ),
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  hintText: '请输入账号密码',
+                  hintText: '请输入账号密码(6-18位字符)',
                   enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
                   ),

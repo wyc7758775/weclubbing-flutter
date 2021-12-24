@@ -5,4 +5,7 @@ class SettingApiKeys {
 
   /// 修改用户简介
   static const changeUserIntro = '/remote/personal/intro';
+
+  /// 修改登录秒
+  static const changePassword = '/remote/auth/user/profile/change/password';
 }

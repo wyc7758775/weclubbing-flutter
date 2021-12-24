@@ -107,7 +107,7 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
                   tag: SignPageKeys.signBindPhone,
                   child: TextField(
                     inputFormatters: [
-                      DSTextInputMaskFormatter(mask: '[000099]'),
+                      DSTextInputMaskFormatter(mask: '[000000]'),
                     ],
                     autocorrect: false,
                     enableSuggestions: false,
