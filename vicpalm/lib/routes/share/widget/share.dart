@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_cover_share.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
@@ -387,8 +388,9 @@ class _ShareDialogState extends State<ShareDialog> {
 
     switch (item?.styleType) {
       case "business":
-        // TODO 村哥~！组件放这里
-        return Container();
+        return BusinessCardCoverShare(
+          cardDetail: widget.cardInfoResponseData,
+        );
 
       case "festival":
         return FestivalShareCardPage(

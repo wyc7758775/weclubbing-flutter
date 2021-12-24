@@ -3,8 +3,10 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_background_colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
@@ -85,6 +87,9 @@ class _BusinessPageState extends State<BusinessPage>
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
+  /// 商务名片 控制器
+  final _businessCardController = Get.put(BusinessCardController());
+
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
@@ -155,23 +160,9 @@ class _BusinessPageState extends State<BusinessPage>
                 icon: Icons.qr_code,
                 text: 'qr_code'.tr,
                 onPress: () {
-                  Get.toNamed<dynamic>(
-                    CardPageKeys.editTemporaryCard,
-                    arguments: {
-                      "type": "add",
-                    },
-                  )!
-                      .then((dynamic value) {
-                    if (value != null) {
-                      final item = value as GetTemporaryClerkResponseDataList;
-                      Get.toNamed<dynamic>(
-                        CardPageKeys.temporaryCardDetails,
-                        arguments: {
-                          "item": item,
-                        },
-                      );
-                    }
-                  });
+                  _businessCardController.navRoutes<dynamic>(
+                    BusinessCardRouteKeys.clerkQr,
+                  );
                 },
               ),
               DSPopoverAction(

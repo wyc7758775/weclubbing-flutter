@@ -27,7 +27,7 @@ class BusinessCardCover extends StatelessWidget {
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 
   /// 商务名片 控制器
-  final _businessCardController = Get.put(BusinessCardController());
+  final _businessCardController = Get.find<BusinessCardController>();
 
   /// 名片主题控制器
   final _businessCardColor = Get.put(BusinessCardColorsController());

@@ -514,6 +514,7 @@ class BusinessCardController extends GetxController
         BusinessCardRouteKeys.goods: navGoodsDetail,
         BusinessCardRouteKeys.signIn: navSignIn,
         BusinessCardRouteKeys.addPartner: navPartnerSearch,
+        BusinessCardRouteKeys.clerkQr: navClerkQr,
       };
       routes[key]!();
     });
@@ -599,6 +600,13 @@ class BusinessCardController extends GetxController
           ),
         );
       },
+    );
+  }
+
+  /// 跳转qr
+  void navClerkQr() {
+    Get.toNamed<dynamic>(
+      CardPageKeys.cardQrCode,
     );
   }
 
