@@ -194,12 +194,11 @@ class _BusinessColleagueAddressPageState
 
   Widget _getTitle(Languages item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.name,
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.name,
       ),
     );
   }
@@ -234,8 +233,8 @@ class _BusinessColleagueAddressPageState
                     // mainAxisSize: MainAxisSize.max,
                     type: DSButtonType.primary,
                     onPress: _sureAdd,
-                    child: DSText(
-                      data: '确认添加',
+                    child: Text(
+                      '确认添加',
                       style: TextStyle(color: DSColors.white, fontSize: 14),
                       textAlign: TextAlign.left,
                     ),
