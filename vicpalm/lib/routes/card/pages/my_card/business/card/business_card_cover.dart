@@ -142,11 +142,11 @@ class BusinessCardCover extends StatelessWidget {
                     child: _cardDetailController.isFollow
                         ? DSIcon(
                             size: Get.context!.wbSize.iconSize24,
-                            icon: DSIcons.musicO,
+                            icon: WBIcons.icon_arrow_left,
                             color: Colors.white)
                         : DSIcon(
                             size: Get.context!.wbSize.iconSize24,
-                            icon: DSIcons.cartCircleO,
+                            icon: WBIcons.icon_arrow_right,
                             color: Colors.white),
                   ),
                 ),
@@ -238,8 +238,8 @@ class BusinessCardCover extends StatelessWidget {
                           !_businessCardController.isShowMerchantList;
                     },
                     icon: _businessCardController.isShowMerchantList
-                        ? DSIcons.arrowDown
-                        : DSIcons.arrowUp,
+                        ? WBIcons.icon_arrow_left
+                        : WBIcons.icon_arrow_right,
                     color: mainColor,
                   )
               ],

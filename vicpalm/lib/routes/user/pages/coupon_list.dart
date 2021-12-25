@@ -113,16 +113,16 @@ class _CouponListState extends State<CouponList>
                       Row(
                         children: [
                           Expanded(
-                            child: DSText(
-                              data: "个人代理品牌厂家入驻券",
+                            child: Text(
+                              "个人代理品牌厂家入驻券",
                               style: TextStyle(
                                   fontSize: 17, color: DSColors.black),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                          DSText(
-                            data: "未使用",
+                          Text(
+                            "未使用",
                             style: TextStyle(
                                 color: DSColors.primaryColor, fontSize: 12),
                           ),
@@ -133,8 +133,8 @@ class _CouponListState extends State<CouponList>
                       ),
                       Row(
                         children: [
-                          DSText(
-                            data: "CEOSIIVZ9BNP",
+                          Text(
+                            "CEOSIIVZ9BNP",
                             style:
                                 TextStyle(color: DSColors.black, fontSize: 14),
                           ),
@@ -157,8 +157,8 @@ class _CouponListState extends State<CouponList>
                                 ),
                               ),
                               child: Center(
-                                child: DSText(
-                                  data: "复制",
+                                child: Text(
+                                  "复制",
                                   style: TextStyle(
                                     color: DSColors.primaryColor,
                                     fontSize: 10,
@@ -181,13 +181,13 @@ class _CouponListState extends State<CouponList>
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            DSText(
-                              data: "品牌厂家入驻",
+                            Text(
+                              "品牌厂家入驻",
                               style: TextStyle(
                                   fontSize: 12, color: DSColors.black9),
                             ),
-                            DSText(
-                              data: "邀请码：623061",
+                            Text(
+                              "邀请码：623061",
                               style: TextStyle(
                                   fontSize: 12, color: DSColors.black9),
                             )

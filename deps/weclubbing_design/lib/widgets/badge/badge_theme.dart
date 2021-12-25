@@ -19,29 +19,29 @@ class DSBadgeThemeData with Diagnosticable {
 
   /// 亮色
   const DSBadgeThemeData.light({
-    this.badgeSize = 16,
-    this.badgeColor = const Color(0xFFFFFFFF),
+    this.badgeSize = 18,
+    this.badgeColor = const Color(0xFFF1F2F5),
     this.badgePadding = const EdgeInsets.symmetric(horizontal: 2),
     this.badgeFontSize = 11,
     this.badgeBorderRadius = 999,
     this.badgeBorderWidth = 0,
     this.badgeBorderColor = Colors.transparent,
-    this.badgeBackgroundColor = const Color(0xFFFA4646),
-    this.badgeDotColor = const Color(0xFFFA4646),
+    this.badgeBackgroundColor = const Color(0xFFFF3B30),
+    this.badgeDotColor = const Color(0xFFFF3B30),
     this.badgeDotSize = 6,
   });
 
   /// 暗色
   const DSBadgeThemeData.dark({
-    this.badgeSize = 16,
-    this.badgeColor = const Color(0xFFFFFFFF),
+    this.badgeSize = 18,
+    this.badgeColor = const Color(0xFFF1F2F5),
     this.badgePadding = const EdgeInsets.symmetric(horizontal: 2),
     this.badgeFontSize = 11,
     this.badgeBorderRadius = 999,
     this.badgeBorderWidth = 0,
     this.badgeBorderColor = Colors.transparent,
-    this.badgeBackgroundColor = const Color(0xFFFA4646),
-    this.badgeDotColor = const Color(0xFFFA4646),
+    this.badgeBackgroundColor = const Color(0xFFFF3B30),
+    this.badgeDotColor = const Color(0xFFFF3B30),
     this.badgeDotSize = 6,
   });
 

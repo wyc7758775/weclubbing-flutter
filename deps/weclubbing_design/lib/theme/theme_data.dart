@@ -1,4 +1,4 @@
-part of 'theme_2.dart';
+part of 'theme.dart';
 
 /// 自定义主题数据
 @immutable
@@ -7,8 +7,6 @@ class DSThemeData with Diagnosticable {
   factory DSThemeData({
     ThemeData? systemThemeData,
     DSColorSchemeData? colorSchemeData,
-    DSTextThemeData? textThemeData,
-    DSIconThemeData? iconThemeData,
     DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
@@ -38,14 +36,13 @@ class DSThemeData with Diagnosticable {
     DSStepperThemeData? stepperThemeData,
     DSTabBarThemeData? tabBarThemeData,
     DSSidebarThemeData? sidebarThemeData,
+    DSPasswordInputThemeData? passwordInputThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData:
           stepperThemeData ?? DSThemeData.light().stepperThemeData,
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
       colorSchemeData: colorSchemeData ?? DSThemeData.light().colorSchemeData,
-      textThemeData: textThemeData ?? DSThemeData.light().textThemeData,
-      iconThemeData: iconThemeData ?? DSThemeData.light().iconThemeData,
       imageThemeData: imageThemeData ?? DSThemeData.light().imageThemeData,
       touchableThemeData:
           touchableThemeData ?? DSThemeData.light().touchableThemeData,
@@ -86,6 +83,8 @@ class DSThemeData with Diagnosticable {
       tabBarThemeData: tabBarThemeData ?? DSThemeData.light().tabBarThemeData,
       sidebarThemeData:
           sidebarThemeData ?? DSThemeData.light().sidebarThemeData,
+      passwordInputThemeData:
+          passwordInputThemeData ?? DSThemeData.light().passwordInputThemeData,
     );
   }
 
@@ -94,8 +93,6 @@ class DSThemeData with Diagnosticable {
     required this.stepperThemeData,
     required this.systemThemeData,
     required this.colorSchemeData,
-    required this.textThemeData,
-    required this.iconThemeData,
     required this.imageThemeData,
     required this.touchableThemeData,
     required this.buttonThemeData,
@@ -124,6 +121,7 @@ class DSThemeData with Diagnosticable {
     required this.noticeBarThemeData,
     required this.tabBarThemeData,
     required this.sidebarThemeData,
+    required this.passwordInputThemeData,
   });
 
   /// 系统主题
@@ -131,12 +129,6 @@ class DSThemeData with Diagnosticable {
 
   /// 色系主题
   final DSColorSchemeData colorSchemeData;
-
-  /// 文本主题
-  final DSTextThemeData textThemeData;
-
-  /// 图标主题
-  final DSIconThemeData iconThemeData;
 
   /// 图片主题
   final DSImageThemeData imageThemeData;
@@ -225,12 +217,13 @@ class DSThemeData with Diagnosticable {
   /// 侧边导航主题
   final DSSidebarThemeData sidebarThemeData;
 
+  /// 密码输入框主题
+  final DSPasswordInputThemeData passwordInputThemeData;
+
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
         colorSchemeData: const DSColorSchemeData.light(),
-        textThemeData: const DSTextThemeData.light(),
-        iconThemeData: const DSIconThemeData.light(),
         imageThemeData: const DSImageThemeData.light(),
         touchableThemeData: const DSTouchableThemeData.light(),
         buttonThemeData: const DSButtonThemeData.light(),
@@ -260,14 +253,13 @@ class DSThemeData with Diagnosticable {
         stepperThemeData: const DSStepperThemeData.light(),
         tabBarThemeData: const DSTabBarThemeData.light(),
         sidebarThemeData: const DSSidebarThemeData.light(),
+        passwordInputThemeData: const DSPasswordInputThemeData.light(),
       );
 
   /// 暗黑
   factory DSThemeData.dark() => DSThemeData(
         systemThemeData: ThemeData.dark(),
         colorSchemeData: const DSColorSchemeData.dark(),
-        textThemeData: const DSTextThemeData.dark(),
-        iconThemeData: const DSIconThemeData.dark(),
         imageThemeData: const DSImageThemeData.dark(),
         touchableThemeData: const DSTouchableThemeData.dark(),
         buttonThemeData: const DSButtonThemeData.dark(),
@@ -297,6 +289,7 @@ class DSThemeData with Diagnosticable {
         stepperThemeData: const DSStepperThemeData.dark(),
         tabBarThemeData: const DSTabBarThemeData.dark(),
         sidebarThemeData: const DSSidebarThemeData.dark(),
+        passwordInputThemeData: const DSPasswordInputThemeData.dark(),
       );
 
   /// 回退
@@ -307,8 +300,6 @@ class DSThemeData with Diagnosticable {
     Brightness? brightness,
     ThemeData? systemThemeData,
     DSColorSchemeData? colorSchemeData,
-    DSTextThemeData? textThemeData,
-    DSIconThemeData? iconThemeData,
     DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
@@ -338,13 +329,12 @@ class DSThemeData with Diagnosticable {
     DSNoticeBarThemeData? noticeBarThemeData,
     DSTabBarThemeData? tabBarThemeData,
     DSSidebarThemeData? sidebarThemeData,
+    DSPasswordInputThemeData? passwordInputThemeData,
   }) {
     return DSThemeData.raw(
       stepperThemeData: stepperThemeData ?? this.stepperThemeData,
       systemThemeData: systemThemeData ?? this.systemThemeData,
       colorSchemeData: colorSchemeData ?? this.colorSchemeData,
-      textThemeData: textThemeData ?? this.textThemeData,
-      iconThemeData: iconThemeData ?? this.iconThemeData,
       imageThemeData: imageThemeData ?? this.imageThemeData,
       touchableThemeData: touchableThemeData ?? this.touchableThemeData,
       buttonThemeData: buttonThemeData ?? this.buttonThemeData,
@@ -374,6 +364,8 @@ class DSThemeData with Diagnosticable {
       noticeBarThemeData: noticeBarThemeData ?? this.noticeBarThemeData,
       tabBarThemeData: tabBarThemeData ?? this.tabBarThemeData,
       sidebarThemeData: sidebarThemeData ?? this.sidebarThemeData,
+      passwordInputThemeData:
+          passwordInputThemeData ?? this.passwordInputThemeData,
     );
   }
 
@@ -384,8 +376,6 @@ class DSThemeData with Diagnosticable {
       systemThemeData: ThemeData.lerp(a.systemThemeData, b.systemThemeData, t),
       colorSchemeData:
           DSColorSchemeData.lerp(a.colorSchemeData, b.colorSchemeData, t),
-      textThemeData: DSTextThemeData.lerp(a.textThemeData, b.textThemeData, t),
-      iconThemeData: DSIconThemeData.lerp(a.iconThemeData, b.iconThemeData, t),
       imageThemeData:
           DSImageThemeData.lerp(a.imageThemeData, b.imageThemeData, t),
       touchableThemeData: DSTouchableThemeData.lerp(
@@ -441,6 +431,8 @@ class DSThemeData with Diagnosticable {
           DSTabBarThemeData.lerp(a.tabBarThemeData, b.tabBarThemeData, t),
       sidebarThemeData:
           DSSidebarThemeData.lerp(a.sidebarThemeData, b.sidebarThemeData, t),
+      passwordInputThemeData: DSPasswordInputThemeData.lerp(
+          a.passwordInputThemeData, b.passwordInputThemeData, t),
     );
   }
 
@@ -453,8 +445,6 @@ class DSThemeData with Diagnosticable {
     return other is DSThemeData &&
         other.systemThemeData == systemThemeData &&
         other.colorSchemeData == colorSchemeData &&
-        other.textThemeData == textThemeData &&
-        other.iconThemeData == iconThemeData &&
         other.imageThemeData == imageThemeData &&
         other.touchableThemeData == touchableThemeData &&
         other.buttonThemeData == buttonThemeData &&
@@ -482,7 +472,8 @@ class DSThemeData with Diagnosticable {
         other.collapseThemeData == collapseThemeData &&
         other.stepperThemeData == stepperThemeData &&
         other.tabBarThemeData == tabBarThemeData &&
-        other.sidebarThemeData == sidebarThemeData;
+        other.sidebarThemeData == sidebarThemeData &&
+        other.passwordInputThemeData == passwordInputThemeData;
   }
 
   /// 哈希码
@@ -491,8 +482,6 @@ class DSThemeData with Diagnosticable {
     final List<Object?> values = <Object?>[
       systemThemeData,
       colorSchemeData,
-      textThemeData,
-      iconThemeData,
       imageThemeData,
       touchableThemeData,
       buttonThemeData,
@@ -522,6 +511,7 @@ class DSThemeData with Diagnosticable {
       stepperThemeData,
       tabBarThemeData,
       sidebarThemeData,
+      passwordInputThemeData,
     ];
     return hashList(values);
   }

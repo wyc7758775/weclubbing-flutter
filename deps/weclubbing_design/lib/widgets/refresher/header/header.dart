@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../refresher.dart';
 
@@ -43,7 +44,8 @@ abstract class DSRefresherHeader {
   });
 
   /// 构造器
-  Widget builder(BuildContext context,
+  Widget builder(
+      BuildContext context,
       DSRefresher easyRefresh,
       ValueNotifier<bool> focusNotifier,
       ValueNotifier<DSRefresherTaskState> taskNotifier,
@@ -72,7 +74,8 @@ abstract class DSRefresherHeader {
   }
 
   /// Header构造器
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -98,16 +101,17 @@ class DSRefresherNotificationHeader extends DSRefresherHeader {
     required this.header,
     required this.notifier,
   }) : super(
-    extent: header.extent,
-    triggerDistance: header.triggerDistance,
-    float: header.float,
-    completeDuration: header.completeDuration,
-    enableInfiniteRefresh: header.enableInfiniteRefresh,
-    enableHapticFeedback: header.enableHapticFeedback,
-  );
+          extent: header.extent,
+          triggerDistance: header.triggerDistance,
+          float: header.float,
+          completeDuration: header.completeDuration,
+          enableInfiniteRefresh: header.enableInfiniteRefresh,
+          enableHapticFeedback: header.enableHapticFeedback,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -161,16 +165,17 @@ class DSRefresherCustomHeader extends DSRefresherHeader {
     bool enableHapticFeedback = false,
     required this.headerBuilder,
   }) : super(
-    extent: extent,
-    triggerDistance: triggerDistance,
-    float: float,
-    completeDuration: completeDuration,
-    enableInfiniteRefresh: enableInfiniteRefresh,
-    enableHapticFeedback: enableHapticFeedback,
-  );
+          extent: extent,
+          triggerDistance: triggerDistance,
+          float: float,
+          completeDuration: completeDuration,
+          enableInfiniteRefresh: enableInfiniteRefresh,
+          enableHapticFeedback: enableHapticFeedback,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -232,7 +237,8 @@ class DSRefresherLinkHeaderNotifier extends ChangeNotifier {
   bool noMore = false;
 
   ///
-  void contentBuilder(BuildContext context,
+  void contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -266,21 +272,23 @@ class DSRefresherLinkHeader extends DSRefresherHeader {
   final DSRefresherLinkHeaderNotifier linkNotifier;
 
   ///
-  DSRefresherLinkHeader(this.linkNotifier, {
+  DSRefresherLinkHeader(
+    this.linkNotifier, {
     double extent = 60.0,
     double triggerDistance = 70.0,
     Duration? completeDuration,
     bool enableHapticFeedback = false,
   }) : super(
-    extent: extent,
-    triggerDistance: triggerDistance,
-    float: true,
-    completeDuration: completeDuration,
-    enableHapticFeedback: enableHapticFeedback,
-  );
+          extent: extent,
+          triggerDistance: triggerDistance,
+          float: true,
+          completeDuration: completeDuration,
+          enableHapticFeedback: enableHapticFeedback,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -368,24 +376,25 @@ class DSRefresherClassicalHeader extends DSRefresherHeader {
     this.showInfo = true,
     this.infoText,
     this.bgColor = Colors.transparent,
-    this.textColor = Colors.black,
-    this.infoColor = Colors.teal,
+    this.textColor = const Color(0xFF27292B),
+    this.infoColor = const Color(0xFF2E6DFF),
   }) : super(
-    extent: extent,
-    triggerDistance: triggerDistance,
-    float: float,
-    completeDuration: float
-        ? completeDuration == null
-        ? const Duration(milliseconds: 400)
-        : completeDuration + const Duration(milliseconds: 400)
-        : completeDuration,
-    enableInfiniteRefresh: enableInfiniteRefresh,
-    enableHapticFeedback: enableHapticFeedback,
-    overScroll: overScroll,
-  );
+          extent: extent,
+          triggerDistance: triggerDistance,
+          float: float,
+          completeDuration: float
+              ? completeDuration == null
+                  ? const Duration(milliseconds: 400)
+                  : completeDuration + const Duration(milliseconds: 400)
+              : completeDuration,
+          enableInfiniteRefresh: enableInfiniteRefresh,
+          enableHapticFeedback: enableHapticFeedback,
+          overScroll: overScroll,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -449,18 +458,19 @@ class _DSRefresherClassicalHeaderWidget extends StatefulWidget {
   final bool noMore;
 
   ///
-  const _DSRefresherClassicalHeaderWidget({Key? key,
-    required this.refreshState,
-    required this.classicalHeader,
-    required this.pulledExtent,
-    required this.refreshTriggerPullDistance,
-    required this.refreshIndicatorExtent,
-    required this.axisDirection,
-    required this.float,
-    required this.completeDuration,
-    required this.enableInfiniteRefresh,
-    required this.success,
-    required this.noMore})
+  const _DSRefresherClassicalHeaderWidget(
+      {Key? key,
+      required this.refreshState,
+      required this.classicalHeader,
+      required this.pulledExtent,
+      required this.refreshTriggerPullDistance,
+      required this.refreshIndicatorExtent,
+      required this.axisDirection,
+      required this.float,
+      required this.completeDuration,
+      required this.enableInfiniteRefresh,
+      required this.success,
+      required this.noMore})
       : super(key: key);
 
   @override
@@ -696,69 +706,69 @@ class _DSRefresherClassicalHeaderWidgetState
           top: !isVertical
               ? 0.0
               : isReverse
-              ? _floatBackDistance == null
-              ? 0.0
-              : (widget.refreshIndicatorExtent - _floatBackDistance!)
-              : null,
+                  ? _floatBackDistance == null
+                      ? 0.0
+                      : (widget.refreshIndicatorExtent - _floatBackDistance!)
+                  : null,
           bottom: !isVertical
               ? 0.0
               : !isReverse
-              ? _floatBackDistance == null
-              ? 0.0
-              : (widget.refreshIndicatorExtent - _floatBackDistance!)
-              : null,
+                  ? _floatBackDistance == null
+                      ? 0.0
+                      : (widget.refreshIndicatorExtent - _floatBackDistance!)
+                  : null,
           left: isVertical
               ? 0.0
               : isReverse
-              ? _floatBackDistance == null
-              ? 0.0
-              : (widget.refreshIndicatorExtent - _floatBackDistance!)
-              : null,
+                  ? _floatBackDistance == null
+                      ? 0.0
+                      : (widget.refreshIndicatorExtent - _floatBackDistance!)
+                  : null,
           right: isVertical
               ? 0.0
               : !isReverse
-              ? _floatBackDistance == null
-              ? 0.0
-              : (widget.refreshIndicatorExtent - _floatBackDistance!)
-              : null,
+                  ? _floatBackDistance == null
+                      ? 0.0
+                      : (widget.refreshIndicatorExtent - _floatBackDistance!)
+                  : null,
           child: Container(
             alignment: widget.classicalHeader.alignment ??
                 (isVertical
                     ? isReverse
-                    ? Alignment.topCenter
-                    : Alignment.bottomCenter
+                        ? Alignment.topCenter
+                        : Alignment.bottomCenter
                     : !isReverse
-                    ? Alignment.centerRight
-                    : Alignment.centerLeft),
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft),
             width: isVertical
                 ? double.infinity
                 : _floatBackDistance == null
-                ? (widget.refreshIndicatorExtent > widget.pulledExtent
-                ? widget.refreshIndicatorExtent
-                : widget.pulledExtent)
-                : widget.refreshIndicatorExtent,
+                    ? (widget.refreshIndicatorExtent > widget.pulledExtent
+                        ? widget.refreshIndicatorExtent
+                        : widget.pulledExtent)
+                    : widget.refreshIndicatorExtent,
             height: isVertical
                 ? _floatBackDistance == null
-                ? (widget.refreshIndicatorExtent > widget.pulledExtent
-                ? widget.refreshIndicatorExtent
-                : widget.pulledExtent)
-                : widget.refreshIndicatorExtent
+                    ? (widget.refreshIndicatorExtent > widget.pulledExtent
+                        ? widget.refreshIndicatorExtent
+                        : widget.pulledExtent)
+                    : widget.refreshIndicatorExtent
                 : double.infinity,
             color: widget.classicalHeader.bgColor,
             child: SizedBox(
               height:
-              isVertical ? widget.refreshIndicatorExtent : double.infinity,
+                  isVertical ? widget.refreshIndicatorExtent : double.infinity,
               width:
-              !isVertical ? widget.refreshIndicatorExtent : double.infinity,
+                  !isVertical ? widget.refreshIndicatorExtent : double.infinity,
               child: isVertical
                   ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: _buildContent(isVertical, isReverse),
-              )
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: _buildContent(isVertical, isReverse),
+                    )
                   : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: _buildContent(isVertical, isReverse),
-              ),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: _buildContent(isVertical, isReverse),
+                    ),
             ),
           ),
         ),
@@ -770,110 +780,110 @@ class _DSRefresherClassicalHeaderWidgetState
   List<Widget> _buildContent(bool isVertical, bool isReverse) {
     return isVertical
         ? <Widget>[
-      Expanded(
-        flex: 2,
-        child: Container(
-          alignment: Alignment.centerRight,
-          padding: const EdgeInsets.only(right: 10.0),
-          child: (widget.refreshState == DSRefresherRefreshMode.refresh ||
-              widget.refreshState ==
-                  DSRefresherRefreshMode.armed) &&
-              !widget.noMore
-              ? SizedBox(
-            width: 20.0,
-            height: 20.0,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.0,
-              valueColor: AlwaysStoppedAnimation(
-                widget.classicalHeader.textColor,
+            Expanded(
+              flex: 2,
+              child: Container(
+                alignment: Alignment.centerRight,
+                padding: const EdgeInsets.only(right: 10.0),
+                child: (widget.refreshState == DSRefresherRefreshMode.refresh ||
+                            widget.refreshState ==
+                                DSRefresherRefreshMode.armed) &&
+                        !widget.noMore
+                    ? SizedBox(
+                        width: 20.0,
+                        height: 20.0,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.0,
+                          valueColor: AlwaysStoppedAnimation(
+                            widget.classicalHeader.textColor,
+                          ),
+                        ),
+                      )
+                    : widget.refreshState == DSRefresherRefreshMode.refreshed ||
+                            widget.refreshState ==
+                                DSRefresherRefreshMode.done ||
+                            (widget.enableInfiniteRefresh &&
+                                widget.refreshState !=
+                                    DSRefresherRefreshMode.refreshed) ||
+                            widget.noMore
+                        ? Icon(
+                            _finishedIcon,
+                            color: widget.classicalHeader.textColor,
+                          )
+                        : Transform.rotate(
+                            angle: 2 * pi * _iconRotationValue,
+                            child: Icon(
+                              isReverse
+                                  ? Icons.arrow_upward
+                                  : Icons.arrow_downward,
+                              color: widget.classicalHeader.textColor,
+                            ),
+                          ),
               ),
             ),
-          )
-              : widget.refreshState == DSRefresherRefreshMode.refreshed ||
-              widget.refreshState ==
-                  DSRefresherRefreshMode.done ||
-              (widget.enableInfiniteRefresh &&
-                  widget.refreshState !=
-                      DSRefresherRefreshMode.refreshed) ||
-              widget.noMore
-              ? Icon(
-            _finishedIcon,
-            color: widget.classicalHeader.textColor,
-          )
-              : Transform.rotate(
-            angle: 2 * pi * _iconRotationValue,
-            child: Icon(
-              isReverse
-                  ? Icons.arrow_upward
-                  : Icons.arrow_downward,
-              color: widget.classicalHeader.textColor,
-            ),
-          ),
-        ),
-      ),
-      Expanded(
-        flex: 3,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              _showText,
-              style: TextStyle(
-                fontSize: 16.0,
-                color: widget.classicalHeader.textColor,
-              ),
-            ),
-            if (widget.classicalHeader.showInfo)
-              Container(
-                margin: const EdgeInsets.only(top: 2.0),
-                child: Text(
-                  _infoTextStr,
-                  style: TextStyle(
-                    fontSize: 12.0,
-                    color: widget.classicalHeader.infoColor,
+            Expanded(
+              flex: 3,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Text(
+                    _showText,
+                    style: TextStyle(
+                      fontSize: 16.0,
+                      color: widget.classicalHeader.textColor,
+                    ).adaptTextStyle,
                   ),
-                ),
-              )
-            else
-              Container(),
-          ],
-        ),
-      ),
-      const Expanded(flex: 2, child: SizedBox()),
-    ]
-        : <Widget>[
-      Container(
-        child: widget.refreshState == DSRefresherRefreshMode.refresh ||
-            widget.refreshState == DSRefresherRefreshMode.armed
-            ? SizedBox(
-          width: 20.0,
-          height: 20.0,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.0,
-            valueColor: AlwaysStoppedAnimation(
-              widget.classicalHeader.textColor,
+                  if (widget.classicalHeader.showInfo)
+                    Container(
+                      margin: const EdgeInsets.only(top: 2.0),
+                      child: Text(
+                        _infoTextStr,
+                        style: TextStyle(
+                          fontSize: 12.0,
+                          color: widget.classicalHeader.infoColor,
+                        ).adaptTextStyle,
+                      ),
+                    )
+                  else
+                    Container(),
+                ],
+              ),
             ),
-          ),
-        )
-            : widget.refreshState == DSRefresherRefreshMode.refreshed ||
-            widget.refreshState == DSRefresherRefreshMode.done ||
-            (widget.enableInfiniteRefresh &&
-                widget.refreshState !=
-                    DSRefresherRefreshMode.refreshed) ||
-            widget.noMore
-            ? Icon(
-          _finishedIcon,
-          color: widget.classicalHeader.textColor,
-        )
-            : Transform.rotate(
-          angle: 2 * pi * _iconRotationValue,
-          child: Icon(
-            isReverse ? Icons.arrow_back : Icons.arrow_forward,
-            color: widget.classicalHeader.textColor,
-          ),
-        ),
-      )
-    ];
+            const Expanded(flex: 2, child: SizedBox()),
+          ]
+        : <Widget>[
+            Container(
+              child: widget.refreshState == DSRefresherRefreshMode.refresh ||
+                      widget.refreshState == DSRefresherRefreshMode.armed
+                  ? SizedBox(
+                      width: 20.0,
+                      height: 20.0,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.0,
+                        valueColor: AlwaysStoppedAnimation(
+                          widget.classicalHeader.textColor,
+                        ),
+                      ),
+                    )
+                  : widget.refreshState == DSRefresherRefreshMode.refreshed ||
+                          widget.refreshState == DSRefresherRefreshMode.done ||
+                          (widget.enableInfiniteRefresh &&
+                              widget.refreshState !=
+                                  DSRefresherRefreshMode.refreshed) ||
+                          widget.noMore
+                      ? Icon(
+                          _finishedIcon,
+                          color: widget.classicalHeader.textColor,
+                        )
+                      : Transform.rotate(
+                          angle: 2 * pi * _iconRotationValue,
+                          child: Icon(
+                            isReverse ? Icons.arrow_back : Icons.arrow_forward,
+                            color: widget.classicalHeader.textColor,
+                          ),
+                        ),
+            )
+          ];
   }
 }
 
@@ -885,15 +895,16 @@ class DSRefresherFirstRefreshHeader extends DSRefresherHeader {
   ///
   DSRefresherFirstRefreshHeader(this.child)
       : super(
-    extent: double.infinity,
-    triggerDistance: 60.0,
-    float: true,
-    enableInfiniteRefresh: false,
-    enableHapticFeedback: false,
-  );
+          extent: double.infinity,
+          triggerDistance: 60.0,
+          float: true,
+          enableInfiniteRefresh: false,
+          enableHapticFeedback: false,
+        );
 
   @override
-  Widget contentBuilder(BuildContext context,
+  Widget contentBuilder(
+      BuildContext context,
       DSRefresherRefreshMode refreshState,
       double pulledExtent,
       double refreshTriggerPullDistance,
@@ -905,9 +916,9 @@ class DSRefresherFirstRefreshHeader extends DSRefresherHeader {
       bool success,
       bool noMore) {
     return (refreshState == DSRefresherRefreshMode.armed ||
-        refreshState == DSRefresherRefreshMode.refresh) &&
-        pulledExtent >
-            refreshTriggerPullDistance + DSRefresher.callOverExtent
+                refreshState == DSRefresherRefreshMode.refresh) &&
+            pulledExtent >
+                refreshTriggerPullDistance + DSRefresher.callOverExtent
         ? child
         : Container();
   }

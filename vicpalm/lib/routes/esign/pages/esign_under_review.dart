@@ -12,7 +12,6 @@ export 'package:com_weclubbing_vicpalm/routes/esign/constants/page_keys.dart';
 
 ///
 class UnderReview extends StatelessWidget {
-
   ///
   const UnderReview({Key? key}) : super(key: key);
 
@@ -27,12 +26,13 @@ class UnderReview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const DSNavBar(title: Text("详情",
-          style: TextStyle(
-              color: CustomTheme.naviBarTitleColor, //设置字体颜色
-              fontSize: CustomTheme.fontSize18,
-              fontFamily: CustomTheme.fontFamily //设置字体大小ß
-          ))),
+      appBar: const DSNavBar(
+          title: Text("详情",
+              style: TextStyle(
+                  color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                  fontSize: CustomTheme.fontSize18,
+                  fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                  ))),
       body: SingleChildScrollView(
         child: Container(
           height: 150,
@@ -58,15 +58,15 @@ class UnderReview extends StatelessWidget {
               ),
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: const DSText(
-                  data: "审核中",
+                child: const Text(
+                  "审核中",
                   style: TextStyle(fontSize: 16),
                 ),
               ),
               Container(
                 margin: const EdgeInsets.only(top: 10),
-                child: const DSText(
-                  data: "信息已提交正在审核，审核通过后即可签约",
+                child: const Text(
+                  "信息已提交正在审核，审核通过后即可签约",
                   style: TextStyle(fontSize: 14),
                 ),
               )
@@ -74,7 +74,6 @@ class UnderReview extends StatelessWidget {
           ),
         ),
       ),
-
     );
   }
 }

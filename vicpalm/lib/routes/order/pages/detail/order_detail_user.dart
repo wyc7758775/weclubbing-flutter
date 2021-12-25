@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -57,8 +57,8 @@ class OrderDetailUserInfo extends StatelessWidget {
         children: [
           Row(
             children: [
-              DSText(
-                data: "订单用户",
+              Text(
+                "订单用户",
                 style: Get.context!.t14.color_27292b(context).fw500,
               ),
             ],
@@ -113,8 +113,8 @@ class OrderDetailUserInfo extends StatelessWidget {
                         SizedBox(
                           width: context.wbSize.s8,
                         ),
-                        DSText(
-                          data: "电话联系",
+                        Text(
+                          "电话联系",
                           style: context.t14.fw500.color_primary(context),
                         )
                       ],
@@ -136,8 +136,8 @@ class OrderDetailUserInfo extends StatelessWidget {
                         SizedBox(
                           width: context.wbSize.s8,
                         ),
-                        DSText(
-                          data: "一键复制",
+                        Text(
+                          "一键复制",
                           style: context.t14.fw500.color_primary(context),
                         )
                       ],

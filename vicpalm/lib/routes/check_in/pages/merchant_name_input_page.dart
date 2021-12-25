@@ -57,10 +57,8 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
   @override
   void initState() {
     super.initState();
-    final dynamic nameParams = Get.arguments['name'] ??
-        "";
-    final dynamic shortNameParams = Get.arguments['shortName'] ??
-        "";
+    final dynamic nameParams = Get.arguments['name'] ?? "";
+    final dynamic shortNameParams = Get.arguments['shortName'] ?? "";
     name = nameParams as String;
     shortName = shortNameParams as String;
 
@@ -77,8 +75,8 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(
-            data: '企业全称',
+          Text(
+            '企业全称',
             style: TextStyle(
               fontSize: CustomTheme.fontSize16,
               color: DSColors.color_37424D,
@@ -101,14 +99,15 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
                   isDense: true,
                   border: InputBorder.none,
                   hintText: "请填写全称（必填）",
-                  hintStyle: TextStyle(color: DSColors.color_CC,
+                  hintStyle: TextStyle(
+                      color: DSColors.color_CC,
                       fontSize: CustomTheme.fontSize14),
                   contentPadding: EdgeInsets.zero),
             ),
           ),
           const SizedBox(height: 20),
-          DSText(
-            data: '企业简称',
+          Text(
+            '企业简称',
             style: TextStyle(
               fontSize: CustomTheme.fontSize16,
               color: DSColors.color_37424D,
@@ -131,7 +130,8 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
                   isDense: true,
                   border: InputBorder.none,
                   hintText: "简称方便名称过长时展示（选填）",
-                  hintStyle: TextStyle(color: DSColors.color_CC,
+                  hintStyle: TextStyle(
+                      color: DSColors.color_CC,
                       fontSize: CustomTheme.fontSize14),
                   contentPadding: EdgeInsets.zero),
             ),
@@ -142,9 +142,12 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
   }
 
   ///保存按钮
-  void saveOnPress () {
+  void saveOnPress() {
     // 返回携带参数
-    Get.back(result: {"name": nameController.text, "shortName": shortNameController.text});
+    Get.back(result: {
+      "name": nameController.text,
+      "shortName": shortNameController.text
+    });
   }
 
   ///
@@ -153,22 +156,23 @@ class _MerchantNameInputPageState extends State<MerchantNameInputPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: DSNavBar(
-          title: const Text("企业名称",
+        title: const Text("企业名称",
             style: TextStyle(
                 color: CustomTheme.naviBarTitleColor, //设置字体颜色
                 fontSize: CustomTheme.fontSize18,
                 fontFamily: CustomTheme.fontFamily //设置字体大小ß
-            )
-          ),
-          actions: [
-            DSTouchable(
-              onPress: saveOnPress,
-              child: DSText(
-                data: '保存',
-                style: TextStyle(color: DSColors.main_color_blue, fontSize: CustomTheme.fontSize14),
-              ),
-            )
-          ],
+                )),
+        actions: [
+          DSTouchable(
+            onPress: saveOnPress,
+            child: Text(
+              '保存',
+              style: TextStyle(
+                  color: DSColors.main_color_blue,
+                  fontSize: CustomTheme.fontSize14),
+            ),
+          )
+        ],
       ),
       body: buildBody(context),
     );

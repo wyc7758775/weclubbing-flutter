@@ -102,8 +102,8 @@ class VideoGoodsView extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: goodsName,
+                        child: Text(
+                      goodsName ?? '',
                       style:
                           TextStyle(fontSize: 15, color: DSColors.color_27292B),
                       maxLines: goodsLine,
@@ -158,8 +158,8 @@ class VideoGoodsView extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: DSText(
-                        data: companyName,
+                      child: Text(
+                        companyName ?? '',
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: TextStyle(
@@ -211,8 +211,8 @@ class VideoGoodsView extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           color: color.withOpacity(0.05)),
-      child: DSText(
-        data: title,
+      child: Text(
+        title,
         style: TextStyle(color: color, fontSize: 10),
       ),
     );
@@ -248,8 +248,8 @@ class VideoGoodsView extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           color: bgColor),
-      child: DSText(
-        data: title,
+      child: Text(
+        title,
         style: TextStyle(color: titleColor, fontSize: 10),
       ),
     );

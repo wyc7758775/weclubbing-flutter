@@ -1,110 +1,119 @@
-import 'dart:ui' as ui;
+// ignore_for_file: constant_identifier_names
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import 'dark_theme_config.dart' as dark;
-import 'light_theme_config.dart' as light;
-import 'theme_config.dart';
-import 'util.dart';
+import '../widgets/action_sheet/action_sheet.dart';
+import '../widgets/badge/badge.dart';
+import '../widgets/bubble/bubble.dart';
+import '../widgets/button/button.dart';
+import '../widgets/cell/cell.dart';
+import '../widgets/cell/cell_group.dart';
+import '../widgets/collapse/collapse_theme.dart';
+import '../widgets/color_scheme/color_scheme.dart';
+import '../widgets/dialog/dialog.dart';
+import '../widgets/divider/divider.dart';
+import '../widgets/dropdown_menu/dropdown_menu.dart';
+import '../widgets/field/field_theme.dart';
+import '../widgets/grid/grid.dart';
+import '../widgets/image/image.dart';
+import '../widgets/index_bar/index_bar_theme.dart';
+import '../widgets/loading/loading.dart';
+import '../widgets/nav_bar/nav_bar.dart';
+import '../widgets/notice_bar/notice_bar.dart';
+import '../widgets/overlay/overlay.dart';
+import '../widgets/password_input/password_input.dart';
+import '../widgets/picker/picker.dart';
+import '../widgets/popover/popover.dart';
+import '../widgets/search/search_theme.dart';
+import '../widgets/sidebar/sidebar_theme.dart';
+import '../widgets/slider/slider.dart';
+import '../widgets/stepper/stepper_theme.dart';
+import '../widgets/switch/switch.dart';
+import '../widgets/tabs/tabs.dart';
+import '../widgets/tag/tag_theme.dart';
+import '../widgets/toast/toast.dart';
+import '../widgets/touchable/touchable.dart';
+import '../widgets/uploader/uploader.dart';
 
-/// 自定义主题类型(ThemeMode)
-enum CustomThemeMode {
-  /// 跟随系统主题
-  system,
+part 'theme_data.dart';
 
-  /// 亮色主题
-  light,
+/// 默认动画时间
+const Duration DSThemeAnimationDuration = Duration(milliseconds: 200);
 
-  /// 暗黑主题
-  dart
-}
+/// 自定义主题构建
+typedef DSThemeBuilder = Widget Function(
+  BuildContext context,
+  TransitionBuilder transitionBuilder,
+  List<NavigatorObserver> navigatorObservers,
+);
 
 /// 自定义主题
-class CustomTheme {
+class DSTheme extends StatelessWidget {
   /// 构造
-  CustomTheme({
-    this.mode = CustomThemeMode.light,
-  });
+  const DSTheme({
+    Key? key,
+    required this.data,
+    required this.builder,
+  }) : super(key: key);
 
-  /// 当前主题模式
-  final CustomThemeMode mode;
+  /// 自定义主题数据
+  final DSThemeData data;
 
-  /// 亮色主题配置
-  ThemeConfig get lightThemeConfig => light.lightThemeConfig();
+  /// 构建
+  final DSThemeBuilder builder;
 
-  /// 亮色主题数据
-  ThemeData get lightTheme => resolveThemeData(
-        lightThemeConfig,
-      );
+  /// 回退主题数据
+  static final DSThemeData _kFallbackTheme = DSThemeData.fallback();
 
-  /// 暗黑主题配置
-  ThemeConfig get darkThemeConfig => dark.darkThemeConfig();
-
-  /// 暗黑主题数据
-  ThemeData get darkTheme => resolveThemeData(
-        darkThemeConfig,
-      );
-
-  /// 默认主题模型
-  ThemeMode get defaultThemeMode => ThemeMode.light;
-
-  /// 当前主题配置
-  ThemeConfig get themeConfig {
-    ThemeConfig themeConfig;
-    switch (mode) {
-      case CustomThemeMode.system:
-        themeConfig = ui.window.platformBrightness == Brightness.light
-            ? lightThemeConfig
-            : darkThemeConfig;
-        break;
-      case CustomThemeMode.light:
-        themeConfig = lightThemeConfig;
-        break;
-      case CustomThemeMode.dart:
-        themeConfig = darkThemeConfig;
-        break;
-    }
-    return themeConfig;
+  /// 上下文主题数据
+  static DSThemeData of(BuildContext context) {
+    final _InheritedTheme? inheritedTheme =
+        context.dependOnInheritedWidgetOfExactType<_InheritedTheme>();
+    return inheritedTheme?.theme.data ?? _kFallbackTheme;
   }
 
-  /// 当前主题模式
-  ThemeMode get themeMode {
-    ThemeMode themeMode;
-    switch (mode) {
-      case CustomThemeMode.system:
-        themeMode = ui.window.platformBrightness == Brightness.light
-            ? ThemeMode.light
-            : ThemeMode.dark;
-        break;
-      case CustomThemeMode.light:
-        themeMode = ThemeMode.light;
-        break;
-      case CustomThemeMode.dart:
-        themeMode = ThemeMode.dark;
-        break;
-    }
-    return themeMode;
+  @override
+  Widget build(BuildContext context) {
+    // 初始化遮罩
+    final transitionBuilder = DSOverlayInit();
+    return WBTheme(
+      child: _InheritedTheme(
+        theme: this,
+        child: builder(
+          context,
+          transitionBuilder,
+          [
+            DSOverlayNavigatorObserver(),
+          ],
+        ),
+      ),
+    );
   }
 
-  /// 当前主题数据
-  ThemeData get themeData {
-    ThemeData themeData;
-    switch (mode) {
-      case CustomThemeMode.system:
-        themeData = ui.window.platformBrightness == Brightness.light
-            ? lightTheme
-            : darkTheme;
-        break;
-      case CustomThemeMode.light:
-        themeData = lightTheme;
-        break;
-      case CustomThemeMode.dart:
-        themeData = darkTheme;
-        break;
-    }
-    return themeData;
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+        .add(DiagnosticsProperty<DSThemeData>('data', data, showName: false));
+  }
+}
+
+class _InheritedTheme extends InheritedTheme {
+  const _InheritedTheme({
+    Key? key,
+    required this.theme,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  final DSTheme theme;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSTheme(data: theme.data, builder: (_, __, ___) => child);
   }
 
-  /// 默认主题数据
-  ThemeData get defaultThemeData => lightTheme;
+  @override
+  bool updateShouldNotify(_InheritedTheme old) => theme.data != old.theme.data;
 }

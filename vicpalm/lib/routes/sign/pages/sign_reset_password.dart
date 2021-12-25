@@ -55,9 +55,8 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
         children: [
           Row(
             children: const [
-              DSText(
-                type: DSTextType.title1,
-                data: "重置密码",
+              Text(
+                "重置密码",
               ),
             ],
           ),
@@ -125,7 +124,7 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                           plain: true,
                           children: [
                             if (!controller.isCountDown)
-                              DSText(data: '获取验证码', style: _textStyle)
+                              Text('获取验证码', style: _textStyle)
                             else
                               Container(
                                 width: 24,

@@ -60,8 +60,8 @@ class MerchantPartnerNews extends StatelessWidget {
               ),
             ),
             DSTouchable(
-                child: DSText(
-              data: "查看动态",
+                child: Text(
+              "查看动态",
               style: TextStyle(color: DSColors.black9),
             )),
           ],

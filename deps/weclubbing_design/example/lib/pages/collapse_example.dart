@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/collapse/collapse.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:weclubbing_design/widgets/collapse/collapse.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 @GetXRouteGetPage(
@@ -12,7 +11,7 @@ class DSCollapseExample extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const DSText(data: "collapse 折叠面板"),
+        title: const Text("collapse 折叠面板"),
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -20,62 +19,75 @@ class DSCollapseExample extends GetView<dynamic> {
           children: [
             Container(
               height: 45,
-              padding: EdgeInsets.only(left: 20,),
+              padding: EdgeInsets.only(
+                left: 20,
+              ),
               child: Row(
                 children: [
-                  DSText(data:"基础样式"),
+                  Text("基础样式"),
                 ],
               ),
             ),
             DSCollapse(
               count: 5,
-              statueList: [true,true,true,false,false],
-              headBuilder: (context,index,isCheck){
+              statueList: [true, true, true, false, false],
+              headBuilder: (context, index, isCheck) {
                 return Container(
                   height: 50,
                   color: Colors.grey[200],
                   child: Row(
                     children: [
-                      DSText(data: "标题{$index}",style: TextStyle(fontSize: 16),)
+                      Text(
+                        "标题{$index}",
+                        style: TextStyle(fontSize: 16),
+                      )
                     ],
                   ),
                 );
               },
-              childBuilder: (context,index,isCheck){
+              childBuilder: (context, index, isCheck) {
                 return Container(
                   height: 60,
-                  child: Center(child: DSText(data:"内容{$index}"),),
+                  child: Center(
+                    child: Text("内容{$index}"),
+                  ),
                 );
               },
             ),
             Container(
               height: 45,
-              padding: EdgeInsets.only(left: 20,),
+              padding: EdgeInsets.only(
+                left: 20,
+              ),
               child: Row(
                 children: [
-                  DSText(data:"手风琴"),
+                  Text("手风琴"),
                 ],
               ),
             ),
             DSCollapse(
               count: 5,
               accordion: true,
-              statueList: [true,true,true,false],
-              headBuilder: (context,index,isCheck){
+              statueList: [true, true, true, false],
+              headBuilder: (context, index, isCheck) {
                 return Container(
                   height: 50,
                   color: Colors.grey[200],
                   child: Row(
                     children: [
-                      DSText(data: "标题{$index}",)
+                      Text(
+                        "标题{$index}",
+                      )
                     ],
                   ),
                 );
               },
-              childBuilder: (context,index,isCheck){
+              childBuilder: (context, index, isCheck) {
                 return Container(
                   height: 60,
-                  child: Center(child: DSText(data:"内容{$index}"),),
+                  child: Center(
+                    child: Text("内容{$index}"),
+                  ),
                 );
               },
             ),

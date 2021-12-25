@@ -152,10 +152,7 @@ class _HomeTabPageState extends State<HomeTabPage>
                         color: DSColors.color_27292B,
                         size: 16,
                       ),
-                      const DSText(
-                        data: '分类',
-                        type: DSTextType.caption2,
-                      ),
+                      const Text('分类'),
                     ],
                   ),
                 ),

@@ -287,8 +287,8 @@ class UnExamineUnArrivalItem extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: DSText(
-                              data: title,
+                            child: Text(
+                              title,
                               style: TextStyle(
                                   color: DSColors.black3, fontSize: 14),
                               maxLines: 1,
@@ -298,8 +298,8 @@ class UnExamineUnArrivalItem extends StatelessWidget {
                           const SizedBox(
                             width: 6,
                           ),
-                          DSText(
-                            data: "￥$money",
+                          Text(
+                            "￥$money",
                             style:
                                 TextStyle(color: DSColors.black, fontSize: 18),
                           ),

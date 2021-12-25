@@ -224,10 +224,7 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
                   // ),
                 );
               },
-              child: const DSText(
-                data: '查看更多群成员',
-                type: DSTextType.title4,
-              ),
+              child: const Text('查看更多群成员'),
             ),
             // DSImage.asset(
             //   'assets/images/im/im_selector_default.png',
@@ -249,12 +246,11 @@ class IMChatSetPage extends GetView<IMChatSettingController> {
         children: [
           Row(
             children: [
-              DSText(
-                type: DSTextType.title3,
+              Text(
+                title,
                 softWrap: false,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                data: title,
               ),
               const SizedBox(width: 12),
               const Icon(

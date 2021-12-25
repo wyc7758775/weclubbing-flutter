@@ -112,8 +112,8 @@ class _BankCardListState extends State<BankCardList> {
             ),
             Row(
               children: [
-                DSText(
-                  data: "添加银行卡",
+                Text(
+                  "添加银行卡",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
                 Container(
@@ -122,8 +122,8 @@ class _BankCardListState extends State<BankCardList> {
                   color: DSColors.color_EE,
                   margin: const EdgeInsets.symmetric(horizontal: 6),
                 ),
-                DSText(
-                  data: "个人储蓄",
+                Text(
+                  "个人储蓄",
                   style: TextStyle(fontSize: 12, color: DSColors.black6),
                 ),
               ],
@@ -307,8 +307,8 @@ class BankCardItem extends StatelessWidget {
                                             color: DSColors.white,
                                             fontSize: 14),
                                       ),
-                                      DSText(
-                                        data: item.isDefault == 1
+                                      Text(
+                                        item.isDefault == 1
                                             ? "默认银行卡"
                                             : item.isCompanyAccount == 1
                                                 ? "对公账户"
@@ -321,8 +321,8 @@ class BankCardItem extends StatelessWidget {
                                   ),
                                   Row(
                                     children: [
-                                      DSText(
-                                        data: "储蓄卡",
+                                      Text(
+                                        "储蓄卡",
                                         style: TextStyle(
                                             color: DSColors.white,
                                             fontSize: 11),
@@ -343,8 +343,8 @@ class BankCardItem extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         dian,
-                        DSText(
-                          data: last,
+                        Text(
+                          last,
                           style: TextStyle(color: DSColors.white, fontSize: 20),
                         ),
                       ],

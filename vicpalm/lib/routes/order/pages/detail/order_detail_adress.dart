@@ -8,7 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -79,8 +79,8 @@ class OrderDetailAddress extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DSText(
-                        data: "${data['name']} ${data['phone']}",
+                      Text(
+                        "${data['name']} ${data['phone']}",
                         style: context.t14.fw700.color_27292b(context),
                       ),
                       SizedBox(
@@ -89,8 +89,8 @@ class OrderDetailAddress extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
-                            child: DSText(
-                              data: data['addr'],
+                            child: Text(
+                              data['addr'] ?? '',
                               style: Get.context!.t13.fw500
                                   .color_27292b(Get.context!),
                             ),
@@ -126,8 +126,7 @@ class OrderDetailAddress extends StatelessWidget {
                     SizedBox(
                       width: context.wbSize.s6,
                     ),
-                    DSText(
-                        data: "一键复制",
+                    Text("一键复制",
                         style: context.t14.fw500.color_primary(context))
                   ],
                 ),

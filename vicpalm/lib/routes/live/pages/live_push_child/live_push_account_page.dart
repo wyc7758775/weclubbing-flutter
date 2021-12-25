@@ -189,12 +189,11 @@ class _LivePushAccountManagePageState extends State<LivePushAccountManagePage>
 
   Widget _getTitle(LivePushAccountManageList item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.title ?? '',
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.title ?? '',
       ),
     );
   }

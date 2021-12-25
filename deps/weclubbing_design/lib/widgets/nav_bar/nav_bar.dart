@@ -3,16 +3,14 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:weclubbing_icons/weclubbing_icons.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../button/button.dart';
-import '../icon/icon.dart';
-
 import 'sliver/widget.dart';
 
 part 'nav_bar_theme.dart';
-
 part 'sliver_nav_bar.dart';
 
 /// 导航栏
@@ -149,14 +147,12 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeData = DSTheme.of(context);
     final _navBarThemeData = DSNavBarTheme.of(context);
-    final _titleTextStyle =
-        (themeData.textThemeData.title1 ?? const TextStyle())
-            .copyWith(
-                fontSize: _navBarThemeData.navBarTitleFontSize,
-                color: _navBarThemeData.navBarTitleTextColor)
-            .merge(titleTextStyle);
+    final _titleTextStyle = TextStyle(
+            fontSize: _navBarThemeData.navBarTitleFontSize,
+            color: _navBarThemeData.navBarTitleTextColor)
+        .merge(titleTextStyle)
+        .adaptTextStyle;
 
     final _actions = actions != null && actions!.isNotEmpty
         ? [
@@ -220,7 +216,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     final buttonThemeData = const DSButtonThemeData(
       buttonNormalTypeBackgroundColor: Colors.transparent,
       buttonNormalTypeHighlightColor: Colors.transparent,
-      buttonNormalTypeColor: Colors.transparent,
+      buttonNormalTypeTextColor: Colors.transparent,
       buttonSmallSizePaddingHorizontal: 0,
       buttonSmallSizePaddingVertical: 0,
     ).merge(leadingButtonThemeData);
@@ -230,8 +226,8 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
         size: DSButtonSize.small,
         onPress: () => handleLeadingPress(context),
         children: [
-          DSIcon(
-            icon: DSIcons.arrowLeft,
+          Icon(
+            WBIcons.icon_arrow_left,
             size: navBarThemeData.navBarLeadingIconSize,
             color: navBarThemeData.navBarLeadingIconColor,
           ),

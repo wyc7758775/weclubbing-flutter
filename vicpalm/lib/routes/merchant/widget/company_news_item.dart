@@ -989,8 +989,8 @@ class MerchantNewsItem extends StatelessWidget {
                           Expanded(
                             child: Row(
                               children: [
-                                DSText(
-                                  data: _companyName,
+                                Text(
+                                  _companyName ?? '',
                                   style: TextStyle(
                                       fontSize: 12,
                                       color: DSColors.black,
@@ -1003,8 +1003,8 @@ class MerchantNewsItem extends StatelessWidget {
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(20)),
                                       color: DSColors.color_FFB74D),
-                                  child: const DSText(
-                                    data: "智控",
+                                  child: const Text(
+                                    "智控",
                                     style: TextStyle(fontSize: 6),
                                   ),
                                 )
@@ -1019,8 +1019,8 @@ class MerchantNewsItem extends StatelessWidget {
                               border: Border.all(color: _typeColor),
                             ),
                             child: Center(
-                              child: DSText(
-                                data: _type,
+                              child: Text(
+                                _type ?? '',
                                 style:
                                     TextStyle(fontSize: 10, color: _typeColor),
                               ),
@@ -1030,8 +1030,8 @@ class MerchantNewsItem extends StatelessWidget {
                       ),
                       Row(
                         children: [
-                          DSText(
-                            data: time,
+                          Text(
+                            time,
                             style:
                                 TextStyle(fontSize: 10, color: DSColors.black6),
                           ),
@@ -1043,8 +1043,8 @@ class MerchantNewsItem extends StatelessWidget {
               )
             ],
           ),
-          DSText(
-            data: _introduce,
+          Text(
+            _introduce,
             style: TextStyle(fontSize: 14, color: DSColors.black),
           ),
           Row(
@@ -1112,12 +1112,12 @@ class ClerkNewsItem extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              DSText(
-                data: title,
+              Text(
+                title,
                 style: TextStyle(fontSize: 12, color: DSColors.black6),
               ),
-              DSText(
-                data: time,
+              Text(
+                time,
                 style: TextStyle(fontSize: 12, color: DSColors.black6),
               ),
             ],
@@ -1139,15 +1139,15 @@ class ClerkNewsItem extends StatelessWidget {
                 Expanded(
                   child: Column(
                     children: [
-                      DSText(
-                        data: name,
+                      Text(
+                        name,
                         style: TextStyle(fontSize: 14, color: DSColors.black),
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          DSText(
-                            data: roleName,
+                          Text(
+                            roleName,
                             style:
                                 TextStyle(fontSize: 12, color: DSColors.black6),
                           ),
@@ -1155,18 +1155,18 @@ class ClerkNewsItem extends StatelessWidget {
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                DSText(
-                                  data: "浏览次数",
+                                Text(
+                                  "浏览次数",
                                   style: TextStyle(
                                       fontSize: 12, color: DSColors.black6),
                                 ),
-                                DSText(
-                                  data: share,
+                                Text(
+                                  share,
                                   style: TextStyle(
                                       fontSize: 14, color: DSColors.blue),
                                 ),
-                                DSText(
-                                  data: "次",
+                                Text(
+                                  "次",
                                   style: TextStyle(
                                       fontSize: 12, color: DSColors.black6),
                                 )
@@ -1178,8 +1178,8 @@ class ClerkNewsItem extends StatelessWidget {
                   ),
                 ),
                 if (action == "clerkNew")
-                  DSText(
-                    data: "今日新增$todayNew人",
+                  Text(
+                    "今日新增$todayNew人",
                     style: TextStyle(fontSize: 12, color: DSColors.blue),
                   ),
               ],
@@ -1357,8 +1357,8 @@ class GoodsNewsItem extends StatelessWidget {
                               Expanded(
                                 child: Row(
                                   children: [
-                                    DSText(
-                                      data: companyName,
+                                    Text(
+                                      companyName,
                                       style: TextStyle(
                                           fontSize: 12,
                                           color: DSColors.black,
@@ -1371,8 +1371,8 @@ class GoodsNewsItem extends StatelessWidget {
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(20)),
                                           color: DSColors.color_FFB74D),
-                                      child: const DSText(
-                                        data: "智控",
+                                      child: const Text(
+                                        "智控",
                                         style: TextStyle(fontSize: 6),
                                       ),
                                     )
@@ -1389,8 +1389,8 @@ class GoodsNewsItem extends StatelessWidget {
                                   border: Border.all(color: typeColor),
                                 ),
                                 child: Center(
-                                  child: DSText(
-                                    data: type,
+                                  child: Text(
+                                    type,
                                     style: TextStyle(
                                         fontSize: 10, color: typeColor),
                                   ),
@@ -1400,8 +1400,8 @@ class GoodsNewsItem extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              DSText(
-                                data: time,
+                              Text(
+                                time,
                                 style: TextStyle(
                                     fontSize: 10, color: DSColors.black6),
                               ),
@@ -1419,8 +1419,8 @@ class GoodsNewsItem extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: DSText(
-                      data: introduce,
+                    child: Text(
+                      introduce,
                       style: TextStyle(fontSize: 14, color: DSColors.black3),
                     ),
                   ),
@@ -1450,13 +1450,13 @@ class GoodsNewsItem extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            DSText(
-                              data: "￥",
+                            Text(
+                              "￥",
                               style: TextStyle(
                                   fontSize: 10, color: DSColors.color_FFB74D),
                             ),
-                            DSText(
-                              data: minPrice,
+                            Text(
+                              minPrice,
                               style: TextStyle(
                                   fontSize: 14, color: DSColors.color_FFB74D),
                             )
@@ -1474,8 +1474,8 @@ class GoodsNewsItem extends StatelessWidget {
                                       size: 10,
                                       color: DSColors.black9,
                                     ),
-                                    DSText(
-                                      data: addressTypeName,
+                                    Text(
+                                      addressTypeName,
                                       style: TextStyle(
                                           color: DSColors.black6, fontSize: 10),
                                     ),
@@ -1490,8 +1490,8 @@ class GoodsNewsItem extends StatelessWidget {
                                     size: 10,
                                     color: DSColors.black9,
                                   ),
-                                  DSText(
-                                    data: activityTypeName,
+                                  Text(
+                                    activityTypeName,
                                     style: TextStyle(
                                         color: DSColors.black6, fontSize: 10),
                                   ),
@@ -1510,8 +1510,8 @@ class GoodsNewsItem extends StatelessWidget {
                       color: DSColors.primaryColor,
                     ),
                     child: Center(
-                      child: DSText(
-                        data: "立即购买",
+                      child: Text(
+                        "立即购买",
                         style: TextStyle(color: DSColors.white, fontSize: 12),
                       ),
                     ),
@@ -1647,8 +1647,8 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      DSText(
-                        data: title,
+                      Text(
+                        title,
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -1661,8 +1661,8 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(20)),
                             color: DSColors.color_F75171),
-                        child: DSText(
-                          data: isLive ? "直播中" : "已结束",
+                        child: Text(
+                          isLive ? "直播中" : "已结束",
                           style: TextStyle(fontSize: 12, color: DSColors.white),
                         ),
                       ),
@@ -1670,8 +1670,8 @@ class _LiveNewsItemState extends State<LiveNewsItem> {
                   ),
                   Row(
                     children: [
-                      DSText(
-                        data: timeStr,
+                      Text(
+                        timeStr,
                         style: TextStyle(fontSize: 14, color: DSColors.black6),
                       ),
                       Icon(
@@ -1859,8 +1859,8 @@ class OtherNewsItem extends StatelessWidget {
                               Expanded(
                                 child: Row(
                                   children: [
-                                    DSText(
-                                      data: _companyName,
+                                    Text(
+                                      _companyName ?? '',
                                       style: TextStyle(
                                           fontSize: 12,
                                           color: DSColors.black,
@@ -1873,8 +1873,8 @@ class OtherNewsItem extends StatelessWidget {
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(20)),
                                           color: DSColors.color_FFB74D),
-                                      child: const DSText(
-                                        data: "智控",
+                                      child: const Text(
+                                        "智控",
                                         style: TextStyle(fontSize: 6),
                                       ),
                                     )
@@ -1893,8 +1893,8 @@ class OtherNewsItem extends StatelessWidget {
                                   border: Border.all(color: _typeColor),
                                 ),
                                 child: Center(
-                                  child: DSText(
-                                    data: type,
+                                  child: Text(
+                                    type,
                                     style: TextStyle(
                                         fontSize: 10, color: _typeColor),
                                   ),
@@ -1904,8 +1904,8 @@ class OtherNewsItem extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              DSText(
-                                data: time,
+                              Text(
+                                time,
                                 style: TextStyle(
                                     fontSize: 10, color: DSColors.black6),
                               ),
@@ -1929,8 +1929,8 @@ class OtherNewsItem extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: DSText(
-                      data: introduce,
+                    child: Text(
+                      introduce,
                       style: TextStyle(fontSize: 14, color: DSColors.black3),
                     ),
                   ),

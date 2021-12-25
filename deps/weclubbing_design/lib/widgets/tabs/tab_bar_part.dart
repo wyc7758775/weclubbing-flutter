@@ -24,35 +24,31 @@ class _TabStyle extends AnimatedWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DSThemeData themeData = DSTheme.of(context);
     final DSTabBarThemeData tabBarTheme = DSTabBarTheme.of(context);
     final Animation<double> animation = listenable as Animation<double>;
 
-    final TextStyle defaultStyle = (labelStyle ??
-            tabBarTheme.labelStyle ??
-            themeData.textThemeData.title3 ??
-            const TextStyle())
-        .copyWith(inherit: true);
+    final TextStyle defaultStyle = (labelStyle ?? tabBarTheme.labelStyle!)
+        .copyWith(inherit: true)
+        .adaptTextStyle;
     final TextStyle defaultUnselectedStyle = (unselectedLabelStyle ??
             tabBarTheme.unselectedLabelStyle ??
             defaultStyle)
-        .copyWith(inherit: true);
+        .copyWith(inherit: true)
+        .adaptTextStyle;
     final TextStyle textStyle = selected
         ? TextStyle.lerp(defaultStyle, defaultUnselectedStyle, animation.value)!
         : TextStyle.lerp(
             defaultUnselectedStyle, defaultStyle, animation.value)!;
 
-    final Color selectedColor = labelColor ??
-        tabBarTheme.labelColor ??
-        themeData.colorSchemeData.primary;
+    final Color selectedColor =
+        labelColor ?? tabBarTheme.labelColor ?? context.color_primary;
     final Color unselectedColor = unselectedLabelColor ??
         tabBarTheme.unselectedLabelColor ??
         selectedColor.withAlpha(0xB2); // 70% alpha
     final Color? color = selected
         ? Color.lerp(selectedColor, unselectedColor, animation.value)
         : Color.lerp(unselectedColor, selectedColor, animation.value);
-    final _textStyle =
-        DSTextTheme.of(context).title3!.merge(textStyle).copyWith(color: color);
+    final _textStyle = textStyle.copyWith(color: color);
 
     return DefaultTextStyle(
       style: _textStyle,

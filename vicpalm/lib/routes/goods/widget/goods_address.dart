@@ -100,15 +100,15 @@ class GoodsAddress extends GetView<AddressController> {
                         children: [
                           Row(
                             children: [
-                              DSText(
-                                data: name,
+                              Text(
+                                name,
                                 style: TextStyle(
                                     color: DSColors.black,
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold),
                               ),
-                              DSText(
-                                data: phone,
+                              Text(
+                                phone,
                                 style: TextStyle(
                                     color: DSColors.black,
                                     fontSize: 14,
@@ -122,12 +122,11 @@ class GoodsAddress extends GetView<AddressController> {
                           Row(
                             children: [
                               Expanded(
-                                child: DSText(
-                                  data:
-                                      "${controller.customerChooseAddress.provinceName}"
-                                      "${controller.customerChooseAddress.cityName}"
-                                      "${controller.customerChooseAddress.areaName}"
-                                      "$address",
+                                child: Text(
+                                  "${controller.customerChooseAddress.provinceName}"
+                                  "${controller.customerChooseAddress.cityName}"
+                                  "${controller.customerChooseAddress.areaName}"
+                                  "$address",
                                   style: TextStyle(
                                     color: DSColors.black6,
                                     fontSize: 12,

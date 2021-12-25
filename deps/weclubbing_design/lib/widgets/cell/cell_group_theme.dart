@@ -6,6 +6,7 @@ class DSCellGroupThemeData with Diagnosticable {
   /// 构造
   const DSCellGroupThemeData({
     this.cellGroupBackgroundColor,
+    this.cellGroupBorderWidth,
     this.cellGroupBorderColor,
     this.cellGroupTitleColor,
     this.cellGroupTitleVerticalPadding,
@@ -16,6 +17,7 @@ class DSCellGroupThemeData with Diagnosticable {
   /// 亮色
   const DSCellGroupThemeData.light({
     this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellGroupBorderWidth = 0.5,
     this.cellGroupBorderColor = const Color(0xFFF1F2F5),
     this.cellGroupTitleColor = const Color(0xFF27292b),
     this.cellGroupTitleVerticalPadding = 12,
@@ -26,6 +28,7 @@ class DSCellGroupThemeData with Diagnosticable {
   /// 暗色
   const DSCellGroupThemeData.dark({
     this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellGroupBorderWidth = 0.5,
     this.cellGroupBorderColor = const Color(0xFFF1F2F5),
     this.cellGroupTitleColor = const Color(0xFF27292b),
     this.cellGroupTitleVerticalPadding = 12,
@@ -35,6 +38,9 @@ class DSCellGroupThemeData with Diagnosticable {
 
   /// 背景颜色
   final Color? cellGroupBackgroundColor;
+
+  /// 边框宽度
+  final double? cellGroupBorderWidth;
 
   /// 边框颜色
   final Color? cellGroupBorderColor;
@@ -54,6 +60,7 @@ class DSCellGroupThemeData with Diagnosticable {
   /// 复制
   DSCellGroupThemeData copyWith({
     Color? cellGroupBackgroundColor,
+    double? cellGroupBorderWidth,
     Color? cellGroupBorderColor,
     Color? cellGroupTitleColor,
     double? cellGroupTitleVerticalPadding,
@@ -63,6 +70,7 @@ class DSCellGroupThemeData with Diagnosticable {
     return DSCellGroupThemeData(
       cellGroupBackgroundColor:
           cellGroupBackgroundColor ?? this.cellGroupBackgroundColor,
+      cellGroupBorderWidth: cellGroupBorderWidth ?? this.cellGroupBorderWidth,
       cellGroupBorderColor: cellGroupBorderColor ?? this.cellGroupBorderColor,
       cellGroupTitleColor: cellGroupTitleColor ?? this.cellGroupTitleColor,
       cellGroupTitleVerticalPadding:
@@ -78,6 +86,7 @@ class DSCellGroupThemeData with Diagnosticable {
   DSCellGroupThemeData merge(DSCellGroupThemeData? other) {
     return copyWith(
       cellGroupBackgroundColor: other?.cellGroupBackgroundColor,
+      cellGroupBorderWidth: other?.cellGroupBorderWidth,
       cellGroupBorderColor: other?.cellGroupBorderColor,
       cellGroupTitleColor: other?.cellGroupTitleColor,
       cellGroupTitleVerticalPadding: other?.cellGroupTitleVerticalPadding,
@@ -93,6 +102,8 @@ class DSCellGroupThemeData with Diagnosticable {
     return DSCellGroupThemeData(
       cellGroupBackgroundColor: Color.lerp(
           a?.cellGroupBackgroundColor, b?.cellGroupBackgroundColor, t),
+      cellGroupBorderWidth:
+          lerpDouble(a?.cellGroupBorderWidth, b?.cellGroupBorderWidth, t),
       cellGroupBorderColor:
           Color.lerp(a?.cellGroupBorderColor, b?.cellGroupBorderColor, t),
       cellGroupTitleColor:
@@ -114,6 +125,7 @@ class DSCellGroupThemeData with Diagnosticable {
   int get hashCode {
     final List<Object?> values = <Object?>[
       cellGroupBackgroundColor,
+      cellGroupBorderWidth,
       cellGroupBorderColor,
       cellGroupTitleColor,
       cellGroupTitleVerticalPadding,
@@ -129,6 +141,7 @@ class DSCellGroupThemeData with Diagnosticable {
     if (other.runtimeType != runtimeType) return false;
     return other is DSCellGroupThemeData &&
         other.cellGroupBackgroundColor == cellGroupBackgroundColor &&
+        other.cellGroupBorderWidth == cellGroupBorderWidth &&
         other.cellGroupBorderColor == cellGroupBorderColor &&
         other.cellGroupTitleColor == cellGroupTitleColor &&
         other.cellGroupTitleVerticalPadding == cellGroupTitleVerticalPadding &&
@@ -142,6 +155,9 @@ class DSCellGroupThemeData with Diagnosticable {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<Color>(
         'cellGroupBackgroundColor', cellGroupBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'cellGroupBorderWidth', cellGroupBorderWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'cellGroupBorderColor', cellGroupBorderColor,

@@ -223,7 +223,7 @@ class DSSliverNavBar extends StatelessWidget {
     }
 
     final _navBarThemeData = DSNavBarTheme.of(context);
-    final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight ?? 0;
+    final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight!;
 
     return DSSliverAppbar(
       toolbarBuilder:

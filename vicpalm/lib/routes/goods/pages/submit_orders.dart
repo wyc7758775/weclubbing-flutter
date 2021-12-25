@@ -309,8 +309,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                     children: [
                       Column(
                         children: [
-                          DSText(
-                            data: "￥$price",
+                          Text(
+                            "￥$price",
                             style: TextStyle(
                                 color: DSColors.color_FF3B30,
                                 fontSize: 13,
@@ -319,8 +319,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                           const SizedBox(
                             height: 4,
                           ),
-                          DSText(
-                            data: "库存 $stock",
+                          Text(
+                            "库存 $stock",
                             style:
                                 TextStyle(color: DSColors.black9, fontSize: 12),
                           ),
@@ -339,8 +339,7 @@ class _SubmitOrderState extends State<SubmitOrder> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Flexible(
-                              child: DSText(
-                                  data: title,
+                              child: Text(title,
                                   style: TextStyle(
                                       color: DSColors.black3, fontSize: 10)),
                             )
@@ -365,8 +364,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
                         children: [
                           SizedBox(
                             width: 40,
-                            child: DSText(
-                              data: specData[item].name,
+                            child: Text(
+                              specData[item].name,
                               style: TextStyle(
                                   fontSize: 14, color: DSColors.black3),
                             ),
@@ -415,8 +414,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "购买数量",
+                Text(
+                  "购买数量",
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
                 Container(
@@ -522,8 +521,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
       color: DSColors.white,
       child: Row(
         children: [
-          DSText(
-            data: "备注",
+          Text(
+            "备注",
             style: TextStyle(color: DSColors.black3, fontSize: 14),
           ),
           const SizedBox(
@@ -600,8 +599,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
               child: Row(
                 children: [
                   Expanded(
-                      child: DSText(
-                    data: "使用券",
+                      child: Text(
+                    "使用券",
                     style: TextStyle(fontSize: 14, color: DSColors.black),
                   )),
                   const SizedBox(
@@ -756,8 +755,8 @@ class _SubmitOrderState extends State<SubmitOrder> {
               () => DSCheckbox(
                 value: chooseVip.value,
                 padding: EdgeInsets.zero,
-                title: DSText(
-                  data: "使用会员卡预充值抵扣",
+                title: Text(
+                  "使用会员卡预充值抵扣",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
                 onChanged: (v) {
@@ -877,15 +876,15 @@ class _SubmitOrderState extends State<SubmitOrder> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          DSText(
-            data: title,
+          Text(
+            title,
             style: TextStyle(
                 fontSize: leftSize,
                 color: left,
                 fontWeight: isWeight ? FontWeight.bold : FontWeight.normal),
           ),
-          DSText(
-            data: value,
+          Text(
+            value,
             style: TextStyle(fontSize: rightSize, color: right),
           ),
         ],

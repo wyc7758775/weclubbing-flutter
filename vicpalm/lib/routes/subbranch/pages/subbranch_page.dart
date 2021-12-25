@@ -308,10 +308,8 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                             );
                           },
                           child: Obx(() {
-                            return DSText(
-                                data: orderValue.value == "amount"
-                                    ? "营业总额"
-                                    : "总客户量");
+                            return Text(
+                                orderValue.value == "amount" ? "营业总额" : "总客户量");
                           }),
                         ),
                         Positioned(
@@ -338,8 +336,8 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                             constraints: BoxConstraints(
                               maxWidth: 80,
                             ),
-                            child: DSText(
-                              data: startTime.substring(0, 10),
+                            child: Text(
+                              startTime.substring(0, 10),
                               style: TextStyle(
                                   color: Color(0xff858C96), fontSize: 12),
                             ),
@@ -365,8 +363,8 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                         width: 10,
                       ),
                       GestureDetector(
-                        child: DSText(
-                          data: "~",
+                        child: Text(
+                          "~",
                           style:
                               TextStyle(color: Color(0xff858C96), fontSize: 12),
                         ),
@@ -380,8 +378,8 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                             constraints: BoxConstraints(
                               maxWidth: 80,
                             ),
-                            child: DSText(
-                              data: endtTime.substring(0, 10), //"2021-01-01",
+                            child: Text(
+                              endtTime.substring(0, 10), //"2021-01-01",
                               style: TextStyle(
                                   color: Color(0xff858C96), fontSize: 12),
                             ),
@@ -551,7 +549,7 @@ class SubbranchPage extends GetView<dynamic> with UserService {
 //                     ),
 //                     ]
 //                 ),child:
-//                 DSText(data: index>2?"":"TOP"+(index+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
+//                 Text(index>2?"":"TOP"+(index+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
 //                 ),
 //               ) ,
 //
@@ -567,17 +565,17 @@ class SubbranchPage extends GetView<dynamic> with UserService {
 //                 Container(child: Row(children: [
 //                   Container(constraints: BoxConstraints(
 //                     maxWidth: MediaQuery.of(context).size.width-48-48-8*3-40-90,
-//                   ),child: DSText(data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
+//                   ),child: Text("天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
 //                   SizedBox(width: 8,),
-//                   Container(width: 90,child: DSText(data: "13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
+//                   Container(width: 90,child: Text("13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
 //                 ],),),
 //                 Container(width: 40,child: Row(
 //                     mainAxisAlignment: MainAxisAlignment.end,
-//                     children: [DSText(data: "详情",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right),Icon(Icons.arrow_forward_ios,color:Color(0xffDADEE2) ,size:12 ,)])
+//                     children: [Text("详情",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right),Icon(Icons.arrow_forward_ios,color:Color(0xffDADEE2) ,size:12 ,)])
 //                 )
 //               ],),
 //               SizedBox(height: 4,),
-//               Container(height:18 ,child: DSText(data: "广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
+//               Container(height:18 ,child: Text("广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
 //             ],),))
 //           ],
 //           ),
@@ -631,13 +629,13 @@ class SubbranchPage extends GetView<dynamic> with UserService {
 //
 // Widget layoutItem(BuildContext context,int index,String title,String subStr){
 //   return Column(children: [
-//      DSText(
+//      Text(
 //               data: title,
 //               maxLines: 1,
 //               style: TextStyle(color: Color(0xff858C96), fontSize: 13),
 //               textAlign: TextAlign.left),
 //       SizedBox(height: 5,),
-//       DSText(
+//       Text(
 //               data: subStr,
 //               maxLines: 1,
 //               style: TextStyle(color: Color(0xff27292B), fontSize: 14),

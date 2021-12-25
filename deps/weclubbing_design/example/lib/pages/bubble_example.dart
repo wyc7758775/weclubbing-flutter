@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
-
+import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -27,34 +26,34 @@ class PopoverExample extends StatelessWidget {
           ),
           child: Column(
             children: <Widget>[
-              const DSBubble(child: DSText(data: '基础用法')),
+              const DSBubble(child: Text('基础用法')),
 
               ///
               const DSBubble(
                 arrow: DSBubbleArrow.leftTop,
-                child: DSText(data: '向左居上'),
+                child: Text('向左居上'),
               ),
               const DSBubble(
                 arrow: DSBubbleArrow.leftCenter,
-                child: DSText(data: '向左居中'),
+                child: Text('向左居中'),
               ),
               const DSBubble(
                 arrow: DSBubbleArrow.leftBottom,
-                child: DSText(data: '向左居下'),
+                child: Text('向左居下'),
               ),
 
               ///
               const DSBubble(
                 arrow: DSBubbleArrow.rightTop,
-                child: DSText(data: '向右居上'),
+                child: Text('向右居上'),
               ),
               const DSBubble(
                 arrow: DSBubbleArrow.rightCenter,
-                child: DSText(data: "向右居中"),
+                child: Text("向右居中"),
               ),
               const DSBubble(
                 arrow: DSBubbleArrow.rightBottom,
-                child: DSText(data: '向右居下'),
+                child: Text('向右居下'),
               ),
 
               ///
@@ -63,15 +62,15 @@ class PopoverExample extends StatelessWidget {
                 children: const [
                   DSBubble(
                     arrow: DSBubbleArrow.topLeft,
-                    child: DSText(data: "向上居左"),
+                    child: Text("向上居左"),
                   ),
                   DSBubble(
                     arrow: DSBubbleArrow.topCenter,
-                    child: DSText(data: "向上居中"),
+                    child: Text("向上居中"),
                   ),
                   DSBubble(
                     arrow: DSBubbleArrow.topRight,
-                    child: DSText(data: "向上居右"),
+                    child: Text("向上居右"),
                   ),
                 ],
               ),
@@ -82,15 +81,15 @@ class PopoverExample extends StatelessWidget {
                 children: const [
                   DSBubble(
                     arrow: DSBubbleArrow.bottomLeft,
-                    child: DSText(data: "向下居左"),
+                    child: Text("向下居左"),
                   ),
                   DSBubble(
                     arrow: DSBubbleArrow.bottomCenter,
-                    child: DSText(data: "向下居中"),
+                    child: Text("向下居中"),
                   ),
                   DSBubble(
                     arrow: DSBubbleArrow.bottomRight,
-                    child: DSText(data: "向下居右"),
+                    child: Text("向下居右"),
                   ),
                 ],
               ),

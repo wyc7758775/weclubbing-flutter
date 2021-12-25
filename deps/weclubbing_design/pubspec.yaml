@@ -1,21 +1,17 @@
 ---
 dependencies:
-  cached_network_image: ^3.0.0
   collection: ^1.15.0
   connectivity_plus: ^2.1.0
   extended_image: ^6.0.1
-  flustars: ^2.0.1
   flutter:
     sdk: flutter
   flutter_cache_manager: ^3.0.1
-  get: ^4.6.1
-  json_annotation: ^4.0.1
   keframe: ^2.0.3
   value_layout_builder: ^0.3.1
   weclubbing_helper:
     path: ../weclubbing_helper
-  weclubbing_storage:
-    path: ../weclubbing_storage
+  weclubbing_icons:
+    path: ../weclubbing_icons
   weclubbing_theme:
     path: ../weclubbing_theme
 description: A new Flutter package project.
@@ -23,18 +19,12 @@ dev_dependencies:
   flutter_lints: ^1.0.4
   flutter_test:
     sdk: flutter
-  json_serializable: ^4.0.2
 environment:
   flutter: '>=1.17.0'
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=2.15.0 <3.0.0'
 flutter:
   assets:
-    - assets/fonts/
     - assets/images/
-  fonts:
-    - family: vantIcon
-      fonts:
-        - asset: assets/fonts/vant-icon.ttf
 name: weclubbing_design
 publish_to: none
 version: 0.0.2

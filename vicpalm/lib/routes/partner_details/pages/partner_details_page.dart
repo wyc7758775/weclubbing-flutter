@@ -16,7 +16,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/partner_details/bindingd/partner_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/partner_details/constants/page_keys.dart';
@@ -355,8 +354,8 @@ class PartnerDetailsPage extends GetView<dynamic> {
               color: Colors.white,
               height: 30,
               alignment: Alignment.center,
-              child: DSText(
-                  data: (i == 1 && dic["memberType"] == "SharesPartner")
+              child: Text(
+                  (i == 1 && dic["memberType"] == "SharesPartner")
                       ? "拥有客户"
                       : (i == 2 && dic["memberType"] == "SharesPartner")
                           ? "新增客户"
@@ -378,8 +377,8 @@ class PartnerDetailsPage extends GetView<dynamic> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Obx(() {
-                    return DSText(
-                        data: i == 0
+                    return Text(
+                        i == 0
                             ? (dic["memberType"] == "CareerPartner"
                                 ? (_partnerDetailsController.careerPtnData != null && _partnerDetailsController.careerPtnData.value != null && _partnerDetailsController.careerPtnData.value.sumIncome != null
                                     ? ((_partnerDetailsController.careerPtnData.value.sumIncome as int) / 100)
@@ -420,8 +419,8 @@ class PartnerDetailsPage extends GetView<dynamic> {
                         style: TextStyle(color: i == 0 ? Color(0xff2E6DFF) : Color(0xff27292B), fontSize: i == 0 ? 18 : 15),
                         textAlign: TextAlign.left);
                   }),
-                  DSText(
-                      data: i == 0
+                  Text(
+                      i == 0
                           ? "元"
                           : i < 3
                               ? "人"

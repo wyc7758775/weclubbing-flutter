@@ -3,7 +3,10 @@ part of 'popover.dart';
 /// 气泡弹出框选项集合
 class DSPopoverActions extends StatelessWidget {
   /// 构造
-  const DSPopoverActions({this.children = const []});
+  const DSPopoverActions({
+    Key? key,
+    this.children = const [],
+  }) : super(key: key);
 
   /// 子元素集合
   final List<Widget> children;
@@ -11,29 +14,26 @@ class DSPopoverActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _popoverThemeData = DSPopoverTheme.of(context);
-    return DSDividerTheme.merge(
-      data: DSDividerThemeData(
-        padding: EdgeInsets.only(
-          left: _popoverThemeData.popoverActionPadding?.left ?? 0,
-          right: _popoverThemeData.popoverActionPadding?.right ?? 0,
-        ),
-        borderWidth: _popoverThemeData.popoverBorderWidth,
-        borderColor: _popoverThemeData.popoverBorderColor,
-      ),
-      child: ListView.builder(
-        physics: const ClampingScrollPhysics(),
-        padding: EdgeInsets.zero,
-        itemCount: children.length * 2 - 1,
-        shrinkWrap: true,
-        itemBuilder: (context, int i) {
-          // 在每一列之前，添加一个1像素高的分隔线widget
-          if (i.isOdd) {
-            return const DSDivider();
-          }
-          final int index = i ~/ 2;
-          return children[index];
-        },
-      ),
+    return ListView.builder(
+      physics: const ClampingScrollPhysics(),
+      padding: EdgeInsets.zero,
+      itemCount: children.length * 2 - 1,
+      shrinkWrap: true,
+      itemBuilder: (context, int i) {
+        // 在每一列之前，添加一个1像素高的分隔线widget
+        if (i.isOdd) {
+          return Container(
+            margin: EdgeInsets.only(
+              left: _popoverThemeData.popoverActionPadding!.left,
+              right: _popoverThemeData.popoverActionPadding!.right,
+            ),
+            height: _popoverThemeData.popoverBorderWidth,
+            color: _popoverThemeData.popoverBorderColor,
+          );
+        }
+        final int index = i ~/ 2;
+        return children[index];
+      },
     );
   }
 }
@@ -42,6 +42,7 @@ class DSPopoverActions extends StatelessWidget {
 class DSPopoverAction extends StatelessWidget {
   /// 构造
   const DSPopoverAction({
+    Key? key,
     this.icon,
     this.text,
     this.onPress,
@@ -49,7 +50,7 @@ class DSPopoverAction extends StatelessWidget {
     this.textStyle,
     this.buttonThemeData,
     this.child,
-  });
+  }) : super(key: key);
 
   /// 图标
   final IconData? icon;
@@ -75,21 +76,18 @@ class DSPopoverAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _scope = DSPopoverScope.of(context);
-    final _themeData = DSTheme.of(context);
     final _popoverThemeData = DSPopoverTheme.of(context);
     final _buttonThemeData = DSButtonThemeData(
-      buttonNormalTypeColor: _popoverThemeData.popoverActionTextColor,
+      buttonNormalTypeTextColor: _popoverThemeData.popoverActionTextColor,
       buttonNormalTypeBackgroundColor: _popoverThemeData.popoverBackgroundColor,
       buttonMediumSizeHeight: _popoverThemeData.popoverActionHeight,
       buttonNormalTypeHighlightColor:
           _popoverThemeData.popoverActionActiveColor,
     ).merge(buttonThemeData);
-    final _textStyle = (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-          fontSize: _popoverThemeData.popoverActionFontSize,
-          color: _popoverThemeData.popoverActionTextColor,
-        )
-        .merge(textStyle);
+    final _textStyle = TextStyle(
+      fontSize: _popoverThemeData.popoverActionFontSize,
+      color: _popoverThemeData.popoverActionTextColor,
+    ).merge(textStyle).adaptTextStyle;
     final hasIcon = icon != null;
     return DSButtonTheme.merge(
       data: _buttonThemeData,
@@ -114,14 +112,14 @@ class DSPopoverAction extends StatelessWidget {
         children: [
           if (hasIcon)
             Padding(
-              padding: _popoverThemeData.popoverActionMargin ?? EdgeInsets.zero,
-              child: DSIcon(
-                icon: icon,
+              padding: _popoverThemeData.popoverActionMargin!,
+              child: Icon(
+                icon,
                 size: _popoverThemeData.popoverActionIconSize,
                 color: _popoverThemeData.popoverActionIconColor,
               ),
             ),
-          DSText(data: text, style: _textStyle),
+          if (text != null && text!.isNotEmpty) Text(text!, style: _textStyle),
         ],
       ),
     );

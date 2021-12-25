@@ -41,8 +41,8 @@ class SignCheckAgreement extends GetView<SignController> {
                   backgroundColor: CustomTheme.black,
                   content: Padding(
                     padding: const EdgeInsets.all(10),
-                    child: DSText(
-                      data: '请阅读并勾选协议',
+                    child: Text(
+                      '请阅读并勾选协议',
                       style:
                           CustomTheme.body.copyWith(color: CustomTheme.white),
                     ),
@@ -51,8 +51,8 @@ class SignCheckAgreement extends GetView<SignController> {
                   child: _icon,
                 ),
                 const SizedBox(width: 4),
-                const DSText(
-                  data: '已阅读并同意',
+                const Text(
+                  '已阅读并同意',
                   style: CustomTheme.title5,
                 ),
               ],
@@ -60,8 +60,8 @@ class SignCheckAgreement extends GetView<SignController> {
           ),
           DSTouchable(
             onPress: ProtocolUrls.userProtocol.gotoSimpleWebView,
-            child: DSText(
-              data: '"用户协议"',
+            child: Text(
+              '"用户协议"',
               style: CustomTheme.title5.copyWith(color: CustomTheme.primary),
             ),
           ),

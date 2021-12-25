@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -41,8 +41,8 @@ class OrderDetailOrderMessage extends StatelessWidget {
             ),
             child: Row(
               children: [
-                DSText(
-                  data: "订单信息",
+                Text(
+                  "订单信息",
                   style: context.t14.fw500.color_27292b(context),
                 ),
               ],
@@ -61,14 +61,14 @@ class OrderDetailOrderMessage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "订单编号：",
+                    Text(
+                      "订单编号：",
                       style: context.t13.fw500.color_858c96(context),
                     ),
                     Row(
                       children: [
-                        DSText(
-                          data: orderDetailEntity.code,
+                        Text(
+                          orderDetailEntity.code ?? '',
                           style: context.t13.fw500.color_858c96(context),
                         ),
                         SizedBox(
@@ -93,12 +93,12 @@ class OrderDetailOrderMessage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(
-                      data: "购买时间：",
+                    Text(
+                      "购买时间：",
                       style: context.t13.fw500.color_858c96(context),
                     ),
-                    DSText(
-                      data: DateTime.fromMillisecondsSinceEpoch(
+                    Text(
+                      DateTime.fromMillisecondsSinceEpoch(
                               orderDetailEntity.createdTime!)
                           .format(format: "yyyy-MM-dd HH:mm")
                           .toString(),
@@ -119,12 +119,12 @@ class OrderDetailOrderMessage extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "支付方式：",
+                Text(
+                  "支付方式：",
                   style: context.t13.fw500.color_858c96(context),
                 ),
-                DSText(
-                  data: finalPayMode,
+                Text(
+                  finalPayMode ?? '',
                   style: context.t13.fw500.color_858c96(context),
                 )
               ],

@@ -13,7 +13,6 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/customer_data_manager/bindings/customer_data_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
@@ -294,8 +293,7 @@ class CustomerDataPage extends GetView<dynamic> {
         padding: EdgeInsets.only(top: 15),
         child: Column(
           children: [
-            DSText(
-                data: widgetTitleList[i],
+            Text(widgetTitleList[i],
                 maxLines: 1,
                 style: TextStyle(color: Color(0xff27292B), fontSize: 13),
                 textAlign: TextAlign.left),
@@ -307,8 +305,8 @@ class CustomerDataPage extends GetView<dynamic> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  DSText(
-                      data: _customerMemberDataController.customerOverviewEntity != null && _customerMemberDataController.customerOverviewEntity.value != null
+                  Text(
+                      _customerMemberDataController.customerOverviewEntity != null && _customerMemberDataController.customerOverviewEntity.value != null
                           ? (index == 0 && _customerMemberDataController.customerOverviewEntity.value.sumCustomercount != null
                               ? _customerMemberDataController
                                   .customerOverviewEntity.value.sumCustomercount
@@ -332,14 +330,17 @@ class CustomerDataPage extends GetView<dynamic> {
                                               .customernumToday
                                               .toString()
                                           : (index == 4 && _customerMemberDataController.customerOverviewEntity.value.todayIncome != null
-                                              ? _customerMemberDataController.customerOverviewEntity.value.todayIncome.toString()
+                                              ? _customerMemberDataController
+                                                  .customerOverviewEntity
+                                                  .value
+                                                  .todayIncome
+                                                  .toString()
                                               : (index == 5 && _customerMemberDataController.customerOverviewEntity.value.views != null ? _customerMemberDataController.customerOverviewEntity.value.views.toString() : "0"))))))
                           : "0",
                       maxLines: 1,
                       style: TextStyle(color: i < 2 ? Color(0xff2E6DFF) : Color(0xffABB1B8), fontSize: index < 2 ? 18 : 15),
                       textAlign: TextAlign.left),
-                  DSText(
-                      data: i == 4 ? "元" : "人",
+                  Text(i == 4 ? "元" : "人",
                       maxLines: 1,
                       style: TextStyle(
                           color: i < 2 ? Color(0xff2E6DFF) : Color(0xffABB1B8),

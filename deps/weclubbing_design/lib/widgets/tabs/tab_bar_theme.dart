@@ -23,14 +23,12 @@ class DSTabBarThemeData with Diagnosticable {
     this.labelColor = const Color(0xFF2E6DFF),
     this.labelPadding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.labelStyle = const TextStyle(
-      debugLabel: 'title3',
       fontSize: 16,
       fontWeight: FontWeight.w500,
       color: Color(0xFF2E6DFF),
     ),
     this.unselectedLabelColor = const Color(0xFF27292B),
     this.unselectedLabelStyle = const TextStyle(
-      debugLabel: 'title3',
       fontSize: 16,
       fontWeight: FontWeight.w500,
       color: Color(0xFF27292B),
@@ -45,14 +43,12 @@ class DSTabBarThemeData with Diagnosticable {
     this.labelColor = const Color(0xFF2E6DFF),
     this.labelPadding = const EdgeInsets.symmetric(horizontal: 16.0),
     this.labelStyle = const TextStyle(
-      debugLabel: 'title3',
       fontSize: 16,
       fontWeight: FontWeight.w500,
       color: Color(0xFF2E6DFF),
     ),
     this.unselectedLabelColor = const Color(0xFF27292B),
     this.unselectedLabelStyle = const TextStyle(
-      debugLabel: 'title3',
       fontSize: 16,
       fontWeight: FontWeight.w500,
       color: Color(0xFF27292B),

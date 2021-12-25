@@ -143,8 +143,8 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
           ),
           padding: EdgeInsets.all(DSCommonStyles.spacingSm),
           child: Center(
-            child: DSText(
-              data: '添加规格',
+            child: Text(
+              '添加规格',
               style: TextStyle(color: DSColors.primaryColor),
             ),
           ),

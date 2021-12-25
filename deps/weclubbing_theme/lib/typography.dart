@@ -1,5 +1,11 @@
 part of 'weclubbing_theme.dart';
 
+/// 字体
+const wbFontFamily = 'HarmonyOS_Sans_SC_Regular';
+
+/// 包名
+const wbFontPackage = 'weclubbing_theme';
+
 /// 文本主题数据
 @immutable
 class WBTypographyData with Diagnosticable {
@@ -32,8 +38,8 @@ class WBTypographyData with Diagnosticable {
 
   /// 自定义
   factory WBTypographyData.apply({
-    String? fontFamily = 'HarmonyOS_Sans_SC_Regular',
-    String? fontPackage = 'weclubbing_theme',
+    String? fontFamily = wbFontFamily,
+    String? fontPackage = wbFontPackage,
     double fontSizeFactor = 1.0,
     double fontSizeDelta = 0.0,
     Color? color,

@@ -255,8 +255,8 @@ class WithdrawalItem extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: DSText(
-                          data: title,
+                        child: Text(
+                          title,
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 14),
                           maxLines: 1,

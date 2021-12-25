@@ -183,8 +183,18 @@ extension WBThemeContextExtension on BuildContext {
   /// )
   Shadow get shadow => colorScheme.shadow;
 
+  /// [BoxShadow]
+  BoxShadow get boxShadow => BoxShadow(
+        color: shadow.color,
+        offset: shadow.offset,
+        blurRadius: shadow.blurRadius,
+      );
+
   ///
   Shadow get wbShadow => shadow;
+
+  ///
+  BoxShadow get wbBoxShadow => boxShadow;
 
   /// 上下文间距主题
   WBSizeData get wbSize => theme.size;
@@ -207,6 +217,21 @@ extension WBThemeNumExtension on num {
 
 /// context 扩展
 extension WBThemeTextStyleExtension on TextStyle {
+  /// 是否已适配字体样式
+  bool get isAdaptedTextStyle => fontFamily?.contains(wbFontFamily) ?? false;
+
+  /// 适配字体样式
+  TextStyle get adaptTextStyle {
+    if (!isAdaptedTextStyle) {
+      return copyWith(
+        fontFamily: wbFontFamily,
+        package: wbFontPackage,
+        fontSize: fontSize?.adaptFontSize,
+      );
+    }
+    return this;
+  }
+
   /// 字体粗细
   TextStyle setFW(FontWeight fw) {
     String _fontFamily = 'HarmonyOS_Sans_SC_Regular';

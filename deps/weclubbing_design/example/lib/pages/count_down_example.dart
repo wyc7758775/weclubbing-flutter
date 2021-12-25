@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
-// import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
 ///
@@ -14,7 +13,7 @@ class CountDownExample extends StatefulWidget {
 
 ///
 class _CountDownExampleState extends State<CountDownExample> {
-  // GlobalKey<DSCountDownState> globalKey = GlobalKey();
+  // GlobalKey<DSCountdownState> globalKey = GlobalKey();
 
   @override
   void dispose() {
@@ -55,94 +54,7 @@ class _CountDownExampleState extends State<CountDownExample> {
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            listView(text: '默认样式'),
-            // DSCountDown(),
-            // listView(text: '设置time'),
-            // DSCountDown(
-            //   time: const Duration(
-            //     days: 2,
-            //     seconds: 3,
-            //   ),
-            // ),
-            // listView(text: '设置开始和结束时间'),
-            // DSCountDown(
-            //   // time: const Duration(
-            //   //   days: 2,
-            //   //   seconds: 3,
-            //   // ),
-            //   startTime: DateTime.now(),
-            //   endTime: DateTime(
-            //     2022,
-            //   ),
-            //   // fontSize: 13,
-            //   format: "dd:HH:mm:ss",
-            //   // autoStart: false,
-            //   // format: "dd天HH时mm分ss秒",
-            //   // isDarkColor: false,
-            // ),
-            // listView(text: '设置浅色模式'),
-            // DSCountDown(
-            //   // time: const Duration(
-            //   //   days: 2,
-            //   //   seconds: 3,
-            //   // ),
-            //   startTime: DateTime.now(),
-            //   endTime: DateTime(
-            //     2022,
-            //   ),
-            //   // fontSize: 13,
-            //   format: "dd:HH:mm:ss",
-            //   // autoStart: false,
-            //   // format: "dd天HH时mm分ss秒",
-            //   isDarkColor: false,
-            // ),
-            // listView(text: '设置格式'),
-            // DSCountDown(
-            //   // time: const Duration(
-            //   //   days: 2,
-            //   //   seconds: 3,
-            //   // ),
-            //   startTime: DateTime.now(),
-            //   endTime: DateTime(
-            //     2022,
-            //   ),
-            //   // fontSize: 13,
-            //   // autoStart: false,
-            //   format: "dd天HH时mm分ss秒",
-            //   isDarkColor: false,
-            // ),
-            // listView(text: '设置字号'),
-            // Row(
-            //   children: [
-            //     const Text(
-            //       "倒计时",
-            //       style: TextStyle(
-            //           // fontSize: 11,
-            //           ),
-            //     ),
-            //     DSCountDown(
-            //       // time: const Duration(
-            //       //   days: 2,
-            //       //   seconds: 3,
-            //       // ),
-            //       startTime: DateTime.now(),
-            //       endTime: DateTime(
-            //         2022,
-            //       ),
-            //       // fontSize: 11,
-            //       // autoStart: false,
-            //       format: "dd天HH时mm分ss秒",
-            //       // format: "dd:HH:mm:ss",
-            //       isDarkColor: false,
-            //     ),
-            //     const Text(
-            //       "活动结束",
-            //       style: TextStyle(
-            //           // fontSize: 11,
-            //           ),
-            //     ),
-            //   ],
-            // ),
+            DSCountdown(duration: const Duration(minutes: 1)),
           ],
         ),
       ),

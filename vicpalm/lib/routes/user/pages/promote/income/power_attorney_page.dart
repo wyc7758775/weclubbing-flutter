@@ -44,8 +44,8 @@ class _PowerAttorneyPageState extends State<PowerAttorneyPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: const [
                 Icon(Icons.ios_share),
-                DSText(
-                  data: "转发文档",
+                Text(
+                  "转发文档",
                 ),
               ],
             ),

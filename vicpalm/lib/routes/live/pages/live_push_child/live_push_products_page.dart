@@ -163,7 +163,8 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
               Expanded(
                   child: Row(
                 children: [
-                  DSText(
+                  Text(
+                    '¥${_livePushController.fen2Yuan(item.minPrice as int)}',
                     style: const TextStyle(
                       color: Colors.red,
                       fontSize: 16,
@@ -171,11 +172,10 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data:
-                        '¥${_livePushController.fen2Yuan(item.minPrice as int)}',
                   ),
                   const SizedBox(width: 8),
-                  DSText(
+                  Text(
+                    '${item.totalNum}人已购',
                     style: const TextStyle(
                       color: Colors.grey,
                       fontSize: 10,
@@ -183,7 +183,6 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
                     softWrap: false,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    data: '${item.totalNum}人已购',
                   ),
                 ],
               )),
@@ -252,12 +251,11 @@ class _LivePushproductsPageState extends State<LivePushProductsPage>
 
   Widget _getTitle(LivePushProductsList item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.title ?? '',
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.title ?? '',
       ),
     );
   }

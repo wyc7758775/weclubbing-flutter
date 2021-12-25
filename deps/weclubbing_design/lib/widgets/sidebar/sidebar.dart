@@ -103,8 +103,8 @@ class _DSSidebarState extends State<DSSidebar> {
                             ),
                             Expanded(
                               child: Center(
-                                child: DSText(
-                                  data: widget.items![index],
+                                child: Text(
+                                  widget.items![index],
                                   style: TextStyle(
                                     color: (_selectedIdx == index)
                                         ? sidebarTheme.activeColor

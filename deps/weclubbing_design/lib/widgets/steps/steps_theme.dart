@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+part of 'steps.dart';
 
 /// 设计规范-组件规范-滑块规范
 class DSStepsTheme {
@@ -55,29 +55,31 @@ class DSStepsTheme {
     double? spacing,
   }) {
     return DSStepsTheme(
-        finishLineColor: finishLineColor ?? this.finishLineColor,
-        unFinishLineColor: unFinishLineColor ?? this.unFinishLineColor,
-        lineWidth: lineWidth ?? this.lineWidth,
-        finishPointColor: finishPointColor ?? this.finishPointColor,
-        unFinishPointColor: unFinishPointColor ?? this.unFinishPointColor,
-        activePointColor: activePointColor ?? this.activePointColor,
-        pointSize: pointSize ?? this.pointSize,
-        activePointSize: activePointSize ?? this.activePointSize,
-        spacing: spacing ?? this.spacing);
+      finishLineColor: finishLineColor ?? this.finishLineColor,
+      unFinishLineColor: unFinishLineColor ?? this.unFinishLineColor,
+      lineWidth: lineWidth ?? this.lineWidth,
+      finishPointColor: finishPointColor ?? this.finishPointColor,
+      unFinishPointColor: unFinishPointColor ?? this.unFinishPointColor,
+      activePointColor: activePointColor ?? this.activePointColor,
+      pointSize: pointSize ?? this.pointSize,
+      activePointSize: activePointSize ?? this.activePointSize,
+      spacing: spacing ?? this.spacing,
+    );
   }
 
   /// 合并
   DSStepsTheme merge(DSStepsTheme? other) {
     return copyWith(
-        finishLineColor: other?.finishLineColor,
-        unFinishLineColor: other?.unFinishLineColor,
-        lineWidth: other?.lineWidth,
-        finishPointColor: other?.finishPointColor,
-        unFinishPointColor: other?.unFinishPointColor,
-        activePointColor: other?.activePointColor,
-        pointSize: other?.pointSize,
-        activePointSize: other?.activePointSize,
-        spacing: other?.spacing);
+      finishLineColor: other?.finishLineColor,
+      unFinishLineColor: other?.unFinishLineColor,
+      lineWidth: other?.lineWidth,
+      finishPointColor: other?.finishPointColor,
+      unFinishPointColor: other?.unFinishPointColor,
+      activePointColor: other?.activePointColor,
+      pointSize: other?.pointSize,
+      activePointSize: other?.activePointSize,
+      spacing: other?.spacing,
+    );
   }
 
   /// 属性值
@@ -99,6 +101,6 @@ class DSStepsTheme {
         "activePointColor": activePointColor,
         "pointWidth": pointSize,
         "activePointWidth": activePointSize,
-        "spacing": spacing
+        "spacing": spacing,
       };
 }

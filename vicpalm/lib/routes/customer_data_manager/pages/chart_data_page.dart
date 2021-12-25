@@ -7,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/routes/partner_details/models/shares_part
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 class ChartDataPage extends StatelessWidget {
   final dynamic memberModel;
@@ -302,8 +301,8 @@ class ChartDataPage extends StatelessWidget {
                     padding: EdgeInsets.only(left: 12),
                     width: 100,
                     height: 20,
-                    child: DSText(
-                        data: this.barIndex.value == 0
+                    child: Text(
+                        this.barIndex.value == 0
                             ? ((memberModel is CustomerDetailsChartEntityEntity)
                                 ? " 元"
                                 : "人数")
@@ -327,8 +326,7 @@ class ChartDataPage extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            DSText(
-                                data: "下单客户",
+                            Text("下单客户",
                                 maxLines: 1,
                                 style: TextStyle(
                                     color: Color(0xffABB1B8), fontSize: 12),
@@ -346,8 +344,7 @@ class ChartDataPage extends StatelessWidget {
                             SizedBox(
                               width: 4,
                             ),
-                            DSText(
-                                data: "支付客户",
+                            Text("支付客户",
                                 maxLines: 1,
                                 style: TextStyle(
                                     color: Color(0xffABB1B8), fontSize: 12),
@@ -410,8 +407,7 @@ class ChartDataPage extends StatelessWidget {
                 return Container(
                   alignment: Alignment.center,
                   height: 15,
-                  child: DSText(
-                      data: buttonTitle1[i],
+                  child: Text(buttonTitle1[i],
                       maxLines: 1,
                       style: TextStyle(
                           color: this.barIndex.value == i

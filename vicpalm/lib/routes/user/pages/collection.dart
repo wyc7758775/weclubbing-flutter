@@ -14,7 +14,7 @@ import 'package:com_weclubbing_vicpalm/widgets/iconfont/iconfont_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/collection_binding.dart';
@@ -123,8 +123,8 @@ class _CollectionState extends State<Collection>
                             color: DSColors.black3,
                             size: 20,
                           ),
-                          DSText(
-                            data: "删除",
+                          Text(
+                            "删除",
                             style:
                                 TextStyle(fontSize: 10, color: DSColors.black3),
                           ),
@@ -143,8 +143,8 @@ class _CollectionState extends State<Collection>
                             color: DSColors.black3,
                             size: 20,
                           ),
-                          DSText(
-                            data: "取消",
+                          Text(
+                            "取消",
                             style:
                                 TextStyle(fontSize: 10, color: DSColors.black3),
                           ),
@@ -725,8 +725,8 @@ class _CollectionItemState extends State<CollectionItem> {
                                               ),
                                             ),
                                           ),
-                                          DSText(
-                                            data: "分享",
+                                          Text(
+                                            "分享",
                                             style: TextStyle(
                                                 color: DSColors.white,
                                                 fontSize: 8),
@@ -756,8 +756,8 @@ class _CollectionItemState extends State<CollectionItem> {
                                               ),
                                             ),
                                           ),
-                                          DSText(
-                                            data: "删除收藏",
+                                          Text(
+                                            "删除收藏",
                                             style: TextStyle(
                                                 color: DSColors.white,
                                                 fontSize: 8),
@@ -789,8 +789,8 @@ class _CollectionItemState extends State<CollectionItem> {
                                               ),
                                             ),
                                           ),
-                                          DSText(
-                                            data: "批量管理",
+                                          Text(
+                                            "批量管理",
                                             style: TextStyle(
                                                 color: DSColors.white,
                                                 fontSize: 8),

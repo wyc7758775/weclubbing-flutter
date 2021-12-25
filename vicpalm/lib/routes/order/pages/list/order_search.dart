@@ -80,8 +80,8 @@ class _OrderSearchState extends State<OrderSearch> {
         onPress: () {
           _orderController.getSearchListByKeywork();
         },
-        child: const DSText(
-          data: '搜索',
+        child: const Text(
+          '搜索',
         ));
   }
 

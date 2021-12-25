@@ -291,8 +291,8 @@ class _MyProfitState extends State<MyProfit> {
                                     text = controller.settlementEntity.bankCards
                                         .toString();
                                   }
-                                  return DSText(
-                                    data: text,
+                                  return Text(
+                                    text,
                                     style: TextStyle(
                                       color: index == 0
                                           ? DSColors.primaryColor

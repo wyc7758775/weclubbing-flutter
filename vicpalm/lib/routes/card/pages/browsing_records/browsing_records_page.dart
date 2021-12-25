@@ -36,8 +36,8 @@ class _BrowsingRecordsPageState extends State<BrowsingRecordsPage> {
           iconTheme: const IconThemeData(
             color: Colors.black,
           ),
-          title: const DSText(
-            data: "浏览记录",
+          title: const Text(
+            "浏览记录",
             style: TextStyle(
               fontSize: 16,
             ),

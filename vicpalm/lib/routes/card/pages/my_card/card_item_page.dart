@@ -572,8 +572,8 @@ class _CardItemPageState extends State<CardItemPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            DSText(
-              data: "名片已失效",
+            Text(
+              "名片已失效",
               style: TextStyle(
                 color: DSColors.white,
                 fontSize: 18,
@@ -599,8 +599,8 @@ class _CardItemPageState extends State<CardItemPage> {
     return Positioned(
       right: 10,
       bottom: 0,
-      child: DSText(
-        data: "审核中",
+      child: Text(
+        "审核中",
         style: TextStyle(
           color: DSColors.red,
         ),
