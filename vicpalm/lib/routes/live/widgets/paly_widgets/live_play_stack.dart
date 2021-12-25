@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/apply/apply_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
-import 'package:com_weclubbing_vicpalm/routes/live/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_play_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_get_file_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_push_products_entity.dart';
@@ -42,6 +41,17 @@ class LivePlayStack extends StatelessWidget {
   ///  专注模式
   set focusModel(bool value) {
     _focusModel(value);
+  }
+
+  ///  分享商家
+  final _shareIndex = 0.obs;
+
+  ///
+  int get shareIndex => _shareIndex.value;
+
+  ///
+  set shareIndex(int value) {
+    _shareIndex(value);
   }
 
   ///  上下文
@@ -367,14 +377,56 @@ class LivePlayStack extends StatelessWidget {
                       }),
                     ),
                     DSTouchable(
-                        onPress: () {
+                        onPress: () async {
+                          await showDialog<dynamic>(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return Dialog(
+                                  alignment: Alignment.topCenter,
+                                  backgroundColor:
+                                      const Color.fromARGB(255, 246, 244, 245),
+                                  insetPadding:
+                                      const EdgeInsets.fromLTRB(12, 40, 12, 0),
+                                  child: Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    height: MediaQuery.of(context).size.height *
+                                        0.5,
+                                    decoration: BoxDecoration(
+                                        color: const Color.fromARGB(
+                                            255, 246, 244, 245),
+                                        borderRadius:
+                                            BorderRadius.circular(24.0)),
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          height: 50,
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width -
+                                              24,
+                                          alignment: Alignment.center,
+                                          color: DSColors.white,
+                                          child: Text(
+                                            "请选择分享直播间",
+                                            style: context.t16.copyWith(
+                                                color:
+                                                    DSColors.main_color_blue),
+                                          ),
+                                        ),
+                                        Expanded(
+                                            child: SingleChildScrollView(
+                                                child: dialogBody())),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              });
+
                           Share.shareLive(
                             liveMerchantInfo: controller.merchantInfo,
                             chatroomInfo: controller.chatroomInfo,
                             merchantCode: controller
-                                    .merchantList[controller.selectMerchant]
-                                    .merchant
-                                    ?.code ??
+                                    .merchantList[shareIndex].merchant?.code ??
                                 "",
                           );
                         },
@@ -586,5 +638,107 @@ class LivePlayStack extends StatelessWidget {
         ),
       ),
     ));
+  }
+
+  ///  分享选择商家dialog
+  Widget dialogBody() {
+    return Column(
+        children: controller.merchantList
+            .asMap()
+            .entries
+            .map((e) => DSTouchable(
+                  onPress: () {
+                    shareIndex = e.key;
+                    Get.back<dynamic>();
+                  },
+                  child: Obx(() {
+                    e.key == shareIndex ? BorderRadius.circular(8) : null;
+                    return Container(
+                        alignment: Alignment.center,
+                        margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                        padding: const EdgeInsets.fromLTRB(8, 20, 12, 20),
+                        decoration: BoxDecoration(
+                          color: DSColors.white,
+                          borderRadius: BorderRadius.circular(8),
+                          border: e.key != shareIndex
+                              ? const Border()
+                              : Border.all(color: DSColors.main_color_blue),
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(4),
+                                  child: DSImage.network(
+                                    e.value.merchant?.headimg ?? "",
+                                    width: 30,
+                                    height: 30,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SizedBox(
+                                      width:
+                                          MediaQuery.of(context).size.width / 2,
+                                      child: Text(
+                                        e.value.clerk?.merchantName ?? "",
+                                        overflow: TextOverflow.ellipsis,
+                                        style: context.t14,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 200,
+                                      height: 20,
+                                      child: Row(
+                                        children: [
+                                          Flexible(
+                                            child: Text(
+                                              e.value.clerk?.name ?? "",
+                                              overflow: TextOverflow.ellipsis,
+                                              style: context.t12
+                                                  .color_858c96(context),
+                                            ),
+                                          ),
+                                          if (e.value.clerk?.role != 2)
+                                            Container(
+                                              margin: const EdgeInsets.only(
+                                                  left: 4),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 4),
+                                              alignment: Alignment.center,
+                                              decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(10),
+                                                  border: Border.all(
+                                                      color: DSColors
+                                                          .color_FF6300)),
+                                              child: Text(
+                                                // 0 代表合伙人  1 代表事业合伙人
+                                                e.value.clerk?.role == 0
+                                                    ? "共享合伙人"
+                                                    : e.value.clerk?.role == 1
+                                                        ? "事业合伙人"
+                                                        : "",
+                                                style: context.t11
+                                                    .color_ff6300(context),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ],
+                        ));
+                  }),
+                ))
+            .toList());
   }
 }

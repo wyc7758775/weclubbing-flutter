@@ -291,7 +291,8 @@ class UserController extends GetxController with UserService, UserTabService {
       getUserStatistics();
       getUserMerchantFunction();
       getUserMoney();
-      getUserInfoByIdService(userId: userId!);
+      //刷新了没有赋值，用户数据不变，改成getUserInfo
+      //getUserInfoByIdService(userId: userId!);
       getMerchantInfo();
       getMainStoreRadarData();
     }

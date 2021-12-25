@@ -32,6 +32,10 @@ final Map<String, String> cardEnUSLocaleMap = {
   'take_a_picture': 'take photo',
   'photo_by_album': 'photo album',
   'recognition': 'recognition',
+  'call_up': 'call up',
+  'save_address_list': 'save to Address list',
+  'no_permissions_share': 'uncanale share',
+  'success_save_address_list': 'save address list success',
 
   /// 5. 交换名片
   'exchange_title': '....',

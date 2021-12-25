@@ -89,4 +89,7 @@ class CardPageKeys {
 
   /// 名片签名列表
   static const String signContext = '/signContext';
+
+  /// 我的名片二维码
+  static const String cardQrCode = '/cardQrCode';
 }

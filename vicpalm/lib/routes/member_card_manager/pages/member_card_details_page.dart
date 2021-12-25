@@ -263,8 +263,12 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
               ),
             ),
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Expanded(
+                DSTouchable(
+                  onPress: () {
+                    toInfo("积分查询");
+                  },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -282,7 +286,10 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                   width: 1,
                   height: 30,
                 ),
-                Expanded(
+                DSTouchable(
+                  onPress: () {
+                    toInfo("成长值记录");
+                  },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -300,7 +307,10 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                   width: 1,
                   height: 30,
                 ),
-                Expanded(
+                DSTouchable(
+                  onPress: () {
+                    toInfo("预充值记录");
+                  },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -319,5 +329,11 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
         );
       },
     );
+  }
+
+  ///  去会员积分详情、成长值、预充值页
+  void toInfo(String title) {
+    Get.toNamed<dynamic>(MemberCardManagerKeys.merchantCardDetailsInfo,
+        parameters: {"title": title});
   }
 }

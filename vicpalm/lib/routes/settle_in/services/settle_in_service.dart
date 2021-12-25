@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_enti
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/merchant_edit_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/settle_merchant_info_audit_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/models/step_pay_info_entity.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 数据层服务
@@ -111,6 +112,40 @@ mixin SettleInService {
     } catch (e) {
       Logger().debug(
         'merchantEditData',
+        error: e,
+      );
+    }
+    return false;
+  }
+
+  ///获取分布支付信息
+  Future<StepPayInfoEntity> merchantPayStepInfo() async {
+    try {
+      final result = await ApiClient().getResult<StepPayInfoEntity>(
+          path: SettleInApi.batchStepInfo, showLoading: true);
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getInfoAuditEvent',
+        error: e,
+      );
+    }
+    return StepPayInfoEntity();
+  }
+
+  ///取消支付
+  Future<bool> canCelPayStepInfo() async {
+    try {
+      final result = await ApiClient()
+          .getResult<dynamic>(path: SettleInApi.batchCancel, showLoading: true);
+      if (result.result) {
+        return true;
+      }
+    } catch (e) {
+      Logger().debug(
+        'getInfoAuditEvent',
         error: e,
       );
     }

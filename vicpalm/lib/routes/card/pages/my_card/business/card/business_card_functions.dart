@@ -20,7 +20,7 @@ class BusinessCardFunctions extends StatelessWidget {
   final Function? editCallBack;
 
   /// 商务名片 控制器
-  final _businessCardController = Get.put(BusinessCardController());
+  final _businessCardController = Get.find<BusinessCardController>();
 
   /// 获取当前主要的功能按钮
   List<Widget> getFunctions() {
