@@ -310,7 +310,7 @@ extension WBThemeTextStyleExtension on TextStyle {
   /// 字体粗细 900
   TextStyle get fw900 => setFW(FontWeight.w900);
 
-  /// 纤细体
+  /// 极细体
   TextStyle get thin => fw200;
 
   /// 细体
