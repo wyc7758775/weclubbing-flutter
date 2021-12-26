@@ -209,10 +209,11 @@ class DSTouchable extends ButtonStyleButton {
       MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
     );
     return styleFrom(
-      primaryColor: context.color_primary,
-      disabledColor: context.color_primary2,
+      primaryColor: context.color_grey1,
+      disabledColor: context.color_grey1,
       backgroundColor: Colors.transparent,
       highlightColor: Colors.transparent,
+      foregroundHighlightColor: context.color_grey1,
       shadowColor: Colors.transparent,
       elevation: 0,
       textStyle: context.t16,

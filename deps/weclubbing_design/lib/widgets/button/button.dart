@@ -290,7 +290,7 @@ class DSButton extends StatelessWidget {
           MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
         );
     final _textStyle =
-        TextStyle(fontSize: fontSize).merge(textStyle).adaptTextStyle;
+        textStyle ?? TextStyle(fontSize: fontSize).adaptTextStyle;
     final buttonStyle = DSTouchable.styleFrom(
       primaryColor: primaryColor,
       hoverColor: highlightColor,
