@@ -31,7 +31,7 @@ const Duration wbThemeAnimationDuration = Duration(milliseconds: 200);
 /// 自定义主题
 class WBTheme extends StatelessWidget {
   /// 默认主题
-  static WBThemeData _defaultTheme = WBThemeData.light();
+  static WBThemeData _defaultTheme = const WBThemeData.light();
 
   /// 默认主题
   WBThemeData get defaultTheme => _defaultTheme;
@@ -41,6 +41,7 @@ class WBTheme extends StatelessWidget {
 
   /// 上下文主题数据
   static WBThemeData of(BuildContext context) {
+    /// TODO 优化
     final inheritedTheme =
         context.dependOnInheritedWidgetOfExactType<_InheritedTheme>();
     return inheritedTheme?.theme.data ?? _defaultTheme;
@@ -107,7 +108,7 @@ class WBTheme extends StatelessWidget {
               onAdapterChange?.call();
               // 无主题时出现设置默认主题
               if (data == null) {
-                setDefaultTheme(WBThemeData.light());
+                setDefaultTheme(const WBThemeData.light());
               }
             }
 

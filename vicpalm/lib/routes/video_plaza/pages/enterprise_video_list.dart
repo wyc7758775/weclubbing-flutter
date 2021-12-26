@@ -53,8 +53,8 @@ class _EnterpriseVideoListState extends State<EnterpriseVideoList> {
     final onLike = _args.onLike;
     return DSNavBarTheme.merge(
       data: DSNavBarTheme.of(context).copyWith(
-        navBarBackgroundColor: const Color.fromRGBO(15, 28, 60, 1),
-        navBarLeadingIconColor: Colors.white,
+        backgroundColor: const Color.fromRGBO(15, 28, 60, 1),
+        leadingIconColor: Colors.white,
       ),
       child: Scaffold(
         appBar: const DSNavBar(),

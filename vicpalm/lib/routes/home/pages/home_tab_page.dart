@@ -94,7 +94,7 @@ class _HomeTabPageState extends State<HomeTabPage>
     return DSNavBarTheme.merge(
       key: _cacheHomePageKey,
       data: const DSNavBarThemeData(
-        navBarBackgroundColor: Color(0xfff6f6f6),
+        backgroundColor: Color(0xfff6f6f6),
       ),
       child: Scaffold(
         resizeToAvoidBottomInset: false,

@@ -218,23 +218,38 @@ extension WBThemeNumExtension on num {
 /// context 扩展
 extension WBThemeTextStyleExtension on TextStyle {
   /// 是否已适配字体样式
-  bool get isAdaptedTextStyle => fontFamily?.contains(wbFontFamily) ?? false;
+  /// 若为已适配字体样式
+  /// 则在[fontFamily]包含[wbTypographyFontFamily]
+  /// 且[fontFamilyFallback]中包含[wbTypographyFontFamily]
+  bool get isAdaptedTextStyle =>
+      fontFamily != null &&
+      fontFamily!.contains(wbTypographyFontPackage) &&
+      fontFamilyFallback != null &&
+      fontFamilyFallback!.contains(wbTypographyFontFamily);
 
   /// 适配字体样式
   TextStyle get adaptTextStyle {
     if (!isAdaptedTextStyle) {
-      return copyWith(
-        fontFamily: wbFontFamily,
-        package: wbFontPackage,
+      TextStyle _style = copyWith(
+        fontFamily: wbTypographyFontFamily,
+        package: wbTypographyFontPackage,
         fontSize: fontSize?.adaptFontSize,
+        fontFamilyFallback: [
+          wbTypographyFontFamily,
+          ...(fontFamilyFallback ?? [])
+        ],
       );
+      if (_style.fontWeight != null) {
+        _style = _style.setFW(_style.fontWeight!);
+      }
+      return _style;
     }
     return this;
   }
 
   /// 字体粗细
   TextStyle setFW(FontWeight fw) {
-    String _fontFamily = 'HarmonyOS_Sans_SC_Regular';
+    String _fontFamily = wbTypographyFontFamily;
     switch (fw) {
       case FontWeight.w100:
       case FontWeight.w200:
@@ -263,7 +278,7 @@ extension WBThemeTextStyleExtension on TextStyle {
     return merge(
       TextStyle(
         fontFamily: _fontFamily,
-        package: 'weclubbing_theme',
+        package: wbTypographyFontPackage,
       ),
     ).copyWith(fontWeight: fw);
   }
