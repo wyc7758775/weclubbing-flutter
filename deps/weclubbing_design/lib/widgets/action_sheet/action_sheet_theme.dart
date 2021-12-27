@@ -117,7 +117,7 @@ class DSActionSheetThemeData with Diagnosticable {
   /// 头部内边距
   final EdgeInsets? titlePadding;
 
-  /// 头部文本颜色
+  /// 头部文本样式
   final TextStyle? titleTextStyle;
 
   /// 选项高度
@@ -132,7 +132,7 @@ class DSActionSheetThemeData with Diagnosticable {
   /// 选项高亮颜色
   final Color? itemHighlightColor;
 
-  /// 选项文本颜色
+  /// 选项文本样式
   final TextStyle? itemTextStyle;
 
   /// 选项禁用文本颜色
