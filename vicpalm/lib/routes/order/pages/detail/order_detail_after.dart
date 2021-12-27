@@ -96,7 +96,7 @@ class OrderDetailAfter extends StatelessWidget {
     final TextStyle titleFont = context.t14.fw500.color_27292b(context);
     return Obx(() => DSCellTheme.merge(
         data: DSCellThemeData(
-          cellBorderColor: context.color_f1f2f5,
+          borderColor: context.color_f1f2f5,
         ),
         child: Column(
           children: [

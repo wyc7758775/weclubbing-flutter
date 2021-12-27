@@ -54,17 +54,19 @@ class LivePushSwitchQualityWidget extends GetView<LivePushController> {
 
   @override
   Widget build(BuildContext context) {
+    final _cellThemeData = DSCellTheme.of(context);
     return DSCellGroupTheme.merge(
       data: DSCellGroupTheme.of(context).copyWith(
-        cellGroupBackgroundColor: context.color_black_80,
-        cellGroupBorderColor: context.color_grey1,
+        backgroundColor: context.color_black_80,
+        borderColor: context.color_grey1,
       ),
       child: DSCellTheme.merge(
         data: DSCellTheme.of(context).copyWith(
-          cellBackgroundColor: Colors.transparent,
-          cellHighlightColor: context.color_grey1,
-          cellBorderColor: context.color_grey1,
-          cellTextColor: context.color_white,
+          backgroundColor: Colors.transparent,
+          highlightColor: context.color_grey1,
+          borderColor: context.color_grey1,
+          titleTextStyle: _cellThemeData.titleTextStyle!
+              .copyWith(color: context.color_white),
         ),
         child: Container(
           color: const Color.fromRGBO(0, 0, 0, 0.8),
