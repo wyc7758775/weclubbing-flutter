@@ -4,7 +4,10 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/radio/radio.dart';
 import 'package:weclubbing_design/widgets/radio/radio_group.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetRadioExample)
 
