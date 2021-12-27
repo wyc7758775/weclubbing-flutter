@@ -84,6 +84,7 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
   }
 
   Widget _itemBuilder(LivePushVideoManageList item, int index) {
+    final _cellThemeData = DSCellTheme.of(context);
     if (item.isPlay == 1 && selectIndex == -1) {
       selectIndex = index;
       if (selectIndex == -2) {
@@ -102,17 +103,18 @@ class _LivePushVideoManagePageState extends State<LivePushVideoManagePage>
             clipBehavior: Clip.hardEdge,
             child: DSCellGroupTheme.merge(
               data: DSCellGroupTheme.of(context).copyWith(
-                cellGroupBackgroundColor: Colors.white.withOpacity(0.16),
-                cellGroupBorderColor: Colors.white.withOpacity(0.04),
+                backgroundColor: Colors.white.withOpacity(0.16),
+                borderColor: Colors.white.withOpacity(0.04),
               ),
               child: DSCellTheme.merge(
                 data: DSCellTheme.of(context).copyWith(
-                  cellHighlightColor: Colors.white.withOpacity(0.1),
-                  cellBackgroundColor: Colors.white,
-                  cellTextColor: Colors.white,
-                  cellBorderColor: Colors.white.withOpacity(0.04),
-                  cellIconSize: 16,
-                  cellRightIconColor: Colors.white,
+                  highlightColor: Colors.white.withOpacity(0.1),
+                  backgroundColor: Colors.white,
+                  titleTextStyle: _cellThemeData.titleTextStyle!
+                      .copyWith(color: Colors.white),
+                  borderColor: Colors.white.withOpacity(0.04),
+                  iconSize: 16,
+                  rightIconColor: Colors.white,
                 ),
                 child: DSCellGroup(
                   border: false,

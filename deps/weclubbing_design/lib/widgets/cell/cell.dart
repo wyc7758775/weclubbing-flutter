@@ -178,12 +178,12 @@ class DSCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final cellThemeData = DSCellTheme.of(context);
     final buttonStyle = DSTouchable.styleFrom(
-      primaryColor: cellThemeData.cellTextColor,
-      hoverColor: cellThemeData.cellHighlightColor,
-      focusColor: cellThemeData.cellHighlightColor,
-      highlightColor: cellThemeData.cellHighlightColor,
-      disabledColor: cellThemeData.cellHighlightColor,
-      backgroundColor: cellThemeData.cellBackgroundColor,
+      primaryColor: cellThemeData.titleTextStyle!.color,
+      hoverColor: cellThemeData.highlightColor,
+      focusColor: cellThemeData.highlightColor,
+      highlightColor: cellThemeData.highlightColor,
+      disabledColor: cellThemeData.highlightColor,
+      backgroundColor: cellThemeData.backgroundColor,
       shadowColor: shadowColor,
       elevation: elevation,
       minimumSize: const Size(0, 0),
@@ -198,14 +198,12 @@ class DSCell extends StatelessWidget {
     );
     final _border = Border(
       bottom: BorderSide(
-        width: cellThemeData.cellBorderWidth!,
-        color: cellThemeData.cellBorderColor!,
+        width: cellThemeData.borderWidth!,
+        color: cellThemeData.borderColor!,
       ),
     );
     final _touchableThemeData =
         DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
-    final _verticalPadding = cellThemeData.cellVerticalPadding!;
-    final _horizontalPadding = cellThemeData.cellHorizontalPadding!;
 
     return DSTouchableTheme(
       data: _touchableThemeData,
@@ -216,21 +214,16 @@ class DSCell extends StatelessWidget {
         autofocus: autofocus,
         clipBehavior: clipBehavior,
         child: Container(
-          margin: EdgeInsets.only(left: _horizontalPadding),
+          margin: cellThemeData.margin,
           decoration: BoxDecoration(border: _border),
-          constraints: BoxConstraints(minHeight: cellThemeData.cellMinHeight!),
+          constraints: BoxConstraints(minHeight: cellThemeData.minHeight!),
           alignment: Alignment.center,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: padding ??
-                    EdgeInsets.only(
-                      top: _verticalPadding,
-                      bottom: _verticalPadding,
-                      right: _horizontalPadding,
-                    ),
+                padding: padding ?? cellThemeData.padding!,
                 child: Column(
                   children: [
                     Row(
@@ -238,8 +231,7 @@ class DSCell extends StatelessWidget {
                         renderLeftIcon(cellThemeData),
                         renderTitle(cellThemeData),
                         if (hasTitle && hasValue)
-                          SizedBox(
-                              width: cellThemeData.cellTitleValueTextSpacer),
+                          SizedBox(width: cellThemeData.titleValueTextSpacer),
                         renderValue(cellThemeData),
                         renderRightIcon(cellThemeData),
                       ],
@@ -260,15 +252,15 @@ class DSCell extends StatelessWidget {
     if (hasLeft) {
       return const SizedBox();
     }
-    final _size = cellThemeData.cellIconSize;
+    final _size = cellThemeData.iconSize;
     return Padding(
-      padding: EdgeInsets.only(right: cellThemeData.cellLeftIconPaddingRight!),
+      padding: cellThemeData.leftIconPadding!,
       child: leftIconWidget != null
           ? leftIconWidget!
           : Icon(
               leftIcon,
               size: _size,
-              color: cellThemeData.cellTextColor,
+              color: cellThemeData.titleTextStyle!.color,
             ),
     );
   }
@@ -285,7 +277,7 @@ class DSCell extends StatelessWidget {
     if (!hasRight) {
       return const SizedBox();
     }
-    final _size = cellThemeData.cellIconSize;
+    final _size = cellThemeData.iconSize;
     late Widget _rightIcon;
     if (rightIconWidget != null) {
       _rightIcon = rightIconWidget!;
@@ -293,17 +285,17 @@ class DSCell extends StatelessWidget {
       _rightIcon = Icon(
         rightIcon,
         size: _size,
-        color: cellThemeData.cellRightIconColor,
+        color: cellThemeData.rightIconColor,
       );
     } else if (showArrow) {
       _rightIcon = Icon(
         arrowIconData,
         size: _size,
-        color: cellThemeData.cellRightIconColor,
+        color: cellThemeData.rightIconColor,
       );
     }
     return Padding(
-      padding: EdgeInsets.only(left: cellThemeData.cellRightIconPaddingLeft!),
+      padding: cellThemeData.rightIconPadding!,
       child: _rightIcon,
     );
   }
@@ -313,11 +305,9 @@ class DSCell extends StatelessWidget {
     if (!hasTitle) {
       return const SizedBox();
     }
-    final _fontSize = cellThemeData.cellFontSize;
     final _titleTextStyle =
-        TextStyle(color: cellThemeData.cellTextColor, fontSize: _fontSize)
-            .merge(titleTextStyle)
-            .adaptTextStyle;
+        titleTextStyle ?? cellThemeData.titleTextStyle!.adaptTextStyle;
+    print(_titleTextStyle);
     late Widget _title;
     if (titleWidget != null) {
       _title = titleWidget!;
@@ -345,11 +335,9 @@ class DSCell extends StatelessWidget {
     if (!hasValue) {
       return const SizedBox();
     }
-    final _fontSize = cellThemeData.cellValueFontSize;
     final _valueTextStyle =
-        TextStyle(color: cellThemeData.cellValueColor, fontSize: _fontSize)
-            .merge(valueTextStyle)
-            .adaptTextStyle;
+        valueTextStyle ?? cellThemeData.valueTextStyle!.adaptTextStyle;
+    print(_valueTextStyle);
     late Widget _value;
     if (valueWidget != null) {
       _value = valueWidget!;
@@ -374,11 +362,8 @@ class DSCell extends StatelessWidget {
     if (!hasLabel) {
       return const SizedBox();
     }
-    final _labelTextStyle = TextStyle(
-            color: cellThemeData.cellLabelColor,
-            fontSize: cellThemeData.cellLabelFontSize)
-        .merge(labelTextStyle)
-        .adaptTextStyle;
+    final _labelTextStyle =
+        labelTextStyle ?? cellThemeData.labelTextStyle!.adaptTextStyle;
     late Widget _label;
     if (labelWidget != null) {
       _label = labelWidget!;

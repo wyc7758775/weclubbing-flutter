@@ -20,10 +20,12 @@ dependencies:
   extended_text_field: ^8.0.0
   extended_nested_scroll_view: ^5.0.0
   flutter_swiper_null_safety: ^1.0.2
-
   flutter:
     sdk: flutter
   flutter_easyrefresh: ^2.2.1
+  get: ^4.6.1
+  get_x_route_annotation:
+    path: ../deps/get_x_route/annotation
   hex: ^0.2.0
   keframe: ^2.0.3
   logger: ^1.0.0

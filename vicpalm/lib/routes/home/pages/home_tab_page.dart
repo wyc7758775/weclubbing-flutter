@@ -8,6 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_chatroom_list.
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/home/pages/home_tab_recommend_product_list.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/scan/page/scan.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -136,26 +137,16 @@ class _HomeTabPageState extends State<HomeTabPage>
               child: DSSearch(
                 enable: false,
                 placeholder: "你想要找什么呢？",
-                showIcon: false,
-                rightIcon: DSIcon(
-                  icon: Icons.search_outlined,
-                  color: DSColors.color_858C96,
-                  size: 20,
-                ),
-                actions: [
-                  DSTouchable(
-                    child: Column(
-                      children: [
-                        DSIcon(
-                          icon: Icons.list,
-                          color: DSColors.color_27292B,
-                          size: 16,
-                        ),
-                        Text('分类', style: context.t11),
-                      ],
-                    ),
+                showIcon: true,
+                rightIcon: DSTouchable(
+                  onPress: () {
+                    Scan.show();
+                  },
+                  child: Icon(
+                    Icons.crop_free,
+                    color: context.color_858c96,
                   ),
-                ],
+                ),
               ),
             ),
           );

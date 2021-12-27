@@ -157,10 +157,7 @@ class DSBadge extends StatelessWidget {
       if (max != null && contentNumber != null && contentNumber > max!) {
         text = '$max+';
       }
-      final _textStyle = TextStyle(
-        color: badgeThemeData.badgeColor,
-        fontSize: badgeThemeData.badgeFontSize,
-      ).merge(textStyle).adaptTextStyle;
+      final _textStyle = textStyle ?? badgeThemeData.textStyle!.adaptTextStyle;
       return Text(text, textAlign: TextAlign.center, style: _textStyle);
     }
   }
@@ -180,13 +177,13 @@ class DSBadge extends StatelessWidget {
   /// 构建点样式徽标
   Widget _buildDotBadge(DSBadgeThemeData badgeThemeData) {
     return Container(
-      width: badgeThemeData.badgeDotSize,
-      height: badgeThemeData.badgeDotSize,
-      padding: badgeThemeData.badgePadding,
+      width: badgeThemeData.dotSize,
+      height: badgeThemeData.dotSize,
+      padding: badgeThemeData.padding,
       decoration: BoxDecoration(
         color: color ?? badgeThemeData.badgeDotColor,
         borderRadius: BorderRadius.all(
-          Radius.circular(badgeThemeData.badgeDotSize!),
+          Radius.circular(badgeThemeData.dotSize!),
         ),
       ),
     );
@@ -196,16 +193,16 @@ class DSBadge extends StatelessWidget {
   Widget _buildContentBadge(DSBadgeThemeData badgeThemeData) {
     return Container(
       constraints: BoxConstraints(
-        minWidth: badgeThemeData.badgeSize!,
-        minHeight: badgeThemeData.badgeSize!,
+        minWidth: badgeThemeData.size!,
+        minHeight: badgeThemeData.size!,
       ),
       alignment: Alignment.center,
       clipBehavior: Clip.hardEdge,
-      padding: badgeThemeData.badgePadding,
+      padding: badgeThemeData.padding,
       decoration: BoxDecoration(
-        color: color ?? badgeThemeData.badgeBackgroundColor,
+        color: color ?? badgeThemeData.backgroundColor,
         borderRadius: BorderRadius.all(
-          Radius.circular(badgeThemeData.badgeBorderRadius!),
+          Radius.circular(badgeThemeData.borderRadius!),
         ),
       ),
       child: _buildContent(badgeThemeData),

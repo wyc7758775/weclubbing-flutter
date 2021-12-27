@@ -1,6 +1,7 @@
 part of 'action_sheet.dart';
 
 /// 分享面板单项
+@immutable
 class DSActionSheetItem {
   /// 构造
   const DSActionSheetItem({
