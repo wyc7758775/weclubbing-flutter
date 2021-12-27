@@ -37,6 +37,9 @@ class DSSearch extends StatefulWidget {
   /// 文本框是否可用
   bool enable;
 
+  /// 键盘按钮
+  TextInputAction textInputAction;
+
   ///
   DSSearch({
     Key? key,
@@ -51,6 +54,7 @@ class DSSearch extends StatefulWidget {
     this.value = "",
     this.onChange,
     this.enable = true,
+    this.textInputAction = TextInputAction.search,
   }) : super(key: key);
 
   @override
@@ -153,6 +157,7 @@ class _DSSearchState extends State<DSSearch> {
               constraints: BoxConstraints(maxWidth: maxWidth),
               child: IntrinsicWidth(
                 child: TextField(
+                  textInputAction: TextInputAction.search,
                   enabled: widget.enable,
                   controller: controller,
                   decoration: InputDecoration(
