@@ -2,16 +2,14 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../badge/badge.dart';
 import '../button/button.dart';
 import '../icon/icon.dart';
-import '../text/text.dart';
 
 part 'grid_item.dart';
-
 part 'grid_theme.dart';
 
 /// 宫格
@@ -95,8 +93,8 @@ class _DSGridState extends State<DSGrid> {
       }
     }
     final gridThemeData = DSGridTheme.of(context);
-    final borderColor = gridThemeData.borderColor ?? Colors.transparent;
-    final borderWidth = gridThemeData.borderWidth ?? 0;
+    final borderColor = gridThemeData.borderColor!;
+    final borderWidth = gridThemeData.borderWidth!;
     final borderSide = BorderSide(color: borderColor, width: borderWidth);
     final decoration = widget.border && widget.gutter == 0.0
         ? BoxDecoration(border: Border(top: borderSide))
@@ -141,7 +139,7 @@ class _DSGridState extends State<DSGrid> {
                 decoration: BoxDecoration(
                   color: gridThemeData.scrollBarColor,
                   borderRadius:
-                      BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+                      BorderRadius.circular(gridThemeData.scrollBarRadius!),
                 ),
                 child: child,
               );
@@ -152,7 +150,7 @@ class _DSGridState extends State<DSGrid> {
               decoration: BoxDecoration(
                 color: gridThemeData.scrollBarIndicatorColor,
                 borderRadius:
-                    BorderRadius.circular(gridThemeData.scrollBarRadius ?? 0),
+                    BorderRadius.circular(gridThemeData.scrollBarRadius!),
               ),
             ),
           ),

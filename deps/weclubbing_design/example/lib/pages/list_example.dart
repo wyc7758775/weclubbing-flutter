@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -316,8 +315,8 @@ class _ListExampleTabState extends State<ListExampleTab>
           width: 100,
           height: 100,
         ),
-        DSText(
-          data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
+        Text(
+          'index: ${index}, value: ${item?.value.toString() ?? '#'}',
         ),
       ],
     );
@@ -334,8 +333,8 @@ class _ListExampleTabState extends State<ListExampleTab>
               width: 100,
               height: 100,
             ),
-            DSText(
-              data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
+            Text(
+              'index: ${index}, value: ${item?.value.toString() ?? '#'}',
             ),
           ],
         ),
@@ -393,7 +392,7 @@ class _ListExampleTabState extends State<ListExampleTab>
 //         height: 100,
 //         color: Colors.grey[100],
 //       ),
-//       DSText(
+//       Text(
 //         data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
 //       ),
 //     ],
@@ -411,7 +410,7 @@ class _ListExampleTabState extends State<ListExampleTab>
 //             height: 100,
 //             color: Colors.grey[100],
 //           ),
-//           DSText(
+//           Text(
 //             data: 'index: ${index}, value: ${item?.value.toString() ?? '#'}',
 //           ),
 //         ],

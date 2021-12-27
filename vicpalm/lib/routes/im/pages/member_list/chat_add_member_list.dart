@@ -211,12 +211,11 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
 
   Widget _getTitle(Languages item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.name,
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.name,
       ),
     );
   }
@@ -238,8 +237,8 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
               const SizedBox(
                 width: 12,
               ),
-              DSText(
-                data: '共计' + _memberController.selectCount.toString() + '人',
+              Text(
+                '共计' + _memberController.selectCount.toString() + '人',
                 style: TextStyle(color: DSColors.black, fontSize: 14),
                 textAlign: TextAlign.left,
               ),
@@ -252,8 +251,8 @@ class IMChatAddMemberList extends GetView<IMChatMemberController> {
                     // mainAxisSize: MainAxisSize.max,
                     type: DSButtonType.primary,
                     onPress: _sureAdd,
-                    child: DSText(
-                      data: '确认添加',
+                    child: Text(
+                      '确认添加',
                       style: TextStyle(color: DSColors.white, fontSize: 14),
                       textAlign: TextAlign.left,
                     ),

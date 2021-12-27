@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/customer_data_manager/constants/page_keys.dart';
 
@@ -52,7 +51,6 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
 
   void tapAction(int index, BuildContext context) {
     // Get.toNamed<dynamic>(SettingPageKeys.versionDsc);
-
   }
 
   /// 构建渲染
@@ -66,22 +64,20 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
                   color: CustomTheme.naviBarTitleColor, //设置字体颜色
                   fontSize: CustomTheme.fontSize18,
                   fontFamily: CustomTheme.fontFamily //设置字体大小ß
-              ))),
-
+                  ))),
       body: Container(
-        padding: EdgeInsets.only(top: 10,left: 12,right: 12),
+        padding: EdgeInsets.only(top: 10, left: 12, right: 12),
         child: CustomScrollView(
           slivers: <Widget>[
-
             // 当列表项高度固定时，使用 SliverFixedExtendList 比 SliverList 具有更高的性能
             SliverFixedExtentList(
-                delegate: SliverChildBuilderDelegate((context,index){
+                delegate: SliverChildBuilderDelegate((context, index) {
                   return CustomerRecordTitleView();
                 }, childCount: 1),
-                itemExtent: 40.0
-            ),
+                itemExtent: 40.0),
             SliverFixedExtentList(
-                delegate: SliverChildBuilderDelegate(_buildListItemCustomerRecord,
+                delegate: SliverChildBuilderDelegate(
+                    _buildListItemCustomerRecord,
                     childCount: 13),
                 itemExtent: 52.0),
 
@@ -89,15 +85,15 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
               child: Container(
                 height: 30,
                 // color: Colors.green,
-                child: Text('',style: TextStyle(color: Colors.red,fontSize: 20),),
+                child: Text(
+                  '',
+                  style: TextStyle(color: Colors.red, fontSize: 20),
+                ),
               ),
             ),
-
           ],
         ),
       ),
-
-
     );
   }
 
@@ -115,49 +111,55 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
   //   );
   // }
 
-
-
   // 列表项
   Widget _buildListItemCustomerRecord(BuildContext context, int index) {
-    return CustomerRecordCell(type: "wsvfgew", title: "超级好吃燕窝分享 好吃出好吃好吃超级好吃燕窝分享 好吃出好吃好吃", orderCount: "12", amount: "234", shareCount: "5458");
-
+    return CustomerRecordCell(
+        type: "wsvfgew",
+        title: "超级好吃燕窝分享 好吃出好吃好吃超级好吃燕窝分享 好吃出好吃好吃",
+        orderCount: "12",
+        amount: "234",
+        shareCount: "5458");
   }
 
-
-  List<Widget> layoutItem(BuildContext context,int index,String title,String subStr){
+  List<Widget> layoutItem(
+      BuildContext context, int index, String title, String subStr) {
     // var testList = List<Widget>();
     List<Widget> widgetList = [];
     for (int i = 0; i < widgetTitleList.length; i++) {
       Widget c = Container(
         color: Colors.white,
-        width: (MediaQuery.of(context).size.width-24)/2,
+        width: (MediaQuery.of(context).size.width - 24) / 2,
         height: 60,
         padding: EdgeInsets.only(top: 15),
-        child: Column(children: [
-          DSText(
-              data: widgetTitleList[i],
-              maxLines: 1,
-              style: TextStyle(color: Color(0xff27292B), fontSize: 13),
-              textAlign: TextAlign.left),
-          SizedBox(height: 5,),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [DSText(
-                data: (6-i).toString(),
+        child: Column(
+          children: [
+            Text(widgetTitleList[i],
                 maxLines: 1,
-                style: TextStyle(color: Color(0xff2E6DFF), fontSize:18),
+                style: TextStyle(color: Color(0xff27292B), fontSize: 13),
                 textAlign: TextAlign.left),
-              DSText(
-                  data: i==0?"个":i==1?"元":"次",
-                  maxLines: 1,
-                  style: TextStyle(color: Color(0xff2E6DFF), fontSize: 12),
-                  textAlign: TextAlign.left)],
-          ),
-
-
-        ],
+            SizedBox(
+              height: 5,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text((6 - i).toString(),
+                    maxLines: 1,
+                    style: TextStyle(color: Color(0xff2E6DFF), fontSize: 18),
+                    textAlign: TextAlign.left),
+                Text(
+                    i == 0
+                        ? "个"
+                        : i == 1
+                            ? "元"
+                            : "次",
+                    maxLines: 1,
+                    style: TextStyle(color: Color(0xff2E6DFF), fontSize: 12),
+                    textAlign: TextAlign.left)
+              ],
+            ),
+          ],
         ),
       );
       widgetList.add(c);
@@ -168,13 +170,13 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
     //   height: 50,
     //   padding: EdgeInsets.only(top: 10),
     //   child: Column(children: [
-    //     DSText(
+    //     Text(
     //         data: title,
     //         maxLines: 1,
     //         style: TextStyle(color: Color(0xff858C96), fontSize: 13),
     //         textAlign: TextAlign.left),
     //     SizedBox(height: 5,),
-    //     DSText(
+    //     Text(
     //         data: subStr,
     //         maxLines: 1,
     //         style: TextStyle(color: Color(0xff27292B), fontSize: 14),
@@ -183,5 +185,4 @@ class CustomerDetailsRecordPage extends GetView<dynamic> {
     // ),
     // ];
   }
-
 }

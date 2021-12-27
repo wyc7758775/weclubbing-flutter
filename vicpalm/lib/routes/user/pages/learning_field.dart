@@ -165,8 +165,8 @@ class LearningField extends GetView<StudyController> {
               ),
               Obx(() {
                 if (controller.studyResponse.isNotEmpty) {
-                  return DSText(
-                    data: controller.studyResponse[1].name ?? '',
+                  return Text(
+                    controller.studyResponse[1].name ?? '',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
@@ -195,10 +195,8 @@ class LearningField extends GetView<StudyController> {
                           height: 35,
                         ),
                       if (controller.studyResponse.isNotEmpty)
-                        DSText(
-                            data:
-                                controller.studyResponse[1].cateList?[0].name ??
-                                    ''),
+                        Text(controller.studyResponse[1].cateList?[0].name ??
+                            ''),
                     ],
                   ),
                 ),
@@ -215,10 +213,8 @@ class LearningField extends GetView<StudyController> {
                           height: 35,
                         ),
                       if (controller.studyResponse.isNotEmpty)
-                        DSText(
-                            data:
-                                controller.studyResponse[1].cateList?[1].name ??
-                                    ''),
+                        Text(controller.studyResponse[1].cateList?[1].name ??
+                            ''),
                     ],
                   ),
                 ),
@@ -235,10 +231,8 @@ class LearningField extends GetView<StudyController> {
                           height: 35,
                         ),
                       if (controller.studyResponse.isNotEmpty)
-                        DSText(
-                            data:
-                                controller.studyResponse[1].cateList?[2].name ??
-                                    ''),
+                        Text(controller.studyResponse[1].cateList?[2].name ??
+                            ''),
                     ],
                   ),
                 ),
@@ -255,10 +249,8 @@ class LearningField extends GetView<StudyController> {
                           height: 35,
                         ),
                       if (controller.studyResponse.isNotEmpty)
-                        DSText(
-                            data:
-                                controller.studyResponse[1].cateList?[3].name ??
-                                    ''),
+                        Text(controller.studyResponse[1].cateList?[3].name ??
+                            ''),
                     ],
                   ),
                 ),
@@ -284,8 +276,8 @@ class LearningField extends GetView<StudyController> {
               const SizedBox(width: 12),
               Obx(() {
                 if (controller.studyResponse.isNotEmpty) {
-                  return DSText(
-                    data: controller.studyResponse[2].name,
+                  return Text(
+                    controller.studyResponse[2].name ?? '',
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
@@ -323,8 +315,8 @@ class LearningField extends GetView<StudyController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(
-                  data: "选择标签",
+                Text(
+                  "选择标签",
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
                 const SizedBox(
@@ -388,8 +380,8 @@ class LearningField extends GetView<StudyController> {
                         constraints: const BoxConstraints(
                           minWidth: 45,
                         ),
-                        child: DSText(
-                          data: '筛选标签',
+                        child: Text(
+                          '筛选标签',
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 14),
                         )),
@@ -424,8 +416,8 @@ class LearningField extends GetView<StudyController> {
                           constraints: const BoxConstraints(
                             minWidth: 45,
                           ),
-                          child: DSText(
-                            data: '筛选标签',
+                          child: Text(
+                            '筛选标签',
                             style:
                                 TextStyle(color: DSColors.black9, fontSize: 14),
                           )),

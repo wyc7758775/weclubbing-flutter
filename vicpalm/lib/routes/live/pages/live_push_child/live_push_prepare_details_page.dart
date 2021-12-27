@@ -287,8 +287,8 @@ class _LivePushPrepareDetailsPageState
           SizedBox(
             height: 5,
           ),
-          DSText(
-            data: "图片",
+          Text(
+            "图片",
             style: TextStyle(
               color: Colors.blue,
             ),

@@ -298,13 +298,13 @@ class _LivePosterState extends State<LivePoster> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
                             child: DSImage.network(
-                              roomInfo.bgUrl ?? "",
+                              merchantInfo.merchant?.headimg ?? "",
                               width: imgHead,
                               height: imgHead,
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -314,22 +314,27 @@ class _LivePosterState extends State<LivePoster> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        roomInfo.name ?? "",
+                                        merchantInfo.merchant?.name ?? "",
                                         style: TextStyle(
                                             color: DSColors.black3,
-                                            fontSize: 13),
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.bold),
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
                                   ],
                                 ),
-                                Text(
-                                  merchantInfo.merchant?.tagName ?? "",
-                                  style: TextStyle(
-                                      color: DSColors.primaryColor,
-                                      fontSize: 10),
-                                )
+                                Obx(() {
+                                  return Text(
+                                    merchantInfo.merchant?.tagName ?? "",
+                                    style: TextStyle(
+                                        color: indicatorIndex.value == 0
+                                            ? DSColors.primaryColor
+                                            : Colors.deepPurple,
+                                        fontSize: 10),
+                                  );
+                                }),
                               ],
                             ),
                           )
@@ -421,7 +426,6 @@ class _LivePosterState extends State<LivePoster> {
 
   ///
   Future<void> click(int index) async {
-    //TODO 大帝，在这里写分享直播
     try {
       RenderRepaintBoundary boundary =
           repaint.currentContext!.findRenderObject() as RenderRepaintBoundary;

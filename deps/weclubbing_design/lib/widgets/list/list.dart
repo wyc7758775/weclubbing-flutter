@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:math';
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:keframe/frame_separate_widget.dart';
@@ -8,7 +5,6 @@ import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/list/widgets/sliver_list.dart';
 import 'package:weclubbing_design/widgets/list/widgets/sliver_waterfall_flow.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'list/list_library.dart';
 import 'list/list_types.dart';
@@ -18,7 +14,6 @@ import 'widgets/list_view.dart';
 import 'widgets/waterfall_flow_view.dart';
 
 part 'cache/cache.dart';
-
 part 'list_controller.dart';
 
 /// 渲染分片列表元素函数类型(slivers)
@@ -282,30 +277,6 @@ class DSList<ItemType> extends StatefulWidget {
   ///
   final bool loadable;
 
-  ///
-  final bool cacheable;
-
-  ///
-  final String? cacheKey;
-
-  ///
-  final int cacheCount;
-
-  ///
-  final int loadCacheExtent;
-
-  ///
-  final int loadCachePageCount;
-
-  ///
-  final int requestNetworkExtent;
-
-  /// 序列化
-  final DSListItemDataFromJson<ItemType>? dataFromJson;
-
-  /// 序列化
-  final DSListItemDataToJson<ItemType>? dataToJson;
-
   /// 请求网络数据
   final DSListRequestNetworkData<ItemType> requestNetworkData;
 
@@ -398,14 +369,6 @@ class DSList<ItemType> extends StatefulWidget {
 
     this.refreshable = true,
     this.loadable = true,
-    this.cacheable = false,
-    this.cacheKey,
-    this.cacheCount = 50,
-    this.loadCacheExtent = 20,
-    this.loadCachePageCount = 50,
-    this.requestNetworkExtent = 25,
-    this.dataFromJson,
-    this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
     this.header,
@@ -419,8 +382,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.emptyWidget,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
-        assert(!cacheable ||
-            (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
         listType = DSListType.listView,
         gridCrossAxisCount = 1,
@@ -494,14 +455,6 @@ class DSList<ItemType> extends StatefulWidget {
 
     this.refreshable = true,
     this.loadable = true,
-    this.cacheable = false,
-    this.cacheKey,
-    this.cacheCount = 50,
-    this.loadCacheExtent = 20,
-    this.loadCachePageCount = 50,
-    this.requestNetworkExtent = 25,
-    this.dataFromJson,
-    this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
     this.header,
@@ -515,8 +468,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.emptyWidget,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
-        assert(!cacheable ||
-            (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
         listType = DSListType.gridView,
         waterfallFlowCrossAxisCount = 1,
@@ -583,14 +534,6 @@ class DSList<ItemType> extends StatefulWidget {
 
     this.refreshable = true,
     this.loadable = true,
-    this.cacheable = false,
-    this.cacheKey,
-    this.cacheCount = 50,
-    this.loadCacheExtent = 20,
-    this.loadCachePageCount = 50,
-    this.requestNetworkExtent = 25,
-    this.dataFromJson,
-    this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
     this.header,
@@ -604,8 +547,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.emptyWidget,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
-        assert(!cacheable ||
-            (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
         listType = DSListType.waterfallFlowView,
         gridCrossAxisCount = 1,
@@ -679,14 +620,6 @@ class DSList<ItemType> extends StatefulWidget {
 
     this.refreshable = true,
     this.loadable = true,
-    this.cacheable = false,
-    this.cacheKey,
-    this.cacheCount = 50,
-    this.loadCacheExtent = 20,
-    this.loadCachePageCount = 50,
-    this.requestNetworkExtent = 25,
-    this.dataFromJson,
-    this.dataToJson,
     required this.requestNetworkData,
     required this.itemBuilder,
     this.header,
@@ -701,8 +634,6 @@ class DSList<ItemType> extends StatefulWidget {
     this.sliversBuilder,
   })  : assert(!frameRendering ||
             (frameRendering && frameRenderingPlaceholderBuilder != null)),
-        assert(!cacheable ||
-            (cacheable && dataFromJson != null && dataToJson != null)),
         assert(triggerLoadNumber >= 0),
         isSliver = true,
         super(key: key);
@@ -764,11 +695,6 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     _firstRefreshed = !widget.firstRefresh;
     if (widget.listController != null) {
       widget.listController!.listState = this;
-    } else {
-      _listController.cacheable = widget.cacheable;
-      _listController.cacheKey = widget.cacheKey;
-      _listController.dataFromJson = widget.dataFromJson;
-      _listController.dataToJson = widget.dataToJson;
     }
     _listController.loaderController = DSLoaderController();
     _listController.addListener(_setState);
@@ -1162,37 +1088,14 @@ class _DSListState<ItemType> extends State<DSList<ItemType>> {
     if (item == null) {
       return const SizedBox.shrink();
     }
-    late Widget _itemWidget;
-    if (widget.cacheable) {
-      _itemWidget = DSListItemCacheBuilder<ItemType>(
+    final _itemWidget = widget.itemBuilder!(item, index);
+    if (widget.frameRendering &&
+        widget.frameRenderingPlaceholderBuilder != null) {
+      return FrameSeparateWidget(
         index: index,
-        item: item,
-        onMount: _listController.callMount,
-        onUnMount: _listController.callUnMount,
-        builder: (cachedItem, index) {
-          _itemWidget = widget.itemBuilder!(cachedItem, index);
-          if (widget.frameRendering &&
-              widget.frameRenderingPlaceholderBuilder != null) {
-            return FrameSeparateWidget(
-              index: index,
-              placeHolder:
-                  widget.frameRenderingPlaceholderBuilder!(item, index),
-              child: _itemWidget,
-            );
-          }
-          return _itemWidget;
-        },
+        placeHolder: widget.frameRenderingPlaceholderBuilder!(item, index),
+        child: _itemWidget,
       );
-    } else {
-      _itemWidget = widget.itemBuilder!(item, index);
-      if (widget.frameRendering &&
-          widget.frameRenderingPlaceholderBuilder != null) {
-        return FrameSeparateWidget(
-          index: index,
-          placeHolder: widget.frameRenderingPlaceholderBuilder!(item, index),
-          child: _itemWidget,
-        );
-      }
     }
     return _itemWidget;
   }

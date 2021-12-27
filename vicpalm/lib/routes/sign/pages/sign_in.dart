@@ -63,8 +63,8 @@ class SignInPage extends GetView<SignController> {
                               color: CustomTheme.white,
                             ),
                             const SizedBox(width: 4),
-                            DSText(
-                              data: '微信登录',
+                            Text(
+                              '微信登录',
                               style: CustomTheme.title3
                                   .copyWith(color: CustomTheme.white),
                             ),
@@ -79,9 +79,8 @@ class SignInPage extends GetView<SignController> {
                 const SizedBox(height: 20),
                 DSTouchable(
                   onPress: _gotoSignInPhone,
-                  child: const DSText(
-                    data: '手机登录',
-                    type: DSTextType.title4,
+                  child: const Text(
+                    '手机登录',
                   ),
                 ),
                 const SignFooter(),

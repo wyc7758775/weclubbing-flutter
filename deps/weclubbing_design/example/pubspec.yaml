@@ -8,8 +8,6 @@ dependencies:
     path: ../../get_x_route/annotation
   weclubbing_design:
     path: ../
-  weclubbing_storage:
-    path: ../../weclubbing_storage
 description: Demonstrates how to use the weclubbing_design plugin.
 dev_dependencies:
   build_runner: any
@@ -18,7 +16,7 @@ dev_dependencies:
   get_x_route_generator:
     path: ../../get_x_route/generator
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=2.15.0 <3.0.0'
 flutter:
   uses-material-design: true
 name: weclubbing_design_example

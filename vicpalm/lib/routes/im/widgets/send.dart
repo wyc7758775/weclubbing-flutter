@@ -120,7 +120,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                       height: 32,
                       child: DSIcon(
                         size: 30,
-                        icon: DSIcons.musicO,
+                        icon: WBIcons.icon_chat_share,
                       ),
                     ),
                   ),
@@ -148,7 +148,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                       height: 36,
                       child: DSIcon(
                         size: 30,
-                        icon: DSIcons.smileO,
+                        icon: WBIcons.icon_emoji_pack,
                       ),
                     ),
                   ),
@@ -161,7 +161,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                         height: 32,
                         child: DSIcon(
                           size: 30,
-                          icon: DSIcons.plus,
+                          icon: WBIcons.icon_add_to,
                         ),
                       ),
                     ),
@@ -328,7 +328,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                 width: _columnSize,
                 height: _columnSize,
                 child: DSIcon(
-                  icon: DSIcons.close,
+                  icon: WBIcons.icon_delete,
                   size: _columnSize - 12,
                   color: CustomTheme.secondary,
                 ),

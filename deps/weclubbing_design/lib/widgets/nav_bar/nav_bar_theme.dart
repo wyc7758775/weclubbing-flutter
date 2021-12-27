@@ -5,83 +5,125 @@ part of 'nav_bar.dart';
 class DSNavBarThemeData with Diagnosticable {
   /// 构造
   const DSNavBarThemeData({
-    this.navBarHeight,
-    this.navBarBackgroundColor,
-    this.navBarLeadingIconSize,
-    this.navBarLeadingIconColor,
-    this.navBarTitleFontSize,
-    this.navBarTitleTextColor,
+    this.height,
+    this.backgroundColor,
+
+    /// 左侧
+    this.leadingWidth,
+    this.leadingIconPadding,
+    this.leadingIconSize,
+    this.leadingIconColor,
+
+    /// 标题
+    this.titleTextStyle,
   });
 
   /// 亮色
   const DSNavBarThemeData.light({
-    this.navBarHeight = 44.0,
-    this.navBarBackgroundColor = const Color(0xFFFFFFFF),
-    this.navBarLeadingIconSize = 16.0,
-    this.navBarLeadingIconColor = const Color(0xFF27292B),
-    this.navBarTitleFontSize = 18,
-    this.navBarTitleTextColor = const Color(0xFF27292B),
+    this.height = 44.0,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+
+    /// 左侧
+    this.leadingWidth = 40,
+    this.leadingIconPadding = const EdgeInsets.symmetric(
+      vertical: 14,
+      horizontal: 12,
+    ),
+    this.leadingIconSize = 16.0,
+    this.leadingIconColor = wbTypographyLightColor,
+
+    /// 标题
+    /// [wbTypographyT18] or [wbTypographySize5]
+    /// [wbTypographyLightColor] + [FontWeight.w500]
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'size5',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      fontStyle: FontStyle.normal,
+      color: wbTypographyLightColor,
+    ),
   });
 
   /// 暗色
   const DSNavBarThemeData.dark({
-    this.navBarHeight = 44.0,
-    this.navBarBackgroundColor = const Color(0xFFFFFFFF),
-    this.navBarLeadingIconSize = 16.0,
-    this.navBarLeadingIconColor = const Color(0xFF27292B),
-    this.navBarTitleFontSize = 18,
-    this.navBarTitleTextColor = const Color(0xFF27292B),
+    this.height = 44.0,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+
+    /// 左侧
+    this.leadingWidth = 40,
+    this.leadingIconPadding = const EdgeInsets.symmetric(
+      vertical: 14,
+      horizontal: 12,
+    ),
+    this.leadingIconSize = 16.0,
+    this.leadingIconColor = wbTypographyDarkColor,
+
+    /// 标题
+    /// [wbTypographyT18] or [wbTypographySize5]
+    /// [wbTypographyDarkColor] + [FontWeight.w500]
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'size5',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      fontStyle: FontStyle.normal,
+      color: wbTypographyDarkColor,
+    ),
   });
 
   /// 高
-  final double? navBarHeight;
+  final double? height;
 
   /// 背景颜色
-  final Color? navBarBackgroundColor;
+  final Color? backgroundColor;
+
+  /// 左侧大小
+  final double? leadingWidth;
+
+  /// 左侧图标内边距
+  final EdgeInsets? leadingIconPadding;
 
   /// 左侧图标大小
-  final double? navBarLeadingIconSize;
+  final double? leadingIconSize;
 
   /// 左侧图标颜色
-  final Color? navBarLeadingIconColor;
+  final Color? leadingIconColor;
 
-  /// 标题字体大小
-  final double? navBarTitleFontSize;
-
-  /// 标题字体颜色
-  final Color? navBarTitleTextColor;
+  /// 标题字体样式
+  final TextStyle? titleTextStyle;
 
   /// 复制
   DSNavBarThemeData copyWith({
-    double? navBarHeight,
-    Color? navBarBackgroundColor,
-    double? navBarLeadingIconSize,
-    Color? navBarLeadingIconColor,
-    double? navBarTitleFontSize,
-    Color? navBarTitleTextColor,
+    double? height,
+    Color? backgroundColor,
+    double? leadingWidth,
+    EdgeInsets? leadingIconPadding,
+    double? leadingIconSize,
+    Color? leadingIconColor,
+    double? titleTextStyle,
   }) {
     return DSNavBarThemeData(
-      navBarHeight: navBarHeight ?? this.navBarHeight,
-      navBarBackgroundColor:
-          navBarBackgroundColor ?? this.navBarBackgroundColor,
-      navBarLeadingIconSize:
-          navBarLeadingIconSize ?? this.navBarLeadingIconSize,
-      navBarLeadingIconColor:
-          navBarLeadingIconColor ?? this.navBarLeadingIconColor,
-      navBarTitleFontSize: navBarTitleFontSize ?? this.navBarTitleFontSize,
-      navBarTitleTextColor: navBarTitleTextColor ?? this.navBarTitleTextColor,
+      height: height ?? this.height,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      leadingWidth: leadingWidth ?? this.leadingWidth,
+      leadingIconPadding: leadingIconPadding ?? this.leadingIconPadding,
+      leadingIconSize: leadingIconSize ?? this.leadingIconSize,
+      leadingIconColor: leadingIconColor ?? this.leadingIconColor,
     );
   }
 
   /// 合并
   DSNavBarThemeData merge(DSNavBarThemeData? other) {
     return copyWith(
-      navBarHeight: other?.navBarHeight,
-      navBarBackgroundColor: other?.navBarBackgroundColor,
-      navBarLeadingIconSize: other?.navBarLeadingIconSize,
-      navBarLeadingIconColor: other?.navBarLeadingIconColor,
-      navBarTitleFontSize: other?.navBarTitleFontSize,
-      navBarTitleTextColor: other?.navBarTitleTextColor,
+      height: other?.height,
+      backgroundColor: other?.backgroundColor,
+      leadingWidth: other?.leadingWidth,
+      leadingIconPadding: other?.leadingIconPadding,
+      leadingIconSize: other?.leadingIconSize,
+      leadingIconColor: other?.leadingIconColor,
     );
   }
 
@@ -90,29 +132,27 @@ class DSNavBarThemeData with Diagnosticable {
   static DSNavBarThemeData lerp(
       DSNavBarThemeData? a, DSNavBarThemeData? b, double t) {
     return DSNavBarThemeData(
-      navBarHeight: lerpDouble(a?.navBarHeight, b?.navBarHeight, t),
-      navBarBackgroundColor:
-          Color.lerp(a?.navBarBackgroundColor, b?.navBarBackgroundColor, t),
-      navBarLeadingIconSize:
-          lerpDouble(a?.navBarLeadingIconSize, b?.navBarLeadingIconSize, t),
-      navBarLeadingIconColor:
-          Color.lerp(a?.navBarLeadingIconColor, b?.navBarLeadingIconColor, t),
-      navBarTitleFontSize:
-          lerpDouble(a?.navBarTitleFontSize, b?.navBarTitleFontSize, t),
-      navBarTitleTextColor:
-          Color.lerp(a?.navBarTitleTextColor, b?.navBarTitleTextColor, t),
+      height: lerpDouble(a?.height, b?.height, t),
+      backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
+      leadingWidth: lerpDouble(a?.leadingWidth, b?.leadingWidth, t),
+      leadingIconPadding:
+          EdgeInsets.lerp(a?.leadingIconPadding, b?.leadingIconPadding, t),
+      leadingIconSize: lerpDouble(a?.leadingIconSize, b?.leadingIconSize, t),
+      leadingIconColor: Color.lerp(a?.leadingIconColor, b?.leadingIconColor, t),
+      titleTextStyle: TextStyle.lerp(a?.titleTextStyle, b?.titleTextStyle, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      navBarHeight,
-      navBarBackgroundColor,
-      navBarLeadingIconSize,
-      navBarLeadingIconColor,
-      navBarTitleFontSize,
-      navBarTitleTextColor,
+      height,
+      backgroundColor,
+      leadingWidth,
+      leadingIconPadding,
+      leadingIconSize,
+      leadingIconColor,
+      titleTextStyle,
     ];
     return hashList(values);
   }
@@ -122,33 +162,36 @@ class DSNavBarThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSNavBarThemeData &&
-        other.navBarHeight == navBarHeight &&
-        other.navBarBackgroundColor == navBarBackgroundColor &&
-        other.navBarLeadingIconSize == navBarLeadingIconSize &&
-        other.navBarLeadingIconColor == navBarLeadingIconColor &&
-        other.navBarTitleFontSize == navBarTitleFontSize &&
-        other.navBarTitleTextColor == navBarTitleTextColor;
+        other.height == height &&
+        other.backgroundColor == backgroundColor &&
+        other.leadingWidth == leadingWidth &&
+        other.leadingIconPadding == leadingIconPadding &&
+        other.leadingIconSize == leadingIconSize &&
+        other.leadingIconColor == leadingIconColor &&
+        other.titleTextStyle == titleTextStyle;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<double>('navBarHeight', navBarHeight,
-        defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<double>('height', height, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'navBarBackgroundColor', navBarBackgroundColor,
+        'backgroundColor', backgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('leadingWidth', leadingWidth,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'leadingIconPadding', leadingIconPadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'navBarLeadingIconSize', navBarLeadingIconSize,
+        'leadingIconSize', leadingIconSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'navBarLeadingIconColor', navBarLeadingIconColor,
+        'leadingIconColor', leadingIconColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'navBarTitleFontSize', navBarTitleFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'navBarTitleTextColor', navBarTitleTextColor,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'navBarTitleFontSize', titleTextStyle,
         defaultValue: null));
   }
 }

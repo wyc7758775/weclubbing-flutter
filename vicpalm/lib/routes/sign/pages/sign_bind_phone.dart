@@ -56,9 +56,8 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
         children: [
           Row(
             children: const [
-              DSText(
-                type: DSTextType.title1,
-                data: "绑定手机",
+              Text(
+                "绑定手机",
               ),
             ],
           ),
@@ -107,7 +106,7 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
                   tag: SignPageKeys.signBindPhone,
                   child: TextField(
                     inputFormatters: [
-                      DSTextInputMaskFormatter(mask: '[000099]'),
+                      DSTextInputMaskFormatter(mask: '[000000]'),
                     ],
                     autocorrect: false,
                     enableSuggestions: false,
@@ -124,7 +123,7 @@ class SignBindPhone extends GetView<SignBindPhoneController> {
                             plain: true,
                             children: [
                               if (!controller.isCountDown)
-                                DSText(data: '获取验证码', style: _textStyle)
+                                Text('获取验证码', style: _textStyle)
                               else
                                 Container(
                                   width: 24,

@@ -12,9 +12,6 @@ class SettingPageKeys {
   /// 修改密码页面
   static const String settingChangePassword = '/settingChangePassword';
 
-  /// 找回密码页面
-  static const String settingFindPassword = '/settingFindPassword';
-
   /// 设置支付密码页面
   static const String settingChangePayPassword = '/settingChangePayPassword';
 

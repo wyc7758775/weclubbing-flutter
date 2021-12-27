@@ -164,13 +164,12 @@ class _WithdrawalState extends State<Withdrawal> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        DSText(
-                          data: "提现方式",
+                        Text(
+                          "提现方式",
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 14),
                         ),
-                        DSText(
-                            data: "对公转账",
+                        Text("对公转账",
                             style:
                                 TextStyle(color: DSColors.black3, fontSize: 12))
                       ],
@@ -202,8 +201,8 @@ class _WithdrawalState extends State<Withdrawal> {
                                 height: 40,
                                 child: Row(
                                   children: [
-                                    DSText(
-                                      data: "未获取到银行卡，点添加银行卡号后进行提现",
+                                    Text(
+                                      "未获取到银行卡，点添加银行卡号后进行提现",
                                       style: TextStyle(
                                           fontSize: 12, color: DSColors.black3),
                                     )
@@ -271,8 +270,8 @@ class _WithdrawalState extends State<Withdrawal> {
                                         ],
                                       ),
                                     ),
-                                    DSText(
-                                      data: "24小时内到账",
+                                    Text(
+                                      "24小时内到账",
                                       style: TextStyle(
                                           fontSize: 14, color: DSColors.black6),
                                     ),
@@ -294,8 +293,8 @@ class _WithdrawalState extends State<Withdrawal> {
                         padding: const EdgeInsets.only(top: 16, left: 15),
                         child: Row(
                           children: [
-                            DSText(
-                              data: "结算提现到账金额",
+                            Text(
+                              "结算提现到账金额",
                               style: TextStyle(
                                   fontSize: 14, color: DSColors.black3),
                             ),
@@ -370,8 +369,8 @@ class _WithdrawalState extends State<Withdrawal> {
                       borderRadius: const BorderRadius.all(Radius.circular(20)),
                     ),
                     child: Center(
-                      child: DSText(
-                        data: "提现",
+                      child: Text(
+                        "提现",
                         style: TextStyle(fontSize: 14, color: DSColors.white),
                       ),
                     ),

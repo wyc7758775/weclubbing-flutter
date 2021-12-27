@@ -97,7 +97,7 @@ class _GoodsPickerState extends State<GoodsPicker> {
                 } else {
                   eventCodes.remove(item.code ?? "");
                 }
-                merchantListController.upadteAt(index, item);
+                merchantListController.updateAt(index, item);
               },
               child: getItem(name, image, price, typeCode, productCode,
                   addressCode, count, isChoose));
@@ -137,7 +137,7 @@ class _GoodsPickerState extends State<GoodsPicker> {
                 } else {
                   eventCodes.remove(item.code ?? "");
                 }
-                cardShopListController.upadteAt(index, item);
+                cardShopListController.updateAt(index, item);
               },
               child: getItem(name, image, price, typeCode, productCode,
                   addressCode, count, isChoose));

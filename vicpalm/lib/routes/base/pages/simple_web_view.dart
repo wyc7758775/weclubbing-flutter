@@ -61,6 +61,7 @@ class _SimpleWebViewState extends State<SimpleWebView> {
           await _controller.runJavascript(
             "var meta = document.createElement('meta'); meta.setAttribute('name', 'viewport'); meta.setAttribute('content', 'width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover'); document.getElementsByTagName('head')[0].appendChild(meta);",
           );
+          await Future<void>.delayed(const Duration(milliseconds: 100));
           _controller.scrollTo(0, 0);
         },
         onWebViewCreated: (controller) {

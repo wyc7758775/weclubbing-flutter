@@ -23,7 +23,8 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 
 /// 商品编辑生成表单
 @GetXRouteGetPage(
-    name: GoodsManagePageKeys.goodsForm, binding: GoodsManageBinding,
+  name: GoodsManagePageKeys.goodsForm,
+  binding: GoodsManageBinding,
   middlewares: [
     MustSignIn,
   ],
@@ -48,7 +49,8 @@ class GoodsForm extends GetView<dynamic> {
         _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
         if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
           // 商品code
-          _goodsFormController.editEventCode = Get.arguments['eventCode'] as String;
+          _goodsFormController.editEventCode =
+              Get.arguments['eventCode'] as String;
         }
       }
       if (isVirtual != null) {
@@ -66,28 +68,31 @@ class GoodsForm extends GetView<dynamic> {
       ),
       body: DSLoader(
         request: () async {
-          if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit && _goodsFormController.editEventCode != null) {
-            await _goodsFormController.getEditEventData(_goodsFormController.editEventCode!);
+          if (_goodsFormController.sceneType ==
+                  GoodsPublishSceneType.eventEdit &&
+              _goodsFormController.editEventCode != null) {
+            await _goodsFormController
+                .getEditEventData(_goodsFormController.editEventCode!);
           }
           return const DSLoaderEvent.done();
         },
         builder: (BuildContext context) {
           return SingleChildScrollView(
               child: Column(
-                children: [
-                  // 行业分类、商品分类
-                  GoodsFormSort(),
-                  // 标题、描述
-                  GoodsFormContext(),
-                  // 视频、轮播图、详情图
-                  GoodsFormMedia(),
-                  // 规格及库存输入框，显示
-                  GoodsFormSku(),
-                  // 属性配置
-                  GoodsFormProperty(),
-                  _buildMainButton(context),
-                ],
-              ));
+            children: [
+              // 行业分类、商品分类
+              GoodsFormSort(),
+              // 标题、描述
+              GoodsFormContext(),
+              // 视频、轮播图、详情图
+              GoodsFormMedia(),
+              // 规格及库存输入框，显示
+              GoodsFormSku(),
+              // 属性配置
+              GoodsFormProperty(),
+              _buildMainButton(context),
+            ],
+          ));
         },
       ),
     );
@@ -111,21 +116,23 @@ class GoodsForm extends GetView<dynamic> {
   }
 
   Widget _buildTitleBar(BuildContext context) {
-    String title = GoodsManageConstantsKeys.titles[_goodsFormController.eventType] ?? "";
+    String title =
+        GoodsManageConstantsKeys.titles[_goodsFormController.eventType] ?? "";
     Widget mainTitle = Text(title,
         style: const TextStyle(
             color: CustomTheme.naviBarTitleColor, //设置字体颜色
             fontSize: CustomTheme.fontSize18,
             fontFamily: CustomTheme.fontFamily //设置字体大小ß
-        ));
+            ));
 
-    String subTitle = _goodsFormController.eventType == EventType.inreward ? "公域流量" : "私域流量+直播";
+    String subTitle = _goodsFormController.eventType == EventType.inreward
+        ? "公域流量"
+        : "私域流量+直播";
     return Column(
       children: [
         mainTitle,
         const SizedBox(height: 2),
-        Text(subTitle,
-            style: context.t12.color_ff6300(context)),
+        Text(subTitle, style: context.t12.color_ff6300(context)),
       ],
     );
   }
@@ -173,8 +180,8 @@ class GoodsForm extends GetView<dynamic> {
                     color: DSColors.blue,
                   ),
                   const SizedBox(width: 4),
-                  DSText(
-                    data: '商品发布规范',
+                  Text(
+                    '商品发布规范',
                     style: TextStyle(color: DSColors.blue),
                   )
                 ],

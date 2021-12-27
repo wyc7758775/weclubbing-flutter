@@ -25,15 +25,17 @@ export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.
     name: BusinessTeamManagerPageKeys.businessTeamManager,
     binding: BusinessTeamManagerBinding)
 class BusinessTeamManagerPage extends GetView<dynamic>
-    with WidgetsBindingObserver,UserService {
+    with WidgetsBindingObserver, UserService {
   /// 设置控制器
   int pageIndex = 1;
   int into = 1;
   bool searchAction = false;
 
   final _subbranchController = SubbranchController();
+
   /// 设置控制器
-  final _businessTeamManagerController = Get.find<BusinessTeamManagerController>();
+  final _businessTeamManagerController =
+      Get.find<BusinessTeamManagerController>();
   Map<String, dynamic> dic = Get.parameters;
   final searchStr = "".obs;
   final keyboardShow = false.obs;
@@ -81,22 +83,18 @@ class BusinessTeamManagerPage extends GetView<dynamic>
 
   void tapAction(int index, BuildContext context) {}
 
-
   Future<void> getRegisterValidCaptcha(
       // 手机号码
       String phone,
       // 获取验证码之前要校验返回的值 captcha
       String captcha) async {
-
-
-      final cancel = DSToast.show(type: DSToastType.loading,duration:Duration(seconds: 3), text: '加载中');
-      await cancel();
-
+    final cancel = DSToast.show(
+        type: DSToastType.loading, duration: Duration(seconds: 3), text: '加载中');
+    await cancel();
   }
+
   void getDataFromService() {
-
-   getRegisterValidCaptcha("phone", "captcha");
-
+    getRegisterValidCaptcha("phone", "captcha");
 
     print("页面传值" + dic.toString());
     String merchantCode = "664726589724102245";
@@ -117,25 +115,17 @@ class BusinessTeamManagerPage extends GetView<dynamic>
         orderValue: "amount",
         searchValue: searchStr.value.toString());
 
-
-_businessTeamManagerController.businseeTeamSaleAction(storeCode: "6");
+    _businessTeamManagerController.businseeTeamSaleAction(storeCode: "6");
 // _businessTeamManagerController.businseeTeamSaleAction(storeCode: userInfo.mainStoreCode.toString());
 
-
-
-_businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
+    _businessTeamManagerController.businseeTeamPartnerListAction(
+        storeCode: "6");
 // _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: userInfo.mainStoreCode.toString());
-
-
-
-
-
   }
 
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
-
     getDataFromService();
 
     return Scaffold(
@@ -156,10 +146,7 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
             ),
             InkWell(
               onFocusChange: (v) {},
-              onTap: () {
-
-
-              },
+              onTap: () {},
               child: Text("团队说明",
                   style: TextStyle(
                     color: Color(0xff27292B), //设置字体颜色
@@ -195,8 +182,9 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
                   left: 16,
                   top: 16,
                   child: GestureDetector(
-                    onTap: (){
-                      Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
+                    onTap: () {
+                      Get.toNamed<dynamic>(BusinessTeamManagerPageKeys
+                          .businessTeamManagerSearchMore);
                     },
                     child: Container(
                       // color: Colors.white,
@@ -272,105 +260,122 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
           //   padding: EdgeInsets.only(left: 12, right: 12),
           //   height: 50 + 30 + 45 + 240+50,
           //   child:
-            Expanded(
-                child: EasyRefresh(
-              onRefresh: () async {
-                getDataFromService();
-              },
-              child: CustomScrollView(
-                slivers: <Widget>[
-                  // Obx(() {
-                  // return
-                  SliverToBoxAdapter(
-                    child: Container(
-                      padding: EdgeInsets.only(left: 12, right: 12),
-                      decoration: BoxDecoration(
-                          // color: Colors.white,
-                          // 底色
-                          border: Border.all(
-                            color: Color(0xffffffff), //边框颜色
-                            width: 0, //边框宽度
+          Expanded(
+              child: EasyRefresh(
+            onRefresh: () async {
+              getDataFromService();
+            },
+            child: CustomScrollView(
+              slivers: <Widget>[
+                // Obx(() {
+                // return
+                SliverToBoxAdapter(
+                  child: Container(
+                    padding: EdgeInsets.only(left: 12, right: 12),
+                    decoration: BoxDecoration(
+                        // color: Colors.white,
+                        // 底色
+                        border: Border.all(
+                          color: Color(0xffffffff), //边框颜色
+                          width: 0, //边框宽度
+                        ),
+                        // 边色与边宽度
+                        // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
+                        borderRadius: BorderRadius.only(
+                            topRight: Radius.circular(10),
+                            topLeft: Radius.circular(10)),
+                        //单独加某一边圆角
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0xfff0f0f0), //阴影颜色
+                            blurRadius: 0, //阴影范围
+                            spreadRadius: 0, //阴影浓度
                           ),
-                          // 边色与边宽度
-                          // borderRadius: BorderRadius.circular(10), // 圆角也可控件一边圆角大小
-                          borderRadius: BorderRadius.only(
-                              topRight: Radius.circular(10),
-                              topLeft: Radius.circular(10)),
-                          //单独加某一边圆角
-                          boxShadow: const [
-                            BoxShadow(
-                              color: Color(0xfff0f0f0), //阴影颜色
-                              blurRadius: 0, //阴影范围
-                              spreadRadius: 0, //阴影浓度
-                            ),
-                          ]),
-                      height: 50,
-                      // color: Colors.white,
-                      child: ListTitleHeader(
-                        title: "旗下精英",
-                        subTitle: "查看更多",
-                        rightCpnHidden: true,
-                        tapAction: () {
-                          // Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
-                          // parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
-                        },
-                      ),
+                        ]),
+                    height: 50,
+                    // color: Colors.white,
+                    child: ListTitleHeader(
+                      title: "旗下精英",
+                      subTitle: "查看更多",
+                      rightCpnHidden: true,
+                      tapAction: () {
+                        // Get.toNamed<dynamic>(ViewMoreListPageKeys.viewMoreList,
+                        // parameters: {"memberType": memberType==MemberType.Merchant?"CareerPartner":"SharesPartner","merchantCode":dic["merchantCode"] as String,"userId":dic["userId"] as String});
+                      },
                     ),
                   ),
-                  SliverToBoxAdapter(
+                ),
+                SliverToBoxAdapter(
+                  child: Container(
+                    padding: EdgeInsets.only(left: 12, right: 12),
                     child: Container(
                       padding: EdgeInsets.only(left: 12, right: 12),
-                      child: Container(
-                        padding: EdgeInsets.only(left: 12, right: 12),
-                        height: 30,
-                        color: Colors.white,
-                        alignment: Alignment.topLeft,
-                        child:
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Obx((){return Text(
-                                _businessTeamManagerController.businessTeamPartnerListList.length.toString()+'人',
-                                style: TextStyle(color: Colors.grey, fontSize: 12),
-                              );}),
-                                SizedBox(height: 5,),
-                                Container(height: 1,width: MediaQuery.of(context).size.width-48,color: Color(0xfff0f0f0),),
-                                // SizedBox(height: 10,),
-
-                              ],
-                            ),
+                      height: 30,
+                      color: Colors.white,
+                      alignment: Alignment.topLeft,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Obx(() {
+                            return Text(
+                              _businessTeamManagerController
+                                      .businessTeamPartnerListList.length
+                                      .toString() +
+                                  '人',
+                              style:
+                                  TextStyle(color: Colors.grey, fontSize: 12),
+                            );
+                          }),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Container(
+                            height: 1,
+                            width: MediaQuery.of(context).size.width - 48,
+                            color: Color(0xfff0f0f0),
+                          ),
+                          // SizedBox(height: 10,),
+                        ],
                       ),
                     ),
                   ),
-                  //
-                  Obx(() {
-                    return SliverFixedExtentList(
-                        delegate: SliverChildBuilderDelegate(
-                            _buildListItemPartner,
-                            childCount: _subbranchController
-                                .searchSubbranchList.length>4?4:_subbranchController
-                                .searchSubbranchList.length),
-                        itemExtent: 60.0);
-                  }),
-                  Obx((){return SliverToBoxAdapter(
-                    child:  Container(
+                ),
+                //
+                Obx(() {
+                  return SliverFixedExtentList(
+                      delegate: SliverChildBuilderDelegate(
+                          _buildListItemPartner,
+                          childCount:
+                              _subbranchController.searchSubbranchList.length >
+                                      4
+                                  ? 4
+                                  : _subbranchController
+                                      .searchSubbranchList.length),
+                      itemExtent: 60.0);
+                }),
+                Obx(() {
+                  return SliverToBoxAdapter(
+                    child: Container(
                       decoration: BoxDecoration(
                         // color: Colors.white,
                         // 边色与边宽度
                         borderRadius: BorderRadius.only(
                             bottomLeft: Radius.circular(10),
                             bottomRight: Radius.circular(10)),
-
                       ),
-                      height: _businessTeamManagerController.businessTeamPartnerListList.length*1.0>0?45:0,
+                      height: _businessTeamManagerController
+                                      .businessTeamPartnerListList.length *
+                                  1.0 >
+                              0
+                          ? 45
+                          : 0,
                       // color: Colors.white,
                       alignment: Alignment.center,
                       child: GestureDetector(
-                        onTap: (){
-
-                          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManagerSearchMore);
-
+                        onTap: () {
+                          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys
+                              .businessTeamManagerSearchMore);
                         },
                         child: Container(
                           padding: EdgeInsets.only(left: 12, right: 12),
@@ -379,64 +384,69 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
                             color: Colors.white,
                             child: Column(
                               children: [
-                                Container(height: 1,width: MediaQuery.of(context).size.width-24,color: Color(0xfff0f0f0),),
-                                SizedBox(height: 10,),
+                                Container(
+                                  height: 1,
+                                  width: MediaQuery.of(context).size.width - 24,
+                                  color: Color(0xfff0f0f0),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
                                 Text(
                                   '查看更多',
-                                  style: TextStyle(color: Colors.grey, fontSize: 12),
-                                )],
+                                  style: TextStyle(
+                                      color: Colors.grey, fontSize: 12),
+                                )
+                              ],
                             ),
                           ),
                         ),
                       ),
-
                     ),
-                  );}),
-                  SliverPadding(
-                    padding: EdgeInsets.all(
-                         5),
-                  ),
-                  SliverFixedExtentList(
-                      delegate: SliverChildBuilderDelegate(_bottomView,
-                          childCount:
-                          1),
-                      itemExtent: 60.0),
-                  // Container(width: MediaQuery.of(context).size.width,height: 50,color: Colors.red,)
-
-                ],
-              ),
-            )
-
-                // EasyRefresh(
-                //   onRefresh: () async {
-                //     pageIndex = 1;
-                //     getDataFromService();
-                //   },
-                //   onLoad: () async {
-                //     pageIndex = pageIndex + 1;
-                //     getDataFromService();
-                //   },
-                //   child: ListView.separated(
-                //       padding: const EdgeInsets.only(left: 12,right: 12,top: 10),
-                //       itemCount: _subbranchController.searchSubbranchList.length > 0
-                //           ? _subbranchController.searchSubbranchList.length
-                //           : 0,
-                //       separatorBuilder: (context, index) {
-                //         return Container(
-                //           color: const Color(0xfff5f5f5),
-                //           height: 0.5,
-                //         );
-                //       },
-                //       itemBuilder: (context, index) {
-                //         /*加载到底部时且集合数量小于100的话，获取更多数据*/
-                //         // if (index == list.length - 1 && list.length < 100) {
-                //         //   _getMoreData(index);
-                //         // }
-                //
-                //         return BusinessTeamManagerCell();
-                //       }),
-                // )
+                  );
+                }),
+                SliverPadding(
+                  padding: EdgeInsets.all(5),
                 ),
+                SliverFixedExtentList(
+                    delegate:
+                        SliverChildBuilderDelegate(_bottomView, childCount: 1),
+                    itemExtent: 60.0),
+                // Container(width: MediaQuery.of(context).size.width,height: 50,color: Colors.red,)
+              ],
+            ),
+          )
+
+              // EasyRefresh(
+              //   onRefresh: () async {
+              //     pageIndex = 1;
+              //     getDataFromService();
+              //   },
+              //   onLoad: () async {
+              //     pageIndex = pageIndex + 1;
+              //     getDataFromService();
+              //   },
+              //   child: ListView.separated(
+              //       padding: const EdgeInsets.only(left: 12,right: 12,top: 10),
+              //       itemCount: _subbranchController.searchSubbranchList.length > 0
+              //           ? _subbranchController.searchSubbranchList.length
+              //           : 0,
+              //       separatorBuilder: (context, index) {
+              //         return Container(
+              //           color: const Color(0xfff5f5f5),
+              //           height: 0.5,
+              //         );
+              //       },
+              //       itemBuilder: (context, index) {
+              //         /*加载到底部时且集合数量小于100的话，获取更多数据*/
+              //         // if (index == list.length - 1 && list.length < 100) {
+              //         //   _getMoreData(index);
+              //         // }
+              //
+              //         return BusinessTeamManagerCell();
+              //       }),
+              // )
+              ),
           // ),
         ],
       ),
@@ -447,8 +457,9 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
 
   Widget _bottomView(BuildContext context, int index) {
     return GestureDetector(
-      onTap: (){
-        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamRecruitmentManagementPage);
+      onTap: () {
+        Get.toNamed<dynamic>(
+            BusinessTeamManagerPageKeys.businessTeamRecruitmentManagementPage);
       },
       child: Container(
         padding: EdgeInsets.only(left: 12),
@@ -456,7 +467,12 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
         height: 50,
         child: Stack(
           children: [
-            Image.asset('assets/images/channel_check_in_process_bg.png', width: MediaQuery.of(context).size.width-24, height:60,fit: BoxFit.fill,)
+            Image.asset(
+              'assets/images/channel_check_in_process_bg.png',
+              width: MediaQuery.of(context).size.width - 24,
+              height: 60,
+              fit: BoxFit.fill,
+            )
           ],
         ),
       ),
@@ -464,15 +480,16 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
   }
 
   Widget _buildListItemPartner(BuildContext context, int index) {
-    return GestureDetector(
-        onTap: (){
-          Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
-        },
-        child:
-        Obx((){return
-          BusinessTeamManagerCell(model: _businessTeamManagerController.businessTeamPartnerListList[index],index: index,);
-        })
-        );
+    return GestureDetector(onTap: () {
+      Get.toNamed<dynamic>(
+          BusinessTeamManagerPageKeys.businessTeamPartnerDetailsPage);
+    }, child: Obx(() {
+      return BusinessTeamManagerCell(
+        model:
+            _businessTeamManagerController.businessTeamPartnerListList[index],
+        index: index,
+      );
+    }));
   }
 
   List<Widget> layoutItemList(BuildContext context) {
@@ -494,8 +511,8 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
                   minHeight: 20,
                   maxHeight: 20),
               color: Color(0xfff0f0f0),
-              child: DSText(
-                  data: i > 10
+              child: Text(
+                  i > 10
                       ? "TMGBD" + i.toString()
                       : i % 2 == 0
                           ? "历史记录叽叽喳喳"
@@ -527,8 +544,30 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
             Container(
               height: 30,
               alignment: Alignment.center,
-              child: DSText(
-                  data: i==0?(_businessTeamManagerController.businessTeamSaleEntity!=null&&_businessTeamManagerController.businessTeamSaleEntity.value.orderCount!=null?_businessTeamManagerController.businessTeamSaleEntity.value.orderCount.toString():"0"):(_businessTeamManagerController.businessTeamSaleEntity!=null&&_businessTeamManagerController.businessTeamSaleEntity.value.orderAmount!=null?(int.parse(_businessTeamManagerController.businessTeamSaleEntity.value.orderAmount.toString())/100).toString():"0"),
+              child: Text(
+                  i == 0
+                      ? (_businessTeamManagerController.businessTeamSaleEntity != null &&
+                              _businessTeamManagerController
+                                      .businessTeamSaleEntity
+                                      .value
+                                      .orderCount !=
+                                  null
+                          ? _businessTeamManagerController
+                              .businessTeamSaleEntity.value.orderCount
+                              .toString()
+                          : "0")
+                      : (_businessTeamManagerController.businessTeamSaleEntity != null &&
+                              _businessTeamManagerController
+                                      .businessTeamSaleEntity
+                                      .value
+                                      .orderAmount !=
+                                  null
+                          ? (int.parse(_businessTeamManagerController
+                                      .businessTeamSaleEntity.value.orderAmount
+                                      .toString()) /
+                                  100)
+                              .toString()
+                          : "0"),
                   maxLines: 1,
                   style: TextStyle(color: Color(0xffffffff), fontSize: 20),
                   textAlign: TextAlign.left),
@@ -543,8 +582,7 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  DSText(
-                      data: titleArr[i],
+                  Text(titleArr[i],
                       maxLines: 1,
                       style: TextStyle(color: Color(0xffffffff), fontSize: 12),
                       textAlign: TextAlign.left)
@@ -593,8 +631,7 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  DSText(
-                      data: titleArr[i],
+                  Text(titleArr[i],
                       maxLines: 1,
                       style: TextStyle(color: Color(0xff2E6DFF), fontSize: 12),
                       textAlign: TextAlign.left)
@@ -607,12 +644,11 @@ _businessTeamManagerController.businseeTeamPartnerListAction(storeCode: "6");
 
       widgetList.add(GestureDetector(
         child: c,
-        onTap: (){
+        onTap: () {
           Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.invitePosterPage);
-        },));
+        },
+      ));
     }
     return widgetList;
   }
-
-
 }

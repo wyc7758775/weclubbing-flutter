@@ -304,7 +304,7 @@ class _DSTabBarViewState extends State<DSTabBarView> {
     if (notification.depth == 0 &&
         (_disallowGlow(notification.leading, _ancestor) ||
             _disallowGlow(notification.leading, _child))) {
-      notification.disallowGlow();
+      notification.disallowIndicator();
       return true;
     }
     return false;

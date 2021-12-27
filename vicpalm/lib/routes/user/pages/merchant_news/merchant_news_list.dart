@@ -134,8 +134,8 @@ class _MerchantNewsListState extends State<MerchantNewsList> {
                   ),
                   constraints: const BoxConstraints(minWidth: 65),
                   child: Center(
-                    child: DSText(
-                      data: "全部",
+                    child: Text(
+                      "全部",
                       style: TextStyle(
                           color: tagIndex.value == index
                               ? DSColors.primaryColor
@@ -154,8 +154,8 @@ class _MerchantNewsListState extends State<MerchantNewsList> {
                 alignment: Alignment.centerRight,
                 decoration: BoxDecoration(
                     border: Border(left: BorderSide(color: DSColors.color_D8))),
-                child: DSText(
-                  data: "编辑",
+                child: Text(
+                  "编辑",
                   style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
                 ),
               ))
@@ -232,8 +232,8 @@ class MerchantNewsItem extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  DSText(
-                    data: "小米",
+                  Text(
+                    "小米",
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   ),
                   const SizedBox(
@@ -246,8 +246,8 @@ class MerchantNewsItem extends StatelessWidget {
                       color: DSColors.yellow_600,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: DSText(
-                      data: "智控",
+                    child: Text(
+                      "智控",
                       style: TextStyle(fontSize: 10, color: DSColors.black3),
                     ),
                   ),
@@ -259,15 +259,15 @@ class MerchantNewsItem extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(color: DSColors.color_E5),
                     ),
-                    child: DSText(
-                      data: "看不见",
+                    child: Text(
+                      "看不见",
                       style: TextStyle(fontSize: 12, color: DSColors.color_E5),
                     ),
                   )
                 ],
               ),
-              DSText(
-                data: "15：41",
+              Text(
+                "15：41",
                 style: TextStyle(fontSize: 12, color: DSColors.black9),
               ),
             ],
@@ -281,8 +281,8 @@ class MerchantNewsItem extends StatelessWidget {
   Widget getMsg() {
     return Container(
       padding: const EdgeInsets.only(top: 15),
-      child: DSText(
-        data: "我是描述",
+      child: Text(
+        "我是描述",
         style: TextStyle(color: DSColors.black3, fontSize: 16),
       ),
     );
@@ -353,22 +353,22 @@ class MerchantNewsItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "商品名儿",
+                  Text(
+                    "商品名儿",
                     style: TextStyle(color: DSColors.black3, fontSize: 14),
                   ),
                   Row(
                     children: [
-                      DSText(
-                        data: "￥ 100",
+                      Text(
+                        "￥ 100",
                         style: TextStyle(
                             color: DSColors.color_FFB74D, fontSize: 12),
                       ),
                       const SizedBox(
                         width: 8,
                       ),
-                      DSText(
-                        data: "已售：4",
+                      Text(
+                        "已售：4",
                         style: TextStyle(color: DSColors.black9, fontSize: 12),
                       ),
                     ],
@@ -403,8 +403,8 @@ class MerchantNewsItem extends StatelessWidget {
               const SizedBox(
                 width: 5,
               ),
-              DSText(
-                data: "分享",
+              Text(
+                "分享",
                 style: TextStyle(color: DSColors.black9, fontSize: 12),
               )
             ],

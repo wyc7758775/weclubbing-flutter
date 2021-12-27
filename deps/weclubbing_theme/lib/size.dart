@@ -4,59 +4,7 @@ part of 'weclubbing_theme.dart';
 @immutable
 class WBSizeData with Diagnosticable {
   /// 构造
-  factory WBSizeData({
-    double? s2,
-    double? s4,
-    double? s6,
-    double? s8,
-    double? s10,
-    double? s12,
-    double? s14,
-    double? s15,
-    double? s16,
-    double? s18,
-    double? s20,
-    double? s24,
-    double? radius4,
-    double? radius8,
-    double? radius12,
-    double? iconSize12,
-    double? iconSize16,
-    double? iconSize20,
-    double? iconSize24,
-    double? iconSize32,
-    double? iconSize40,
-    double? iconSize44,
-    double? iconSize48,
-  }) =>
-      WBSizeData._(
-        s2: s2 ?? 2,
-        s4: s4 ?? 4,
-        s6: s6 ?? 6,
-        s8: s8 ?? 8,
-        s10: s10 ?? 10,
-        s12: s12 ?? 12,
-        s14: s14 ?? 14,
-        s15: s15 ?? 15,
-        s16: s16 ?? 16,
-        s18: s18 ?? 18,
-        s20: s20 ?? 20,
-        s24: s24 ?? 24,
-        radius4: radius4 ?? 4,
-        radius8: radius8 ?? 8,
-        radius12: radius12 ?? 12,
-        iconSize12: iconSize12 ?? 12,
-        iconSize16: iconSize16 ?? 16,
-        iconSize20: iconSize20 ?? 20,
-        iconSize24: iconSize24 ?? 24,
-        iconSize32: iconSize32 ?? 32,
-        iconSize40: iconSize40 ?? 40,
-        iconSize44: iconSize44 ?? 44,
-        iconSize48: iconSize48 ?? 48,
-      );
-
-  /// 构造
-  const WBSizeData._({
+  const WBSizeData({
     this.s2 = 2,
     this.s4 = 4,
     this.s6 = 6,
@@ -325,7 +273,7 @@ class WBSizeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    final defaultTheme = WBSizeData();
+    const defaultTheme = WBSizeData();
     properties.add(DoubleProperty('s2', s2, defaultValue: defaultTheme.s2));
     properties.add(DoubleProperty('s2', s2, defaultValue: defaultTheme.s2));
     properties.add(DoubleProperty('s4', s4, defaultValue: defaultTheme.s4));

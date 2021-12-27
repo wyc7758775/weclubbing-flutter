@@ -8,7 +8,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
@@ -235,8 +235,8 @@ class FreightTemplatePage extends GetView<FreightController> {
                               margin: const EdgeInsets.only(top: 1),
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(14, 1, 0, 0),
-                                child: DSText(
-                                  data: "买家付费:$userPay",
+                                child: Text(
+                                  "买家付费:$userPay",
                                   style: const TextStyle(
                                     color: Colors.grey,
                                     fontSize: 10,

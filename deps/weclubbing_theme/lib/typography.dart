@@ -1,10 +1,22 @@
 part of 'weclubbing_theme.dart';
 
+/// 字体
+const wbTypographyFontFamily = 'HarmonyOS_Sans_SC_Regular';
+
+/// 包名
+const wbTypographyFontPackage = 'weclubbing_theme';
+
+/// 亮色
+const wbTypographyLightColor = Color(0xFF27292B);
+
+/// 暗色
+const wbTypographyDarkColor = Color(0xFF27292B);
+
 /// 文本主题数据
 @immutable
 class WBTypographyData with Diagnosticable {
   /// 构造
-  factory WBTypographyData({
+  const WBTypographyData({
     required TextStyle size1,
     required TextStyle size2,
     required TextStyle size3,
@@ -17,276 +29,276 @@ class WBTypographyData with Diagnosticable {
     required TextStyle size10,
     required TextStyle size11,
     required TextStyle size12,
-  }) =>
-      WBTypographyData.light();
+  })  : _size1 = size1,
+        _size2 = size2,
+        _size3 = size3,
+        _size4 = size4,
+        _size5 = size5,
+        _size6 = size6,
+        _size7 = size7,
+        _size8 = size8,
+        _size9 = size9,
+        _size10 = size10,
+        _size11 = size11,
+        _size12 = size12;
 
   /// 亮色
-  factory WBTypographyData.light() => WBTypographyData.apply(
-        color: const Color(0xFF27292B),
-      );
+  const WBTypographyData.light()
+      : _size1 = const TextStyle(
+          debugLabel: 'size1',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 28,
+          color: wbTypographyLightColor,
+        ),
+        _size2 = const TextStyle(
+          debugLabel: 'size2',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 26,
+          color: wbTypographyLightColor,
+        ),
+        _size3 = const TextStyle(
+          debugLabel: 'size3',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 24,
+          color: wbTypographyLightColor,
+        ),
+        _size4 = const TextStyle(
+          debugLabel: 'size4',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 22,
+          color: wbTypographyLightColor,
+        ),
+        _size5 = const TextStyle(
+          debugLabel: 'size5',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 18,
+          color: wbTypographyLightColor,
+        ),
+        _size6 = const TextStyle(
+          debugLabel: 'size6',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 17,
+          color: wbTypographyLightColor,
+        ),
+        _size7 = const TextStyle(
+          debugLabel: 'size7',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 16,
+          color: wbTypographyLightColor,
+        ),
+        _size8 = const TextStyle(
+          debugLabel: 'size8',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 15,
+          color: wbTypographyLightColor,
+        ),
+        _size9 = const TextStyle(
+          debugLabel: 'size9',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 14,
+          color: wbTypographyLightColor,
+        ),
+        _size10 = const TextStyle(
+          debugLabel: 'size10',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 13,
+          color: wbTypographyLightColor,
+        ),
+        _size11 = const TextStyle(
+          debugLabel: 'size11',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 12,
+          color: wbTypographyLightColor,
+        ),
+        _size12 = const TextStyle(
+          debugLabel: 'size12',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 11,
+          color: wbTypographyLightColor,
+        );
 
   /// 暗色
-  factory WBTypographyData.dark() => WBTypographyData.apply(
-        color: const Color(0xFF27292B),
-      );
-
-  /// 自定义
-  factory WBTypographyData.apply({
-    String? fontFamily = 'HarmonyOS_Sans_SC_Regular',
-    String? fontPackage = 'weclubbing_theme',
-    double fontSizeFactor = 1.0,
-    double fontSizeDelta = 0.0,
-    Color? color,
-    TextDecoration? decoration,
-    Color? decorationColor,
-    TextDecorationStyle? decorationStyle,
-    bool enableAdapter = true,
-  }) {
-    return WBTypographyData._(
-      size1: TextStyle(
-        debugLabel: 'size1',
-        fontFamily: fontFamily,
-        fontSize: 28.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size2: TextStyle(
-        debugLabel: 'size2',
-        fontFamily: fontFamily,
-        fontSize: 26.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size3: TextStyle(
-        debugLabel: 'size3',
-        fontFamily: fontFamily,
-        fontSize: 24.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size4: TextStyle(
-        debugLabel: 'size4',
-        fontFamily: fontFamily,
-        fontSize: 22.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size5: TextStyle(
-        debugLabel: 'size5',
-        fontFamily: fontFamily,
-        fontSize: 18.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size6: TextStyle(
-        debugLabel: 'size6',
-        fontFamily: fontFamily,
-        fontSize: 17.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size7: TextStyle(
-        debugLabel: 'size7',
-        fontFamily: fontFamily,
-        fontSize: 16.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size8: TextStyle(
-        debugLabel: 'size8',
-        fontFamily: fontFamily,
-        fontSize: 15.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size9: TextStyle(
-        debugLabel: 'size9',
-        fontFamily: fontFamily,
-        fontSize: 14.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size10: TextStyle(
-        debugLabel: 'size10',
-        fontFamily: fontFamily,
-        fontSize: 13.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size11: TextStyle(
-        debugLabel: 'size11',
-        fontFamily: fontFamily,
-        fontSize: 12.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-      size12: TextStyle(
-        debugLabel: 'size12',
-        fontFamily: fontFamily,
-        fontSize: 11.adaptFontSize,
-        fontWeight: FontWeight.w400,
-        fontStyle: FontStyle.normal,
-        color: color,
-        package: fontPackage,
-      ).apply(
-        decoration: decoration,
-        decorationColor: decorationColor,
-        decorationStyle: decorationStyle,
-        fontSizeFactor: fontSizeFactor,
-        fontSizeDelta: fontSizeDelta,
-      ),
-    );
-  }
-
-  const WBTypographyData._({
-    required this.size1,
-    required this.size2,
-    required this.size3,
-    required this.size4,
-    required this.size5,
-    required this.size6,
-    required this.size7,
-    required this.size8,
-    required this.size9,
-    required this.size10,
-    required this.size11,
-    required this.size12,
-  });
+  const WBTypographyData.dark()
+      : _size1 = const TextStyle(
+          debugLabel: 'size1',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 28,
+          color: wbTypographyDarkColor,
+        ),
+        _size2 = const TextStyle(
+          debugLabel: 'size2',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 26,
+          color: wbTypographyDarkColor,
+        ),
+        _size3 = const TextStyle(
+          debugLabel: 'size3',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 24,
+          color: wbTypographyDarkColor,
+        ),
+        _size4 = const TextStyle(
+          debugLabel: 'size4',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 22,
+          color: wbTypographyDarkColor,
+        ),
+        _size5 = const TextStyle(
+          debugLabel: 'size5',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 18,
+          color: wbTypographyDarkColor,
+        ),
+        _size6 = const TextStyle(
+          debugLabel: 'size6',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 17,
+          color: wbTypographyDarkColor,
+        ),
+        _size7 = const TextStyle(
+          debugLabel: 'size7',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 16,
+          color: wbTypographyDarkColor,
+        ),
+        _size8 = const TextStyle(
+          debugLabel: 'size8',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 15,
+          color: wbTypographyDarkColor,
+        ),
+        _size9 = const TextStyle(
+          debugLabel: 'size9',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 14,
+          color: wbTypographyDarkColor,
+        ),
+        _size10 = const TextStyle(
+          debugLabel: 'size10',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 13,
+          color: wbTypographyDarkColor,
+        ),
+        _size11 = const TextStyle(
+          debugLabel: 'size11',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 12,
+          color: wbTypographyDarkColor,
+        ),
+        _size12 = const TextStyle(
+          debugLabel: 'size12',
+          package: wbTypographyFontPackage,
+          fontFamily: wbTypographyFontFamily,
+          fontSize: 11,
+          color: wbTypographyDarkColor,
+        );
 
   /// 模块标题1
   /// 商品价格、其他超大标题
-  final TextStyle size1;
+  final TextStyle _size1;
 
   /// 模块标题2
   /// 标题切换文字
-  final TextStyle size2;
+  final TextStyle _size2;
 
   /// 小模块标题1/正文1
   /// 标题切换文字、商品标题文字、列表文字、正文内容
-  final TextStyle size3;
+  final TextStyle _size3;
 
   /// 小模块标题2/正文2
   /// 标题文字
-  final TextStyle size4;
+  final TextStyle _size4;
 
   /// 辅助文字1
   /// 标题文字
-  final TextStyle size5;
+  final TextStyle _size5;
 
   /// 辅助文字2
   /// 标题文字、正文内容
-  final TextStyle size6;
+  final TextStyle _size6;
 
   /// 辅助文字3
   /// 标题文字、正文内容
-  final TextStyle size7;
+  final TextStyle _size7;
 
   /// 辅助文字3
   /// 正文内容、协议
-  final TextStyle size8;
+  final TextStyle _size8;
 
   /// 小模块标题2/正文2
   /// 信息较多且需要多呈现时的正文使用
-  final TextStyle size9;
+  final TextStyle _size9;
 
   /// 辅助文字1
   /// 信息较多且需要多呈现时的正文使用、阅读文字
-  final TextStyle size10;
+  final TextStyle _size10;
 
   /// 辅助文字2
   /// 注释文字、对主题进行释意的文字
-  final TextStyle size11;
+  final TextStyle _size11;
 
   /// 辅助文字3
   /// 标签文字
-  final TextStyle size12;
+  final TextStyle _size12;
+
+  /// 28
+  TextStyle get size1 => _size1.fw400.adaptTextStyle;
+
+  /// 26
+  TextStyle get size2 => _size2.fw400.adaptTextStyle;
+
+  /// 24
+  TextStyle get size3 => _size3.fw400.adaptTextStyle;
+
+  /// 22
+  TextStyle get size4 => _size4.fw400.adaptTextStyle;
+
+  /// 18
+  TextStyle get size5 => _size5.fw400.adaptTextStyle;
+
+  /// 17
+  TextStyle get size6 => _size6.fw400.adaptTextStyle;
+
+  /// 16
+  TextStyle get size7 => _size7.fw400.adaptTextStyle;
+
+  /// 15
+  TextStyle get size8 => _size8.fw400.adaptTextStyle;
+
+  /// 14
+  TextStyle get size9 => _size9.fw400.adaptTextStyle;
+
+  /// 13
+  TextStyle get size10 => _size10.fw400.adaptTextStyle;
+
+  /// 12
+  TextStyle get size11 => _size11.fw400.adaptTextStyle;
+
+  /// 11
+  TextStyle get size12 => _size12.fw400.adaptTextStyle;
 
   /// 28
   TextStyle get t28 => size1;
@@ -436,7 +448,7 @@ class WBTypographyData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    final defaultTheme = WBTypographyData.light();
+    const defaultTheme = WBTypographyData.light();
     properties.add(DiagnosticsProperty<TextStyle>('size1', size1,
         defaultValue: defaultTheme.size1));
     properties.add(DiagnosticsProperty<TextStyle>('size2', size2,

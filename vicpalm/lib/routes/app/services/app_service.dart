@@ -64,7 +64,14 @@ mixin AppService {
           GetRsaResponseData())
       .obs;
 
+  ///
+  bool get rsaValid => rsa.modulus != null && rsa.exponent != null;
+
   /// 根据rsa自动生成公钥
+  /// 建议使用 [computedRSAPublicKeyAsync]
+  @Deprecated(
+    'Use computedRSAPublicKeyAsync',
+  )
   RSAPublicKey? get computedRSAPublicKey {
     if (rsa.modulus != null && rsa.exponent != null) {
       return RSAPublicKey(
@@ -75,8 +82,32 @@ mixin AppService {
     return null;
   }
 
+  /// 根据rsa自动生成公钥
+  Future<RSAPublicKey?> get computedRSAPublicKeyAsync async {
+    if (!rsaValid) {
+      await getAutoRsa();
+    }
+    if (rsaValid) {
+      return RSAPublicKey(
+        UtilHelper.base64ToBigInt(rsa.modulus!),
+        UtilHelper.base64ToBigInt(rsa.exponent!),
+      );
+    }
+    return null;
+  }
+
   /// 根据rsa加密后的salt16
+  /// 建议使用 [rsaEncryptedSalt16Async]
+  @Deprecated(
+    'Use rsaEncryptedSalt16Async',
+  )
   String? get rsaEncryptedSalt16 => computedRSAPublicKey?.encrypt(salt16);
+
+  /// 根据rsa加密后的salt16
+  Future<String?> get rsaEncryptedSalt16Async async {
+    final _computedRSAPublicKeyAsync = await computedRSAPublicKeyAsync;
+    return _computedRSAPublicKeyAsync?.encrypt(salt16);
+  }
 
   /// 配置
   GetConfigResponseData get config => _config.value;
@@ -93,7 +124,7 @@ mixin AppService {
       .obs;
 
   /// 获取 rsa
-  Future<bool> getAutoRsa() async {
+  Future<GetRsaResponseData?> getAutoRsa() async {
     GetRsaResponseData? _data = rsa;
     bool _valid = false;
     try {
@@ -107,6 +138,7 @@ mixin AppService {
         _rsa(_data);
         // 缓存
         _result.toCache(cacheKey: AppCacheKeys.rsaCacheKey);
+        return _data;
       }
     } catch (error, stackTrace) {
       Logger().debug(
@@ -114,9 +146,7 @@ mixin AppService {
         error: error,
         stackTrace: stackTrace,
       );
-      return false;
     }
-    return true;
   }
 
   /// 请求配置

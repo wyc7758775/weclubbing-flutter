@@ -1,6 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-import 'dart:math' as math;
 
 import '../../weclubbing_design.dart';
 
@@ -61,7 +62,7 @@ class DSTag extends StatelessWidget {
         TextStyle textStyle = tagThemeData.titleStyle!;
 
         if (!disable) {
-          textStyle = textStyle.copyWith(color: Color(0xffDADEE2));
+          textStyle = textStyle.copyWith(color: const Color(0xffDADEE2));
         }
 
         TextPainter textPainter = calculateText(
@@ -79,7 +80,7 @@ class DSTag extends StatelessWidget {
         /// 使用DSTouchable影响自身布局，在本组件不适用，改用GestureDetector
 
         return Stack(
-          overflow: Overflow.visible,
+          clipBehavior: Clip.none,
           children: <Widget>[
             DSTouchable(
               onPress: () {
@@ -98,7 +99,7 @@ class DSTag extends StatelessWidget {
                       ? null
                       : Border.all(
                           color: !disable
-                              ? Color(0xffF1F2F5)
+                              ? const Color(0xffF1F2F5)
                               : tagThemeData.borderColor!,
                           width: tagThemeData.borderWidth!),
                   borderRadius: BorderRadius.all(
@@ -110,31 +111,35 @@ class DSTag extends StatelessWidget {
                   minWidth: tagThemeData.minWidth!,
                   minHeight: tagThemeData.minHeight!,
                 ),
-                child: title=="" ? child : Center(child: Container(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (!isFold)
-                        DSText(
-                          data: title,
-                          style: textStyle,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          textAlign: TextAlign.center,
-                        )
-                      else
-                        Expanded(
-                            child: DSText(
-                              data: title,
-                              style: textStyle,
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                              textAlign: TextAlign.center,
-                            ))
-                    ],
-                  ),
-                ),),
+                child: title == ""
+                    ? child
+                    : Center(
+                        child: Container(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (!isFold)
+                                Text(
+                                  title,
+                                  style: textStyle,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  textAlign: TextAlign.center,
+                                )
+                              else
+                                Expanded(
+                                    child: Text(
+                                  title,
+                                  style: textStyle,
+                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: 1,
+                                  textAlign: TextAlign.center,
+                                ))
+                            ],
+                          ),
+                        ),
+                      ),
               ),
             ),
             if (showDel)
@@ -149,7 +154,11 @@ class DSTag extends StatelessWidget {
                         delClick!();
                       }
                     },
-                    child: Icon(icon ?? Icons.close,size: delSize,color: tagThemeData.delColor!,),
+                    child: Icon(
+                      icon ?? Icons.close,
+                      size: delSize,
+                      color: tagThemeData.delColor!,
+                    ),
                     // child: Container(
                     //   child: CustomPaint(
                     //     painter: BubbleCanvas(

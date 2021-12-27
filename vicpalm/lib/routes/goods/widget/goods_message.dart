@@ -279,8 +279,8 @@ class _GoodsMessageState extends State<GoodsMessage> {
                                   color: DSColors.black9,
                                 ),
                                 const SizedBox(width: 4),
-                                DSText(
-                                  data: tag,
+                                Text(
+                                  tag,
                                   style: TextStyle(
                                       fontSize: 12, color: DSColors.black9),
                                 ),
@@ -299,8 +299,8 @@ class _GoodsMessageState extends State<GoodsMessage> {
                               color: DSColors.black9,
                             ),
                             const SizedBox(width: 4),
-                            DSText(
-                              data: _addressTypeStr,
+                            Text(
+                              _addressTypeStr,
                               style: TextStyle(
                                   fontSize: 12, color: DSColors.black9),
                             ),
@@ -318,8 +318,8 @@ class _GoodsMessageState extends State<GoodsMessage> {
                                 color: DSColors.black9,
                               ),
                               const SizedBox(width: 4),
-                              DSText(
-                                data: _addressTypeStr,
+                              Text(
+                                _addressTypeStr,
                                 style: TextStyle(
                                     fontSize: 12, color: DSColors.black9),
                               ),
@@ -346,8 +346,8 @@ class _GoodsMessageState extends State<GoodsMessage> {
                           color: DSColors.black9,
                         ),
                         const SizedBox(width: 4),
-                        DSText(
-                          data: "玩法说明",
+                        Text(
+                          "玩法说明",
                           style:
                               TextStyle(fontSize: 12, color: DSColors.black6),
                         ),

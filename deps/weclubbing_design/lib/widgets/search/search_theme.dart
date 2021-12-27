@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/diagnostics.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_design/theme/theme.dart';
 
 /// 设计规范-组件规范-搜索规范
 class DSSearchThemeData with Diagnosticable {
@@ -283,26 +283,25 @@ class DSSearchThemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<double>(
-        'padding', padding,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('padding', padding, defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<Color>('color', color, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'color', color,
+        'backgroundColor', backgroundColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('backgroundColor', backgroundColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('height', height,
-        defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<double>('height', height, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('labelColor', labelColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('labelSize', labelSize,
         defaultValue: null));
-    properties.add(
-        DiagnosticsProperty<double>('labelPadding', labelPadding, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('labelPadding', labelPadding,
+        defaultValue: null));
     properties.add(
         DiagnosticsProperty<Color>('iconColor', iconColor, defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('iconSize', iconSize,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('iconSize', iconSize, defaultValue: null));
     properties.add(DiagnosticsProperty<double>('clearSize', clearSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('clearColor', clearColor,
@@ -317,14 +316,13 @@ class DSSearchThemeData with Diagnosticable {
         defaultValue: null));
     properties.add(
         DiagnosticsProperty<Color>('textColor', textColor, defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('textSize', textSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('hintColor', hintColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('hintSize', hintSize,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('textSize', textSize, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('hintColor', hintColor, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('hintSize', hintSize, defaultValue: null));
   }
-
 }
 
 /// 输入框主题
@@ -342,7 +340,7 @@ class DSSearchTheme extends InheritedTheme {
   /// 上下文主题数据
   static DSSearchThemeData of(BuildContext context) {
     final DSSearchTheme? fieldTheme =
-    context.dependOnInheritedWidgetOfExactType<DSSearchTheme>();
+        context.dependOnInheritedWidgetOfExactType<DSSearchTheme>();
     // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
     return DSTheme.of(context).searchThemeData.merge(fieldTheme?.data);
   }

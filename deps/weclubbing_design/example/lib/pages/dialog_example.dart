@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/overlay/overlay.dart';
@@ -25,7 +24,7 @@ class StepsExample extends StatelessWidget {
               children: [
                 DSCell(
                   title: '弹框',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSDialog.show(
                       titleText: '弹框标题',
@@ -37,7 +36,7 @@ class StepsExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '弹框(反向动画)',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSDialog.show(
                       titleText: '弹框标题',
@@ -55,12 +54,15 @@ class StepsExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '弹框',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSDialog.show(
-                      titleText: '弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题',
-                      messageText: '弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息',
-                      labelText: '弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述',
+                      titleText:
+                          '弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题弹框标题',
+                      messageText:
+                          '弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息',
+                      labelText:
+                          '弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述',
                     );
                   },
                 ),

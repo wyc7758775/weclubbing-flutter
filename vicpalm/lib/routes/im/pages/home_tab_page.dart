@@ -66,8 +66,8 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
               },
               child: Row(
                 children: const [
-                  DSText(
-                    data: '设置',
+                  Text(
+                    '设置',
                     style: TextStyle(color: Color(0xff000000), fontSize: 14),
                   ),
                   SizedBox(
@@ -80,7 +80,6 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
       body: DSList<IMConversationEntity>.list(
         padding: EdgeInsets.only(bottom: _safe + 88 + 16),
         listController: _imController.conversationListController,
-        cacheable: false,
         // refreshable: false,
         loadable: false,
         frameRendering: true,
@@ -175,12 +174,11 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
 
   Widget _getTitle(IMConversationEntity item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.name ?? '',
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.name ?? '',
       ),
     );
   }
@@ -215,12 +213,11 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
           break;
       }
     }
-    return DSText(
-      type: DSTextType.subheadline,
+    return Text(
+      _result ?? '',
       softWrap: false,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      data: _result,
       style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
     );
   }
@@ -241,9 +238,8 @@ class _IMHomeTabPageState extends State<IMHomeTabPage>
         _result = _dateTime.format(format: 'YY-MM-dd');
       }
     }
-    return DSText(
-      type: DSTextType.subheadline,
-      data: _result,
+    return Text(
+      _result ?? '',
       style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
     );
   }

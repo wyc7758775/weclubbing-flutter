@@ -22,7 +22,7 @@ class DSPickerThemeData with Diagnosticable {
   /// 亮色
   const DSPickerThemeData.light({
     this.pickerBackgroundColor = const Color(0xFFFFFFFF),
-    this.pickerToolbarHeight = 44.0,
+    this.pickerToolbarHeight = 48.0,
     this.pickerTitleFontSize = 18,
     this.pickerActionPadding = 12,
     this.pickerActionFontSize = 14,
@@ -38,7 +38,7 @@ class DSPickerThemeData with Diagnosticable {
   /// 暗色
   const DSPickerThemeData.dark({
     this.pickerBackgroundColor = const Color(0xFFFFFFFF),
-    this.pickerToolbarHeight = 44.0,
+    this.pickerToolbarHeight = 48.0,
     this.pickerTitleFontSize = 18,
     this.pickerActionPadding = 12,
     this.pickerActionFontSize = 14,

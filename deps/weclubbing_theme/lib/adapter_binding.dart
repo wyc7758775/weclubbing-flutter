@@ -1,6 +1,6 @@
 part of 'weclubbing_theme.dart';
 
-///
+/// 运行应用
 void runWBAdapterApp(Widget app) {
   WBAdapterBinding.ensureInitialized()
     // ignore: invalid_use_of_protected_member
@@ -8,7 +8,7 @@ void runWBAdapterApp(Widget app) {
     ..scheduleWarmUpFrame();
 }
 
-///
+/// 绑定
 class WBAdapterBinding extends WidgetsFlutterBinding {
   /// 构造
   static WidgetsBinding ensureInitialized() {

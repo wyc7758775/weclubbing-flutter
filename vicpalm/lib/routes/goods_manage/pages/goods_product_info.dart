@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
 // ignore: must_be_immutable
@@ -92,8 +91,8 @@ class GoodsInfoProduct extends StatelessWidget {
           SizedBox(
             height: DSCommonStyles.spacingXs,
           ),
-          DSText(
-            data: title,
+          Text(
+            title ?? '',
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
             softWrap: true,
@@ -114,24 +113,20 @@ class GoodsInfoProduct extends StatelessWidget {
             ),
             Row(
               children: [
-                DSText(
-                    data: '¥',
-                    style: TextStyle(color: DSColors.red, fontSize: 11)),
-                DSText(
-                  data: goodsPrice,
+                Text('¥', style: TextStyle(color: DSColors.red, fontSize: 11)),
+                Text(
+                  goodsPrice ?? '',
                   style: TextStyle(color: DSColors.red, fontSize: 16),
                 ),
                 SizedBox(
                   width: DSCommonStyles.spacingXs,
                 ),
-                DSText(
-                    data: '建议零售价',
+                Text('建议零售价',
                     style: TextStyle(color: DSColors.black9, fontSize: 11)),
-                DSText(
-                    data: '¥',
+                Text('¥',
                     style: TextStyle(color: DSColors.black9, fontSize: 11)),
-                DSText(
-                  data: suggestedPrice,
+                Text(
+                  suggestedPrice ?? '',
                   style: TextStyle(color: DSColors.black9, fontSize: 13),
                 )
               ],

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
@@ -47,18 +46,6 @@ class CellExample extends StatelessWidget {
         ],
       ),
       const DSCellGroup(
-        title: '小单元格',
-        children: [
-          DSCell(
-            small: true,
-            border: false,
-            title: '单元格',
-            value: '内容',
-            label: '描述信息',
-          ),
-        ],
-      ),
-      const DSCellGroup(
         title: '多行',
         children: [
           DSCell(
@@ -87,25 +74,25 @@ class CellExample extends StatelessWidget {
             label: '描述信息',
           ),
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格',
             value: '内容',
             label: '描述信息',
           ),
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格',
             value: '内容',
             label: '描述信息',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
           DSCell(
             border: false,
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
             value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
             label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
         ],
       ),
@@ -113,14 +100,14 @@ class CellExample extends StatelessWidget {
         title: '只设置内容',
         children: [
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             value: '内容',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
         ],
       ),
@@ -128,14 +115,14 @@ class CellExample extends StatelessWidget {
         title: '只设置标题',
         children: [
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
           DSCell(
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
         ],
       ),
@@ -144,20 +131,13 @@ class CellExample extends StatelessWidget {
         children: [
           DSCell(
             title: '单元格',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: handlePress,
           ),
           DSCell(
             title: '单元格',
             value: '内容',
-            arrowDirection: DSCellArrowDirection.right,
-            onPress: handlePress,
-          ),
-          DSCell(
-            border: false,
-            title: '单元格',
-            value: '内容',
-            arrowDirection: DSCellArrowDirection.down,
+            showArrow: true,
             onPress: handlePress,
           ),
         ],
@@ -167,19 +147,19 @@ class CellExample extends StatelessWidget {
         children: [
           DSCell(
             center: true,
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格',
             value: '内容',
             label: '描述信息',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
           DSCell(
             center: true,
-            leftIcon: DSIcons.locationO,
+            leftIcon: Icons.more_horiz,
             title: '单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格单元格',
             value: '内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容内容',
             label: '描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息描述信息',
-            rightIcon: DSIcons.locationO,
+            rightIcon: Icons.more_horiz,
           ),
         ],
       ),

@@ -10,10 +10,10 @@ import 'package:weclubbing_helper/weclubbing_helper.dart';
 /// 常用工具类
 class Commons {
   /// 常用文字
-  static DSText getText(
+  static Text getText(
       {required String text, Color? color, double? size, FontWeight? weight}) {
-    return DSText(
-      data: text,
+    return Text(
+      text,
       style: TextStyle(color: color, fontSize: size, fontWeight: weight),
     );
   }

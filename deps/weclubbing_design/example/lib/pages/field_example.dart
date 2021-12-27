@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
 import 'package:weclubbing_design_example/constants/page_keys.dart';
 
+///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetFieldExample)
-
-///Field
 class FieldExample extends GetView<dynamic> {
   String value =
       "12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890";
@@ -17,8 +15,8 @@ class FieldExample extends GetView<dynamic> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const DSText(
-          data: 'Field 输入框',
+        title: const Text(
+          'Field 输入框',
         ),
       ),
       body: SingleChildScrollView(
@@ -257,7 +255,7 @@ class FieldExample extends GetView<dynamic> {
     );
   }
 
-  Widget getTemple7(){
+  Widget getTemple7() {
     return Column(
       children: [
         DSField(
@@ -280,7 +278,8 @@ class FieldExample extends GetView<dynamic> {
           ),
           child: DSField(
             hint: "预设内容(必填)",
-            value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+            value:
+                "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
             isRequired: true,
             showError: true,
             showMax: true,
@@ -291,7 +290,8 @@ class FieldExample extends GetView<dynamic> {
         ),
         DSField(
           hint: "预设内容(必填)",
-          value: "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
+          value:
+              "已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容已输入内容",
           isRequired: true,
           showError: true,
           showMax: true,
@@ -303,7 +303,7 @@ class FieldExample extends GetView<dynamic> {
     );
   }
 
-  Widget getTemple8(){
+  Widget getTemple8() {
     return Column(
       children: [
         DSField.password(
@@ -330,7 +330,7 @@ class FieldExample extends GetView<dynamic> {
     );
   }
 
-  Widget getTemple9(){
+  Widget getTemple9() {
     return Column(
       children: [
         DSField.code(
@@ -345,7 +345,7 @@ class FieldExample extends GetView<dynamic> {
     );
   }
 
-  Widget getTemple10(){
+  Widget getTemple10() {
     return Column(
       children: [
         DSField(
@@ -354,7 +354,9 @@ class FieldExample extends GetView<dynamic> {
           leftWidget: Row(
             children: [
               Icon(Icons.directions_car),
-              DSText(data: "标题文本",),
+              Text(
+                "标题文本",
+              ),
             ],
           ),
         ),
@@ -363,15 +365,22 @@ class FieldExample extends GetView<dynamic> {
           value: "",
           leftWidget: Row(
             children: [
-              DSText(data: "标题文本",),
+              Text(
+                "标题文本",
+              ),
               Icon(Icons.directions_car),
             ],
           ),
-          rightWidget: Container(width: 50,height: 30,color: Colors.blue,child: Center(child: DSText(data:"按钮"),),),
+          rightWidget: Container(
+            width: 50,
+            height: 30,
+            color: Colors.blue,
+            child: Center(
+              child: Text("按钮"),
+            ),
+          ),
         ),
       ],
     );
   }
-
 }
-

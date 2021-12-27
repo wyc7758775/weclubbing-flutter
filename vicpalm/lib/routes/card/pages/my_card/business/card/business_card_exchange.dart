@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -24,20 +25,28 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        Container(
-          height: 350,
-          color: context.color_f8f8f8,
-          child: ListView.separated(
-            padding: EdgeInsets.symmetric(
-              vertical: context.wbSize.s8,
+        DSLoader(
+          request: () async {
+            _businessCardController.getExchangeList();
+            return const DSLoaderEvent.done();
+          },
+          builder: (BuildContext context) => Obx(
+            () => Container(
+              height: 350,
+              color: context.color_f8f8f8,
+              child: ListView.separated(
+                padding: EdgeInsets.symmetric(
+                  vertical: context.wbSize.s8,
+                ),
+                itemBuilder: _buildItem,
+                itemCount: _businessCardController.exchangeList.length,
+                separatorBuilder: (BuildContext context, int index) {
+                  return SizedBox(
+                    height: context.wbSize.s8,
+                  );
+                },
+              ),
             ),
-            itemBuilder: _buildItem,
-            itemCount: 10,
-            separatorBuilder: (BuildContext context, int index) {
-              return SizedBox(
-                height: context.wbSize.s8,
-              );
-            },
           ),
         ),
         _buildNewAdd(),
@@ -47,6 +56,10 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
 
   Widget _buildNewAdd() {
     return DSTouchable(
+      onPress: () => {
+        _businessCardController
+            .navRoutes<dynamic>(BusinessCardRouteKeys.addPartner)
+      },
       child: Container(
         margin: EdgeInsets.all(context.wbSize.s8),
         width: double.infinity,
@@ -94,11 +107,11 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
           ),
           child: Row(
             children: [
-              _buildProfile(context),
+              _buildProfile(context, index),
               SizedBox(
                 width: context.wbSize.s8,
               ),
-              _buildItemInfo(context),
+              _buildItemInfo(context, index),
             ],
           ),
         ),
@@ -106,24 +119,30 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
     );
   }
 
-  Widget _buildProfile(BuildContext context) {
-    return Container(
+  Widget _buildProfile(BuildContext context, int index) {
+    return DSImage.network(
+      _businessCardController.exchangeList[index].headimg ?? '',
       width: 46,
       height: 46,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(context.wbSize.radius12),
-        color: Colors.red,
+      shape: BoxShape.rectangle,
+      borderRadius: BorderRadius.all(
+        Radius.circular(Get.context!.wbSize.radius12),
       ),
     );
   }
 
-  Widget _buildItemInfo(BuildContext context) {
+  Widget _buildItemInfo(BuildContext context, int index) {
     final labelFont = context.t12.fw400.color_858c96(context);
+    final currentItem = _businessCardController.exchangeList[index];
+    final name = currentItem.name ?? '';
+    final position = currentItem.position ?? '';
+    final phone = currentItem.phone ?? '';
+    final company = currentItem.company ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'wx可乐加冰',
+          name,
           style: context.t16.fw400.color_27292b(context),
         ),
         SizedBox(
@@ -132,14 +151,14 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
         Row(
           children: [
             Text(
-              '事业合伙人',
+              position,
               style: labelFont,
             ),
             SizedBox(
               width: context.wbSize.s8,
             ),
             Text(
-              '18176102422',
+              phone,
               style: labelFont,
             ),
           ],
@@ -147,9 +166,12 @@ class _BusinessCardExchangeState extends State<BusinessCardExchange> {
         SizedBox(
           height: context.wbSize.s4,
         ),
-        Text(
-          '冰淇淋',
-          style: labelFont,
+        SizedBox(
+          width: 180,
+          child: Text(
+            company,
+            style: labelFont,
+          ),
         ),
       ],
     );

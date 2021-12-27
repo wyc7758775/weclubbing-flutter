@@ -23,25 +23,26 @@ import 'package:weclubbing_design/widgets/loader/loader.dart';
 import 'package:weclubbing_design/widgets/popover/popover.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/sys_message/bindings/sys_message_setting_list_binding.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 @GetXRouteGetPage(
-    name: SysMessagePageKeys.sysMsgSettinglistPage, binding: SysMessageSettingListPageBinding)
+    name: SysMessagePageKeys.sysMsgSettinglistPage,
+    binding: SysMessageSettingListPageBinding)
 class SysMessageSettingListPage extends GetView<dynamic>
     with WidgetsBindingObserver, UserService {
   final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
-      " 00:00:00" as String)
+          " 00:00:00" as String)
       .obs;
   final endtTime =
       (DateTime.now().format(format: "yyyy-MM-dd") + " 23:59:59" as String).obs;
+
   /// 设置控制器
-  final _sysMessageSettingListController = Get.find<SysMessageSettingListController>();
-
-
+  final _sysMessageSettingListController =
+      Get.find<SysMessageSettingListController>();
 
   /// 类型索引
   final typeIndex2 = 0.obs;
@@ -52,7 +53,7 @@ class SysMessageSettingListPage extends GetView<dynamic>
   @override
   Widget build(BuildContext context) {
     final _toastCancel = DSToast.show(type: DSToastType.loading, text: '请稍后……');
-    Timer(Duration(seconds: 1), ()  {
+    Timer(Duration(seconds: 1), () {
       print("2秒后执行");
       _toastCancel();
     });
@@ -63,14 +64,14 @@ class SysMessageSettingListPage extends GetView<dynamic>
           FocusManager.instance.primaryFocus!.unfocus();
         },
         child: Container(
-          // decoration: BoxDecoration(
-          //   color: Colors.white,
-          //   image: DecorationImage(
-          //     alignment: Alignment.topCenter,
-          //     image: AssetImage('assets/images/bg.png'),
-          //     fit: BoxFit.fitWidth,
-          //   ),
-          // ),
+            // decoration: BoxDecoration(
+            //   color: Colors.white,
+            //   image: DecorationImage(
+            //     alignment: Alignment.topCenter,
+            //     image: AssetImage('assets/images/bg.png'),
+            //     fit: BoxFit.fitWidth,
+            //   ),
+            // ),
             child: Scaffold(
                 backgroundColor: Color(0xfff0f0f0),
                 appBar: AppBar(
@@ -91,96 +92,99 @@ class SysMessageSettingListPage extends GetView<dynamic>
                       color: Colors.black,
                     ),
                   ),
-                  actions: [
-
-                  ],
+                  actions: [],
                 ),
                 body: Column(
                   children: [
                     Container(
-                      alignment: Alignment.centerLeft,
-                      padding: EdgeInsets.only(left: 16, right: 16),
-                      color: Color(0xffF8F8F8),
-                      height: 40,
-                      width: MediaQuery.of(context).size.width,
-                      child: DSText(
-                          data: "接受的消息类型",
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: TextStyle(color: Color(0xff858C96), fontSize: 13),
-                          textAlign: TextAlign.left)
+                        alignment: Alignment.centerLeft,
+                        padding: EdgeInsets.only(left: 16, right: 16),
+                        color: Color(0xffF8F8F8),
+                        height: 40,
+                        width: MediaQuery.of(context).size.width,
+                        child: Text("接受的消息类型",
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style: TextStyle(
+                                color: Color(0xff858C96), fontSize: 13),
+                            textAlign: TextAlign.left)),
+                    // Obx((){return
+                    //   Switch(
+                    //       value: one.value,
+                    //       activeTrackColor: Color(0xfff0f0f0),
+                    //       inactiveThumbColor: Colors.grey,
+                    //       onChanged: (bool v) {
+                    //
+                    //         one(v);
+                    //
+                    //       });
+                    // })
+                    // ,
+                    Obx(() {
+                      return Expanded(
+                          child: ListView.separated(
+                              padding: const EdgeInsets.only(
+                                  left: 0, right: 0, top: 0),
+                              itemCount: _sysMessageSettingListController
+                                  .sysMsgNotiEntityArray.length,
+                              separatorBuilder: (context, index) {
+                                return Container(
+                                  // color: const Color(0xfff5f5f5),
+                                  height: 0,
+                                );
+                              },
+                              itemBuilder: (context, index) {
+                                // /*加载到底部时且集合数量小于100的话，获取更多数据*/
+                                // if (index == list.length - 1 && list.length < 100) {
+                                //   _getMoreData(index);
+                                // }
 
-                    ),
-                // Obx((){return
-                //   Switch(
-                //       value: one.value,
-                //       activeTrackColor: Color(0xfff0f0f0),
-                //       inactiveThumbColor: Colors.grey,
-                //       onChanged: (bool v) {
-                //
-                //         one(v);
-                //
-                //       });
-                // })
-                // ,
-Obx((){return
-  Expanded(
-      child: ListView.separated(
-          padding: const EdgeInsets.only(
-              left: 0, right: 0, top: 0),
-          itemCount: _sysMessageSettingListController.sysMsgNotiEntityArray.length,
-          separatorBuilder: (context, index) {
-            return Container(
-              // color: const Color(0xfff5f5f5),
-              height: 0,
-            );
-          },
-          itemBuilder: (context, index) {
-            // /*加载到底部时且集合数量小于100的话，获取更多数据*/
-            // if (index == list.length - 1 && list.length < 100) {
-            //   _getMoreData(index);
-            // }
-
-            return GestureDetector(
-              onTap: () {
+                                return GestureDetector(
+                                  onTap: () {
 //                        Get.toNamed<dynamic>(BusinessTeamManagerPageKeys.businessTeamManager);
 //                             Get.toNamed<dynamic>(
-                // MemberCardManagerKeys.memberCardDetailsManager,
-                // arguments: _memberCardListController
-                //     .memberCardList[index]);
-              },
-              child: cell(context,index),
-            ); //layoutCell(context,index);
-          }));
-})
-
+                                    // MemberCardManagerKeys.memberCardDetailsManager,
+                                    // arguments: _memberCardListController
+                                    //     .memberCardList[index]);
+                                  },
+                                  child: cell(context, index),
+                                ); //layoutCell(context,index);
+                              }));
+                    })
                   ],
                 ))));
   }
 
-
-  Widget cell(BuildContext context,int cell_index){
-    return Container(height: 72,color: Colors.white,padding: EdgeInsets.only(left:12,right:12),
-    child:
-    Obx((){return
-    Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-       Container(
-         constraints: BoxConstraints(
-           maxWidth: (MediaQuery.of(context).size.width-12*2-100),
-           // maxHeight: 46
-         ),
-         child: DSText(
-            data: _sysMessageSettingListController.sysMsgNotiEntityArray[cell_index].typeName,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-            style: TextStyle(color: Color(0xff484848), fontSize: 15),
-            textAlign: TextAlign.left),
-       ),
-
-        Switch(
-                value: _sysMessageSettingListController.sysMsgNotiEntityArray[cell_index].status as double>0?true:false,
+  Widget cell(BuildContext context, int cell_index) {
+    return Container(
+      height: 72,
+      color: Colors.white,
+      padding: EdgeInsets.only(left: 12, right: 12),
+      child: Obx(() {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              constraints: BoxConstraints(
+                maxWidth: (MediaQuery.of(context).size.width - 12 * 2 - 100),
+                // maxHeight: 46
+              ),
+              child: Text(
+                  _sysMessageSettingListController
+                          .sysMsgNotiEntityArray[cell_index].typeName ??
+                      '',
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: TextStyle(color: Color(0xff484848), fontSize: 15),
+                  textAlign: TextAlign.left),
+            ),
+            Switch(
+                value: _sysMessageSettingListController
+                            .sysMsgNotiEntityArray[cell_index]
+                            .status as double >
+                        0
+                    ? true
+                    : false,
                 activeTrackColor: Color(0xfff0f0f0),
                 inactiveThumbColor: Colors.grey,
                 onChanged: (bool v) {
@@ -188,15 +192,17 @@ Obx((){return
                   // temp[cell_index] = v;
                   // switchList(temp);
                   // print(switchList.value.toString());
-                  _sysMessageSettingListController.msgNotiSettingAction(type: _sysMessageSettingListController.sysMsgNotiEntityArray[cell_index].type as String, status: v==true?"1":"0",block: (dynamic v){
-                    _sysMessageSettingListController.msgNotiListAction();
-                  });
+                  _sysMessageSettingListController.msgNotiSettingAction(
+                      type: _sysMessageSettingListController
+                          .sysMsgNotiEntityArray[cell_index].type as String,
+                      status: v == true ? "1" : "0",
+                      block: (dynamic v) {
+                        _sysMessageSettingListController.msgNotiListAction();
+                      });
                 }),
-          ],)
-    ;
-    }),
+          ],
+        );
+      }),
     );
   }
-
-
 }

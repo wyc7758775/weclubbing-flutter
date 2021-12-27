@@ -42,7 +42,7 @@ class SettingPage extends GetView<SettingController> {
                 DSCell(
                   border: false,
                   title: '基本信息',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(SettingPageKeys.settingUserInfo);
                   },
@@ -55,14 +55,14 @@ class SettingPage extends GetView<SettingController> {
               children: [
                 DSCell(
                   title: '密码修改',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(SettingPageKeys.settingChangePassword);
                   },
                 ),
                 DSCell(
                   title: '支付密码',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(SettingPageKeys.settingChangePayPassword);
                   },
@@ -70,7 +70,7 @@ class SettingPage extends GetView<SettingController> {
                 DSCell(
                   border: false,
                   title: '认证中心',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(
                         SettingPageKeys.settingAuthenticationCenter);
@@ -84,7 +84,7 @@ class SettingPage extends GetView<SettingController> {
               children: [
                 DSCell(
                   title: '使用手册',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(SettingPageKeys.settingInstructionManual);
                   },
@@ -92,7 +92,7 @@ class SettingPage extends GetView<SettingController> {
                 DSCell(
                   border: false,
                   title: '隐私政策',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: ProtocolUrls.privacyProtocol.gotoSimpleWebView,
                 ),
               ],
@@ -103,13 +103,13 @@ class SettingPage extends GetView<SettingController> {
               children: [
                 DSCell(
                   title: '清除缓存',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {},
                 ),
                 DSCell(
                   border: false,
                   title: '版本说明',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     Get.toNamed<void>(SettingPageKeys.settingVersionInfo);
                   },
@@ -125,9 +125,7 @@ class SettingPage extends GetView<SettingController> {
                 size: DSButtonSize.large,
                 mainAxisSize: MainAxisSize.max,
                 onPress: () {
-                  Get.find<SignController>()
-                      .signOut()
-                      .then((value) => Get.back<void>());
+                  Get.find<SignController>().signOut();
                 },
               ),
             ),

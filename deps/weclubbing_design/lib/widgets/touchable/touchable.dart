@@ -3,13 +3,11 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../color_scheme/color_scheme.dart';
+import '../../theme/theme.dart';
 
 part 'touchable_highlight.dart';
-
 part 'touchable_theme.dart';
 
 ///
@@ -41,6 +39,8 @@ class DSTouchable extends ButtonStyleButton {
 
     /// 裁剪
     Clip clipBehavior = Clip.none,
+
+    /// 子组件
     required Widget child,
   }) : super(
           key: key,
@@ -70,28 +70,31 @@ class DSTouchable extends ButtonStyleButton {
 
   /// 拷贝样式
   static ButtonStyle styleFrom({
-    /// 主色
+    /// 背景主色
     Color? primaryColor,
 
-    /// 悬停色
+    /// 背景悬停色
     Color? hoverColor,
 
-    /// 焦点色
+    /// 背景焦点色
     Color? focusColor,
 
-    /// 高亮色
+    /// 背景高亮色
     Color? highlightColor,
 
-    /// 禁用色
+    /// 前景高亮色
+    Color? foregroundHighlightColor,
+
+    /// 背景禁用色
     Color? disabledColor,
 
     /// 背景色
     Color? backgroundColor,
 
-    /// 阴影色
+    /// 背景阴影色
     Color? shadowColor,
 
-    /// 阴影
+    /// 背景阴影
     double? elevation,
 
     /// 文本样式
@@ -139,33 +142,54 @@ class DSTouchable extends ButtonStyleButton {
     /// 飞溅效果
     InteractiveInkFeatureFactory? splashFactory,
   }) {
-    final MaterialStateProperty<Color?>? foregroundColor =
-        (disabledColor == null && primaryColor == null)
-            ? null
-            : _DSTouchableDefaultForeground(primaryColor, disabledColor);
-    final MaterialStateProperty<Color?>? overlayColor = (primaryColor == null)
-        ? null
-        : _DSTouchableDefaultOverlay(
-            primaryColor, hoverColor, focusColor, highlightColor);
-    final MaterialStateProperty<MouseCursor>? mouseCursor =
+    final MaterialStateProperty<Color?>? _foregroundColor =
+        _DSTouchableDefaultForeground(
+      primaryColor: primaryColor,
+      highlightColor: foregroundHighlightColor,
+      disabledColor: disabledColor,
+    );
+    final MaterialStateProperty<Color?>? _overlayColor =
+        _DSTouchableDefaultOverlay(
+      primaryColor: primaryColor,
+      hoverColor: hoverColor,
+      focusColor: focusColor,
+      highlightColor: highlightColor,
+    );
+    final MaterialStateProperty<MouseCursor>? _mouseCursor =
         (enabledMouseCursor == null && disabledMouseCursor == null)
             ? null
             : _DSTouchableDefaultMouseCursor(
-                enabledMouseCursor!, disabledMouseCursor!);
+                enabledCursor: enabledMouseCursor!,
+                disabledCursor: disabledMouseCursor!,
+              );
+    final MaterialStateProperty<BorderSide?>? _side = side == null
+        ? null
+        : _DSTouchableDefaultSide(
+            side: side,
+            highlightColor: highlightColor,
+            disabledColor: disabledColor,
+          );
+    final MaterialStateProperty<OutlinedBorder?>? _shape = shape == null
+        ? null
+        : _DSTouchableDefaultShape(
+            shape: shape,
+            highlightColor: highlightColor,
+            disabledColor: disabledColor,
+          );
     return ButtonStyle(
+      foregroundColor: _foregroundColor,
+      overlayColor: _overlayColor,
+      mouseCursor: _mouseCursor,
+      side: _side,
+      shape: _shape,
       textStyle: ButtonStyleButton.allOrNull<TextStyle>(textStyle),
       backgroundColor: ButtonStyleButton.allOrNull<Color>(backgroundColor),
-      foregroundColor: foregroundColor,
-      overlayColor: overlayColor,
       shadowColor: ButtonStyleButton.allOrNull<Color>(shadowColor),
       elevation: ButtonStyleButton.allOrNull<double>(elevation),
       padding: ButtonStyleButton.allOrNull<EdgeInsetsGeometry>(padding),
       minimumSize: ButtonStyleButton.allOrNull<Size>(minimumSize),
       fixedSize: ButtonStyleButton.allOrNull<Size>(fixedSize),
       maximumSize: ButtonStyleButton.allOrNull<Size>(maximumSize),
-      side: ButtonStyleButton.allOrNull<BorderSide>(side),
-      shape: ButtonStyleButton.allOrNull<OutlinedBorder>(shape),
-      mouseCursor: mouseCursor,
       visualDensity: visualDensity,
       tapTargetSize: tapTargetSize,
       animationDuration: animationDuration,
@@ -178,8 +202,6 @@ class DSTouchable extends ButtonStyleButton {
   /// 上下文默认样式
   @override
   ButtonStyle defaultStyleOf(BuildContext context) {
-    final DSThemeData themeData = DSTheme.of(context);
-    final DSColorSchemeData colorSchemeData = themeData.colorSchemeData;
     final EdgeInsetsGeometry scaledPadding = ButtonStyleButton.scaledPadding(
       const EdgeInsets.all(0),
       const EdgeInsets.symmetric(),
@@ -187,13 +209,14 @@ class DSTouchable extends ButtonStyleButton {
       MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
     );
     return styleFrom(
-      primaryColor: colorSchemeData.primary,
-      disabledColor: colorSchemeData.secondary,
+      primaryColor: context.color_grey1,
+      disabledColor: context.color_grey1,
       backgroundColor: Colors.transparent,
       highlightColor: Colors.transparent,
+      foregroundHighlightColor: context.color_grey1,
       shadowColor: Colors.transparent,
       elevation: 0,
-      textStyle: themeData.textThemeData.body,
+      textStyle: context.t16,
       padding: scaledPadding,
       minimumSize: const Size(0, 0),
       maximumSize: Size.infinite,
@@ -216,15 +239,22 @@ class DSTouchable extends ButtonStyleButton {
   }
 }
 
-/// 默认前景色
+/// 默认前景
 @immutable
 class _DSTouchableDefaultForeground extends MaterialStateProperty<Color?> {
-  _DSTouchableDefaultForeground(
+  _DSTouchableDefaultForeground({
     this.primaryColor,
+    this.highlightColor,
     this.disabledColor,
-  );
+  });
 
+  /// 主色
   final Color? primaryColor;
+
+  /// 高亮色
+  final Color? highlightColor;
+
+  /// 禁用色
   final Color? disabledColor;
 
   @override
@@ -232,23 +262,31 @@ class _DSTouchableDefaultForeground extends MaterialStateProperty<Color?> {
     if (states.contains(MaterialState.disabled)) {
       return disabledColor;
     }
+    if (states.contains(MaterialState.hovered) ||
+        states.contains(MaterialState.focused) ||
+        states.contains(MaterialState.pressed) ||
+        states.contains(MaterialState.dragged) ||
+        states.contains(MaterialState.selected)) {
+      return highlightColor;
+    }
     return primaryColor;
   }
 
   @override
   String toString() {
-    return '{disabled: $disabledColor, otherwise: $primaryColor}';
+    return '{disabled: $disabledColor, highlightColor: $highlightColor otherwise: $primaryColor}';
   }
 }
 
+/// 默认遮罩
 @immutable
 class _DSTouchableDefaultOverlay extends MaterialStateProperty<Color?> {
-  _DSTouchableDefaultOverlay(
+  _DSTouchableDefaultOverlay({
     this.primaryColor,
     this.hoverColor,
     this.focusColor,
     this.highlightColor,
-  );
+  });
 
   final Color? primaryColor;
   final Color? hoverColor;
@@ -275,10 +313,14 @@ class _DSTouchableDefaultOverlay extends MaterialStateProperty<Color?> {
   }
 }
 
+/// 默认游标
 @immutable
 class _DSTouchableDefaultMouseCursor extends MaterialStateProperty<MouseCursor>
     with Diagnosticable {
-  _DSTouchableDefaultMouseCursor(this.enabledCursor, this.disabledCursor);
+  _DSTouchableDefaultMouseCursor({
+    required this.enabledCursor,
+    required this.disabledCursor,
+  });
 
   final MouseCursor enabledCursor;
   final MouseCursor disabledCursor;
@@ -287,6 +329,85 @@ class _DSTouchableDefaultMouseCursor extends MaterialStateProperty<MouseCursor>
   MouseCursor resolve(Set<MaterialState> states) {
     if (states.contains(MaterialState.disabled)) return disabledCursor;
     return enabledCursor;
+  }
+}
+
+/// 默认边框
+@immutable
+class _DSTouchableDefaultSide extends MaterialStateProperty<BorderSide?> {
+  _DSTouchableDefaultSide({
+    required this.side,
+    this.highlightColor,
+    this.disabledColor,
+  });
+
+  /// 形状
+  final BorderSide side;
+
+  /// 高亮色
+  final Color? highlightColor;
+
+  /// 禁用色
+  final Color? disabledColor;
+
+  @override
+  BorderSide? resolve(Set<MaterialState> states) {
+    if (states.contains(MaterialState.disabled)) {
+      return side.copyWith(color: disabledColor);
+    }
+    if (states.contains(MaterialState.hovered) ||
+        states.contains(MaterialState.focused) ||
+        states.contains(MaterialState.pressed) ||
+        states.contains(MaterialState.dragged) ||
+        states.contains(MaterialState.selected)) {
+      return side.copyWith(color: highlightColor);
+    }
+    return side;
+  }
+
+  @override
+  String toString() {
+    return '{disabled: $disabledColor, highlightColor: $highlightColor';
+  }
+}
+
+/// 默认形状
+@immutable
+class _DSTouchableDefaultShape extends MaterialStateProperty<OutlinedBorder?> {
+  _DSTouchableDefaultShape({
+    required this.shape,
+    this.highlightColor,
+    this.disabledColor,
+  });
+
+  /// 形状
+  final OutlinedBorder shape;
+
+  /// 高亮色
+  final Color? highlightColor;
+
+  /// 禁用色
+  final Color? disabledColor;
+
+  @override
+  OutlinedBorder? resolve(Set<MaterialState> states) {
+    final _side = shape.side;
+    if (states.contains(MaterialState.disabled)) {
+      return shape.copyWith(side: _side.copyWith(color: disabledColor));
+    }
+    if (states.contains(MaterialState.hovered) ||
+        states.contains(MaterialState.focused) ||
+        states.contains(MaterialState.pressed) ||
+        states.contains(MaterialState.dragged) ||
+        states.contains(MaterialState.selected)) {
+      return shape.copyWith(side: _side.copyWith(color: highlightColor));
+    }
+    return shape;
+  }
+
+  @override
+  String toString() {
+    return '{disabled: $disabledColor, highlightColor: $highlightColor';
   }
 }
 

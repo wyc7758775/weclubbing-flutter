@@ -20,7 +20,7 @@ class DSDividerThemeData with Diagnosticable {
   const DSDividerThemeData.light({
     this.margin = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
-    this.textColor = const Color(0xFFABB1B8),
+    this.textColor = const Color(0xFF858C96),
     this.fontSize = 14,
     this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
@@ -33,7 +33,7 @@ class DSDividerThemeData with Diagnosticable {
   const DSDividerThemeData.dark({
     this.margin = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
-    this.textColor = const Color(0xFFABB1B8),
+    this.textColor = const Color(0xFF858C96),
     this.fontSize = 14,
     this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),

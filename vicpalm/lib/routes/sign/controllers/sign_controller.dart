@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/pages/search.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/controllers/im_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/constants/page_keys.dart';
@@ -145,8 +146,9 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     }
     if (!checkPassword(signInPassword)) {
       return false;
-    } // 获取RSAPublicKey实例以加密密码
-    final rsaPK = _appController.computedRSAPublicKey;
+    }
+    // 获取RSAPublicKey实例以加密密码
+    final rsaPK = await _appController.computedRSAPublicKeyAsync;
     if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
       DSToast.show(text: '获取加密信息失败');
       return false;
@@ -336,6 +338,7 @@ class SignController extends GetxController with SignService, SignMixinUtil {
     await Future<void>.delayed(const Duration(seconds: 1));
     await _toastCancel();
     await _signOutCallback();
+    backToHomeRoute();
   }
 
   /// 登录成功调用，用于获取数据，返回是否成功
@@ -385,6 +388,13 @@ class SignController extends GetxController with SignService, SignMixinUtil {
       }
       isSignInRoute = Get.currentRoute == SignPageKeys.signIn;
       return false;
+    });
+  }
+
+  /// 返回到首页
+  void backToHomeRoute() {
+    Get.until((route) {
+      return Get.currentRoute == HomePageKeys.home;
     });
   }
 }

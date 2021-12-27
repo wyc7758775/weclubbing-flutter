@@ -118,12 +118,11 @@ class IMChatGroupsList extends GetView<IMChatGrouosListController> {
 
   Widget _getTitle(GetImGroupsListEntityData item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.name ?? '',
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.name ?? '',
       ),
     );
   }

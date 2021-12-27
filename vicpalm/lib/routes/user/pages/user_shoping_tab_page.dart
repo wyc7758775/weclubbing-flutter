@@ -85,15 +85,15 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DSText(
-                        data: "wx冥王",
+                      Text(
+                        "wx冥王",
                         style: TextStyle(color: DSColors.white, fontSize: 14),
                       ),
                       const SizedBox(
                         height: 8,
                       ),
-                      DSText(
-                        data: "Tel:13333333333",
+                      Text(
+                        "Tel:13333333333",
                         style: TextStyle(color: DSColors.white, fontSize: 10),
                       ),
                     ],
@@ -113,7 +113,7 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                 DSTouchable(
                   onPress: toSetting,
                   child: Icon(
-                    DSIcons.setting,
+                    WBIcons.icon_set_up,
                     color: DSColors.white,
                     size: 20,
                   ),
@@ -133,13 +133,13 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                 },
                 child: Column(
                   children: [
-                    DSText(
-                      data: count[index].toString(),
+                    Text(
+                      count[index].toString(),
                       style: TextStyle(fontSize: 16, color: DSColors.white),
                     ),
                     const SizedBox(height: 8),
-                    DSText(
-                      data: titles[index],
+                    Text(
+                      titles[index],
                       style: TextStyle(fontSize: 10, color: DSColors.white),
                     )
                   ],
@@ -175,12 +175,12 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
             child: Row(
               children: [
                 Expanded(
-                    child: DSText(
-                  data: "我的订单",
+                    child: Text(
+                  "我的订单",
                   style: TextStyle(color: DSColors.black, fontSize: 14),
                 )),
-                DSText(
-                  data: "全部订单",
+                Text(
+                  "全部订单",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
                 Icon(
@@ -209,8 +209,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                       color: DSColors.black,
                     ),
                     const SizedBox(height: 10),
-                    DSText(
-                      data: titles[index],
+                    Text(
+                      titles[index],
                       style: TextStyle(color: DSColors.black3, fontSize: 10),
                     ),
                   ],
@@ -240,12 +240,12 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
               child: Row(
                 children: [
                   Expanded(
-                      child: DSText(
-                    data: "我的收益",
+                      child: Text(
+                    "我的收益",
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   )),
-                  DSText(
-                    data: "进入收益",
+                  Text(
+                    "进入收益",
                     style: TextStyle(color: DSColors.black9, fontSize: 12),
                   ),
                   Icon(
@@ -263,8 +263,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
               double value = 0;
               Widget temp = Row(
                 children: [
-                  DSText(
-                    data: value.toDouble().toInt().toString(),
+                  Text(
+                    value.toDouble().toInt().toString(),
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   ),
                   if (index != 3)
@@ -272,8 +272,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                       width: 3,
                     ),
                   if (index != 3)
-                    DSText(
-                      data: "元",
+                    Text(
+                      "元",
                       style: TextStyle(fontSize: 9, color: DSColors.black6),
                     ),
                 ],
@@ -286,8 +286,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                   children: [
                     temp,
                     const SizedBox(height: 10),
-                    DSText(
-                      data: titles[index],
+                    Text(
+                      titles[index],
                       style: TextStyle(color: DSColors.black3, fontSize: 10),
                     ),
                   ],
@@ -339,8 +339,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      DSText(
-                        data: "立即申请",
+                      Text(
+                        "立即申请",
                         style: TextStyle(fontSize: 10, color: DSColors.white),
                       ),
                       Container(
@@ -415,8 +415,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    DSText(
-                      data: titles[index],
+                    Text(
+                      titles[index],
                       style: TextStyle(color: DSColors.black3, fontSize: 10),
                     )
                   ],
@@ -438,8 +438,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
         children: [
           Padding(
             padding: const EdgeInsets.only(left: 15, top: 15),
-            child: DSText(
-              data: "辅助功能",
+            child: Text(
+              "辅助功能",
               style: TextStyle(fontSize: 14, color: DSColors.black),
             ),
           ),
@@ -488,8 +488,8 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                       borderRadius: const BorderRadius.all(Radius.circular(15)),
                       color: DSColors.white),
                   child: Center(
-                    child: DSText(
-                      data: "立即入住",
+                    child: Text(
+                      "立即入住",
                       style:
                           TextStyle(color: DSColors.primaryColor, fontSize: 10),
                     ),

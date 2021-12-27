@@ -149,7 +149,7 @@ class UserInfoResponseDataMerchants
 class UserInfoResponseDataStepInfo
     with JsonConvert<UserInfoResponseDataStepInfo> {
   int? feeUnpay;
-  int? fee;
+  String? fee;
   int? steps;
   int? feePay;
   int? stepIndex;
@@ -170,14 +170,14 @@ class UserInfoResponseDataStepInfoStepList
   String? merchantCode;
   String? code;
   String? batchCode;
-  int? fee;
+  String? fee;
   String? memo;
   int? steps;
   String? payType;
   String? createdTime;
   String? json;
   int? online;
-  int? step;
+  String? step;
   String? id;
   String? merchantType;
   int? status;
@@ -188,7 +188,7 @@ class UserInfoResponseDataStepInfoStepList
 class UserInfoResponseDataStepInfoXList
     with JsonConvert<UserInfoResponseDataStepInfoXList> {
   String? code;
-  int? fee;
+  String? fee;
   String? timeField;
   String? name;
   String? timeType;

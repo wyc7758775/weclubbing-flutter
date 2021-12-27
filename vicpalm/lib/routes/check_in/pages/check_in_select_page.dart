@@ -64,7 +64,8 @@ class CheckInSelectPageState extends StatelessWidget {
 
   ///入驻按钮点击处理
   void checkInOnPress() {
-    final CheckInFeeListEntity typeData = _checkInController.checkInFeeList[_checkInController.currentIndex];
+    final CheckInFeeListEntity typeData =
+        _checkInController.checkInFeeList[_checkInController.currentIndex];
     final Map<String, dynamic> params = <String, dynamic>{};
     params['checkInType'] = typeData.merchantType;
     params['servicesList'] = _checkInController.serviceCheckInSelectList;
@@ -93,13 +94,15 @@ class CheckInSelectPageState extends StatelessWidget {
               ),
             ),
             const Text("入驻掌创人生",
-                style: TextStyle(color: Colors.white, fontSize: CustomTheme.fontSize18)),
+                style: TextStyle(
+                    color: Colors.white, fontSize: CustomTheme.fontSize18)),
             DSTouchable(
               onPress: () {
                 Get.back<dynamic>();
               },
               child: const Text("公共事务",
-                  style: TextStyle(color: Colors.white, fontSize: CustomTheme.fontSize12)),
+                  style: TextStyle(
+                      color: Colors.white, fontSize: CustomTheme.fontSize12)),
             ),
           ],
         ),
@@ -190,7 +193,8 @@ class CheckInSelectPageState extends StatelessWidget {
                             },
                             child: Text(roleName!,
                                 style: const TextStyle(
-                                    color: Color(0xFF37424D), fontSize: CustomTheme.fontSize16)),
+                                    color: Color(0xFF37424D),
+                                    fontSize: CustomTheme.fontSize16)),
                           ),
                           if (_checkInController.currentIndex == index)
                             Container(
@@ -224,15 +228,16 @@ class CheckInSelectPageState extends StatelessWidget {
     ///H5链接
     final String? url = _checkInController.checkInFeeList[index].url;
     return const Expanded(
-      child: WebView(
-        initialUrl: 'https://h5.vicpalm.com/weclubbing/businessInchoosing?merchantType=merchant',
-      )
-      // child: Obx(
-      //       () => const WebView(
-      //         initialUrl: 'https://flutter.cn',
-      //       )
-      // ),
-    );
+        child: WebView(
+      initialUrl:
+          'https://h5.vicpalm.com/weclubbing/businessInchoosing?merchantType=merchant',
+    )
+        // child: Obx(
+        //       () => const WebView(
+        //         initialUrl: 'https://flutter.cn',
+        //       )
+        // ),
+        );
   }
 
   ///增值服务列表
@@ -249,9 +254,10 @@ class CheckInSelectPageState extends StatelessWidget {
           margin: const EdgeInsets.only(right: 12),
           child: Row(
             children: [
-              const DSText(
-                  data: '增值服务',
-                  style: TextStyle(color: Color(0xFF37424D), fontSize: CustomTheme.fontSize12)),
+              const Text('增值服务',
+                  style: TextStyle(
+                      color: Color(0xFF37424D),
+                      fontSize: CustomTheme.fontSize12)),
               Padding(
                 padding: const EdgeInsets.only(left: 12),
                 child: Stack(
@@ -267,7 +273,7 @@ class CheckInSelectPageState extends StatelessWidget {
                       width: 280,
                       height: 36,
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 8, right:8),
+                        padding: const EdgeInsets.only(left: 8, right: 8),
                         child: Row(
                           children: [
                             DSIcon(
@@ -283,7 +289,8 @@ class CheckInSelectPageState extends StatelessWidget {
                               padding: const EdgeInsets.only(left: 8),
                               child: Text(name! + feeStr + timeText!,
                                   style: const TextStyle(
-                                      color: Color(0xFF37424D), fontSize:CustomTheme.fontSize12)),
+                                      color: Color(0xFF37424D),
+                                      fontSize: CustomTheme.fontSize12)),
                             ),
                             const Spacer(),
                             // Expanded(
@@ -291,7 +298,8 @@ class CheckInSelectPageState extends StatelessWidget {
                             // )
                             const Text('详情 >',
                                 style: TextStyle(
-                                    color: Color(0xFF37424D), fontSize: CustomTheme.fontSize12)),
+                                    color: Color(0xFF37424D),
+                                    fontSize: CustomTheme.fontSize12)),
                           ],
                         ),
                       ),
@@ -323,16 +331,12 @@ class CheckInSelectPageState extends StatelessWidget {
                   child: Padding(
                       padding: const EdgeInsets.only(left: 16, right: 16),
                       child: DSButton(
-                          size: DSButtonSize.large,
-                          mainAxisSize: MainAxisSize.max,
-                          type: DSButtonType.primary,
-                          onPress: checkInOnPress,
-                          child: const Text('立即成为商家'),
-                      )
-                  )
-              ),
-            ]
-        ))
-    );
+                        size: DSButtonSize.large,
+                        mainAxisSize: MainAxisSize.max,
+                        type: DSButtonType.primary,
+                        onPress: checkInOnPress,
+                        child: const Text('立即成为商家'),
+                      ))),
+            ])));
   }
 }
