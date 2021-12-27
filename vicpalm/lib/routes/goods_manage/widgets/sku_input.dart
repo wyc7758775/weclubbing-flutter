@@ -33,6 +33,7 @@ class SKUField extends StatefulWidget {
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
       this.laberText = '',
+      this.inputFormatters,
       this.onChanged, this.textEditingController})
       : super(key: key);
 
@@ -50,6 +51,9 @@ class SKUField extends StatefulWidget {
 
   /// 是否展示输入框西下面的内容
   bool isShowLaber;
+
+  /// 输入格式约束，默认为金额约束，库存（stock）和重量（weight）例外则传入
+  List<TextInputFormatter>? inputFormatters;
 
   ///
   final ValueChanged<String>? onChanged;
@@ -122,9 +126,8 @@ class _SKUFieldState extends State<SKUField> {
                         contentPadding: EdgeInsets.all(context.wbSize.s10),
                       ),
                       onChanged: widget.onChanged,
-                      inputFormatters: [
-                        DSTextInputMaskFormatter(mask: '[999999].[99]')
-                      ],
+                      inputFormatters: widget.inputFormatters ??
+                          [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                     ),
                   ),
                 ],
@@ -175,9 +178,8 @@ class _SKUFieldState extends State<SKUField> {
                       contentPadding: EdgeInsets.all(context.wbSize.s10),
                   ),
                   onChanged: widget.onChanged,
-                  inputFormatters: [
-                    DSTextInputMaskFormatter(mask: '[999999].[99]')
-                  ],
+                  inputFormatters: widget.inputFormatters ??
+                      [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                 ),
               ),
             ],
@@ -235,9 +237,8 @@ class _SKUFieldState extends State<SKUField> {
                       contentPadding: EdgeInsets.all(context.wbSize.s10),
                     ),
                     onChanged: widget.onChanged,
-                    inputFormatters: [
-                      DSTextInputMaskFormatter(mask: '[999999].[99]')
-                    ],
+                    inputFormatters: widget.inputFormatters ??
+                        [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                   ),
                 ),
               ],
