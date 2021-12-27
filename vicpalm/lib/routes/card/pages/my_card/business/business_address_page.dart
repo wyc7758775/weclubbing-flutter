@@ -61,9 +61,7 @@ class _BusinessColleagueAddressPageState
                       return Container(
                         child: Column(
                           children: [
-                            Container(
-                              height: 300,
-                            ),
+                            getHeader(context),
                             getSusItem(context, model.getSuspensionTag())
                           ],
                         ),
@@ -122,6 +120,15 @@ class _BusinessColleagueAddressPageState
           fontSize: 14.0,
           color: Color(0xFF666666),
         ),
+      ),
+    );
+  }
+
+  Widget getHeader(BuildContext context) {
+    return Container(
+      height: 300,
+      child: Column(
+        children: [],
       ),
     );
   }
