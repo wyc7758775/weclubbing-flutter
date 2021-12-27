@@ -34,6 +34,14 @@ class _BusinessColleagueAddressPageState
   final ItemScrollController itemScrollController = ItemScrollController();
 
   @override
+  void initState() {
+    super.initState();
+    initData();
+  }
+
+  void initData() async {}
+
+  @override
   Widget build(BuildContext context) {
     return PageWidget(titleLabel: '企业同事', body: _getContent(context));
   }
@@ -49,11 +57,26 @@ class _BusinessColleagueAddressPageState
                   itemCount: _businessController.dataList.length,
                   itemBuilder: (BuildContext context, int index) {
                     Languages model = _businessController.dataList[index];
+                    if (index == 0) {
+                      return Container(
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 300,
+                            ),
+                            getSusItem(context, model.getSuspensionTag())
+                          ],
+                        ),
+                      );
+                    }
                     return _itemBuilder(model, index);
                   },
                   itemScrollController: itemScrollController,
                   susItemBuilder: (BuildContext context, int index) {
                     Languages model = _businessController.dataList[index];
+                    if (index == 0) {
+                      return Container();
+                    }
                     return getSusItem(context, model.getSuspensionTag());
                   },
                   indexBarOptions: IndexBarOptions(
@@ -80,7 +103,6 @@ class _BusinessColleagueAddressPageState
                   ),
                 ),
               ),
-              _allSelectedButtom(),
             ],
           ),
         ));
@@ -119,7 +141,7 @@ class _BusinessColleagueAddressPageState
     return Column(
       children: <Widget>[
         DSCell(
-          leftIconWidget: _selectBox(item),
+          leftIconWidget: _imageLeft(item),
           titleWidget: _titleContent(item),
           onPress: () => _handlePress(item, index),
         ),
@@ -182,8 +204,6 @@ class _BusinessColleagueAddressPageState
         children: [
           Row(
             children: [
-              _imageLeft(item),
-              const SizedBox(width: 12),
               _getTitle(item),
             ],
           ),
@@ -202,54 +222,6 @@ class _BusinessColleagueAddressPageState
       ),
     );
   }
-
-  Widget _allSelectedButtom() {
-    return Container(
-      height: 50,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              // Expanded(),
-              const SizedBox(
-                width: 12,
-              ),
-              const SizedBox(
-                width: 12,
-              ),
-              // DSText(
-              //   data: '共计' + _memberController.selectCount.toString() + '人',
-              //   style: TextStyle(color: DSColors.black, fontSize: 14),
-              //   textAlign: TextAlign.left,
-              // ),
-              Expanded(child: Container()),
-              SizedBox(
-                  height: 40,
-                  width: 120,
-                  child: DSButton(
-                    // size: DSButtonSize.large,
-                    // mainAxisSize: MainAxisSize.max,
-                    type: DSButtonType.primary,
-                    onPress: _sureAdd,
-                    child: Text(
-                      '确认添加',
-                      style: TextStyle(color: DSColors.white, fontSize: 14),
-                      textAlign: TextAlign.left,
-                    ),
-                  )),
-              const SizedBox(
-                width: 12,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _sureAdd() {}
 
   void _handlePress(Languages item, int index) {
     if (item.id != null) {

@@ -153,6 +153,7 @@ class BusinessCardController extends GetxController
     _cardWx(tempWx);
     _cardDetailController.signContextLast = signContextDefault();
     getCountByParentUserIdAndCode();
+
     getTheEliteMemberList(skip: 1, limit: 10000);
   }
 
@@ -539,14 +540,16 @@ class BusinessCardController extends GetxController
             final String tag = PinyinHelper.getFirstWordPinyin(model.name)
                 .substring(0, 1)
                 .toUpperCase();
-            model.id = v.id as int?;
-            model.headimg = v.headimg;
-            model.merchantCode = v.merchantCode;
-            model.userId = v.userId;
-            if (RegExp("[A-Z]").hasMatch(tag)) {
-              model.tagIndex = tag;
-            } else {
-              model.tagIndex = "#";
+            if (v.id != null) {
+              model.id = int.parse(v.id!);
+              model.headimg = v.headimg;
+              model.merchantCode = v.merchantCode;
+              model.userId = v.userId;
+              if (RegExp("[A-Z]").hasMatch(tag)) {
+                model.tagIndex = tag;
+              } else {
+                model.tagIndex = "#";
+              }
             }
             return model;
           }).toList());
