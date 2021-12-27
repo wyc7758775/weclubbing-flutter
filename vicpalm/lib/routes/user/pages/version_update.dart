@@ -48,8 +48,8 @@ class VersionUpdate extends GetView<VersionUpdateController> {
                 decoration: BoxDecoration(
                   border: Border(bottom: BorderSide(color: DSColors.color_E5)),
                 ),
-                child: DSText(
-                  data: "请选择更新版本",
+                child: Text(
+                  "请选择更新版本",
                   style: TextStyle(color: DSColors.primaryColor, fontSize: 16),
                 ),
               ),
@@ -78,8 +78,8 @@ class VersionUpdate extends GetView<VersionUpdateController> {
                         width: 4,
                       ),
                       Expanded(
-                        child: DSText(
-                          data: "正式版本：3.0.30",
+                        child: Text(
+                          "正式版本：3.0.30",
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 12),
                         ),
@@ -120,8 +120,8 @@ class VersionUpdate extends GetView<VersionUpdateController> {
                         width: 4,
                       ),
                       Expanded(
-                        child: DSText(
-                          data: "体验版本：3.0.30",
+                        child: Text(
+                          "体验版本：3.0.30",
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 12),
                         ),
@@ -142,8 +142,8 @@ class VersionUpdate extends GetView<VersionUpdateController> {
               const SizedBox(
                 height: 12,
               ),
-              DSText(
-                data: "当前版本3.0.30",
+              Text(
+                "当前版本3.0.30",
                 style: TextStyle(color: DSColors.black9, fontSize: 12),
               ),
               const SizedBox(
@@ -156,8 +156,8 @@ class VersionUpdate extends GetView<VersionUpdateController> {
                     borderRadius: BorderRadius.circular(20),
                     color: DSColors.primaryColor),
                 child: Center(
-                  child: DSText(
-                    data: "确定",
+                  child: Text(
+                    "确定",
                     style: TextStyle(color: DSColors.white, fontSize: 14),
                   ),
                 ),

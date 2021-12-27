@@ -40,6 +40,8 @@ class DSTabBar extends StatefulWidget implements PreferredSizeWidget {
 
   ///
   final bool isScrollable;
+
+  ///
   final EdgeInsetsGeometry? padding;
 
   ///
@@ -133,16 +135,9 @@ class _DSTabBarState extends State<DSTabBar> {
       return tabBarTheme.indicator!;
     }
 
-    Color color = widget.indicatorColor ??
-        DSTabBarTheme
-            .of(context)
-            .indicatorColor ??
-        Colors.transparent;
+    Color color = widget.indicatorColor ?? tabBarTheme.indicatorColor!;
     if (widget.automaticIndicatorColorAdjustment &&
-        color.value == Material
-            .of(context)
-            ?.color
-            ?.value) {
+        color.value == Material.of(context)?.color?.value) {
       color = Colors.white;
     }
 
@@ -162,8 +157,7 @@ class _DSTabBarState extends State<DSTabBar> {
     assert(() {
       if (newController == null) {
         throw FlutterError('No TabController for ${widget.runtimeType}.\n'
-            'When creating a ${widget
-            .runtimeType}, you must either provide an explicit '
+            'When creating a ${widget.runtimeType}, you must either provide an explicit '
             'TabController using the "controller" property, or you must ensure that there '
             'is a DefaultTabController above the ${widget.runtimeType}.\n'
             'In this case, there was neither an explicit controller nor a default controller.');
@@ -191,17 +185,15 @@ class _DSTabBarState extends State<DSTabBar> {
     _indicatorPainter = !_controllerIsValid
         ? null
         : _IndicatorPainter(
-      controller: _controller!,
-      indicator: _indicator,
-      indicatorSize:
-      widget.indicatorSize ?? DSTabBarTheme
-          .of(context)
-          .indicatorSize,
-      tabKeys: _tabKeys,
-      old: _indicatorPainter,
-      scrollDirection: widget.scrollDirection,
-      mainAxisAlignment: widget.mainAxisAlignment,
-    );
+            controller: _controller!,
+            indicator: _indicator,
+            indicatorSize:
+                widget.indicatorSize ?? DSTabBarTheme.of(context).indicatorSize,
+            tabKeys: _tabKeys,
+            old: _indicatorPainter,
+            scrollDirection: widget.scrollDirection,
+            mainAxisAlignment: widget.mainAxisAlignment,
+          );
   }
 
   @override
@@ -247,8 +239,8 @@ class _DSTabBarState extends State<DSTabBar> {
 
   int get maxTabIndex => _indicatorPainter!.maxTabIndex;
 
-  double _tabScrollOffset(int? index, double viewportWidth, double minExtent,
-      double maxExtent) {
+  double _tabScrollOffset(
+      int? index, double viewportWidth, double minExtent, double maxExtent) {
     if (!widget.isScrollable) {
       return 0.0;
     }
@@ -269,8 +261,8 @@ class _DSTabBarState extends State<DSTabBar> {
         position.minScrollExtent, position.maxScrollExtent);
   }
 
-  double _initialScrollOffset(double viewportWidth, double minExtent,
-      double maxExtent) {
+  double _initialScrollOffset(
+      double viewportWidth, double minExtent, double maxExtent) {
     return _tabScrollOffset(_currentIndex, viewportWidth, minExtent, maxExtent);
   }
 
@@ -329,8 +321,8 @@ class _DSTabBarState extends State<DSTabBar> {
     setState(() {});
   }
 
-  void _saveTabOffsets(List<double> tabOffsets, TextDirection textDirection,
-      double width) {
+  void _saveTabOffsets(
+      List<double> tabOffsets, TextDirection textDirection, double width) {
     _tabStripWidth = width;
     _indicatorPainter?.saveTabOffsets(tabOffsets, textDirection);
   }
@@ -343,8 +335,8 @@ class _DSTabBarState extends State<DSTabBar> {
     }
   }
 
-  Widget _buildStyledTab(Widget child, bool selected,
-      Animation<double> animation) {
+  Widget _buildStyledTab(
+      Widget child, bool selected, Animation<double> animation) {
     return _TabStyle(
       animation: animation,
       selected: selected,
@@ -362,23 +354,21 @@ class _DSTabBarState extends State<DSTabBar> {
     assert(() {
       if (_controller!.length != widget.tabs.length) {
         throw FlutterError(
-            "Controller's length property (${_controller!
-                .length}) does not match the "
-                "number of tabs (${widget.tabs
-                .length}) present in TabBar's tabs property.");
+            "Controller's length property (${_controller!.length}) does not match the "
+            "number of tabs (${widget.tabs.length}) present in TabBar's tabs property.");
       }
       return true;
     }());
     final MaterialLocalizations localizations =
-    MaterialLocalizations.of(context);
+        MaterialLocalizations.of(context);
     if (_controller!.length == 0) {
       return widget.scrollDirection == Axis.horizontal
           ? Container(
-        height: _kTabHeight + widget.indicatorWeight,
-      )
+              height: _kTabHeight + widget.indicatorWeight,
+            )
           : Container(
-        width: _kTabHeight + widget.indicatorWeight,
-      );
+              width: _kTabHeight + widget.indicatorWeight,
+            );
     }
 
     final DSTabBarThemeData tabBarTheme = DSTabBarTheme.of(context);
@@ -388,9 +378,7 @@ class _DSTabBarState extends State<DSTabBar> {
         Center(
           heightFactor: 1.0,
           child: Padding(
-            padding: widget.labelPadding ??
-                tabBarTheme.labelPadding ??
-                kTabLabelPadding,
+            padding: widget.labelPadding ?? tabBarTheme.labelPadding!,
             child: KeyedSubtree(
               key: _tabKeys[index],
               child: widget.tabs[index],
@@ -412,20 +400,20 @@ class _DSTabBarState extends State<DSTabBar> {
       } else {
         final int tabIndex = _currentIndex!;
         final Animation<double> centerAnimation =
-        _DragAnimation(_controller!, tabIndex);
+            _DragAnimation(_controller!, tabIndex);
         wrappedTabs[tabIndex] =
             _buildStyledTab(wrappedTabs[tabIndex], true, centerAnimation);
         if (_currentIndex! > 0) {
           final int tabIndex = _currentIndex! - 1;
           final Animation<double> previousAnimation =
-          ReverseAnimation(_DragAnimation(_controller!, tabIndex));
+              ReverseAnimation(_DragAnimation(_controller!, tabIndex));
           wrappedTabs[tabIndex] =
               _buildStyledTab(wrappedTabs[tabIndex], false, previousAnimation);
         }
         if (_currentIndex! < widget.tabs.length - 1) {
           final int tabIndex = _currentIndex! + 1;
           final Animation<double> nextAnimation =
-          ReverseAnimation(_DragAnimation(_controller!, tabIndex));
+              ReverseAnimation(_DragAnimation(_controller!, tabIndex));
           wrappedTabs[tabIndex] =
               _buildStyledTab(wrappedTabs[tabIndex], false, nextAnimation);
         }
@@ -471,8 +459,7 @@ class _DSTabBarState extends State<DSTabBar> {
       child: _TabLabelBar(
         onPerformLayout: _saveTabOffsets,
         scrollDirection: widget.scrollDirection,
-        mainAxisAlignment:
-        widget.mainAxisAlignment ?? MainAxisAlignment.start,
+        mainAxisAlignment: widget.mainAxisAlignment ?? MainAxisAlignment.start,
         children: wrappedTabs,
       ),
     );

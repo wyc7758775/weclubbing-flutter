@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 ///
 class BaseInfoInput extends StatelessWidget {
@@ -33,7 +32,8 @@ class BaseInfoInput extends StatelessWidget {
     final Map<String, dynamic> params = <String, dynamic>{};
     params['name'] = _checkInController.name;
     params['shortName'] = _checkInController.shortName;
-    final dynamic data = await Get.to<dynamic>(const MerchantNameInputPage(), arguments: params);
+    final dynamic data =
+        await Get.to<dynamic>(const MerchantNameInputPage(), arguments: params);
     if (data != null) {
       final String name = data['name'] as String;
       final String shortName = data['shortName'] as String;
@@ -85,8 +85,8 @@ class BaseInfoInput extends StatelessWidget {
                     size: 18,
                   ),
                   const SizedBox(width: 12),
-                  DSText(
-                    data: nameStr,
+                  Text(
+                    nameStr,
                     style: TextStyle(
                       fontSize: CustomTheme.fontSize16,
                       color: DSColors.color_37424D,
@@ -100,8 +100,8 @@ class BaseInfoInput extends StatelessWidget {
                           maxWidth: 200,
                         ),
                         child: Obx(
-                          () => DSText(
-                            data: _checkInController.name,
+                          () => Text(
+                            _checkInController.name,
                             softWrap: true,
                             style: TextStyle(
                               fontSize: CustomTheme.fontSize16,
@@ -133,8 +133,8 @@ class BaseInfoInput extends StatelessWidget {
                     size: 18,
                   ),
                   const SizedBox(width: 12),
-                  DSText(
-                    data: tagNameStr,
+                  Text(
+                    tagNameStr,
                     style: TextStyle(
                       fontSize: CustomTheme.fontSize16,
                       color: DSColors.color_37424D,
@@ -147,8 +147,8 @@ class BaseInfoInput extends StatelessWidget {
                       constraints: const BoxConstraints(
                         maxWidth: 200,
                       ),
-                      child: DSText(
-                        data: '乱玩玩的',
+                      child: Text(
+                        '乱玩玩的',
                         softWrap: true,
                         style: TextStyle(
                           fontSize: CustomTheme.fontSize16,
@@ -178,8 +178,8 @@ class BaseInfoInput extends StatelessWidget {
                   size: 18,
                 ),
                 const SizedBox(width: 12),
-                DSText(
-                  data: '联系电话',
+                Text(
+                  '联系电话',
                   style: TextStyle(
                     fontSize: CustomTheme.fontSize16,
                     color: DSColors.color_37424D,
@@ -195,12 +195,14 @@ class BaseInfoInput extends StatelessWidget {
                       textAlign: TextAlign.end,
                       keyboardType: TextInputType.phone,
                       style: TextStyle(
-                          color: DSColors.black3, fontSize: CustomTheme.fontSize12),
+                          color: DSColors.black3,
+                          fontSize: CustomTheme.fontSize12),
                       decoration: InputDecoration(
                           isDense: true,
                           border: InputBorder.none,
                           hintText: "请输入电话",
-                          hintStyle: TextStyle(color: DSColors.color_CC,
+                          hintStyle: TextStyle(
+                              color: DSColors.color_CC,
                               fontSize: CustomTheme.fontSize14),
                           contentPadding: EdgeInsets.zero),
                       onChanged: (val) {

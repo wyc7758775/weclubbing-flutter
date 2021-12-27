@@ -1,8 +1,4 @@
-import 'dart:ui';
-
-import 'package:flutter/material.dart';
-import 'package:flutter/src/foundation/diagnostics.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+part of 'notice_bar.dart';
 
 /// 设计规范-组件规范-搜索规范
 class DSNoticeBarThemeData with Diagnosticable {
@@ -53,9 +49,9 @@ class DSNoticeBarThemeData with Diagnosticable {
       leadingIconColor: leadingIconColor ?? this.leadingIconColor,
       leadingIconSize: leadingIconSize ?? this.leadingIconSize,
       actionIconColor: actionIconColor ?? this.actionIconColor,
-        actionIconSize: actionIconSize ?? this.actionIconSize,
-        contentMargin : contentMargin ?? this.contentMargin,
-        textStyle: textStyle ?? this.textStyle,
+      actionIconSize: actionIconSize ?? this.actionIconSize,
+      contentMargin: contentMargin ?? this.contentMargin,
+      textStyle: textStyle ?? this.textStyle,
     );
   }
 
@@ -68,31 +64,34 @@ class DSNoticeBarThemeData with Diagnosticable {
       actionIconColor: other?.actionIconColor,
       actionIconSize: other?.actionIconSize,
       contentMargin: other?.contentMargin,
-        textStyle : other?.textStyle,
-
+      textStyle: other?.textStyle,
     );
   }
 
   /// 亮色
   const DSNoticeBarThemeData.light({
-    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: 12,
+    ),
     this.leadingIconColor = Colors.black,
     this.actionIconColor = Colors.black,
     this.leadingIconSize = 20,
     this.actionIconSize = 20,
     this.contentMargin = const EdgeInsets.symmetric(horizontal: 10),
-    this.textStyle = const TextStyle(fontSize: 14,color: Colors.black),
+    this.textStyle = const TextStyle(fontSize: 14, color: Colors.black),
   });
 
   /// 暗色
   const DSNoticeBarThemeData.dark({
-    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: 12,
+    ),
     this.leadingIconColor = Colors.black,
     this.actionIconColor = Colors.black,
     this.leadingIconSize = 20,
     this.actionIconSize = 20,
     this.contentMargin = const EdgeInsets.symmetric(horizontal: 10),
-    this.textStyle = const TextStyle(fontSize: 14,color: Colors.black),
+    this.textStyle = const TextStyle(fontSize: 14, color: Colors.black),
   });
 
   /// 线性插值
@@ -140,24 +139,25 @@ class DSNoticeBarThemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<EdgeInsets>(
-        'padding', padding,
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<EdgeInsets>(
         'contentMargin', contentMargin,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('leadingIconColor', leadingIconColor,
+    properties.add(DiagnosticsProperty<Color>(
+        'leadingIconColor', leadingIconColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('actionIconColor', actionIconColor,
+    properties.add(DiagnosticsProperty<Color>(
+        'actionIconColor', actionIconColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('actionIconSize', actionIconSize,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('leadingIconSize', leadingIconSize,
+    properties.add(DiagnosticsProperty<double>(
+        'leadingIconSize', leadingIconSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<TextStyle>('textStyle', textStyle,
         defaultValue: null));
   }
-
 }
 
 /// 输入框主题
@@ -174,10 +174,9 @@ class DSNoticeBarTheme extends InheritedTheme {
 
   /// 上下文主题数据
   static DSNoticeBarThemeData of(BuildContext context) {
-    final DSNoticeBarTheme? fieldTheme =
-    context.dependOnInheritedWidgetOfExactType<DSNoticeBarTheme>();
-    // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
-    return DSTheme.of(context).noticeBarThemeData.merge(fieldTheme?.data);
+    final DSNoticeBarTheme? noticeBar =
+        context.dependOnInheritedWidgetOfExactType<DSNoticeBarTheme>();
+    return noticeBar?.data ?? DSTheme.of(context).noticeBarThemeData;
   }
 
   @override

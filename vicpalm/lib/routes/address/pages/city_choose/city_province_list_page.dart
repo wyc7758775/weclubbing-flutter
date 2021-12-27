@@ -119,8 +119,8 @@ class _CityProvinceListPageState extends State<CityProvinceListPage> {
                                               ? Colors.white
                                               : DSColors.color_F5,
                                           alignment: Alignment.center,
-                                          child: DSText(
-                                            data: _cityChooseController
+                                          child: Text(
+                                            _cityChooseController
                                                     .allCityDataList[index]
                                                     .name ??
                                                 "",

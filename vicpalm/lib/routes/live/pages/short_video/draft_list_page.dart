@@ -108,7 +108,7 @@ class _LiveShortVideoDraftListPageState
                                   data: DSButtonThemeData(
                                     buttonNormalTypeBackgroundColor:
                                         Colors.transparent,
-                                    buttonNormalTypeColor:
+                                    buttonNormalTypeTextColor:
                                         context.color_primary,
                                     buttonNormalTypeHighlightColor:
                                         Colors.transparent,
@@ -174,7 +174,7 @@ class _LiveShortVideoDraftListPageState
                         DSButtonTheme.merge(
                           data: DSButtonThemeData(
                             buttonNormalTypeBackgroundColor: Colors.transparent,
-                            buttonNormalTypeColor: context.color_primary,
+                            buttonNormalTypeTextColor: context.color_primary,
                             buttonNormalTypeHighlightColor: Colors.transparent,
                             buttonMediumSizeFontSize: context.t15.fontSize,
                           ),

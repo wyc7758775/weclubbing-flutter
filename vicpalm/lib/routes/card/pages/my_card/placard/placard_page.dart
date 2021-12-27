@@ -21,7 +21,7 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/action_sheet/action_sheet.dart';
 import 'package:weclubbing_design/widgets/dialog/dialog.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
@@ -274,7 +274,7 @@ class _PlacardPageState extends State<PlacardPage> {
               //         Icons.arrow_back_ios,
               //         color: DSColors.white,
               //       ),
-              //       DSText(
+              //       Text(
               //         data: "海报名片",
               //         style: TextStyle(
               //           color: DSColors.white,

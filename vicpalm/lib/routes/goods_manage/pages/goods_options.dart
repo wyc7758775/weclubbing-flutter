@@ -115,8 +115,8 @@ class GoodsOptionsWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           if (totalNum != null && totalNum!.isNotEmpty)
-            DSText(
-              data: '销售量：$totalNum',
+            Text(
+              '销售量：$totalNum',
               style: TextStyle(color: DSColors.color_858C96),
             )
           else

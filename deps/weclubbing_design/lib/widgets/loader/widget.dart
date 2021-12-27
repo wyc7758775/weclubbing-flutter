@@ -122,11 +122,13 @@ class DSLoaderWidget extends StatelessWidget {
     final _loader = DSLoader.of(context);
     final _textStyle = const TextStyle(color: Color(0xff323232), fontSize: 13)
         .merge(_loader?.parent.textStyle)
-        .merge(textStyle);
+        .merge(textStyle)
+        .adaptTextStyle;
     final _reloadTextStyle =
         const TextStyle(color: Color(0xFF2E6DFF), fontSize: 13)
             .merge(_loader?.parent.reloadTextStyle)
-            .merge(reloadTextStyle);
+            .merge(reloadTextStyle)
+            .adaptTextStyle;
     Widget? _widget;
     if (loading) {
       _widget = _loading;

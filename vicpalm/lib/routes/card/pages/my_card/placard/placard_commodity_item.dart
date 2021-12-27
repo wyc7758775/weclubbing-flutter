@@ -5,7 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_li
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// create by 韦斌 on 2021/8/2 11:19

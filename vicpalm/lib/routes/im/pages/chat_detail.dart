@@ -89,8 +89,7 @@ class _IMChatDetailPageState extends State<IMChatDetailPage> {
                   child: Scaffold(
                     resizeToAvoidBottomInset: false,
                     appBar: DSNavBar(
-                      title:
-                          Obx(() => DSText(data: controller.conversation.name)),
+                      title: Obx(() => Text(controller.conversation.name)),
                       actions: [
                         _actionsSetting(),
                         const SizedBox(
@@ -121,7 +120,6 @@ class _IMChatDetailPageState extends State<IMChatDetailPage> {
                                     reverse: true,
                                     refreshable: false,
                                     frameRendering: true,
-                                    cacheable: false,
                                     enableCheckConnect: false,
                                     emptyWidget: const SizedBox.shrink(),
                                     frameRenderingPlaceholderBuilder:

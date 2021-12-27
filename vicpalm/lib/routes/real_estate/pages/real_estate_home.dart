@@ -908,8 +908,8 @@ class _RealEstateHomeState extends State<RealEstateHome> {
         },
         child: Column(
           children: [
-            DSText(
-              data: titles[i],
+            Text(
+              titles[i],
               style: TextStyle(
                   fontSize: 18,
                   color: currentIndex.value == i

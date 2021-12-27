@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
 
 /// 搜索
@@ -90,8 +89,8 @@ class _DSSearchState extends State<DSSearch> {
           if (widget.title != null)
             Container(
                 margin: EdgeInsets.only(right: seachThemeData.aheadPadding!),
-                child: DSText(
-                  data: widget.title,
+                child: Text(
+                  widget.title!,
                   style: TextStyle(
                       fontSize: seachThemeData.labelSize,
                       color: seachThemeData.labelColor),
@@ -179,7 +178,7 @@ class _DSSearchState extends State<DSSearch> {
               InkWell(
                 onTap: () {
                   controller.clear();
-                  if(widget.onChange != null){
+                  if (widget.onChange != null) {
                     widget.onChange!(controller.text);
                   }
                   setState(() {});
@@ -232,7 +231,7 @@ class _DSSearchState extends State<DSSearch> {
           InkWell(
             onTap: () {
               controller.clear();
-              if(widget.onChange != null){
+              if (widget.onChange != null) {
                 widget.onChange!(controller.text);
               }
               setState(() {});

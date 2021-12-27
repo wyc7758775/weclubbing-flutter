@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
-
 import 'package:get/get.dart';
-
-import 'package:weclubbing_design/controllers/theme_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_storage/weclubbing_storage.dart';
 
 import 'router.dart';
 
 Future<void> main() async {
-  try {
-    await MMKVStorage().initInstance();
-  } catch (_) {}
-
-  Get.put<ThemeController>(ThemeController());
-  runApp(MyApp());
+  WBAdapterBinding.ensureInitialized();
+  runWBAdapterApp(MyApp());
 }
 
 ///
@@ -38,6 +30,7 @@ class _MyAppState extends State<MyApp> {
       data: DSThemeData.light(),
       builder: (context, transitionBuilder, navigatorObservers) {
         return GetMaterialApp(
+          useInheritedMediaQuery: true,
           // 路由
           getPages: widget._appRouter.pages,
           // // 主题模型

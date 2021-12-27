@@ -1,25 +1,29 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/cache_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/management_sas_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/overview_user_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/radar_merchant_main_store_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_merchant_function_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_statistics_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/repositories/user_repository.dart';
 
 /// 工作台数据层服务
 mixin UserTabService {
-  /// 用户接口实例
-  final _userRepository = UserRepository();
-
   /// 获取雷达数据
-  Future<OverviewUserResponseEntity?> getOverviewByMerchantCode(
-      {String? userId, String? merchantCode}) async {
+  Future<OverviewUserResponseEntity?> getOverviewByMerchantCode({
+    String? userId,
+    String? merchantCode,
+  }) async {
     try {
-      final _result = await _userRepository.getOverview(
-          merchantCode: merchantCode ?? '', userId: userId);
+      final _result = await ApiClient().getResult<OverviewUserResponseEntity>(
+        path: UserApiKeys.getOverviewByMerchantCode,
+        query: <String, dynamic>{
+          'merchantCode': merchantCode ?? '',
+          'userId': userId,
+        },
+      );
       if (_result.isDataValid) {
         return _result.data!;
       }
@@ -34,13 +38,20 @@ mixin UserTabService {
   }
 
   /// 获取人员管理数据
-  Future<ManagementSasReponseEntity?> getManagementSasByMerchantCode(
-      {required String userId,
-      String type = 'merchant',
-      required String merchantCode}) async {
+  Future<ManagementSasReponseEntity?> getManagementSasByMerchantCode({
+    required String userId,
+    String type = 'merchant',
+    required String merchantCode,
+  }) async {
     try {
-      final _result = await _userRepository.getManagementSas(
-          merchantCode: merchantCode, userId: userId, type: type);
+      final _result = await ApiClient().getResult<ManagementSasReponseEntity>(
+        path: UserApiKeys.getManagementSasByMerchantCode,
+        query: <String, dynamic>{
+          'userId': userId,
+          'type': type,
+          'merchantCode': merchantCode,
+        },
+      );
       if (_result.isDataValid) {
         return _result.data;
       }

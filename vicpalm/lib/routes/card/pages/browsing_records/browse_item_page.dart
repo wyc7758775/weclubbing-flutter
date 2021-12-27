@@ -65,8 +65,8 @@ class BrowseItemPage extends StatelessWidget {
                     Row(
                       children: [
                         Flexible(
-                          child: DSText(
-                            data: name ?? "",
+                          child: Text(
+                            name ?? "",
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -81,8 +81,8 @@ class BrowseItemPage extends StatelessWidget {
                             color: Colors.blue.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: DSText(
-                            data: position ?? "",
+                          child: Text(
+                            position ?? "",
                             style: TextStyle(
                               fontSize: 11,
                               color: DSColors.primaryColor,

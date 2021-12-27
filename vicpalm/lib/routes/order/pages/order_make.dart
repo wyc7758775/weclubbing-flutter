@@ -139,8 +139,8 @@ class _OrderTakeState extends State<OrderTake> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          DSText(
-                            data: linkman,
+                          Text(
+                            linkman,
                             style: TextStyle(
                                 fontSize: 16,
                                 color: DSColors.black3,
@@ -152,8 +152,8 @@ class _OrderTakeState extends State<OrderTake> {
                           Row(
                             children: [
                               Expanded(
-                                child: DSText(
-                                  data: address,
+                                child: Text(
+                                  address,
                                   maxLines: 2,
                                   style: TextStyle(
                                       color: DSColors.black3, fontSize: 14),
@@ -269,7 +269,7 @@ class _OrderTakeState extends State<OrderTake> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    DSText(data: "商品原价", style: context.t14),
+                    Text("商品原价", style: context.t14),
                     Text(
                       // "￥${(priceTotal / 100).toDouble().toString()}",
                       "￥$totalOrigin",
@@ -416,8 +416,8 @@ class _OrderTakeState extends State<OrderTake> {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DSText(
-                data: title,
+              Text(
+                title,
                 style: context.t12.copyWith(color: DSColors.main_color_blue),
               ),
               const SizedBox(height: 12),
@@ -430,8 +430,7 @@ class _OrderTakeState extends State<OrderTake> {
                 Row(
                   children: [
                     Expanded(child: Text("到店商品地址", style: context.t15)),
-                    DSText(
-                        data: "查看", style: context.t15.color_abb1b8(context)),
+                    Text("查看", style: context.t15.color_abb1b8(context)),
                     Icon(
                       Icons.keyboard_arrow_right,
                       size: 20,
@@ -496,14 +495,14 @@ class _OrderTakeState extends State<OrderTake> {
                   ),
                 ],
               ),
-              DSText(
-                data: items.skuName,
+              Text(
+                items.skuName ?? '',
                 style: context.t12.color_858c96(context),
               ),
               Row(
                 children: [
-                  DSText(
-                    data: "￥",
+                  Text(
+                    "￥",
                     style: context.t12.copyWith(color: DSColors.color_FFB74D),
                   ),
                   Expanded(
@@ -512,8 +511,8 @@ class _OrderTakeState extends State<OrderTake> {
                       style: context.t16.copyWith(color: DSColors.color_FFB74D),
                     ),
                   ),
-                  DSText(
-                    data: "x${items.num ?? 1}",
+                  Text(
+                    "x${items.num ?? 1}",
                     style: context.t14.color_abb1b8(context),
                   ),
                 ],
@@ -579,8 +578,8 @@ class _OrderTakeState extends State<OrderTake> {
             ),
             Row(
               children: [
-                DSText(
-                  data: "共${items.length}件",
+                Text(
+                  "共${items.length}件",
                   style: TextStyle(fontSize: 8, color: DSColors.black),
                 ),
                 Icon(
@@ -679,8 +678,8 @@ class _OrderTakeState extends State<OrderTake> {
             height: 60,
             child: Row(
               children: [
-                DSText(
-                  data: "商品清单",
+                Text(
+                  "商品清单",
                   style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -690,8 +689,8 @@ class _OrderTakeState extends State<OrderTake> {
                   width: 10,
                 ),
                 Expanded(
-                  child: DSText(
-                    data: "共${items.length}件",
+                  child: Text(
+                    "共${items.length}件",
                     style: TextStyle(fontSize: 10, color: DSColors.black3),
                   ),
                 ),
@@ -778,8 +777,8 @@ class _OrderTakeState extends State<OrderTake> {
                 Row(
                   children: [
                     Expanded(
-                      child: DSText(
-                        data: item.eventName,
+                      child: Text(
+                        item.eventName ?? '',
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -789,8 +788,8 @@ class _OrderTakeState extends State<OrderTake> {
                     ),
                   ],
                 ),
-                DSText(
-                  data: item.skuName,
+                Text(
+                  item.skuName ?? '',
                   style: TextStyle(
                     fontSize: 8,
                     color: DSColors.black9,
@@ -798,20 +797,20 @@ class _OrderTakeState extends State<OrderTake> {
                 ),
                 Row(
                   children: [
-                    DSText(
-                      data: "￥",
+                    Text(
+                      "￥",
                       style: TextStyle(fontSize: 8, color: DSColors.red),
                     ),
                     Expanded(
-                      child: DSText(
-                        data: ((item.price ?? 0) / 100).toDouble().toString(),
+                      child: Text(
+                        ((item.price ?? 0) / 100).toDouble().toString(),
                         style: TextStyle(
                             fontSize: 14, color: DSColors.color_FF6300),
                       ),
                     ),
                     if (item.productTypeCode == "logistics")
-                      DSText(
-                        data: text,
+                      Text(
+                        text,
                         style: TextStyle(color: DSColors.blue, fontSize: 10),
                       ),
                   ],

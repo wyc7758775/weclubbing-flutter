@@ -39,8 +39,8 @@ class IdConfirmResult extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                DSText(
-                  data: "提交成功",
+                Text(
+                  "提交成功",
                   style: TextStyle(fontSize: 25, color: DSColors.primaryColor),
                 )
               ],
@@ -48,8 +48,8 @@ class IdConfirmResult extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            DSText(
-              data: "审核结果会通过系统推送通知您",
+            Text(
+              "审核结果会通过系统推送通知您",
               style: TextStyle(color: DSColors.black9, fontSize: 12),
             ),
             const SizedBox(
@@ -68,8 +68,8 @@ class IdConfirmResult extends StatelessWidget {
                     border: Border.all(color: DSColors.primaryColor),
                   ),
                   child: Center(
-                    child: DSText(
-                      data: "返回",
+                    child: Text(
+                      "返回",
                       style:
                           TextStyle(color: DSColors.primaryColor, fontSize: 12),
                     ),

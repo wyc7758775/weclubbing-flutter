@@ -54,7 +54,6 @@ class _HomeTabProductListState extends State<HomeTabProductList>
       child: DSList<HomeProductModel>.waterfallFlow(
         listController: _listController,
         primary: true,
-        cacheable: false,
         refreshable: false,
         frameRendering: true,
         waterfallFlowCrossAxisCount: 2,

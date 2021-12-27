@@ -14,7 +14,7 @@ import 'package:flutter/src/widgets/framework.dart';
 import 'package:get/get.dart' as getx;
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/my_card_bindings.dart';
@@ -106,8 +106,8 @@ class _AddressBookPageState extends State<AddressBookPage>
                       SizedBox(
                         width: DSCommonStyles.spacingSm,
                       ),
-                      DSText(
-                        data: quickOperationList[index]["title"].toString(),
+                      Text(
+                        quickOperationList[index]["title"].toString(),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
@@ -163,9 +163,9 @@ class _AddressBookPageState extends State<AddressBookPage>
               () => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  DSText(
-                    data: _addressBookController.filterList[index]["dataList"]
-                            [0]["value"]
+                  Text(
+                    _addressBookController.filterList[index]["dataList"][0]
+                            ["value"]
                         .toString(),
                     style: TextStyle(
                       color: index == _addressBookController.currentFilterIndex
@@ -276,8 +276,8 @@ class _AddressBookPageState extends State<AddressBookPage>
               iconTheme: const IconThemeData(color: Colors.black),
               elevation: 0,
               centerTitle: true,
-              title: const DSText(
-                data: "通讯录",
+              title: const Text(
+                "通讯录",
               ),
               actions: [
                 const Icon(
@@ -380,8 +380,8 @@ class _AddressBookPageState extends State<AddressBookPage>
                                                   ? DSColors.color_E5
                                                   : Colors.white,
                                               alignment: Alignment.center,
-                                              child: DSText(
-                                                data: _addressBookController
+                                              child: Text(
+                                                _addressBookController
                                                         .tagCodeList[index]
                                                         .name ??
                                                     "",

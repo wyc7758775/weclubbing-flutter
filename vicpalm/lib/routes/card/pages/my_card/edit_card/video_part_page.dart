@@ -54,8 +54,8 @@ class _VideoPartPageState extends State<VideoPartPage> {
           const SizedBox(
             height: 5,
           ),
-          DSText(
-            data: type == "image" ? "图片" : "视频",
+          Text(
+            type == "image" ? "图片" : "视频",
             style: const TextStyle(
               color: Colors.blue,
             ),
@@ -159,8 +159,8 @@ class _VideoPartPageState extends State<VideoPartPage> {
             padding: EdgeInsets.symmetric(
               vertical: 10,
             ),
-            child: DSText(
-              data: "视频长度不能小于5秒或者大于5分钟",
+            child: Text(
+              "视频长度不能小于5秒或者大于5分钟",
             ),
           ),
         ],
@@ -202,8 +202,8 @@ class _VideoPartPageState extends State<VideoPartPage> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
-            child: DSText(
-              data: "视频名片预览图",
+            child: Text(
+              "视频名片预览图",
               style: TextStyle(
                 color: DSColors.color_9E,
               ),

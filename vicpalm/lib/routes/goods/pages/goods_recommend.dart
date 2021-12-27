@@ -124,8 +124,8 @@ class _GoodsRecommendState extends State<GoodsRecommend>
               width: 60,
               height: 50,
               child: Center(
-                child: DSText(
-                  data: "搜索",
+                child: Text(
+                  "搜索",
                   style: TextStyle(color: DSColors.white, fontSize: 12),
                 ),
               ),
@@ -202,8 +202,8 @@ class _GoodsRecommendState extends State<GoodsRecommend>
                 onPress: () {
                   controller.sortIndex = index;
                 },
-                child: DSText(
-                  data: titles[index],
+                child: Text(
+                  titles[index],
                   style: TextStyle(
                       color: controller.sortIndex == index
                           ? DSColors.black

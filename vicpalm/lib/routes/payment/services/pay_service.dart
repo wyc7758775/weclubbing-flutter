@@ -672,7 +672,7 @@ mixin PayService {
   ///
   /// * [showLoading] 类型: [bool], 选填, 是否显示loading
   /// * [showErrorToast] 类型: [bool], 选填, 是否显示错误信息
-  Future<void> merchantStepPay({
+  Future<PayResponseData?> merchantStepPay({
     required MerchantStepRequest model,
     bool showLoading = true,
     bool showErrorToast = true,
@@ -682,7 +682,7 @@ mixin PayService {
 
       final temp = model.toJson();
 
-      final _result = await ApiClient().postResult<Map>(
+      final _result = await ApiClient().postResult<PayResponseData>(
         path: getPayLink(mark: PayApi.merchantStepPayUrl),
         showLoading: showLoading,
         showErrorToast: showErrorToast,
@@ -690,7 +690,7 @@ mixin PayService {
       );
 
       if (_result.isDataValid) {
-        // return _result.data!;
+        return _result.data!;
       }
     } on Exception catch (e) {
       Logger().debug('merchantStepPay', error: e);

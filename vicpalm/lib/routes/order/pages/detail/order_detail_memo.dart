@@ -3,7 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/order/models/order_info_entity.dar
 import 'package:com_weclubbing_vicpalm/routes/order/widges/module_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 备注
@@ -33,8 +33,8 @@ class OrderDetailMemo extends StatelessWidget {
             padding: EdgeInsets.only(bottom: context.wbSize.s12),
             child: Row(
               children: [
-                DSText(
-                  data: "备注",
+                Text(
+                  "备注",
                   style: context.t14.fw500.color_27292b(context),
                 ),
               ],

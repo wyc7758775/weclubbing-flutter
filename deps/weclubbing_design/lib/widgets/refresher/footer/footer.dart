@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../refresher.dart';
 
@@ -340,8 +341,8 @@ class DSRefresherClassicalFooter extends DSRefresherFooter {
     this.showInfo = true,
     this.infoText,
     this.bgColor = Colors.transparent,
-    this.textColor = Colors.black,
-    this.infoColor = Colors.teal,
+    this.textColor = const Color(0xFF27292B),
+    this.infoColor = const Color(0xFF2E6DFF),
   }) : super(
           extent: extent,
           triggerDistance: triggerDistance,
@@ -723,7 +724,7 @@ class _DSRefresherClassicalFooterWidgetState
                     style: TextStyle(
                       fontSize: 16.0,
                       color: widget.classicalFooter.textColor,
-                    ),
+                    ).adaptTextStyle,
                   ),
                   if (widget.classicalFooter.showInfo)
                     Container(
@@ -733,7 +734,7 @@ class _DSRefresherClassicalFooterWidgetState
                         style: TextStyle(
                           fontSize: 12.0,
                           color: widget.classicalFooter.infoColor,
-                        ),
+                        ).adaptTextStyle,
                       ),
                     )
                   else

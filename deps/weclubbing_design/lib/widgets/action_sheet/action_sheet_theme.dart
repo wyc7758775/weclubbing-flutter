@@ -23,6 +23,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemDisabledColor,
     this.actionSheetItemCancelColor,
     this.actionSheetItemBorderColor,
+    this.actionSheetItemBorderWidth,
   });
 
   /// 亮色
@@ -48,6 +49,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemDisabledColor = const Color(0xFF858C96),
     this.actionSheetItemCancelColor = const Color(0xFF858C96),
     this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemBorderWidth = 0.5,
   });
 
   /// 暗色
@@ -73,6 +75,7 @@ class DSActionSheetThemeData with Diagnosticable {
     this.actionSheetItemDisabledColor = const Color(0xFF858C96),
     this.actionSheetItemCancelColor = const Color(0xFF858C96),
     this.actionSheetItemBorderColor = const Color(0xFFF1F2F5),
+    this.actionSheetItemBorderWidth = 0.5,
   });
 
   /// 最大宽度
@@ -129,6 +132,9 @@ class DSActionSheetThemeData with Diagnosticable {
   /// 选项分割线颜色
   final Color? actionSheetItemBorderColor;
 
+  /// 选项分割线卷度
+  final double? actionSheetItemBorderWidth;
+
   /// 复制
   DSActionSheetThemeData copyWith({
     double? actionSheetMaxWidth,
@@ -149,6 +155,7 @@ class DSActionSheetThemeData with Diagnosticable {
     Color? actionSheetItemDisabledColor,
     Color? actionSheetItemCancelColor,
     Color? actionSheetItemBorderColor,
+    double? actionSheetItemBorderWidth,
   }) {
     return DSActionSheetThemeData(
       actionSheetMaxWidth: actionSheetMaxWidth ?? this.actionSheetMaxWidth,
@@ -184,6 +191,8 @@ class DSActionSheetThemeData with Diagnosticable {
           actionSheetItemCancelColor ?? this.actionSheetItemCancelColor,
       actionSheetItemBorderColor:
           actionSheetItemBorderColor ?? this.actionSheetItemBorderColor,
+      actionSheetItemBorderWidth:
+          actionSheetItemBorderWidth ?? this.actionSheetItemBorderWidth,
     );
   }
 
@@ -208,6 +217,7 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemDisabledColor: other?.actionSheetItemDisabledColor,
       actionSheetItemCancelColor: other?.actionSheetItemCancelColor,
       actionSheetItemBorderColor: other?.actionSheetItemBorderColor,
+      actionSheetItemBorderWidth: other?.actionSheetItemBorderWidth,
     );
   }
 
@@ -256,6 +266,8 @@ class DSActionSheetThemeData with Diagnosticable {
           a?.actionSheetItemCancelColor, b?.actionSheetItemCancelColor, t),
       actionSheetItemBorderColor: Color.lerp(
           a?.actionSheetItemBorderColor, b?.actionSheetItemBorderColor, t),
+      actionSheetItemBorderWidth: lerpDouble(
+          a?.actionSheetItemBorderWidth, b?.actionSheetItemBorderWidth, t),
     );
   }
 
@@ -280,6 +292,7 @@ class DSActionSheetThemeData with Diagnosticable {
       actionSheetItemDisabledColor,
       actionSheetItemCancelColor,
       actionSheetItemBorderColor,
+      actionSheetItemBorderWidth,
     ];
     return hashList(values);
   }
@@ -307,7 +320,8 @@ class DSActionSheetThemeData with Diagnosticable {
         other.actionSheetItemFontSize == actionSheetItemFontSize &&
         other.actionSheetItemDisabledColor == actionSheetItemDisabledColor &&
         other.actionSheetItemCancelColor == actionSheetItemCancelColor &&
-        other.actionSheetItemBorderColor == actionSheetItemBorderColor;
+        other.actionSheetItemBorderColor == actionSheetItemBorderColor &&
+        other.actionSheetItemBorderWidth == actionSheetItemBorderWidth;
   }
 
   @override
@@ -363,6 +377,9 @@ class DSActionSheetThemeData with Diagnosticable {
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'actionSheetItemCancelColor', actionSheetItemCancelColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'actionSheetItemBorderWidth', actionSheetItemBorderWidth,
         defaultValue: null));
   }
 }

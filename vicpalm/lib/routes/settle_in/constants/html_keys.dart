@@ -15,4 +15,8 @@ class SettleHtmlKeys {
   /// 合法经营承诺书
   static const String commitmentLetter =
       "https://oss.vicpalm.com/upload/data/html/hejycns.html";
+
+  /// 分次缴纳说明
+  static const String paymentExplain =
+      "https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/payment_explain.html";
 }

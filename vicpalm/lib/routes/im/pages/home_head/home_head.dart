@@ -1,7 +1,7 @@
 import 'package:com_weclubbing_vicpalm/routes/sys_message/constants/sys_message_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/bindings/bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
@@ -33,12 +33,11 @@ class IMHomeHeadWidget extends StatelessWidget {
 
   Widget _getTitle(String title) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        title,
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: title,
       ),
     );
   }
@@ -56,12 +55,11 @@ class IMHomeHeadWidget extends StatelessWidget {
               _notIfiCationsText(count),
             ],
           ),
-          DSText(
-            type: DSTextType.subheadline,
+          Text(
+            '您有*条未读信息',
             softWrap: false,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            data: '您有*条未读信息',
             style: CustomTheme.subheadline.copyWith(color: CustomTheme.gray_1),
           ),
         ],
@@ -82,8 +80,8 @@ class IMHomeHeadWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          DSText(
-            data: '$count',
+          Text(
+            '$count',
             style: const TextStyle(color: Colors.white, fontSize: 14),
             textAlign: TextAlign.center,
           ),

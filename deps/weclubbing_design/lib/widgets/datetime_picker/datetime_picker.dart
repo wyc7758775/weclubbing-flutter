@@ -1,8 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../button/button.dart';
 import '../loading/loading.dart';
 import '../overlay/overlay.dart';

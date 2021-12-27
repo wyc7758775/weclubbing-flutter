@@ -86,8 +86,8 @@ class VideoPlazaGoodsView extends StatelessWidget {
                           ),
                           alignment: Alignment.bottomLeft,
                           color: DSColors.black.withOpacity(0.4),
-                          child: DSText(
-                            data: title,
+                          child: Text(
+                            title ?? '',
                             style: CustomTheme.title1
                                 .copyWith(color: DSColors.white),
                             maxLines: 2,
@@ -132,8 +132,8 @@ class VideoPlazaGoodsView extends StatelessWidget {
                       Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          DSText(
-                            data: goodsName,
+                          Text(
+                            goodsName ?? '',
                             style: TextStyle(
                               fontSize: 15,
                               color: DSColors.color_27292B,
@@ -143,13 +143,13 @@ class VideoPlazaGoodsView extends StatelessWidget {
                           ),
                           Row(
                             children: [
-                              DSText(
-                                data: "￥",
+                              Text(
+                                "￥",
                                 style: TextStyle(
                                     color: DSColors.color_FF3B30, fontSize: 13),
                               ),
-                              DSText(
-                                data: price,
+                              Text(
+                                price ?? '',
                                 style: TextStyle(
                                     color: DSColors.color_FF3B30, fontSize: 18),
                               ),
@@ -255,8 +255,8 @@ class VideoPlazaGoodsView extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(20)),
         color: color.withOpacity(0.05),
       ),
-      child: DSText(
-        data: title,
+      child: Text(
+        title,
         style: TextStyle(color: color, fontSize: 10),
       ),
     );
@@ -292,8 +292,8 @@ class VideoPlazaGoodsView extends StatelessWidget {
       decoration: BoxDecoration(
           borderRadius: const BorderRadius.all(Radius.circular(20)),
           color: bgColor),
-      child: DSText(
-        data: title,
+      child: Text(
+        title,
         style: TextStyle(color: titleColor, fontSize: 10),
       ),
     );

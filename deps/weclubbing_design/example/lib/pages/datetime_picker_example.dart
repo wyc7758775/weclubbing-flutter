@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
@@ -47,7 +45,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
         children: [
           DSCell(
             title: '选择年月日',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 type: DSDatetimePickerType.date,
@@ -57,7 +55,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
           ),
           DSCell(
             title: '选择年月',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 type: DSDatetimePickerType.yearMonth,
@@ -67,7 +65,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
           ),
           DSCell(
             title: '选择月日',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 type: DSDatetimePickerType.monthDay,
@@ -77,7 +75,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
           ),
           DSCell(
             title: '选择时间',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 type: DSDatetimePickerType.time,
@@ -87,7 +85,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
           ),
           DSCell(
             title: '选择完整时间',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 title: '选择完整时间',
@@ -96,7 +94,7 @@ class _DatetimePickerExampleState extends State<DatetimePickerExample> {
           ),
           DSCell(
             title: '选择年月日小时',
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               DSDatetimePicker.show(
                 type: DSDatetimePickerType.dateHour,

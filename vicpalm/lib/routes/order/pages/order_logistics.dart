@@ -38,10 +38,10 @@ class OrderLogistics extends StatelessWidget {
               children: [
                 const SizedBox(width: 15),
                 Obx(
-                  () => DSText(
-                    data: _logisticsController.dataList.msg == 'ok'
+                  () => Text(
+                    _logisticsController.dataList.msg == 'ok'
                         ? '已签收'
-                        : _logisticsController.dataList.status,
+                        : _logisticsController.dataList.status ?? '',
                     style: TextStyle(fontSize: 20, color: DSColors.blue),
                   ),
                 ),
@@ -50,9 +50,8 @@ class OrderLogistics extends StatelessWidget {
                   child: Obx(
                     () => _logisticsController.dataList.comName == null
                         ? Container()
-                        : DSText(
-                            data:
-                                '${_logisticsController.dataList.comName} ${_logisticsController.dataList.num}',
+                        : Text(
+                            '${_logisticsController.dataList.comName} ${_logisticsController.dataList.num}',
                             style:
                                 TextStyle(fontSize: 15, color: DSColors.black),
                           ),
@@ -91,9 +90,8 @@ class OrderLogistics extends StatelessWidget {
                               const SizedBox(width: 16),
                               Container(
                                 padding: const EdgeInsets.only(top: 6),
-                                child: DSText(
-                                  data:
-                                      '${_logisticsController.dataList.xList[index].time!.substring(0, 11)}\n${_logisticsController.dataList.xList[index].time!.substring(11)}',
+                                child: Text(
+                                  '${_logisticsController.dataList.xList[index].time!.substring(0, 11)}\n${_logisticsController.dataList.xList[index].time!.substring(11)}',
                                   style: sty,
                                 ),
                               ),
@@ -102,7 +100,7 @@ class OrderLogistics extends StatelessWidget {
                                 children: [
                                   const SizedBox(height: 10),
                                   DSIcon(
-                                    icon: DSIcons.add,
+                                    icon: WBIcons.icon_add_to,
                                     size: 4,
                                     color: DSColors.black12,
                                   ),
@@ -118,9 +116,10 @@ class OrderLogistics extends StatelessWidget {
                               Flexible(
                                   child: Container(
                                 padding: const EdgeInsets.only(top: 6),
-                                child: DSText(
-                                  data: _logisticsController
-                                      .dataList.xList[index].description,
+                                child: Text(
+                                  _logisticsController
+                                          .dataList.xList[index].description ??
+                                      '',
                                   style: context.t14.fw500
                                       .color_27292b(context)
                                       .copyWith(height: 1.4),

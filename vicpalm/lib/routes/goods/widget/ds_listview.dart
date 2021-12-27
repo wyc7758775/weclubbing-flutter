@@ -147,8 +147,8 @@ class _DSListViewState extends State<DSListView> {
             const SizedBox(
               height: 20,
             ),
-            DSText(
-              data: "暂无数据，点击重新加载",
+            Text(
+              "暂无数据，点击重新加载",
               style: TextStyle(color: DSColors.black3),
             )
           ],
@@ -176,8 +176,8 @@ class _DSListViewState extends State<DSListView> {
             const SizedBox(
               height: 20,
             ),
-            DSText(
-              data: "加载错误，点击重试",
+            Text(
+              "加载错误，点击重试",
               style: TextStyle(color: DSColors.black3),
             )
           ],

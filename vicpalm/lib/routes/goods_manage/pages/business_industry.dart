@@ -169,8 +169,8 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
           alignment: Alignment.centerLeft,
           children: [
             Center(
-              child: DSText(
-                data: item.name,
+              child: Text(
+                item.name ?? '',
               ),
             ),
             if (controller.mainLevelIndex.value == index)
@@ -225,8 +225,8 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
                   const SizedBox(
                     width: 4,
                   ),
-                  DSText(
-                    data: item.name ?? "",
+                  Text(
+                    item.name ?? "",
                     style: TextStyle(color: DSColors.black3, fontSize: 12),
                   ),
                 ],
@@ -255,8 +255,8 @@ class _BusinessIndustryState extends State<BusinessIndustry> {
                           ),
                           child: Row(
                             children: [
-                              DSText(
-                                data: tag.name,
+                              Text(
+                                tag.name ?? '',
                                 style: TextStyle(
                                     color: DSColors.black3, fontSize: 12),
                               ),

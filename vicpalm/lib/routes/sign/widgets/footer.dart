@@ -15,14 +15,12 @@ class SignFooter extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: const [
-          DSText(
-            data: '©2021 VICPALM TECHNOLOGY Co.,Ltd.',
-            type: DSTextType.caption2,
+          Text(
+            '©2021 VICPALM TECHNOLOGY Co.,Ltd.',
           ),
           SizedBox(height: 20),
-          DSText(
-            data: '软件版本号${AppConfig.appVersion}',
-            type: DSTextType.caption2,
+          Text(
+            '软件版本号${AppConfig.appVersion}',
           ),
         ],
       ),

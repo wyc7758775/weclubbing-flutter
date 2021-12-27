@@ -5,21 +5,20 @@ part of 'cell.dart';
 class DSCellThemeData with Diagnosticable {
   /// 构造
   const DSCellThemeData({
+    this.cellMinHeight,
     this.cellFontSize,
-    this.cellSmallFontSize,
     this.cellVerticalPadding,
-    this.cellSmallVerticalPadding,
     this.cellHorizontalPadding,
     this.cellTextColor,
     this.cellBackgroundColor,
+    this.cellBorderWidth,
     this.cellBorderColor,
     this.cellHighlightColor,
     this.cellLabelColor,
     this.cellLabelFontSize,
-    this.cellLabelMarginBottom,
     this.cellValueColor,
+    this.cellValueFontSize,
     this.cellIconSize,
-    this.cellSmallIconSize,
     this.cellRightIconColor,
     this.cellLeftIconPaddingRight,
     this.cellRightIconPaddingLeft,
@@ -28,21 +27,20 @@ class DSCellThemeData with Diagnosticable {
 
   /// 亮色
   const DSCellThemeData.light({
-    this.cellFontSize = 15,
-    this.cellSmallFontSize = 14,
+    this.cellMinHeight = 48,
+    this.cellFontSize = 16,
     this.cellVerticalPadding = 12,
-    this.cellSmallVerticalPadding = 10,
     this.cellHorizontalPadding = 12,
     this.cellTextColor = const Color(0xFF27292b),
     this.cellBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellBorderWidth = 0.5,
     this.cellBorderColor = const Color(0xFFF1F2F5),
     this.cellHighlightColor = const Color(0xFFF1F2F5),
     this.cellLabelColor = const Color(0xFF858C96),
     this.cellLabelFontSize = 12,
-    this.cellLabelMarginBottom = 12,
     this.cellValueColor = const Color(0xFF858C96),
+    this.cellValueFontSize = 14,
     this.cellIconSize = 12,
-    this.cellSmallIconSize = 10,
     this.cellRightIconColor = const Color(0xFF27292b),
     this.cellLeftIconPaddingRight = 8,
     this.cellRightIconPaddingLeft = 4,
@@ -51,38 +49,34 @@ class DSCellThemeData with Diagnosticable {
 
   /// 暗色
   const DSCellThemeData.dark({
-    this.cellFontSize = 15,
-    this.cellSmallFontSize = 14,
+    this.cellMinHeight = 48,
+    this.cellFontSize = 16,
     this.cellVerticalPadding = 12,
-    this.cellSmallVerticalPadding = 10,
     this.cellHorizontalPadding = 12,
     this.cellTextColor = const Color(0xFF27292b),
     this.cellBackgroundColor = const Color(0xFFFFFFFF),
+    this.cellBorderWidth = 0.5,
     this.cellBorderColor = const Color(0xFFF1F2F5),
     this.cellHighlightColor = const Color(0xFFF1F2F5),
     this.cellLabelColor = const Color(0xFF858C96),
     this.cellLabelFontSize = 12,
-    this.cellLabelMarginBottom = 12,
     this.cellValueColor = const Color(0xFF858C96),
+    this.cellValueFontSize = 14,
     this.cellIconSize = 12,
-    this.cellSmallIconSize = 10,
     this.cellRightIconColor = const Color(0xFF27292b),
     this.cellLeftIconPaddingRight = 8,
     this.cellRightIconPaddingLeft = 4,
     this.cellTitleValueTextSpacer = 8,
   });
 
+  /// 最小高度
+  final double? cellMinHeight;
+
   /// 字体大小
   final double? cellFontSize;
 
-  /// 小单元格字体大小
-  final double? cellSmallFontSize;
-
   /// 纵向内边距
   final double? cellVerticalPadding;
-
-  /// 小单元格纵向内边距
-  final double? cellSmallVerticalPadding;
 
   /// 横向内边距
   final double? cellHorizontalPadding;
@@ -92,6 +86,9 @@ class DSCellThemeData with Diagnosticable {
 
   /// 背景
   final Color? cellBackgroundColor;
+
+  /// 边框宽度
+  final double? cellBorderWidth;
 
   /// 边框颜色
   final Color? cellBorderColor;
@@ -105,17 +102,14 @@ class DSCellThemeData with Diagnosticable {
   /// 描述信息字体大小
   final double? cellLabelFontSize;
 
-  /// 描述信息底部距离
-  final double? cellLabelMarginBottom;
-
   /// 右侧内容颜色
   final Color? cellValueColor;
 
+  /// 右侧内容字体大小
+  final double? cellValueFontSize;
+
   /// 图标大小
   final double? cellIconSize;
-
-  /// 小单元格图标大小
-  final double? cellSmallIconSize;
 
   /// 右侧图标颜色
   final Color? cellRightIconColor;
@@ -131,45 +125,41 @@ class DSCellThemeData with Diagnosticable {
 
   /// 复制
   DSCellThemeData copyWith({
+    double? cellMinHeight,
     double? cellFontSize,
-    double? cellSmallFontSize,
     double? cellVerticalPadding,
-    double? cellSmallVerticalPadding,
     double? cellHorizontalPadding,
     Color? cellTextColor,
     Color? cellBackgroundColor,
+    double? cellBorderWidth,
     Color? cellBorderColor,
     Color? cellHighlightColor,
     Color? cellLabelColor,
     double? cellLabelFontSize,
-    double? cellLabelMarginBottom,
     Color? cellValueColor,
+    double? cellValueFontSize,
     double? cellIconSize,
-    double? cellSmallIconSize,
     Color? cellRightIconColor,
     double? cellLeftIconPaddingRight,
     double? cellRightIconPaddingLeft,
     double? cellTitleValueTextSpacer,
   }) {
     return DSCellThemeData(
+      cellMinHeight: cellMinHeight ?? this.cellMinHeight,
       cellFontSize: cellFontSize ?? this.cellFontSize,
-      cellSmallFontSize: cellSmallFontSize ?? this.cellSmallFontSize,
       cellVerticalPadding: cellVerticalPadding ?? this.cellVerticalPadding,
-      cellSmallVerticalPadding:
-          cellSmallVerticalPadding ?? this.cellSmallVerticalPadding,
       cellHorizontalPadding:
           cellHorizontalPadding ?? this.cellHorizontalPadding,
       cellTextColor: cellTextColor ?? this.cellTextColor,
       cellBackgroundColor: cellBackgroundColor ?? this.cellBackgroundColor,
+      cellBorderWidth: cellBorderWidth ?? this.cellBorderWidth,
       cellBorderColor: cellBorderColor ?? this.cellBorderColor,
       cellHighlightColor: cellHighlightColor ?? this.cellHighlightColor,
       cellLabelColor: cellLabelColor ?? this.cellLabelColor,
       cellLabelFontSize: cellLabelFontSize ?? this.cellLabelFontSize,
-      cellLabelMarginBottom:
-          cellLabelMarginBottom ?? this.cellLabelMarginBottom,
       cellValueColor: cellValueColor ?? this.cellValueColor,
+      cellValueFontSize: cellValueFontSize ?? this.cellValueFontSize,
       cellIconSize: cellIconSize ?? this.cellIconSize,
-      cellSmallIconSize: cellSmallIconSize ?? this.cellSmallIconSize,
       cellRightIconColor: cellRightIconColor ?? this.cellRightIconColor,
       cellLeftIconPaddingRight:
           cellLeftIconPaddingRight ?? this.cellLeftIconPaddingRight,
@@ -183,21 +173,20 @@ class DSCellThemeData with Diagnosticable {
   /// 合并
   DSCellThemeData merge(DSCellThemeData? other) {
     return copyWith(
+      cellMinHeight: other?.cellMinHeight,
       cellFontSize: other?.cellFontSize,
-      cellSmallFontSize: other?.cellSmallFontSize,
       cellVerticalPadding: other?.cellVerticalPadding,
-      cellSmallVerticalPadding: other?.cellSmallVerticalPadding,
       cellHorizontalPadding: other?.cellHorizontalPadding,
       cellTextColor: other?.cellTextColor,
       cellBackgroundColor: other?.cellBackgroundColor,
+      cellBorderWidth: other?.cellBorderWidth,
       cellBorderColor: other?.cellBorderColor,
       cellHighlightColor: other?.cellHighlightColor,
       cellLabelColor: other?.cellLabelColor,
       cellLabelFontSize: other?.cellLabelFontSize,
-      cellLabelMarginBottom: other?.cellLabelMarginBottom,
       cellValueColor: other?.cellValueColor,
+      cellValueFontSize: other?.cellValueFontSize,
       cellIconSize: other?.cellIconSize,
-      cellSmallIconSize: other?.cellSmallIconSize,
       cellRightIconColor: other?.cellRightIconColor,
       cellLeftIconPaddingRight: other?.cellLeftIconPaddingRight,
       cellRightIconPaddingLeft: other?.cellRightIconPaddingLeft,
@@ -210,30 +199,26 @@ class DSCellThemeData with Diagnosticable {
   static DSCellThemeData lerp(
       DSCellThemeData? a, DSCellThemeData? b, double t) {
     return DSCellThemeData(
+      cellMinHeight: lerpDouble(a?.cellMinHeight, b?.cellMinHeight, t),
       cellFontSize: lerpDouble(a?.cellFontSize, b?.cellFontSize, t),
-      cellSmallFontSize:
-          lerpDouble(a?.cellSmallFontSize, b?.cellSmallFontSize, t),
       cellVerticalPadding:
           lerpDouble(a?.cellVerticalPadding, b?.cellVerticalPadding, t),
-      cellSmallVerticalPadding: lerpDouble(
-          a?.cellSmallVerticalPadding, b?.cellSmallVerticalPadding, t),
       cellHorizontalPadding:
           lerpDouble(a?.cellHorizontalPadding, b?.cellHorizontalPadding, t),
       cellTextColor: Color.lerp(a?.cellTextColor, b?.cellTextColor, t),
       cellBackgroundColor:
           Color.lerp(a?.cellBackgroundColor, b?.cellBackgroundColor, t),
+      cellBorderWidth: lerpDouble(a?.cellBorderWidth, b?.cellBorderWidth, t),
       cellBorderColor: Color.lerp(a?.cellBorderColor, b?.cellBorderColor, t),
       cellHighlightColor:
           Color.lerp(a?.cellHighlightColor, b?.cellHighlightColor, t),
       cellLabelColor: Color.lerp(a?.cellLabelColor, b?.cellLabelColor, t),
       cellLabelFontSize:
           lerpDouble(a?.cellLabelFontSize, b?.cellLabelFontSize, t),
-      cellLabelMarginBottom:
-          lerpDouble(a?.cellLabelMarginBottom, b?.cellLabelMarginBottom, t),
       cellValueColor: Color.lerp(a?.cellValueColor, b?.cellValueColor, t),
+      cellValueFontSize:
+          lerpDouble(a?.cellValueFontSize, b?.cellValueFontSize, t),
       cellIconSize: lerpDouble(a?.cellIconSize, b?.cellIconSize, t),
-      cellSmallIconSize:
-          lerpDouble(a?.cellSmallIconSize, b?.cellSmallIconSize, t),
       cellRightIconColor:
           Color.lerp(a?.cellRightIconColor, b?.cellRightIconColor, t),
       cellLeftIconPaddingRight: lerpDouble(
@@ -248,21 +233,20 @@ class DSCellThemeData with Diagnosticable {
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
+      cellMinHeight,
       cellFontSize,
-      cellSmallFontSize,
       cellVerticalPadding,
-      cellSmallVerticalPadding,
       cellHorizontalPadding,
       cellTextColor,
       cellBackgroundColor,
+      cellBorderWidth,
       cellBorderColor,
       cellHighlightColor,
       cellLabelColor,
       cellLabelFontSize,
-      cellLabelMarginBottom,
       cellValueColor,
+      cellValueFontSize,
       cellIconSize,
-      cellSmallIconSize,
       cellRightIconColor,
       cellLeftIconPaddingRight,
       cellRightIconPaddingLeft,
@@ -276,21 +260,20 @@ class DSCellThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSCellThemeData &&
+        other.cellMinHeight == cellMinHeight &&
         other.cellFontSize == cellFontSize &&
-        other.cellSmallFontSize == cellSmallFontSize &&
         other.cellVerticalPadding == cellVerticalPadding &&
-        other.cellSmallVerticalPadding == cellSmallVerticalPadding &&
         other.cellHorizontalPadding == cellHorizontalPadding &&
         other.cellTextColor == cellTextColor &&
         other.cellBackgroundColor == cellBackgroundColor &&
+        other.cellBorderWidth == cellBorderWidth &&
         other.cellBorderColor == cellBorderColor &&
         other.cellHighlightColor == cellHighlightColor &&
         other.cellLabelColor == cellLabelColor &&
         other.cellLabelFontSize == cellLabelFontSize &&
-        other.cellLabelMarginBottom == cellLabelMarginBottom &&
         other.cellValueColor == cellValueColor &&
+        other.cellValueFontSize == cellValueFontSize &&
         other.cellIconSize == cellIconSize &&
-        other.cellSmallIconSize == cellSmallIconSize &&
         other.cellRightIconColor == cellRightIconColor &&
         other.cellLeftIconPaddingRight == cellLeftIconPaddingRight &&
         other.cellRightIconPaddingLeft == cellRightIconPaddingLeft &&
@@ -300,16 +283,12 @@ class DSCellThemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<double>('cellMinHeight', cellMinHeight,
+        defaultValue: null));
     properties.add(DiagnosticsProperty<double>('cellFontSize', cellFontSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'cellSmallFontSize', cellSmallFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
         'cellVerticalPadding', cellVerticalPadding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellSmallVerticalPadding', cellSmallVerticalPadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'cellHorizontalPadding', cellHorizontalPadding,
@@ -318,6 +297,9 @@ class DSCellThemeData with Diagnosticable {
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'cellBackgroundColor', cellBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>(
+        'cellBorderWidth', cellBorderWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'cellBorderColor', cellBorderColor,
@@ -330,15 +312,12 @@ class DSCellThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<double>(
         'cellLabelFontSize', cellLabelFontSize,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellLabelMarginBottom', cellLabelMarginBottom,
-        defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('cellValueColor', cellValueColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('cellIconSize', cellIconSize,
-        defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'cellSmallIconSize', cellSmallIconSize,
+        'cellValueFontSize', cellValueFontSize,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('cellIconSize', cellIconSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'cellRightIconColor', cellRightIconColor,

@@ -67,7 +67,7 @@ class SettleIn extends StatelessWidget {
                     DSTouchable(
                         onPress: () {
                           DSToast.show(text: "公共事务");
-                          Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+                          Get.toNamed<dynamic>(SettlePageKeys.settleInStepInfo);
                         },
                         child: Row(
                           children: [

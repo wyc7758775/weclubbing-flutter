@@ -69,14 +69,14 @@ class _CorporateBankCardState extends State<CorporateBankCardPage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(
-              child: DSText(
-                data: label,
+              child: Text(
+                label,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
             Flexible(
-              child: DSText(
-                data: title,
+              child: Text(
+                title,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

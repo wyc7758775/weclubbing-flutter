@@ -29,20 +29,21 @@ class GoodsFormSort extends StatelessWidget {
   GoodsFormSort({Key? key}) : super(key: key);
 
   @override
-  Widget build (BuildContext context) {
+  Widget build(BuildContext context) {
     return Column(
       children: [
         DSCellGroup(
           children: [
             if (_goodsFormController.isVirtual)
               Obx(() {
-                String productTypeCodeName = GoodsManageConstantsKeys
-                    .virtualProductTypeCodeNames[_goodsFormController
-                    .virtualProductTypeCode] ?? "";
+                String productTypeCodeName =
+                    GoodsManageConstantsKeys.virtualProductTypeCodeNames[
+                            _goodsFormController.virtualProductTypeCode] ??
+                        "";
                 return DSCell(
                     title: '商品属性',
                     value: productTypeCodeName,
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     onPress: () {
                       _virtualProductTypeCodeSelect();
                     });
@@ -50,7 +51,7 @@ class GoodsFormSort extends StatelessWidget {
             Obx(() => DSCell(
                 title: '行业分类',
                 value: _goodsFormController.tagName,
-                arrowDirection: DSCellArrowDirection.right,
+                showArrow: true,
                 onPress: () {
                   Get.toNamed<dynamic>(
                     GoodsManagePageKeys.businessIndustry,
@@ -65,21 +66,20 @@ class GoodsFormSort extends StatelessWidget {
                   });
                 })),
             Obx(() {
-              String titleStr = _goodsFormController.isEventScene() ? "商品分类" : "货源分类";
+              String titleStr =
+                  _goodsFormController.isEventScene() ? "商品分类" : "货源分类";
               List<Widget> childrenWidget = [];
               for (final item in _goodsFormController.categoryList) {
                 if (childrenWidget.length >= 2) {
-                  childrenWidget.add(Text(
-                      "...",
-                      style: context.t12.color_27292b(context)));
+                  childrenWidget.add(
+                      Text("...", style: context.t12.color_27292b(context)));
                   break;
                 }
                 childrenWidget.add(Container(
                   alignment: Alignment.center,
                   height: 28,
                   width: 72,
-                  constraints: const BoxConstraints(
-                      maxWidth: 100),
+                  constraints: const BoxConstraints(maxWidth: 100),
                   padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
                   margin: EdgeInsets.only(right: context.wbSize.s12),
                   decoration: const BoxDecoration(
@@ -116,11 +116,13 @@ class GoodsFormSort extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: childrenWidget,
                   ),
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     if (_userController.merchantInfo.code != null) {
                       final Map<String, dynamic> params = <String, dynamic>{};
-                      String paramsKey = _goodsFormController.isEventScene() ? 'eventTypeParams' : 'productTypeParams';
+                      String paramsKey = _goodsFormController.isEventScene()
+                          ? 'eventTypeParams'
+                          : 'productTypeParams';
                       params[paramsKey] = <String, dynamic>{
                         "storeCode": _userController.merchantInfo.code,
                         "countEvent": 0,
@@ -128,17 +130,19 @@ class GoodsFormSort extends StatelessWidget {
                         "statuses": json.encode([1, 2, 4]),
                       };
                       params['isSelects'] = true;
-                      params['categorySelectsList'] = _goodsFormController.categoryList;
-                      Get.toNamed<dynamic>(GoodsManagePageKeys.categorySelectList,
-                          arguments: params)!
+                      params['categorySelectsList'] =
+                          _goodsFormController.categoryList;
+                      Get.toNamed<dynamic>(
+                              GoodsManagePageKeys.categorySelectList,
+                              arguments: params)!
                           .then((dynamic value) {
                         if (value != null) {
-                          _goodsFormController.categoryList = value as List<CategoryListItemEntity>;
+                          _goodsFormController.categoryList =
+                              value as List<CategoryListItemEntity>;
                         }
                       });
                     }
                   });
-
             }),
           ],
         ),
@@ -180,9 +184,9 @@ class GoodsFormSort extends StatelessWidget {
                   height: 44,
                   child: Text(
                       GoodsManageConstantsKeys
-                          .virtualProductTypeCodeNames["virtual"] ?? "",
-                      style: context.t16.color_27292b(context)
-                  ),
+                              .virtualProductTypeCodeNames["virtual"] ??
+                          "",
+                      style: context.t16.color_27292b(context)),
                 ),
               ),
               const DSDivider(),
@@ -197,9 +201,9 @@ class GoodsFormSort extends StatelessWidget {
                   height: 44,
                   child: Text(
                       GoodsManageConstantsKeys
-                          .virtualProductTypeCodeNames["deposit"] ?? "",
-                      style: context.t16.color_27292b(context)
-                  ),
+                              .virtualProductTypeCodeNames["deposit"] ??
+                          "",
+                      style: context.t16.color_27292b(context)),
                 ),
               ),
               const DSDivider(),
@@ -211,10 +215,7 @@ class GoodsFormSort extends StatelessWidget {
                   alignment: Alignment.center,
                   width: double.infinity,
                   height: 44,
-                  child: Text(
-                      "取消",
-                      style: context.t14.color_grey3(context)
-                  ),
+                  child: Text("取消", style: context.t14.color_grey3(context)),
                 ),
               ),
             ],
@@ -223,5 +224,4 @@ class GoodsFormSort extends StatelessWidget {
       },
     );
   }
-
 }

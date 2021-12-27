@@ -67,8 +67,6 @@ class _HomeTabChatroomListState extends State<HomeTabChatroomList>
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowCrossAxisSpacing: 6,
         waterfallFlowMainAxisSpacing: 6,
-        dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => GetChatroomListResponseData().fromJson(item),
         requestNetworkData: _controller.getChatroomListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,

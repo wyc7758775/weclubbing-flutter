@@ -1,47 +1,20 @@
 import 'dart:async';
+import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/notice_bar/notice_bar_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
+
+import '../../theme/theme.dart';
+import '../touchable/touchable.dart';
+
+part 'notice_bar_theme.dart';
 
 /// 通知栏
 class DSNoticeBar extends StatefulWidget {
-
-  /// 展示文字
-  List<String> text;
-
-  // /// 展示组件
-  // Widget? child;
-
-  /// 滚动方向
-  AxisDirection direction;
-
-  /// 速度
-  double speed;
-
-  /// 是否滚动    方向是横向生效
-  bool scrollable;
-
-  /// 左图标
-  IconData? leadingIcon;
-
-  /// 左组件
-  Widget? leading;
-
-  /// 右图标
-  IconData? actionIcon;
-
-  /// 右组件
-  Widget? action;
-
-  /// 点击关闭回调
-  Function? close;
-
-  /// 点击通知栏触发
-  Function? click;
-
   /// 构造
-  DSNoticeBar({
+  const DSNoticeBar({
+    Key? key,
     required this.text,
     this.direction = AxisDirection.left,
     // this.child,
@@ -53,7 +26,40 @@ class DSNoticeBar extends StatefulWidget {
     this.actionIcon,
     this.close,
     this.click,
-  });
+  }) : super(key: key);
+
+  /// 展示文字
+  final List<String> text;
+
+  /// 展示组件
+  // final Widget? child;
+
+  /// 滚动方向
+  final AxisDirection direction;
+
+  /// 速度
+  final double speed;
+
+  /// 是否滚动    方向是横向生效
+  final bool scrollable;
+
+  /// 左图标
+  final IconData? leadingIcon;
+
+  /// 左组件
+  final Widget? leading;
+
+  /// 右图标
+  final IconData? actionIcon;
+
+  /// 右组件
+  final Widget? action;
+
+  /// 点击关闭回调
+  final Function? close;
+
+  /// 点击通知栏触发
+  final Function? click;
 
   @override
   _DSNoticeBarState createState() => _DSNoticeBarState();
@@ -71,28 +77,22 @@ class _DSNoticeBarState extends State<DSNoticeBar>
   void initState() {
     // TODO: implement initState
     super.initState();
-
   }
 
-  void initController(){
-
+  void initController() {
     _animationController = AnimationController(vsync: this);
 
     reSetDuration();
 
     _animationController!.addStatusListener((status) {
-
-      if(status == AnimationStatus.completed){
-
-        if(index < widget.text.length - 1){
-          index ++;
-        }else{
+      if (status == AnimationStatus.completed) {
+        if (index < widget.text.length - 1) {
+          index++;
+        } else {
           index = 0;
         }
 
-        setState(() {
-
-        });
+        setState(() {});
 
         reSetDuration();
 
@@ -100,23 +100,20 @@ class _DSNoticeBarState extends State<DSNoticeBar>
           _animationController!.reset();
           _animationController!.forward();
         });
-
       }
-
     });
 
-    Future.delayed(Duration(microseconds: 1000), () {
+    Future.delayed(const Duration(microseconds: 1000), () {
       _animationController!.forward();
     });
-
   }
 
-  void reSetDuration(){
+  void reSetDuration() {
+    final double second =
+        widget.text[index].toString().length / widget.speed.toDouble();
 
-    final double second = widget.text[index].toString().length / widget.speed.toDouble();
-
-    _animationController!.duration = Duration(milliseconds: (second * 1000).toInt());
-
+    _animationController!.duration =
+        Duration(milliseconds: (second * 1000).toInt());
   }
 
   @override
@@ -136,11 +133,13 @@ class _DSNoticeBarState extends State<DSNoticeBar>
   Widget getHorizontal() {
     return ClipRect(
       child: SlideTransition(
-        position: Tween(begin: const Offset(-1.0,0.0),end: const Offset(1.0,0.0)).animate(_animationController!),
-        child: DSText(
-          data: widget.text[index],
+        position:
+            Tween(begin: const Offset(-1.0, 0.0), end: const Offset(1.0, 0.0))
+                .animate(_animationController!),
+        child: Text(
+          widget.text[index],
           maxLines: 1,
-          style: DSNoticeBarTheme.of(context).textStyle,
+          style: DSNoticeBarTheme.of(context).textStyle!.adaptTextStyle,
         ),
       ),
     );
@@ -150,10 +149,10 @@ class _DSNoticeBarState extends State<DSNoticeBar>
     return Row(
       children: [
         Expanded(
-            child: DSText(
-          data: widget.text[index],
+            child: Text(
+          widget.text[index],
           overflow: TextOverflow.ellipsis,
-          style: DSNoticeBarTheme.of(context).textStyle,
+          style: DSNoticeBarTheme.of(context).textStyle!.adaptTextStyle,
         ))
       ],
     );
@@ -161,7 +160,6 @@ class _DSNoticeBarState extends State<DSNoticeBar>
 
   @override
   Widget build(BuildContext context) {
-
     if (widget.scrollable && _animationController == null) {
       initController();
     }
@@ -170,7 +168,7 @@ class _DSNoticeBarState extends State<DSNoticeBar>
 
     return DSTouchable(
       onPress: () {
-        if(widget.click != null){
+        if (widget.click != null) {
           widget.click!();
         }
       },
@@ -186,25 +184,25 @@ class _DSNoticeBarState extends State<DSNoticeBar>
                     size: noticeThemeData.leadingIconSize,
                   ),
             Expanded(
-              child : Container(
-                padding: noticeThemeData.contentMargin,
-                child: widget.scrollable ? getHorizontal() : getNormalHorizontal(),
-              )
-            ),
+                child: Container(
+              padding: noticeThemeData.contentMargin,
+              child:
+                  widget.scrollable ? getHorizontal() : getNormalHorizontal(),
+            )),
             if (widget.action != null || widget.actionIcon != null)
               widget.action ??
-              DSTouchable(
-                onPress: () {
-                  if (widget.close != null) {
-                    widget.close!();
-                  }
-                },
-                child: Icon(
-                  widget.actionIcon,
-                  color: noticeThemeData.actionIconColor,
-                  size: noticeThemeData.actionIconSize,
-                ),
-              ),
+                  DSTouchable(
+                    onPress: () {
+                      if (widget.close != null) {
+                        widget.close!();
+                      }
+                    },
+                    child: Icon(
+                      widget.actionIcon,
+                      color: noticeThemeData.actionIconColor,
+                      size: noticeThemeData.actionIconSize,
+                    ),
+                  ),
           ],
         ),
       ),

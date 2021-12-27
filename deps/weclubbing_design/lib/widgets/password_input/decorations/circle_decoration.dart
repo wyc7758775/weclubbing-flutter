@@ -152,7 +152,7 @@ class DSPasswordInputCirclePinDecoration extends DSPasswordInputDecoration
     final bool obscureOn = mask?.showMaskText == true;
     TextPainter textPainter;
 
-    text.runes.forEach((rune) {
+    for (var rune in text.runes) {
       String code;
       if (obscureOn) {
         code = mask!.maskText;
@@ -180,7 +180,7 @@ class DSPasswordInputCirclePinDecoration extends DSPasswordInputDecoration
             startY,
           ));
       index++;
-    });
+    }
 
     if (cursor != null && cursor.enabled && index < length) {
       drawCursor(

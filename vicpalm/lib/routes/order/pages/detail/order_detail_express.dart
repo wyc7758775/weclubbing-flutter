@@ -61,8 +61,8 @@ class OrderDetailExpress extends StatelessWidget {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: DSText(
-                    data: detail,
+                  child: Text(
+                    detail,
                     style: context.t13.fw500.color_27292b(context),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

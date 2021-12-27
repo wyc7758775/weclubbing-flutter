@@ -81,12 +81,16 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response
 import 'package:com_weclubbing_vicpalm/generated/json/get_style_all_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_user_share_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_user_share_response_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_card_exchange_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_menu_name_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_menu_name_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_latest_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_latest_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_sign_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_card_sign_list_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colleague_card_item_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/business_colleague_card_item_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merchants_bind_clerk_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/business_merchants_bind_clerk_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_sort_response_entity.dart';
@@ -699,6 +703,9 @@ class JsonConvert<T> {
       case GetUserShareResponseData:
         return getUserShareResponseDataFromJson(
             data as GetUserShareResponseData, json) as T;
+      case BusinessCardExchangeListEntity:
+        return businessCardExchangeListEntityFromJson(
+            data as BusinessCardExchangeListEntity, json) as T;
       case BusinessCardMenuNameEntity:
         return businessCardMenuNameEntityFromJson(
             data as BusinessCardMenuNameEntity, json) as T;
@@ -711,6 +718,12 @@ class JsonConvert<T> {
       case BusinessCardSignListList:
         return businessCardSignListListFromJson(
             data as BusinessCardSignListList, json) as T;
+      case BusinessColleagueCardItemEntity:
+        return businessColleagueCardItemEntityFromJson(
+            data as BusinessColleagueCardItemEntity, json) as T;
+      case BusinessColleagueCardItemData:
+        return businessColleagueCardItemDataFromJson(
+            data as BusinessColleagueCardItemData, json) as T;
       case BusinessMerchantsBindClerkEntity:
         return businessMerchantsBindClerkEntityFromJson(
             data as BusinessMerchantsBindClerkEntity, json) as T;
@@ -833,6 +846,9 @@ class JsonConvert<T> {
       case GetGoodsInfoInRewardEventProduct:
         return getGoodsInfoInRewardEventProductFromJson(
             data as GetGoodsInfoInRewardEventProduct, json) as T;
+      case GetGoodsInfoOriginalEventProduct:
+        return getGoodsInfoOriginalEventProductFromJson(
+            data as GetGoodsInfoOriginalEventProduct, json) as T;
       case GetGoodsInfoResponseDataRebateEventSales:
         return getGoodsInfoResponseDataRebateEventSalesFromJson(
             data as GetGoodsInfoResponseDataRebateEventSales, json) as T;
@@ -882,6 +898,9 @@ class JsonConvert<T> {
         return getGoodsInfoResponseDataProductStoreMerchantProvinceFromJson(
             data as GetGoodsInfoResponseDataProductStoreMerchantProvince,
             json) as T;
+      case CategoryCodesEntity:
+        return categoryCodesEntityFromJson(data as CategoryCodesEntity, json)
+            as T;
       case GetGoodsSpecListResponseData:
         return getGoodsSpecListResponseDataFromJson(
             data as GetGoodsSpecListResponseData, json) as T;
@@ -2676,6 +2695,9 @@ class JsonConvert<T> {
         return getStyleAllResponseDataToJson(data as GetStyleAllResponseData);
       case GetUserShareResponseData:
         return getUserShareResponseDataToJson(data as GetUserShareResponseData);
+      case BusinessCardExchangeListEntity:
+        return businessCardExchangeListEntityToJson(
+            data as BusinessCardExchangeListEntity);
       case BusinessCardMenuNameEntity:
         return businessCardMenuNameEntityToJson(
             data as BusinessCardMenuNameEntity);
@@ -2687,6 +2709,12 @@ class JsonConvert<T> {
             data as BusinessCardSignListEntity);
       case BusinessCardSignListList:
         return businessCardSignListListToJson(data as BusinessCardSignListList);
+      case BusinessColleagueCardItemEntity:
+        return businessColleagueCardItemEntityToJson(
+            data as BusinessColleagueCardItemEntity);
+      case BusinessColleagueCardItemData:
+        return businessColleagueCardItemDataToJson(
+            data as BusinessColleagueCardItemData);
       case BusinessMerchantsBindClerkEntity:
         return businessMerchantsBindClerkEntityToJson(
             data as BusinessMerchantsBindClerkEntity);
@@ -2792,6 +2820,9 @@ class JsonConvert<T> {
       case GetGoodsInfoInRewardEventProduct:
         return getGoodsInfoInRewardEventProductToJson(
             data as GetGoodsInfoInRewardEventProduct);
+      case GetGoodsInfoOriginalEventProduct:
+        return getGoodsInfoOriginalEventProductToJson(
+            data as GetGoodsInfoOriginalEventProduct);
       case GetGoodsInfoResponseDataRebateEventSales:
         return getGoodsInfoResponseDataRebateEventSalesToJson(
             data as GetGoodsInfoResponseDataRebateEventSales);
@@ -2837,6 +2868,8 @@ class JsonConvert<T> {
       case GetGoodsInfoResponseDataProductStoreMerchantProvince:
         return getGoodsInfoResponseDataProductStoreMerchantProvinceToJson(
             data as GetGoodsInfoResponseDataProductStoreMerchantProvince);
+      case CategoryCodesEntity:
+        return categoryCodesEntityToJson(data as CategoryCodesEntity);
       case GetGoodsSpecListResponseData:
         return getGoodsSpecListResponseDataToJson(
             data as GetGoodsSpecListResponseData);
@@ -4474,6 +4507,9 @@ class JsonConvert<T> {
     if (type == (GetUserShareResponseData).toString()) {
       return GetUserShareResponseData().fromJson(json);
     }
+    if (type == (BusinessCardExchangeListEntity).toString()) {
+      return BusinessCardExchangeListEntity().fromJson(json);
+    }
     if (type == (BusinessCardMenuNameEntity).toString()) {
       return BusinessCardMenuNameEntity().fromJson(json);
     }
@@ -4485,6 +4521,12 @@ class JsonConvert<T> {
     }
     if (type == (BusinessCardSignListList).toString()) {
       return BusinessCardSignListList().fromJson(json);
+    }
+    if (type == (BusinessColleagueCardItemEntity).toString()) {
+      return BusinessColleagueCardItemEntity().fromJson(json);
+    }
+    if (type == (BusinessColleagueCardItemData).toString()) {
+      return BusinessColleagueCardItemData().fromJson(json);
     }
     if (type == (BusinessMerchantsBindClerkEntity).toString()) {
       return BusinessMerchantsBindClerkEntity().fromJson(json);
@@ -4612,6 +4654,9 @@ class JsonConvert<T> {
     if (type == (GetGoodsInfoInRewardEventProduct).toString()) {
       return GetGoodsInfoInRewardEventProduct().fromJson(json);
     }
+    if (type == (GetGoodsInfoOriginalEventProduct).toString()) {
+      return GetGoodsInfoOriginalEventProduct().fromJson(json);
+    }
     if (type == (GetGoodsInfoResponseDataRebateEventSales).toString()) {
       return GetGoodsInfoResponseDataRebateEventSales().fromJson(json);
     }
@@ -4660,6 +4705,9 @@ class JsonConvert<T> {
         (GetGoodsInfoResponseDataProductStoreMerchantProvince).toString()) {
       return GetGoodsInfoResponseDataProductStoreMerchantProvince()
           .fromJson(json);
+    }
+    if (type == (CategoryCodesEntity).toString()) {
+      return CategoryCodesEntity().fromJson(json);
     }
     if (type == (GetGoodsSpecListResponseData).toString()) {
       return GetGoodsSpecListResponseData().fromJson(json);
@@ -6813,6 +6861,12 @@ class JsonConvert<T> {
               (e) => GetUserShareResponseData().fromJson(e))
           .toList() as M;
     }
+    if (<BusinessCardExchangeListEntity>[] is M) {
+      return data
+          .map<BusinessCardExchangeListEntity>(
+              (e) => BusinessCardExchangeListEntity().fromJson(e))
+          .toList() as M;
+    }
     if (<BusinessCardMenuNameEntity>[] is M) {
       return data
           .map<BusinessCardMenuNameEntity>(
@@ -6835,6 +6889,18 @@ class JsonConvert<T> {
       return data
           .map<BusinessCardSignListList>(
               (e) => BusinessCardSignListList().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessColleagueCardItemEntity>[] is M) {
+      return data
+          .map<BusinessColleagueCardItemEntity>(
+              (e) => BusinessColleagueCardItemEntity().fromJson(e))
+          .toList() as M;
+    }
+    if (<BusinessColleagueCardItemData>[] is M) {
+      return data
+          .map<BusinessColleagueCardItemData>(
+              (e) => BusinessColleagueCardItemData().fromJson(e))
           .toList() as M;
     }
     if (<BusinessMerchantsBindClerkEntity>[] is M) {
@@ -7081,6 +7147,12 @@ class JsonConvert<T> {
               (e) => GetGoodsInfoInRewardEventProduct().fromJson(e))
           .toList() as M;
     }
+    if (<GetGoodsInfoOriginalEventProduct>[] is M) {
+      return data
+          .map<GetGoodsInfoOriginalEventProduct>(
+              (e) => GetGoodsInfoOriginalEventProduct().fromJson(e))
+          .toList() as M;
+    }
     if (<GetGoodsInfoResponseDataRebateEventSales>[] is M) {
       return data
           .map<GetGoodsInfoResponseDataRebateEventSales>(
@@ -7171,6 +7243,11 @@ class JsonConvert<T> {
           .map<GetGoodsInfoResponseDataProductStoreMerchantProvince>((e) =>
               GetGoodsInfoResponseDataProductStoreMerchantProvince()
                   .fromJson(e))
+          .toList() as M;
+    }
+    if (<CategoryCodesEntity>[] is M) {
+      return data
+          .map<CategoryCodesEntity>((e) => CategoryCodesEntity().fromJson(e))
           .toList() as M;
     }
     if (<GetGoodsSpecListResponseData>[] is M) {

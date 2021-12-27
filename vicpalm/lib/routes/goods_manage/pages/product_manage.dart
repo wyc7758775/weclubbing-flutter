@@ -42,28 +42,28 @@ class ProductManagePage extends GetView<dynamic> {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        backgroundColor: DSColors.color_F8,
-        appBar: const DSNavBar(title: Text("货源管理",
-            style: TextStyle(
-                color: CustomTheme.naviBarTitleColor, //设置字体颜色
-                fontSize: CustomTheme.fontSize18,
-                fontFamily: CustomTheme.fontFamily //设置字体大小ß
-            ))),
-        body: Stack(
-          children: [
-            Column(
-              children: [
-                ListSearchBar(goodsListType: GoodsListType.product),
-                ListStatusTagBar(goodsListType: GoodsListType.product),
-                ListTypeBar(goodsListType: GoodsListType.product),
-                Expanded(child: _buildListOfProduct(context)),
-                _buildFooter(context),
-              ],
-            ),
-            _buildMainButton(context),
-          ],
-        )
-      ),
+          backgroundColor: DSColors.color_F8,
+          appBar: const DSNavBar(
+              title: Text("货源管理",
+                  style: TextStyle(
+                      color: CustomTheme.naviBarTitleColor, //设置字体颜色
+                      fontSize: CustomTheme.fontSize18,
+                      fontFamily: CustomTheme.fontFamily //设置字体大小ß
+                      ))),
+          body: Stack(
+            children: [
+              Column(
+                children: [
+                  ListSearchBar(goodsListType: GoodsListType.product),
+                  ListStatusTagBar(goodsListType: GoodsListType.product),
+                  ListTypeBar(goodsListType: GoodsListType.product),
+                  Expanded(child: _buildListOfProduct(context)),
+                  _buildFooter(context),
+                ],
+              ),
+              _buildMainButton(context),
+            ],
+          )),
     );
   }
 
@@ -71,22 +71,21 @@ class ProductManagePage extends GetView<dynamic> {
   Widget _buildListOfProduct(BuildContext context) {
     return SizeCacheWidget(
         child: DSList<ProductManageReponseList>.list(
-          listController: _productManageController.productListContoller,
-          frameRendering: false,
-          cacheable: false,
-          requestNetworkData: (int index) =>
-              _productManageController.getStoreProductList(index),
-          itemBuilder: (item, index) => FrameSeparateWidget(
-            index: index,
-            placeHolder: Container(
-              decoration: BoxDecoration(
-                  color: DSColors.lightBlue50,
-                  borderRadius: BorderRadius.circular(16)),
-              height: 226,
-            ),
-            child: GoodsManageItem(productItem: item, type: GoodsItemType.product),
-          ),
-        ));
+      listController: _productManageController.productListContoller,
+      frameRendering: false,
+      requestNetworkData: (int index) =>
+          _productManageController.getStoreProductList(index),
+      itemBuilder: (item, index) => FrameSeparateWidget(
+        index: index,
+        placeHolder: Container(
+          decoration: BoxDecoration(
+              color: DSColors.lightBlue50,
+              borderRadius: BorderRadius.circular(16)),
+          height: 226,
+        ),
+        child: GoodsManageItem(productItem: item, type: GoodsItemType.product),
+      ),
+    ));
   }
 
   /// 尾巴高度

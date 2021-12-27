@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
 import 'package:weclubbing_design/widgets/divider/divider.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/text_input_formatter/text_input_formatter.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -21,8 +21,6 @@ enum SKUFieldType {
   line
 }
 
-
-
 /// sku输入框
 // ignore: must_be_immutable
 class SKUField extends StatefulWidget {
@@ -33,7 +31,8 @@ class SKUField extends StatefulWidget {
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
       this.laberText = '',
-      this.onChanged, this.textEditingController})
+      this.onChanged,
+      this.textEditingController})
       : super(key: key);
 
   /// 键名name
@@ -95,9 +94,11 @@ class _SKUFieldState extends State<SKUField> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.title ?? "", style: context.t13.color_27292b(context)),
+                  Text(widget.title ?? "",
+                      style: context.t13.color_27292b(context)),
                   SizedBox(height: context.wbSize.s8),
-                  Text(widget.laberText ?? "", style: context.t13.color_2e6dff(context)),
+                  Text(widget.laberText ?? "",
+                      style: context.t13.color_2e6dff(context)),
                 ],
               ),
             ),
@@ -165,14 +166,14 @@ class _SKUFieldState extends State<SKUField> {
                   keyboardType: TextInputType.number,
                   style: context.t13.color_27292b(context),
                   decoration: InputDecoration(
-                      fillColor: Colors.white,
-                      filled: true,
-                      hintText: widget.placeholdText,
-                      hintStyle: context.t13.color_grey3(context),
-                      enabledBorder: InputBorder.none,
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: EdgeInsets.all(context.wbSize.s10),
+                    fillColor: Colors.white,
+                    filled: true,
+                    hintText: widget.placeholdText,
+                    hintStyle: context.t13.color_grey3(context),
+                    enabledBorder: InputBorder.none,
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.all(context.wbSize.s10),
                   ),
                   onChanged: widget.onChanged,
                   inputFormatters: [

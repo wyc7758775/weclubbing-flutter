@@ -1,12 +1,10 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../loading/loading.dart';
 
 part 'switch_theme.dart';
@@ -95,7 +93,7 @@ class _DSSwitchState extends State<DSSwitch>
   void init() {
     setMaxTranslateX();
     _animationController = AnimationController(
-      duration: Duration(milliseconds: _switchThemeData.switchDuration ?? 0),
+      duration: Duration(milliseconds: _switchThemeData.switchDuration!),
       value: widget.value ? 1.0 : 0.0,
       vsync: this,
     )..addListener(() {
@@ -151,9 +149,9 @@ class _DSSwitchState extends State<DSSwitch>
   }
 
   void setMaxTranslateX() {
-    _maxTranslateX = (_switchThemeData.switchWidth ?? 0) -
-        (_switchThemeData.switchPadding ?? 0) * 2 -
-        (_switchThemeData.switchSize ?? 0);
+    _maxTranslateX = _switchThemeData.switchWidth! -
+        _switchThemeData.switchPadding! * 2 -
+        _switchThemeData.switchSize!;
   }
 
   @override
@@ -183,13 +181,13 @@ class _DSSwitchState extends State<DSSwitch>
       child: Semantics(
         button: true,
         child: Opacity(
-          opacity: (_enabled ? 1 : _switchThemeData.switchDisabledOpacity) ?? 1,
+          opacity: _enabled ? 1 : _switchThemeData.switchDisabledOpacity!,
           child: DecoratedBoxTransition(
             decoration: _backgroundColorAnimation,
             child: Container(
               width: _switchThemeData.switchWidth,
               height: _switchThemeData.switchHeight,
-              padding: EdgeInsets.all(_switchThemeData.switchPadding ?? 0),
+              padding: EdgeInsets.all(_switchThemeData.switchPadding!),
               alignment: Alignment.centerLeft,
               child: Transform.translate(
                 offset: Offset(_positionAnimation.value, 0),
@@ -206,8 +204,7 @@ class _DSSwitchState extends State<DSSwitch>
                           ? widget.loadingWidget!
                           : DSLoadingTheme(
                               data: DSLoadingThemeData(
-                                loadingSize:
-                                    (_switchThemeData.switchSize ?? 0) / 2,
+                                loadingSize: _switchThemeData.switchSize! / 2,
                               ),
                               child: const DSLoading(),
                             ))

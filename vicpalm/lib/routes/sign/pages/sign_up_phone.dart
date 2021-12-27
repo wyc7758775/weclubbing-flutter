@@ -56,9 +56,8 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
         children: [
           Row(
             children: const [
-              DSText(
-                type: DSTextType.title1,
-                data: "用户注册",
+              Text(
+                "用户注册",
               ),
             ],
           ),
@@ -132,7 +131,7 @@ class SignUpPhone extends GetView<SignUpPhoneController> {
                               plain: true,
                               children: [
                                 if (!controller.isCountDown)
-                                  DSText(data: '获取验证码', style: _textStyle)
+                                  Text('获取验证码', style: _textStyle)
                                 else
                                   Container(
                                     width: 24,

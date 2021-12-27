@@ -10,13 +10,7 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
     int loadCacheExtent = 50,
     DSListItemDataFromJson<ItemType>? dataFromJson,
     DSListItemDataToJson<ItemType>? dataToJson,
-  }) : super(
-          cacheable: cacheable,
-          cacheKey: cacheKey,
-          loadCacheExtent: loadCacheExtent,
-          dataFromJson: dataFromJson,
-          dataToJson: dataToJson,
-        );
+  }) : super();
 
   /// 数据加载控制器
   DSLoaderController? loaderController; // = DSLoaderController();
@@ -157,8 +151,8 @@ class DSListController<ItemType> extends DSListCacheController<ItemType>
 
   /// 更新数据
   @override
-  void upadteAt(int index, ItemType item) {
-    super.upadteAt(index, item);
+  void updateAt(int index, ItemType item) {
+    super.updateAt(index, item);
     if (loaderController != null && !loaderController!.isDone) {
       loaderController!.done();
     }
