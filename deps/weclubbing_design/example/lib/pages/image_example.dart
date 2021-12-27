@@ -6,6 +6,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
 
+export '../constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
   name: DesignWidgetExamplePageKeys.designWidgetImageExample,

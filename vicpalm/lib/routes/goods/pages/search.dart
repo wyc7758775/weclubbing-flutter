@@ -83,23 +83,32 @@ class _SearchState extends State<Search> {
           onChange: (value) {
             _homeSearchController.keyword = value;
           },
+          // textInputAction: TextInputAction.done,
           ahead: [
             DSTouchable(
-              onPress: () {
-                Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage);
-              },
-              child: Obx(() {
-                return Container(
+                onPress: () {
+                  Get.toNamed<dynamic>(AddressPageKeys.cityChoosePage)!
+                      .then((dynamic value) {
+                    if (value != null) {
+                      _homeSearchController.city = value["name"].toString();
+                    }
+                  });
+                },
+                child: Container(
                   width: 60,
                   child: Row(
                     children: [
                       Flexible(
-                        child: Text(
-                          _homeSearchController.city,
-                          style: TextStyle(color: DSColors.black3),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        child: Obx(() {
+                          return Text(
+                            _homeSearchController.city.isNotEmpty
+                                ? _homeSearchController.city
+                                : "选择",
+                            style: TextStyle(color: DSColors.black3),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          );
+                        }),
                       ),
                       Icon(
                         Icons.keyboard_arrow_down,
@@ -108,9 +117,7 @@ class _SearchState extends State<Search> {
                       )
                     ],
                   ),
-                );
-              }),
-            ),
+                )),
           ],
           actions: [
             Obx(() {

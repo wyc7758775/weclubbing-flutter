@@ -28,7 +28,7 @@ class DSActionSheet extends StatelessWidget {
     bool fullWidth = false,
     VoidCallback? onCancel,
     DSActionSheetCallback? onSelect,
-    TextStyle? textStyle,
+    TextStyle? itemTextStyle,
     TextStyle? titleTextStyle,
     TextStyle? cancelTextStyle,
     DSButtonThemeData? buttonThemeData,
@@ -45,7 +45,7 @@ class DSActionSheet extends StatelessWidget {
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = false,
     bool clickClose = true,
     bool crossPage = false,
@@ -72,7 +72,7 @@ class DSActionSheet extends StatelessWidget {
           fullWidth: fullWidth,
           onCancel: _onCancel,
           onSelect: _onSelect,
-          textStyle: textStyle,
+          itemTextStyle: itemTextStyle,
           titleTextStyle: titleTextStyle,
           cancelTextStyle: cancelTextStyle,
           buttonThemeData: buttonThemeData,
@@ -142,7 +142,7 @@ class DSActionSheet extends StatelessWidget {
     this.fullWidth = false,
     this.onCancel,
     this.onSelect,
-    this.textStyle,
+    this.itemTextStyle,
     this.titleTextStyle,
     this.cancelTextStyle,
     this.buttonThemeData,
@@ -168,7 +168,7 @@ class DSActionSheet extends StatelessWidget {
   final DSActionSheetCallback? onSelect;
 
   /// 选项文本样式
-  final TextStyle? textStyle;
+  final TextStyle? itemTextStyle;
 
   /// 标题文本样式
   final TextStyle? titleTextStyle;
@@ -190,59 +190,59 @@ class DSActionSheet extends StatelessWidget {
     final _actionSheetThemeData = DSActionSheetTheme.of(context);
     final _buttonThemeData = DSButtonTheme.of(context)
         .copyWith(
-          buttonMediumSizeHeight: _actionSheetThemeData.actionSheetItemHeight,
-          buttonNormalTypeTextColor: _actionSheetThemeData.actionSheetItemColor,
+          buttonMediumSizeHeight: _actionSheetThemeData.itemHeight,
+          buttonNormalTypeTextColor: _actionSheetThemeData.itemTextStyle!.color,
           buttonNormalTypeBackgroundColor:
-              _actionSheetThemeData.actionSheetItemBackgroundColor,
+              _actionSheetThemeData.itemBackgroundColor,
           buttonNormalTypeHighlightColor:
-              _actionSheetThemeData.actionSheetItemHighlightColor,
+              _actionSheetThemeData.itemHighlightColor,
         )
         .merge(buttonThemeData);
     final constraints = BoxConstraints(
-      maxWidth: fullWidth
-          ? double.infinity
-          : _actionSheetThemeData.actionSheetMaxWidth!,
+      maxWidth: fullWidth ? double.infinity : _actionSheetThemeData.maxWidth!,
       maxHeight: MediaQuery.of(context).size.height *
-          _actionSheetThemeData.actionSheetMaxHeightRatio!,
+          _actionSheetThemeData.maxHeightRatio!,
     );
     // 内容是否溢出
     bool isOverflow = false;
     if (child == null) {
-      double totalHeight =
-          actions!.length * _actionSheetThemeData.actionSheetItemHeight!;
+      double totalHeight = actions!.length * _actionSheetThemeData.itemHeight!;
       if (titleText != null) {
-        totalHeight += _actionSheetThemeData.actionSheetTitleHeight!;
+        totalHeight += _actionSheetThemeData.titleHeight!;
       }
       if (cancelText != null) {
-        totalHeight += _actionSheetThemeData.actionSheetItemHeight!;
+        totalHeight += _actionSheetThemeData.itemHeight!;
       }
       isOverflow = totalHeight > constraints.maxHeight;
     }
-    return DSButtonTheme(
-      data: _buttonThemeData,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(
-              _actionSheetThemeData.actionSheetBorderRadius!),
-          color: _actionSheetThemeData.actionSheetBackgroundColor,
-        ),
-        constraints: constraints,
-        margin: _actionSheetThemeData.actionSheetMargin,
-        clipBehavior: Clip.hardEdge,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            buildTitle(_actionSheetThemeData),
-            if (isOverflow)
-              Expanded(
-                child: ListView(
-                  children: buildActions(_actionSheetThemeData),
-                ),
-              )
-            else
-              ...buildActions(_actionSheetThemeData),
-            ...buildCancel(_actionSheetThemeData)
-          ],
+    return Material(
+      color: Colors.transparent,
+      child: DSButtonTheme(
+        data: _buttonThemeData,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius:
+                BorderRadius.circular(_actionSheetThemeData.borderRadius!),
+            color: _actionSheetThemeData.backgroundColor,
+          ),
+          constraints: constraints,
+          margin: _actionSheetThemeData.margin,
+          clipBehavior: Clip.hardEdge,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              buildTitle(_actionSheetThemeData),
+              if (isOverflow)
+                Expanded(
+                  child: ListView(
+                    children: buildActions(_actionSheetThemeData),
+                  ),
+                )
+              else
+                ...buildActions(_actionSheetThemeData),
+              ...buildCancel(_actionSheetThemeData)
+            ],
+          ),
         ),
       ),
     );
@@ -253,13 +253,11 @@ class DSActionSheet extends StatelessWidget {
     if (titleText == null) {
       return const SizedBox();
     }
-    final _titleTextStyle = TextStyle(
-      color: actionSheetThemeData.actionSheetTitleColor,
-      fontSize: actionSheetThemeData.actionSheetTitleFontSize,
-    ).merge(textStyle).adaptTextStyle;
+    final _titleTextStyle =
+        titleTextStyle ?? actionSheetThemeData.titleTextStyle!.adaptTextStyle;
     return Container(
-      height: actionSheetThemeData.actionSheetTitleHeight,
-      padding: actionSheetThemeData.actionSheetTitlePadding,
+      height: actionSheetThemeData.titleHeight,
+      padding: actionSheetThemeData.titlePadding,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[Text(titleText!, style: _titleTextStyle)],
@@ -273,22 +271,20 @@ class DSActionSheet extends StatelessWidget {
       return [child!];
     }
     final List<Widget> widgets = [];
-    final _textStyle = TextStyle(
-      color: actionSheetThemeData.actionSheetItemColor,
-      fontSize: actionSheetThemeData.actionSheetItemFontSize,
-    ).merge(textStyle).adaptTextStyle;
+    final _itemTextStyle =
+        itemTextStyle ?? actionSheetThemeData.itemTextStyle!.adaptTextStyle;
     final _length = actions!.length;
     for (int i = 0; i < _length; i++) {
       final DSActionSheetItem action = actions![i];
       widgets.add(
         DSButton(
-          padding: actionSheetThemeData.actionSheetItemPadding,
+          padding: actionSheetThemeData.itemPadding,
           round: false,
           text: action.name,
-          textStyle: _textStyle.copyWith(
+          textStyle: _itemTextStyle.copyWith(
             color: action.color ??
                 (action.disabled
-                    ? actionSheetThemeData.actionSheetItemDisabledColor
+                    ? actionSheetThemeData.itemDisabledColor
                     : null),
           ),
           mainAxisSize: MainAxisSize.max,
@@ -311,14 +307,14 @@ class DSActionSheet extends StatelessWidget {
     if (cancelText == null) {
       return [];
     }
-    final _cancelTextStyle = TextStyle(
-      color: actionSheetThemeData.actionSheetItemCancelColor,
-      fontSize: actionSheetThemeData.actionSheetItemFontSize,
-    ).merge(textStyle).adaptTextStyle;
+    final _cancelTextStyle = cancelTextStyle ??
+        actionSheetThemeData.itemTextStyle!
+            .copyWith(color: actionSheetThemeData.itemCancelColor)
+            .adaptTextStyle;
     return [
       buildBorder(actionSheetThemeData, padding: EdgeInsets.zero),
       DSButton(
-        padding: actionSheetThemeData.actionSheetItemPadding,
+        padding: actionSheetThemeData.itemPadding,
         round: false,
         text: cancelText,
         textStyle: _cancelTextStyle,
@@ -343,11 +339,11 @@ class DSActionSheet extends StatelessWidget {
           child: Container(
             margin: padding ??
                 EdgeInsets.only(
-                  left: actionSheetThemeData.actionSheetItemPadding!.left,
-                  right: actionSheetThemeData.actionSheetItemPadding!.right,
+                  left: actionSheetThemeData.itemPadding!.left,
+                  right: actionSheetThemeData.itemPadding!.right,
                 ),
-            color: actionSheetThemeData.actionSheetItemBorderColor,
-            height: actionSheetThemeData.actionSheetItemBorderWidth,
+            color: actionSheetThemeData.itemBorderColor,
+            height: actionSheetThemeData.itemBorderWidth,
           ),
         ),
       ],

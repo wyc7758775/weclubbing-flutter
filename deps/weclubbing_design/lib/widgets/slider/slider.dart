@@ -307,7 +307,7 @@ class _DSSliderState extends State<DSSlider> with TickerProviderStateMixin {
     final DSSliderComponentShape valueIndicatorShape =
         sliderTheme.valueIndicatorShape ?? _defaultValueIndicatorShape;
     final Color valueIndicatorColor =
-        sliderTheme.valueIndicatorColor ?? const Color(0xB3000000);
+        sliderTheme.valueIndicatorColor ?? const Color(0x80000000);
 
     sliderTheme = sliderTheme.copyWith(
       trackHeight: sliderTheme.trackHeight ?? _defaultTrackHeight,

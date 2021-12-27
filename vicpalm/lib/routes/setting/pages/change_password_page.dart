@@ -61,7 +61,9 @@ class _SettingEditUserNicknamePageState
         ],
       ),
       body: DSCellTheme.merge(
-        data: const DSCellThemeData(cellVerticalPadding: 4),
+        data: const DSCellThemeData(
+          margin: EdgeInsets.only(top: 4, bottom: 4, right: 4),
+        ),
         child: SingleChildScrollView(
           child: Column(
             children: [

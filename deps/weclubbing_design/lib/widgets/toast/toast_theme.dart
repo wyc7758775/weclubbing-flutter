@@ -36,7 +36,7 @@ class DSToastThemeData with Diagnosticable {
     this.iconTextSpacer = 10,
     this.textFontSize = 13,
     this.textColor = const Color(0xFFFFFFFF),
-    this.backgroundColor = const Color(0xB3000000),
+    this.backgroundColor = const Color(0x80000000),
     this.borderRadius = 8,
   });
 
@@ -55,7 +55,7 @@ class DSToastThemeData with Diagnosticable {
     this.iconTextSpacer = 10,
     this.textFontSize = 13,
     this.textColor = const Color(0xFFFFFFFF),
-    this.backgroundColor = const Color(0xB3000000),
+    this.backgroundColor = const Color(0x80000000),
     this.borderRadius = 8,
   });
 

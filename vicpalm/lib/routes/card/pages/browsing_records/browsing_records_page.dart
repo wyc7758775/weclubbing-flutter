@@ -1,4 +1,3 @@
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/browsing_records_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/browsing_records/browse_page.dart';
@@ -32,20 +31,18 @@ class _BrowsingRecordsPageState extends State<BrowsingRecordsPage> {
       child: Scaffold(
         appBar: AppBar(
           elevation: 0,
-          backgroundColor: DSColors.white,
+          backgroundColor: context.color_ffffff,
           iconTheme: const IconThemeData(
             color: Colors.black,
           ),
-          title: const Text(
+          title: Text(
             "浏览记录",
-            style: TextStyle(
-              fontSize: 16,
-            ),
+            style: context.t16,
           ),
           bottom: TabBar(
-            labelColor: DSColors.color_5ABDFF,
-            indicatorColor: DSColors.color_5ABDFF,
-            unselectedLabelColor: DSColors.black,
+            labelColor: context.color_primary,
+            indicatorColor: context.color_primary,
+            unselectedLabelColor: context.color_000000,
             tabs: const [
               Tab(
                 text: "浏览",

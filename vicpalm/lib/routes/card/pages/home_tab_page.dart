@@ -1,5 +1,4 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/home_tab_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/home_tab_controller.dart';
@@ -95,7 +94,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
         },
         child: Icon(
           Icons.add_circle_outline,
-          color: DSColors.black,
+          color: context.color_000000,
         ),
         // builder: (BuildContext context, Function show) {
         //   return GestureDetector(
@@ -120,7 +119,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
         resizeToAvoidBottomInset: false,
         appBar: AppBar(
           elevation: 0,
-          backgroundColor: DSColors.white,
+          backgroundColor: context.color_ffffff,
           title: PreferredSize(
             preferredSize: const Size.fromHeight(48),
             child: Padding(
@@ -136,7 +135,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                       onPress: () => _homeTabController.jumpBrowsingRecords(),
                       child: Icon(
                         Icons.access_time,
-                        color: DSColors.black,
+                        color: context.color_000000,
                       ),
                     ),
                   ),
@@ -148,9 +147,9 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                         tabs: _appBarList,
                         controller: _tabController,
                         isScrollable: true,
-                        labelColor: DSColors.color_5ABDFF,
-                        indicatorColor: DSColors.color_5ABDFF,
-                        unselectedLabelColor: DSColors.black,
+                        labelColor: context.color_primary,
+                        indicatorColor: context.color_primary,
+                        unselectedLabelColor: context.color_000000,
                         // controller: _tabController,
                         // indicatorWeight: 0,
                         // indicatorSize: TabBarIndicatorSize.tab,
@@ -167,7 +166,7 @@ class _CardHomeTabPageState extends State<CardHomeTabPage>
                           ),
                           child: Icon(
                             Icons.search,
-                            color: DSColors.black,
+                            color: context.color_000000,
                           ),
                         ),
                         const SizedBox(
