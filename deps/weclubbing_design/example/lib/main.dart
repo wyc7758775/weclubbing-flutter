@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'router.dart';
+import 'routes.dart' as Routes;
 
 Future<void> main() async {
   WBAdapterBinding.ensureInitialized();
@@ -11,9 +11,6 @@ Future<void> main() async {
 
 ///
 class MyApp extends StatefulWidget {
-  /// 路由
-  final _appRouter = AppRouter();
-
   @override
   _MyAppState createState() => _MyAppState();
 }
@@ -32,7 +29,7 @@ class _MyAppState extends State<MyApp> {
         return GetMaterialApp(
           useInheritedMediaQuery: true,
           // 路由
-          getPages: widget._appRouter.pages,
+          getPages: Routes.Pages().pages,
           // // 主题模型
           // themeMode:
           //     widget._themeController.themeModel.value.customTheme.themeMode,

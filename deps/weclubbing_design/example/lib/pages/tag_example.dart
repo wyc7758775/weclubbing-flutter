@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/tag/tag.dart';
 import 'package:weclubbing_design/widgets/tag/tag_theme.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetTagExample)

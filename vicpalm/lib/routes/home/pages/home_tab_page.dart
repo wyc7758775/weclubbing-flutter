@@ -14,9 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:com_weclubbing_vicpalm/routes/video_plaza/pages/home_tab_video_plaza_list.dart';
 import 'package:com_weclubbing_vicpalm/widgets/extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:extended_sliver/extended_sliver.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/search/search.dart';
 import 'package:weclubbing_design/widgets/search/search_theme.dart';
@@ -124,42 +122,44 @@ class _HomeTabPageState extends State<HomeTabPage>
           // Get.to<dynamic>(Search());
           Get.toNamed<dynamic>(HomePageKeys.search);
         },
-        child: SizedBox(
-          height: 44,
-          child: DSSearchTheme(
-            data: DSSearchThemeData(
-              color: const Color(0xfff6f6f6),
-              padding: 12,
-              height: 56,
-              backgroundColor: DSColors.white,
-              iconColor: DSColors.color_858C96,
-            ),
-            child: DSSearch(
-              enable: false,
-              placeholder: "你想要找什么呢？",
-              showIcon: false,
-              rightIcon: DSIcon(
-                icon: Icons.search_outlined,
-                color: DSColors.color_858C96,
-                size: 20,
+        child: Builder(builder: (context) {
+          return SizedBox(
+            height: 44,
+            child: DSSearchTheme(
+              data: DSSearchThemeData(
+                color: const Color(0xfff6f6f6),
+                padding: 12,
+                height: 56,
+                backgroundColor: DSColors.white,
+                iconColor: DSColors.color_858C96,
               ),
-              actions: [
-                DSTouchable(
-                  child: Column(
-                    children: [
-                      DSIcon(
-                        icon: Icons.list,
-                        color: DSColors.color_27292B,
-                        size: 16,
-                      ),
-                      const Text('分类'),
-                    ],
-                  ),
+              child: DSSearch(
+                enable: false,
+                placeholder: "你想要找什么呢？",
+                showIcon: false,
+                rightIcon: DSIcon(
+                  icon: Icons.search_outlined,
+                  color: DSColors.color_858C96,
+                  size: 20,
                 ),
-              ],
+                actions: [
+                  DSTouchable(
+                    child: Column(
+                      children: [
+                        DSIcon(
+                          icon: Icons.list,
+                          color: DSColors.color_27292B,
+                          size: 16,
+                        ),
+                        Text('分类', style: context.t11),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }

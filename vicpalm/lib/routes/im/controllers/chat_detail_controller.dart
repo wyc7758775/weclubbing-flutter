@@ -554,7 +554,7 @@ class IMChatDetailController extends GetxController
       final _assetMessages = <EMMessage>[];
       bool _isSend = false;
       if (_hasAssets) {
-        if (_assets!.indexWhere((e) => e.type == AssetType.video) >= 0) {
+        if (_assets.indexWhere((e) => e.type == AssetType.video) >= 0) {
           _cancelToast = DSToast.show(type: DSToastType.loading);
         }
         for (final _asset in _assets) {
@@ -594,7 +594,7 @@ class IMChatDetailController extends GetxController
       final _assetMessages = <EMMessage>[];
       bool _isSend = false;
       if (_hasAsset) {
-        if (_asset!.type == AssetType.video) {
+        if (_asset.type == AssetType.video) {
           _cancelToast = DSToast.show(type: DSToastType.loading);
         }
         final _m = await createAssetMessage(_asset);

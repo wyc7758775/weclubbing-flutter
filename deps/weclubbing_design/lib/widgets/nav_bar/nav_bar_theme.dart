@@ -33,15 +33,14 @@ class DSNavBarThemeData with Diagnosticable {
     this.leadingIconColor = wbTypographyLightColor,
 
     /// 标题
-    /// [wbTypographyT18] or [wbTypographySize5]
+    /// [WBTypographyData] of [t18]
     /// [wbTypographyLightColor] + [FontWeight.w500]
     this.titleTextStyle = const TextStyle(
-      debugLabel: 'size5',
+      debugLabel: 'DSNavBarThemeData.light titleTextStyle',
       package: wbTypographyFontPackage,
       fontFamily: wbTypographyFontFamily,
       fontSize: 18,
       fontWeight: FontWeight.w500,
-      fontStyle: FontStyle.normal,
       color: wbTypographyLightColor,
     ),
   });
@@ -61,15 +60,14 @@ class DSNavBarThemeData with Diagnosticable {
     this.leadingIconColor = wbTypographyDarkColor,
 
     /// 标题
-    /// [wbTypographyT18] or [wbTypographySize5]
+    /// [WBTypographyData] of [t18]
     /// [wbTypographyDarkColor] + [FontWeight.w500]
     this.titleTextStyle = const TextStyle(
-      debugLabel: 'size5',
+      debugLabel: 'DSNavBarThemeData.dark titleTextStyle',
       package: wbTypographyFontPackage,
       fontFamily: wbTypographyFontFamily,
       fontSize: 18,
       fontWeight: FontWeight.w500,
-      fontStyle: FontStyle.normal,
       color: wbTypographyDarkColor,
     ),
   });
@@ -103,7 +101,7 @@ class DSNavBarThemeData with Diagnosticable {
     EdgeInsets? leadingIconPadding,
     double? leadingIconSize,
     Color? leadingIconColor,
-    double? titleTextStyle,
+    TextStyle? titleTextStyle,
   }) {
     return DSNavBarThemeData(
       height: height ?? this.height,
@@ -112,6 +110,7 @@ class DSNavBarThemeData with Diagnosticable {
       leadingIconPadding: leadingIconPadding ?? this.leadingIconPadding,
       leadingIconSize: leadingIconSize ?? this.leadingIconSize,
       leadingIconColor: leadingIconColor ?? this.leadingIconColor,
+      titleTextStyle: titleTextStyle ?? this.titleTextStyle,
     );
   }
 
@@ -124,6 +123,7 @@ class DSNavBarThemeData with Diagnosticable {
       leadingIconPadding: other?.leadingIconPadding,
       leadingIconSize: other?.leadingIconSize,
       leadingIconColor: other?.leadingIconColor,
+      titleTextStyle: other?.titleTextStyle,
     );
   }
 

@@ -3,8 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/index_bar/index_bar.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
 
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
+
+///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetIndexBarExample)
 class IndexBarExample extends StatefulWidget {
   @override
@@ -14,6 +18,7 @@ class IndexBarExample extends StatefulWidget {
   }
 }
 
+///
 class IndexBarExampleState extends State<IndexBarExample>
     with TickerProviderStateMixin {
   int index = 1;

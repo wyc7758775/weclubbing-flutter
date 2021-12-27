@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/overlay/overlay.dart';
 
 import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -63,6 +64,33 @@ class StepsExample extends StatelessWidget {
                           '弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息弹框消息',
                       labelText:
                           '弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述弹框描述',
+                    );
+                  },
+                ),
+              ],
+            ),
+            DSCellGroup(
+              title: '输入框',
+              children: [
+                DSCell(
+                  border: false,
+                  title: '弹框',
+                  showArrow: true,
+                  onPress: () {
+                    DSDialog.show(
+                      titleText: '输入框',
+                      contentWidget: Container(
+                        color: Colors.red,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                decoration: InputDecoration(hintText: '输入框'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   },
                 ),

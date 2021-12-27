@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_styles.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_container_styles.dart';
 import 'package:weclubbing_design/widgets/swipe/swipe_indicator_styles.dart';

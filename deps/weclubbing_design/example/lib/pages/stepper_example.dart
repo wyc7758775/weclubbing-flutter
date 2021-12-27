@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/stepper/stepper.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///Radio示例样式
 mixin StepperExampleStyles {}
