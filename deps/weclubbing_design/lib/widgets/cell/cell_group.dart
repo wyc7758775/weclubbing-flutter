@@ -3,11 +3,9 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../divider/divider.dart';
-import '../text/text.dart';
+import '../../theme/theme.dart';
 
 part 'cell_group_theme.dart';
 
@@ -21,7 +19,6 @@ class DSCellGroup extends StatelessWidget {
     this.titleWidget,
     this.padding,
     this.titleTextStyle,
-    this.dividerThemeData,
     this.children,
   }) : super(key: key);
 
@@ -40,9 +37,6 @@ class DSCellGroup extends StatelessWidget {
   /// 标题文本样式
   final TextStyle? titleTextStyle;
 
-  /// 分割线主题
-  final DSDividerThemeData? dividerThemeData;
-
   /// 子集
   final List<Widget>? children;
 
@@ -51,54 +45,53 @@ class DSCellGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cellGroupThemeData = DSCellGroupTheme.of(context);
-    final themeData = DSTheme.of(context);
-    final _dividerThemeData = DSDividerThemeData(
-      borderColor: cellGroupThemeData.cellGroupBorderColor,
-    ).merge(dividerThemeData);
-    return DSDividerTheme.merge(
-      data: _dividerThemeData,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (titleWidget != null || title != null)
-            renderTitle(themeData, cellGroupThemeData),
-          if (border) const DSDivider(),
-          Container(
-            color: cellGroupThemeData.cellGroupBackgroundColor,
-            child: _hasChildren
-                ? Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: children!,
-                  )
-                : const SizedBox(),
-          ),
-          if (border) const DSDivider(),
-        ],
+    final _border = Border(
+      bottom: BorderSide(
+        width: cellGroupThemeData.cellGroupBorderWidth!,
+        color: cellGroupThemeData.cellGroupBorderColor!,
       ),
+    );
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (titleWidget != null || title != null)
+          renderTitle(cellGroupThemeData),
+        Container(
+          decoration: BoxDecoration(
+            color: cellGroupThemeData.cellGroupBackgroundColor,
+            border: _border,
+          ),
+          child: _hasChildren
+              ? Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: children!,
+                )
+              : const SizedBox(),
+        ),
+      ],
     );
   }
 
   /// 分组标题
-  Widget renderTitle(
-      DSThemeData themeData, DSCellGroupThemeData cellGroupThemeData) {
-    final _titleTextStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
+  Widget renderTitle(DSCellGroupThemeData cellGroupThemeData) {
+    final _titleTextStyle = TextStyle(
             color: cellGroupThemeData.cellGroupTitleColor,
             fontSize: cellGroupThemeData.cellGroupTitleFontSize)
-        .merge(titleTextStyle);
+        .merge(titleTextStyle)
+        .adaptTextStyle;
     Widget child;
     if (titleWidget != null) {
       child = titleWidget!;
     } else {
-      child = DSText(data: title, style: _titleTextStyle);
+      child = Text(title!, style: _titleTextStyle);
     }
     return Container(
       padding: padding ??
           EdgeInsets.symmetric(
-            vertical: cellGroupThemeData.cellGroupTitleVerticalPadding ?? 0,
-            horizontal: cellGroupThemeData.cellGroupTitleHorizontalPadding ?? 0,
+            vertical: cellGroupThemeData.cellGroupTitleVerticalPadding!,
+            horizontal: cellGroupThemeData.cellGroupTitleHorizontalPadding!,
           ),
       alignment: Alignment.centerLeft,
       child: child,

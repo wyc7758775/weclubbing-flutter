@@ -1,9 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:weclubbing_helper/weclubbing_helper.dart';
-
-import '../text/text.dart';
 
 part 'count_down_controller.dart';
 
@@ -64,7 +61,7 @@ class _DSCountdownState extends State<DSCountdown> with WidgetsBindingObserver {
     _controller = widget.controller ?? DSCountdownController();
     _controller.milliseconds = widget.duration.inMilliseconds;
     _controller.addListener(() {
-      widget.onChange?.call((_controller.value / 1000).toInt());
+      widget.onChange?.call(_controller.value ~/ 1000);
       if (_controller.value <= 0 || _controller.isFinished) {
         widget.onFinished?.call();
       }
@@ -95,21 +92,21 @@ class _DSCountdownState extends State<DSCountdown> with WidgetsBindingObserver {
     super.didChangeAppLifecycleState(state);
     switch (state) {
       case AppLifecycleState.inactive:
-      // 后台
+        // 后台
         _controller.pauseOnInactive();
         break;
       case AppLifecycleState.paused:
-      // 后台
+        // 后台
         _controller.pauseOnInactive();
         break;
       case AppLifecycleState.resumed:
-      // 前台
+        // 前台
         WidgetsBinding.instance!.addPostFrameCallback((timeStamp) {
           _controller.start();
         });
         break;
       case AppLifecycleState.detached:
-      // 退出页面
+        // 退出页面
         _controller.pause();
         break;
     }
@@ -130,8 +127,8 @@ class _DSCountdownState extends State<DSCountdown> with WidgetsBindingObserver {
     if (widget.builder != null) {
       return widget.builder!(_value);
     }
-    return DSText(
-      data: _value.inSeconds.toString(),
+    return Text(
+      _value.inSeconds.toString(),
       style: widget.textStyle,
     );
   }

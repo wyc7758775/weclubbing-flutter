@@ -62,8 +62,8 @@ class SimpleGoodsView extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                        child: DSText(
-                      data: goodsName,
+                        child: Text(
+                      goodsName ?? '',
                       style:
                           TextStyle(fontSize: 15, color: DSColors.color_27292B),
                       maxLines: 2,
@@ -75,13 +75,13 @@ class SimpleGoodsView extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    DSText(
-                      data: "￥",
+                    Text(
+                      "￥",
                       style:
                           TextStyle(color: DSColors.color_FF3B30, fontSize: 13),
                     ),
-                    DSText(
-                      data: price,
+                    Text(
+                      price ?? '',
                       style:
                           TextStyle(color: DSColors.color_FF3B30, fontSize: 18),
                     ),

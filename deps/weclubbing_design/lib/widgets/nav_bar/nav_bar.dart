@@ -3,16 +3,13 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:weclubbing_icons/weclubbing_icons.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../button/button.dart';
-import '../icon/icon.dart';
-
+import '../../theme/theme.dart';
 import 'sliver/widget.dart';
 
 part 'nav_bar_theme.dart';
-
 part 'sliver_nav_bar.dart';
 
 /// 导航栏
@@ -21,7 +18,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   const DSNavBar({
     Key? key,
 
-    /// AppBar
+    /// [AppBar]
     this.leading,
     this.automaticallyImplyLeading = false,
     this.title,
@@ -52,7 +49,6 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     this.showLeading = true,
     this.onLeadingPress,
     this.titleText = "",
-    this.leadingButtonThemeData,
   }) : super(key: key);
 
   /// 左侧组件
@@ -144,20 +140,12 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
   /// 标题
   final String? titleText;
 
-  /// 左侧按钮主题
-  final DSButtonThemeData? leadingButtonThemeData;
-
   @override
   Widget build(BuildContext context) {
-    final themeData = DSTheme.of(context);
     final _navBarThemeData = DSNavBarTheme.of(context);
+    final _leadingWidth = _navBarThemeData.leadingWidth;
     final _titleTextStyle =
-        (themeData.textThemeData.title1 ?? const TextStyle())
-            .copyWith(
-                fontSize: _navBarThemeData.navBarTitleFontSize,
-                color: _navBarThemeData.navBarTitleTextColor)
-            .merge(titleTextStyle);
-
+        titleTextStyle ?? _navBarThemeData.titleTextStyle!.adaptTextStyle;
     final _actions = actions != null && actions!.isNotEmpty
         ? [
             Row(
@@ -177,7 +165,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: elevation,
       shadowColor: shadowColor,
       shape: shape,
-      backgroundColor: _navBarThemeData.navBarBackgroundColor,
+      backgroundColor: _navBarThemeData.backgroundColor,
       foregroundColor: foregroundColor,
       iconTheme: iconTheme,
       actionsIconTheme: actionsIconTheme,
@@ -187,8 +175,8 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing: titleSpacing,
       toolbarOpacity: toolbarOpacity,
       bottomOpacity: bottomOpacity,
-      toolbarHeight: _navBarThemeData.navBarHeight,
-      leadingWidth: leadingWidth,
+      toolbarHeight: _navBarThemeData.height,
+      leadingWidth: _leadingWidth,
       toolbarTextStyle: toolbarTextStyle,
       titleTextStyle: _titleTextStyle,
       systemOverlayStyle: systemOverlayStyle,
@@ -217,25 +205,17 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
     if (leading != null) {
       return leading;
     }
-    final buttonThemeData = const DSButtonThemeData(
-      buttonNormalTypeBackgroundColor: Colors.transparent,
-      buttonNormalTypeHighlightColor: Colors.transparent,
-      buttonNormalTypeColor: Colors.transparent,
-      buttonSmallSizePaddingHorizontal: 0,
-      buttonSmallSizePaddingVertical: 0,
-    ).merge(leadingButtonThemeData);
-    return DSButtonTheme(
-      data: buttonThemeData,
-      child: DSButton(
-        size: DSButtonSize.small,
-        onPress: () => handleLeadingPress(context),
-        children: [
-          DSIcon(
-            icon: DSIcons.arrowLeft,
-            size: navBarThemeData.navBarLeadingIconSize,
-            color: navBarThemeData.navBarLeadingIconColor,
-          ),
-        ],
+    return GestureDetector(
+      onTap: () => handleLeadingPress(context),
+      child: Container(
+        width: navBarThemeData.leadingIconSize,
+        height: navBarThemeData.leadingIconSize,
+        padding: navBarThemeData.leadingIconPadding,
+        child: Icon(
+          WBIcons.icon_arrow_left,
+          size: navBarThemeData.leadingIconSize,
+          color: navBarThemeData.leadingIconColor,
+        ),
       ),
     );
   }

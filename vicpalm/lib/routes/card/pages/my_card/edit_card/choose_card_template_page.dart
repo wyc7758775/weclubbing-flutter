@@ -71,8 +71,8 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
             size: 30,
             color: DSColors.blue,
           ),
-          DSText(
-            data: text,
+          Text(
+            text ?? '',
             style: TextStyle(
               color: DSColors.blue,
               fontSize: 14,
@@ -276,8 +276,8 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
           padding: EdgeInsets.symmetric(
             vertical: 16,
           ),
-          child: DSText(
-            data: "视频长度不能小于5秒或者大于5分钟",
+          child: Text(
+            "视频长度不能小于5秒或者大于5分钟",
             style: TextStyle(
               color: Colors.grey,
             ),

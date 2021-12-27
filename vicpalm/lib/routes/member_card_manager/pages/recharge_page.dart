@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recharge_page_bindings.dart';
@@ -26,20 +26,15 @@ export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page
     name: MemberCardManagerKeys.rechargePage, binding: RechargePageBinding)
 class RechargePage extends GetView<RechargePageController>
     with WidgetsBindingObserver {
-
-
   /// 设置控制器
   RechargePageController get _rechargePageController => controller;
 
   /// 用户详情
-  UserInfoResponseData get userInfo =>
-      Get
-          .find<UserController>()
-          .userInfo;
+  UserInfoResponseData get userInfo => Get.find<UserController>().userInfo;
 
   // const RecordListPage({Key? key}) : super(key: key);
   final startTime = (DateTime(2017, 1, 1).format(format: "yyyy-MM-dd") +
-      " 00:00:00" as String)
+          " 00:00:00" as String)
       .obs;
   final open = false.obs;
   final bankCardNomber = "".obs;
@@ -80,10 +75,7 @@ class RechargePage extends GetView<RechargePageController>
     ///键盘监听
     WidgetsBinding.instance!.addObserver(this);
     WidgetsBinding.instance!.addPostFrameCallback((_) {
-      if (MediaQuery
-          .of(context)
-          .viewInsets
-          .bottom == 0) {
+      if (MediaQuery.of(context).viewInsets.bottom == 0) {
         //关闭键盘
         print("关闭键盘");
       } else {
@@ -125,7 +117,7 @@ class RechargePage extends GetView<RechargePageController>
                       DSDialog.show(
                           titleText: "预充值说明",
                           labelText:
-                          "充值后可用于购买支付该商家的商品，如出现充值后需退款的问题，用户需与商家沟通并进行线下退款。",
+                              "充值后可用于购买支付该商家的商品，如出现充值后需退款的问题，用户需与商家沟通并进行线下退款。",
                           confirmText: "我知道了");
                     },
                     child: Container(
@@ -143,15 +135,13 @@ class RechargePage extends GetView<RechargePageController>
                 ]),
 
             body:
-            // Expanded(
-            //
-            //   child:
-            Column(
+                // Expanded(
+                //
+                //   child:
+                Column(
               children: [
-
                 Expanded(
                   child: EasyRefresh(
-
                     child: CustomScrollView(
                       slivers: <Widget>[
                         SliverFixedExtentList(
@@ -202,10 +192,7 @@ class RechargePage extends GetView<RechargePageController>
                                     ),
                                   ]),
                               height: 12,
-                              width: MediaQuery
-                                  .of(context)
-                                  .size
-                                  .width - 32,
+                              width: MediaQuery.of(context).size.width - 32,
                             ),
                           ),
                         ),
@@ -214,77 +201,70 @@ class RechargePage extends GetView<RechargePageController>
                                 childCount: 2),
                             itemExtent: 48.0),
                         Obx(() {
-                          return
-                            SliverFixedExtentList(
-                                delegate: SliverChildBuilderDelegate(Cell4,
-                                    childCount: _rechargePageController
-                                        .bankEntityList.value.length),
-                                itemExtent: 48.0);
+                          return SliverFixedExtentList(
+                              delegate: SliverChildBuilderDelegate(Cell4,
+                                  childCount: _rechargePageController
+                                      .bankEntityList.value.length),
+                              itemExtent: 48.0);
                         }),
-
                         Obx(() {
-                          return
-                            SliverToBoxAdapter(
-                              child: GestureDetector(
-                                onTap: () {
-                                  Get.toNamed<dynamic>(
-                                      UserPageKeys.editBankCard)!
-                                      .then((dynamic value) {
-                                    if (value != null) {
-                                      _rechargePageController
-                                          .getBankerCardListAction();
-                                    }
-                                  });
-                                },
-                                child: Container(
-                                  width: MediaQuery
-                                      .of(context)
-                                      .size
-                                      .width,
-                                  height: _rechargePageController.bankEntityList
-                                      .value.length == 0 ? 48 : 0,
-                                  // color: Colors.green,
-                                  child:
-                                  // _rechargePageController.bankEntityList.value.length ==1 ?
-                                  Container(
-                                    padding: EdgeInsets.only(
-                                        left: 16, right: 16),
-                                    color: Colors.transparent,
-                                    child: Container(
-                                      color: Colors.white,
-                                      padding: EdgeInsets.only(
-                                          left: 16, right: 16),
-                                      child: Row(
-                                        children: [
-                                          SizedBox(
-                                            width: 28,
-                                          ),
-                                          Image.asset(
-                                            "assets/images/membercard/icon_bankcard.png",
-                                            width: 20,
-                                            height: 20,
-                                          ),
-                                          SizedBox(
-                                            width: 8,
-                                          ),
-                                          Text(
-                                            '添加银行卡',
-                                            style: TextStyle(
-                                                color: Color(0xff37424D),
-                                                fontSize: 14),
-                                          )
-                                        ],
-                                      ),
+                          return SliverToBoxAdapter(
+                            child: GestureDetector(
+                              onTap: () {
+                                Get.toNamed<dynamic>(UserPageKeys.editBankCard)!
+                                    .then((dynamic value) {
+                                  if (value != null) {
+                                    _rechargePageController
+                                        .getBankerCardListAction();
+                                  }
+                                });
+                              },
+                              child: Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: _rechargePageController
+                                            .bankEntityList.value.length ==
+                                        0
+                                    ? 48
+                                    : 0,
+                                // color: Colors.green,
+                                child:
+                                    // _rechargePageController.bankEntityList.value.length ==1 ?
+                                    Container(
+                                  padding: EdgeInsets.only(left: 16, right: 16),
+                                  color: Colors.transparent,
+                                  child: Container(
+                                    color: Colors.white,
+                                    padding:
+                                        EdgeInsets.only(left: 16, right: 16),
+                                    child: Row(
+                                      children: [
+                                        SizedBox(
+                                          width: 28,
+                                        ),
+                                        Image.asset(
+                                          "assets/images/membercard/icon_bankcard.png",
+                                          width: 20,
+                                          height: 20,
+                                        ),
+                                        SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          '添加银行卡',
+                                          style: TextStyle(
+                                              color: Color(0xff37424D),
+                                              fontSize: 14),
+                                        )
+                                      ],
                                     ),
-                                  )
-                                  // :SizedBox()
-                                  ,
-                                ),
+                                  ),
+                                )
+                                // :SizedBox()
+                                ,
                               ),
-                            )
-                          ;
-                        })
-                        ,
+                            ),
+                          );
+                        }),
                         SliverToBoxAdapter(
                           child: Container(
                             padding: EdgeInsets.only(left: 16, right: 16),
@@ -311,26 +291,26 @@ class RechargePage extends GetView<RechargePageController>
                                     ),
                                   ]),
                               height: 12,
-                              width: MediaQuery
-                                  .of(context)
-                                  .size
-                                  .width - 32,
+                              width: MediaQuery.of(context).size.width - 32,
                             ),
                           ),
                         ),
                         SliverPadding(
                           padding: EdgeInsets.all(20),
                         ),
-                        SliverToBoxAdapter(child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Container(
-                              padding: EdgeInsets.only(left: 16, right: 16),
-                              color: Colors.transparent,
-                              child: Container(
-                                  padding: EdgeInsets.only(left: 12, right: 12),
-                                  color: Colors.white,
-                                  child: ThirdPartyPayPopups())),
-                        ),),
+                        SliverToBoxAdapter(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Container(
+                                padding: EdgeInsets.only(left: 16, right: 16),
+                                color: Colors.transparent,
+                                child: Container(
+                                    padding:
+                                        EdgeInsets.only(left: 12, right: 12),
+                                    color: Colors.white,
+                                    child: ThirdPartyPayPopups())),
+                          ),
+                        ),
                         SliverPadding(
                           padding: EdgeInsets.all(20),
                         ),
@@ -402,13 +382,12 @@ class RechargePage extends GetView<RechargePageController>
                                       Get.put(PayController()).paySubmit(
                                           model: MemberRechargeRequest(
                                             channel: "channel_joinpay",
-                                            merchantCode: userInfo
-                                                .merchantCode
+                                            merchantCode: userInfo.merchantCode
                                                 .toString(),
                                             amount: 50,
                                             //selectedPrice.value,
                                             couponCode: (selectedModel.value
-                                            as CouponList)
+                                                    as CouponList)
                                                 .code
                                                 .toString(),
                                             frpCode: "",
@@ -421,19 +400,17 @@ class RechargePage extends GetView<RechargePageController>
                                             print('print 14:55: ${value}');
                                           });
 
-
                                       // });
                                     } else {
                                       Get.put(PayController()).paySubmit(
                                           model: MemberRechargeRequest(
                                             channel: "channel_joinpay",
-                                            merchantCode: userInfo
-                                                .merchantCode
+                                            merchantCode: userInfo.merchantCode
                                                 .toString(),
                                             amount: 50,
                                             //selectedPrice.value,
                                             couponCode: (selectedModel.value
-                                            as CouponList)
+                                                    as CouponList)
                                                 .code
                                                 .toString(),
                                             frpCode: "",
@@ -463,10 +440,7 @@ class RechargePage extends GetView<RechargePageController>
                                     ),
                                     child: Container(
                                       alignment: Alignment.center,
-                                      width: MediaQuery
-                                          .of(context)
-                                          .size
-                                          .width -
+                                      width: MediaQuery.of(context).size.width -
                                           32,
                                       height: 44,
                                       child: const Text(
@@ -536,8 +510,7 @@ class RechargePage extends GetView<RechargePageController>
                 height: 56,
                 alignment: Alignment.center,
                 // color: Color(0xfff0f0f0),
-                child: DSText(
-                    data: screenList[i],
+                child: Text(screenList[i],
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,
                     style: TextStyle(
@@ -558,13 +531,13 @@ class RechargePage extends GetView<RechargePageController>
   Widget rechargeHeader(BuildContext context, int index) {
     return Container(
       decoration: BoxDecoration(
-        // color: Color(0xff2F95FB),
-        // 底色
-        // border: Border.all(
-        //   color: Color(0xffffffff), //边框颜色
-        //   width: 0, //边框宽度
-        // ),
-      ),
+          // color: Color(0xff2F95FB),
+          // 底色
+          // border: Border.all(
+          //   color: Color(0xffffffff), //边框颜色
+          //   width: 0, //边框宽度
+          // ),
+          ),
       height: 104,
       // color: Colors.white,
       child: Row(
@@ -581,7 +554,7 @@ class RechargePage extends GetView<RechargePageController>
                           color: Colors.white, //设置字体颜色
                           fontSize: CustomTheme.fontSize14,
                           fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                      )),
+                          )),
                   Text(
                       _rechargePageController.total == null
                           ? "666"
@@ -590,7 +563,7 @@ class RechargePage extends GetView<RechargePageController>
                           color: Colors.white, //设置字体颜色
                           fontSize: CustomTheme.fontSize18,
                           fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                      ))
+                          ))
                 ],
               ),
               SizedBox(
@@ -601,7 +574,7 @@ class RechargePage extends GetView<RechargePageController>
                       color: Colors.white, //设置字体颜色
                       fontSize: CustomTheme.fontSize14,
                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))
+                      ))
             ],
           ),
           Container(
@@ -620,7 +593,7 @@ class RechargePage extends GetView<RechargePageController>
                           color: Colors.white, //设置字体颜色
                           fontSize: CustomTheme.fontSize14,
                           fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                      )),
+                          )),
                   Text(
                       _rechargePageController.balance == null
                           ? "666"
@@ -629,7 +602,7 @@ class RechargePage extends GetView<RechargePageController>
                           color: Colors.white, //设置字体颜色
                           fontSize: CustomTheme.fontSize18,
                           fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                      ))
+                          ))
                 ],
               ),
               SizedBox(
@@ -640,7 +613,7 @@ class RechargePage extends GetView<RechargePageController>
                       color: Colors.white, //设置字体颜色
                       fontSize: CustomTheme.fontSize14,
                       fontFamily: CustomTheme.fontFamily //设置字体大小ß
-                  ))
+                      ))
             ],
           )
         ],
@@ -671,10 +644,7 @@ class RechargePage extends GetView<RechargePageController>
                   Wrap(
                     runSpacing: 8,
                     spacing:
-                    (MediaQuery
-                        .of(context)
-                        .size
-                        .width - 32 - 98 * 3) / 5,
+                        (MediaQuery.of(context).size.width - 32 - 98 * 3) / 5,
                     direction: Axis.horizontal,
                     alignment: WrapAlignment.start,
                     runAlignment: WrapAlignment.start,
@@ -686,10 +656,7 @@ class RechargePage extends GetView<RechargePageController>
                   Obx(() {
                     return Container(
                       padding: EdgeInsets.only(left: 10, right: 10),
-                      width: MediaQuery
-                          .of(context)
-                          .size
-                          .width - 64,
+                      width: MediaQuery.of(context).size.width - 64,
                       height: 48,
                       decoration: BoxDecoration(
                         color: Colors.white, // 底色
@@ -714,16 +681,12 @@ class RechargePage extends GetView<RechargePageController>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            width: MediaQuery
-                                .of(context)
-                                .size
-                                .width -
+                            width: MediaQuery.of(context).size.width -
                                 64 -
                                 40 -
                                 20,
                             child: TextField(
-                              onChanged: (String text) =>
-                              {
+                              onChanged: (String text) => {
                                 print(text),
                                 this.selectedPrice(text),
                               },
@@ -738,18 +701,17 @@ class RechargePage extends GetView<RechargePageController>
                                   //     borderSide:  BorderSide()),
                                   enabledBorder: UnderlineInputBorder(
                                     borderSide:
-                                    BorderSide(color: Colors.transparent),
+                                        BorderSide(color: Colors.transparent),
                                   ),
                                   focusedBorder: UnderlineInputBorder(
                                     borderSide:
-                                    BorderSide(color: Colors.transparent),
+                                        BorderSide(color: Colors.transparent),
                                   )),
                             ),
                           ),
                           Container(
                             width: 30,
-                            child: DSText(
-                                data: "元",
+                            child: Text("元",
                                 overflow: TextOverflow.ellipsis,
                                 maxLines: 1,
                                 style: TextStyle(
@@ -797,8 +759,7 @@ class RechargePage extends GetView<RechargePageController>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                      data: "我的券",
+                  Text("我的券",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: TextStyle(color: Color(0xff37424D), fontSize: 14),
@@ -806,12 +767,12 @@ class RechargePage extends GetView<RechargePageController>
                   Row(
                     children: [
                       Obx(() {
-                        return DSText(
-                            data: selectedModel.value != null &&
-                                selectedModel.value.id != null
+                        return Text(
+                            selectedModel.value != null &&
+                                    selectedModel.value.id != null
                                 ? "-" +
-                                selectedModel.value.rebatePriceYuan
-                                    .toString()
+                                    selectedModel.value.rebatePriceYuan
+                                        .toString()
                                 : "不使用优惠",
                             overflow: TextOverflow.ellipsis,
                             maxLines: 1,
@@ -876,51 +837,48 @@ class RechargePage extends GetView<RechargePageController>
                       SizedBox(
                         width: 8,
                       ),
-                      DSText(
-                          data: cellList[index],
+                      Text(cellList[index],
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,
                           style:
-                          TextStyle(color: Color(0xff37424D), fontSize: 16),
-                          textAlign: TextAlign.center),
+                              TextStyle(color: Color(0xff37424D), fontSize: 16),
+                          textAlign: TextAlign.center,),
                     ],
                   ),
                   index == 0
                       ? Obx(() {
-                    return this.payType.value == "微信支付"
-                        ? Row(
-                      children: [
-                        // Icon(
-                        //   Icons.select_all,
-                        //   size: 14.0,
-                        //   color: Color(0xff2F95FB),
-                        // )
-                        Image.asset(
-                          "assets/images/membercard/建设银行.png",
-                          width: 20,
-                          height: 20,
-                        )
-
-                      ],
-                    )
-                        : SizedBox();
-                  })
+                          return this.payType.value == "微信支付"
+                              ? Row(
+                                  children: [
+                                    // Icon(
+                                    //   Icons.select_all,
+                                    //   size: 14.0,
+                                    //   color: Color(0xff2F95FB),
+                                    // )
+                                    Image.asset(
+                                      "assets/images/membercard/建设银行.png",
+                                      width: 20,
+                                      height: 20,
+                                    )
+                                  ],
+                                )
+                              : SizedBox();
+                        })
                       : Row(
-                    children: [
-                      DSText(
-                          data: "更多银行卡",
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                          style: TextStyle(
-                              color: Color(0xffA0A0A0), fontSize: 12),
-                          textAlign: TextAlign.center),
-                      Icon(
-                        Icons.arrow_forward_ios,
-                        size: 14.0,
-                        color: Color(0xffA0A0A0),
-                      )
-                    ],
-                  )
+                          children: [
+                            Text("更多银行卡",
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                                style: TextStyle(
+                                    color: Color(0xffA0A0A0), fontSize: 12),
+                                textAlign: TextAlign.center),
+                            Icon(
+                              Icons.arrow_forward_ios,
+                              size: 14.0,
+                              color: Color(0xffA0A0A0),
+                            )
+                          ],
+                        )
                 ],
               ),
             ),
@@ -936,20 +894,35 @@ class RechargePage extends GetView<RechargePageController>
       onTap: () {
         bankCardNomber(
             (_rechargePageController.bankEntityList.value[index] as BankEntity)
-                .bankCard != null ? (_rechargePageController.bankEntityList
-                .value[index] as BankEntity).bankCard : "");
-        this.payType(
-            ((_rechargePageController.bankEntityList.value[index] as BankEntity)
-                .bank != null ? (_rechargePageController.bankEntityList
-                .value[index] as BankEntity).bank.toString() : "") +
-                (_rechargePageController.bankEntityList
-                    .value[index] as BankEntity).bankCard!.substring(
-                    (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!.length >= 4
-                        ? (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!.length - 4
-                        : 0, (_rechargePageController.bankEntityList
-                    .value[index] as BankEntity).bankCard!.length).toString());
+                        .bankCard !=
+                    null
+                ? (_rechargePageController.bankEntityList.value[index]
+                        as BankEntity)
+                    .bankCard
+                : "");
+        this.payType(((_rechargePageController.bankEntityList.value[index] as BankEntity).bank != null
+                ? (_rechargePageController.bankEntityList.value[index] as BankEntity)
+                    .bank
+                    .toString()
+                : "") +
+            (_rechargePageController.bankEntityList.value[index] as BankEntity)
+                .bankCard!
+                .substring(
+                    (_rechargePageController.bankEntityList.value[index] as BankEntity)
+                                .bankCard!
+                                .length >=
+                            4
+                        ? (_rechargePageController.bankEntityList.value[index]
+                                    as BankEntity)
+                                .bankCard!
+                                .length -
+                            4
+                        : 0,
+                    (_rechargePageController.bankEntityList.value[index]
+                            as BankEntity)
+                        .bankCard!
+                        .length)
+                .toString());
         // Get.toNamed<dynamic>(MemberCardManagerKeys.recordDetailsPage,parameters:{"title":(dic["title"] as String)});
       },
       child: Container(
@@ -978,58 +951,73 @@ class RechargePage extends GetView<RechargePageController>
                         width: 8,
                       ),
                       Obx(() {
-                        return
-                          DSText(
-                              data: ((_rechargePageController.bankEntityList
-                                  .value[index] as BankEntity).bank != null
-                                  ? (_rechargePageController.bankEntityList
-                                  .value[index] as BankEntity).bank.toString()
-                                  : "") +
-                                  (_rechargePageController.bankEntityList
-                                      .value[index] as BankEntity).bankCard!
-                                      .substring(
-                                      (_rechargePageController.bankEntityList
-                                          .value[index] as BankEntity).bankCard!
-                                          .length >= 4
-                                          ? (_rechargePageController
-                                          .bankEntityList
-                                          .value[index] as BankEntity).bankCard!
-                                          .length - 4
-                                          : 0,
-                                      (_rechargePageController.bankEntityList
-                                          .value[index] as BankEntity).bankCard!
-                                          .length).toString(),
-                              overflow: TextOverflow.ellipsis,
-                              maxLines: 1,
-                              style:
-                              TextStyle(color: Color(0xff37424D), fontSize: 14),
-                              textAlign: TextAlign.center);
+                        return Text(
+                            ((_rechargePageController.bankEntityList.value[index] as BankEntity).bank != null
+                                    ? (_rechargePageController.bankEntityList.value[index]
+                                            as BankEntity)
+                                        .bank
+                                        .toString()
+                                    : "") +
+                                (_rechargePageController.bankEntityList.value[index]
+                                        as BankEntity)
+                                    .bankCard!
+                                    .substring(
+                                        (_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length >= 4
+                                            ? (_rechargePageController
+                                                            .bankEntityList
+                                                            .value[index]
+                                                        as BankEntity)
+                                                    .bankCard!
+                                                    .length -
+                                                4
+                                            : 0,
+                                        (_rechargePageController.bankEntityList
+                                                .value[index] as BankEntity)
+                                            .bankCard!
+                                            .length)
+                                    .toString(),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                            style: TextStyle(color: Color(0xff37424D), fontSize: 14),
+                            textAlign: TextAlign.center);
                       }),
                     ],
                   ),
                   Obx(() {
-                    return this.payType.value == ((_rechargePageController
-                        .bankEntityList.value[index] as BankEntity).bank != null
-                        ? (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bank.toString()
-                        : "") + (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!
-                        .substring((_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!.length >= 4
-                        ? (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!.length - 4
-                        : 0, (_rechargePageController.bankEntityList
-                        .value[index] as BankEntity).bankCard!.length)
-                        .toString()
+                    return this.payType.value ==
+                            ((_rechargePageController.bankEntityList.value[index] as BankEntity).bank != null
+                                    ? (_rechargePageController.bankEntityList.value[index]
+                                            as BankEntity)
+                                        .bank
+                                        .toString()
+                                    : "") +
+                                (_rechargePageController.bankEntityList.value[index]
+                                        as BankEntity)
+                                    .bankCard!
+                                    .substring(
+                                        (_rechargePageController.bankEntityList.value[index] as BankEntity).bankCard!.length >= 4
+                                            ? (_rechargePageController
+                                                            .bankEntityList
+                                                            .value[index]
+                                                        as BankEntity)
+                                                    .bankCard!
+                                                    .length -
+                                                4
+                                            : 0,
+                                        (_rechargePageController.bankEntityList
+                                                .value[index] as BankEntity)
+                                            .bankCard!
+                                            .length)
+                                    .toString()
                         ? Row(
-                      children: [
-                        Icon(
-                          Icons.select_all,
-                          size: 14.0,
-                          color: Color(0xff2F95FB),
-                        )
-                      ],
-                    )
+                            children: [
+                              Icon(
+                                Icons.select_all,
+                                size: 14.0,
+                                color: Color(0xff2F95FB),
+                              )
+                            ],
+                          )
                         : SizedBox();
                   })
                 ],

@@ -197,8 +197,8 @@ class GoodsForm extends GetView<dynamic> {
                     color: DSColors.blue,
                   ),
                   const SizedBox(width: 4),
-                  DSText(
-                    data: '商品发布规范',
+                  Text(
+                    '商品发布规范',
                     style: TextStyle(color: DSColors.blue),
                   )
                 ],

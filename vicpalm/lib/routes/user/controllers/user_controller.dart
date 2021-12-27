@@ -61,20 +61,36 @@ class UserController extends GetxController with UserService, UserTabService {
     return _id != null && _id.isNotEmpty ? _id : null;
   }
 
+  /// 是否含有支付密码
+  final havePin = false.obs;
+
   /// 获取用户详情
   Future<UserInfoResponseData?> getUserInfo() async {
     if (userId != null) {
-      final _result = await getUserInfoByIdService(userId: userId!);
-      if (_result != null) {
-        _userInfo(_result.data);
-        _result.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
-        return _result.data;
+      final _result = await Future.wait(
+        [
+          getUserInfoByIdService(userId: userId!),
+          checkPersonalHavePin(),
+        ],
+      );
+
+      // 是否含有支付密码结果
+      havePin(_result[1] as bool);
+
+      // 用户详情结果
+      final _userInfoResult =
+          _result[0] as ApiClientResult<UserInfoResponseData>?;
+      if (_userInfoResult != null) {
+        _userInfo(_userInfoResult.data);
+        _userInfoResult.toCache(cacheKey: UserCacheKeys.userInfoCacheKey);
+        return _userInfoResult.data;
       }
     }
   }
 
   /// 删除缓存登录用户信息
   void deleteCachedUserInfo() {
+    havePin(false);
     _userInfo(UserInfoResponseData());
     UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
   }
@@ -267,13 +283,16 @@ class UserController extends GetxController with UserService, UserTabService {
   /// 下拉刷新
   Future onRefresh() async {
     if (userId != null) {
-      _currentMercChantInfo(userInfo.merchants?[0]);
+      if (userInfo.merchants != null && userInfo.merchants!.isNotEmpty) {
+        _currentMercChantInfo(userInfo.merchants!.first);
+      }
       getOverviewByMerchantCodeInUser();
       getManagementSasByMerchantCodeInUser();
       getUserStatistics();
       getUserMerchantFunction();
       getUserMoney();
-      getUserInfoByIdService(userId: userId!);
+      //刷新了没有赋值，用户数据不变，改成getUserInfo
+      //getUserInfoByIdService(userId: userId!);
       getMerchantInfo();
       getMainStoreRadarData();
     }

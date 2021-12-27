@@ -56,7 +56,7 @@ class GoodsFormSort extends StatelessWidget {
                 return DSCell(
                     title: '商品属性',
                     value: productTypeCodeName,
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     onPress: () {
                       _virtualProductTypeCodeSelect();
                     });
@@ -64,7 +64,7 @@ class GoodsFormSort extends StatelessWidget {
             Obx(() => DSCell(
                 title: '行业分类',
                 value: _goodsFormController.tagName,
-                arrowDirection: DSCellArrowDirection.right,
+                showArrow: true,
                 onPress: () {
                   Get.toNamed<dynamic>(
                     GoodsManagePageKeys.businessIndustry,
@@ -129,7 +129,7 @@ class GoodsFormSort extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: childrenWidget,
                   ),
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     if (_userController.merchantInfo.code != null) {
                       final Map<String, dynamic> params = <String, dynamic>{};

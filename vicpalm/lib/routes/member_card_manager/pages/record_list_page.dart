@@ -12,7 +12,7 @@ import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/record_list_bindings.dart';
@@ -158,8 +158,8 @@ class RecordListPage extends GetView<dynamic>
                           ),
                           child: Row(
                             children: [
-                              DSText(
-                                data: startTime.substring(0, 7),
+                              Text(
+                                startTime.substring(0, 7),
                                 style: TextStyle(
                                     color: Color(0xff37424D), fontSize: 12),
                               ),
@@ -338,15 +338,16 @@ class RecordListPage extends GetView<dynamic>
                                                       ),
                                                       child: Row(
                                                         children: [
-                                                          DSText(
-                                                            data: _recordListController
+                                                          Text(
+                                                            _recordListController
                                                                         .recordList
                                                                         .length >
                                                                     0
                                                                 ? _recordListController
-                                                                    .recordList[
-                                                                        i]
-                                                                    .keyName
+                                                                        .recordList[
+                                                                            i]
+                                                                        .keyName ??
+                                                                    ''
                                                                 : "",
                                                             style: TextStyle(
                                                                 color: Color(
@@ -366,15 +367,16 @@ class RecordListPage extends GetView<dynamic>
                                                       ),
                                                       child: Row(
                                                         children: [
-                                                          DSText(
-                                                            data: _recordListController
+                                                          Text(
+                                                            _recordListController
                                                                         .balanceRecordList
                                                                         .length >
                                                                     0
                                                                 ? _recordListController
-                                                                    .balanceRecordList[
-                                                                        i]
-                                                                    .keyName
+                                                                        .balanceRecordList[
+                                                                            i]
+                                                                        .keyName ??
+                                                                    ''
                                                                 : "",
                                                             textAlign:
                                                                 TextAlign.left,
@@ -494,8 +496,7 @@ class RecordListPage extends GetView<dynamic>
               height: 28,
               alignment: Alignment.center,
               color: Color(0xfff0f0f0),
-              child: DSText(
-                  data: ScreenList[i],
+              child: Text(ScreenList[i],
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: TextStyle(color: Color(0xff27292B), fontSize: 12),

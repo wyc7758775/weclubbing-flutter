@@ -340,15 +340,15 @@ class SwitchMerchant extends StatelessWidget {
                   Row(
                     children: [
                       buildClientItem(
-                          titleData: '近七日新增客户(人)',
-                          numberData:
-                              "${_userBaseController.overviewData.customercount7 ?? 0}",
-                          textTypeData: DSTextType.largeNumberRed),
+                        titleData: '近七日新增客户(人)',
+                        numberData:
+                            "${_userBaseController.overviewData.customercount7 ?? 0}",
+                      ),
                       buildClientItem(
-                          titleData: '新增客户总数(人)',
-                          numberData:
-                              "${_userBaseController.overviewData.customernumToday ?? 0}",
-                          textTypeData: DSTextType.largeNumberBlue),
+                        titleData: '新增客户总数(人)',
+                        numberData:
+                            "${_userBaseController.overviewData.customernumToday ?? 0}",
+                      ),
                     ],
                   ),
                   const SizedBox(
@@ -357,15 +357,15 @@ class SwitchMerchant extends StatelessWidget {
                   Row(
                     children: [
                       buildClientItem(
-                          titleData: '新增收益（元）',
-                          numberData:
-                              "${_userBaseController.overviewData.todayIncome ?? 0}",
-                          textTypeData: DSTextType.largeNumberRed),
+                        titleData: '新增收益（元）',
+                        numberData:
+                            "${_userBaseController.overviewData.todayIncome ?? 0}",
+                      ),
                       buildClientItem(
-                          titleData: '累计访问量（次）',
-                          numberData:
-                              "${_userBaseController.overviewData.views ?? 0}",
-                          textTypeData: DSTextType.largeNumberBlue),
+                        titleData: '累计访问量（次）',
+                        numberData:
+                            "${_userBaseController.overviewData.views ?? 0}",
+                      ),
                     ],
                   ),
                 ],
@@ -374,22 +374,21 @@ class SwitchMerchant extends StatelessWidget {
   }
 
   /// 客户数据iterm
-  Widget buildClientItem(
-      {required String titleData,
-      required String numberData,
-      required DSTextType textTypeData}) {
+  Widget buildClientItem({
+    required String titleData,
+    required String numberData,
+  }) {
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(
-            data: titleData.trim(),
+          Text(
+            titleData.trim(),
             style: const TextStyle(
                 fontSize: 13, height: 18 / 13, color: CustomTheme.black2),
           ),
-          DSText(
-            data: numberData.trim(),
-            type: textTypeData,
+          Text(
+            numberData.trim(),
           )
         ],
       ),

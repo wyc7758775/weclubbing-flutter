@@ -16,7 +16,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_product_list_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
@@ -89,8 +88,7 @@ class RecruitmentGoodsOrderMorePage
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          DSText(
-                              data: "关联商品",
+                          Text("关联商品",
                               maxLines: 1,
                               style: TextStyle(
                                   color: _businessTeamProductListController
@@ -130,8 +128,7 @@ class RecruitmentGoodsOrderMorePage
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          DSText(
-                              data: "销售订单",
+                          Text("销售订单",
                               maxLines: 1,
                               style: TextStyle(
                                   color: _businessTeamProductListController
@@ -277,16 +274,14 @@ class RecruitmentGoodsOrderMorePage
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        DSText(
-            data: title,
+        Text(title,
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 18),
             textAlign: TextAlign.left),
         SizedBox(
           height: 5,
         ),
-        DSText(
-            data: subStr,
+        Text(subStr,
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 12),
             textAlign: TextAlign.left),
@@ -300,16 +295,14 @@ class RecruitmentGoodsOrderMorePage
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        DSText(
-            data: title,
+        Text(title,
             maxLines: 1,
             style: TextStyle(color: Color(0xff999999), fontSize: 12),
             textAlign: TextAlign.left),
         SizedBox(
           height: 5,
         ),
-        DSText(
-            data: subStr,
+        Text(subStr,
             maxLines: 1,
             style: TextStyle(color: Color(0xff333333), fontSize: 18),
             textAlign: TextAlign.left),

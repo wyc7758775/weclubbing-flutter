@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/nav_bar/nav_bar.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/business_team/bindings/business_team_partner_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
@@ -276,8 +275,8 @@ class BusinessTeamPartnerDetailsPage
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  DSText(
-                                      data: _businessTeamPartnerDetailsController
+                                  Text(
+                                      _businessTeamPartnerDetailsController
                                                       .businessTeamPartnerInfoEntity !=
                                                   null &&
                                               _businessTeamPartnerDetailsController
@@ -301,7 +300,7 @@ class BusinessTeamPartnerDetailsPage
                                   //     width: 20,
                                   //     height: 20,
                                   //   ),
-                                  //   DSText(data: "NO.1",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right)
+                                  //   Text("NO.1",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right)
                                   // ],),
                                 ],
                               ),
@@ -313,8 +312,8 @@ class BusinessTeamPartnerDetailsPage
                                 children: [
                                   Container(
                                       width: 75,
-                                      child: DSText(
-                                          data: _businessTeamPartnerDetailsController
+                                      child: Text(
+                                          _businessTeamPartnerDetailsController
                                                           .businessTeamPartnerInfoEntity !=
                                                       null &&
                                                   _businessTeamPartnerDetailsController
@@ -339,8 +338,8 @@ class BusinessTeamPartnerDetailsPage
                                           style: TextStyle(
                                               color: Colors.blue, fontSize: 10),
                                           textAlign: TextAlign.left)),
-                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width: (MediaQuery.of(context).size.width-24-24-48-10-75)/2,child: DSText(data: "订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
-                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width:(MediaQuery.of(context).size.width-24-24-48-10-75)/2 ,child: DSText(data: "总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right,maxLines: 1,overflow: TextOverflow.ellipsis))
+                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width: (MediaQuery.of(context).size.width-24-24-48-10-75)/2,child: Text("订单总数10000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.left,maxLines: 1,overflow: TextOverflow.ellipsis)),
+                                  // Container(constraints: BoxConstraints(maxWidth: (MediaQuery.of(context).size.width-24-24-48-10-75)/2),width:(MediaQuery.of(context).size.width-24-24-48-10-75)/2 ,child: Text("总销售额¥100000",style:TextStyle(color: Color(0xff000000),fontSize: 12),textAlign: TextAlign.right,maxLines: 1,overflow: TextOverflow.ellipsis))
                                 ],
                               ),
                               flex: 1,
@@ -386,8 +385,7 @@ class BusinessTeamPartnerDetailsPage
                             SizedBox(
                               width: 5,
                             ),
-                            DSText(
-                                data: "旗下精英",
+                            Text("旗下精英",
                                 style: TextStyle(
                                     color: Color(0xff000000), fontSize: 12),
                                 textAlign: TextAlign.left,
@@ -406,8 +404,7 @@ class BusinessTeamPartnerDetailsPage
                                   24 -
                                   10) /
                               3,
-                          child: DSText(
-                              data: "旗下精英:100人",
+                          child: Text("旗下精英:100人",
                               style: TextStyle(
                                   color: Color(0xff999999), fontSize: 10),
                               textAlign: TextAlign.right,
@@ -554,16 +551,14 @@ class BusinessTeamPartnerDetailsPage
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        DSText(
-            data: title,
+        Text(title,
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 18),
             textAlign: TextAlign.left),
         SizedBox(
           height: 5,
         ),
-        DSText(
-            data: subStr,
+        Text(subStr,
             maxLines: 1,
             style: TextStyle(color: Colors.white, fontSize: 12),
             textAlign: TextAlign.left),
@@ -596,8 +591,7 @@ class BusinessTeamPartnerDetailsPage
                       height: 22,
                       // margin: EdgeInsets.only(left: 15),
                       color: Colors.grey,
-                      child: DSText(
-                          data: "TA的业绩",
+                      child: Text("TA的业绩",
                           maxLines: 1,
                           style: TextStyle(color: Colors.white, fontSize: 12),
                           textAlign: TextAlign.left),
@@ -719,8 +713,7 @@ class BusinessTeamPartnerDetailsPage
                       height: 22,
                       // margin: EdgeInsets.only(left: 15),
                       color: Colors.grey,
-                      child: DSText(
-                          data: "TA的合伙人",
+                      child: Text("TA的合伙人",
                           maxLines: 1,
                           style: TextStyle(color: Colors.white, fontSize: 12),
                           textAlign: TextAlign.left),
@@ -763,16 +756,14 @@ class BusinessTeamPartnerDetailsPage
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        DSText(
-            data: title,
+        Text(title,
             maxLines: 1,
             style: TextStyle(color: Color(0xff999999), fontSize: 12),
             textAlign: TextAlign.left),
         SizedBox(
           height: 5,
         ),
-        DSText(
-            data: subStr,
+        Text(subStr,
             maxLines: 1,
             style: TextStyle(color: Color(0xff333333), fontSize: 18),
             textAlign: TextAlign.left),
@@ -808,8 +799,7 @@ class BusinessTeamPartnerDetailsPage
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          DSText(
-                              data: "关联商品",
+                          Text("关联商品",
                               maxLines: 1,
                               style: TextStyle(
                                   color: _businessTeamPartnerDetailsController
@@ -849,8 +839,7 @@ class BusinessTeamPartnerDetailsPage
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          DSText(
-                              data: "销售订单",
+                          Text("销售订单",
                               maxLines: 1,
                               style: TextStyle(
                                   color: _businessTeamPartnerDetailsController
@@ -1024,8 +1013,7 @@ class BusinessTeamPartnerDetailsPage
                                       .toString()
                             });
                       },
-                      child: DSText(
-                          data: "查看更多",
+                      child: Text("查看更多",
                           maxLines: 1,
                           style: TextStyle(color: Colors.grey, fontSize: 12),
                           textAlign: TextAlign.left),

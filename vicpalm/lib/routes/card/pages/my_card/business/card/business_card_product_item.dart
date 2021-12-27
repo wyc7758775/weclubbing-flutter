@@ -121,7 +121,7 @@ class BusinessCardProductItem extends StatelessWidget {
           children: [
             DSIcon(
                 size: context.wbSize.iconSize12,
-                icon: DSIcons.fireO,
+                icon: WBIcons.icon_arrow_right,
                 color: Colors.black54),
             SizedBox(
               width: context.wbSize.s2,

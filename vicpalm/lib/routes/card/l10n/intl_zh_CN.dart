@@ -31,6 +31,10 @@ final Map<String, String> cardZhCNLocaleMap = {
   'take_a_picture': '拍照',
   'photo_by_album': '从相册中选择',
   'recognition': '识别中',
+  'call_up': '拨打电话',
+  'save_address_list': '保存到通讯录',
+  'no_permissions_share': '该企业设置了不可分享',
+  'success_save_address_list': '保存到通讯录成功',
 
   /// 5. 交换名片
   'exchange_title': '选择和TA交换名片',

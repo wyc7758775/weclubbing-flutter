@@ -1,27 +1,21 @@
 // ignore_for_file: avoid_classes_with_only_static_members
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import 'widget/widget.dart';
 
 export 'widget/widget.dart';
 
 part 'basis.dart';
-
-part 'overlay_init.dart';
-
-part 'overlay_manager.dart';
-
 part 'keyboard_safe_area.dart';
-
 part 'keyboard_visibility.dart';
-
+part 'overlay_init.dart';
+part 'overlay_manager.dart';
 part 'overlay_navigator_observer.dart';
 
 /*
@@ -358,7 +352,7 @@ class DSOverlay {
     String? groupKey,
     DSOverlayBackButtonBehavior? backButtonBehavior,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = true,
     bool clickClose = true,
     bool crossPage = false,
@@ -474,7 +468,7 @@ class DSOverlay {
     String? groupKey,
     DSOverlayBackButtonBehavior? backButtonBehavior,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
@@ -611,7 +605,7 @@ class DSOverlay {
     String? groupKey,
     DSOverlayBackButtonBehavior? backButtonBehavior,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = true,
     bool clickClose = false,
     bool crossPage = true,
@@ -690,14 +684,13 @@ class DSOverlay {
         final child = Builder(
           builder: (context) {
             final mediaQuery = MediaQuery.of(context);
-            final themeData = DSTheme.of(context);
             final maskContainer = Container(
               width: mediaQuery.size.width,
               height: mediaQuery.size.height,
               color: maskColor,
             );
             return DefaultTextStyle(
-              style: themeData.textThemeData.body ?? const TextStyle(),
+              style: context.t16,
               child: Stack(
                 children: <Widget>[
                   Listener(

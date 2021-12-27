@@ -33,8 +33,8 @@ class _CityIndexListPageState extends State<CityIndexListPage> {
                 tagBuilder: (BuildContext context, int index, bool isCheck) {
                   final temp =
                       _cityChooseController.countyOrAreaMapData.keys.toList();
-                  return DSText(
-                    data: temp[index].toString(),
+                  return Text(
+                    temp[index].toString(),
                     style: TextStyle(
                       color: isCheck ? Colors.black : Colors.blue,
                     ),
@@ -50,9 +50,7 @@ class _CityIndexListPageState extends State<CityIndexListPage> {
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Row(
                       children: [
-                        DSText(
-                          data: temp[index].toString(),
-                        ),
+                        Text(temp[index].toString()),
                       ],
                     ),
                   );
@@ -92,9 +90,7 @@ class _CityIndexListPageState extends State<CityIndexListPage> {
                         child: Row(
                           children: [
                             Expanded(
-                              child: DSText(
-                                data: temp[index].name,
-                              ),
+                              child: Text(temp[index].name ?? ''),
                             ),
                           ],
                         ),

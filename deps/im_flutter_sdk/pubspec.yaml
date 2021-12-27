@@ -9,7 +9,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 environment:
-  sdk: '>=2.12.0 <3.0.0'
+  sdk: '>=2.15.0 <3.0.0'
 flutter:
   plugin:
     androidPackage: com.easemob.im_flutter_sdk

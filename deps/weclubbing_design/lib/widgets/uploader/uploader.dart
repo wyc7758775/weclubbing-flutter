@@ -1,23 +1,21 @@
-import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_icons/weclubbing_icons.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
+import '../../theme/theme.dart';
 import '../grid/grid.dart';
 import '../icon/icon.dart';
 import '../image/image.dart';
 import '../loading/loading.dart';
-import '../text/text.dart';
 import '../touchable/touchable.dart';
 
 part 'uploader_props.dart';
-
-part 'uploader_types.dart';
-
 part 'uploader_theme.dart';
+part 'uploader_types.dart';
 
 /// 回调
 typedef DSUploaderCallback = void Function(DSUploaderItem item, int index);
@@ -35,7 +33,6 @@ class DSUploader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _themeData = DSTheme.of(context);
     final _uploaderThemeData = DSUploaderTheme.of(context);
 
     final List<Widget> children = [];
@@ -43,7 +40,6 @@ class DSUploader extends StatelessWidget {
     for (var index = 0; index < length; index += 1) {
       children.add(_renderItem(
         context,
-        _themeData,
         _uploaderThemeData,
         props.value[index],
         index,
@@ -51,7 +47,7 @@ class DSUploader extends StatelessWidget {
     }
     if (props.showUpload &&
         (length < props.maxCount || props.showUploadWhenMaxCount)) {
-      children.add(_renderUploadItem(_themeData, _uploaderThemeData));
+      children.add(_renderUploadItem(_uploaderThemeData));
     }
     return DSGridTheme.merge(
       data: DSGridThemeData(
@@ -77,13 +73,11 @@ class DSUploader extends StatelessWidget {
 
   Widget _renderItem(
     BuildContext context,
-    DSThemeData themeData,
     DSUploaderThemeData uploaderThemeData,
     DSUploaderItem item,
     int index,
   ) {
-    final _textThemeData = themeData.textThemeData;
-    final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
+    final _textStyle = TextStyle(
       fontSize: uploaderThemeData.uploaderMaskTextFontSize,
       color: uploaderThemeData.uploaderMaskTextColor,
     );
@@ -138,13 +132,13 @@ class DSUploader extends StatelessWidget {
                     DSIcon(
                       touchableThemeData:
                           const DSTouchableThemeData(style: ButtonStyle()),
-                      icon: DSIcons.infoO,
+                      icon: WBIcons.icon_add_to,
                       size: uploaderThemeData.uploaderMaskIconSize,
                       color: uploaderThemeData.uploaderMaskIconColor,
                     ),
                   if (item.message != null) ...[
                     const SizedBox(height: 4),
-                    DSText(data: item.message, style: _textStyle),
+                    Text(item.message!, style: _textStyle),
                   ],
                 ],
               ),
@@ -162,7 +156,7 @@ class DSUploader extends StatelessWidget {
                   DSIcon(
                     touchableThemeData:
                         const DSTouchableThemeData(style: ButtonStyle()),
-                    icon: DSIcons.playCircle,
+                    icon: WBIcons.icon_ime_out,
                     size: (uploaderThemeData.uploaderMaskIconSize ?? 0) * 1.5,
                     color: uploaderThemeData.uploaderMaskIconColor,
                   ),
@@ -186,7 +180,7 @@ class DSUploader extends StatelessWidget {
                 child: DSIcon(
                   touchableThemeData:
                       const DSTouchableThemeData(style: ButtonStyle()),
-                  icon: DSIcons.cross,
+                  icon: WBIcons.icon_delete,
                   size: uploaderThemeData.uploaderDeleteIconSize,
                   color: uploaderThemeData.uploaderDeleteIconColor,
                   onPress: () => _handleDelete(item, index),
@@ -198,13 +192,11 @@ class DSUploader extends StatelessWidget {
     );
   }
 
-  DSGridItem _renderUploadItem(
-      DSThemeData themeData, DSUploaderThemeData uploaderThemeData) {
-    final _textThemeData = themeData.textThemeData;
-    final _textStyle = (_textThemeData.body ?? const TextStyle()).copyWith(
+  DSGridItem _renderUploadItem(DSUploaderThemeData uploaderThemeData) {
+    final _textStyle = TextStyle(
       fontSize: uploaderThemeData.uploaderTextFontSize,
       color: uploaderThemeData.uploaderTextColor,
-    );
+    ).adaptTextStyle;
     return DSGridItem(
       clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
@@ -229,7 +221,7 @@ class DSUploader extends StatelessWidget {
                   props.uploadTextWidget!
                 else ...[
                   const SizedBox(height: 4),
-                  DSText(data: props.uploadText, style: _textStyle),
+                  Text(props.uploadText, style: _textStyle),
                 ],
               ],
             ),

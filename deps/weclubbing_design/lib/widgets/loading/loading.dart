@@ -2,17 +2,13 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../text/text.dart';
-
+import '../../theme/theme.dart';
 import 'activity_indicator.dart';
 
 part 'circular.dart';
-
 part 'loading_theme.dart';
-
 part 'spinner.dart';
 
 /// 加载图标类型
@@ -97,17 +93,15 @@ class DSLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeData = DSTheme.of(context);
     final _loadingThemeData = DSLoadingTheme.of(context);
-    final loadingSize = size ?? _loadingThemeData.loadingSize ?? 10;
+    final loadingSize = size ?? _loadingThemeData.loadingSize!;
     final loadingColor = color ?? _loadingThemeData.loadingColor;
     final loadingCircularBackgroundColor = circularBackgroundColor ??
         _loadingThemeData.loadingCircularBackgroundColor;
-    final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-            color: _loadingThemeData.loadingTextColor,
-            fontSize: _loadingThemeData.loadingTextFontSize)
-        .merge(textStyle);
+    final _textStyle = TextStyle(
+      color: _loadingThemeData.loadingTextColor,
+      fontSize: _loadingThemeData.loadingTextFontSize,
+    ).merge(textStyle).adaptTextStyle;
     final List<Widget> children = [];
     if (type == DSLoadingType.circular) {
       children.add(
@@ -133,8 +127,8 @@ class DSLoading extends StatelessWidget {
       children.add(
         Padding(
           padding: padding ??
-              EdgeInsets.only(left: _loadingThemeData.loadingSpacer ?? 0),
-          child: DSText(data: text, style: _textStyle),
+              EdgeInsets.only(left: _loadingThemeData.loadingSpacer!),
+          child: Text(text!, style: _textStyle),
         ),
       );
     }

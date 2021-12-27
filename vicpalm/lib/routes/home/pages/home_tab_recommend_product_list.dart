@@ -61,8 +61,6 @@ class _HomeTabRecommendProductListState
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,
-        dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => GetRecommendProductListItem().fromJson(item),
         requestNetworkData: _controller.getRecommendProductListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,

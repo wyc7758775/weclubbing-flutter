@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+part 'steps_theme.dart';
+
 ///方向
 enum DSStepsDirection {
   ///横向
@@ -32,64 +34,59 @@ enum DSStepsPosition {
 
 /// 步骤条
 class DSSteps extends StatefulWidget {
-  ///构造item
-  Widget Function(BuildContext context, int index)? itemBuilder;
+  /// 构造
+  const DSSteps({
+    Key? key,
+    this.itemCount = 0,
+    this.active = 0,
+    required this.itemBuilder,
+    this.isScrollable = false,
+    this.stepWidth = 150,
+    this.align = DSStepsAlign.center,
+    this.position = DSStepsPosition.start,
+    this.reverse = true,
+    // this.styles,
+    this.finishView,
+    this.unFinishView,
+    this.activeView,
+    this.direction = DSStepsDirection.horizontal,
+  }) : super(key: key);
+
+  /// 构造item
+  final Widget Function(BuildContext context, int index)? itemBuilder;
 
   /// 步骤长度
-  int? itemCount;
+  final int? itemCount;
 
   /// 当前步骤索引
-  int? active;
+  final int? active;
 
   /// 是否滚动
-  bool isScrollable;
+  final bool isScrollable;
 
   /// 步宽
-  double stepWidth;
+  final double stepWidth;
 
   /// 方向
-  DSStepsDirection direction;
+  final DSStepsDirection direction;
 
   /// 点对齐
-  DSStepsAlign align;
+  final DSStepsAlign align;
 
   /// 点位置
-  DSStepsPosition position;
+  final DSStepsPosition position;
 
   /// 竖直方向是否倒序
-  bool? reverse;
-
-  /// 样式
-  // DSStepsStyles? styles;
+  final bool? reverse;
 
   /// 自定义已完成组件
-  Widget? finishView;
+  final Widget? finishView;
 
   /// 自定义未完成组件
-  Widget? unFinishView;
+  final Widget? unFinishView;
 
   /// 自定义激活组件
-  Widget? activeView;
-
-  // DSStepsStyles get _styles => styles ?? DSStepsStyles();
-
-  ///构造
-  DSSteps(
-      {Key? key,
-      this.itemCount = 0,
-      this.active = 0,
-      required this.itemBuilder,
-      this.isScrollable = false,
-      this.stepWidth = 150,
-      this.align = DSStepsAlign.center,
-      this.position = DSStepsPosition.start,
-      this.reverse = true,
-      // this.styles,
-      this.finishView,
-      this.unFinishView,
-      this.activeView,
-      this.direction = DSStepsDirection.horizontal})
-      : super(key: key);
+  final Widget? activeView;
 
   @override
   _DSStepsState createState() => _DSStepsState();

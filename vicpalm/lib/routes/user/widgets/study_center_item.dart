@@ -51,7 +51,7 @@ class StudyCenterItem extends StatelessWidget {
                 const Positioned(
                   right: 5,
                   top: 5,
-                  child: DSIcon(icon: DSIcons.playCircleO),
+                  child: DSIcon(icon: WBIcons.icon_ime_out),
                 ),
             ],
           ),
@@ -65,8 +65,8 @@ class StudyCenterItem extends StatelessWidget {
               Row(
                 children: [
                   Flexible(
-                    child: DSText(
-                      data: dataList?.title ?? '',
+                    child: Text(
+                      dataList?.title ?? '',
                       style: _titleStyle,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -78,8 +78,8 @@ class StudyCenterItem extends StatelessWidget {
               Row(
                 children: [
                   Flexible(
-                    child: DSText(
-                      data: dataList?.context ?? '',
+                    child: Text(
+                      dataList?.context ?? '',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: _contentStyle,
@@ -91,12 +91,10 @@ class StudyCenterItem extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  DSText(
-                      data: '播放 . ${dataList?.reading ?? ''}',
-                      style: _playStyle),
+                  Text('播放 . ${dataList?.reading ?? ''}', style: _playStyle),
                   Expanded(child: Container()),
-                  const DSIcon(icon: DSIcons.shareO),
-                  DSText(data: '分享', style: _playStyle),
+                  const DSIcon(icon: WBIcons.icon_share),
+                  Text('分享', style: _playStyle),
                   const SizedBox(width: 10),
                 ],
               ),

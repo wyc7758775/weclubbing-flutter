@@ -51,9 +51,9 @@ class AliyunOssError {
     if (isNull) {
       return;
     }
-    if (map!['error'] != null) {
+    if (map['error'] != null) {
       final _error =
-      AliyunOssError.fromJson(map['error'] as Map<String, dynamic>);
+          AliyunOssError.fromJson(map['error'] as Map<String, dynamic>);
       AliyunOssLog.v(_error.toString());
       throw _error;
     }

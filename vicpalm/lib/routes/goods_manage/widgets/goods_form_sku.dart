@@ -14,11 +14,12 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class GoodsFormSku extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
+
   ///
   GoodsFormSku({Key? key}) : super(key: key);
 
   @override
-  Widget build (BuildContext context) {
+  Widget build(BuildContext context) {
     return Column(
       children: [
         const SizedBox(height: 8),
@@ -27,7 +28,7 @@ class GoodsFormSku extends StatelessWidget {
             value: '更多规格和库存',
             border: false,
             valueTextStyle: context.t12.color_red(context),
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               _goodsFormController.navRouteEditSkuProperty();
             }),
@@ -57,7 +58,7 @@ class GoodsFormSku extends StatelessWidget {
         Obx((){
           if (_goodsFormController.skuInputList.isEmpty) {
             return _buildSkuInput(context);
-          }else {
+          } else {
             return _buildSkuList(context);
           }
         }),
@@ -166,13 +167,17 @@ class GoodsFormSku extends StatelessWidget {
       childrenWidget.add(Center(
         child: DSTouchable(
           onPress: () {
-            _goodsFormController.showAllSkuList = !_goodsFormController.showAllSkuList;
+            _goodsFormController.showAllSkuList =
+                !_goodsFormController.showAllSkuList;
           },
           child: Column(
             children: [
-              Text(_goodsFormController.showAllSkuList ? "收起隐藏" : "展开查看", style: context.t12.color_grey4(context)),
+              Text(_goodsFormController.showAllSkuList ? "收起隐藏" : "展开查看",
+                  style: context.t12.color_grey4(context)),
               DSIcon(
-                icon: _goodsFormController.showAllSkuList ? DSIcons.arrowUp : DSIcons.arrowDown,
+                icon: _goodsFormController.showAllSkuList
+                    ? WBIcons.icon_arrow_right
+                    : WBIcons.icon_arrow_left,
                 color: context.color_grey4,
               ),
             ],
@@ -219,7 +224,8 @@ class GoodsFormSku extends StatelessWidget {
         String text = name + "：" + symbol;
         String valueText = "";
         if (map.containsKey("skuInputController")) {
-          TextEditingController controller = map["skuInputController"] as TextEditingController;
+          TextEditingController controller =
+              map["skuInputController"] as TextEditingController;
           valueText = controller.text;
         } else if (map.containsKey("textEditingController")) {
           TextEditingController controller =

@@ -4,26 +4,23 @@ part of 'weclubbing_theme.dart';
 @immutable
 class WBThemeData with Diagnosticable {
   /// 构造
-  factory WBThemeData({
-    WBTypographyData? typography,
-    WBColorSchemeData? colorScheme,
-    WBSizeData? size,
-  }) =>
-      WBThemeData.light();
+  const WBThemeData({
+    required this.typography,
+    required this.colorScheme,
+    required this.size,
+  });
 
   /// 亮色
-  factory WBThemeData.light() => WBThemeData._(
-        typography: WBTypographyData.light(),
-        colorScheme: WBColorSchemeData.light(),
-        size: WBSizeData(),
-      );
+  const WBThemeData.light()
+      : typography = const WBTypographyData.light(),
+        colorScheme = const WBColorSchemeData.light(),
+        size = const WBSizeData();
 
   /// 暗黑
-  factory WBThemeData.dark() => WBThemeData._(
-        typography: WBTypographyData.dark(),
-        colorScheme: WBColorSchemeData.dark(),
-        size: WBSizeData(),
-      );
+  const WBThemeData.dark()
+      : typography = const WBTypographyData.dark(),
+        colorScheme = const WBColorSchemeData.dark(),
+        size = const WBSizeData();
 
   /// 主题数据
   const WBThemeData._({
@@ -88,7 +85,7 @@ class WBThemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    final defaultTheme = WBThemeData.light();
+    const defaultTheme = WBThemeData.light();
     properties.add(EnumProperty<WBTypographyData>('typography', typography,
         defaultValue: defaultTheme.typography, level: DiagnosticLevel.debug));
     properties.add(EnumProperty<WBColorSchemeData>('colorScheme', colorScheme,

@@ -135,8 +135,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: DSText(
-            data: "发布的动态分类",
+          child: Text(
+            "发布的动态分类",
             style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -167,7 +167,7 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                                                     Radius.circular(13))),
                                         padding: const EdgeInsets.fromLTRB(
                                             10, 5, 10, 5),
-                                        child: DSText(data: element.typeName)),
+                                        child: Text(element.typeName ?? '')),
                                   ))
                               .toList(),
                           onTap: (index) {
@@ -192,8 +192,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                           left: BorderSide(
                     color: DSColors.color_E5,
                   ))),
-                  child: DSText(
-                    data: "编辑",
+                  child: Text(
+                    "编辑",
                     style:
                         TextStyle(color: DSColors.primaryColor, fontSize: 12),
                   ),
@@ -315,8 +315,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         const SizedBox(
           height: 24,
         ),
-        DSText(
-          data: "3D全景图",
+        Text(
+          "3D全景图",
           style: TextStyle(color: DSColors.black, fontSize: 14),
         ),
         const SizedBox(
@@ -385,8 +385,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         const SizedBox(
           height: 24,
         ),
-        DSText(
-          data: "动态商品",
+        Text(
+          "动态商品",
           style: TextStyle(
             color: DSColors.black,
             fontSize: 14,
@@ -395,8 +395,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         const SizedBox(
           height: 6,
         ),
-        DSText(
-          data: "最多上传6个",
+        Text(
+          "最多上传6个",
           style: TextStyle(color: DSColors.black9, fontSize: 12),
         ),
         Obx(
@@ -426,10 +426,9 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            DSText(data: e.title, style: _titleStyle),
-                            DSText(
-                              data:
-                                  "￥${e.maxPriceYuan!.substring(0, e.maxPriceYuan!.length - 3)}",
+                            Text(e.title ?? '', style: _titleStyle),
+                            Text(
+                              "￥${e.maxPriceYuan!.substring(0, e.maxPriceYuan!.length - 3)}",
                               style: _moneyStyle,
                             ),
                           ],
@@ -465,8 +464,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
                 const SizedBox(
                   width: 6,
                 ),
-                DSText(
-                  data: "选择附带的商品",
+                Text(
+                  "选择附带的商品",
                   style: TextStyle(color: DSColors.black3, fontSize: 12),
                 ),
               ],
@@ -489,12 +488,12 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         return Row(
           children: [
             Expanded(
-                child: DSText(
-              data: "展示在名片",
+                child: Text(
+              "展示在名片",
               style: TextStyle(color: DSColors.black3, fontSize: 12),
             )),
-            DSText(
-              data: isShowCard.value ? "ON" : "OFF",
+            Text(
+              isShowCard.value ? "ON" : "OFF",
               style: TextStyle(color: DSColors.black9, fontSize: 14),
             ),
             const SizedBox(
@@ -525,12 +524,12 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         return Row(
           children: [
             Expanded(
-                child: DSText(
-              data: "同步到分店",
+                child: Text(
+              "同步到分店",
               style: TextStyle(color: DSColors.black3, fontSize: 12),
             )),
-            DSText(
-              data: isShowShop.value ? "ON" : "OFF",
+            Text(
+              isShowShop.value ? "ON" : "OFF",
               style: TextStyle(color: DSColors.black9, fontSize: 14),
             ),
             const SizedBox(
@@ -559,8 +558,8 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
           color: DSColors.primaryColor,
         ),
         child: Center(
-          child: DSText(
-            data: "发布动态",
+          child: Text(
+            "发布动态",
             style: TextStyle(fontSize: 14, color: DSColors.white),
           ),
         ),

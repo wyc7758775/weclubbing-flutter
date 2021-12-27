@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -40,7 +41,7 @@ class ActionSheetExample extends StatelessWidget {
               children: [
                 DSCell(
                   title: '基础用法',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSActionSheet.show(
                       actions: _actions,
@@ -51,7 +52,7 @@ class ActionSheetExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '展示取消按钮',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSActionSheet.show(
                       actions: _actions,
@@ -68,7 +69,7 @@ class ActionSheetExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '宽度撑满',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSActionSheet.show(
                       actions: _actions,
@@ -86,7 +87,7 @@ class ActionSheetExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '选项滚动',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     DSActionSheet.show(
                       actions: _overflowActions,
@@ -102,14 +103,14 @@ class ActionSheetExample extends StatelessWidget {
               children: [
                 DSCell(
                   title: '自定义面板',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     late DSOverlayFutureFunc cancel;
                     cancel = DSActionSheet.show(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const DSText(data: '自定义面板'),
+                          const Text('自定义面板'),
                           DSGrid(
                             scrollable: true,
                             scrollableLineNum: 10,
@@ -117,7 +118,7 @@ class ActionSheetExample extends StatelessWidget {
                               20,
                               DSGridItem(
                                 text: "文字",
-                                icon: DSIcons.photoO,
+                                icon: Icons.photo,
                                 onPress: () {
                                   cancel();
                                 },
@@ -137,7 +138,7 @@ class ActionSheetExample extends StatelessWidget {
                 DSCell(
                   border: false,
                   title: '分享面板',
-                  arrowDirection: DSCellArrowDirection.right,
+                  showArrow: true,
                   onPress: () {
                     late DSOverlayFutureFunc cancel;
                     cancel = DSActionSheet.show(
@@ -152,7 +153,7 @@ class ActionSheetExample extends StatelessWidget {
                               10,
                               DSGridItem(
                                 text: "文字",
-                                icon: DSIcons.photoO,
+                                icon: Icons.photo,
                                 onPress: () {
                                   cancel();
                                 },
@@ -171,7 +172,7 @@ class ActionSheetExample extends StatelessWidget {
                               10,
                               DSGridItem(
                                 text: "文字",
-                                icon: DSIcons.photoO,
+                                icon: Icons.photo,
                                 onPress: () {},
                                 onLongPress: () {},
                               ),

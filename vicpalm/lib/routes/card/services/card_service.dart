@@ -6,9 +6,11 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_live_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_style_all_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colleague_card_item_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/get_clerk_tag_code_list_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/my_card_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/http_controller.dart';
+import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
 /// 数据层服务
 mixin CardService {
@@ -737,5 +739,41 @@ mixin CardService {
     //   return true;
     //
     // return false;
+  }
+
+  /// 旗下精英/企业同事
+  ///
+  /// 参数：
+  /// * [ skip] 类型: [int], 录播标题
+  /// * [ limit] 类型: [int], 录播图片
+  /// * [filter] 类型: [String], 录播ID
+  /// * [merchantCode] 类型: [String], 录播ID
+  ///
+  Future<ApiClientResult<List<BusinessColleagueCardItemData>>>
+      getMerchantClerkLists({
+    required int skip,
+    required int limit,
+    required String merchantCode,
+    String? filter,
+  }) async {
+    try {
+      return ApiClient().getResult<List<BusinessColleagueCardItemData>>(
+        path: MyCardApi.getMerchantClerkList,
+        query: <String, dynamic>{
+          'skip': skip,
+          'limit': limit,
+          'merchantCode': merchantCode,
+          'filter': filter,
+        },
+      );
+    } catch (error, stackTrace) {
+      error.printError();
+      Logger().debug(
+        'getMerchantClerkList',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return const ApiClientResult<List<BusinessColleagueCardItemData>>();
   }
 }

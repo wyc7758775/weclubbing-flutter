@@ -266,8 +266,6 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         waterfallFlowCrossAxisCount: 2,
         waterfallFlowMainAxisSpacing: 10,
         waterfallFlowCrossAxisSpacing: 10,
-        dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => HomeProductModel().fromJson(item),
         requestNetworkData: _homeSearchController.getGoodsLists,
         itemBuilder: (HomeProductModel item, int index) {
           return GoodsItem(item: item);

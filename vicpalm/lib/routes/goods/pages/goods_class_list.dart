@@ -42,12 +42,12 @@ class GoodsClassList extends GetView<GoodsRecommendController> {
               child: Row(
                 children: [
                   Expanded(
-                      child: DSText(
-                    data: "",
+                      child: Text(
+                    "",
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   )),
-                  DSText(
-                    data: "",
+                  Text(
+                    "",
                     style: TextStyle(fontSize: 12, color: DSColors.black9),
                   ),
                   const SizedBox(

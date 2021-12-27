@@ -1,13 +1,11 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../loading/loading.dart';
-import '../text/text.dart';
 import '../touchable/touchable.dart';
 
 part 'button_theme.dart';
@@ -204,14 +202,14 @@ class DSButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enable = !disabled && !loading;
-    final themeData = DSTheme.of(context);
     final buttonThemeData = DSButtonTheme.of(context);
 
     Color? primaryColor;
     Color? highlightColor;
     Color? backgroundColor;
-    Color? disabledColor = buttonThemeData.buttonDisabledColor;
+    Color? disabledColor = buttonThemeData.buttonDisabledTextColor;
     Color? fontColor;
+    Color? fontHighlightColor;
     double? fontSize;
     double? minHeight;
     double? paddingVertical;
@@ -220,16 +218,19 @@ class DSButton extends StatelessWidget {
     BorderRadiusGeometry? borderRadius;
     switch (type) {
       case DSButtonType.normal:
-        primaryColor = buttonThemeData.buttonNormalTypeColor;
+        primaryColor = buttonThemeData.buttonNormalTypeTextColor;
         highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
         backgroundColor = buttonThemeData.buttonNormalTypeBackgroundColor;
-        fontColor = buttonThemeData.buttonNormalTypeColor;
+        fontColor = buttonThemeData.buttonNormalTypeTextColor;
+        fontHighlightColor = buttonThemeData.buttonNormalTypeHighlightTextColor;
         break;
       case DSButtonType.primary:
-        primaryColor = buttonThemeData.buttonPrimaryTypeColor;
+        primaryColor = buttonThemeData.buttonPrimaryTypeTextColor;
         highlightColor = buttonThemeData.buttonPrimaryTypeHighlightColor;
         backgroundColor = buttonThemeData.buttonPrimaryTypeBackgroundColor;
-        fontColor = buttonThemeData.buttonPrimaryTypeColor;
+        fontColor = buttonThemeData.buttonPrimaryTypeTextColor;
+        fontHighlightColor =
+            buttonThemeData.buttonPrimaryTypeHighlightTextColor;
         break;
     }
     switch (size) {
@@ -258,22 +259,25 @@ class DSButton extends StatelessWidget {
     }
 
     if (plain) {
-      borderSide = backgroundColor != null
+      primaryColor = type == DSButtonType.primary
+          ? buttonThemeData.buttonPrimaryTypeBackgroundColor
+          : buttonThemeData.buttonPlainTextColor;
+      backgroundColor = buttonThemeData.buttonPlainBackgroundColor;
+      highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
+      fontColor = buttonThemeData.buttonPlainTextColor;
+      fontHighlightColor = buttonThemeData.buttonPlainHighlightTextColor;
+      borderSide = primaryColor != null
           ? BorderSide(
-              color: backgroundColor,
+              color: primaryColor,
               width: hairline ? 0.5 : 1,
             )
           : BorderSide.none;
-      primaryColor = buttonThemeData.buttonPlainColor;
-      fontColor = buttonThemeData.buttonPlainColor;
-      backgroundColor = buttonThemeData.buttonPlainBackgroundColor;
-      highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
     }
 
     if (!enable) {
-      disabledColor = buttonThemeData.buttonDisabledColor;
-      fontColor = buttonThemeData.buttonDisabledColor;
+      disabledColor = buttonThemeData.buttonDisabledTextColor;
       backgroundColor = buttonThemeData.buttonDisabledBackgroundColor;
+      fontColor = buttonThemeData.buttonDisabledTextColor;
     }
 
     final scaledPadding = padding ??
@@ -285,14 +289,14 @@ class DSButton extends StatelessWidget {
           const EdgeInsets.symmetric(),
           MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
         );
-    final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(color: fontColor, fontSize: fontSize)
-        .merge(textStyle);
+    final _textStyle =
+        textStyle ?? TextStyle(fontSize: fontSize).adaptTextStyle;
     final buttonStyle = DSTouchable.styleFrom(
       primaryColor: primaryColor,
       hoverColor: highlightColor,
       focusColor: highlightColor,
       highlightColor: highlightColor,
+      foregroundHighlightColor: fontHighlightColor,
       disabledColor: disabledColor,
       backgroundColor: backgroundColor,
       shadowColor: shadowColor,
@@ -302,8 +306,9 @@ class DSButton extends StatelessWidget {
       minimumSize: Size(0, minHeight ?? 0),
       shape: shape ??
           RoundedRectangleBorder(
-              side: borderSide ?? BorderSide.none,
-              borderRadius: borderRadius ?? BorderRadius.zero),
+            side: borderSide ?? BorderSide.none,
+            borderRadius: borderRadius ?? BorderRadius.zero,
+          ),
       enabledMouseCursor: enabledMouseCursor,
       disabledMouseCursor: disabledMouseCursor,
       visualDensity: visualDensity ?? VisualDensity.adaptivePlatformDensity,
@@ -355,8 +360,8 @@ class DSButton extends StatelessWidget {
                       )
                   else if (children != null && children!.isNotEmpty)
                     ...children!
-                  else
-                    DSText(data: text, style: _textStyle),
+                  else if (text != null)
+                    Text(text!, style: _textStyle),
                 ],
               ),
       ),

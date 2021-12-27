@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -16,10 +16,8 @@ class NavBarExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // body: CustomScrollView(
       body: DSRefresher.custom(
         controller: _easyRefreshController,
-        // body: EasyRefresh(
         onRefresh: () async {
           await Future<void>.delayed(Duration(seconds: 2));
           _easyRefreshController.finishRefresh(success: true);
@@ -28,7 +26,6 @@ class NavBarExample extends StatelessWidget {
           await Future<void>.delayed(Duration(seconds: 2));
           _easyRefreshController.finishLoad(success: true);
         },
-        // child: CustomScrollView(
         slivers: [
           DSSliverNavBar(
             titleText: '默认(sliver)',
@@ -47,9 +44,9 @@ class NavBarExample extends StatelessWidget {
               color: Colors.blue,
             ),
             actions: [
-              DSIcon(icon: DSIcons.shrink),
-              Icon(DSIcons.ellipsis),
-              DSText(data: '操作1'),
+              Icon(Icons.more),
+              Icon(Icons.more_horiz),
+              Text('操作1'),
               Text('操作2'),
             ],
             toolbarInactiveTextColor: Colors.white,
@@ -65,9 +62,9 @@ class NavBarExample extends StatelessWidget {
               color: Colors.yellow,
             ),
             actions: [
-              DSIcon(icon: DSIcons.shrink),
-              Icon(DSIcons.ellipsis),
-              DSText(data: '操作1'),
+              Icon(Icons.more),
+              Icon(Icons.more_horiz),
+              Text('操作1'),
               Text('操作2'),
             ],
             transparencyFactor: 2,

@@ -558,8 +558,8 @@ class _IncomePageState extends State<IncomePage>
         color: bgColors,
         borderRadius: BorderRadius.circular(3),
       ),
-      child: DSText(
-        data: text,
+      child: Text(
+        text,
         style: TextStyle(
           fontSize: 10,
           color: textColor,

@@ -56,3 +56,5 @@
 
 .vscode/
 **/.vscode/
+
+dist/

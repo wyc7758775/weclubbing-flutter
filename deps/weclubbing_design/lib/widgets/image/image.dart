@@ -4,8 +4,8 @@ import 'dart:ui';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+
+import '../../theme/theme.dart';
 
 export 'package:extended_image/extended_image.dart';
 

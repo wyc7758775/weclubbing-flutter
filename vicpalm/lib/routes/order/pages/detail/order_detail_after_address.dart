@@ -8,7 +8,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 退货地址
@@ -141,8 +141,8 @@ class OrderDetailAfterAddress extends StatelessWidget {
                         children: [
                           SizedBox(
                             width: 250,
-                            child: DSText(
-                              data: _orderDetailAfter.detail,
+                            child: Text(
+                              _orderDetailAfter.detail,
                               style: TextStyle(
                                   color: DSColors.black, fontSize: 14),
                               maxLines: 1,

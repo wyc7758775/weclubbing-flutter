@@ -55,17 +55,19 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
         children: [
           Row(
             children: const [
-              DSText(
-                type: DSTextType.title1,
-                data: "重置密码",
+              Text(
+                "重置密码",
               ),
             ],
           ),
           Padding(
             padding: const EdgeInsets.only(top: 20),
             child: AutoHideKeyboard.multi(
+              enabled: !controller.signController.isSignIn,
               tag: SignPageKeys.signResetPassword,
               child: TextField(
+                controller: controller.signResetPasswordPhoneController,
+                enabled: !controller.signController.isSignIn,
                 inputFormatters: [
                   DSTextInputMaskFormatter(mask: '[00000000000]'),
                 ],
@@ -105,7 +107,7 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                     CustomTheme.body.copyWith(color: CustomTheme.primary);
                 return TextField(
                   inputFormatters: [
-                    DSTextInputMaskFormatter(mask: '[000099]'),
+                    DSTextInputMaskFormatter(mask: '[000000]'),
                   ],
                   autocorrect: false,
                   enableSuggestions: false,
@@ -122,7 +124,7 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                           plain: true,
                           children: [
                             if (!controller.isCountDown)
-                              DSText(data: '获取验证码', style: _textStyle)
+                              Text('获取验证码', style: _textStyle)
                             else
                               Container(
                                 width: 24,
@@ -189,7 +191,7 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                             ),
                     ),
                     contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                    hintText: '请输入账号密码',
+                    hintText: '请输入账号密码(6-18位字符)',
                     enabledBorder: const UnderlineInputBorder(
                       borderSide:
                           BorderSide(color: CustomTheme.gray, width: 0.5),
@@ -231,7 +233,7 @@ class SignResetPassword extends GetView<SignResetPasswordController> {
                             ),
                     ),
                     contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                    hintText: '请确认账号密码',
+                    hintText: '请确认账号密码(6-18位字符)',
                     enabledBorder: const UnderlineInputBorder(
                       borderSide:
                           BorderSide(color: CustomTheme.gray, width: 0.5),

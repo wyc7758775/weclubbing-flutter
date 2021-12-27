@@ -60,9 +60,8 @@ class SignInPhonePage extends GetView<SignController> {
               Expanded(
                 child: Padding(
                   padding: EdgeInsets.only(bottom: 24),
-                  child: DSText(
-                    type: DSTextType.title1,
-                    data: "手机登录",
+                  child: Text(
+                    "手机登录",
                   ),
                 ),
               ),
@@ -127,7 +126,7 @@ class SignInPhonePage extends GetView<SignController> {
                           ),
                   ),
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                  hintText: '请输入账号密码',
+                  hintText: '请输入账号密码(6-18位字符)',
                   enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(color: CustomTheme.gray, width: 0.5),
                   ),
@@ -146,12 +145,12 @@ class SignInPhonePage extends GetView<SignController> {
             children: [
               DSTouchable(
                 onPress: _gotoSignResetPassword,
-                child: DSText(
+                child: Text(
+                  '忘记密码？',
                   style: TextStyle(
                     color: DSColors.color_858C96,
                     fontSize: CustomTheme.fontSize13,
                   ),
-                  data: '忘记密码？',
                 ),
               ),
             ],
@@ -175,13 +174,13 @@ class SignInPhonePage extends GetView<SignController> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const DSText(data: '没有账户？'),
+                const Text('没有账户？'),
                 Padding(
                   padding: const EdgeInsets.only(left: 8),
-                  child: DSText(
+                  child: Text(
+                    '立即注册',
                     style:
                         CustomTheme.body.copyWith(color: CustomTheme.primary),
-                    data: '立即注册',
                   ),
                 )
               ],

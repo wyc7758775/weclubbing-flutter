@@ -132,15 +132,13 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                           const SizedBox(height: 2),
                           SizedBox(
                             width: width - 12,
-                            child: DSText(
-                                data: data.title,
+                            child: Text(data.title ?? '',
                                 overflow: TextOverflow.ellipsis,
                                 style: _titleStyle),
                           ),
                           const SizedBox(height: 2),
-                          DSText(
-                              data:
-                                  '￥${data.maxPriceYuan!.substring(0, data.maxPriceYuan!.length - 3)}',
+                          Text(
+                              '￥${data.maxPriceYuan!.substring(0, data.maxPriceYuan!.length - 3)}',
                               style: _moneyStyle),
                           const SizedBox(height: 5),
                           Row(
@@ -157,7 +155,8 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                           const SizedBox(height: 5),
                           Row(
                             children: [
-                              const DSIcon(icon: DSIcons.phone, size: 10),
+                              const DSIcon(
+                                  icon: WBIcons.icon_contact_number, size: 10),
                               const SizedBox(width: 5),
                               Text(data.total.toString(), style: _peopleStyle),
                             ],
@@ -182,12 +181,12 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       DSIcon(
-                        icon: DSIcons.checked,
+                        icon: WBIcons.icon_check,
                         color: DSColors.white,
                         size: 25,
                       ),
-                      DSText(
-                        data: '已选择',
+                      Text(
+                        '已选择',
                         style: TextStyle(color: DSColors.white, fontSize: 25),
                       )
                     ],
@@ -205,7 +204,7 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
         color: DSColors.white,
         border: Border.all(width: 1.5, color: DSColors.color_FF6300),
       ),
-      child: DSText(data: data, style: _tagStyle),
+      child: Text(data ?? '', style: _tagStyle),
     );
   }
 

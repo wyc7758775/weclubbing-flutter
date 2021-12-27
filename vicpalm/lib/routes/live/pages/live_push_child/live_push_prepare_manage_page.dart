@@ -167,23 +167,21 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(
-                  type: DSTextType.title3,
+                Text(
+                  item.title ?? '',
                   softWrap: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  data: item.title ?? '',
                 ),
                 const SizedBox(
                   height: 20,
                 ),
-                DSText(
-                  type: DSTextType.title3,
+                Text(
+                  livePushPrepareTime.dateTime
+                      .format(format: 'yyyy-MM-dd HH:mm'),
                   softWrap: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  data: livePushPrepareTime.dateTime
-                      .format(format: 'yyyy-MM-dd HH:mm'),
                 ),
               ],
             ),

@@ -16,7 +16,6 @@ import 'package:get/state_manager.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/freight_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -659,9 +658,9 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          DSText(data: '包邮配送区域', style: _titleBoldStyle),
-          DSText(
-            data: '当买家收货地址为包邮配送区域时，您将承担所有运费，买家不承担运费',
+          Text('包邮配送区域', style: _titleBoldStyle),
+          Text(
+            '当买家收货地址为包邮配送区域时，您将承担所有运费，买家不承担运费',
             style: _redStyle,
           ),
           Container(
@@ -682,8 +681,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                   controller.payCity.clear();
                   controller.noSendCity.clear();
                 },
-                child: DSText(
-                  data: '全选',
+                child: Text(
+                  '全选',
                   style: _contentBlue14,
                 ),
               ),
@@ -703,8 +702,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                   controller.freeCity.clear();
                   controller.freeCity.addAll(temp);
                 },
-                child: DSText(
-                  data: '反选',
+                child: Text(
+                  '反选',
                   style: _contentBlue14,
                 ),
               ),
@@ -791,9 +790,9 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DSText(data: '买家付费区域', style: _titleBoldStyle),
-                  DSText(
-                    data: '当买家收货地址为包邮配送区域时，您将承担所有运费，买家不承担运费',
+                  Text('买家付费区域', style: _titleBoldStyle),
+                  Text(
+                    '当买家收货地址为包邮配送区域时，您将承担所有运费，买家不承担运费',
                     style: _redStyle,
                   ),
                   Obx(
@@ -872,8 +871,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                             ),
                           ),
                           padding: EdgeInsets.zero,
-                          title: DSText(
-                            data: '按件数计费',
+                          title: Text(
+                            '按件数计费',
                             style: _contentStyle,
                           ),
                         ),
@@ -936,8 +935,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                       Radius.circular(5))),
                             ),
                           ),
-                          title: DSText(
-                            data: '按重量计费',
+                          title: Text(
+                            '按重量计费',
                             style: _contentStyle,
                           ),
                         ),
@@ -957,7 +956,7 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  DSText(data: '    无', style: _contentBlue14),
+                  Text('    无', style: _contentBlue14),
                   Container(
                     height: 10,
                     color: DSColors.black12,
@@ -988,9 +987,9 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const SizedBox(height: 5),
-                    DSText(data: '不配送区域', style: _titleBoldStyle),
-                    DSText(
-                      data: '收货地址为不配送区域的买家将无法购买该运费模板绑定的商品',
+                    Text('不配送区域', style: _titleBoldStyle),
+                    Text(
+                      '收货地址为不配送区域的买家将无法购买该运费模板绑定的商品',
                       style: TextStyle(color: DSColors.black9, fontSize: 10),
                     ),
                     Container(
@@ -1009,7 +1008,7 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                   Row(
                     children: [
                       const SizedBox(width: 12),
-                      DSText(data: '无', style: _contentBlue14),
+                      Text('无', style: _contentBlue14),
                     ],
                   ),
                   Container(
@@ -1032,9 +1031,9 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                         children: [
                           Row(
                             children: [
-                              DSText(
+                              Text(
+                                controller.noSendCity[index].name ?? '',
                                 style: _contentBlue14,
-                                data: controller.noSendCity[index].name,
                               ),
                               Expanded(child: Container()),
                               DSTouchable(
@@ -1051,8 +1050,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                   }
                                   controller.noSendCity.removeAt(index);
                                 },
-                                child: DSText(
-                                  data: '变为包邮',
+                                child: Text(
+                                  '变为包邮',
                                   style: _contentBlue12,
                                 ),
                               ),
@@ -1070,8 +1069,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                     ..city = controller.noSendCity[index]);
                                   controller.noSendCity.removeAt(index);
                                 },
-                                child: DSText(
-                                  data: '变为买家付款',
+                                child: Text(
+                                  '变为买家付款',
                                   style: _contentBlue12,
                                 ),
                               ),
@@ -1122,8 +1121,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
               color: DSColors.color_3970f7,
               borderRadius: const BorderRadius.all(Radius.circular(25)),
             ),
-            child: DSText(
-              data: '保存',
+            child: Text(
+              '保存',
               style: TextStyle(color: DSColors.white),
             ),
           ),
@@ -1153,8 +1152,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                     children: [
                       Row(
                         children: [
-                          DSText(
-                            data: controller.payCity[index].city?.name,
+                          Text(
+                            controller.payCity[index].city?.name ?? '',
                             style: _contentBlue14,
                           ),
                           Expanded(child: Container()),
@@ -1167,12 +1166,12 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                               child: Row(
                                 children: [
                                   DSIcon(
-                                    icon: DSIcons.delete,
+                                    icon: WBIcons.icon_delete,
                                     color: DSColors.black9,
                                   ),
                                   const SizedBox(width: 5),
-                                  DSText(
-                                    data: '移入不配送',
+                                  Text(
+                                    '移入不配送',
                                     style: _contentBlue12,
                                   ),
                                 ],
@@ -1183,7 +1182,7 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                       const SizedBox(height: 10),
                       Row(
                         children: [
-                          const DSText(data: "商品在"),
+                          const Text("商品在"),
                           inputText(
                               editController:
                                   controller.payCity[index].basicNumController!
@@ -1193,20 +1192,20 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                             .toString() ??
                                         '',
                               isNum: chargeByPiece.value),
-                          DSText(data: chargeByPiece.value ? "件内" : "公斤内"),
+                          Text(chargeByPiece.value ? "件内" : "公斤内"),
                           inputText(
                             editController:
                                 controller.payCity[index].basicPriceController!
                                   ..text = (basicPrice / 100).toString(),
                             isNum: false,
                           ),
-                          const DSText(data: "元"),
+                          const Text("元"),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Row(
                         children: [
-                          const DSText(data: "每增加"),
+                          const Text("每增加"),
                           inputText(
                             editController:
                                 controller.payCity[index].increaseNumController!
@@ -1217,14 +1216,13 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                       "",
                             isNum: chargeByPiece.value,
                           ),
-                          DSText(
-                              data: chargeByPiece.value ? "件，增加运费" : "公斤，增加运费"),
+                          Text(chargeByPiece.value ? "件，增加运费" : "公斤，增加运费"),
                           inputText(
                               editController: controller
                                   .payCity[index].increasePriceController!
                                 ..text = (increasePrice / 100).toString(),
                               isNum: false),
-                          const DSText(data: "元"),
+                          const Text("元"),
                         ],
                       ),
                       Container(
@@ -1238,7 +1236,7 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                       if (chargeByPiece.value)
                         Row(
                           children: [
-                            const DSText(data: "单次满"),
+                            const Text("单次满"),
                             inputText(
                                 editController: controller
                                     .payCity[index].freePostageNumController!
@@ -1246,8 +1244,8 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                                           .payCity[index].city?.freePostageNum!
                                           .toString() ??
                                       ''),
-                            const DSText(data: "件，变为包邮 "),
-                            DSText(data: " (选填)", style: _hintStyle),
+                            const Text("件，变为包邮 "),
+                            Text(" (选填)", style: _hintStyle),
                           ],
                         ),
                     ],

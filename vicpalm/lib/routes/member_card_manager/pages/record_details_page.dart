@@ -6,7 +6,6 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_c
 import 'package:flutter/material.dart';
 import 'package:flutter_easyrefresh/easy_refresh.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 
@@ -140,8 +139,7 @@ class RecordDetailsPage extends StatelessWidget {
                       ),
                       Container(
                         height: 17,
-                        child: DSText(
-                            data: model.remarks,
+                        child: Text(model.remarks ?? '',
                             overflow: TextOverflow.clip,
                             maxLines: 5,
                             style: TextStyle(
@@ -151,8 +149,8 @@ class RecordDetailsPage extends StatelessWidget {
                       ),
                       Container(
                         height: 33,
-                        child: DSText(
-                            data: (model.value!.toInt() > 00 ? "+" : "-") +
+                        child: Text(
+                            (model.value!.toInt() > 00 ? "+" : "-") +
                                 model.valueStr.toString(),
                             overflow: TextOverflow.clip,
                             maxLines: 5,
@@ -175,16 +173,14 @@ class RecordDetailsPage extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          DSText(
-                              data: "变动时间   ",
+                          Text("变动时间   ",
                               overflow: TextOverflow.clip,
                               maxLines: 5,
                               style: TextStyle(
                                 color: Color(0xffA0A0A0), //设置字体颜色
                                 fontSize: 12, //设置字体大小
                               )),
-                          DSText(
-                              data: model.modifiedTime,
+                          Text(model.modifiedTime ?? '',
                               overflow: TextOverflow.clip,
                               maxLines: 5,
                               style: TextStyle(
@@ -202,16 +198,14 @@ class RecordDetailsPage extends StatelessWidget {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    DSText(
-                                        data: "使用券       ",
+                                    Text("使用券       ",
                                         overflow: TextOverflow.clip,
                                         maxLines: 5,
                                         style: TextStyle(
                                           color: Color(0xffA0A0A0), //设置字体颜色
                                           fontSize: 12, //设置字体大小
                                         )),
-                                    DSText(
-                                        data: model.modifiedTime,
+                                    Text(model.modifiedTime ?? '',
                                         overflow: TextOverflow.clip,
                                         maxLines: 5,
                                         style: TextStyle(

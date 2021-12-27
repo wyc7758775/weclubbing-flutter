@@ -27,9 +27,11 @@ class AutoHideKeyboard extends StatefulWidget {
   const AutoHideKeyboard._(
     this._type, {
     Key? key,
+    bool? enabled,
     String? tag,
     required this.child,
   })  : tag = tag ?? _defaultAutoHideKeyboardTag,
+        enabled = enabled ?? true,
         super(key: key);
 
   /// 包裹输入框
@@ -38,11 +40,13 @@ class AutoHideKeyboard extends StatefulWidget {
   ///
   factory AutoHideKeyboard({
     Key? key,
+    bool? enabled,
     String? tag,
     required Widget child,
   }) =>
       AutoHideKeyboard.multi(
         key: key,
+        enabled: enabled,
         tag: tag,
         child: child,
       );
@@ -57,11 +61,13 @@ class AutoHideKeyboard extends StatefulWidget {
   ///
   factory AutoHideKeyboard.global({
     Key? key,
+    bool? enabled,
     required Widget child,
   }) =>
       AutoHideKeyboard._(
         _AutoHideKeyboardType.global,
         key: key,
+        enabled: enabled,
         child: child,
       );
 
@@ -71,11 +77,13 @@ class AutoHideKeyboard extends StatefulWidget {
   ///
   factory AutoHideKeyboard.single({
     Key? key,
+    bool? enabled,
     required Widget child,
   }) =>
       AutoHideKeyboard._(
         _AutoHideKeyboardType.single,
         key: key,
+        enabled: enabled,
         child: child,
       );
 
@@ -85,18 +93,23 @@ class AutoHideKeyboard extends StatefulWidget {
   ///
   factory AutoHideKeyboard.multi({
     Key? key,
+    bool? enabled,
     String? tag,
     required Widget child,
   }) =>
       AutoHideKeyboard._(
         _AutoHideKeyboardType.multi,
         key: key,
+        enabled: enabled,
         tag: tag,
         child: child,
       );
 
   /// 类型
   final _AutoHideKeyboardType _type;
+
+  /// 是否开启
+  final bool enabled;
 
   /// 标记
   final String tag;
@@ -156,13 +169,16 @@ class AutoHideKeyboard extends StatefulWidget {
 }
 
 class _AutoHideKeyboardState extends State<AutoHideKeyboard> {
+  /// 是否开启
+  bool get enabled => widget.enabled;
+
   /// 是否多输入框
   bool get isMulti => widget._type == _AutoHideKeyboardType.multi;
 
   @override
   void initState() {
     // 多输入框注册上下文
-    if (isMulti) {
+    if (enabled && isMulti) {
       AutoHideKeyboard.setInputContext(widget.tag, context);
     }
     super.initState();
@@ -176,7 +192,7 @@ class _AutoHideKeyboardState extends State<AutoHideKeyboard> {
       AutoHideKeyboard.removeInputContext(oldWidget.tag, context);
     }
     // 多输入框注册上下文
-    if (widget._type == _AutoHideKeyboardType.multi) {
+    if (enabled && isMulti) {
       AutoHideKeyboard.setInputContext(widget.tag, context);
     }
   }
@@ -192,35 +208,37 @@ class _AutoHideKeyboardState extends State<AutoHideKeyboard> {
 
   @override
   Widget build(BuildContext context) {
-    switch (widget._type) {
-      case _AutoHideKeyboardType.global:
-        return AutoHideKeyboardTouch(
-          // 全局点击抬起时隐藏
-          onPanDown: (_, __) => _hideKeyboard(),
-          child: widget.child,
-        );
-      case _AutoHideKeyboardType.single:
-        return AutoHideKeyboardTouch(
-          // 单输入框点击非当前区域抬起时隐藏
-          onPanDown: (_, inSide) {
-            if (!inSide) _hideKeyboard();
-          },
-          child: widget.child,
-        );
-      case _AutoHideKeyboardType.multi:
-        // 多输入框点击非当前区域抬起时隐藏
-        return AutoHideKeyboardTouch(
-          onPanDown: (event, inSide) {
-            final _shouldHideKeyboard = !inSide &&
-                AutoHideKeyboard.shouldHideKeyboard(context, widget.tag, event);
-            if (_shouldHideKeyboard) {
-              _hideKeyboard();
-            }
-          },
-          child: widget.child,
-        );
-      default:
-        return widget.child;
+    if (enabled) {
+      switch (widget._type) {
+        case _AutoHideKeyboardType.global:
+          return AutoHideKeyboardTouch(
+            // 全局点击抬起时隐藏
+            onPanDown: (_, __) => _hideKeyboard(),
+            child: widget.child,
+          );
+        case _AutoHideKeyboardType.single:
+          return AutoHideKeyboardTouch(
+            // 单输入框点击非当前区域抬起时隐藏
+            onPanDown: (_, inSide) {
+              if (!inSide) _hideKeyboard();
+            },
+            child: widget.child,
+          );
+        case _AutoHideKeyboardType.multi:
+          // 多输入框点击非当前区域抬起时隐藏
+          return AutoHideKeyboardTouch(
+            onPanDown: (event, inSide) {
+              final _shouldHideKeyboard = !inSide &&
+                  AutoHideKeyboard.shouldHideKeyboard(
+                      context, widget.tag, event);
+              if (_shouldHideKeyboard) {
+                _hideKeyboard();
+              }
+            },
+            child: widget.child,
+          );
+      }
     }
+    return widget.child;
   }
 }

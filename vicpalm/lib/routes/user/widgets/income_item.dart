@@ -61,16 +61,15 @@ class IncomeItem extends StatelessWidget {
                 ? MainAxisAlignment.start
                 : MainAxisAlignment.center,
             children: [
-              DSText(
-                  data: contentText.trim(),
+              Text(contentText.trim(),
                   style: TextStyle(
                       color: DSColors.color_27292B,
                       fontSize: 20,
                       fontWeight: FontWeight.w500)),
               Container(
                 margin: const EdgeInsets.only(left: 4),
-                child: DSText(
-                  data: unitText ?? '',
+                child: Text(
+                  unitText ?? '',
                   style: context.t11.color_27292b(context),
                 ),
               )
@@ -78,8 +77,8 @@ class IncomeItem extends StatelessWidget {
           ),
           Container(
               margin: const EdgeInsets.only(top: 4),
-              child: DSText(
-                data: contansText.trim(),
+              child: Text(
+                contansText.trim(),
                 style: TextStyle(color: DSColors.color_858C96, fontSize: 13),
               ))
         ],

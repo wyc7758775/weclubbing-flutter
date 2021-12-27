@@ -91,14 +91,14 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
             Get.back<dynamic>();
           },
           child: DSIcon(
-            icon: DSIcons.arrowLeft,
+            icon: WBIcons.icon_arrow_left,
             color: DSColors.black,
             size: 20,
           ),
         ),
         const SizedBox(width: 10),
-        DSText(
-          data: '标杆商家展示',
+        Text(
+          '标杆商家展示',
           style: TextStyle(
             color: DSColors.black,
             fontSize: 15,
@@ -211,7 +211,9 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                             style: context.t12.color_black(context),
                           ),
                         ),
-                        DSIcon(icon: DSIcons.arrowDown, color: DSColors.black),
+                        DSIcon(
+                            icon: WBIcons.icon_arrow_right,
+                            color: DSColors.black),
                       ],
                     ),
                   ),
@@ -313,8 +315,8 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                   if (index == controller.listController.list.length - 1)
                     Container(
                       padding: const EdgeInsets.only(top: 10),
-                      child: DSText(
-                        data: '没有更多了~',
+                      child: Text(
+                        '没有更多了~',
                         style: TextStyle(color: DSColors.black9),
                       ),
                     ),

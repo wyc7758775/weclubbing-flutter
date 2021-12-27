@@ -242,8 +242,8 @@ class CompanyHeader extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            DSText(
-              data: titles[i],
+            Text(
+              titles[i],
               style: TextStyle(
                 fontSize: 17,
                 color: helper.tabIndex.value == i

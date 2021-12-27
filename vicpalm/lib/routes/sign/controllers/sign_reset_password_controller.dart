@@ -1,10 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.dart';
-
 import 'package:com_weclubbing_vicpalm/routes/sign/services/sign_reset_password_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/utils/mixin.dart';
-
+import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 倒计时开始时间
@@ -17,7 +16,10 @@ class SignResetPasswordController extends GetxController
   SignResetPasswordController();
 
   /// 登录控制器
-  final _signController = Get.find<SignController>();
+  final signController = Get.find<SignController>();
+
+  /// 手机号输入控制器
+  final signResetPasswordPhoneController = TextEditingController();
 
   /// 手机号
   String get signResetPasswordPhone => _signResetPasswordPhone.value;
@@ -91,6 +93,10 @@ class SignResetPasswordController extends GetxController
 
   /// 初始化
   Future<void> init() async {
+    if (signController.isSignIn) {
+      signResetPasswordPhone = signController.signInData.phone ?? '';
+      signResetPasswordPhoneController.text = signResetPasswordPhone;
+    }
     if (_countDownTime != null) {
       final _countDownEndTime = _countDownTime!.add(_maxCountDownDuration);
       final _difference = (_countDownEndTime).difference(DateTime.now());
@@ -112,7 +118,7 @@ class SignResetPasswordController extends GetxController
 
   /// 获取重置密码验证码
   Future<void> getSignResetPasswordPhoneCode() async {
-    if (!_signController.checkAgreement()) {
+    if (!signController.checkAgreement()) {
       return;
     }
     if (!checkPhone(signResetPasswordPhone)) {
@@ -180,8 +186,14 @@ class SignResetPasswordController extends GetxController
         DSToast.show(text: _result.result?.message ?? '重置失败');
         return;
       }
-      DSToast.show(text: _result.result?.message ?? '重置成功');
-      Get.back<void>();
+      if (!signController.isSignIn) {
+        DSToast.show(text: _result.result?.message ?? '重置成功');
+        Get.back<void>();
+      } else {
+        await signController.signOut();
+        DSToast.show(text: '重置成功，请重新登录', multiline: true);
+        signController.backToHomeRoute();
+      }
       return;
     } catch (error, stackTrace) {
       Logger().debug(

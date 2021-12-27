@@ -127,8 +127,8 @@ class OrderAfterActive extends GetView<dynamic> {
           Expanded(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: DSText(
-                data: merchantInfo['merchantName'],
+              child: Text(
+                merchantInfo['merchantName'] ?? '',
                 style: const TextStyle(fontSize: 13, color: Colors.black),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -203,7 +203,7 @@ class OrderAfterActive extends GetView<dynamic> {
         value: _orderAfterController.title,
         titleTextStyle: titleFont,
         valueTextStyle: valueFont,
-        arrowDirection: DSCellArrowDirection.right,
+        showArrow: true,
         onPress: () {
           late DSOverlayFutureFunc cancel;
           cancel = DSActionSheet.show(

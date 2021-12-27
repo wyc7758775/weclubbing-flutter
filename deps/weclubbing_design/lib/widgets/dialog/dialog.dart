@@ -2,12 +2,11 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
+import '../../theme/theme.dart';
 import '../button/button.dart';
-import '../divider/divider.dart';
 import '../overlay/overlay.dart';
-import '../text/text.dart';
 
 part 'dialog_theme.dart';
 
@@ -44,7 +43,7 @@ class DSDialog extends StatelessWidget {
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = false,
     bool clickClose = true,
     bool crossPage = false,
@@ -83,9 +82,11 @@ class DSDialog extends StatelessWidget {
       );
     }
 
-    Widget _contentAnimation(AnimationController controller,
-        DSOverlayFutureFunc cancelFunc,
-        Widget child,) {
+    Widget _contentAnimation(
+      AnimationController controller,
+      DSOverlayFutureFunc cancelFunc,
+      Widget child,
+    ) {
       Widget _child = child;
       _child = contentAnimation(controller, cancelFunc, _child);
       _child = Align(child: _child);
@@ -93,7 +94,6 @@ class DSDialog extends StatelessWidget {
     }
 
     final cancel = DSOverlay.showAnimationWidget(
-
       /// 请看 [DSOverlay.showAnimationWidget]
       builder: _builder,
       animationDuration: animationDuration,
@@ -151,7 +151,6 @@ class DSDialog extends StatelessWidget {
     this.cancelTextStyle,
     this.confirmTextStyle,
     this.buttonThemeData,
-    this.dividerThemeData,
   }) : super(key: key);
 
   /// 标题文本
@@ -196,9 +195,6 @@ class DSDialog extends StatelessWidget {
   /// 按钮主题
   final DSButtonThemeData? buttonThemeData;
 
-  /// 分割线主题
-  final DSDividerThemeData? dividerThemeData;
-
   /// 是否含有内容
   bool get hasContent =>
       messageText != null || labelText != null || contentWidget != null;
@@ -208,65 +204,36 @@ class DSDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _themeData = DSTheme.of(context);
     final _dialogThemeData = DSDialogTheme.of(context);
     final _buttonThemeData = DSButtonThemeData(
       buttonMediumSizeHeight: _dialogThemeData.buttonHeight,
       buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
       buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
     ).merge(buttonThemeData);
-    final _dividerThemeData = DSDividerThemeData(
-      borderColor: _dialogThemeData.borderColor,
-      borderWidth: _dialogThemeData.borderWidth,
-    ).merge(dividerThemeData);
-    final _titleTextStyle = (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-      color: _dialogThemeData.titleColor,
-      fontSize: _dialogThemeData.titleFontSize,
-    )
-        .merge(titleTextStyle);
+    final _titleTextStyle =
+        titleTextStyle ?? _dialogThemeData.titleTextStyle!.adaptTextStyle;
     final _messageTextStyle =
-    (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-      color: _dialogThemeData.messageColor,
-      fontSize: _dialogThemeData.messageFontSize,
-    )
-        .merge(messageTextStyle);
-    final _labelTextStyle = (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-      color: _dialogThemeData.labelColor,
-      fontSize: _dialogThemeData.labelFontSize,
-    )
-        .merge(labelTextStyle);
+        messageTextStyle ?? _dialogThemeData.messageTextStyle!.adaptTextStyle;
+    final _labelTextStyle =
+        labelTextStyle ?? _dialogThemeData.labelTextStyle!.adaptTextStyle;
     final _cancelTextStyle =
-    (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-      color: _dialogThemeData.cancelButtonColor,
-      fontSize: _dialogThemeData.cancelButtonFontSize,
-    )
-        .merge(cancelTextStyle);
+        cancelTextStyle ?? _dialogThemeData.canceTextStyle!.adaptTextStyle;
     final _confirmTextStyle =
-    (_themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-      color: _dialogThemeData.confirmButtonColor,
-      fontSize: _dialogThemeData.confirmButtonFontSize,
-    )
-        .merge(confirmTextStyle);
-    return DSButtonTheme.merge(
-      data: _buttonThemeData,
-      child: DSDividerTheme.merge(
-        data: _dividerThemeData,
+        confirmTextStyle ?? _dialogThemeData.confirmTextStyle!.adaptTextStyle;
+    return Material(
+      color: Colors.transparent,
+      child: DSButtonTheme.merge(
+        data: _buttonThemeData,
         child: Container(
           width: _dialogThemeData.width,
           decoration: BoxDecoration(
             color: _dialogThemeData.backgroundColor,
-            borderRadius:
-            BorderRadius.circular(_dialogThemeData.borderRadius ?? 0),
+            borderRadius: BorderRadius.circular(_dialogThemeData.borderRadius!),
           ),
           constraints: hasContent
               ? BoxConstraints(
-            minHeight: _dialogThemeData.minHeight ?? 0,
-          )
+                  minHeight: _dialogThemeData.minHeight!,
+                )
               : null,
           clipBehavior: Clip.hardEdge,
           child: Column(
@@ -279,8 +246,8 @@ class DSDialog extends StatelessWidget {
                   height: _dialogThemeData.titleHeight,
                   padding: _dialogThemeData.titlePadding,
                   alignment: Alignment.center,
-                  child: DSText(
-                    data: titleText,
+                  child: Text(
+                    titleText!,
                     maxLines: 1,
                     style: _titleTextStyle,
                   ),
@@ -289,9 +256,9 @@ class DSDialog extends StatelessWidget {
                 Container(
                   width: _dialogThemeData.width,
                   constraints: BoxConstraints(
-                    minHeight: (_dialogThemeData.minHeight ?? 0) -
-                        (_dialogThemeData.titleHeight ?? 0) -
-                        (_dialogThemeData.buttonHeight ?? 0),
+                    minHeight: _dialogThemeData.minHeight! -
+                        _dialogThemeData.titleHeight! -
+                        _dialogThemeData.buttonHeight!,
                   ),
                   padding: _dialogThemeData.contentPadding,
                   child: Column(
@@ -299,16 +266,15 @@ class DSDialog extends StatelessWidget {
                     children: [
                       if (contentWidget != null) contentWidget!,
                       if (messageText != null)
-                        DSText(
-                          data: messageText,
+                        Text(
+                          messageText!,
                           style: _messageTextStyle,
                         ),
                       if (labelText != null)
                         Padding(
-                          padding:
-                          _dialogThemeData.labelPadding ?? EdgeInsets.zero,
-                          child: DSText(
-                            data: labelText,
+                          padding: _dialogThemeData.labelPadding!,
+                          child: Text(
+                            labelText!,
                             style: _labelTextStyle,
                           ),
                         ),
@@ -316,12 +282,13 @@ class DSDialog extends StatelessWidget {
                   ),
                 ),
               if (hasButton)
-                Padding(
-                  padding: EdgeInsets.only(
-                    left: _dialogThemeData.contentPadding?.left ?? 0,
-                    right: _dialogThemeData.contentPadding?.right ?? 0,
+                Container(
+                  margin: EdgeInsets.only(
+                    left: _dialogThemeData.contentPadding!.left,
+                    right: _dialogThemeData.contentPadding!.right,
                   ),
-                  child: const DSDivider(),
+                  color: _dialogThemeData.buttonSplitColor,
+                  height: _dialogThemeData.borderWidth,
                 ),
               if (hasButton)
                 SizedBox(
@@ -340,12 +307,6 @@ class DSDialog extends StatelessWidget {
                             textStyle: _cancelTextStyle,
                           ),
                         ),
-                      // SizedBox(
-                      //   height: _dialogThemeData.buttonSplitHeight,
-                      //   child: const DSDivider(
-                      //     direction: DSDividerDirection.vertical,
-                      //   ),
-                      // ),
                       if (cancelText != null && confirmText != null)
                         Container(
                           color: _dialogThemeData.buttonSplitColor,

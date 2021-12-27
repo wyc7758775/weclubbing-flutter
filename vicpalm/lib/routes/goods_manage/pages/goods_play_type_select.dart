@@ -20,7 +20,8 @@ export 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.da
 // ignore: must_be_immutable
 class GoodsPlayTypeSelect extends GetView<dynamic> {
   ///
-  final _goodsManageTypeSelectController = Get.find<GoodsManageTypeSelectController>();
+  final _goodsManageTypeSelectController =
+      Get.find<GoodsManageTypeSelectController>();
 
   /// 当前标题的名称
   late String _currentTitle;
@@ -33,7 +34,8 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
       // 是否是发布虚拟商品
       final dynamic isVirtual = Get.arguments['isVirtual'];
       if (sceneType != null) {
-        _goodsManageTypeSelectController.sceneType = sceneType as GoodsPublishSceneType;
+        _goodsManageTypeSelectController.sceneType =
+            sceneType as GoodsPublishSceneType;
       }
       if (isVirtual != null) {
         _goodsManageTypeSelectController.isVirtual = isVirtual as bool;
@@ -89,8 +91,8 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          DSText(
-            data: GoodsManageCopywriting.virtualNotionText,
+          Text(
+            GoodsManageCopywriting.virtualNotionText,
             style: TextStyle(color: DSColors.main_color_blue),
           )
         ],
@@ -135,7 +137,7 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
     return DSIcon(
       icon: Iconfont.iconSaleValume,
       color: GoodsManageConstantsKeys.titleColors[type]! as Color,
-      sizeType: DSIconSizeTypes.size24,
+      size: 24,
     );
   }
 
@@ -148,13 +150,12 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
         children: [
           Row(
             children: [
-              DSText(
-                data: GoodsManageConstantsKeys.titles[type] ??
+              Text(
+                GoodsManageConstantsKeys.titles[type] ??
                     GoodsManageCopywriting.orginalText,
-                type: DSTextType.title3,
                 style: TextStyle(
-                    color: GoodsManageConstantsKeys.titleColors[type]!
-                        as Color),
+                    color:
+                        GoodsManageConstantsKeys.titleColors[type]! as Color),
               ),
               const SizedBox(
                 width: 4,
@@ -164,14 +165,14 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   border: Border.all(
-                      color: GoodsManageConstantsKeys.tagsColors[type]!
-                          as Color),
+                      color:
+                          GoodsManageConstantsKeys.tagsColors[type]! as Color),
                 ),
-                child: DSText(
+                child: Text(
+                  GoodsManageConstantsKeys.tags[type] ?? '',
                   style: TextStyle(
-                      color: GoodsManageConstantsKeys.tagsColors[type]!
-                          as Color),
-                  data: GoodsManageConstantsKeys.tags[type],
+                      color:
+                          GoodsManageConstantsKeys.tagsColors[type]! as Color),
                 ),
               )
             ],
@@ -179,10 +180,10 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
           const SizedBox(
             height: 4,
           ),
-          DSText(
-            style: TextStyle(color: DSColors.black6),
-            data: GoodsManageConstantsKeys.subNames[type] ??
+          Text(
+            GoodsManageConstantsKeys.subNames[type] ??
                 GoodsManageCopywriting.originalSubhead,
+            style: TextStyle(color: DSColors.black6),
           )
         ],
       ),
@@ -209,8 +210,8 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
               const SizedBox(
                 width: 4,
               ),
-              DSText(
-                data: '示例'.tr,
+              Text(
+                '示例'.tr,
               )
             ],
           ),

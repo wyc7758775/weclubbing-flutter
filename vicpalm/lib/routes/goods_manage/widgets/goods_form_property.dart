@@ -9,6 +9,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/cell/cell.dart';
 import 'package:weclubbing_design/widgets/datetime_picker/datetime_picker.dart';
 import 'package:weclubbing_design/widgets/divider/divider.dart';
@@ -24,8 +25,10 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class GoodsFormProperty extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
+
   /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
+  final _goodsTypeSelectController =
+      Get.find<GoodsManageTypeSelectController>();
 
   /// 用户控制器
   final _userController = Get.find<UserController>();
@@ -77,7 +80,8 @@ class GoodsFormProperty extends StatelessWidget {
                           SizedBox(
                             width: 100,
                             child: TextField(
-                              controller: _goodsFormController.discountPriceController,
+                              controller:
+                                  _goodsFormController.discountPriceController,
                               keyboardType: TextInputType.number,
                               style: context.t14.color_27292b(context),
                               decoration: InputDecoration(
@@ -108,7 +112,7 @@ class GoodsFormProperty extends StatelessWidget {
                 value: _goodsFormController.deadline
                     .format(format: "yyyy-MM-dd – HH:mm")
                     .toString(),
-                arrowDirection: DSCellArrowDirection.right,
+                showArrow: true,
                 onPress: () {
                   DSDatetimePicker.show(onConfirm: (value) {
                     _goodsFormController.deadline = value;
@@ -156,7 +160,7 @@ class GoodsFormProperty extends StatelessWidget {
             title: '商品途径',
             value: _goodsFormController.commodityRoutes[
             _goodsFormController.switchCommodityRoute],
-            arrowDirection: DSCellArrowDirection.right,
+            showArrow: true,
             onPress: () {
               _buildPopTypeCodeSelect();
             }),
@@ -207,7 +211,7 @@ class GoodsFormProperty extends StatelessWidget {
                           ),
                         SizedBox(width: context.wbSize.s8),
                         const DSIcon(
-                          icon: DSIcons.arrow,
+                          icon: WBIcons.icon_arrow_right,
                           size: 12,
                           color: Color(0xFF27292b),
                         ),
@@ -326,10 +330,7 @@ class GoodsFormProperty extends StatelessWidget {
                   alignment: Alignment.center,
                   width: double.infinity,
                   height: 44,
-                  child: Text(
-                      "到店商品",
-                      style: context.t16.color_27292b(context)
-                  ),
+                  child: Text("到店商品", style: context.t16.color_27292b(context)),
                 ),
               ),
               const DSDivider(),
@@ -342,10 +343,7 @@ class GoodsFormProperty extends StatelessWidget {
                   alignment: Alignment.center,
                   width: double.infinity,
                   height: 44,
-                  child: Text(
-                      "物流商品",
-                      style: context.t16.color_27292b(context)
-                  ),
+                  child: Text("物流商品", style: context.t16.color_27292b(context)),
                 ),
               ),
               const DSDivider(),
@@ -357,10 +355,7 @@ class GoodsFormProperty extends StatelessWidget {
                   alignment: Alignment.center,
                   width: double.infinity,
                   height: 44,
-                  child: Text(
-                      "取消",
-                      style: context.t14.color_grey3(context)
-                  ),
+                  child: Text("取消", style: context.t14.color_grey3(context)),
                 ),
               ),
             ],

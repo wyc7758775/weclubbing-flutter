@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_design/theme/theme.dart';
 
 /// 设计规范-组件规范-步进器
 class DSStepperThemeData with Diagnosticable {

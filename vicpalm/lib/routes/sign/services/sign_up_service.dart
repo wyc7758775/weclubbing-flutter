@@ -23,7 +23,8 @@ mixin SignUpService {
   Future<DC<bool>> getSignUpPhoneCodeService({required String phone}) async {
     final _url = '${Urls.apiUrl}/remote/valid/phone/captcha/client';
     try {
-      if (_appController.rsaEncryptedSalt16 == null) {
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaEncryptedSalt16 == null) {
         return DC.error(message: '获取加密信息失败');
       }
       // 加密
@@ -33,7 +34,7 @@ mixin SignUpService {
         path: SignApiKeys.getCaptchaSecret,
         query: <String, dynamic>{
           'url': _encryptedUrl,
-          'key': _appController.rsaEncryptedSalt16!,
+          'key': _rsaEncryptedSalt16,
         },
       );
       // 有效判断
@@ -124,11 +125,12 @@ mixin SignUpService {
     required String password,
   }) async {
     try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
+      final _rsaPK = await _appController.computedRSAPublicKeyAsync;
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaPK == null || _rsaEncryptedSalt16 == null) {
         return DC.error(message: '获取加密信息失败');
       }
-      final _encryptedPassword = rsaPK.encrypt(password);
+      final _encryptedPassword = _rsaPK.encrypt(password);
       final _result = await ApiClient().postResult<SignInResponseData>(
         path: SignApiKeys.signUpPhonePassword,
         query: <String, dynamic>{
@@ -136,7 +138,7 @@ mixin SignUpService {
           'password': _encryptedPassword,
           'captcha': _signUpPhoneValidCaptcha,
           'validCaptcha': false,
-          'key': _appController.rsaEncryptedSalt16!,
+          'key': _rsaEncryptedSalt16,
         },
       );
       // 有效判断

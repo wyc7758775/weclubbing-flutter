@@ -112,24 +112,25 @@ class _BusinessSignPageState extends State<BusinessSignPage> {
     return Container(
       padding: EdgeInsets.only(top: Get.context!.wbSize.s6),
       child: DSBubbleTheme.merge(
-          data: DSBubbleThemeData(
-            borderColor: Get.context!.color_white,
-            arrowOffset: Get.context!.wbSize.s16,
-          ),
-          child: DSBubble(
-            arrow: DSBubbleArrow.rightTop,
-            child: Container(
-              color: Get.context!.color_white,
-              child: Column(
-                children: [
-                  _buildSignContext(),
-                  BusinessCardCoverShare(
-                    cardDetail: _cardDetailController.cardDetails,
-                  ),
-                ],
-              ),
+        data: DSBubbleThemeData(
+          borderColor: Get.context!.color_white,
+          arrowOffset: Get.context!.wbSize.s16,
+        ),
+        child: DSBubble(
+          arrow: DSBubbleArrow.rightTop,
+          child: Container(
+            color: Get.context!.color_white,
+            child: Column(
+              children: [
+                _buildSignContext(),
+                BusinessCardCoverShare(
+                  cardDetail: _cardDetailController.cardDetails,
+                ),
+              ],
             ),
-          )),
+          ),
+        ),
+      ),
     );
   }
 

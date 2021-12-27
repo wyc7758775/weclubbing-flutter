@@ -52,8 +52,8 @@ class BenchmarkingBusinessItem extends StatelessWidget {
                       child: Row(
                         children: [
                           Flexible(
-                            child: DSText(
-                              data: benchmarkEntity.name,
+                            child: Text(
+                              benchmarkEntity.name,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 color: DSColors.black,
@@ -80,8 +80,8 @@ class BenchmarkingBusinessItem extends StatelessWidget {
                                   child: Row(
                                     children: [
                                       const SizedBox(width: 3),
-                                      DSText(
-                                        data: benchmarkEntity.tagName,
+                                      Text(
+                                        benchmarkEntity.tagName,
                                         style: TextStyle(
                                           fontSize: 8,
                                           color: DSColors.white,
@@ -107,8 +107,8 @@ class BenchmarkingBusinessItem extends StatelessWidget {
                           color: DSColors.black9,
                           size: 10,
                         ),
-                        DSText(
-                          data: benchmarkEntity.hot.toString(),
+                        Text(
+                          benchmarkEntity.hot.toString(),
                           style:
                               TextStyle(color: DSColors.black9, fontSize: 10),
                         ),
@@ -117,8 +117,8 @@ class BenchmarkingBusinessItem extends StatelessWidget {
                           color: DSColors.black3,
                           size: 10,
                         ),
-                        DSText(
-                          data: LocationManager.locationInfo["city"] == null
+                        Text(
+                          LocationManager.locationInfo["city"] == null
                               ? ""
                               : Commons.getLocationDistance(
                                   lat: benchmarkEntity.lat,
@@ -131,11 +131,11 @@ class BenchmarkingBusinessItem extends StatelessWidget {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        DSText(
-                            style:
-                                TextStyle(color: DSColors.black9, fontSize: 10),
-                            data:
-                                "全国排名${benchmarkEntity.hotRankCountry.toInt()} 全国行业排名${benchmarkEntity.tagRankCountry.toInt()}"),
+                        Text(
+                          "全国排名${benchmarkEntity.hotRankCountry.toInt()} 全国行业排名${benchmarkEntity.tagRankCountry.toInt()}",
+                          style:
+                              TextStyle(color: DSColors.black9, fontSize: 10),
+                        ),
                         const SizedBox(width: 12),
                         if (benchmarkEntity.isLive == 1)
                           Image.asset(

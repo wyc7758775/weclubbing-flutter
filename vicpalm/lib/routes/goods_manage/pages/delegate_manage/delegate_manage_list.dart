@@ -283,8 +283,8 @@ class DelegateItem extends StatelessWidget {
                           Row(
                             children: [
                               Expanded(
-                                child: DSText(
-                                  data: title,
+                                child: Text(
+                                  title,
                                   style: TextStyle(
                                       color: DSColors.black,
                                       fontSize: 16,
@@ -309,8 +309,8 @@ class DelegateItem extends StatelessWidget {
                               const SizedBox(
                                 width: 3,
                               ),
-                              DSText(
-                                data: hot.toString(),
+                              Text(
+                                hot.toString(),
                                 style: TextStyle(
                                     color: DSColors.black9, fontSize: 10),
                               ),
@@ -325,16 +325,16 @@ class DelegateItem extends StatelessWidget {
                               const SizedBox(
                                 width: 3,
                               ),
-                              DSText(
-                                data: "${distance}m",
+                              Text(
+                                "${distance}m",
                                 style: TextStyle(
                                     color: DSColors.black9, fontSize: 10),
                               ),
                             ],
                           ),
                           const SizedBox(height: 12),
-                          DSText(
-                            data: "本地排名$locOrder 本地行业排名$order  在售货源$goodsNum",
+                          Text(
+                            "本地排名$locOrder 本地行业排名$order  在售货源$goodsNum",
                             style:
                                 TextStyle(fontSize: 10, color: DSColors.black9),
                           ),
@@ -360,8 +360,8 @@ class DelegateItem extends StatelessWidget {
                       minWidth: 50,
                     ),
                     child: Center(
-                      child: DSText(
-                        data: tagName,
+                      child: Text(
+                        tagName,
                         style: TextStyle(fontSize: 10, color: DSColors.white),
                       ),
                     ),
@@ -392,8 +392,8 @@ class DelegateItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: DSColors.black9)),
               child: Center(
-                child: DSText(
-                  data: "代理记录",
+                child: Text(
+                  "代理记录",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
               ),
@@ -411,8 +411,8 @@ class DelegateItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: DSColors.black9)),
               child: Center(
-                child: DSText(
-                  data: "发消息",
+                child: Text(
+                  "发消息",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
               ),
@@ -423,8 +423,8 @@ class DelegateItem extends StatelessWidget {
             children: [
               DSTouchable(
                 onPress: supplierDelegate,
-                child: DSText(
-                  data: (data.product?.autoAgentEnum ?? "") == "yes"
+                child: Text(
+                  (data.product?.autoAgentEnum ?? "") == "yes"
                       ? "常规代理"
                       : "一键代理",
                   style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
@@ -472,8 +472,8 @@ class DelegateItem extends StatelessWidget {
         child: Container(
           width: 60,
           alignment: Alignment.centerRight,
-          child: DSText(
-            data: "更多",
+          child: Text(
+            "更多",
             style: TextStyle(fontSize: 12, color: DSColors.black3),
           ),
         ),
@@ -577,8 +577,8 @@ class DelegateItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: DSColors.black9)),
               child: Center(
-                child: DSText(
-                  data: "取消代理",
+                child: Text(
+                  "取消代理",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
               ),
@@ -596,8 +596,8 @@ class DelegateItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: DSColors.black9)),
               child: Center(
-                child: DSText(
-                  data: "代理记录",
+                child: Text(
+                  "代理记录",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
               ),
@@ -615,8 +615,8 @@ class DelegateItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(color: DSColors.black9)),
               child: Center(
-                child: DSText(
-                  data: "发消息",
+                child: Text(
+                  "发消息",
                   style: TextStyle(color: DSColors.black9, fontSize: 12),
                 ),
               ),

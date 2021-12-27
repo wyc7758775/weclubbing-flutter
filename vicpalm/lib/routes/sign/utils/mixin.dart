@@ -27,6 +27,10 @@ mixin SignMixinUtil {
       DSToast.show(text: '密码至少6位');
       return false;
     }
+    if (password.length > 16) {
+      DSToast.show(text: '密码至多16位');
+      return false;
+    }
     return true;
   }
 

@@ -212,8 +212,7 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    DSText(
-                        data: "历史记录",
+                    Text("历史记录",
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style:
@@ -302,8 +301,8 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
                   minHeight: 20,
                   maxHeight: 20),
               color: Color(0xfff0f0f0),
-              child: DSText(
-                  data: i > 10
+              child: Text(
+                  i > 10
                       ? "TMGBD" + i.toString()
                       : i % 2 == 0
                           ? "历史记录叽叽喳喳"
@@ -375,7 +374,7 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
   //                     ),
   //                     ]
   //                 ),child:
-  //                 DSText(data: index>2?"":"TOP"+(index+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
+  //                 Text(index>2?"":"TOP"+(index+1).toString(),style:TextStyle(color: Color(0xffffffff),fontSize: 12),textAlign: TextAlign.center)
   //                 ),
   //               ) ,
   //
@@ -391,17 +390,17 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
   //                   Container(child: Row(children: [
   //                     Container(constraints: BoxConstraints(
   //                       maxWidth: MediaQuery.of(context).size.width-48-48-8*3-40-90,
-  //                     ),child: DSText(data: "天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
+  //                     ),child: Text("天天咖啡店天天咖啡店天天咖啡店天天咖啡店",overflow: TextOverflow.ellipsis,maxLines: 1,style:TextStyle(color: Color(0xff27292B),fontSize: 14),textAlign: TextAlign.left)),
   //                     SizedBox(width: 8,),
-  //                     Container(width: 90,child: DSText(data: "13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
+  //                     Container(width: 90,child: Text("13898765432",style:TextStyle(color: Color(0xff27292B),fontSize: 13),textAlign: TextAlign.left)),
   //                   ],),),
   //                   Container(width: 40,child: Row(
   //                       mainAxisAlignment: MainAxisAlignment.end,
-  //                       children: [DSText(data: "详情",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right),Icon(Icons.arrow_forward_ios,color:Color(0xffDADEE2) ,size:12 ,)])
+  //                       children: [Text("详情",style:TextStyle(color: Color(0xffDADEE2),fontSize: 12),textAlign: TextAlign.right),Icon(Icons.arrow_forward_ios,color:Color(0xffDADEE2) ,size:12 ,)])
   //                   )
   //                 ],),
   //               SizedBox(height: 4,),
-  //               Container(height:18 ,child: DSText(data: "广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
+  //               Container(height:18 ,child: Text("广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区广西南宁良庆区",style:TextStyle(color: Color(0xff858C96),fontSize: 13),textAlign: TextAlign.left))
   //             ],),))
   //           ],
   //           ),
@@ -454,13 +453,13 @@ class SubbranchSearchPage extends GetView<dynamic> with WidgetsBindingObserver {
 
   // Widget layoutItem(BuildContext context,int index,String title,String subStr){
   //   return Column(children: [
-  //     DSText(
+  //     Text(
   //         data: title,
   //         maxLines: 1,
   //         style: TextStyle(color: Color(0xff858C96), fontSize: 13),
   //         textAlign: TextAlign.left),
   //     SizedBox(height: 5,),
-  //     DSText(
+  //     Text(
   //         data: subStr,
   //         maxLines: 1,
   //         style: TextStyle(color: Color(0xff27292B), fontSize: 14),

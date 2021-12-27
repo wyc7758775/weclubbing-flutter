@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/member_manager/models/customer_mer
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/member_list_model_entity.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 //定义枚举类型
 enum MemberType {
@@ -163,8 +162,7 @@ class MemberCell extends StatelessWidget {
                                     spreadRadius: 0, //阴影浓度
                                   ),
                                 ]),
-                            child: DSText(
-                                data: "TOP" + (cellIndex + 1).toString(),
+                            child: Text("TOP" + (cellIndex + 1).toString(),
                                 style: TextStyle(
                                     color: Color(0xffffffff), fontSize: 12),
                                 textAlign: TextAlign.center)),
@@ -210,8 +208,8 @@ class MemberCell extends StatelessWidget {
                                               40 -
                                               90,
                                     ),
-                                    child: DSText(
-                                        data: (model is AgentListModelList)
+                                    child: Text(
+                                        ((model is AgentListModelList)
                                             ? model.merchantName
                                             : ((model
                                                     is CustomerMerchantListModelList)
@@ -222,7 +220,7 @@ class MemberCell extends StatelessWidget {
                                                     : ((model
                                                             is MemberListModelList)
                                                         ? model.name
-                                                        : ""))),
+                                                        : "")))) ?? '',
                                         overflow: TextOverflow.ellipsis,
                                         maxLines: 1,
                                         style: TextStyle(
@@ -250,8 +248,7 @@ class MemberCell extends StatelessWidget {
                                                 MemberType.CustomerClerk)
                                         ? 0
                                         : 18,
-                                    child: DSText(
-                                        data: model.phone.toString(),
+                                    child: Text(model.phone.toString(),
                                         style: TextStyle(
                                             color: Color(0xff27292B),
                                             fontSize: 13),
@@ -264,8 +261,7 @@ class MemberCell extends StatelessWidget {
                               child: Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
-                                    DSText(
-                                        data: "详情",
+                                    Text("详情",
                                         style: TextStyle(
                                             color: Color(0xffDADEE2),
                                             fontSize: 12),
@@ -324,8 +320,8 @@ class MemberCell extends StatelessWidget {
                                   ? 48
                                   : 72,
                           height: 20,
-                          child: DSText(
-                              data: (memberType == MemberType.CustomerMerchant)
+                          child: Text(
+                              ((memberType == MemberType.CustomerMerchant)
                                   ? (model as CustomerMerchantListModelList)
                                       .phone
                                   : (memberType == MemberType.CustomerClerk)
@@ -335,7 +331,7 @@ class MemberCell extends StatelessWidget {
                                           ? "代理商"
                                           : cellType == MemberType.SharesPartner
                                               ? "共享合伙人"
-                                              : "事业合伙人",
+                                              : "事业合伙人") ?? '',
                               style: TextStyle(
                                   color: (memberType ==
                                               MemberType.CustomerMerchant ||
@@ -403,32 +399,31 @@ class MemberCell extends StatelessWidget {
                               ? cellItemListMerchant[0]
                               : cellType == MemberType.CareerPartner
                                   ? (model != null &&
-                          (model is MemberListModelList) &&
-                          (model as MemberListModelList).orderCount !=
-                              null
-                          ? (model as MemberListModelList)
-                          .orderCount
-                          .toString()
-                          : "0")
+                                          (model is MemberListModelList) &&
+                                          (model as MemberListModelList).orderCount !=
+                                              null
+                                      ? (model as MemberListModelList)
+                                          .orderCount
+                                          .toString()
+                                      : "0")
                                   : cellType == MemberType.SharesPartner
                                       ? (model != null &&
-                          (model is MemberListModelList) &&
-                          (model as MemberListModelList).orderCount !=
-                              null
-                          ? (model as MemberListModelList)
-                          .orderCount
-                          .toString()
-                          : "0")
-                                      : (model != null &&
-                          (model is CustomerMerchantListModelList) &&
-                          (model as CustomerMerchantListModelList).amount != null
-                          ? (((model as CustomerMerchantListModelList).amount as int)/100).toString(): (model != null &&
-                          (model is CustomerClerkListModelList) &&
-                          (model as CustomerClerkListModelList).amount !=
-                              null
-                          ? (((model as CustomerClerkListModelList)
-                          .amount as int)/100).toString()
-                          : "0")))),
+                                              (model is MemberListModelList) &&
+                                              (model as MemberListModelList)
+                                                      .orderCount !=
+                                                  null
+                                          ? (model as MemberListModelList)
+                                              .orderCount
+                                              .toString()
+                                          : "0")
+                                      : (model != null && (model is CustomerMerchantListModelList) && (model as CustomerMerchantListModelList).amount != null
+                                          ? (((model as CustomerMerchantListModelList).amount as int) / 100)
+                                              .toString()
+                                          : (model != null &&
+                                                  (model is CustomerClerkListModelList) &&
+                                                  (model as CustomerClerkListModelList).amount != null
+                                              ? (((model as CustomerClerkListModelList).amount as int) / 100).toString()
+                                              : "0")))),
               Container(
                   width: (cellType == MemberType.Agent ||
                           cellType == MemberType.SharesPartner ||
@@ -448,45 +443,43 @@ class MemberCell extends StatelessWidget {
                                   : cellType == MemberType.SharesPartner
                                       ? cellItemListSharesPartner[1]
                                       : cellItemListCustomer[1],
-    cellType == MemberType.Agent
-    ? (model != null &&
-    (model is AgentListModelList) &&
-    (model as AgentListModelList).agentProductCount !=
-    null
-    ? (model as AgentListModelList)
-        .agentProductCount
-        .toString()
-        : "0")
-        : cellType == MemberType.Merchant
-    ? cellItemListMerchant[0]
-        : cellType == MemberType.CareerPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).orderShares !=
-    null
-    ? (model as MemberListModelList)
-        .orderShares
-        .toString()
-        : "0")
-        : cellType == MemberType.SharesPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).orderShares !=
-    null
-    ? (model as MemberListModelList)
-        .orderShares
-        .toString()
-        : "0")
-        : (model != null &&
-    (model is CustomerMerchantListModelList) &&
-    (model as CustomerMerchantListModelList).merchantIncome != null
-    ? (((model as CustomerMerchantListModelList).merchantIncome as int)/100).toString(): (model != null &&
-    (model is CustomerClerkListModelList) &&
-    (model as CustomerClerkListModelList).clerkIncome !=
-    null
-    ? (((model as CustomerClerkListModelList)
-        .clerkIncome as int)/100).toString()
-        : "0")))),
+                      cellType == MemberType.Agent
+                          ? (model != null &&
+                                  (model is AgentListModelList) &&
+                                  (model as AgentListModelList).agentProductCount !=
+                                      null
+                              ? (model as AgentListModelList)
+                                  .agentProductCount
+                                  .toString()
+                              : "0")
+                          : cellType == MemberType.Merchant
+                              ? cellItemListMerchant[0]
+                              : cellType == MemberType.CareerPartner
+                                  ? (model != null &&
+                                          (model is MemberListModelList) &&
+                                          (model as MemberListModelList).orderShares !=
+                                              null
+                                      ? (model as MemberListModelList)
+                                          .orderShares
+                                          .toString()
+                                      : "0")
+                                  : cellType == MemberType.SharesPartner
+                                      ? (model != null &&
+                                              (model is MemberListModelList) &&
+                                              (model as MemberListModelList).orderShares !=
+                                                  null
+                                          ? (model as MemberListModelList)
+                                              .orderShares
+                                              .toString()
+                                          : "0")
+                                      : (model != null && (model is CustomerMerchantListModelList) && (model as CustomerMerchantListModelList).merchantIncome != null
+                                          ? (((model as CustomerMerchantListModelList).merchantIncome as int) / 100)
+                                              .toString()
+                                          : (model != null &&
+                                                  (model is CustomerClerkListModelList) &&
+                                                  (model as CustomerClerkListModelList).clerkIncome != null
+                                              ? (((model as CustomerClerkListModelList).clerkIncome as int) / 100).toString()
+                                              : "0")))),
               if (cellType == MemberType.Agent ||
                   cellType == MemberType.SharesPartner ||
                   cellType == MemberType.Merchant)
@@ -506,23 +499,31 @@ class MemberCell extends StatelessWidget {
                             : cellItemListCustomer[2],
                         cellType == MemberType.CareerPartner
                             ? (model != null &&
-                            (model is MemberListModelList) &&
-                            (model as MemberListModelList).customerNum !=
-                                null
-                            ? (model as MemberListModelList)
-                            .customerNum
-                            .toString()
-                            : "0")
+                                    (model is MemberListModelList) &&
+                                    (model as MemberListModelList)
+                                            .customerNum !=
+                                        null
+                                ? (model as MemberListModelList)
+                                    .customerNum
+                                    .toString()
+                                : "0")
                             : (model != null &&
-                            (model is CustomerMerchantListModelList) &&
-                            (model as CustomerMerchantListModelList).userCount != null
-                            ? (model as CustomerMerchantListModelList).userCount.toString(): (model != null &&
-                            (model is CustomerClerkListModelList) &&
-                            (model as CustomerClerkListModelList).userCount !=
-                                null
-                            ? (model as CustomerClerkListModelList)
-                            .userCount.toString()
-                            : "0")))),
+                                    (model is CustomerMerchantListModelList) &&
+                                    (model as CustomerMerchantListModelList)
+                                            .userCount !=
+                                        null
+                                ? (model as CustomerMerchantListModelList)
+                                    .userCount
+                                    .toString()
+                                : (model != null &&
+                                        (model is CustomerClerkListModelList) &&
+                                        (model as CustomerClerkListModelList)
+                                                .userCount !=
+                                            null
+                                    ? (model as CustomerClerkListModelList)
+                                        .userCount
+                                        .toString()
+                                    : "0")))),
             ],
           ),
           if (cellType == MemberType.Agent)
@@ -535,8 +536,7 @@ class MemberCell extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Container(
-                    width: (cellType == MemberType.SharesPartner ||
-                            cellType == MemberType.Merchant)
+                    width: (cellType == MemberType.SharesPartner || cellType == MemberType.Merchant)
                         ? (MediaQuery.of(context).size.width - 44) / 2
                         : (MediaQuery.of(context).size.width - 44) / 3,
                     height: 50,
@@ -551,41 +551,42 @@ class MemberCell extends StatelessWidget {
                                 : cellType == MemberType.Merchant
                                     ? cellItemListMerchant[2]
                                     : cellItemListSharesPartner[2],
-     cellType == MemberType.Merchant
-    ? cellItemListMerchant[0]
-        : cellType == MemberType.CareerPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).amount !=
-    null
-    ? (((model as MemberListModelList)
-        .amount as int)/100)
-        .toString()
-        : "0")
-        : cellType == MemberType.SharesPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).amount !=
-    null
-    ? (((model as MemberListModelList)
-         .amount as int)/100)
-         .toString()
-        : "0")
-        : (model != null &&
-    (model is CustomerMerchantListModelList) &&
-    (model as CustomerMerchantListModelList).orderCount != null
-    ? (model as CustomerMerchantListModelList).orderCount.toString(): (model != null &&
-    (model is CustomerClerkListModelList) &&
-    (model as CustomerClerkListModelList).orderCount !=
-    null
-    ? (model as CustomerClerkListModelList)
-        .orderCount.toString()
-        : "0")))),
+                        cellType == MemberType.Merchant
+                            ? cellItemListMerchant[0]
+                            : cellType == MemberType.CareerPartner
+                                ? (model != null &&
+                                        (model is MemberListModelList) &&
+                                        (model as MemberListModelList).amount !=
+                                            null
+                                    ? (((model as MemberListModelList).amount as int) / 100)
+                                        .toString()
+                                    : "0")
+                                : cellType == MemberType.SharesPartner
+                                    ? (model != null &&
+                                            (model is MemberListModelList) &&
+                                            (model as MemberListModelList).amount !=
+                                                null
+                                        ? (((model as MemberListModelList).amount as int) / 100)
+                                            .toString()
+                                        : "0")
+                                    : (model != null &&
+                                            (model
+                                                is CustomerMerchantListModelList) &&
+                                            (model as CustomerMerchantListModelList).orderCount !=
+                                                null
+                                        ? (model as CustomerMerchantListModelList)
+                                            .orderCount
+                                            .toString()
+                                        : (model != null &&
+                                                (model is CustomerClerkListModelList) &&
+                                                (model as CustomerClerkListModelList).orderCount != null
+                                            ? (model as CustomerClerkListModelList).orderCount.toString()
+                                            : "0")))),
                 Container(
-                    width: (cellType == MemberType.SharesPartner ||
-                            cellType == MemberType.Merchant)
-                        ? (MediaQuery.of(context).size.width - 44) / 2
-                        : (MediaQuery.of(context).size.width - 44) / 3,
+                    width:
+                        (cellType == MemberType.SharesPartner || cellType == MemberType.Merchant)
+                            ? (MediaQuery.of(context).size.width - 44) / 2
+                            : (MediaQuery.of(context).size.width - 44) / 3,
                     height: 50,
                     child: layoutItem(
                         context,
@@ -601,44 +602,45 @@ class MemberCell extends StatelessWidget {
                         cellType == MemberType.Merchant
                             ? ""
                             : cellType == MemberType.Agent
-    ? (model != null &&
-    (model is AgentListModelList) &&
-    (model as AgentListModelList).orderCount !=
-    null
-    ? (model as AgentListModelList)
-        .orderCount
-        .toString()
-        : "0")
-        : cellType == MemberType.Merchant
-    ? cellItemListMerchant[0]
-        : cellType == MemberType.CareerPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).liveShares !=
-    null
-    ? (model as MemberListModelList)
-        .liveShares
-        .toString()
-        : "0")
-        : cellType == MemberType.SharesPartner
-    ? (model != null &&
-    (model is MemberListModelList) &&
-    (model as MemberListModelList).liveShares !=
-    null
-    ? (model as MemberListModelList)
-        .liveShares
-        .toString()
-        : "0")
-        : (model != null &&
-    (model is CustomerMerchantListModelList) &&
-    (model as CustomerMerchantListModelList).shares != null
-    ? (model as CustomerMerchantListModelList).shares.toString(): (model != null &&
-    (model is CustomerClerkListModelList) &&
-    (model as CustomerClerkListModelList).shares !=
-    null
-    ? (model as CustomerClerkListModelList)
-        .shares.toString()
-        : "0")))),
+                                ? (model != null &&
+                                        (model is AgentListModelList) &&
+                                        (model as AgentListModelList).orderCount !=
+                                            null
+                                    ? (model as AgentListModelList)
+                                        .orderCount
+                                        .toString()
+                                    : "0")
+                                : cellType == MemberType.Merchant
+                                    ? cellItemListMerchant[0]
+                                    : cellType == MemberType.CareerPartner
+                                        ? (model != null &&
+                                                (model
+                                                    is MemberListModelList) &&
+                                                (model as MemberListModelList).liveShares !=
+                                                    null
+                                            ? (model as MemberListModelList)
+                                                .liveShares
+                                                .toString()
+                                            : "0")
+                                        : cellType == MemberType.SharesPartner
+                                            ? (model != null && (model is MemberListModelList) && (model as MemberListModelList).liveShares != null
+                                                ? (model as MemberListModelList)
+                                                    .liveShares
+                                                    .toString()
+                                                : "0")
+                                            : (model != null &&
+                                                    (model
+                                                        is CustomerMerchantListModelList) &&
+                                                    (model as CustomerMerchantListModelList).shares !=
+                                                        null
+                                                ? (model as CustomerMerchantListModelList)
+                                                    .shares
+                                                    .toString()
+                                                : (model != null &&
+                                                        (model is CustomerClerkListModelList) &&
+                                                        (model as CustomerClerkListModelList).shares != null
+                                                    ? (model as CustomerClerkListModelList).shares.toString()
+                                                    : "0")))),
                 if (cellType == MemberType.SharesPartner ||
                     cellType == MemberType.Merchant)
                   Container(
@@ -661,16 +663,14 @@ class MemberCell extends StatelessWidget {
       BuildContext context, int index, String title, String subStr) {
     return Column(
       children: [
-        DSText(
-            data: title,
+        Text(title,
             maxLines: 1,
             style: TextStyle(color: Color(0xff858C96), fontSize: 13),
             textAlign: TextAlign.left),
         SizedBox(
           height: 5,
         ),
-        DSText(
-            data: subStr,
+        Text(subStr,
             maxLines: 1,
             style: TextStyle(color: Color(0xff27292B), fontSize: 14),
             textAlign: TextAlign.left),

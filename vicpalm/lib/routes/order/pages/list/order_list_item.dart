@@ -14,7 +14,7 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/radio/radio.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -128,15 +128,15 @@ class OrderItem extends StatelessWidget {
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: DSText(
-                    data: companyName,
+                  child: Text(
+                    companyName,
                     style: Get.context!.t13,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
-              DSText(
-                data: orderStatusText,
+              Text(
+                orderStatusText,
                 style: Get.context!.t13.color_primary(context),
               ),
             ],
@@ -183,15 +183,15 @@ class OrderItem extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          DSText(
-            data: "共$count件",
+          Text(
+            "共$count件",
             style: Get.context!.t12.fw500.color_858c96(context),
           ),
           const SizedBox(
             width: 10,
           ),
-          DSText(
-            data: "运费:$carriage",
+          Text(
+            "运费:$carriage",
             style: Get.context!.t12.fw500.color_858c96(context),
           ),
           SizedBox(
@@ -200,16 +200,16 @@ class OrderItem extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              DSText(
-                data: "需付:",
+              Text(
+                "需付:",
                 style: Get.context!.t13.fw500.color_27292b(context),
               ),
               Text(
                 '￥',
                 style: Get.context!.t12.fw500.color_27292b(context),
               ),
-              DSText(
-                data: total,
+              Text(
+                total,
                 style: Get.context!.t18.fw500.color_27292b(context),
               )
             ],

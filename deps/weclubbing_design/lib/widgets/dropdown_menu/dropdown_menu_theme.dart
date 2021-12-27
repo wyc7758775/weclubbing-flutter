@@ -12,13 +12,13 @@ class DSDropdownMenuThemeData with Diagnosticable {
   /// 亮色
   const DSDropdownMenuThemeData.light({
     this.dropdownMenuBackgroundColor = const Color(0xFFFFFFFF),
-    this.dropdownMenuMaskColor = const Color(0xB3000000),
+    this.dropdownMenuMaskColor = const Color(0x80000000),
   });
 
   /// 暗色
   const DSDropdownMenuThemeData.dark({
     this.dropdownMenuBackgroundColor = const Color(0xFFFFFFFF),
-    this.dropdownMenuMaskColor = const Color(0xB3000000),
+    this.dropdownMenuMaskColor = const Color(0x80000000),
   });
 
   /// 背景颜色

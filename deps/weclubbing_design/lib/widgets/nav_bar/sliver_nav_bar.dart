@@ -63,7 +63,6 @@ class DSSliverNavBar extends StatelessWidget {
     this.showLeading = true,
     this.onLeadingPress,
     this.titleText = "",
-    this.leadingButtonThemeData,
 
     /// [DSSliverNavBar]
     this.transparencyFactor = 1,
@@ -177,9 +176,6 @@ class DSSliverNavBar extends StatelessWidget {
   /// 标题
   final String? titleText;
 
-  /// 左侧按钮主题
-  final DSButtonThemeData? leadingButtonThemeData;
-
   /// [DSSliverNavBar]
   /// 透明系数
   final double transparencyFactor;
@@ -223,7 +219,7 @@ class DSSliverNavBar extends StatelessWidget {
     }
 
     final _navBarThemeData = DSNavBarTheme.of(context);
-    final _toolbarHeight = toolbarHeight ?? _navBarThemeData.navBarHeight ?? 0;
+    final _toolbarHeight = toolbarHeight ?? _navBarThemeData.height!;
 
     return DSSliverAppbar(
       toolbarBuilder:
@@ -238,25 +234,25 @@ class DSSliverNavBar extends StatelessWidget {
         }
         final _backgroundColor = Color.lerp(
             toolbarInactiveBackgroundColor,
-            toolbarActiveBackgroundColor ??
-                _navBarThemeData.navBarBackgroundColor,
+            toolbarActiveBackgroundColor ?? _navBarThemeData.backgroundColor,
             _ratio);
         final _textColor = Color.lerp(
-          toolbarInactiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
-          toolbarActiveTextColor ?? _navBarThemeData.navBarTitleTextColor,
+          toolbarInactiveTextColor ?? _navBarThemeData.titleTextStyle!.color,
+          toolbarActiveTextColor ?? _navBarThemeData.titleTextStyle!.color,
           _ratio,
         );
         final _iconColor = Color.lerp(
-          toolbarInactiveIconColor ?? _navBarThemeData.navBarLeadingIconColor,
-          toolbarActiveIconColor ?? _navBarThemeData.navBarLeadingIconColor,
+          toolbarInactiveIconColor ?? _navBarThemeData.leadingIconColor,
+          toolbarActiveIconColor ?? _navBarThemeData.leadingIconColor,
           _ratio,
         );
         final _nextNavBarThemeData = _navBarThemeData.merge(
           DSNavBarThemeData(
-            navBarTitleTextColor: _textColor,
-            navBarLeadingIconColor: _iconColor,
-            navBarBackgroundColor: Colors.transparent,
-            navBarHeight: _toolbarHeight,
+            height: _toolbarHeight,
+            backgroundColor: Colors.transparent,
+            leadingIconColor: _iconColor,
+            titleTextStyle:
+                _navBarThemeData.titleTextStyle!.copyWith(color: _textColor),
           ),
         );
         final _leading = leadingBuilder != null
@@ -319,7 +315,6 @@ class DSSliverNavBar extends StatelessWidget {
                 showLeading: showLeading,
                 onLeadingPress: onLeadingPress,
                 titleText: titleText,
-                leadingButtonThemeData: leadingButtonThemeData,
               ),
             ),
           ),

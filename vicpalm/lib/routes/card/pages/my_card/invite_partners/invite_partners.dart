@@ -8,6 +8,10 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/invite_partners/invite_partners_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -38,6 +42,11 @@ class InvitePartners extends StatefulWidget {
 class _InvitePartnersState extends State<InvitePartners> {
   /// 控制器
   final _invitePartnersController = Get.find<InvitePartnersController>();
+
+  /// 用户控制器
+  final _userController = Get.find<UserController>();
+
+  final _shareController = Get.find<ShareController>();
 
   final page = 0.obs;
 
@@ -79,6 +88,19 @@ class _InvitePartnersState extends State<InvitePartners> {
   @override
   void initState() {
     super.initState();
+
+    final param = ShareCardEntity(
+      merchantCode: _invitePartnersController.merchantCode,
+      userId: _userController.userId,
+    );
+
+    _shareController.getShareCard(
+        type: ShareType.clerk,
+        path: SharePath.mini,
+        model: param,
+        callBack: (ShareCallbackEntity result) async {
+          // shareConfig = result;
+        });
 
     if (_invitePartnersController.isShowRolesStatus == 3) {
       defaultList.addAll([
@@ -325,10 +347,17 @@ class _InvitePartnersState extends State<InvitePartners> {
           /// 朋友圈
           ShareUtil().shareImage(source: pngBytes, scene: WXScene.TIMELINE);
         } else if (index == 2) {
-          await ImageGallerySaver.saveImage(pngBytes);
-          DSToast.show(
-            text: '海报已保存到相册',
-          );
+          dynamic result = await ImageGallerySaver.saveImage(pngBytes);
+
+          if (result["isSuccess"] as bool) {
+            DSToast.show(
+              text: '海报已保存到相册',
+            );
+          } else {
+            DSToast.show(
+              text: '保存失败，请检查权限',
+            );
+          }
         }
       }
     } catch (e) {
