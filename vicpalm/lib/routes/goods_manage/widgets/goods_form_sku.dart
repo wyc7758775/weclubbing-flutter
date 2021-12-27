@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/sku_price_inpu
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_box.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/sku_input.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
@@ -29,9 +30,32 @@ class GoodsFormSku extends StatelessWidget {
             valueTextStyle: context.t12.color_red(context),
             showArrow: true,
             onPress: () {
-              _goodsFormController.navRoute('自定义sku');
+              _goodsFormController.navRouteEditSkuProperty();
             }),
-        Obx(() {
+        if (_goodsFormController.isProductScene())
+          Obx((){
+            return DSCell(
+              title: '锁定零售价',
+              border: false,
+              rightIconWidget: DSSwitch(
+                value: _goodsFormController.switchLockPriceSku,
+                onChange: ({required bool value}) {
+                  if (value) {
+                    DSDialog.show(
+                      titleText: "锁定零售价",
+                      messageText: "一旦锁定后，全部子店的零售价只能以总店设置的价格为准。",
+                      onConfirm: () {
+                        _goodsFormController.switchLockPriceSku = value;
+                      }
+                    );
+                  }else {
+                    _goodsFormController.switchLockPriceSku = value;
+                  }
+                },
+              ),
+            );
+          }),
+        Obx((){
           if (_goodsFormController.skuInputList.isEmpty) {
             return _buildSkuInput(context);
           } else {
@@ -57,15 +81,26 @@ class GoodsFormSku extends StatelessWidget {
         if (map.containsKey("skuInputListType") &&
             map.containsKey("textEditingController") &&
             map.containsKey("placeholderText")) {
+          //输入框类型
           SKUFieldType fieldType = map["skuInputListType"] as SKUFieldType;
+          //格式限制
+          List<TextInputFormatter>? inputFormatters;
+          if (key == "weight") {
+            inputFormatters = [DSTextInputMaskFormatter(mask: '[999999].[999]')];
+          }else if (key == "stock") {
+            inputFormatters = [DSTextInputMaskFormatter(mask: '[999999]')];
+          }
+          //sku输入框
           final item = SKUField(name,
               type: fieldType,
               laberText: key == "rebateBonus" ? '他人购买后分享人获得佣金' : "名片商城收益 0.00",
               isShowLaber: key == "price" &&
                   _goodsFormController.needToInputInrewardSku(),
               placeholdText: map["placeholderText"] as String,
+              inputFormatters: inputFormatters,
               textEditingController:
-                  map["textEditingController"] as TextEditingController);
+                  map["textEditingController"] as TextEditingController,
+          );
           if (fieldType == SKUFieldType.leftRight) {
             leftRights.add(item);
           } else if (fieldType == SKUFieldType.topBottom) {
@@ -164,12 +199,17 @@ class GoodsFormSku extends StatelessWidget {
   ///显示已经填写的自定义sku数组 item
   Widget _buildSkuListItem(BuildContext context, SkuPriceInputListItem data) {
     String name = '';
-    for (var i = 0; i < data.productSpecs.length; i++) {
-      name += data.productSpecs[i].value;
-      if (i != data.productSpecs.length - 1) {
-        name += '-';
+    if (_goodsFormController.canEditSkuProperty()) {
+      for (var i = 0; i < data.productSpecs.length; i++) {
+        name += data.productSpecs[i].value;
+        if (i != data.productSpecs.length - 1) {
+          name += '-';
+        }
       }
+    }else {
+      name = data.name;
     }
+
 
     List<Widget> list = [];
 

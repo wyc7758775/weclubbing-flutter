@@ -18,6 +18,12 @@ class GoodsManageConstantsKeys {
     GoodsPublishSceneType.eventEdit,
   ];
 
+  /// 货源发布/编辑场景 数组列举
+  static List<GoodsPublishSceneType> productSceneList = [
+    GoodsPublishSceneType.productNew,
+    GoodsPublishSceneType.productEdit,
+  ];
+
   ///
   static Map<EventType, String> titles = {
     EventType.orginal: GoodsManageCopywriting.orginalText,
@@ -92,7 +98,7 @@ enum GoodsPublishSceneType {
   /// 商品编辑
   eventEdit,
 
-  /// 新增货源
+  /// productEdit
   productNew,
   /// 货源编辑
   productEdit,

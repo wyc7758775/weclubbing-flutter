@@ -414,6 +414,13 @@ class GoodsManageController extends GetxController with GoodsManageService {
           'isVirtual': true
         });
       }
+    } else if (key == "新增实体货源" || key == "新增虚拟货源") {
+      if (typeCode != null && code != null && eventTypeMap[typeCode] != null) {
+        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
+          'sceneType': GoodsPublishSceneType.productNew,
+          'isVirtual': key == "新增虚拟货源",
+        });
+      }
     }
   }
 
