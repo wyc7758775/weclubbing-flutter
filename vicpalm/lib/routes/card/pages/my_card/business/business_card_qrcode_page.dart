@@ -26,15 +26,15 @@ export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 )
 
 /// 名片二维码
-class BusinessCardQrCode extends StatefulWidget {
+class BusinessCardQrCodePage extends StatefulWidget {
   ///
-  const BusinessCardQrCode({Key? key}) : super(key: key);
+  const BusinessCardQrCodePage({Key? key}) : super(key: key);
 
   @override
-  _BusinessCardQrCodeState createState() => _BusinessCardQrCodeState();
+  _BusinessCardQrCodePageState createState() => _BusinessCardQrCodePageState();
 }
 
-class _BusinessCardQrCodeState extends State<BusinessCardQrCode> {
+class _BusinessCardQrCodePageState extends State<BusinessCardQrCodePage> {
   /// 控制器
   final _cardDetailController = Get.find<OtherCardDetailsController>();
 

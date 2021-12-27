@@ -218,12 +218,13 @@ class ShareController extends GetxController with ShareService {
     }
 
     final params = await packParams(
-        type: type,
-        path: path,
-        userId: userId,
-        wxMinId: wxMinId,
-        merchantCode: merchantCode,
-        model: model.toMap());
+      type: type,
+      path: path,
+      userId: userId,
+      wxMinId: wxMinId,
+      merchantCode: merchantCode,
+      model: model.toMap(),
+    );
 
     if (callBack != null) {
       callBack(params);

@@ -339,7 +339,7 @@ class BusinessCardCover extends StatelessWidget {
           width: 12,
         ),
         SizedBox(
-          width: 260,
+          width: 280,
           child: Row(
             children: [
               Expanded(

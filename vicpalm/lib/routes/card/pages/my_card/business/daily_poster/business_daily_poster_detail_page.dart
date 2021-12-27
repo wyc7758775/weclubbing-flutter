@@ -39,7 +39,7 @@ class _BusinessDailyPosterDetailState extends State<BusinessDailyPosterDetail> {
       titleLabel: _dailyPosterController.currentPoster.date,
       action: [
         DSIcon(
-          onPress: () {},
+          onPress: _dailyPosterController.shareDetailPost,
           icon: Icons.ios_share,
           size: context.wbSize.iconSize24,
         )
@@ -49,9 +49,7 @@ class _BusinessDailyPosterDetailState extends State<BusinessDailyPosterDetail> {
         builder: (BuildContext context) {
           return SingleChildScrollView(
             child: DSTouchable(
-              onLongPress: () {
-                print('我要分享');
-              },
+              onLongPress: _dailyPosterController.shareDetailPost,
               child: DSImage.network(
                 _dailyPosterController.posterUrl,
               ),
