@@ -236,15 +236,19 @@ class ShareController extends GetxController with ShareService {
   /// * [path] 分享途径，min,h5
   /// * [model] 对应的数据model
   /// * [callBack] 回调函数
-  void getShareCard(
-      {required ShareType type,
-      required SharePath path,
-      required ShareCardEntity model,
-      required Function(ShareCallbackEntity result)? callBack}) async {
+  void getShareCard({
+    required ShareType type,
+    required SharePath path,
+    required ShareCardEntity model,
+    required Function(ShareCallbackEntity result)? callBack,
+  }) async {
     final userId = model.userId ?? "";
     final merchantCode = model.merchantCode ?? "";
     final clerkCode = model.clerkCode ?? "";
-    final miniShareKey = getShareKey(type: type, path: SharePath.mini);
+    final miniShareKey = getShareKey(
+      type: type,
+      path: SharePath.mini,
+    );
     final userInfo = _userController.userInfo;
 
     ///判断是否必须userCode，不必要就拿了

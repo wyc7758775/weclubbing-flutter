@@ -173,27 +173,30 @@ class BusinessCardCover extends StatelessWidget {
   }
 
   Widget _buildProfile() {
-    return Obx(() => Row(
-          children: [
-            const SizedBox(width: 12),
-            Container(
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                      color: _businessCardColor.getMainColor(
-                          _cardDetailController.cardDetails.styleId ?? 'blue'),
-                      width: 1,
-                      style: BorderStyle.solid)),
-              child: AvatarPreview(
-                src: cardDetail?.headimg ?? '',
-                width: 66,
-                height: 66,
-              ),
+    return Obx(
+      () => Row(
+        children: [
+          const SizedBox(width: 12),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                  color: _businessCardColor.getMainColor(
+                      _cardDetailController.cardDetails.styleId ?? 'blue'),
+                  width: 1,
+                  style: BorderStyle.solid),
             ),
-            const SizedBox(width: 12),
-            _buildLinkInfo()
-          ],
-        ));
+            child: AvatarPreview(
+              src: cardDetail?.headimg ?? '',
+              width: 66,
+              height: 66,
+            ),
+          ),
+          const SizedBox(width: 12),
+          _buildLinkInfo()
+        ],
+      ),
+    );
   }
 
   /// todo: 展开关联企业列表的按钮可点击区域太小了

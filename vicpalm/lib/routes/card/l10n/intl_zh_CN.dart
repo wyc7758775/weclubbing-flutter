@@ -35,6 +35,7 @@ final Map<String, String> cardZhCNLocaleMap = {
   'save_address_list': '保存到通讯录',
   'no_permissions_share': '该企业设置了不可分享',
   'success_save_address_list': '保存到通讯录成功',
+  'wechat_exchange_clerk': '微信扫一扫交换名片',
 
   /// 5. 交换名片
   'exchange_title': '选择和TA交换名片',

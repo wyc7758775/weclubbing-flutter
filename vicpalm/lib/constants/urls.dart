@@ -33,7 +33,8 @@ class Urls {
 
   /// 根据环境返回 api
   /// kReleaseMode ? _releaseApiUrl :
-  static String apiUrl = _developmentApiUrl;
+  // static String apiUrl = _developmentApiUrl;
+  static String apiUrl = _releaseApiUrl;
 
   /// 根据环境返回媒体资源前缀
   /// kReleaseMode ? _releaseMediaPrefix :
