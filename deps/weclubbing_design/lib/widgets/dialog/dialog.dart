@@ -210,26 +210,16 @@ class DSDialog extends StatelessWidget {
       buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
       buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
     ).merge(buttonThemeData);
-    final _titleTextStyle = TextStyle(
-      color: _dialogThemeData.titleColor,
-      fontSize: _dialogThemeData.titleFontSize,
-    ).merge(titleTextStyle).adaptTextStyle;
-    final _messageTextStyle = TextStyle(
-      color: _dialogThemeData.messageColor,
-      fontSize: _dialogThemeData.messageFontSize,
-    ).merge(messageTextStyle).adaptTextStyle;
-    final _labelTextStyle = TextStyle(
-      color: _dialogThemeData.labelColor,
-      fontSize: _dialogThemeData.labelFontSize,
-    ).merge(labelTextStyle).adaptTextStyle;
-    final _cancelTextStyle = TextStyle(
-      color: _dialogThemeData.cancelButtonColor,
-      fontSize: _dialogThemeData.cancelButtonFontSize,
-    ).merge(cancelTextStyle).adaptTextStyle;
-    final _confirmTextStyle = TextStyle(
-      color: _dialogThemeData.confirmButtonColor,
-      fontSize: _dialogThemeData.confirmButtonFontSize,
-    ).merge(confirmTextStyle).adaptTextStyle;
+    final _titleTextStyle =
+        titleTextStyle ?? _dialogThemeData.titleTextStyle!.adaptTextStyle;
+    final _messageTextStyle =
+        messageTextStyle ?? _dialogThemeData.messageTextStyle!.adaptTextStyle;
+    final _labelTextStyle =
+        labelTextStyle ?? _dialogThemeData.labelTextStyle!.adaptTextStyle;
+    final _cancelTextStyle =
+        cancelTextStyle ?? _dialogThemeData.canceTextStyle!.adaptTextStyle;
+    final _confirmTextStyle =
+        confirmTextStyle ?? _dialogThemeData.confirmTextStyle!.adaptTextStyle;
     return DSButtonTheme.merge(
       data: _buttonThemeData,
       child: Container(
