@@ -446,8 +446,15 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  get:
+    dependency: "direct main"
+    description:
+      name: get
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "4.6.1"
   get_x_route_annotation:
-    dependency: transitive
+    dependency: "direct main"
     description:
       path: "../deps/get_x_route/annotation"
       relative: true
