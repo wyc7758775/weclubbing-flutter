@@ -39,7 +39,7 @@ class DSPickerCascade extends StatefulWidget {
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = false,
     bool clickClose = true,
     bool crossPage = false,

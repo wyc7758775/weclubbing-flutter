@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
+
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetFieldExample)
