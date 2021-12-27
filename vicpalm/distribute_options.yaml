@@ -1,0 +1,21 @@
+env:
+  PGYER_API_KEY: '2b73a97660c752c61ad4a1137bac4d0a'
+output: dist/
+releases:
+  - name: dev
+    jobs:
+      - name: release-dev-android
+        package:
+          platform: android
+          target: apk
+          build_args:
+            target: lib/main.dart
+        publish_to: pgyer
+      - name: release-dev-ios
+        package:
+          platform: ios
+          target: ipa
+          build_args:
+            target: lib/main.dart
+            export-options-plist: ios/Runner/info.plist
+        publish_to: pgyer
