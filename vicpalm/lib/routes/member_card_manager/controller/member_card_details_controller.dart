@@ -1,15 +1,19 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_details_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/member_card_details_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/merchant_card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 /// 控制器
 class MemberCardDetailsController extends GetxController
-    with MemberCardDetailsService {
+    with MemberCardDetailsService, MerchantCardService {
   /// 构造
   MemberCardDetailsController();
 
@@ -65,4 +69,52 @@ class MemberCardDetailsController extends GetxController
   }) {
     return getMemberCardDetails(forceRefresh: forceRefresh);
   }
+
+  ///  积分列表
+  Future<GrowthAndIntegral> getIntegral({
+    required int index,
+    required int typeIndex,
+    required DateTime dateTime,
+  }) async {
+    String? historySource;
+    switch (typeIndex) {
+      case 1:
+        historySource = "pre_charge";
+        break;
+      case 2:
+        historySource = "goods_pay";
+        break;
+      case 3:
+        historySource = "every_day_login";
+        break;
+      case 4:
+        historySource = "manual_operation";
+        break;
+    }
+    var list = <String>[];
+    list.add(historySource ?? "");
+    return await getIntegralList(
+      storeCode: memberCardDetails.storeCode ?? "",
+      userCode: _userController.userInfo.code ?? "",
+      type: "integral",
+      historySource: historySource == null ? "" : json.encode(list),
+      index: index,
+      startTime: firstMonthDayOf(dateTime),
+      endTime: lastMonthDayOf(dateTime),
+    );
+  }
+
+  ///  成长值列表
+  ///
+
+  ///  预充值列表
+  ///
+
+  ///  月的第一天
+  String firstMonthDayOf(DateTime time) =>
+      DateTime(time.year, time.month, 1).format(format: "yyyy-MM-dd");
+
+  ///  月的最后一天
+  String lastMonthDayOf(DateTime time) =>
+      DateTime(time.year, time.month + 1, 0).format(format: "yyyy-MM-dd");
 }
