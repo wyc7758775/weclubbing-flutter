@@ -39,6 +39,9 @@ class DSSearch extends StatefulWidget {
   /// 键盘按钮
   TextInputAction textInputAction;
 
+  /// 点击action回调
+  Function(String value)? onSubmitted;
+
   ///
   DSSearch({
     Key? key,
@@ -157,6 +160,7 @@ class _DSSearchState extends State<DSSearch> {
               child: IntrinsicWidth(
                 child: TextField(
                   textInputAction: TextInputAction.search,
+                  onSubmitted:widget.onSubmitted,
                   enabled: widget.enable,
                   controller: controller,
                   decoration: InputDecoration(
