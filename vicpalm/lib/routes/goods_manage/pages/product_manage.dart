@@ -16,7 +16,6 @@ import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:keframe/frame_separate_widget.dart';
 import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import 'goods_manage_list_item.dart';
 
@@ -35,10 +34,6 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 class ProductManagePage extends GetView<dynamic> {
   /// 控制器
   final _productManageController = Get.find<ProductManageController>();
-
-  /// 控制器
-  final _goodsManageController = Get.find<GoodsManageController>();
-
   ///
   ProductManagePage({Key? key}) : super(key: key);
 
@@ -135,7 +130,7 @@ class ProductManagePage extends GetView<dynamic> {
                               height: context.wbSize.s24),
                           onPress: () {
                             cancel();
-                            _goodsManageController.navRouters('新增实体货源');
+                            _productManageController.navRouters('新增实体货源');
                           },
                         ),
                         DSGridItem(
@@ -146,7 +141,7 @@ class ProductManagePage extends GetView<dynamic> {
                               height: Get.context!.wbSize.s24),
                           onPress: () {
                             cancel();
-                            _goodsManageController.navRouters('新增虚拟货源');
+                            _productManageController.navRouters('新增虚拟货源');
                           },
                         )
                       ],

@@ -26,7 +26,7 @@ class GoodsFormMedia extends StatelessWidget {
   Widget build(BuildContext context) {
     // final cellThemeData = DSCellTheme.of(context);
     return Container(
-      margin: EdgeInsets.only(top: context.wbSize.s8),
+      margin: EdgeInsets.only(top: context.wbSize.s10),
       color: context.color_white,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

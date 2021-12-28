@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 
 goodsSourceEntityFromJson(GoodsSourceEntity data, Map<String, dynamic> json) {
 	if (json['id'] != null) {
@@ -30,6 +31,9 @@ goodsSourceEntityFromJson(GoodsSourceEntity data, Map<String, dynamic> json) {
 	}
 	if (json['name'] != null) {
 		data.name = json['name'].toString();
+	}
+	if (json['description'] != null) {
+		data.description = json['description'].toString();
 	}
 	if (json['url'] != null) {
 		data.url = json['url'].toString();
@@ -141,6 +145,9 @@ goodsSourceEntityFromJson(GoodsSourceEntity data, Map<String, dynamic> json) {
 				? int.tryParse(json['agentUnreaded'])
 				: json['agentUnreaded'].toInt();
 	}
+	if (json['categoryCodes'] != null) {
+		data.categoryCodes = (json['categoryCodes'] as List).map((v) => CategoryListItemEntity().fromJson(v)).toList();
+	}
 	if (json['introduce'] != null) {
 		data.introduce = json['introduce'].toString();
 	}
@@ -211,6 +218,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
 	data['storeCode'] = entity.storeCode;
 	data['store'] = entity.store?.toJson();
 	data['name'] = entity.name;
+	data['description'] = entity.description;
 	data['url'] = entity.url;
 	data['fileJson'] = entity.fileJson;
 	data['price'] = entity.price;
@@ -237,6 +245,7 @@ Map<String, dynamic> goodsSourceEntityToJson(GoodsSourceEntity entity) {
 	data['logistictempCode'] = entity.logistictempCode;
 	data['orderLogisticsTemple'] = entity.orderLogisticsTemple?.toJson();
 	data['agentUnreaded'] = entity.agentUnreaded;
+	data['categoryCodes'] =  entity.categoryCodes?.map((v) => v.toJson())?.toList();
 	data['introduce'] = entity.introduce;
 	data['isLockSku'] = entity.isLockSku;
 	data['isLockInrewardBonus'] = entity.isLockInrewardBonus;

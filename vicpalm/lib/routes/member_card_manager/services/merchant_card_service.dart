@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
 
 ///  会员卡服务层
 mixin MerchantCardService {
@@ -12,7 +13,6 @@ mixin MerchantCardService {
   ///
   /// * [userCode] 类型: [String], 必填 用户code
   /// * [storeCode] 类型: [String], 必填 商家code
-  ///
   /// * [index] 类型: [int], 选填 第几页
   /// * [limit] 类型: [int], 选填 每页多少条
   /// * [endTime] 类型: [String], 选填 结束时间 格式yyyy-mm-dd
@@ -57,5 +57,68 @@ mixin MerchantCardService {
       Logger().debug("getIntegralList", error: e);
     }
     return GrowthAndIntegral();
+  }
+
+  /// 会员预充值列表
+  /// wzj 2021/12/28 14:54
+  ///
+  /// 参数：
+  ///
+  /// * [userCode] 类型: [String], 必填 用户code
+  /// * [storeCode] 类型: [String], 必填 商家code
+  /// * [index] 类型: [int], 选填 第几页
+  /// * [limit] 类型: [int], 选填 每页多少条
+  /// * [endTime] 类型: [String], 选填 结束时间 格式yyyy-mm-dd
+  /// * [startTime] 类型: [String], 选填 开始时间 格式2021-02-18
+  ///
+  /// 结果：
+  ///
+  /// * [PreCharge] - 如果为null则返回空的实体
+  ///
+  Future<PreCharge> getPreCharge({
+    required String userCode,
+    required String storeCode,
+    String? endTime,
+    String? startTime,
+    int? limit,
+    int? index,
+  }) async {
+    var query = <String, dynamic>{
+      "index": index,
+      "limit": limit ?? 20,
+      "endDate": endTime,
+      "userCode": userCode,
+      "startDate": startTime,
+      "merchantCode": storeCode,
+    };
+    try {
+      final _result = await ApiClient().getResult<PreCharge>(
+          path: MemberCardManagerApiKeys.getPreCharge, query: query);
+      return _result.data ?? PreCharge();
+    } on Exception catch (e) {
+      Logger().debug("getPreCharge", error: e);
+    }
+    return PreCharge();
+  }
+
+  /// 获取会员余额变动类型
+  /// wzj 2021/12/28 17:35
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///
+  /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
+  ///
+  Future<void> getBalanceType() async {
+    try {
+      final _result = await ApiClient()
+          .getResult<dynamic>(path: MemberCardManagerApiKeys.getBalanceType);
+      print(_result);
+    } on Exception catch (e) {
+      // TODO
+    }
   }
 }
