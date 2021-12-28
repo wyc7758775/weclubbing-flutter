@@ -91,10 +91,10 @@ class DSGridItem extends StatelessWidget {
         : decoration;
 
     final _buttonThemeData = DSButtonThemeData(
-      buttonMediumSizeHeight: gridThemeData.itemHeight,
-      buttonNormalTypeTextColor: gridThemeData.itemColor,
-      buttonNormalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
-      buttonNormalTypeHighlightColor: gridThemeData.itemContentActiveColor,
+      mediumSizeHeight: gridThemeData.itemHeight,
+      normalTypeTextColor: gridThemeData.itemColor,
+      normalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
+      normalTypeHighlightColor: gridThemeData.itemContentActiveColor,
     ).merge(buttonThemeData);
     final _width = _size;
     final _height = parent.square ? _size : gridThemeData.itemHeight!;

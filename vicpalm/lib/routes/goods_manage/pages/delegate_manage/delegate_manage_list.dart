@@ -441,9 +441,8 @@ class DelegateItem extends StatelessWidget {
   Widget supplierMore() {
     return DSButtonTheme.merge(
       data: const DSButtonThemeData(
-        buttonNormalTypeBackgroundColor: Colors.transparent,
-        buttonMediumSizePaddingVertical: 0,
-        buttonMediumSizePaddingHorizontal: 0,
+        normalTypeBackgroundColor: Colors.transparent,
+        mediumSizePadding: EdgeInsets.zero,
       ),
       child: DSPopoverButton(
         popoverBoxShadow: const [

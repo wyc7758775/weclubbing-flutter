@@ -78,11 +78,10 @@ class DSPopoverAction extends StatelessWidget {
     final _scope = DSPopoverScope.of(context);
     final _popoverThemeData = DSPopoverTheme.of(context);
     final _buttonThemeData = DSButtonThemeData(
-      buttonNormalTypeTextColor: _popoverThemeData.popoverActionTextColor,
-      buttonNormalTypeBackgroundColor: _popoverThemeData.popoverBackgroundColor,
-      buttonMediumSizeHeight: _popoverThemeData.popoverActionHeight,
-      buttonNormalTypeHighlightColor:
-          _popoverThemeData.popoverActionActiveColor,
+      normalTypeTextColor: _popoverThemeData.popoverActionTextColor,
+      normalTypeBackgroundColor: _popoverThemeData.popoverBackgroundColor,
+      mediumSizeHeight: _popoverThemeData.popoverActionHeight,
+      normalTypeHighlightColor: _popoverThemeData.popoverActionActiveColor,
     ).merge(buttonThemeData);
     final _textStyle = TextStyle(
       fontSize: _popoverThemeData.popoverActionFontSize,

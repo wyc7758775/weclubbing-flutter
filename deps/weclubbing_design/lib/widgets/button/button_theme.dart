@@ -5,288 +5,295 @@ part of 'button.dart';
 class DSButtonThemeData with Diagnosticable {
   /// 构造
   const DSButtonThemeData({
-    this.buttonLargeSizeHeight,
-    this.buttonLargeSizeFontSize,
-    this.buttonLargeSizePaddingVertical,
-    this.buttonLargeSizePaddingHorizontal,
-    this.buttonMediumSizeHeight,
-    this.buttonMediumSizeFontSize,
-    this.buttonMediumSizePaddingVertical,
-    this.buttonMediumSizePaddingHorizontal,
-    this.buttonSmallSizeHeight,
-    this.buttonSmallSizeFontSize,
-    this.buttonSmallSizePaddingVertical,
-    this.buttonSmallSizePaddingHorizontal,
-    this.buttonNormalTypeBackgroundColor,
-    this.buttonNormalTypeHighlightColor,
-    this.buttonNormalTypeTextColor,
-    this.buttonNormalTypeHighlightTextColor,
-    this.buttonPrimaryTypeBackgroundColor,
-    this.buttonPrimaryTypeHighlightColor,
-    this.buttonPrimaryTypeTextColor,
-    this.buttonPrimaryTypeHighlightTextColor,
-    this.buttonPlainBackgroundColor,
-    this.buttonPlainTextColor,
-    this.buttonPlainHighlightTextColor,
-    this.buttonDisabledBackgroundColor,
-    this.buttonDisabledTextColor,
-    this.buttonLoadingSpacer,
+    this.largeSizeHeight,
+    this.largeSizeTextStyle,
+    this.largeSizePadding,
+    this.mediumSizeHeight,
+    this.mediumSizeTextStyle,
+    this.mediumSizePadding,
+    this.smallSizeHeight,
+    this.smallSizeTextStyle,
+    this.smallSizePadding,
+    this.normalTypeBackgroundColor,
+    this.normalTypeHighlightColor,
+    this.normalTypeTextColor,
+    this.normalTypeHighlightTextColor,
+    this.primaryTypeBackgroundColor,
+    this.primaryTypeHighlightColor,
+    this.primaryTypeTextColor,
+    this.primaryTypeHighlightTextColor,
+    this.plainBackgroundColor,
+    this.plainTextColor,
+    this.plainHighlightTextColor,
+    this.disabledBackgroundColor,
+    this.disabledTextColor,
+    this.loadingPadding,
   });
 
   /// 亮色
   const DSButtonThemeData.light({
-    this.buttonLargeSizeHeight = 44,
-    this.buttonLargeSizeFontSize = 15,
-    this.buttonLargeSizePaddingVertical = 12,
-    this.buttonLargeSizePaddingHorizontal = 56,
-    this.buttonMediumSizeHeight = 28,
-    this.buttonMediumSizeFontSize = 12,
-    this.buttonMediumSizePaddingVertical = 6,
-    this.buttonMediumSizePaddingHorizontal = 16,
-    this.buttonSmallSizeHeight = 24,
-    this.buttonSmallSizeFontSize = 12,
-    this.buttonSmallSizePaddingVertical = 2,
-    this.buttonSmallSizePaddingHorizontal = 16,
-    this.buttonNormalTypeBackgroundColor = const Color(0xFFF1F2F5),
-    this.buttonNormalTypeHighlightColor = const Color(0xFF0651FF),
-    this.buttonNormalTypeTextColor = const Color(0xFF27292B),
-    this.buttonNormalTypeHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonPrimaryTypeBackgroundColor = const Color(0xFF2E6DFF),
-    this.buttonPrimaryTypeHighlightColor = const Color(0xFF0651FF),
-    this.buttonPrimaryTypeTextColor = const Color(0xFFFFFFFF),
-    this.buttonPrimaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonPlainBackgroundColor = const Color(0xFFFFFFFF),
-    this.buttonPlainTextColor = const Color(0xFF858C96),
-    this.buttonPlainHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonDisabledBackgroundColor = const Color(0xFFF8F8F8),
-    this.buttonDisabledTextColor = const Color(0xFF767E89),
-    this.buttonLoadingSpacer = 12,
+    this.largeSizeHeight = 44,
+    this.largeSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.light largeSizeTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 15,
+      fontWeight: FontWeight.w500,
+    ),
+    this.largeSizePadding = const EdgeInsets.symmetric(
+      vertical: 12,
+      horizontal: 56,
+    ),
+    this.mediumSizeHeight = 28,
+    this.mediumSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.light mediumSizeTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+    ),
+    this.mediumSizePadding = const EdgeInsets.symmetric(
+      vertical: 6,
+      horizontal: 16,
+    ),
+    this.smallSizeHeight = 24,
+    this.smallSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.light smallSizeTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+    ),
+    this.smallSizePadding = const EdgeInsets.symmetric(
+      vertical: 2,
+      horizontal: 16,
+    ),
+    this.normalTypeBackgroundColor = const Color(0xFFF1F2F5),
+    this.normalTypeHighlightColor = const Color(0xFF0651FF),
+    this.normalTypeTextColor = const Color(0xFF27292B),
+    this.normalTypeHighlightTextColor = const Color(0xFFFFFFFF),
+    this.primaryTypeBackgroundColor = const Color(0xFF2E6DFF),
+    this.primaryTypeHighlightColor = const Color(0xFF0651FF),
+    this.primaryTypeTextColor = const Color(0xFFFFFFFF),
+    this.primaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
+    this.plainBackgroundColor = const Color(0xFFFFFFFF),
+    this.plainTextColor = const Color(0xFF858C96),
+    this.plainHighlightTextColor = const Color(0xFFFFFFFF),
+    this.disabledBackgroundColor = const Color(0xFFF8F8F8),
+    this.disabledTextColor = const Color(0xFF767E89),
+    this.loadingPadding = const EdgeInsets.only(left: 8),
   });
 
   /// 暗色
   const DSButtonThemeData.dark({
-    this.buttonLargeSizeHeight = 44,
-    this.buttonLargeSizeFontSize = 15,
-    this.buttonLargeSizePaddingVertical = 12,
-    this.buttonLargeSizePaddingHorizontal = 56,
-    this.buttonMediumSizeHeight = 28,
-    this.buttonMediumSizeFontSize = 12,
-    this.buttonMediumSizePaddingVertical = 6,
-    this.buttonMediumSizePaddingHorizontal = 16,
-    this.buttonSmallSizeHeight = 24,
-    this.buttonSmallSizeFontSize = 12,
-    this.buttonSmallSizePaddingVertical = 2,
-    this.buttonSmallSizePaddingHorizontal = 16,
-    this.buttonNormalTypeBackgroundColor = const Color(0xFFF1F2F5),
-    this.buttonNormalTypeHighlightColor = const Color(0xFF0651FF),
-    this.buttonNormalTypeTextColor = const Color(0xFF27292B),
-    this.buttonNormalTypeHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonPrimaryTypeBackgroundColor = const Color(0xFF2E6DFF),
-    this.buttonPrimaryTypeHighlightColor = const Color(0xFF0651FF),
-    this.buttonPrimaryTypeTextColor = const Color(0xFFFFFFFF),
-    this.buttonPrimaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonPlainBackgroundColor = const Color(0xFFFFFFFF),
-    this.buttonPlainTextColor = const Color(0xFF858C96),
-    this.buttonPlainHighlightTextColor = const Color(0xFFFFFFFF),
-    this.buttonDisabledBackgroundColor = const Color(0xFFF8F8F8),
-    this.buttonDisabledTextColor = const Color(0xFF767E89),
-    this.buttonLoadingSpacer = 12,
+    this.largeSizeHeight = 44,
+    this.largeSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.dark largeSizeTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 15,
+      fontWeight: FontWeight.w500,
+    ),
+    this.largeSizePadding = const EdgeInsets.symmetric(
+      vertical: 12,
+      horizontal: 56,
+    ),
+    this.mediumSizeHeight = 28,
+    this.mediumSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.dark mediumSizeTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+    ),
+    this.mediumSizePadding = const EdgeInsets.symmetric(
+      vertical: 6,
+      horizontal: 16,
+    ),
+    this.smallSizeHeight = 24,
+    this.smallSizeTextStyle = const TextStyle(
+      debugLabel: 'DSButtonThemeData.dark v',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+    ),
+    this.smallSizePadding = const EdgeInsets.symmetric(
+      vertical: 2,
+      horizontal: 16,
+    ),
+    this.normalTypeBackgroundColor = const Color(0xFFF1F2F5),
+    this.normalTypeHighlightColor = const Color(0xFF0651FF),
+    this.normalTypeTextColor = const Color(0xFF27292B),
+    this.normalTypeHighlightTextColor = const Color(0xFFFFFFFF),
+    this.primaryTypeBackgroundColor = const Color(0xFF2E6DFF),
+    this.primaryTypeHighlightColor = const Color(0xFF0651FF),
+    this.primaryTypeTextColor = const Color(0xFFFFFFFF),
+    this.primaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
+    this.plainBackgroundColor = const Color(0xFFFFFFFF),
+    this.plainTextColor = const Color(0xFF858C96),
+    this.plainHighlightTextColor = const Color(0xFFFFFFFF),
+    this.disabledBackgroundColor = const Color(0xFFF8F8F8),
+    this.disabledTextColor = const Color(0xFF767E89),
+    this.loadingPadding = const EdgeInsets.only(left: 8),
   });
 
   /// 大按钮高
-  final double? buttonLargeSizeHeight;
+  final double? largeSizeHeight;
 
-  /// 大按钮字体大小
-  final double? buttonLargeSizeFontSize;
+  /// 大按钮文本样式
+  final TextStyle? largeSizeTextStyle;
 
-  /// 大按钮横向内边距
-  final double? buttonLargeSizePaddingVertical;
-
-  /// 大按钮纵向内边距
-  final double? buttonLargeSizePaddingHorizontal;
+  /// 大按钮内边距
+  final EdgeInsets? largeSizePadding;
 
   /// 中按钮高
-  final double? buttonMediumSizeHeight;
+  final double? mediumSizeHeight;
 
-  /// 中按钮字体大小
-  final double? buttonMediumSizeFontSize;
+  /// 中按钮文本样式
+  final TextStyle? mediumSizeTextStyle;
 
-  /// 中按钮横向内边距
-  final double? buttonMediumSizePaddingVertical;
-
-  /// 中按钮纵向内边距
-  final double? buttonMediumSizePaddingHorizontal;
+  /// 中按钮内边距
+  final EdgeInsets? mediumSizePadding;
 
   /// 小按钮高
-  final double? buttonSmallSizeHeight;
+  final double? smallSizeHeight;
 
-  /// 小钮字体大小
-  final double? buttonSmallSizeFontSize;
+  /// 小钮文本样式
+  final TextStyle? smallSizeTextStyle;
 
-  /// 小按钮横向内边距
-  final double? buttonSmallSizePaddingVertical;
-
-  /// 小按钮纵向内边距
-  final double? buttonSmallSizePaddingHorizontal;
+  /// 小按钮内边距
+  final EdgeInsets? smallSizePadding;
 
   /// 默认按钮背景颜色
-  final Color? buttonNormalTypeBackgroundColor;
+  final Color? normalTypeBackgroundColor;
 
   /// 默认按钮背景高亮颜色
-  final Color? buttonNormalTypeHighlightColor;
+  final Color? normalTypeHighlightColor;
 
   /// 默认按钮字体颜色
-  final Color? buttonNormalTypeTextColor;
+  final Color? normalTypeTextColor;
 
   /// 默认按钮字体高亮颜色
-  final Color? buttonNormalTypeHighlightTextColor;
+  final Color? normalTypeHighlightTextColor;
 
   /// 主要按钮背景颜色
-  final Color? buttonPrimaryTypeBackgroundColor;
+  final Color? primaryTypeBackgroundColor;
 
   /// 主要按钮背景高亮颜色
-  final Color? buttonPrimaryTypeHighlightColor;
+  final Color? primaryTypeHighlightColor;
 
   /// 主要按钮字体颜色
-  final Color? buttonPrimaryTypeTextColor;
+  final Color? primaryTypeTextColor;
 
   /// 主要按钮字体高亮颜色
-  final Color? buttonPrimaryTypeHighlightTextColor;
+  final Color? primaryTypeHighlightTextColor;
 
   /// 镂空按钮背景颜色
-  final Color? buttonPlainBackgroundColor;
+  final Color? plainBackgroundColor;
 
   /// 镂空按钮字体颜色
-  final Color? buttonPlainTextColor;
+  final Color? plainTextColor;
 
   /// 镂空按钮字体高亮颜色
-  final Color? buttonPlainHighlightTextColor;
+  final Color? plainHighlightTextColor;
 
   /// 禁用按钮背景颜色
-  final Color? buttonDisabledBackgroundColor;
+  final Color? disabledBackgroundColor;
 
   /// 禁用按钮字体颜色
-  final Color? buttonDisabledTextColor;
+  final Color? disabledTextColor;
 
   /// 加载与文字间距
-  final double? buttonLoadingSpacer;
+  final EdgeInsets? loadingPadding;
 
   /// 复制
   DSButtonThemeData copyWith({
-    double? buttonLargeSizeHeight,
-    double? buttonLargeSizeFontSize,
-    double? buttonLargeSizePaddingVertical,
-    double? buttonLargeSizePaddingHorizontal,
-    double? buttonMediumSizeHeight,
-    double? buttonMediumSizeFontSize,
-    double? buttonMediumSizePaddingVertical,
-    double? buttonMediumSizePaddingHorizontal,
-    double? buttonSmallSizeHeight,
-    double? buttonSmallSizeFontSize,
-    double? buttonSmallSizePaddingVertical,
-    double? buttonSmallSizePaddingHorizontal,
-    Color? buttonNormalTypeBackgroundColor,
-    Color? buttonNormalTypeHighlightColor,
-    Color? buttonNormalTypeTextColor,
-    Color? buttonNormalTypeHighlightTextColor,
-    Color? buttonPrimaryTypeBackgroundColor,
-    Color? buttonPrimaryTypeHighlightColor,
-    Color? buttonPrimaryTypeTextColor,
-    Color? buttonPrimaryTypeHighlightTextColor,
-    Color? buttonPlainBackgroundColor,
-    Color? buttonPlainTextColor,
-    Color? buttonPlainHighlightTextColor,
-    Color? buttonDisabledBackgroundColor,
-    Color? buttonDisabledTextColor,
-    double? buttonLoadingSpacer,
+    double? largeSizeHeight,
+    TextStyle? largeSizeTextStyle,
+    EdgeInsets? largeSizePadding,
+    double? mediumSizeHeight,
+    TextStyle? mediumSizeTextStyle,
+    EdgeInsets? mediumSizePadding,
+    double? smallSizeHeight,
+    TextStyle? smallSizeTextStyle,
+    EdgeInsets? smallSizePadding,
+    Color? normalTypeBackgroundColor,
+    Color? normalTypeHighlightColor,
+    Color? normalTypeTextColor,
+    Color? normalTypeHighlightTextColor,
+    Color? primaryTypeBackgroundColor,
+    Color? primaryTypeHighlightColor,
+    Color? primaryTypeTextColor,
+    Color? primaryTypeHighlightTextColor,
+    Color? plainBackgroundColor,
+    Color? plainTextColor,
+    Color? plainHighlightTextColor,
+    Color? disabledBackgroundColor,
+    Color? disabledTextColor,
+    EdgeInsets? loadingPadding,
   }) {
     return DSButtonThemeData(
-      buttonLargeSizeHeight:
-          buttonLargeSizeHeight ?? this.buttonLargeSizeHeight,
-      buttonLargeSizeFontSize:
-          buttonLargeSizeFontSize ?? this.buttonLargeSizeFontSize,
-      buttonLargeSizePaddingVertical:
-          buttonLargeSizePaddingVertical ?? this.buttonLargeSizePaddingVertical,
-      buttonLargeSizePaddingHorizontal: buttonLargeSizePaddingHorizontal ??
-          this.buttonLargeSizePaddingHorizontal,
-      buttonMediumSizeHeight:
-          buttonMediumSizeHeight ?? this.buttonMediumSizeHeight,
-      buttonMediumSizeFontSize:
-          buttonMediumSizeFontSize ?? this.buttonMediumSizeFontSize,
-      buttonMediumSizePaddingVertical: buttonMediumSizePaddingVertical ??
-          this.buttonMediumSizePaddingVertical,
-      buttonMediumSizePaddingHorizontal: buttonMediumSizePaddingHorizontal ??
-          this.buttonMediumSizePaddingHorizontal,
-      buttonSmallSizeHeight:
-          buttonSmallSizeHeight ?? this.buttonSmallSizeHeight,
-      buttonSmallSizeFontSize:
-          buttonSmallSizeFontSize ?? this.buttonSmallSizeFontSize,
-      buttonSmallSizePaddingVertical:
-          buttonSmallSizePaddingVertical ?? this.buttonSmallSizePaddingVertical,
-      buttonSmallSizePaddingHorizontal: buttonSmallSizePaddingHorizontal ??
-          this.buttonSmallSizePaddingHorizontal,
-      buttonNormalTypeBackgroundColor: buttonNormalTypeBackgroundColor ??
-          this.buttonNormalTypeBackgroundColor,
-      buttonNormalTypeHighlightColor:
-          buttonNormalTypeHighlightColor ?? this.buttonNormalTypeHighlightColor,
-      buttonNormalTypeTextColor:
-          buttonNormalTypeTextColor ?? this.buttonNormalTypeTextColor,
-      buttonNormalTypeHighlightTextColor: buttonNormalTypeHighlightTextColor ??
-          this.buttonNormalTypeHighlightTextColor,
-      buttonPrimaryTypeBackgroundColor: buttonPrimaryTypeBackgroundColor ??
-          this.buttonPrimaryTypeBackgroundColor,
-      buttonPrimaryTypeHighlightColor: buttonPrimaryTypeHighlightColor ??
-          this.buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeTextColor:
-          buttonPrimaryTypeTextColor ?? this.buttonPrimaryTypeTextColor,
-      buttonPrimaryTypeHighlightTextColor:
-          buttonPrimaryTypeHighlightTextColor ??
-              this.buttonPrimaryTypeHighlightTextColor,
-      buttonPlainBackgroundColor:
-          buttonPlainBackgroundColor ?? this.buttonPlainBackgroundColor,
-      buttonPlainTextColor: buttonPlainTextColor ?? this.buttonPlainTextColor,
-      buttonPlainHighlightTextColor:
-          buttonPlainHighlightTextColor ?? this.buttonPlainHighlightTextColor,
-      buttonDisabledBackgroundColor:
-          buttonDisabledBackgroundColor ?? this.buttonDisabledBackgroundColor,
-      buttonDisabledTextColor:
-          buttonDisabledTextColor ?? this.buttonDisabledTextColor,
-      buttonLoadingSpacer: buttonLoadingSpacer ?? this.buttonLoadingSpacer,
+      largeSizeHeight: largeSizeHeight ?? this.largeSizeHeight,
+      largeSizeTextStyle: largeSizeTextStyle ?? this.largeSizeTextStyle,
+      largeSizePadding: largeSizePadding ?? this.largeSizePadding,
+      mediumSizeHeight: mediumSizeHeight ?? this.mediumSizeHeight,
+      mediumSizeTextStyle: mediumSizeTextStyle ?? this.mediumSizeTextStyle,
+      mediumSizePadding: mediumSizePadding ?? this.mediumSizePadding,
+      smallSizeHeight: smallSizeHeight ?? this.smallSizeHeight,
+      smallSizeTextStyle: smallSizeTextStyle ?? this.smallSizeTextStyle,
+      smallSizePadding: smallSizePadding ?? this.smallSizePadding,
+      normalTypeBackgroundColor:
+          normalTypeBackgroundColor ?? this.normalTypeBackgroundColor,
+      normalTypeHighlightColor:
+          normalTypeHighlightColor ?? this.normalTypeHighlightColor,
+      normalTypeTextColor: normalTypeTextColor ?? this.normalTypeTextColor,
+      normalTypeHighlightTextColor:
+          normalTypeHighlightTextColor ?? this.normalTypeHighlightTextColor,
+      primaryTypeBackgroundColor:
+          primaryTypeBackgroundColor ?? this.primaryTypeBackgroundColor,
+      primaryTypeHighlightColor:
+          primaryTypeHighlightColor ?? this.primaryTypeHighlightColor,
+      primaryTypeTextColor: primaryTypeTextColor ?? this.primaryTypeTextColor,
+      primaryTypeHighlightTextColor:
+          primaryTypeHighlightTextColor ?? this.primaryTypeHighlightTextColor,
+      plainBackgroundColor: plainBackgroundColor ?? this.plainBackgroundColor,
+      plainTextColor: plainTextColor ?? this.plainTextColor,
+      plainHighlightTextColor:
+          plainHighlightTextColor ?? this.plainHighlightTextColor,
+      disabledBackgroundColor:
+          disabledBackgroundColor ?? this.disabledBackgroundColor,
+      disabledTextColor: disabledTextColor ?? this.disabledTextColor,
+      loadingPadding: loadingPadding ?? this.loadingPadding,
     );
   }
 
   /// 合并
   DSButtonThemeData merge(DSButtonThemeData? other) {
     return copyWith(
-      buttonLargeSizeHeight: other?.buttonLargeSizeHeight,
-      buttonLargeSizeFontSize: other?.buttonLargeSizeFontSize,
-      buttonLargeSizePaddingVertical: other?.buttonLargeSizePaddingVertical,
-      buttonLargeSizePaddingHorizontal: other?.buttonLargeSizePaddingHorizontal,
-      buttonMediumSizeHeight: other?.buttonMediumSizeHeight,
-      buttonMediumSizeFontSize: other?.buttonMediumSizeFontSize,
-      buttonMediumSizePaddingVertical: other?.buttonMediumSizePaddingVertical,
-      buttonMediumSizePaddingHorizontal:
-          other?.buttonMediumSizePaddingHorizontal,
-      buttonSmallSizeHeight: other?.buttonSmallSizeHeight,
-      buttonSmallSizeFontSize: other?.buttonSmallSizeFontSize,
-      buttonSmallSizePaddingVertical: other?.buttonSmallSizePaddingVertical,
-      buttonSmallSizePaddingHorizontal: other?.buttonSmallSizePaddingHorizontal,
-      buttonNormalTypeBackgroundColor: other?.buttonNormalTypeBackgroundColor,
-      buttonNormalTypeHighlightColor: other?.buttonNormalTypeHighlightColor,
-      buttonNormalTypeTextColor: other?.buttonNormalTypeTextColor,
-      buttonNormalTypeHighlightTextColor:
-          other?.buttonNormalTypeHighlightTextColor,
-      buttonPrimaryTypeBackgroundColor: other?.buttonPrimaryTypeBackgroundColor,
-      buttonPrimaryTypeHighlightColor: other?.buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeTextColor: other?.buttonPrimaryTypeTextColor,
-      buttonPrimaryTypeHighlightTextColor:
-          other?.buttonPrimaryTypeHighlightTextColor,
-      buttonPlainBackgroundColor: other?.buttonPlainBackgroundColor,
-      buttonPlainTextColor: other?.buttonPlainTextColor,
-      buttonPlainHighlightTextColor: other?.buttonPlainHighlightTextColor,
-      buttonDisabledBackgroundColor: other?.buttonDisabledBackgroundColor,
-      buttonDisabledTextColor: other?.buttonDisabledTextColor,
-      buttonLoadingSpacer: other?.buttonLoadingSpacer,
+      largeSizeHeight: other?.largeSizeHeight,
+      largeSizeTextStyle: other?.largeSizeTextStyle,
+      largeSizePadding: other?.largeSizePadding,
+      mediumSizeHeight: other?.mediumSizeHeight,
+      mediumSizeTextStyle: other?.mediumSizeTextStyle,
+      mediumSizePadding: other?.mediumSizePadding,
+      smallSizeHeight: other?.smallSizeHeight,
+      smallSizeTextStyle: other?.smallSizeTextStyle,
+      smallSizePadding: other?.smallSizePadding,
+      normalTypeBackgroundColor: other?.normalTypeBackgroundColor,
+      normalTypeHighlightColor: other?.normalTypeHighlightColor,
+      normalTypeTextColor: other?.normalTypeTextColor,
+      normalTypeHighlightTextColor: other?.normalTypeHighlightTextColor,
+      primaryTypeBackgroundColor: other?.primaryTypeBackgroundColor,
+      primaryTypeHighlightColor: other?.primaryTypeHighlightColor,
+      primaryTypeTextColor: other?.primaryTypeTextColor,
+      primaryTypeHighlightTextColor: other?.primaryTypeHighlightTextColor,
+      plainBackgroundColor: other?.plainBackgroundColor,
+      plainTextColor: other?.plainTextColor,
+      plainHighlightTextColor: other?.plainHighlightTextColor,
+      disabledBackgroundColor: other?.disabledBackgroundColor,
+      disabledTextColor: other?.disabledTextColor,
+      loadingPadding: other?.loadingPadding,
     );
   }
 
@@ -295,118 +302,78 @@ class DSButtonThemeData with Diagnosticable {
   static DSButtonThemeData lerp(
       DSButtonThemeData? a, DSButtonThemeData? b, double t) {
     return DSButtonThemeData(
-      buttonLargeSizeHeight:
-          lerpDouble(a?.buttonLargeSizeHeight, b?.buttonLargeSizeHeight, t),
-      buttonLargeSizeFontSize:
-          lerpDouble(a?.buttonLargeSizeFontSize, b?.buttonLargeSizeFontSize, t),
-      buttonLargeSizePaddingVertical: lerpDouble(
-          a?.buttonLargeSizePaddingVertical,
-          b?.buttonLargeSizePaddingVertical,
+      largeSizeHeight: lerpDouble(a?.largeSizeHeight, b?.largeSizeHeight, t),
+      largeSizeTextStyle:
+          TextStyle.lerp(a?.largeSizeTextStyle, b?.largeSizeTextStyle, t),
+      largeSizePadding:
+          EdgeInsets.lerp(a?.largeSizePadding, b?.largeSizePadding, t),
+      mediumSizeHeight: lerpDouble(a?.mediumSizeHeight, b?.mediumSizeHeight, t),
+      mediumSizeTextStyle:
+          TextStyle.lerp(a?.mediumSizeTextStyle, b?.mediumSizeTextStyle, t),
+      mediumSizePadding:
+          EdgeInsets.lerp(a?.mediumSizePadding, b?.mediumSizePadding, t),
+      smallSizeHeight: lerpDouble(a?.smallSizeHeight, b?.smallSizeHeight, t),
+      smallSizeTextStyle:
+          TextStyle.lerp(a?.smallSizeTextStyle, b?.smallSizeTextStyle, t),
+      smallSizePadding:
+          EdgeInsets.lerp(a?.smallSizePadding, b?.smallSizePadding, t),
+      normalTypeBackgroundColor: Color.lerp(
+          a?.normalTypeBackgroundColor, b?.normalTypeBackgroundColor, t),
+      normalTypeHighlightColor: Color.lerp(
+          a?.normalTypeHighlightColor, b?.normalTypeHighlightColor, t),
+      normalTypeTextColor:
+          Color.lerp(a?.normalTypeTextColor, b?.normalTypeTextColor, t),
+      normalTypeHighlightTextColor: Color.lerp(
+          a?.normalTypeHighlightTextColor, b?.normalTypeHighlightTextColor, t),
+      primaryTypeBackgroundColor: Color.lerp(
+          a?.primaryTypeBackgroundColor, b?.primaryTypeBackgroundColor, t),
+      primaryTypeHighlightColor: Color.lerp(
+          a?.primaryTypeHighlightColor, b?.primaryTypeHighlightColor, t),
+      primaryTypeTextColor:
+          Color.lerp(a?.primaryTypeTextColor, b?.primaryTypeTextColor, t),
+      primaryTypeHighlightTextColor: Color.lerp(
+          a?.primaryTypeHighlightTextColor,
+          b?.primaryTypeHighlightTextColor,
           t),
-      buttonLargeSizePaddingHorizontal: lerpDouble(
-          a?.buttonLargeSizePaddingHorizontal,
-          b?.buttonLargeSizePaddingHorizontal,
-          t),
-      buttonMediumSizeHeight:
-          lerpDouble(a?.buttonMediumSizeHeight, b?.buttonMediumSizeHeight, t),
-      buttonMediumSizeFontSize: lerpDouble(
-          a?.buttonMediumSizeFontSize, b?.buttonMediumSizeFontSize, t),
-      buttonMediumSizePaddingVertical: lerpDouble(
-          a?.buttonMediumSizePaddingVertical,
-          b?.buttonMediumSizePaddingVertical,
-          t),
-      buttonMediumSizePaddingHorizontal: lerpDouble(
-          a?.buttonMediumSizePaddingHorizontal,
-          b?.buttonMediumSizePaddingHorizontal,
-          t),
-      buttonSmallSizeHeight:
-          lerpDouble(a?.buttonSmallSizeHeight, b?.buttonSmallSizeHeight, t),
-      buttonSmallSizeFontSize:
-          lerpDouble(a?.buttonSmallSizeFontSize, b?.buttonSmallSizeFontSize, t),
-      buttonSmallSizePaddingVertical: lerpDouble(
-          a?.buttonSmallSizePaddingVertical,
-          b?.buttonSmallSizePaddingVertical,
-          t),
-      buttonSmallSizePaddingHorizontal: lerpDouble(
-          a?.buttonSmallSizePaddingHorizontal,
-          b?.buttonSmallSizePaddingHorizontal,
-          t),
-      buttonNormalTypeBackgroundColor: Color.lerp(
-          a?.buttonNormalTypeBackgroundColor,
-          b?.buttonNormalTypeBackgroundColor,
-          t),
-      buttonNormalTypeHighlightColor: Color.lerp(
-          a?.buttonNormalTypeHighlightColor,
-          b?.buttonNormalTypeHighlightColor,
-          t),
-      buttonNormalTypeTextColor: Color.lerp(
-          a?.buttonNormalTypeTextColor, b?.buttonNormalTypeTextColor, t),
-      buttonNormalTypeHighlightTextColor: Color.lerp(
-          a?.buttonNormalTypeHighlightTextColor,
-          b?.buttonNormalTypeHighlightTextColor,
-          t),
-      buttonPrimaryTypeBackgroundColor: Color.lerp(
-          a?.buttonPrimaryTypeBackgroundColor,
-          b?.buttonPrimaryTypeBackgroundColor,
-          t),
-      buttonPrimaryTypeHighlightColor: Color.lerp(
-          a?.buttonPrimaryTypeHighlightColor,
-          b?.buttonPrimaryTypeHighlightColor,
-          t),
-      buttonPrimaryTypeTextColor: Color.lerp(
-          a?.buttonPrimaryTypeTextColor, b?.buttonPrimaryTypeTextColor, t),
-      buttonPrimaryTypeHighlightTextColor: Color.lerp(
-          a?.buttonPrimaryTypeHighlightTextColor,
-          b?.buttonPrimaryTypeHighlightTextColor,
-          t),
-      buttonPlainBackgroundColor: Color.lerp(
-          a?.buttonPlainBackgroundColor, b?.buttonPlainBackgroundColor, t),
-      buttonPlainTextColor:
-          Color.lerp(a?.buttonPlainTextColor, b?.buttonPlainTextColor, t),
-      buttonPlainHighlightTextColor: Color.lerp(
-          a?.buttonPlainHighlightTextColor,
-          b?.buttonPlainHighlightTextColor,
-          t),
-      buttonDisabledBackgroundColor: Color.lerp(
-          a?.buttonDisabledBackgroundColor,
-          b?.buttonDisabledBackgroundColor,
-          t),
-      buttonDisabledTextColor:
-          Color.lerp(a?.buttonDisabledTextColor, b?.buttonDisabledTextColor, t),
-      buttonLoadingSpacer:
-          lerpDouble(a?.buttonLoadingSpacer, b?.buttonLoadingSpacer, t),
+      plainBackgroundColor:
+          Color.lerp(a?.plainBackgroundColor, b?.plainBackgroundColor, t),
+      plainTextColor: Color.lerp(a?.plainTextColor, b?.plainTextColor, t),
+      plainHighlightTextColor:
+          Color.lerp(a?.plainHighlightTextColor, b?.plainHighlightTextColor, t),
+      disabledBackgroundColor:
+          Color.lerp(a?.disabledBackgroundColor, b?.disabledBackgroundColor, t),
+      disabledTextColor:
+          Color.lerp(a?.disabledTextColor, b?.disabledTextColor, t),
+      loadingPadding: EdgeInsets.lerp(a?.loadingPadding, b?.loadingPadding, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      buttonLargeSizeHeight,
-      buttonLargeSizeFontSize,
-      buttonLargeSizePaddingVertical,
-      buttonLargeSizePaddingHorizontal,
-      buttonMediumSizeHeight,
-      buttonMediumSizeFontSize,
-      buttonMediumSizePaddingVertical,
-      buttonMediumSizePaddingHorizontal,
-      buttonSmallSizeHeight,
-      buttonSmallSizeFontSize,
-      buttonSmallSizePaddingVertical,
-      buttonSmallSizePaddingHorizontal,
-      buttonNormalTypeBackgroundColor,
-      buttonNormalTypeHighlightColor,
-      buttonNormalTypeTextColor,
-      buttonNormalTypeHighlightTextColor,
-      buttonPrimaryTypeBackgroundColor,
-      buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeTextColor,
-      buttonPrimaryTypeHighlightTextColor,
-      buttonPlainBackgroundColor,
-      buttonPlainTextColor,
-      buttonPlainHighlightTextColor,
-      buttonDisabledBackgroundColor,
-      buttonDisabledTextColor,
-      buttonLoadingSpacer,
+      largeSizeHeight,
+      largeSizeTextStyle,
+      largeSizePadding,
+      mediumSizeHeight,
+      mediumSizeTextStyle,
+      mediumSizePadding,
+      smallSizeHeight,
+      smallSizeTextStyle,
+      smallSizePadding,
+      normalTypeBackgroundColor,
+      normalTypeHighlightColor,
+      normalTypeTextColor,
+      normalTypeHighlightTextColor,
+      primaryTypeBackgroundColor,
+      primaryTypeHighlightColor,
+      primaryTypeTextColor,
+      primaryTypeHighlightTextColor,
+      plainBackgroundColor,
+      plainTextColor,
+      plainHighlightTextColor,
+      disabledBackgroundColor,
+      disabledTextColor,
+      loadingPadding,
     ];
     return hashList(values);
   }
@@ -416,128 +383,101 @@ class DSButtonThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSButtonThemeData &&
-        other.buttonLargeSizeHeight == buttonLargeSizeHeight &&
-        other.buttonLargeSizeFontSize == buttonLargeSizeFontSize &&
-        other.buttonLargeSizePaddingVertical ==
-            buttonLargeSizePaddingVertical &&
-        other.buttonLargeSizePaddingHorizontal ==
-            buttonLargeSizePaddingHorizontal &&
-        other.buttonMediumSizeHeight == buttonMediumSizeHeight &&
-        other.buttonMediumSizeFontSize == buttonMediumSizeFontSize &&
-        other.buttonMediumSizePaddingVertical ==
-            buttonMediumSizePaddingVertical &&
-        other.buttonMediumSizePaddingHorizontal ==
-            buttonMediumSizePaddingHorizontal &&
-        other.buttonSmallSizeHeight == buttonSmallSizeHeight &&
-        other.buttonSmallSizeFontSize == buttonSmallSizeFontSize &&
-        other.buttonSmallSizePaddingVertical ==
-            buttonSmallSizePaddingVertical &&
-        other.buttonSmallSizePaddingHorizontal ==
-            buttonSmallSizePaddingHorizontal &&
-        other.buttonNormalTypeBackgroundColor ==
-            buttonNormalTypeBackgroundColor &&
-        other.buttonNormalTypeHighlightColor ==
-            buttonNormalTypeHighlightColor &&
-        other.buttonNormalTypeTextColor == buttonNormalTypeTextColor &&
-        other.buttonNormalTypeHighlightTextColor ==
-            buttonNormalTypeHighlightTextColor &&
-        other.buttonPrimaryTypeBackgroundColor ==
-            buttonPrimaryTypeBackgroundColor &&
-        other.buttonPrimaryTypeHighlightColor ==
-            buttonPrimaryTypeHighlightColor &&
-        other.buttonPrimaryTypeTextColor == buttonPrimaryTypeTextColor &&
-        other.buttonPrimaryTypeHighlightTextColor ==
-            buttonPrimaryTypeHighlightTextColor &&
-        other.buttonPlainBackgroundColor == buttonPlainBackgroundColor &&
-        other.buttonPlainTextColor == buttonPlainTextColor &&
-        other.buttonPlainHighlightTextColor == buttonPlainHighlightTextColor &&
-        other.buttonDisabledBackgroundColor == buttonDisabledBackgroundColor &&
-        other.buttonDisabledTextColor == buttonDisabledTextColor &&
-        other.buttonLoadingSpacer == buttonLoadingSpacer;
+        other.largeSizeHeight == largeSizeHeight &&
+        other.largeSizeTextStyle == largeSizeTextStyle &&
+        other.largeSizePadding == largeSizePadding &&
+        other.mediumSizeHeight == mediumSizeHeight &&
+        other.mediumSizeTextStyle == mediumSizeTextStyle &&
+        other.mediumSizePadding == mediumSizePadding &&
+        other.smallSizeHeight == smallSizeHeight &&
+        other.smallSizeTextStyle == smallSizeTextStyle &&
+        other.smallSizePadding == smallSizePadding &&
+        other.normalTypeBackgroundColor == normalTypeBackgroundColor &&
+        other.normalTypeHighlightColor == normalTypeHighlightColor &&
+        other.normalTypeTextColor == normalTypeTextColor &&
+        other.normalTypeHighlightTextColor == normalTypeHighlightTextColor &&
+        other.primaryTypeBackgroundColor == primaryTypeBackgroundColor &&
+        other.primaryTypeHighlightColor == primaryTypeHighlightColor &&
+        other.primaryTypeTextColor == primaryTypeTextColor &&
+        other.primaryTypeHighlightTextColor == primaryTypeHighlightTextColor &&
+        other.plainBackgroundColor == plainBackgroundColor &&
+        other.plainTextColor == plainTextColor &&
+        other.plainHighlightTextColor == plainHighlightTextColor &&
+        other.disabledBackgroundColor == disabledBackgroundColor &&
+        other.disabledTextColor == disabledTextColor &&
+        other.loadingPadding == loadingPadding;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<double>(
-        'buttonLargeSizeHeight', buttonLargeSizeHeight,
+        'largeSizeHeight', largeSizeHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'largeSizeTextStyle', largeSizeTextStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'largeSizePadding', largeSizePadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'buttonLargeSizeFontSize', buttonLargeSizeFontSize,
+        'mediumSizeHeight', mediumSizeHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'mediumSizeTextStyle', mediumSizeTextStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'mediumSizePadding', mediumSizePadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'buttonLargeSizePaddingVertical', buttonLargeSizePaddingVertical,
+        'smallSizeHeight', smallSizeHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonLargeSizePaddingHorizontal', buttonLargeSizePaddingHorizontal,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'smallSizeTextStyle', smallSizeTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonMediumSizeHeight', buttonMediumSizeHeight,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonMediumSizeFontSize', buttonMediumSizeFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonMediumSizePaddingVertical', buttonMediumSizePaddingVertical,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonMediumSizePaddingHorizontal', buttonMediumSizePaddingHorizontal,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonSmallSizeHeight', buttonSmallSizeHeight,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonSmallSizeFontSize', buttonSmallSizeFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonSmallSizePaddingVertical', buttonSmallSizePaddingVertical,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonSmallSizePaddingHorizontal', buttonSmallSizePaddingHorizontal,
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'smallSizePadding', smallSizePadding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonNormalTypeBackgroundColor', buttonNormalTypeBackgroundColor,
+        'normalTypeBackgroundColor', normalTypeBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonNormalTypeHighlightColor', buttonNormalTypeHighlightColor,
+        'normalTypeHighlightColor', normalTypeHighlightColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonNormalTypeTextColor', buttonNormalTypeTextColor,
+        'normalTypeTextColor', normalTypeTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonNormalTypeHighlightTextColor',
-        buttonNormalTypeHighlightTextColor,
+        'normalTypeHighlightTextColor', normalTypeHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPrimaryTypeBackgroundColor', buttonPrimaryTypeBackgroundColor,
+        'primaryTypeBackgroundColor', primaryTypeBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPrimaryTypeHighlightColor', buttonPrimaryTypeHighlightColor,
+        'primaryTypeHighlightColor', primaryTypeHighlightColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPrimaryTypeTextColor', buttonPrimaryTypeTextColor,
+        'primaryTypeTextColor', primaryTypeTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPrimaryTypeHighlightTextColor',
-        buttonPrimaryTypeHighlightTextColor,
+        'primaryTypeHighlightTextColor', primaryTypeHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPlainBackgroundColor', buttonPlainBackgroundColor,
+        'plainBackgroundColor', plainBackgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('plainTextColor', plainTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPlainTextColor', buttonPlainTextColor,
+        'plainHighlightTextColor', plainHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPlainHighlightTextColor', buttonPlainHighlightTextColor,
+        'disabledBackgroundColor', disabledBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonDisabledBackgroundColor', buttonDisabledBackgroundColor,
+        'disabledTextColor', disabledTextColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'buttonDisabledTextColor', buttonDisabledTextColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'buttonLoadingSpacer', buttonLoadingSpacer,
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'loadingPadding', loadingPadding,
         defaultValue: null));
   }
 }

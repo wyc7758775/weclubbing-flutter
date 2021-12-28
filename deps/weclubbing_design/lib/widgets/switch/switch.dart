@@ -204,7 +204,7 @@ class _DSSwitchState extends State<DSSwitch>
                           ? widget.loadingWidget!
                           : DSLoadingTheme(
                               data: DSLoadingThemeData(
-                                loadingSize: _switchThemeData.switchSize! / 2,
+                                size: _switchThemeData.switchSize! / 2,
                               ),
                               child: const DSLoading(),
                             ))

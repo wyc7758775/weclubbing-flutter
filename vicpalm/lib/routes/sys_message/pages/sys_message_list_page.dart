@@ -174,7 +174,7 @@ class SysMessageListPage extends GetView<dynamic>
                     DSPopoverButton(
                       // maskColor: Colors.white,
                       buttonThemeData: DSButtonThemeData(
-                          buttonNormalTypeBackgroundColor: Colors.white),
+                          normalTypeBackgroundColor: Colors.white),
                       popoverBuilder: (context) {
                         void onPress() {}
 
@@ -200,8 +200,7 @@ class SysMessageListPage extends GetView<dynamic>
                               DSPopoverAction(
                                 // icon: Icons.add,
                                 buttonThemeData: DSButtonThemeData(
-                                    buttonNormalTypeBackgroundColor:
-                                        Colors.white),
+                                    normalTypeBackgroundColor: Colors.white),
                                 text: '删除当前界面信息',
                                 textStyle: TextStyle(
                                     fontSize: 11.0, color: Color(0xff37424D)),
@@ -220,8 +219,7 @@ class SysMessageListPage extends GetView<dynamic>
                               DSPopoverAction(
                                 // icon: Icons.edit,
                                 buttonThemeData: DSButtonThemeData(
-                                    buttonNormalTypeBackgroundColor:
-                                        Colors.white),
+                                    normalTypeBackgroundColor: Colors.white),
                                 text: '一键删除全部页面',
                                 textStyle: TextStyle(
                                     fontSize: 11.0, color: Color(0xff37424D)),
