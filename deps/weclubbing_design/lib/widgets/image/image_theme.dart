@@ -16,18 +16,18 @@ class DSImageThemeData with Diagnosticable {
   const DSImageThemeData.light({
     this.imagePlaceholderBackgroundColor = Colors.transparent,
     this.imageLoadingIconSize = 32,
-    this.imageLoadingIconColor = const Color(0xFFF8F8F8),
+    this.imageLoadingIconColor = const Color(0xFF858C96),
     this.imageErrorIconSize = 32,
-    this.imageErrorIconColor = const Color(0xFFF8F8F8),
+    this.imageErrorIconColor = const Color(0xFF858C96),
   });
 
   /// 暗色
   const DSImageThemeData.dark({
     this.imagePlaceholderBackgroundColor = Colors.transparent,
     this.imageLoadingIconSize = 32,
-    this.imageLoadingIconColor = const Color(0xFFF8F8F8),
+    this.imageLoadingIconColor = const Color(0xFF858C96),
     this.imageErrorIconSize = 32,
-    this.imageErrorIconColor = const Color(0xFFF8F8F8),
+    this.imageErrorIconColor = const Color(0xFF858C96),
   });
 
   /// 占位背景颜色

@@ -216,7 +216,9 @@ class DSCell extends StatelessWidget {
         child: Container(
           margin: cellThemeData.margin,
           decoration: BoxDecoration(border: _border),
-          constraints: border ? BoxConstraints(minHeight: cellThemeData.minHeight!) : null,
+          constraints: border
+              ? BoxConstraints(minHeight: cellThemeData.minHeight!)
+              : null,
           alignment: Alignment.center,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -307,7 +309,6 @@ class DSCell extends StatelessWidget {
     }
     final _titleTextStyle =
         titleTextStyle ?? cellThemeData.titleTextStyle!.adaptTextStyle;
-    print(_titleTextStyle);
     late Widget _title;
     if (titleWidget != null) {
       _title = titleWidget!;
@@ -337,7 +338,6 @@ class DSCell extends StatelessWidget {
     }
     final _valueTextStyle =
         valueTextStyle ?? cellThemeData.valueTextStyle!.adaptTextStyle;
-    print(_valueTextStyle);
     late Widget _value;
     if (valueWidget != null) {
       _value = valueWidget!;
