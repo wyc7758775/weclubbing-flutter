@@ -8,7 +8,6 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
 class GoodsFormSku extends StatelessWidget {
@@ -20,50 +19,51 @@ class GoodsFormSku extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 8),
-        DSCell(
-            title: '规格及库存',
-            value: '更多规格和库存',
-            border: false,
-            valueTextStyle: context.t12.color_red(context),
-            showArrow: true,
-            onPress: () {
-              _goodsFormController.navRouteEditSkuProperty();
-            }),
-        if (_goodsFormController.isProductScene())
-          Obx((){
-            return DSCell(
-              title: '锁定零售价',
+    return Container(
+      margin: EdgeInsets.only(top: context.wbSize.s10),
+      color: context.color_white,  child: Column(
+        children: [
+          DSCell(
+              title: '规格及库存',
+              value: '更多规格和库存',
               border: false,
-              rightIconWidget: DSSwitch(
-                value: _goodsFormController.switchLockPriceSku,
-                onChange: ({required bool value}) {
-                  if (value) {
-                    DSDialog.show(
-                      titleText: "锁定零售价",
-                      messageText: "一旦锁定后，全部子店的零售价只能以总店设置的价格为准。",
-                      onConfirm: () {
-                        _goodsFormController.switchLockPriceSku = value;
-                      }
-                    );
-                  }else {
-                    _goodsFormController.switchLockPriceSku = value;
-                  }
-                },
-              ),
-            );
+              valueTextStyle: context.t12.color_red(context),
+              showArrow: true,
+              onPress: () {
+                _goodsFormController.navRouteEditSkuProperty();
+              }),
+          if (_goodsFormController.isProductScene())
+            Obx((){
+              return DSCell(
+                title: '锁定零售价',
+                border: false,
+                rightIconWidget: DSSwitch(
+                  value: _goodsFormController.switchLockPriceSku,
+                  onChange: ({required bool value}) {
+                    if (value) {
+                      DSDialog.show(
+                        titleText: "锁定零售价",
+                        messageText: "一旦锁定后，全部子店的零售价只能以总店设置的价格为准。",
+                        onConfirm: () {
+                          _goodsFormController.switchLockPriceSku = value;
+                        }
+                      );
+                    }else {
+                      _goodsFormController.switchLockPriceSku = value;
+                    }
+                  },
+                ),
+              );
+            }),
+          Obx((){
+            if (_goodsFormController.skuInputList.isEmpty) {
+              return _buildSkuInput(context);
+            } else {
+              return _buildSkuList(context);
+            }
           }),
-        Obx((){
-          if (_goodsFormController.skuInputList.isEmpty) {
-            return _buildSkuInput(context);
-          } else {
-            return _buildSkuList(context);
-          }
-        }),
-        const SizedBox(height: 8),
-      ],
+        ],
+      ),
     );
   }
 

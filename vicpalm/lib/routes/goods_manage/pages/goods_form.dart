@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_ke
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_context.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_lock_Inreward.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_media.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_property.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku.dart';
@@ -47,10 +48,10 @@ class GoodsForm extends GetView<dynamic> {
       }
       if (sceneType != null) {
         _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
-        if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+        if (_goodsFormController.isEventOrProductEditScene()) {
           // 商品code
-          _goodsFormController.editEventCode =
-              Get.arguments['eventCode'] as String;
+          _goodsFormController.editCode =
+              Get.arguments['code'] as String;
         }
       }
       if (isVirtual != null) {
@@ -70,11 +71,15 @@ class GoodsForm extends GetView<dynamic> {
       ),
       body: DSLoader(
         request: () async {
-          if (_goodsFormController.sceneType ==
-                  GoodsPublishSceneType.eventEdit &&
-              _goodsFormController.editEventCode != null) {
-            await _goodsFormController
-                .getEditEventData(_goodsFormController.editEventCode!);
+          if (_goodsFormController.editCode != null) {
+            if (_goodsFormController.sceneType ==
+                GoodsPublishSceneType.eventEdit) {
+              await _goodsFormController
+                  .getEditEventData(_goodsFormController.editCode!);
+            } else {
+              await _goodsFormController
+                  .getEditProductData(_goodsFormController.editCode!);
+            }
           }
           return const DSLoaderEvent.done();
         },
@@ -90,6 +95,8 @@ class GoodsForm extends GetView<dynamic> {
               GoodsFormMedia(),
               // 规格及库存输入框，显示
               GoodsFormSku(),
+              // 货源发布，锁定分佣
+              GoodsFormLockInreward(),
               // 属性配置
               GoodsFormProperty(),
               _buildMainButton(context),

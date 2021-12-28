@@ -217,7 +217,7 @@ class DSCell extends StatelessWidget {
         clipBehavior: clipBehavior,
         child: Container(
           margin: EdgeInsets.only(left: _horizontalPadding),
-          decoration: BoxDecoration(border: _border),
+          decoration: border ? BoxDecoration(border: _border) : null,
           constraints: BoxConstraints(minHeight: cellThemeData.cellMinHeight!),
           alignment: Alignment.center,
           child: Column(
