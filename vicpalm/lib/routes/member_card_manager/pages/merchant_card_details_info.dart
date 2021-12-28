@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recor
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/widgets/merchant_card_list_item.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -25,7 +26,7 @@ class MerchantCardDetailsInfo extends StatelessWidget {
 
   ///  列表控制器
   final listController =
-      DSListController<GrowthAndIntegralHistoryPageForClient>();
+      DSListController<GrowthAndIntegralHistoryPageForClientValue>();
 
   ///
   final map = Get.parameters;
@@ -132,7 +133,9 @@ class MerchantCardDetailsInfo extends StatelessWidget {
           ),
         ),
         DSTouchable(
-          onPress: _changeType,
+          onPress: () {
+            _showType(!_showType.value);
+          },
           child: Container(
             margin: const EdgeInsets.only(right: 12),
             child: Row(
@@ -168,6 +171,7 @@ class MerchantCardDetailsInfo extends StatelessWidget {
                   onPress: () {
                     typeIndex = e;
                     _showType(false);
+                    listController.refresh();
                   },
                   child: Container(
                     margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
@@ -193,7 +197,7 @@ class MerchantCardDetailsInfo extends StatelessWidget {
 
   ///  list
   Widget list() {
-    return DSList<GrowthAndIntegralHistoryPageForClient>.list(
+    return DSList<GrowthAndIntegralHistoryPageForClientValue>.list(
         listController: listController,
         requestNetworkData: (int index) async {
           final result = await controller.getIntegral(
@@ -203,30 +207,33 @@ class MerchantCardDetailsInfo extends StatelessWidget {
           );
 
           return DSListRequestNetworkResult<
-                  GrowthAndIntegralHistoryPageForClient>(
-              data: result.historyPageForClient, noMore: true);
+                  GrowthAndIntegralHistoryPageForClientValue>(
+              data: ((result.historyPageForClient ?? []).isNotEmpty)
+                  ? result.historyPageForClient![0].value
+                  : <GrowthAndIntegralHistoryPageForClientValue>[],
+              noMore: ((result.historyPageForClient ?? []).isEmpty) ||
+                  (result.historyPageForClient?[0].value?.length ?? 0) < 20);
         },
-        itemBuilder: (GrowthAndIntegralHistoryPageForClient item, int index) {
-          return Container(
-            width: 100,
-            height: 100,
-            margin: const EdgeInsets.all(12),
-            color: DSColors.red,
+        itemBuilder:
+            (GrowthAndIntegralHistoryPageForClientValue item, int index) {
+          return MerchantCardListItem(
+            item: item,
+            showUnderscore: index != listController.list.length - 1,
           );
         });
   }
 
   void _changeTime() {
     DSDatetimePicker.show(
+        maxDate: DateTime.now(),
+        defaultDate: DateTime.now().subtract(const Duration(days: 1)),
+        minDate: DateTime.now().subtract(const Duration(days: 365 * 3)),
         visibleItemCount: 6,
         type: DSDatetimePickerType.yearMonth,
         title: "选择年月",
         onConfirm: (str) {
           time = str;
+          listController.refresh();
         });
-  }
-
-  void _changeType() {
-    _showType(!_showType.value);
   }
 }
