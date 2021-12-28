@@ -7,8 +7,7 @@ class DSDividerThemeData with Diagnosticable {
   const DSDividerThemeData({
     this.margin,
     this.padding,
-    this.textColor,
-    this.fontSize,
+    this.textStyle,
     this.borderWidth,
     this.borderColor,
     this.contentPadding,
@@ -20,8 +19,14 @@ class DSDividerThemeData with Diagnosticable {
   const DSDividerThemeData.light({
     this.margin = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
-    this.textColor = const Color(0xFF858C96),
-    this.fontSize = 14,
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSDividerThemeData.light textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF858C96),
+    ),
     this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
     this.contentPadding = 16,
@@ -33,8 +38,14 @@ class DSDividerThemeData with Diagnosticable {
   const DSDividerThemeData.dark({
     this.margin = EdgeInsets.zero,
     this.padding = EdgeInsets.zero,
-    this.textColor = const Color(0xFF858C96),
-    this.fontSize = 14,
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSDividerThemeData.dart textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF858C96),
+    ),
     this.borderWidth = 0.5,
     this.borderColor = const Color(0xFFF1F2F5),
     this.contentPadding = 16,
@@ -43,16 +54,13 @@ class DSDividerThemeData with Diagnosticable {
   });
 
   /// 外边距
-  final EdgeInsetsGeometry? margin;
+  final EdgeInsets? margin;
 
   /// 内边距
-  final EdgeInsetsGeometry? padding;
+  final EdgeInsets? padding;
 
-  /// 文本颜色
-  final Color? textColor;
-
-  /// 文本大小
-  final double? fontSize;
+  /// 文本样式
+  final TextStyle? textStyle;
 
   /// 边框宽度
   final double? borderWidth;
@@ -71,10 +79,9 @@ class DSDividerThemeData with Diagnosticable {
 
   /// 拷贝
   DSDividerThemeData copyWith({
-    EdgeInsetsGeometry? margin,
-    EdgeInsetsGeometry? padding,
-    Color? textColor,
-    double? fontSize,
+    EdgeInsets? margin,
+    EdgeInsets? padding,
+    TextStyle? textStyle,
     double? borderWidth,
     Color? borderColor,
     double? contentPadding,
@@ -84,8 +91,7 @@ class DSDividerThemeData with Diagnosticable {
     return DSDividerThemeData(
       margin: margin ?? this.margin,
       padding: padding ?? this.padding,
-      textColor: textColor ?? this.textColor,
-      fontSize: fontSize ?? this.fontSize,
+      textStyle: textStyle ?? this.textStyle,
       borderWidth: borderWidth ?? this.borderWidth,
       borderColor: borderColor ?? this.borderColor,
       contentPadding: contentPadding ?? this.contentPadding,
@@ -101,8 +107,7 @@ class DSDividerThemeData with Diagnosticable {
     return copyWith(
       margin: other?.margin,
       padding: other?.padding,
-      textColor: other?.textColor,
-      fontSize: other?.fontSize,
+      textStyle: other?.textStyle,
       borderWidth: other?.borderWidth,
       borderColor: other?.borderColor,
       contentPadding: other?.contentPadding,
@@ -116,10 +121,9 @@ class DSDividerThemeData with Diagnosticable {
   static DSDividerThemeData lerp(
       DSDividerThemeData? a, DSDividerThemeData? b, double t) {
     return DSDividerThemeData(
-      margin: EdgeInsetsGeometry.lerp(a?.margin, b?.margin, t),
-      padding: EdgeInsetsGeometry.lerp(a?.padding, b?.padding, t),
-      textColor: Color.lerp(a?.textColor, b?.textColor, t),
-      fontSize: lerpDouble(a?.fontSize, b?.fontSize, t),
+      margin: EdgeInsets.lerp(a?.margin, b?.margin, t),
+      padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
+      textStyle: TextStyle.lerp(a?.textStyle, b?.textStyle, t),
       borderWidth: lerpDouble(a?.borderWidth, b?.borderWidth, t),
       borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
       contentPadding: lerpDouble(a?.contentPadding, b?.contentPadding, t),
@@ -135,8 +139,7 @@ class DSDividerThemeData with Diagnosticable {
     final List<Object?> values = <Object?>[
       margin,
       padding,
-      textColor,
-      fontSize,
+      textStyle,
       borderWidth,
       borderColor,
       contentPadding,
@@ -154,8 +157,7 @@ class DSDividerThemeData with Diagnosticable {
     return other is DSDividerThemeData &&
         other.margin == margin &&
         other.padding == padding &&
-        other.textColor == textColor &&
-        other.fontSize == fontSize &&
+        other.textStyle == textStyle &&
         other.borderWidth == borderWidth &&
         other.borderColor == borderColor &&
         other.contentPadding == contentPadding &&
@@ -165,14 +167,12 @@ class DSDividerThemeData with Diagnosticable {
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('margin', margin,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('padding', padding,
-        defaultValue: null));
     properties.add(
-        DiagnosticsProperty<Color>('textColor', textColor, defaultValue: null));
-    properties.add(
-        DiagnosticsProperty<double>('fontSize', fontSize, defaultValue: null));
+        DiagnosticsProperty<EdgeInsets>('margin', margin, defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>('textStyle', textStyle,
+        defaultValue: null));
     properties.add(DiagnosticsProperty<double>('borderWidth', borderWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
