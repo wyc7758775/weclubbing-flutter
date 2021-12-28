@@ -45,7 +45,7 @@ class EMError {
     if (isNull) {
       return;
     }
-    if (map!['error'] != null) {
+    if (map['error'] != null) {
       final _error = EMError.fromJson(map['error'] as Map<String, dynamic>);
       EMLog.v('error: ${_error.toString()}');
       throw _error;

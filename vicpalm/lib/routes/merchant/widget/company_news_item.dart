@@ -373,7 +373,9 @@ class _CompanyNewsItemState extends State<CompanyNewsItem> {
       });
     }
 
-    news.poster = fileList[0]["image"].toString();
+    if (fileList.isNotEmpty) {
+      news.poster = fileList[0]["image"].toString();
+    }
 
     return DSTouchable(
       onPress: () {

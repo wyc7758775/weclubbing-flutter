@@ -4,6 +4,8 @@ import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
 
+export '../constants/page_keys.dart';
+
 ///
 @GetXRouteGetPage(
   name: DesignWidgetExamplePageKeys.designWidgetTextExample,
@@ -23,6 +25,13 @@ class _TextExampleState extends State<TextExample> {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            _renderText('t28 文本 极粗体', context.t28.black),
+            _renderText('t28 文本 粗体', context.t28.bold),
+            _renderText('t28 文本 中粗体', context.t28.medium),
+            _renderText('t28 文本 常规体', context.t28.normal),
+            _renderText('t28 文本 细体', context.t28.light),
+            _renderText('t28 文本 极细体', context.t28.thin),
+            const SizedBox(height: 36),
             _renderText('t28 文本', context.t28),
             _renderText('t26 文本', context.t26),
             _renderText('t24 文本', context.t24),

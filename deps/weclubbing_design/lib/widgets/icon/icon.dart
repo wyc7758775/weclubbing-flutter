@@ -23,7 +23,7 @@ class DSIcon extends StatelessWidget {
     this.touchableThemeData,
     this.onPress,
     this.onLongPress,
-  })  : assert(size != null && size > 0),
+  })  : assert(size == null || size > 0),
         super(key: key);
 
   /// icon 源数据

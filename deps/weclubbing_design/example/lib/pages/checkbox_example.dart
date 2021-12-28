@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_design/widgets/checkbox/checkbox_group.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
 
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
+
+///
 @GetXRouteGetPage(name: DesignWidgetExamplePageKeys.designWidgetCheckboxExample)
 class CheckBoxExample extends StatefulWidget {
+  ///
   const CheckBoxExample({Key? key}) : super(key: key);
 
   @override

@@ -6,90 +6,7 @@ part of 'weclubbing_theme.dart';
 @immutable
 class WBColorSchemeData with Diagnosticable {
   /// 构造
-  factory WBColorSchemeData({
-    Color? c_0_0,
-    Color? c_0_1,
-    Color? c_0_2,
-    Color? c_0_3,
-    Color? c_0_4,
-    Color? c_0_5,
-    Color? c_1_0,
-    Color? c_2_0,
-    Color? c_2_1,
-    Color? c_3_0,
-    Color? c_8_0,
-    Color? c_8_1,
-    Color? c_8_2,
-    Color? c_8_3,
-    Color? c_8_4,
-    Color? c_8_5,
-    Color? c_8_6,
-    Color? c_8_7,
-    Color? c_9_0,
-    Color? c_9_1,
-    Shadow? shadow,
-  }) =>
-      WBColorSchemeData.light();
-
-  /// 亮色
-  factory WBColorSchemeData.light() => const WBColorSchemeData._(
-        c_0_0: Color(0xE6000000),
-        c_0_1: Color(0xCC000000),
-        c_0_2: Color(0xB3000000),
-        c_0_3: Color(0x99000000),
-        c_0_4: Color(0x80000000),
-        c_0_5: Color(0x66000000),
-        c_1_0: Color(0xFF2E6DFF),
-        c_2_0: Color(0xFF5ABDFF),
-        c_2_1: Color(0xFFFF6300),
-        c_3_0: Color(0xFFFF3B30),
-        c_8_0: Color(0xFF000000),
-        c_8_1: Color(0xFF27292B),
-        c_8_2: Color(0xFF858C96),
-        c_8_3: Color(0xFFABB1B8),
-        c_8_4: Color(0xFFDADEE2),
-        c_8_5: Color(0xFFF1F2F5),
-        c_8_6: Color(0xFFF8F8F8),
-        c_8_7: Color(0xFFFFFFFF),
-        c_9_0: Color(0x242E6DFF),
-        c_9_1: Color(0x24FF6300),
-        shadow: Shadow(
-          color: Color(0x1F27292B),
-          offset: Offset(0, 4),
-          blurRadius: 16,
-        ),
-      );
-
-  /// 暗色
-  factory WBColorSchemeData.dark() => const WBColorSchemeData._(
-        c_0_0: Color(0xE6000000),
-        c_0_1: Color(0xCC000000),
-        c_0_2: Color(0xB3000000),
-        c_0_3: Color(0x99000000),
-        c_0_4: Color(0x80000000),
-        c_0_5: Color(0x66000000),
-        c_1_0: Color(0xFF2E6DFF),
-        c_2_0: Color(0xFF5ABDFF),
-        c_2_1: Color(0xFFFF6300),
-        c_3_0: Color(0xFFFF3B30),
-        c_8_0: Color(0xFF000000),
-        c_8_1: Color(0xFF27292B),
-        c_8_2: Color(0xFF858C96),
-        c_8_3: Color(0xFFABB1B8),
-        c_8_4: Color(0xFFDADEE2),
-        c_8_5: Color(0xFFF1F2F5),
-        c_8_6: Color(0xFFF8F8F8),
-        c_8_7: Color(0xFFFFFFFF),
-        c_9_0: Color(0x242E6DFF),
-        c_9_1: Color(0x24FF6300),
-        shadow: Shadow(
-          color: Color(0x1F27292B),
-          offset: Offset(0, 4),
-          blurRadius: 16,
-        ),
-      );
-
-  const WBColorSchemeData._({
+  const WBColorSchemeData({
     required this.c_0_0,
     required this.c_0_1,
     required this.c_0_2,
@@ -112,6 +29,62 @@ class WBColorSchemeData with Diagnosticable {
     required this.c_9_1,
     required this.shadow,
   });
+
+  /// 亮色
+  const WBColorSchemeData.light()
+      : c_0_0 = const Color(0xE6000000),
+        c_0_1 = const Color(0xCC000000),
+        c_0_2 = const Color(0xB3000000),
+        c_0_3 = const Color(0x99000000),
+        c_0_4 = const Color(0x80000000),
+        c_0_5 = const Color(0x66000000),
+        c_1_0 = const Color(0xFF2E6DFF),
+        c_2_0 = const Color(0xFF5ABDFF),
+        c_2_1 = const Color(0xFFFF6300),
+        c_3_0 = const Color(0xFFFF3B30),
+        c_8_0 = const Color(0xFF000000),
+        c_8_1 = const Color(0xFF27292B),
+        c_8_2 = const Color(0xFF858C96),
+        c_8_3 = const Color(0xFFABB1B8),
+        c_8_4 = const Color(0xFFDADEE2),
+        c_8_5 = const Color(0xFFF1F2F5),
+        c_8_6 = const Color(0xFFF8F8F8),
+        c_8_7 = const Color(0xFFFFFFFF),
+        c_9_0 = const Color(0x242E6DFF),
+        c_9_1 = const Color(0x24FF6300),
+        shadow = const Shadow(
+          color: Color(0x1F27292B),
+          offset: Offset(0, 4),
+          blurRadius: 16,
+        );
+
+  /// 暗色
+  const WBColorSchemeData.dark()
+      : c_0_0 = const Color(0xE6000000),
+        c_0_1 = const Color(0xCC000000),
+        c_0_2 = const Color(0xB3000000),
+        c_0_3 = const Color(0x99000000),
+        c_0_4 = const Color(0x80000000),
+        c_0_5 = const Color(0x66000000),
+        c_1_0 = const Color(0xFF2E6DFF),
+        c_2_0 = const Color(0xFF5ABDFF),
+        c_2_1 = const Color(0xFFFF6300),
+        c_3_0 = const Color(0xFFFF3B30),
+        c_8_0 = const Color(0xFF000000),
+        c_8_1 = const Color(0xFF27292B),
+        c_8_2 = const Color(0xFF858C96),
+        c_8_3 = const Color(0xFFABB1B8),
+        c_8_4 = const Color(0xFFDADEE2),
+        c_8_5 = const Color(0xFFF1F2F5),
+        c_8_6 = const Color(0xFFF8F8F8),
+        c_8_7 = const Color(0xFFFFFFFF),
+        c_9_0 = const Color(0x242E6DFF),
+        c_9_1 = const Color(0x24FF6300),
+        shadow = const Shadow(
+          color: Color(0x1F27292B),
+          offset: Offset(0, 4),
+          blurRadius: 16,
+        );
 
   /// 灰度特殊颜色
   final Color c_0_0;
@@ -452,7 +425,7 @@ class WBColorSchemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    final defaultTheme = WBColorSchemeData.light();
+    const defaultTheme = WBColorSchemeData.light();
     properties
         .add(ColorProperty('c_0_0', c_0_0, defaultValue: defaultTheme.c_0_0));
     properties
@@ -495,7 +468,8 @@ class WBColorSchemeData with Diagnosticable {
         .add(ColorProperty('c_9_0', c_9_0, defaultValue: defaultTheme.c_9_0));
     properties
         .add(ColorProperty('c_9_1', c_9_1, defaultValue: defaultTheme.c_9_1));
-    // shadow
+
+    /// TODO shadow
   }
 }
 

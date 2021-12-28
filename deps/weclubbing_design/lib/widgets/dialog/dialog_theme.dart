@@ -9,16 +9,11 @@ class DSDialogThemeData with Diagnosticable {
     this.borderRadius,
     this.width,
     this.minHeight,
-    this.titleColor,
-    this.titleFontSize,
-    this.messageColor,
-    this.messageFontSize,
-    this.labelColor,
-    this.labelFontSize,
-    this.cancelButtonColor,
-    this.cancelButtonFontSize,
-    this.confirmButtonColor,
-    this.confirmButtonFontSize,
+    this.titleTextStyle,
+    this.messageTextStyle,
+    this.labelTextStyle,
+    this.canceTextStyle,
+    this.confirmTextStyle,
     this.titleHeight,
     this.buttonHeight,
     this.buttonActiveColor,
@@ -37,16 +32,46 @@ class DSDialogThemeData with Diagnosticable {
     this.borderRadius = 12,
     this.width = 280,
     this.minHeight = 160,
-    this.titleColor = const Color(0xFF27292B),
-    this.titleFontSize = 15,
-    this.messageColor = const Color(0xFF27292B),
-    this.messageFontSize = 14,
-    this.labelColor = const Color(0xFF858C96),
-    this.labelFontSize = 13,
-    this.cancelButtonColor = const Color(0xFF27292B),
-    this.cancelButtonFontSize = 14,
-    this.confirmButtonColor = const Color(0xFF2E6DFF),
-    this.confirmButtonFontSize = 14,
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.light titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      color: wbTypographyLightColor,
+    ),
+    this.messageTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.light messageTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
+    this.labelTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.light labelTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w400,
+      color: Color(0xFF858C96),
+    ),
+    this.canceTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.light canceTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF27292B),
+    ),
+    this.confirmTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.light confirmTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
     this.titleHeight = 64,
     this.buttonHeight = 44,
     this.buttonActiveColor = const Color(0xFFF1F2F5),
@@ -66,16 +91,46 @@ class DSDialogThemeData with Diagnosticable {
     this.borderRadius = 12,
     this.width = 280,
     this.minHeight = 160,
-    this.titleColor = const Color(0xFF27292B),
-    this.titleFontSize = 15,
-    this.messageColor = const Color(0xFF27292B),
-    this.messageFontSize = 14,
-    this.labelColor = const Color(0xFF858C96),
-    this.labelFontSize = 13,
-    this.cancelButtonColor = const Color(0xFF27292B),
-    this.cancelButtonFontSize = 14,
-    this.confirmButtonColor = const Color(0xFF2E6DFF),
-    this.confirmButtonFontSize = 14,
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.dark titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 15,
+      fontWeight: FontWeight.w600,
+      color: wbTypographyDarkColor,
+    ),
+    this.messageTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.dark messageTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
+    this.labelTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.dark labelTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w400,
+      color: Color(0xFF858C96),
+    ),
+    this.canceTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.dark canceTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF27292B),
+    ),
+    this.confirmTextStyle = const TextStyle(
+      debugLabel: 'DSDialogThemeData.dark confirmTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
     this.titleHeight = 64,
     this.buttonHeight = 44,
     this.buttonActiveColor = const Color(0xFFF1F2F5),
@@ -101,35 +156,20 @@ class DSDialogThemeData with Diagnosticable {
   /// 最小高度
   final double? minHeight;
 
-  /// 标题文本颜色
-  final Color? titleColor;
+  /// 标题文本样式
+  final TextStyle? titleTextStyle;
 
-  /// 标题文本大小
-  final double? titleFontSize;
+  /// 消息文本样式
+  final TextStyle? messageTextStyle;
 
-  /// 消息文本颜色
-  final Color? messageColor;
+  /// 说明文本样式
+  final TextStyle? labelTextStyle;
 
-  /// 消息文本大小
-  final double? messageFontSize;
+  /// 取消文本样式
+  final TextStyle? canceTextStyle;
 
-  /// 说明文本颜色
-  final Color? labelColor;
-
-  /// 说明文本大小
-  final double? labelFontSize;
-
-  /// 取消文本颜色
-  final Color? cancelButtonColor;
-
-  /// 取消文本大小
-  final double? cancelButtonFontSize;
-
-  /// 确认文本颜色
-  final Color? confirmButtonColor;
-
-  /// 确认文本大小
-  final double? confirmButtonFontSize;
+  /// 确认文本样式
+  final TextStyle? confirmTextStyle;
 
   /// 标题高度
   final double? titleHeight;
@@ -167,16 +207,11 @@ class DSDialogThemeData with Diagnosticable {
     double? borderRadius,
     double? width,
     double? minHeight,
-    Color? titleColor,
-    double? titleFontSize,
-    Color? messageColor,
-    double? messageFontSize,
-    Color? labelColor,
-    double? labelFontSize,
-    Color? cancelButtonColor,
-    double? cancelButtonFontSize,
-    Color? confirmButtonColor,
-    double? confirmButtonFontSize,
+    TextStyle? titleTextStyle,
+    TextStyle? messageTextStyle,
+    TextStyle? labelTextStyle,
+    TextStyle? canceTextStyle,
+    TextStyle? confirmTextStyle,
     double? titleHeight,
     double? buttonHeight,
     Color? buttonActiveColor,
@@ -193,17 +228,11 @@ class DSDialogThemeData with Diagnosticable {
       borderRadius: borderRadius ?? this.borderRadius,
       width: width ?? this.width,
       minHeight: minHeight ?? this.minHeight,
-      titleColor: titleColor ?? this.titleColor,
-      titleFontSize: titleFontSize ?? this.titleFontSize,
-      messageColor: messageColor ?? this.messageColor,
-      messageFontSize: messageFontSize ?? this.messageFontSize,
-      labelColor: labelColor ?? this.labelColor,
-      labelFontSize: labelFontSize ?? this.labelFontSize,
-      cancelButtonColor: cancelButtonColor ?? this.cancelButtonColor,
-      cancelButtonFontSize: cancelButtonFontSize ?? this.cancelButtonFontSize,
-      confirmButtonColor: confirmButtonColor ?? this.confirmButtonColor,
-      confirmButtonFontSize:
-          confirmButtonFontSize ?? this.confirmButtonFontSize,
+      titleTextStyle: titleTextStyle ?? this.titleTextStyle,
+      messageTextStyle: messageTextStyle ?? this.messageTextStyle,
+      labelTextStyle: labelTextStyle ?? this.labelTextStyle,
+      canceTextStyle: canceTextStyle ?? this.canceTextStyle,
+      confirmTextStyle: confirmTextStyle ?? this.confirmTextStyle,
       titleHeight: titleHeight ?? this.titleHeight,
       buttonHeight: buttonHeight ?? this.buttonHeight,
       buttonActiveColor: buttonActiveColor ?? this.buttonActiveColor,
@@ -224,16 +253,11 @@ class DSDialogThemeData with Diagnosticable {
       borderRadius: other?.borderRadius,
       width: other?.width,
       minHeight: other?.minHeight,
-      titleColor: other?.titleColor,
-      titleFontSize: other?.titleFontSize,
-      messageColor: other?.messageColor,
-      messageFontSize: other?.messageFontSize,
-      labelColor: other?.labelColor,
-      labelFontSize: other?.labelFontSize,
-      cancelButtonColor: other?.cancelButtonColor,
-      cancelButtonFontSize: other?.cancelButtonFontSize,
-      confirmButtonColor: other?.confirmButtonColor,
-      confirmButtonFontSize: other?.confirmButtonFontSize,
+      titleTextStyle: other?.titleTextStyle,
+      messageTextStyle: other?.messageTextStyle,
+      labelTextStyle: other?.labelTextStyle,
+      canceTextStyle: other?.canceTextStyle,
+      confirmTextStyle: other?.confirmTextStyle,
       titleHeight: other?.titleHeight,
       buttonHeight: other?.buttonHeight,
       buttonActiveColor: other?.buttonActiveColor,
@@ -256,20 +280,13 @@ class DSDialogThemeData with Diagnosticable {
       borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
       width: lerpDouble(a?.width, b?.width, t),
       minHeight: lerpDouble(a?.minHeight, b?.minHeight, t),
-      titleColor: Color.lerp(a?.titleColor, b?.titleColor, t),
-      titleFontSize: lerpDouble(a?.titleFontSize, b?.titleFontSize, t),
-      messageColor: Color.lerp(a?.messageColor, b?.messageColor, t),
-      messageFontSize: lerpDouble(a?.messageFontSize, b?.messageFontSize, t),
-      labelColor: Color.lerp(a?.labelColor, b?.labelColor, t),
-      labelFontSize: lerpDouble(a?.labelFontSize, b?.labelFontSize, t),
-      cancelButtonColor:
-          Color.lerp(a?.cancelButtonColor, b?.cancelButtonColor, t),
-      cancelButtonFontSize:
-          lerpDouble(a?.cancelButtonFontSize, b?.cancelButtonFontSize, t),
-      confirmButtonColor:
-          Color.lerp(a?.confirmButtonColor, b?.confirmButtonColor, t),
-      confirmButtonFontSize:
-          lerpDouble(a?.confirmButtonFontSize, b?.confirmButtonFontSize, t),
+      titleTextStyle: TextStyle.lerp(a?.titleTextStyle, b?.titleTextStyle, t),
+      messageTextStyle:
+          TextStyle.lerp(a?.messageTextStyle, b?.messageTextStyle, t),
+      labelTextStyle: TextStyle.lerp(a?.labelTextStyle, b?.labelTextStyle, t),
+      canceTextStyle: TextStyle.lerp(a?.canceTextStyle, b?.canceTextStyle, t),
+      confirmTextStyle:
+          TextStyle.lerp(a?.confirmTextStyle, b?.confirmTextStyle, t),
       titleHeight: lerpDouble(a?.titleHeight, b?.titleHeight, t),
       buttonHeight: lerpDouble(a?.buttonHeight, b?.buttonHeight, t),
       buttonActiveColor:
@@ -292,16 +309,11 @@ class DSDialogThemeData with Diagnosticable {
       borderRadius,
       width,
       minHeight,
-      titleColor,
-      titleFontSize,
-      messageColor,
-      messageFontSize,
-      labelColor,
-      labelFontSize,
-      cancelButtonColor,
-      cancelButtonFontSize,
-      confirmButtonColor,
-      confirmButtonFontSize,
+      titleTextStyle,
+      messageTextStyle,
+      labelTextStyle,
+      canceTextStyle,
+      confirmTextStyle,
       titleHeight,
       buttonHeight,
       buttonActiveColor,
@@ -325,16 +337,11 @@ class DSDialogThemeData with Diagnosticable {
         other.borderRadius == borderRadius &&
         other.width == width &&
         other.minHeight == minHeight &&
-        other.titleColor == titleColor &&
-        other.titleFontSize == titleFontSize &&
-        other.messageColor == messageColor &&
-        other.messageFontSize == messageFontSize &&
-        other.labelColor == labelColor &&
-        other.labelFontSize == labelFontSize &&
-        other.cancelButtonColor == cancelButtonColor &&
-        other.cancelButtonFontSize == cancelButtonFontSize &&
-        other.confirmButtonColor == confirmButtonColor &&
-        other.confirmButtonFontSize == confirmButtonFontSize &&
+        other.titleTextStyle == titleTextStyle &&
+        other.messageTextStyle == messageTextStyle &&
+        other.labelTextStyle == labelTextStyle &&
+        other.canceTextStyle == canceTextStyle &&
+        other.confirmTextStyle == confirmTextStyle &&
         other.titleHeight == titleHeight &&
         other.buttonHeight == buttonHeight &&
         other.buttonActiveColor == buttonActiveColor &&
@@ -359,30 +366,20 @@ class DSDialogThemeData with Diagnosticable {
         .add(DiagnosticsProperty<double>('width', width, defaultValue: null));
     properties.add(DiagnosticsProperty<double>('minHeight', minHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('titleColor', titleColor,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'titleTextStyle', titleTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('titleFontSize', titleFontSize,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'messageTextStyle', messageTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('messageColor', messageColor,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'labelTextStyle', labelTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'messageFontSize', messageFontSize,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'canceTextStyle', canceTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('labelColor', labelColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('labelFontSize', labelFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'cancelButtonColor', cancelButtonColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cancelButtonFontSize', cancelButtonFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'confirmButtonColor', confirmButtonColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'confirmButtonFontSize', confirmButtonFontSize,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'confirmTextStyle', confirmTextStyle,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('titleHeight', titleHeight,
         defaultValue: null));

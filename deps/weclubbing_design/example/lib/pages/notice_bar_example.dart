@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/widgets/notice_bar/notice_bar.dart';
-import 'package:weclubbing_design_example/constants/page_keys.dart';
 
+import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
+
+///
 @GetXRouteGetPage(
     name: DesignWidgetExamplePageKeys.designWidgetNoticeBarExample)
 class NoticeBarExample extends GetView<dynamic> {

@@ -54,9 +54,33 @@ class DSTheme extends StatelessWidget {
   /// 构造
   const DSTheme({
     Key? key,
+
+    /// [WBTheme]
+    this.wbThemedata,
+    this.design,
+    this.autoTextSize = true,
+    this.onAdapterChange,
+
+    /// [DSTheme]
     required this.data,
     required this.builder,
   }) : super(key: key);
+
+  /// [WBTheme]
+
+  /// 自定义主题数据
+  final WBThemeData? wbThemedata;
+
+  /// 设计稿尺寸(pt/dp)
+  final WBDesign? design;
+
+  /// 是否随系统字体大小
+  final bool autoTextSize;
+
+  /// 适配器变化
+  final VoidCallback? onAdapterChange;
+
+  /// [DSTheme]
 
   /// 自定义主题数据
   final DSThemeData data;
@@ -79,6 +103,10 @@ class DSTheme extends StatelessWidget {
     // 初始化遮罩
     final transitionBuilder = DSOverlayInit();
     return WBTheme(
+      data: wbThemedata,
+      design: design,
+      autoTextSize: autoTextSize,
+      onAdapterChange: onAdapterChange,
       child: _InheritedTheme(
         theme: this,
         child: builder(
