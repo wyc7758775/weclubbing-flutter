@@ -74,11 +74,15 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
         skuPop();
       });
     } else {
-      if (_goodsFormController.editGoodsInfo != null &&
-          _goodsFormController.editGoodsInfo!.product != null &&
-          _goodsFormController.editGoodsInfo!.product!.code != null) {
-        _goodsFormSkuCustomController.getProductSpecList(
-            _goodsFormController.editGoodsInfo!.product!.code!);
+      //获取sku规格
+      String? productCode;
+      if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+        productCode = _goodsFormController.editGoodsInfo?.product?.code;
+      } else {
+        productCode = _goodsFormController.editProductInfo?.code;
+      }
+      if (productCode != null) {
+        _goodsFormSkuCustomController.getProductSpecList(productCode);
       }
     }
   }

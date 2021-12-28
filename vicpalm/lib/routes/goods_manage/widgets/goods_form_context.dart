@@ -7,6 +7,7 @@ import 'package:weclubbing_design/widgets/cell/cell.dart';
 import 'package:weclubbing_design/widgets/divider/divider.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///
 class GoodsFormContext extends StatelessWidget {
@@ -19,6 +20,7 @@ class GoodsFormContext extends StatelessWidget {
   @override
   Widget build (BuildContext context) {
     return Container(
+        margin: EdgeInsets.only(top: context.wbSize.s10),
         color: Colors.white,
         child: DSFieldTheme(
             data: DSFieldThemeData(titleWidth: 70, paddingContent: 10),

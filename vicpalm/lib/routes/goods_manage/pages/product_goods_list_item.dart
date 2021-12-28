@@ -314,7 +314,8 @@ class ProductGoodsListItem extends StatelessWidget {
           if (!isEstate)
             DSButton(
               text: "编辑",
-              onPress: () {},
+              onPress: () => _productManageController.navRouters('编辑货源',
+                  code: item.code, typeCode: item.typeCode),
             ),
           const SizedBox(
             width: 16,
@@ -400,18 +401,14 @@ class ProductGoodsListItem extends StatelessWidget {
         )
       ],
       popoverBuilder: (context) {
-        void onPress(String key) {
-          // ignore: avoid_print
-          print(key);
-        }
-
         bool isEstate = item.typeCode == 'estate';
         return DSPopoverActions(
           children: <Widget>[
             if (!isEstate)
               DSPopoverAction(
                 text: '编辑货源',
-                onPress: () => onPress('编辑货源'),
+                onPress: () => _productManageController.navRouters('编辑货源',
+                    code: item.code, typeCode: item.typeCode),
               ),
             DSPopoverAction(
               text: strStatusOp,
@@ -419,7 +416,7 @@ class ProductGoodsListItem extends StatelessWidget {
             ),
             DSPopoverAction(
               text: '查看在售',
-              onPress: () => onPress('查看在售'),
+              onPress: () => _productManageController.navRouters('查看在售'),
             ),
             if (!isEstate)
               DSPopoverAction(

@@ -19,4 +19,10 @@ class SettleHtmlKeys {
   /// 分次缴纳说明
   static const String paymentExplain =
       "https://oss.vicpalm.com/static/weclubbing/protocol-zcrs/payment_explain.html";
+
+  ///入驻服务功能 列表页
+  static const String settleInServices =
+      "http://h5.vicpalm.com/weclubbing/businessInchoosing";
+  //checkinServices:"http://h5.vicpalm.com/weclubbing/businessInchoosing",
+  //checkinServicesTest:"http://h5.vicpalm.com/testprojectonline/businessInchoosing",
 }

@@ -2,9 +2,14 @@
 class ShareInviteEntity {
   ///外部把必传的传进来就行
   ShareInviteEntity(
-      {this.role, this.userId, this.clerkCode, this.invite = true})
+      {this.role,
+      this.userId,
+      this.clerkCode,
+      this.merchantCode,
+      this.invite = true})
       : assert(role != null && role.isNotEmpty),
         assert(clerkCode != null && clerkCode.isNotEmpty),
+        assert(merchantCode != null && merchantCode.isNotEmpty),
         assert(userId != null && userId.isNotEmpty);
 
   ///对象转实体Map
@@ -15,6 +20,7 @@ class ShareInviteEntity {
     data['userId'] = userId;
     data['clerkCode'] = clerkCode;
     data['higherLevelCode'] = higherLevelCode;
+    data['merchantCode'] = merchantCode;
     data['clerk_code'] = clerk_code;
     data['shareType'] = shareType;
     data['key'] = key;
@@ -35,6 +41,9 @@ class ShareInviteEntity {
 
   ///分享人编码
   String? clerkCode;
+
+  ///企业code
+  String? merchantCode;
 
   ///可能h5在用，用户编码
   String? higherLevelCode;

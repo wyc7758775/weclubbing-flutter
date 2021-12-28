@@ -138,8 +138,8 @@ mixin SettleInService {
   ///取消支付
   Future<bool> canCelPayStepInfo() async {
     try {
-      final result = await ApiClient()
-          .getResult<dynamic>(path: SettleInApi.batchCancel, showLoading: true);
+      final result = await ApiClient().postResult<dynamic>(
+          path: SettleInApi.batchCancel, showLoading: true);
       if (result.result) {
         return true;
       }

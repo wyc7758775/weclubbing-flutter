@@ -108,7 +108,7 @@ class ImageRightLeftRow extends StatelessWidget {
                     ],
                   ),
                 SizedBox(
-                    width: 190,
+                    width: 186,
                     child: Row(
                       children: [
                         Text(

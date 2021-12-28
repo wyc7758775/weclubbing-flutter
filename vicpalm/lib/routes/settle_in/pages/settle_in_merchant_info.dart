@@ -414,8 +414,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                                         child: Row(
                                           children: [
                                             const SizedBox(
-                                              height: 50,
-                                            ),
+                                                height: 50, width: 8),
                                             DSImage.asset(
                                               "assets/images/settlein/icon_circle_question.png",
                                               width: 14,
@@ -552,6 +551,13 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///营业执照
   Widget getDocs() {
     return Obx(() {
+      String typeStr = "营业执照备案";
+      if (_userController.merchantInfo.merchantType ==
+          SettleTypeKeys.official) {
+        typeStr = "邀请函";
+      } else if (_controller.nature.value == 0) {
+        typeStr = "个人身份证";
+      }
       final img = _controller.identificationImg;
       return Container(
         padding: EdgeInsets.zero,
@@ -569,7 +575,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   children: [
                     ImageRightLeftRow(
                       imagePath: "assets/images/settlein/icon_name.png",
-                      leftText: "营业执照备案",
+                      leftText: typeStr,
                       leftStyle: context.t16.normal,
                       warnText: _controller.getFailDetail("docs"),
                       examineStatus:
@@ -610,94 +616,98 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
   ///承诺书
   Widget getCommitment() {
     return Obx(() {
-      if (_controller.nature.value == 0) return Row();
-      return Container(
-        padding: EdgeInsets.zero,
-        child: Column(
-          children: [
-            Container(
-                padding: const EdgeInsets.only(
-                    top: 8, bottom: 8, right: 16, left: 16),
-                decoration: BoxDecoration(
-                    color: context.color_ffffff,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(12),
-                    )),
-                child: Column(
-                  children: [
-                    Row(
-                      children: [
-                        DSImage.asset("assets/images/settlein/icon_name.png",
-                            width: 20, height: 20),
-                        SizedBox(width: context.wbSize.s12),
-                        Text(
-                          "合法经营承诺书",
-                          style: context.t16.normal,
-                        ),
-                        const Expanded(child: SizedBox()),
-                        SizedBox(
-                          width: 30,
-                          child: DSCheckbox(
-                            mainAxisSize: MainAxisSize.min,
-                            padding: EdgeInsets.zero,
-                            value: _controller.commitment.value,
-                            onChanged: (val) {
-                              ///赋值
-                              if (val != null) {
-                                _controller.commitment.value = val;
-                              }
-                            },
+      final nature = _controller.nature.value;
+      if (nature == 1) {
+        return Row();
+      } else {
+        return Container(
+          padding: EdgeInsets.zero,
+          child: Column(
+            children: [
+              Container(
+                  padding: const EdgeInsets.only(
+                      top: 8, bottom: 8, right: 16, left: 16),
+                  decoration: BoxDecoration(
+                      color: context.color_ffffff,
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(12),
+                      )),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          DSImage.asset("assets/images/settlein/icon_name.png",
+                              width: 20, height: 20),
+                          SizedBox(width: context.wbSize.s12),
+                          Text(
+                            "合法经营承诺书",
+                            style: context.t16.normal,
                           ),
-                        ),
-                        Text(
-                          "已阅读并同意",
-                          style: context.t12.light,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 8,
-                    ),
-                    DSTouchable(
-                        onPress: () {
-                          Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
-                              parameters: {
-                                "url": SettleHtmlKeys.commitmentLetter,
-                                "title": "合法经营承诺书"
-                              });
-                        },
-                        child: SizedBox(
-                          width: 327,
-                          height: 123,
-                          child: Stack(
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  DSImage.asset(
-                                      "assets/images/settlein/commitmentLetter.png",
-                                      width: 327,
-                                      height: 123),
-                                ],
-                              ),
-                              Align(
-                                alignment: Alignment.bottomCenter,
-                                child: Text(
-                                  "点击查看",
-                                  style: context.t14.light,
+                          const Expanded(child: SizedBox()),
+                          SizedBox(
+                            width: 30,
+                            child: DSCheckbox(
+                              mainAxisSize: MainAxisSize.min,
+                              padding: EdgeInsets.zero,
+                              value: _controller.commitment.value,
+                              onChanged: (val) {
+                                ///赋值
+                                if (val != null) {
+                                  _controller.commitment.value = val;
+                                }
+                              },
+                            ),
+                          ),
+                          Text(
+                            "已阅读并同意",
+                            style: context.t12.light,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      DSTouchable(
+                          onPress: () {
+                            Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                                parameters: {
+                                  "url": SettleHtmlKeys.commitmentLetter,
+                                  "title": "合法经营承诺书"
+                                });
+                          },
+                          child: SizedBox(
+                            width: 327,
+                            height: 123,
+                            child: Stack(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    DSImage.asset(
+                                        "assets/images/settlein/commitmentLetter.png",
+                                        width: 327,
+                                        height: 123),
+                                  ],
                                 ),
-                              ),
-                            ],
-                          ),
-                        )),
-                  ],
-                )),
-            const SizedBox(
-              height: 12,
-            ),
-          ],
-        ),
-      );
+                                Align(
+                                  alignment: Alignment.bottomCenter,
+                                  child: Text(
+                                    "点击查看",
+                                    style: context.t14.light,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )),
+                    ],
+                  )),
+              const SizedBox(
+                height: 12,
+              ),
+            ],
+          ),
+        );
+      }
     });
   }
 }

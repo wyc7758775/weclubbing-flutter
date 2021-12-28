@@ -6,9 +6,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/step_pay_info_ent
 import 'package:com_weclubbing_vicpalm/routes/settle_in/services/settle_in_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/toast/toast.dart';
 
-/// 分布支付控制器
+/// 分步支付控制器
 class StepInfoController extends GetxController with SettleInService {
   ///
   StepInfoController();
@@ -18,7 +17,7 @@ class StepInfoController extends GetxController with SettleInService {
   ///
   final _payController = Get.put(PayController());
 
-  ///分不支付信息
+  ///分步支付信息
   final _stepInfo = StepPayInfoEntity().obs;
 
   ///
@@ -28,13 +27,22 @@ class StepInfoController extends GetxController with SettleInService {
     _stepInfo.value = info;
   }
 
-  ///
+  ///支付步骤
   final _payStepInfoIndex = 0.obs;
 
   ///
   int get payStepInfoIndex => _payStepInfoIndex.value;
   set payStepInfoIndex(int index) {
     _payStepInfoIndex.value = index;
+  }
+
+  ///支付成功步骤
+  final _paySuccessStep = 0.obs;
+
+  ///
+  int get paySuccessStep => _paySuccessStep.value;
+  set paySuccessStep(int index) {
+    _paySuccessStep.value = index;
   }
 
   ///  初始化
@@ -50,6 +58,22 @@ class StepInfoController extends GetxController with SettleInService {
     final result = await merchantPayStepInfo();
     _stepInfo(result);
     _payStepInfoIndex(stepInfo.stepIndex);
+
+    ///判断是否还有需要支付的东西，没有退出；
+    final step = stepInfo.step ?? 0;
+    if (stepInfo.status == 1 || step == 0) {
+      DSDialog.show(
+          titleText: "提示",
+          cancelText: null,
+          clickClose: false,
+          messageText: "您已完成缴费步骤，点击确定退出",
+          onConfirm: () {
+            /// 退出
+            Get.until((route) {
+              return Get.currentRoute == HomePageKeys.home;
+            });
+          });
+    }
   }
 
   ///取消支付
@@ -57,6 +81,10 @@ class StepInfoController extends GetxController with SettleInService {
     final result = await canCelPayStepInfo();
     if (result) {
       DSToast.show(text: '取消成功');
+
+      ///刷新用户数据
+      _userController.getUserInfo();
+      _userController.getMerchantInfo();
       Get.until((route) {
         return Get.currentRoute == HomePageKeys.home;
       });
@@ -69,6 +97,10 @@ class StepInfoController extends GetxController with SettleInService {
   void payOrder() async {
     if (stepInfo.stepList != null && stepInfo.stepList!.isNotEmpty) {
       final step = stepInfo.stepList![0];
+      if (paySuccessStep == stepInfo.stepIndex) {
+        DSToast.show(text: '您已完成该步骤缴费，请等待步骤更新');
+        return;
+      }
       if (step.status == 1) {
         DSToast.show(text: '您已完成缴费步骤，无需再支付');
         return;
@@ -80,12 +112,14 @@ class StepInfoController extends GetxController with SettleInService {
             type: BuyType.merchantStep,
             callBack: (value) {
               if (value) {
+                ///刷新用户数据
                 _userController.getUserInfo();
                 _userController.getMerchantInfo();
+                _paySuccessStep(stepInfo.stepIndex);
+
+                ///刷新一次数据
+                initData();
                 DSToast.show(text: '支付成功');
-                Get.until((route) {
-                  return Get.currentRoute == HomePageKeys.home;
-                });
               }
             });
       }
