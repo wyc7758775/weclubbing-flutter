@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
@@ -402,6 +403,20 @@ class SettleInController extends GetxController with SettleInService {
       return;
     }
 
+    if (_userController.userInfo.merchantCode != "") {
+      DSDialog.show(
+          titleText: "提示",
+          cancelText: null,
+          messageText: "您已经入驻，请到续费升级页面进行企业升级",
+          onConfirm: () {
+            /// 退出
+            Get.until((route) {
+              return Get.currentRoute == HomePageKeys.home;
+            });
+          });
+      return;
+    }
+
     final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
     final array = <dynamic>[];
     for (int i = 0; i < xList.length; i++) {
@@ -538,12 +553,6 @@ class SettleInController extends GetxController with SettleInService {
             });
       }
     }
-
-    ///要判断是否有未完成支付订单
-    // if (_userController.userInfo.setpInfo != null &&
-    //     _userController.userInfo.setpInfo.stepType == SettleTypeKeys.stepOnlineOnce) {
-    //
-    // }
   }
 
   ///提交支付
