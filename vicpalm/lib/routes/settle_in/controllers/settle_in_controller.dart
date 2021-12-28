@@ -122,7 +122,15 @@ class SettleInController extends GetxController with SettleInService {
   final tagName = "".obs;
 
   ///入驻烈性
-  final checkInType = "".obs;
+  final _checkInType = "merchant".obs;
+
+  ///
+  String get checkInType => _checkInType.value;
+
+  ///
+  set checkInType(String type) {
+    _checkInType.value = type;
+  }
 
   ///推广人code
   final promoterCode = "".obs;
@@ -187,6 +195,9 @@ class SettleInController extends GetxController with SettleInService {
       _chooseItem(item);
       final defaultSelect = item.defaultSelect;
 
+      ///赋值
+      _checkInType(item.merchantType);
+
       ///初始化请求一次资费
       final array = <FeePayServicesEntity>[];
       if (defaultSelect != null) {
@@ -207,7 +218,7 @@ class SettleInController extends GetxController with SettleInService {
   ///获取资费,把页面传值传进来
   void getFeeInfo(String? promoterCode, String? ticketCode,
       List<FeePayServicesEntity>? services) async {
-    final merchantType = chooseItem.merchantType ?? "";
+    final merchantType = checkInType;
     final pCode = promoterCode ?? "";
     final tCode = ticketCode ?? "";
     final service = services ?? <FeePayServicesEntity>[];
@@ -222,7 +233,7 @@ class SettleInController extends GetxController with SettleInService {
   void setService(List<FeePayInfoServices>? services) {
     ///赋值servicesSelected
     final sers = services ?? <FeePayInfoServices>[];
-    final ndefault = <FeeItemDefaultSelect>[];
+    //final ndefault = <FeeItemDefaultSelect>[];
     final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
     for (var i = 0; i < xList.length; i++) {
       for (var j = 0; j < sers.length; j++) {
@@ -231,7 +242,8 @@ class SettleInController extends GetxController with SettleInService {
         }
       }
     }
-    servicesSelected(ndefault);
+
+    //servicesSelected(ndefault);
 
     ///把选中的赋值
     feedPayInfo.services = sers;
@@ -240,7 +252,7 @@ class SettleInController extends GetxController with SettleInService {
   ///标题
   void setSettleTitle() {
     String title = "企业入驻";
-    final type = chooseItem.merchantType ?? "";
+    final type = checkInType;
     if (type == SettleTypeKeys.channel || type == SettleTypeKeys.channelPro) {
       title = "品牌入驻";
     } else if (type == SettleTypeKeys.official) {
@@ -431,7 +443,7 @@ class SettleInController extends GetxController with SettleInService {
         services: const JsonEncoder().convert(array),
         ticketCode: ticketCode.value,
         promoterCode: promoterCode.value,
-        merchantType: chooseItem.merchantType,
+        merchantType: checkInType,
         checkInType: feedPayInfo.type,
         stepType: selectPayType.value,
         nature: 0,
@@ -485,7 +497,7 @@ class SettleInController extends GetxController with SettleInService {
         lat: _quickMapAddressController.lat,
         lng: _quickMapAddressController.lng,
         addr: _quickMapAddressController.address,
-        merchantType: chooseItem.merchantType,
+        merchantType: checkInType,
         checkInType: feedPayInfo.type,
         ticketCode: ticketCode.value,
         promoterCode: promoterCode.value,
@@ -500,12 +512,30 @@ class SettleInController extends GetxController with SettleInService {
             onConfirm: () {
               /// 直接调起支付
               _payController.paySubmit(
-                  model: params, type: BuyType.checkIn, callBack: (value) {});
+                  model: params,
+                  type: BuyType.checkIn,
+                  callBack: (value) {
+                    if (value) {
+                      _userController.getUserInfo();
+                      _userController.getMerchantInfo();
+                      DSToast.show(text: '提交成功');
+                      Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+                    }
+                  });
             });
       } else {
         /// 直接调起支付
         _payController.paySubmit(
-            model: params, type: BuyType.checkIn, callBack: (value) {});
+            model: params,
+            type: BuyType.checkIn,
+            callBack: (value) {
+              if (value) {
+                _userController.getUserInfo();
+                _userController.getMerchantInfo();
+                DSToast.show(text: '提交成功');
+                Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+              }
+            });
       }
     }
 

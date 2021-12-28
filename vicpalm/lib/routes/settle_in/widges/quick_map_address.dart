@@ -2,18 +2,14 @@ import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/location_manager.dart';
 import 'package:com_weclubbing_vicpalm/constants/app_config.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/address/controllers/edit_address_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/address/models/amap_pois_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/quick_map_address_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 import 'package:amap_flutter_base/amap_flutter_base.dart';
 
 /// 快速选择地址

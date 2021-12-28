@@ -1,24 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
-import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/pages/third_party_pay_popups.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/step_info_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/html_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
-import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/step_info_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/user_info_response_entity.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/checkbox/checkbox.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
@@ -77,9 +71,10 @@ class _SettleInStepInfo extends State<SettleInStepInfo> {
             if (item.status == 1) {
               stepType.add(PayStatus.finish);
             } else if (item.status == -1) {
-              if (userInfo.stepInfo!.stepIndex == item.step) {
+              final step = userInfo.stepInfo!.stepIndex ?? "1";
+              if (step == item.step) {
                 stepType.add(PayStatus.being);
-              } else if (userInfo.stepInfo!.stepIndex == item.step) {
+              } else if (step == item.step) {
                 stepType.add(PayStatus.wait);
               } else {
                 stepType.add(PayStatus.wait);
@@ -187,23 +182,28 @@ class _SettleInStepInfo extends State<SettleInStepInfo> {
                         const SizedBox(height: 30),
                         const ThirdPartyPayPopups(),
                         const SizedBox(height: 30),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.max,
-                          children: [
-                            Container(
+                        DSTouchable(
+                            onPress: () {
+                              _controller.payOrder();
+                            },
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                  color: context.color_primary,
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(99),
+                                  )),
                               padding:
-                                  const EdgeInsets.only(left: 12, right: 12),
-                              child: DSButton(
-                                size: DSButtonSize.large,
-                                type: DSButtonType.primary,
+                                  const EdgeInsets.only(left: 16, right: 16),
+                              child: Row(
                                 mainAxisSize: MainAxisSize.max,
-                                text: '继续支付',
-                                onPress: () {},
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text("继续支付",
+                                      style: context.t16.color_ffffff(context))
+                                ],
                               ),
-                            )
-                          ],
-                        ),
+                            )),
                         const SizedBox(height: 16),
                         DSTouchable(
                           onPress: () {

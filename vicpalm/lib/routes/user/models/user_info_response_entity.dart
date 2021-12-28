@@ -152,7 +152,7 @@ class UserInfoResponseDataStepInfo
   String? fee;
   int? steps;
   int? feePay;
-  int? stepIndex;
+  String? stepIndex;
   String? createdTime;
   String? stepType;
   String? stepTypeName;

@@ -765,7 +765,13 @@ class _UserWrapState extends State<UserWrap> {
         margin: EdgeInsets.symmetric(horizontal: DSCommonStyles.spacingMd),
         child: DSTouchable(
           onPress: () {
-            Get.toNamed<dynamic>(SettlePageKeys.settleIn);
+            ///有未完成支付订单，跳转到分布支付
+            if (_userController.userInfo.stepInfo != null &&
+                _userController.userInfo.stepInfo!.status != 1) {
+              Get.toNamed<dynamic>(SettlePageKeys.settleInStepInfo);
+            } else {
+              Get.toNamed<dynamic>(SettlePageKeys.settleIn);
+            }
           },
           child: DSImage.asset(
             'assets/images/merchant_enter_btn.png',
