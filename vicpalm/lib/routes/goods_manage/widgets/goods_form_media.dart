@@ -14,15 +14,17 @@ import 'package:weclubbing_theme/weclubbing_theme.dart';
 class GoodsFormMedia extends StatelessWidget {
   /// 表单控制器
   final _goodsFormController = Get.find<GoodsFormController>();
+
   /// 商品类型选择控制器
-  final _goodsTypeSelectController = Get.find<GoodsManageTypeSelectController>();
+  final _goodsTypeSelectController =
+      Get.find<GoodsManageTypeSelectController>();
 
   ///
   GoodsFormMedia({Key? key}) : super(key: key);
 
   @override
-  Widget build (BuildContext context) {
-    final cellThemeData = DSCellTheme.of(context);
+  Widget build(BuildContext context) {
+    // final cellThemeData = DSCellTheme.of(context);
     return Container(
       margin: EdgeInsets.only(top: context.wbSize.s10),
       color: context.color_white,
@@ -34,7 +36,8 @@ class GoodsFormMedia extends StatelessWidget {
             title: '视频图片',
           ),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: cellThemeData.cellHorizontalPadding ?? 0),
+            padding: EdgeInsets.zero,
+            // EdgeInsets.symmetric(horizontal: cellThemeData.padding ?? 0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -61,7 +64,8 @@ class GoodsFormMedia extends StatelessWidget {
                       }
                     }
                   },
-                  addBuilder: (BuildContext context, Size size, Function action) {
+                  addBuilder:
+                      (BuildContext context, Size size, Function action) {
                     return DSTouchable(
                       onPress: () {
                         action();
@@ -71,8 +75,8 @@ class GoodsFormMedia extends StatelessWidget {
                         height: size.height,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            border:
-                            Border.all(width: 0.5, color: DSColors.borderColor)),
+                            border: Border.all(
+                                width: 0.5, color: DSColors.borderColor)),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -83,8 +87,8 @@ class GoodsFormMedia extends StatelessWidget {
                             ),
                             const SizedBox(height: 6),
                             Text("视频(选填)",
-                                style:
-                                TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                                style: TextStyle(
+                                    color: DSColors.color_E5, fontSize: 10)),
                           ],
                         ),
                       ),
@@ -110,7 +114,8 @@ class GoodsFormMedia extends StatelessWidget {
                       }
                     }
                   },
-                  addBuilder: (BuildContext context, Size size, Function action) {
+                  addBuilder:
+                      (BuildContext context, Size size, Function action) {
                     return DSTouchable(
                       onPress: () {
                         action();
@@ -120,8 +125,8 @@ class GoodsFormMedia extends StatelessWidget {
                         height: size.height,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            border:
-                            Border.all(width: 0.5, color: DSColors.borderColor)),
+                            border: Border.all(
+                                width: 0.5, color: DSColors.borderColor)),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -132,8 +137,8 @@ class GoodsFormMedia extends StatelessWidget {
                             ),
                             const SizedBox(height: 6),
                             Text("轮播图",
-                                style:
-                                TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                                style: TextStyle(
+                                    color: DSColors.color_E5, fontSize: 10)),
                           ],
                         ),
                       ),
@@ -166,7 +171,8 @@ class GoodsFormMedia extends StatelessWidget {
                       }
                     }
                   },
-                  addBuilder: (BuildContext context, Size size, Function action) {
+                  addBuilder:
+                      (BuildContext context, Size size, Function action) {
                     return DSTouchable(
                       onPress: () {
                         action();
@@ -176,8 +182,8 @@ class GoodsFormMedia extends StatelessWidget {
                         height: size.height,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(8),
-                            border:
-                            Border.all(width: 0.5, color: DSColors.borderColor)),
+                            border: Border.all(
+                                width: 0.5, color: DSColors.borderColor)),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -188,8 +194,8 @@ class GoodsFormMedia extends StatelessWidget {
                             ),
                             const SizedBox(height: 6),
                             Text("轮播图",
-                                style:
-                                TextStyle(color: DSColors.color_E5, fontSize: 10)),
+                                style: TextStyle(
+                                    color: DSColors.color_E5, fontSize: 10)),
                           ],
                         ),
                       ),

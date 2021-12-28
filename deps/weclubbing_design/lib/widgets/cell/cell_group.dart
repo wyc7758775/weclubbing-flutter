@@ -47,8 +47,8 @@ class DSCellGroup extends StatelessWidget {
     final cellGroupThemeData = DSCellGroupTheme.of(context);
     final _border = Border(
       bottom: BorderSide(
-        width: cellGroupThemeData.cellGroupBorderWidth!,
-        color: cellGroupThemeData.cellGroupBorderColor!,
+        width: cellGroupThemeData.borderWidth!,
+        color: cellGroupThemeData.borderColor!,
       ),
     );
     return Column(
@@ -59,7 +59,7 @@ class DSCellGroup extends StatelessWidget {
           renderTitle(cellGroupThemeData),
         Container(
           decoration: BoxDecoration(
-            color: cellGroupThemeData.cellGroupBackgroundColor,
+            color: cellGroupThemeData.backgroundColor,
             border: _border,
           ),
           child: _hasChildren
@@ -76,11 +76,8 @@ class DSCellGroup extends StatelessWidget {
 
   /// 分组标题
   Widget renderTitle(DSCellGroupThemeData cellGroupThemeData) {
-    final _titleTextStyle = TextStyle(
-            color: cellGroupThemeData.cellGroupTitleColor,
-            fontSize: cellGroupThemeData.cellGroupTitleFontSize)
-        .merge(titleTextStyle)
-        .adaptTextStyle;
+    final _titleTextStyle =
+        titleTextStyle ?? cellGroupThemeData.titleTextStyle!.adaptTextStyle;
     Widget child;
     if (titleWidget != null) {
       child = titleWidget!;
@@ -88,11 +85,7 @@ class DSCellGroup extends StatelessWidget {
       child = Text(title!, style: _titleTextStyle);
     }
     return Container(
-      padding: padding ??
-          EdgeInsets.symmetric(
-            vertical: cellGroupThemeData.cellGroupTitleVerticalPadding!,
-            horizontal: cellGroupThemeData.cellGroupTitleHorizontalPadding!,
-          ),
+      padding: padding ?? cellGroupThemeData.titlePadding,
       alignment: Alignment.centerLeft,
       child: child,
     );

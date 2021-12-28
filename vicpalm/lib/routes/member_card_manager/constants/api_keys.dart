@@ -7,4 +7,8 @@ class MemberCardManagerApiKeys {
   /// 获取会员商家卡片详情
   static const String getMemberCardDetails =
       "/cloud/vip/system/vip/store/card/cardInfoForUser";
+
+  ///  会员卡积分、成长值列表
+  static const String getIntegralGrowth =
+      "/cloud/vip/system/vip/system/getOneVipUserHistory";
 }

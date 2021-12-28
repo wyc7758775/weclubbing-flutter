@@ -301,6 +301,8 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_enti
 import 'package:com_weclubbing_vicpalm/generated/json/fee_pay_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/merchant_info_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/growth_and_integral_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/order_batch_request.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/order_batch_request_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/customer_data_manager/models/customer_sources_list_entity.dart';
@@ -1303,6 +1305,14 @@ class JsonConvert<T> {
 				return merchantInfoMerchantTemplateFromJson(data as MerchantInfoMerchantTemplate, json) as T;
 			case MerchantInfoMerchantTemplates:
 				return merchantInfoMerchantTemplatesFromJson(data as MerchantInfoMerchantTemplates, json) as T;
+			case GrowthAndIntegral:
+				return growthAndIntegralFromJson(data as GrowthAndIntegral, json) as T;
+			case GrowthAndIntegralHistoryPageForClient:
+				return growthAndIntegralHistoryPageForClientFromJson(data as GrowthAndIntegralHistoryPageForClient, json) as T;
+			case GrowthAndIntegralHistoryPageForClientValue:
+				return growthAndIntegralHistoryPageForClientValueFromJson(data as GrowthAndIntegralHistoryPageForClientValue, json) as T;
+			case GrowthAndIntegralHistorySourceTypes:
+				return growthAndIntegralHistorySourceTypesFromJson(data as GrowthAndIntegralHistorySourceTypes, json) as T;
 			case OrderBatchRequest:
 				return orderBatchRequestFromJson(data as OrderBatchRequest, json) as T;
 			case CustomerSourcesListEntity:
@@ -2686,6 +2696,14 @@ class JsonConvert<T> {
 				return merchantInfoMerchantTemplateToJson(data as MerchantInfoMerchantTemplate);
 			case MerchantInfoMerchantTemplates:
 				return merchantInfoMerchantTemplatesToJson(data as MerchantInfoMerchantTemplates);
+			case GrowthAndIntegral:
+				return growthAndIntegralToJson(data as GrowthAndIntegral);
+			case GrowthAndIntegralHistoryPageForClient:
+				return growthAndIntegralHistoryPageForClientToJson(data as GrowthAndIntegralHistoryPageForClient);
+			case GrowthAndIntegralHistoryPageForClientValue:
+				return growthAndIntegralHistoryPageForClientValueToJson(data as GrowthAndIntegralHistoryPageForClientValue);
+			case GrowthAndIntegralHistorySourceTypes:
+				return growthAndIntegralHistorySourceTypesToJson(data as GrowthAndIntegralHistorySourceTypes);
 			case OrderBatchRequest:
 				return orderBatchRequestToJson(data as OrderBatchRequest);
 			case CustomerSourcesListEntity:
@@ -4464,6 +4482,18 @@ class JsonConvert<T> {
 		}
 		if(type == (MerchantInfoMerchantTemplates).toString()){
 			return MerchantInfoMerchantTemplates().fromJson(json);
+		}
+		if(type == (GrowthAndIntegral).toString()){
+			return GrowthAndIntegral().fromJson(json);
+		}
+		if(type == (GrowthAndIntegralHistoryPageForClient).toString()){
+			return GrowthAndIntegralHistoryPageForClient().fromJson(json);
+		}
+		if(type == (GrowthAndIntegralHistoryPageForClientValue).toString()){
+			return GrowthAndIntegralHistoryPageForClientValue().fromJson(json);
+		}
+		if(type == (GrowthAndIntegralHistorySourceTypes).toString()){
+			return GrowthAndIntegralHistorySourceTypes().fromJson(json);
 		}
 		if(type == (OrderBatchRequest).toString()){
 			return OrderBatchRequest().fromJson(json);
@@ -6537,6 +6567,18 @@ class JsonConvert<T> {
 		}
 		if(<MerchantInfoMerchantTemplates>[] is M){
 			return data.map<MerchantInfoMerchantTemplates>((e) => MerchantInfoMerchantTemplates().fromJson(e)).toList() as M;
+		}
+		if(<GrowthAndIntegral>[] is M){
+			return data.map<GrowthAndIntegral>((e) => GrowthAndIntegral().fromJson(e)).toList() as M;
+		}
+		if(<GrowthAndIntegralHistoryPageForClient>[] is M){
+			return data.map<GrowthAndIntegralHistoryPageForClient>((e) => GrowthAndIntegralHistoryPageForClient().fromJson(e)).toList() as M;
+		}
+		if(<GrowthAndIntegralHistoryPageForClientValue>[] is M){
+			return data.map<GrowthAndIntegralHistoryPageForClientValue>((e) => GrowthAndIntegralHistoryPageForClientValue().fromJson(e)).toList() as M;
+		}
+		if(<GrowthAndIntegralHistorySourceTypes>[] is M){
+			return data.map<GrowthAndIntegralHistorySourceTypes>((e) => GrowthAndIntegralHistorySourceTypes().fromJson(e)).toList() as M;
 		}
 		if(<OrderBatchRequest>[] is M){
 			return data.map<OrderBatchRequest>((e) => OrderBatchRequest().fromJson(e)).toList() as M;

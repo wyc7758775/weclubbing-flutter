@@ -549,9 +549,7 @@ userInfoResponseDataStepInfoFromJson(UserInfoResponseDataStepInfo data, Map<Stri
 				: json['feePay'].toInt();
 	}
 	if (json['stepIndex'] != null) {
-		data.stepIndex = json['stepIndex'] is String
-				? int.tryParse(json['stepIndex'])
-				: json['stepIndex'].toInt();
+		data.stepIndex = json['stepIndex'].toString();
 	}
 	if (json['createdTime'] != null) {
 		data.createdTime = json['createdTime'].toString();
