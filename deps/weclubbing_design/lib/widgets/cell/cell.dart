@@ -216,7 +216,7 @@ class DSCell extends StatelessWidget {
         child: Container(
           margin: cellThemeData.margin,
           decoration: BoxDecoration(border: _border),
-          constraints: BoxConstraints(minHeight: cellThemeData.minHeight!),
+          constraints: border ? BoxConstraints(minHeight: cellThemeData.minHeight!) : null,
           alignment: Alignment.center,
           child: Column(
             mainAxisSize: MainAxisSize.min,

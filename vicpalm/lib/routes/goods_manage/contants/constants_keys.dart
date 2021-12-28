@@ -65,6 +65,11 @@ class GoodsManageConstantsKeys {
     EventType.inreward: DSColors.color_FF6300
   };
 
+  /// 虚拟商品typeCode
+  static List<String> typeCodeVirtualList = [
+    "virtual",
+    "deposit",
+  ];
 }
 
 /// 列表类别
@@ -98,7 +103,7 @@ enum GoodsPublishSceneType {
   /// 商品编辑
   eventEdit,
 
-  /// productEdit
+  /// 新增货源
   productNew,
   /// 货源编辑
   productEdit,

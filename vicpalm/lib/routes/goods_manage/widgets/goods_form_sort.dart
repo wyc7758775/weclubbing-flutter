@@ -159,8 +159,6 @@ class GoodsFormSort extends StatelessWidget {
             }),
           ],
         ),
-        // const DSDivider(),
-        SizedBox(height: context.wbSize.s8),
       ],
     );
   }
