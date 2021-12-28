@@ -145,8 +145,7 @@ class SwitchMerchant extends StatelessWidget {
   /// DSDropdownMenuButton
   Widget _buildDropdownMenuButton(BuildContext context) {
     return DSDropdownMenuTheme.merge(
-        data: DSDropdownMenuThemeData(
-            dropdownMenuBackgroundColor: Colors.transparent),
+        data: DSDropdownMenuThemeData(backgroundColor: Colors.transparent),
         child: DSDropdownMenuButton(
             dropdownMenuBuilder: (_, show) => _buildScreen(show),
             builder: (_, show) => buildMerchantTitle(context, show),

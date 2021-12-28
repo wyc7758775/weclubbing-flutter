@@ -4,9 +4,9 @@ import 'dart:ui';
 import 'package:extended_image/extended_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../../theme/theme.dart';
+import '../loading/loading.dart';
 
 export 'package:extended_image/extended_image.dart';
 
@@ -497,8 +497,8 @@ class DSImage extends ExtendedImage {
           final imageThemeData = DSImageTheme.of(context);
           return DSLoadingTheme.merge(
             data: DSLoadingThemeData(
-              color: imageThemeData.imageLoadingIconColor,
-              size: imageThemeData.imageLoadingIconSize,
+              color: imageThemeData.loadingIconColor,
+              size: imageThemeData.loadingIconSize,
             ),
             child: const DSLoading(),
           );

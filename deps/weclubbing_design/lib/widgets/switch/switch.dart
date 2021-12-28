@@ -93,7 +93,7 @@ class _DSSwitchState extends State<DSSwitch>
   void init() {
     setMaxTranslateX();
     _animationController = AnimationController(
-      duration: Duration(milliseconds: _switchThemeData.switchDuration!),
+      duration: Duration(milliseconds: _switchThemeData.duration!),
       value: widget.value ? 1.0 : 0.0,
       vsync: this,
     )..addListener(() {
@@ -110,11 +110,11 @@ class _DSSwitchState extends State<DSSwitch>
     _positionAnimation = _positionTween.animate(_positionCurved);
     _backgroundColorTween = DecorationTween(
       begin: BoxDecoration(
-        color: _switchThemeData.switchInactiveColor,
+        color: _switchThemeData.inactiveColor,
         borderRadius: BorderRadius.circular(999),
       ),
       end: BoxDecoration(
-        color: _switchThemeData.switchActiveColor,
+        color: _switchThemeData.activeColor,
         borderRadius: BorderRadius.circular(999),
         // No shadow.
       ),
@@ -133,11 +133,11 @@ class _DSSwitchState extends State<DSSwitch>
       _needsPositionAnimation = true;
       _backgroundColorTween
         ..begin = BoxDecoration(
-          color: _switchThemeData.switchInactiveColor,
+          color: _switchThemeData.inactiveColor,
           borderRadius: BorderRadius.circular(999),
         )
         ..end = BoxDecoration(
-          color: _switchThemeData.switchActiveColor,
+          color: _switchThemeData.activeColor,
           borderRadius: BorderRadius.circular(999),
           // No shadow.
         );
@@ -149,9 +149,9 @@ class _DSSwitchState extends State<DSSwitch>
   }
 
   void setMaxTranslateX() {
-    _maxTranslateX = _switchThemeData.switchWidth! -
-        _switchThemeData.switchPadding! * 2 -
-        _switchThemeData.switchSize!;
+    _maxTranslateX = _switchThemeData.width! -
+        _switchThemeData.padding! * 2 -
+        _switchThemeData.size!;
   }
 
   @override
@@ -181,21 +181,21 @@ class _DSSwitchState extends State<DSSwitch>
       child: Semantics(
         button: true,
         child: Opacity(
-          opacity: _enabled ? 1 : _switchThemeData.switchDisabledOpacity!,
+          opacity: _enabled ? 1 : _switchThemeData.disabledOpacity!,
           child: DecoratedBoxTransition(
             decoration: _backgroundColorAnimation,
             child: Container(
-              width: _switchThemeData.switchWidth,
-              height: _switchThemeData.switchHeight,
-              padding: EdgeInsets.all(_switchThemeData.switchPadding!),
+              width: _switchThemeData.width,
+              height: _switchThemeData.height,
+              padding: EdgeInsets.all(_switchThemeData.padding!),
               alignment: Alignment.centerLeft,
               child: Transform.translate(
                 offset: Offset(_positionAnimation.value, 0),
                 child: Container(
-                  width: _switchThemeData.switchSize,
-                  height: _switchThemeData.switchSize,
+                  width: _switchThemeData.size,
+                  height: _switchThemeData.size,
                   decoration: BoxDecoration(
-                    color: _switchThemeData.switchCircleColor,
+                    color: _switchThemeData.circleColor,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   alignment: Alignment.center,
@@ -204,7 +204,7 @@ class _DSSwitchState extends State<DSSwitch>
                           ? widget.loadingWidget!
                           : DSLoadingTheme(
                               data: DSLoadingThemeData(
-                                size: _switchThemeData.switchSize! / 2,
+                                size: _switchThemeData.size! / 2,
                               ),
                               child: const DSLoading(),
                             ))

@@ -160,10 +160,10 @@ class _DSPopoverButton extends State<DSPopoverButton> {
     final __mark = _mark;
     final popoverThemeData = DSPopoverTheme.of(context);
     final _popoverConstraints = BoxConstraints(
-      minWidth: popoverThemeData.popoverActionWidth!,
-      maxWidth: popoverThemeData.popoverMaxWidth!,
-      minHeight: popoverThemeData.popoverActionHeight!,
-      maxHeight: popoverThemeData.popoverMaxHeight!,
+      minWidth: popoverThemeData.actionWidth!,
+      maxWidth: popoverThemeData.maxWidth!,
+      minHeight: popoverThemeData.actionHeight!,
+      maxHeight: popoverThemeData.maxHeight!,
     );
     final box = context.findRenderObject() as RenderBox?;
     final bounds = box == null ? Rect.zero : box.semanticBounds;
@@ -191,10 +191,10 @@ class _DSPopoverButton extends State<DSPopoverButton> {
             return _DSPopover(
               direction: widget.direction,
               constraints: _popoverConstraints,
-              arrowWidth: popoverThemeData.popoverArrowWidth!,
-              arrowHeight: popoverThemeData.popoverArrowHeight!,
-              backgroundColor: popoverThemeData.popoverBackgroundColor!,
-              borderRadius: popoverThemeData.popoverBorderRadius!,
+              arrowWidth: popoverThemeData.arrowWidth!,
+              arrowHeight: popoverThemeData.arrowHeight!,
+              backgroundColor: popoverThemeData.backgroundColor!,
+              borderRadius: popoverThemeData.borderRadius!,
               attachRect: attachRect,
               animation: _animation,
               boxShadow: widget.popoverBoxShadow ?? [context.wbBoxShadow],

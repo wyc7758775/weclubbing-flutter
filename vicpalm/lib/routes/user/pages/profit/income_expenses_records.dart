@@ -138,8 +138,7 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
   /// 下拉菜单
   Widget getDropDownMenu() {
     return DSDropdownMenuTheme.merge(
-      data: DSDropdownMenuThemeData(
-          dropdownMenuBackgroundColor: Colors.transparent),
+      data: DSDropdownMenuThemeData(backgroundColor: Colors.transparent),
       child: DSDropdownMenuButton(
         dropdownMenuBuilder:
             (BuildContext context, Future<void> Function() action) {

@@ -24,11 +24,11 @@ class DSPopoverActions extends StatelessWidget {
         if (i.isOdd) {
           return Container(
             margin: EdgeInsets.only(
-              left: _popoverThemeData.popoverActionPadding!.left,
-              right: _popoverThemeData.popoverActionPadding!.right,
+              left: _popoverThemeData.actionPadding!.left,
+              right: _popoverThemeData.actionPadding!.right,
             ),
-            height: _popoverThemeData.popoverBorderWidth,
-            color: _popoverThemeData.popoverBorderColor,
+            height: _popoverThemeData.borderWidth,
+            color: _popoverThemeData.borderColor,
           );
         }
         final int index = i ~/ 2;
@@ -78,15 +78,13 @@ class DSPopoverAction extends StatelessWidget {
     final _scope = DSPopoverScope.of(context);
     final _popoverThemeData = DSPopoverTheme.of(context);
     final _buttonThemeData = DSButtonThemeData(
-      normalTypeTextColor: _popoverThemeData.popoverActionTextColor,
-      normalTypeBackgroundColor: _popoverThemeData.popoverBackgroundColor,
-      mediumSizeHeight: _popoverThemeData.popoverActionHeight,
-      normalTypeHighlightColor: _popoverThemeData.popoverActionActiveColor,
+      normalTypeTextColor: _popoverThemeData.actionTextStyle?.color,
+      normalTypeBackgroundColor: _popoverThemeData.backgroundColor,
+      mediumSizeHeight: _popoverThemeData.actionHeight,
+      normalTypeHighlightColor: _popoverThemeData.actionActiveColor,
     ).merge(buttonThemeData);
-    final _textStyle = TextStyle(
-      fontSize: _popoverThemeData.popoverActionFontSize,
-      color: _popoverThemeData.popoverActionTextColor,
-    ).merge(textStyle).adaptTextStyle;
+    final _textStyle =
+        textStyle ?? _popoverThemeData.actionTextStyle?.adaptTextStyle;
     final hasIcon = icon != null;
     return DSButtonTheme.merge(
       data: _buttonThemeData,
@@ -95,7 +93,7 @@ class DSPopoverAction extends StatelessWidget {
             hasIcon ? MainAxisAlignment.start : MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.max,
         round: false,
-        padding: _popoverThemeData.popoverActionPadding,
+        padding: _popoverThemeData.actionPadding,
         onPress: () async {
           await _scope.cancel();
           if (onPress != null) {
@@ -111,11 +109,11 @@ class DSPopoverAction extends StatelessWidget {
         children: [
           if (hasIcon)
             Padding(
-              padding: _popoverThemeData.popoverActionMargin!,
+              padding: _popoverThemeData.actionMargin!,
               child: Icon(
                 icon,
-                size: _popoverThemeData.popoverActionIconSize,
-                color: _popoverThemeData.popoverActionIconColor,
+                size: _popoverThemeData.actionIconSize,
+                color: _popoverThemeData.actionIconColor,
               ),
             ),
           if (text != null && text!.isNotEmpty) Text(text!, style: _textStyle),

@@ -274,8 +274,7 @@ class SysMessageListPage extends GetView<dynamic>
                                 children: [
                                   DSDropdownMenuTheme.merge(
                                     data: DSDropdownMenuThemeData(
-                                        dropdownMenuBackgroundColor:
-                                            Colors.transparent),
+                                        backgroundColor: Colors.transparent),
                                     child: DSDropdownMenuButton(
                                       dropdownMenuBuilder:
                                           (BuildContext context,

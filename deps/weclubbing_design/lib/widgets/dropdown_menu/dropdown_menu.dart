@@ -1,6 +1,5 @@
 // ignore_for_file: non_constant_identifier_names
 // ignore_for_file: public_member_api_docs
-import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -159,7 +158,7 @@ class _DSDropdownMenuButton extends State<DSDropdownMenuButton> {
         child: Builder(
           builder: (context) => Container(
             width: double.infinity,
-            color: dropdownMenuThemeData.dropdownMenuBackgroundColor,
+            color: dropdownMenuThemeData.backgroundColor,
             child: widget.dropdownMenuBuilder(context, _cancel!),
           ),
         ),
@@ -192,7 +191,7 @@ class _DSDropdownMenuButton extends State<DSDropdownMenuButton> {
                 child: Container(
                   width: double.infinity,
                   height: double.infinity,
-                  color: dropdownMenuThemeData.dropdownMenuMaskColor,
+                  color: dropdownMenuThemeData.maskColor,
                 ),
               ),
             ),
