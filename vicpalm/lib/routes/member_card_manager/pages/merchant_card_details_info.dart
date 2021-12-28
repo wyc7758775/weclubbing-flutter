@@ -5,7 +5,9 @@ import 'package:com_weclubbing_vicpalm/routes/member_card_manager/bindings/recor
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/controller/member_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/widgets/merchant_card_list_item.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/widgets/merchant_card_list_item_pre_charge.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -24,9 +26,12 @@ class MerchantCardDetailsInfo extends StatelessWidget {
   ///  控制器
   final controller = Get.find<MemberCardDetailsController>();
 
-  ///  列表控制器
+  ///  积分、成长值列表控制器
   final listController =
       DSListController<GrowthAndIntegralHistoryPageForClientValue>();
+
+  ///  预充值列表控制器
+  final preChargeController = DSListController<PreChargeListValue>();
 
   ///
   final map = Get.parameters;
@@ -60,6 +65,10 @@ class MerchantCardDetailsInfo extends StatelessWidget {
     _typeIndex(value);
   }
 
+  final _recharge = 0.obs;
+
+  final _expend = 0.obs;
+
   @override
   Widget build(BuildContext context) {
     return PageWidget(titleLabel: map['title'], body: body());
@@ -68,15 +77,18 @@ class MerchantCardDetailsInfo extends StatelessWidget {
   ///  body
   Widget body() {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // 小喇叭文本提示
         if (map['title'] != "预充值记录") hidden(),
         // 条件筛选
         conditionScreening(),
+        //  预充值记录显示统计
+        if (map['title'] == "预充值记录") _sumMoney(),
         Obx(() {
           return _showType.value ? typeWidget() : Container();
         }),
-        Expanded(child: list())
+        Expanded(child: (map['title'] != "预充值记录") ? list() : preChargeList())
       ],
     );
   }
@@ -112,46 +124,49 @@ class MerchantCardDetailsInfo extends StatelessWidget {
 
   ///  条件筛选
   Widget conditionScreening() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        DSTouchable(
-          onPress: _changeTime,
-          child: Container(
-            margin: const EdgeInsets.only(left: 12),
-            child: Row(
-              children: [
-                Obx(
-                  () => Text(
-                    "${time.year}年${time.month}月",
-                    style: Get.context!.t12.color_black(Get.context!),
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          DSTouchable(
+            onPress: _changeTime,
+            child: Container(
+              margin: const EdgeInsets.only(left: 12),
+              child: Row(
+                children: [
+                  Obx(
+                    () => Text(
+                      "${time.year}年${time.month}月",
+                      style: Get.context!.t12.color_black(Get.context!),
+                    ),
                   ),
-                ),
-                Icon(Icons.arrow_drop_down, color: DSColors.black, size: 18),
-              ],
+                  Icon(Icons.arrow_drop_down, color: DSColors.black, size: 18),
+                ],
+              ),
             ),
           ),
-        ),
-        DSTouchable(
-          onPress: () {
-            _showType(!_showType.value);
-          },
-          child: Container(
-            margin: const EdgeInsets.only(right: 12),
-            child: Row(
-              children: [
-                Obx(
-                  () => Text(
-                    typeString[typeIndex],
-                    style: Get.context!.t12.color_black(Get.context!),
+          DSTouchable(
+            onPress: () {
+              _showType(!_showType.value);
+            },
+            child: Container(
+              margin: const EdgeInsets.only(right: 12),
+              child: Row(
+                children: [
+                  Obx(
+                    () => Text(
+                      typeString[typeIndex],
+                      style: Get.context!.t12.color_black(Get.context!),
+                    ),
                   ),
-                ),
-                Icon(Icons.arrow_drop_down, color: DSColors.black, size: 18),
-              ],
+                  Icon(Icons.arrow_drop_down, color: DSColors.black, size: 18),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -171,7 +186,9 @@ class MerchantCardDetailsInfo extends StatelessWidget {
                   onPress: () {
                     typeIndex = e;
                     _showType(false);
-                    listController.refresh();
+                    map['title'] == "预充值记录"
+                        ? preChargeController.refresh()
+                        : listController.refresh();
                   },
                   child: Container(
                     margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
@@ -195,17 +212,16 @@ class MerchantCardDetailsInfo extends StatelessWidget {
     );
   }
 
-  ///  list
+  ///  list 积分、成长值
   Widget list() {
     return DSList<GrowthAndIntegralHistoryPageForClientValue>.list(
         listController: listController,
         requestNetworkData: (int index) async {
           final result = await controller.getIntegral(
-            index: index,
-            typeIndex: typeIndex,
-            dateTime: time,
-          );
-
+              index: index,
+              typeIndex: typeIndex,
+              dateTime: time,
+              type: map['title'] == "积分查询" ? "integral" : "growth");
           return DSListRequestNetworkResult<
                   GrowthAndIntegralHistoryPageForClientValue>(
               data: ((result.historyPageForClient ?? []).isNotEmpty)
@@ -223,6 +239,41 @@ class MerchantCardDetailsInfo extends StatelessWidget {
         });
   }
 
+  ///  list 预充值
+  Widget preChargeList() {
+    return DSList<PreChargeListValue>.list(
+        listController: preChargeController,
+        requestNetworkData: (int index) async {
+          final result =
+              await controller.getPreChargeData(index: index, dateTime: time);
+          _recharge(
+              (result.xList ?? []).isNotEmpty ? result.xList![0].recharge : 0);
+          _expend(
+              (result.xList ?? []).isNotEmpty ? result.xList![0].expend : 0);
+          return DSListRequestNetworkResult<PreChargeListValue>(
+              data:
+                  (result.xList ?? []).isNotEmpty ? result.xList![0].value : [],
+              noMore: (result.xList ?? []).length < 20);
+        },
+        itemBuilder: (PreChargeListValue item, int index) {
+          return MerchantCardListItemPreCharge(
+            item: item,
+            showUnderscore: index != listController.list.length - 1,
+          );
+        });
+  }
+
+  Widget _sumMoney() {
+    return Container(
+      margin: const EdgeInsets.all(12),
+      child: Obx(() => Text(
+            "累计充值¥${(_recharge.value == 0 ? 0 : "${_recharge.value / 100}")} "
+            "支出¥${(_expend.value == 0) ? 0 : "${_expend.value / 100}"}",
+            style: Get.context!.t12.color_black_40(Get.context!),
+          )),
+    );
+  }
+
   void _changeTime() {
     DSDatetimePicker.show(
         maxDate: DateTime.now(),
@@ -233,7 +284,9 @@ class MerchantCardDetailsInfo extends StatelessWidget {
         title: "选择年月",
         onConfirm: (str) {
           time = str;
-          listController.refresh();
+          map['title'] == "预充值记录"
+              ? preChargeController.refresh()
+              : listController.refresh();
         });
   }
 }

@@ -183,6 +183,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/models/promote/manage/get_pro
 import 'package:com_weclubbing_vicpalm/generated/json/get_promoter_relation_merchant_list_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/benchmark_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/benchmark_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/pre_charge_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/app/models/get_config_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/get_config_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_agent_tag_list_entity.dart';
@@ -995,6 +997,12 @@ class JsonConvert<T> {
 				return getPromoterRelationListDataFromJson(data as GetPromoterRelationListData, json) as T;
 			case BenchmarkEntity:
 				return benchmarkEntityFromJson(data as BenchmarkEntity, json) as T;
+			case PreCharge:
+				return preChargeFromJson(data as PreCharge, json) as T;
+			case PreChargeList:
+				return preChargeListFromJson(data as PreChargeList, json) as T;
+			case PreChargeListValue:
+				return preChargeListValueFromJson(data as PreChargeListValue, json) as T;
 			case GetConfigResponseData:
 				return getConfigResponseDataFromJson(data as GetConfigResponseData, json) as T;
 			case ProductAgentTagListEntity:
@@ -2388,6 +2396,12 @@ class JsonConvert<T> {
 				return getPromoterRelationListDataToJson(data as GetPromoterRelationListData);
 			case BenchmarkEntity:
 				return benchmarkEntityToJson(data as BenchmarkEntity);
+			case PreCharge:
+				return preChargeToJson(data as PreCharge);
+			case PreChargeList:
+				return preChargeListToJson(data as PreChargeList);
+			case PreChargeListValue:
+				return preChargeListValueToJson(data as PreChargeListValue);
 			case GetConfigResponseData:
 				return getConfigResponseDataToJson(data as GetConfigResponseData);
 			case ProductAgentTagListEntity:
@@ -4021,6 +4035,15 @@ class JsonConvert<T> {
 		}
 		if(type == (BenchmarkEntity).toString()){
 			return BenchmarkEntity().fromJson(json);
+		}
+		if(type == (PreCharge).toString()){
+			return PreCharge().fromJson(json);
+		}
+		if(type == (PreChargeList).toString()){
+			return PreChargeList().fromJson(json);
+		}
+		if(type == (PreChargeListValue).toString()){
+			return PreChargeListValue().fromJson(json);
 		}
 		if(type == (GetConfigResponseData).toString()){
 			return GetConfigResponseData().fromJson(json);
@@ -6109,6 +6132,15 @@ class JsonConvert<T> {
 		}
 		if(<BenchmarkEntity>[] is M){
 			return data.map<BenchmarkEntity>((e) => BenchmarkEntity().fromJson(e)).toList() as M;
+		}
+		if(<PreCharge>[] is M){
+			return data.map<PreCharge>((e) => PreCharge().fromJson(e)).toList() as M;
+		}
+		if(<PreChargeList>[] is M){
+			return data.map<PreChargeList>((e) => PreChargeList().fromJson(e)).toList() as M;
+		}
+		if(<PreChargeListValue>[] is M){
+			return data.map<PreChargeListValue>((e) => PreChargeListValue().fromJson(e)).toList() as M;
 		}
 		if(<GetConfigResponseData>[] is M){
 			return data.map<GetConfigResponseData>((e) => GetConfigResponseData().fromJson(e)).toList() as M;

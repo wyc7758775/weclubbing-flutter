@@ -11,4 +11,12 @@ class MemberCardManagerApiKeys {
   ///  会员卡积分、成长值列表
   static const String getIntegralGrowth =
       "/cloud/vip/system/vip/system/getOneVipUserHistory";
+
+  ///  会员卡预充值列表
+  static const String getPreCharge =
+      "/order/merchantMemberBalance/listBalanceRecordByMonth";
+
+  ///  获取会员余额变动类型
+  static const String getBalanceType =
+      "/order/merchantMemberBalance/getOperationType";
 }
