@@ -113,7 +113,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
 
   ///入驻图片
   Widget getTitleImage() {
-    final merchantType = _controller.checkInType ?? "";
+    final merchantType = _controller.checkInType;
     return Container(
         padding: EdgeInsets.zero,
         child: Row(
@@ -131,7 +131,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
 
   ///按钮图片
   Widget getButtonImage() {
-    final merchantType = _controller.checkInType ?? "";
+    final merchantType = _controller.checkInType;
     return Container(
         padding: const EdgeInsets.only(left: 8, right: 8),
         child: Column(
