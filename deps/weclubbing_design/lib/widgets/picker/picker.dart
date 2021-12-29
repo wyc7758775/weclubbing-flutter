@@ -121,7 +121,7 @@ class DSPicker extends StatefulWidget {
           onConfirm: _onConfirm,
           onItemChange: onItemChange,
           onChange: onChange,
-          textStyle: textStyle,
+          optionTextStyle: textStyle,
           titleTextStyle: titleTextStyle,
           cancelTextStyle: cancelTextStyle,
           confirmTextStyle: confirmTextStyle,
@@ -143,7 +143,7 @@ class DSPicker extends StatefulWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                color: DSPickerTheme.of(context).pickerBackgroundColor,
+                color: DSPickerTheme.of(context).backgroundColor,
                 child: SafeArea(
                   left: false,
                   top: false,
@@ -218,7 +218,7 @@ class DSPicker extends StatefulWidget {
     this.onCancel,
     this.onItemChange,
     this.onChange,
-    this.textStyle,
+    this.optionTextStyle,
     this.titleTextStyle,
     this.cancelTextStyle,
     this.confirmTextStyle,
@@ -276,7 +276,7 @@ class DSPicker extends StatefulWidget {
   final DSPickerCallback? onChange;
 
   /// 选项文本样式
-  final TextStyle? textStyle;
+  final TextStyle? optionTextStyle;
 
   /// 标题文本样式
   final TextStyle? titleTextStyle;
@@ -396,7 +396,7 @@ class _DSPicker extends State<DSPicker> {
       alignment: AlignmentDirectional.center,
       children: [
         Container(
-          color: _pickerThemeData.pickerBackgroundColor,
+          color: _pickerThemeData.backgroundColor,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
@@ -436,11 +436,11 @@ class _DSPicker extends State<DSPicker> {
       left: 0,
       right: 0,
       child: Container(
-        color: pickerThemeData.pickerLoadingMaskColor,
+        color: pickerThemeData.loadingMaskColor,
         child: DSLoadingTheme(
           data: DSLoadingThemeData(
-            loadingColor: pickerThemeData.pickerLoadingIconColor,
-            loadingSize: 24,
+            color: pickerThemeData.loadingIconColor,
+            size: 24,
           ).merge(widget.loadingThemeData),
           child: const DSLoading(),
         ),
@@ -449,29 +449,21 @@ class _DSPicker extends State<DSPicker> {
   }
 
   Widget renderToolBar(DSPickerThemeData pickerThemeData) {
-    final _cancelTextStyle = TextStyle(
-            fontSize: pickerThemeData.pickerActionFontSize,
-            color: pickerThemeData.pickerCancelActionColor)
-        .merge(widget.cancelTextStyle)
-        .adaptTextStyle;
+    final _cancelTextStyle = widget.cancelTextStyle ??
+        pickerThemeData.cancelTextStyle!.adaptTextStyle;
     final _titleTextStyle =
-        TextStyle(fontSize: pickerThemeData.pickerTitleFontSize)
-            .merge(widget.titleTextStyle)
-            .adaptTextStyle;
-    final _confirmTextStyle = TextStyle(
-            fontSize: pickerThemeData.pickerActionFontSize,
-            color: pickerThemeData.pickerConfirmActionColor)
-        .merge(widget.confirmTextStyle)
-        .adaptTextStyle;
+        widget.titleTextStyle ?? pickerThemeData.titleTextStyle!.adaptTextStyle;
+    final _confirmTextStyle = widget.confirmTextStyle ??
+        pickerThemeData.confirmTextStyle!.adaptTextStyle;
     return DSButtonTheme(
       data: DSButtonThemeData(
-        buttonMediumSizePaddingHorizontal: pickerThemeData.pickerActionPadding,
-        buttonNormalTypeTextColor: Colors.transparent,
-        buttonNormalTypeBackgroundColor: Colors.transparent,
-        buttonNormalTypeHighlightColor: Colors.transparent,
+        mediumSizePadding: pickerThemeData.actionPadding,
+        normalTypeTextColor: Colors.transparent,
+        normalTypeBackgroundColor: Colors.transparent,
+        normalTypeHighlightColor: Colors.transparent,
       ).merge(widget.buttonThemeData),
       child: Container(
-        height: pickerThemeData.pickerToolbarHeight,
+        height: pickerThemeData.toolbarHeight,
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -513,11 +505,8 @@ class _DSPicker extends State<DSPicker> {
     } else {
       selectionOverlay = _centerSelectionOverlay;
     }
-    final _textStyle = TextStyle(
-            fontSize: pickerThemeData.pickerOptionFontSize,
-            color: pickerThemeData.pickerOptionTextColor)
-        .merge(widget.textStyle)
-        .adaptTextStyle;
+    final _optionTextStyle = widget.optionTextStyle ??
+        pickerThemeData.optionTextStyle!.adaptTextStyle;
     return Expanded(
       child: SizedBox(
         height: widget.visibleItemCount * widget.itemHeight,
@@ -535,7 +524,7 @@ class _DSPicker extends State<DSPicker> {
             scrollController: _scrollControllers[itemIndex],
             childCount: items.length,
             itemBuilder: (BuildContext context, int index) =>
-                buildPickerItem(context, items, index, _textStyle),
+                buildPickerItem(context, items, index, _optionTextStyle),
             itemExtent: widget.itemHeight,
             // diameterRatio: 1,
             // squeeze: 2,

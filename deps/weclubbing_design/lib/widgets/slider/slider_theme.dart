@@ -1,58 +1,5 @@
 part of 'slider.dart';
 
-/// 滑块主题
-class DSSliderTheme extends InheritedTheme {
-  /// 构造
-  const DSSliderTheme({
-    Key? key,
-    required this.data,
-    required Widget child,
-  }) : super(key: key, child: child);
-
-  /// 合并构建
-  static Widget merge({
-    Key? key,
-    DSSliderThemeData? data,
-    required Widget child,
-  }) {
-    return Builder(
-      builder: (BuildContext context) {
-        return DSSliderTheme(
-          key: key,
-          data: DSSliderTheme.of(context).merge(data),
-          child: child,
-        );
-      },
-    );
-  }
-
-  /// 主题数据
-  final DSSliderThemeData data;
-
-  /// 上下文搜索
-  static DSSliderThemeData of(BuildContext context) {
-    final DSSliderTheme? inheritedTheme =
-        context.dependOnInheritedWidgetOfExactType<DSSliderTheme>();
-    return inheritedTheme != null
-        ? inheritedTheme.data
-        : DSTheme.of(context).sliderThemeData;
-  }
-
-  @override
-  Widget wrap(BuildContext context, Widget child) {
-    return DSSliderTheme(data: data, child: child);
-  }
-
-  @override
-  bool updateShouldNotify(DSSliderTheme oldWidget) => data != oldWidget.data;
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    data.debugFillProperties(properties);
-  }
-}
-
 /// 滑块主题数据
 @immutable
 class DSSliderThemeData with Diagnosticable {
@@ -114,10 +61,12 @@ class DSSliderThemeData with Diagnosticable {
     this.rangeValueIndicatorShape,
     this.showValueIndicator,
     this.valueIndicatorTextStyle = const TextStyle(
-      debugLabel: 'body',
+      debugLabel: 'DSSliderThemeData.light valueIndicatorTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
       fontSize: 13,
       fontWeight: ui.FontWeight.w500,
-      color: Colors.white,
+      color: Color(0xFFFFFFFF),
     ),
     this.minThumbSeparation,
     this.thumbSelector,
@@ -150,10 +99,12 @@ class DSSliderThemeData with Diagnosticable {
     this.rangeValueIndicatorShape,
     this.showValueIndicator,
     this.valueIndicatorTextStyle = const TextStyle(
-      debugLabel: 'body',
+      debugLabel: 'DSSliderThemeData.dart valueIndicatorTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
       fontSize: 13,
       fontWeight: ui.FontWeight.w500,
-      color: Colors.white,
+      color: Color(0xFFFFFFFF),
     ),
     this.minThumbSeparation,
     this.thumbSelector,
@@ -536,5 +487,58 @@ class DSSliderThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<DSSliderRangeThumbSelector>(
         'thumbSelector', thumbSelector,
         defaultValue: defaultData.thumbSelector));
+  }
+}
+
+/// 滑块主题
+class DSSliderTheme extends InheritedTheme {
+  /// 构造
+  const DSSliderTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSSliderThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        return DSSliderTheme(
+          key: key,
+          data: DSSliderTheme.of(context).merge(data),
+          child: child,
+        );
+      },
+    );
+  }
+
+  /// 主题数据
+  final DSSliderThemeData data;
+
+  /// 上下文搜索
+  static DSSliderThemeData of(BuildContext context) {
+    final DSSliderTheme? inheritedTheme =
+        context.dependOnInheritedWidgetOfExactType<DSSliderTheme>();
+    return inheritedTheme != null
+        ? inheritedTheme.data
+        : DSTheme.of(context).sliderThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSSliderTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSSliderTheme oldWidget) => data != oldWidget.data;
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    data.debugFillProperties(properties);
   }
 }

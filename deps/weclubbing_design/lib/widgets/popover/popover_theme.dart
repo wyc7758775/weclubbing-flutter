@@ -5,187 +5,186 @@ part of 'popover.dart';
 class DSPopoverThemeData with Diagnosticable {
   ///
   DSPopoverThemeData({
-    this.popoverMaxWidth,
-    this.popoverMaxHeight,
-    this.popoverArrowWidth,
-    this.popoverArrowHeight,
-    this.popoverBorderRadius,
-    this.popoverBorderColor,
-    this.popoverBorderWidth,
-    this.popoverBackgroundColor,
-    this.popoverActionWidth,
-    this.popoverActionHeight,
-    this.popoverActionPadding,
-    this.popoverActionMargin,
-    this.popoverActionIconSize,
-    this.popoverActionIconColor,
-    this.popoverActionFontSize,
-    this.popoverActionTextColor,
-    this.popoverActionActiveColor,
+    this.maxWidth,
+    this.maxHeight,
+    this.arrowWidth,
+    this.arrowHeight,
+    this.borderRadius,
+    this.borderColor,
+    this.borderWidth,
+    this.backgroundColor,
+    this.actionWidth,
+    this.actionHeight,
+    this.actionPadding,
+    this.actionMargin,
+    this.actionIconSize,
+    this.actionIconColor,
+    this.actionTextStyle,
+    this.actionActiveColor,
   });
 
   /// 亮色
   const DSPopoverThemeData.light({
-    this.popoverMaxWidth = 164,
-    this.popoverMaxHeight = 248,
-    this.popoverArrowWidth = 12,
-    this.popoverArrowHeight = 6,
-    this.popoverBorderRadius = 12,
-    this.popoverBorderColor = const Color(0xFFF1F2F5),
-    this.popoverBorderWidth = 0.5,
-    this.popoverBackgroundColor = const Color(0xFFFFFFFF),
-    this.popoverActionWidth = 164,
-    this.popoverActionHeight = 48,
-    this.popoverActionPadding =
+    this.maxWidth = 164,
+    this.maxHeight = 248,
+    this.arrowWidth = 12,
+    this.arrowHeight = 6,
+    this.borderRadius = 12,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.borderWidth = 0.5,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.actionWidth = 164,
+    this.actionHeight = 48,
+    this.actionPadding =
         const EdgeInsets.symmetric(vertical: 14, horizontal: 36),
-    this.popoverActionIconSize = 20,
-    this.popoverActionIconColor = const Color(0xFF27292B),
-    this.popoverActionMargin = const EdgeInsets.only(right: 16),
-    this.popoverActionFontSize = 14,
-    this.popoverActionTextColor = const Color(0xFF27292B),
-    this.popoverActionActiveColor = const Color(0xFFF7F8FA),
+    this.actionIconSize = 20,
+    this.actionIconColor = const Color(0xFF27292B),
+    this.actionMargin = const EdgeInsets.only(right: 16),
+    this.actionTextStyle = const TextStyle(
+      debugLabel: 'DSPopoverThemeData.light actionTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
+    this.actionActiveColor = const Color(0xFFF7F8FA),
   });
 
   /// 暗色
   const DSPopoverThemeData.dark({
-    this.popoverMaxWidth = 164,
-    this.popoverMaxHeight = 248,
-    this.popoverArrowWidth = 12,
-    this.popoverArrowHeight = 6,
-    this.popoverBorderRadius = 12,
-    this.popoverBorderColor = const Color(0xFFF1F2F5),
-    this.popoverBorderWidth = 0.5,
-    this.popoverBackgroundColor = const Color(0xFFFFFFFF),
-    this.popoverActionWidth = 164,
-    this.popoverActionHeight = 48,
-    this.popoverActionPadding =
+    this.maxWidth = 164,
+    this.maxHeight = 248,
+    this.arrowWidth = 12,
+    this.arrowHeight = 6,
+    this.borderRadius = 12,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.borderWidth = 0.5,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.actionWidth = 164,
+    this.actionHeight = 48,
+    this.actionPadding =
         const EdgeInsets.symmetric(vertical: 14, horizontal: 36),
-    this.popoverActionMargin = const EdgeInsets.only(right: 16),
-    this.popoverActionIconSize = 20,
-    this.popoverActionIconColor = const Color(0xFF27292B),
-    this.popoverActionFontSize = 14,
-    this.popoverActionTextColor = const Color(0xFF27292B),
-    this.popoverActionActiveColor = const Color(0xFFF7F8FA),
+    this.actionMargin = const EdgeInsets.only(right: 16),
+    this.actionIconSize = 20,
+    this.actionIconColor = const Color(0xFF27292B),
+    this.actionTextStyle = const TextStyle(
+      debugLabel: 'DSPopoverThemeData.dark actionTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
+    this.actionActiveColor = const Color(0xFFF7F8FA),
   });
 
   /// 最大宽度
-  final double? popoverMaxWidth;
+  final double? maxWidth;
 
   /// 最大高度
-  final double? popoverMaxHeight;
+  final double? maxHeight;
 
   /// 箭头宽度
-  final double? popoverArrowWidth;
+  final double? arrowWidth;
 
   /// 箭头高度
-  final double? popoverArrowHeight;
+  final double? arrowHeight;
 
   /// 圆角
-  final double? popoverBorderRadius;
+  final double? borderRadius;
 
   /// 边框颜色
-  final Color? popoverBorderColor;
+  final Color? borderColor;
 
   /// 边框宽度
-  final double? popoverBorderWidth;
+  final double? borderWidth;
 
   /// 背景颜色
-  final Color? popoverBackgroundColor;
+  final Color? backgroundColor;
 
   /// 选项宽度
-  final double? popoverActionWidth;
+  final double? actionWidth;
 
   /// 选项高度
-  final double? popoverActionHeight;
+  final double? actionHeight;
 
   /// 选项内边距
-  final EdgeInsets? popoverActionPadding;
+  final EdgeInsets? actionPadding;
 
   /// 选项图标外边距
-  final EdgeInsets? popoverActionMargin;
+  final EdgeInsets? actionMargin;
 
   /// 选项图标大小
-  final double? popoverActionIconSize;
+  final double? actionIconSize;
 
   /// 选项图标颜色
-  final Color? popoverActionIconColor;
+  final Color? actionIconColor;
 
-  /// 选项字体大小
-  final double? popoverActionFontSize;
-
-  /// 选项字体颜色
-  final Color? popoverActionTextColor;
+  /// 选项字体样式
+  final TextStyle? actionTextStyle;
 
   /// 选项字体颜色
-  final Color? popoverActionActiveColor;
+  final Color? actionActiveColor;
 
   /// 复制
   DSPopoverThemeData copyWith({
-    double? popoverMaxWidth,
-    double? popoverMaxHeight,
-    double? popoverArrowWidth,
-    double? popoverArrowHeight,
-    double? popoverBorderRadius,
-    Color? popoverBorderColor,
-    double? popoverBorderWidth,
-    Color? popoverBackgroundColor,
-    double? popoverActionWidth,
-    double? popoverActionHeight,
-    EdgeInsets? popoverActionPadding,
-    EdgeInsets? popoverActionMargin,
-    double? popoverActionIconSize,
-    Color? popoverActionIconColor,
-    double? popoverActionFontSize,
-    Color? popoverActionTextColor,
-    Color? popoverActionActiveColor,
+    double? maxWidth,
+    double? maxHeight,
+    double? arrowWidth,
+    double? arrowHeight,
+    double? borderRadius,
+    Color? borderColor,
+    double? borderWidth,
+    Color? backgroundColor,
+    double? actionWidth,
+    double? actionHeight,
+    EdgeInsets? actionPadding,
+    EdgeInsets? actionMargin,
+    double? actionIconSize,
+    Color? actionIconColor,
+    TextStyle? actionTextStyle,
+    Color? actionActiveColor,
   }) {
     return DSPopoverThemeData(
-      popoverMaxWidth: popoverMaxWidth ?? this.popoverMaxWidth,
-      popoverMaxHeight: popoverMaxHeight ?? this.popoverMaxHeight,
-      popoverArrowWidth: popoverArrowWidth ?? this.popoverArrowWidth,
-      popoverArrowHeight: popoverArrowHeight ?? this.popoverArrowHeight,
-      popoverBorderRadius: popoverBorderRadius ?? this.popoverBorderRadius,
-      popoverBorderColor: popoverBorderColor ?? this.popoverBorderColor,
-      popoverBorderWidth: popoverBorderWidth ?? this.popoverBorderWidth,
-      popoverBackgroundColor:
-          popoverBackgroundColor ?? this.popoverBackgroundColor,
-      popoverActionWidth: popoverActionWidth ?? this.popoverActionWidth,
-      popoverActionHeight: popoverActionHeight ?? this.popoverActionHeight,
-      popoverActionPadding: popoverActionPadding ?? this.popoverActionPadding,
-      popoverActionMargin: popoverActionMargin ?? this.popoverActionMargin,
-      popoverActionIconSize:
-          popoverActionIconSize ?? this.popoverActionIconSize,
-      popoverActionIconColor:
-          popoverActionIconColor ?? this.popoverActionIconColor,
-      popoverActionFontSize:
-          popoverActionFontSize ?? this.popoverActionFontSize,
-      popoverActionTextColor:
-          popoverActionTextColor ?? this.popoverActionTextColor,
-      popoverActionActiveColor:
-          popoverActionActiveColor ?? this.popoverActionActiveColor,
+      maxWidth: maxWidth ?? this.maxWidth,
+      maxHeight: maxHeight ?? this.maxHeight,
+      arrowWidth: arrowWidth ?? this.arrowWidth,
+      arrowHeight: arrowHeight ?? this.arrowHeight,
+      borderRadius: borderRadius ?? this.borderRadius,
+      borderColor: borderColor ?? this.borderColor,
+      borderWidth: borderWidth ?? this.borderWidth,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      actionWidth: actionWidth ?? this.actionWidth,
+      actionHeight: actionHeight ?? this.actionHeight,
+      actionPadding: actionPadding ?? this.actionPadding,
+      actionMargin: actionMargin ?? this.actionMargin,
+      actionIconSize: actionIconSize ?? this.actionIconSize,
+      actionIconColor: actionIconColor ?? this.actionIconColor,
+      actionTextStyle: actionTextStyle ?? this.actionTextStyle,
+      actionActiveColor: actionActiveColor ?? this.actionActiveColor,
     );
   }
 
   /// 合并
   DSPopoverThemeData merge(DSPopoverThemeData? other) {
     return copyWith(
-      popoverMaxWidth: other?.popoverMaxWidth,
-      popoverMaxHeight: other?.popoverMaxHeight,
-      popoverArrowWidth: other?.popoverArrowWidth,
-      popoverArrowHeight: other?.popoverArrowHeight,
-      popoverBorderRadius: other?.popoverBorderRadius,
-      popoverBorderColor: other?.popoverBorderColor,
-      popoverBorderWidth: other?.popoverBorderWidth,
-      popoverBackgroundColor: other?.popoverBackgroundColor,
-      popoverActionWidth: other?.popoverActionWidth,
-      popoverActionHeight: other?.popoverActionHeight,
-      popoverActionPadding: other?.popoverActionPadding,
-      popoverActionMargin: other?.popoverActionMargin,
-      popoverActionIconSize: other?.popoverActionIconSize,
-      popoverActionIconColor: other?.popoverActionIconColor,
-      popoverActionFontSize: other?.popoverActionFontSize,
-      popoverActionTextColor: other?.popoverActionTextColor,
-      popoverActionActiveColor: other?.popoverActionActiveColor,
+      maxWidth: other?.maxWidth,
+      maxHeight: other?.maxHeight,
+      arrowWidth: other?.arrowWidth,
+      arrowHeight: other?.arrowHeight,
+      borderRadius: other?.borderRadius,
+      borderColor: other?.borderColor,
+      borderWidth: other?.borderWidth,
+      backgroundColor: other?.backgroundColor,
+      actionWidth: other?.actionWidth,
+      actionHeight: other?.actionHeight,
+      actionPadding: other?.actionPadding,
+      actionMargin: other?.actionMargin,
+      actionIconSize: other?.actionIconSize,
+      actionIconColor: other?.actionIconColor,
+      actionTextStyle: other?.actionTextStyle,
+      actionActiveColor: other?.actionActiveColor,
     );
   }
 
@@ -194,61 +193,46 @@ class DSPopoverThemeData with Diagnosticable {
   static DSPopoverThemeData lerp(
       DSPopoverThemeData? a, DSPopoverThemeData? b, double t) {
     return DSPopoverThemeData(
-      popoverMaxWidth: lerpDouble(a?.popoverMaxWidth, b?.popoverMaxWidth, t),
-      popoverMaxHeight: lerpDouble(a?.popoverMaxHeight, b?.popoverMaxHeight, t),
-      popoverArrowWidth:
-          lerpDouble(a?.popoverArrowWidth, b?.popoverArrowWidth, t),
-      popoverArrowHeight:
-          lerpDouble(a?.popoverArrowHeight, b?.popoverArrowHeight, t),
-      popoverBorderRadius:
-          lerpDouble(a?.popoverBorderRadius, b?.popoverBorderRadius, t),
-      popoverBorderColor:
-          Color.lerp(a?.popoverBorderColor, b?.popoverBorderColor, t),
-      popoverBorderWidth:
-          lerpDouble(a?.popoverBorderWidth, b?.popoverBorderWidth, t),
-      popoverBackgroundColor:
-          Color.lerp(a?.popoverBackgroundColor, b?.popoverBackgroundColor, t),
-      popoverActionWidth:
-          lerpDouble(a?.popoverActionWidth, b?.popoverActionWidth, t),
-      popoverActionHeight:
-          lerpDouble(a?.popoverActionHeight, b?.popoverActionHeight, t),
-      popoverActionPadding:
-          EdgeInsets.lerp(a?.popoverActionPadding, b?.popoverActionPadding, t),
-      popoverActionMargin:
-          EdgeInsets.lerp(a?.popoverActionMargin, b?.popoverActionMargin, t),
-      popoverActionIconSize:
-          lerpDouble(a?.popoverActionIconSize, b?.popoverActionIconSize, t),
-      popoverActionIconColor:
-          Color.lerp(a?.popoverActionIconColor, b?.popoverActionIconColor, t),
-      popoverActionFontSize:
-          lerpDouble(a?.popoverActionFontSize, b?.popoverActionFontSize, t),
-      popoverActionTextColor:
-          Color.lerp(a?.popoverActionTextColor, b?.popoverActionTextColor, t),
-      popoverActionActiveColor: Color.lerp(
-          a?.popoverActionActiveColor, b?.popoverActionActiveColor, t),
+      maxWidth: lerpDouble(a?.maxWidth, b?.maxWidth, t),
+      maxHeight: lerpDouble(a?.maxHeight, b?.maxHeight, t),
+      arrowWidth: lerpDouble(a?.arrowWidth, b?.arrowWidth, t),
+      arrowHeight: lerpDouble(a?.arrowHeight, b?.arrowHeight, t),
+      borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
+      borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
+      borderWidth: lerpDouble(a?.borderWidth, b?.borderWidth, t),
+      backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
+      actionWidth: lerpDouble(a?.actionWidth, b?.actionWidth, t),
+      actionHeight: lerpDouble(a?.actionHeight, b?.actionHeight, t),
+      actionPadding: EdgeInsets.lerp(a?.actionPadding, b?.actionPadding, t),
+      actionMargin: EdgeInsets.lerp(a?.actionMargin, b?.actionMargin, t),
+      actionIconSize: lerpDouble(a?.actionIconSize, b?.actionIconSize, t),
+      actionIconColor: Color.lerp(a?.actionIconColor, b?.actionIconColor, t),
+      actionTextStyle:
+          TextStyle.lerp(a?.actionTextStyle, b?.actionTextStyle, t),
+      actionActiveColor:
+          Color.lerp(a?.actionActiveColor, b?.actionActiveColor, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      popoverMaxWidth,
-      popoverMaxHeight,
-      popoverArrowWidth,
-      popoverArrowHeight,
-      popoverBorderRadius,
-      popoverBorderColor,
-      popoverBorderWidth,
-      popoverBackgroundColor,
-      popoverActionWidth,
-      popoverActionHeight,
-      popoverActionPadding,
-      popoverActionMargin,
-      popoverActionIconSize,
-      popoverActionIconColor,
-      popoverActionFontSize,
-      popoverActionTextColor,
-      popoverActionActiveColor,
+      maxWidth,
+      maxHeight,
+      arrowWidth,
+      arrowHeight,
+      borderRadius,
+      borderColor,
+      borderWidth,
+      backgroundColor,
+      actionWidth,
+      actionHeight,
+      actionPadding,
+      actionMargin,
+      actionIconSize,
+      actionIconColor,
+      actionTextStyle,
+      actionActiveColor,
     ];
     return hashList(values);
   }
@@ -258,78 +242,63 @@ class DSPopoverThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSPopoverThemeData &&
-        other.popoverMaxWidth == popoverMaxWidth &&
-        other.popoverMaxHeight == popoverMaxHeight &&
-        other.popoverArrowWidth == popoverArrowWidth &&
-        other.popoverArrowHeight == popoverArrowHeight &&
-        other.popoverBorderRadius == popoverBorderRadius &&
-        other.popoverBorderColor == popoverBorderColor &&
-        other.popoverBorderWidth == popoverBorderWidth &&
-        other.popoverBackgroundColor == popoverBackgroundColor &&
-        other.popoverActionWidth == popoverActionWidth &&
-        other.popoverActionHeight == popoverActionHeight &&
-        other.popoverActionPadding == popoverActionPadding &&
-        other.popoverActionMargin == popoverActionMargin &&
-        other.popoverActionIconSize == popoverActionIconSize &&
-        other.popoverActionIconColor == popoverActionIconColor &&
-        other.popoverActionFontSize == popoverActionFontSize &&
-        other.popoverActionTextColor == popoverActionTextColor &&
-        other.popoverActionActiveColor == popoverActionActiveColor;
+        other.maxWidth == maxWidth &&
+        other.maxHeight == maxHeight &&
+        other.arrowWidth == arrowWidth &&
+        other.arrowHeight == arrowHeight &&
+        other.borderRadius == borderRadius &&
+        other.borderColor == borderColor &&
+        other.borderWidth == borderWidth &&
+        other.backgroundColor == backgroundColor &&
+        other.actionWidth == actionWidth &&
+        other.actionHeight == actionHeight &&
+        other.actionPadding == actionPadding &&
+        other.actionMargin == actionMargin &&
+        other.actionIconSize == actionIconSize &&
+        other.actionIconColor == actionIconColor &&
+        other.actionTextStyle == actionTextStyle &&
+        other.actionActiveColor == actionActiveColor;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<double>(
-        'popoverMaxWidth', popoverMaxWidth,
+    properties.add(
+        DiagnosticsProperty<double>('maxWidth', maxWidth, defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('maxHeight', maxHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverMaxHeight', popoverMaxHeight,
+    properties.add(DiagnosticsProperty<double>('arrowWidth', arrowWidth,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverArrowWidth', popoverArrowWidth,
+    properties.add(DiagnosticsProperty<double>('arrowHeight', arrowHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverArrowHeight', popoverArrowHeight,
+    properties.add(DiagnosticsProperty<double>('borderRadius', borderRadius,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverBorderRadius', popoverBorderRadius,
+    properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'popoverBorderColor', popoverBorderColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverBorderWidth', popoverBorderWidth,
+    properties.add(DiagnosticsProperty<double>('borderWidth', borderWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'popoverBackgroundColor', popoverBackgroundColor,
+        'backgroundColor', backgroundColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverActionWidth', popoverActionWidth,
+    properties.add(DiagnosticsProperty<double>('actionWidth', actionWidth,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverActionHeight', popoverActionHeight,
+    properties.add(DiagnosticsProperty<double>('actionHeight', actionHeight,
         defaultValue: null));
     properties.add(DiagnosticsProperty<EdgeInsets>(
-        'popoverActionPadding', popoverActionPadding,
+        'actionPadding', actionPadding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsets>(
-        'popoverActionMargin', popoverActionMargin,
+    properties.add(DiagnosticsProperty<EdgeInsets>('actionMargin', actionMargin,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverActionIconSize', popoverActionIconSize,
+    properties.add(DiagnosticsProperty<double>('actionIconSize', actionIconSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'popoverActionIconColor', popoverActionIconColor,
+        'actionIconColor', actionIconColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'popoverActionFontSize', popoverActionFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'popoverActionTextColor', popoverActionTextColor,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'actionTextStyle', actionTextStyle,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'popoverActionActiveColor', popoverActionActiveColor,
+        'actionActiveColor', actionActiveColor,
         defaultValue: null));
   }
 }

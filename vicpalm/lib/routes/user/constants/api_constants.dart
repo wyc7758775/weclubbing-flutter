@@ -99,4 +99,7 @@ class ApiProfit {
   /// 商家雷达-总店详情概况
   static const String merchantRadarMainStoreSas =
       '/remote/radar/merchant/mainStoreSas';
+
+  /// 图片转换3D全景图
+  static const String imageTo3d = '/remote/convert/image/info';
 }

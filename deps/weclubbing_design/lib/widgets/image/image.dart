@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../theme/theme.dart';
+import '../loading/loading.dart';
 
 export 'package:extended_image/extended_image.dart';
 
@@ -68,7 +69,7 @@ class DSImage extends ExtendedImage {
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
           filterQuality: filterQuality,
-          loadStateChanged: loadStateChanged,
+          loadStateChanged: loadStateChanged ?? defaultLoadStateChanged,
           border: border,
           shape: shape,
           borderRadius: borderRadius,
@@ -165,7 +166,7 @@ class DSImage extends ExtendedImage {
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
           filterQuality: filterQuality,
-          loadStateChanged: loadStateChanged,
+          loadStateChanged: loadStateChanged ?? defaultLoadStateChanged,
           shape: shape,
           border: border,
           borderRadius: borderRadius,
@@ -269,7 +270,7 @@ class DSImage extends ExtendedImage {
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
           filterQuality: filterQuality,
-          loadStateChanged: loadStateChanged,
+          loadStateChanged: loadStateChanged ?? defaultLoadStateChanged,
           shape: shape,
           border: border,
           borderRadius: borderRadius,
@@ -366,7 +367,7 @@ class DSImage extends ExtendedImage {
           gaplessPlayback: gaplessPlayback,
           package: package,
           filterQuality: filterQuality,
-          loadStateChanged: loadStateChanged,
+          loadStateChanged: loadStateChanged ?? defaultLoadStateChanged,
           shape: shape,
           border: border,
           borderRadius: borderRadius,
@@ -459,7 +460,7 @@ class DSImage extends ExtendedImage {
           matchTextDirection: matchTextDirection,
           gaplessPlayback: gaplessPlayback,
           filterQuality: filterQuality,
-          loadStateChanged: loadStateChanged,
+          loadStateChanged: loadStateChanged ?? defaultLoadStateChanged,
           shape: shape,
           border: border,
           borderRadius: borderRadius,
@@ -487,4 +488,28 @@ class DSImage extends ExtendedImage {
           cacheRawData: cacheRawData,
           imageCacheName: imageCacheName,
         );
+
+  /// 默认图片占位
+  static Widget? defaultLoadStateChanged(ExtendedImageState state) {
+    switch (state.extendedImageLoadState) {
+      case LoadState.loading:
+        return Builder(builder: (context) {
+          final imageThemeData = DSImageTheme.of(context);
+          return DSLoadingTheme.merge(
+            data: DSLoadingThemeData(
+              color: imageThemeData.loadingIconColor,
+              size: imageThemeData.loadingIconSize,
+            ),
+            child: const DSLoading(),
+          );
+        });
+      case LoadState.failed:
+        return DSImage.asset(
+          'assets/images/loader_error.png',
+          package: 'weclubbing_design',
+        );
+      case LoadState.completed:
+        return null;
+    }
+  }
 }

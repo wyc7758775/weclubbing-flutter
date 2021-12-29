@@ -27,18 +27,15 @@ class _TabStyle extends AnimatedWidget {
     final DSTabBarThemeData tabBarTheme = DSTabBarTheme.of(context);
     final Animation<double> animation = listenable as Animation<double>;
 
-    final TextStyle defaultStyle = (labelStyle ?? tabBarTheme.labelStyle!)
-        .copyWith(inherit: true)
-        .adaptTextStyle;
-    final TextStyle defaultUnselectedStyle = (unselectedLabelStyle ??
-            tabBarTheme.unselectedLabelStyle ??
-            defaultStyle)
-        .copyWith(inherit: true)
-        .adaptTextStyle;
+    final TextStyle defaultTextStyle =
+        labelStyle ?? tabBarTheme.labelStyle!.adaptTextStyle;
+    final TextStyle defaultUnselectedStyle = unselectedLabelStyle ??
+        tabBarTheme.unselectedLabelStyle!.adaptTextStyle;
     final TextStyle textStyle = selected
-        ? TextStyle.lerp(defaultStyle, defaultUnselectedStyle, animation.value)!
+        ? TextStyle.lerp(
+            defaultTextStyle, defaultUnselectedStyle, animation.value)!
         : TextStyle.lerp(
-            defaultUnselectedStyle, defaultStyle, animation.value)!;
+            defaultUnselectedStyle, defaultTextStyle, animation.value)!;
 
     final Color selectedColor =
         labelColor ?? tabBarTheme.labelColor ?? context.color_primary;

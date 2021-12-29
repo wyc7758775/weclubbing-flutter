@@ -13,8 +13,7 @@ class DSGridThemeData with Diagnosticable {
     this.itemContentBackgroundColor,
     this.itemContentActiveColor,
     this.itemIconSize,
-    this.itemColor,
-    this.itemFontSize,
+    this.itemTextStyle,
     this.scrollBarPadding,
     this.scrollBarMargin,
     this.scrollBarWidth,
@@ -36,8 +35,14 @@ class DSGridThemeData with Diagnosticable {
     this.itemContentBackgroundColor = const Color(0xFFFFFFFF),
     this.itemContentActiveColor = const Color(0xFFF1F2F5),
     this.itemIconSize = 32,
-    this.itemColor = const Color(0xFF27292B),
-    this.itemFontSize = 13,
+    this.itemTextStyle = const TextStyle(
+      debugLabel: 'DSGridThemeData.light itemTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
     this.scrollBarPadding = EdgeInsets.zero,
     this.scrollBarMargin = const EdgeInsets.only(bottom: 4),
     this.scrollBarWidth = 40,
@@ -59,8 +64,14 @@ class DSGridThemeData with Diagnosticable {
     this.itemContentBackgroundColor = const Color(0xFFFFFFFF),
     this.itemContentActiveColor = const Color(0xFFF1F2F5),
     this.itemIconSize = 32,
-    this.itemColor = const Color(0xFF27292B),
-    this.itemFontSize = 13,
+    this.itemTextStyle = const TextStyle(
+      debugLabel: 'DSGridThemeData.dark itemTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
     this.scrollBarPadding = EdgeInsets.zero,
     this.scrollBarMargin = const EdgeInsets.only(bottom: 4),
     this.scrollBarWidth = 40,
@@ -96,11 +107,8 @@ class DSGridThemeData with Diagnosticable {
   /// 宫格图标大小
   final double? itemIconSize;
 
-  /// 宫格字体颜色
-  final Color? itemColor;
-
-  /// 宫格字体大小
-  final double? itemFontSize;
+  /// 宫格字体样式
+  final TextStyle? itemTextStyle;
 
   /// 滚动条内边距
   final EdgeInsets? scrollBarPadding;
@@ -139,7 +147,7 @@ class DSGridThemeData with Diagnosticable {
     Color? itemContentBackgroundColor,
     Color? itemContentActiveColor,
     double? itemIconSize,
-    Color? itemColor,
+    TextStyle? itemTextStyle,
     double? itemFontSize,
     EdgeInsets? scrollBarPadding,
     EdgeInsets? scrollBarMargin,
@@ -162,8 +170,7 @@ class DSGridThemeData with Diagnosticable {
       itemContentActiveColor:
           itemContentActiveColor ?? this.itemContentActiveColor,
       itemIconSize: itemIconSize ?? this.itemIconSize,
-      itemColor: itemColor ?? this.itemColor,
-      itemFontSize: itemFontSize ?? this.itemFontSize,
+      itemTextStyle: itemTextStyle ?? this.itemTextStyle,
       scrollBarPadding: scrollBarPadding ?? this.scrollBarPadding,
       scrollBarMargin: scrollBarMargin ?? this.scrollBarMargin,
       scrollBarWidth: scrollBarWidth ?? this.scrollBarWidth,
@@ -190,8 +197,7 @@ class DSGridThemeData with Diagnosticable {
       itemContentBackgroundColor: other?.itemContentBackgroundColor,
       itemContentActiveColor: other?.itemContentActiveColor,
       itemIconSize: other?.itemIconSize,
-      itemColor: other?.itemColor,
-      itemFontSize: other?.itemFontSize,
+      itemTextStyle: other?.itemTextStyle,
       scrollBarPadding: other?.scrollBarPadding,
       scrollBarMargin: other?.scrollBarMargin,
       scrollBarWidth: other?.scrollBarWidth,
@@ -221,8 +227,7 @@ class DSGridThemeData with Diagnosticable {
       itemContentActiveColor:
           Color.lerp(a?.itemContentActiveColor, b?.itemContentActiveColor, t),
       itemIconSize: lerpDouble(a?.itemIconSize, b?.itemIconSize, t),
-      itemColor: Color.lerp(a?.itemColor, b?.itemColor, t),
-      itemFontSize: lerpDouble(a?.itemFontSize, b?.itemFontSize, t),
+      itemTextStyle: TextStyle.lerp(a?.itemTextStyle, b?.itemTextStyle, t),
       scrollBarPadding:
           EdgeInsets.lerp(a?.scrollBarPadding, b?.scrollBarPadding, t),
       scrollBarMargin:
@@ -257,8 +262,7 @@ class DSGridThemeData with Diagnosticable {
         other.itemContentBackgroundColor == itemContentBackgroundColor &&
         other.itemContentActiveColor == itemContentActiveColor &&
         other.itemIconSize == itemIconSize &&
-        other.itemColor == itemColor &&
-        other.itemFontSize == itemFontSize &&
+        other.itemTextStyle == itemTextStyle &&
         other.scrollBarPadding == scrollBarPadding &&
         other.scrollBarMargin == scrollBarMargin &&
         other.scrollBarWidth == scrollBarWidth &&
@@ -281,8 +285,7 @@ class DSGridThemeData with Diagnosticable {
       itemContentBackgroundColor,
       itemContentActiveColor,
       itemIconSize,
-      itemColor,
-      itemFontSize,
+      itemTextStyle,
       scrollBarPadding,
       scrollBarMargin,
       scrollBarWidth,
@@ -320,11 +323,9 @@ class DSGridThemeData with Diagnosticable {
         defaultValue: defaultTheme.itemContentActiveColor));
     properties.add(DiagnosticsProperty<double>('itemIconSize', itemIconSize,
         defaultValue: defaultTheme.itemIconSize));
-    properties.add(DiagnosticsProperty<Color>('itemColor', itemColor,
-        defaultValue: defaultTheme.itemColor));
-    properties.add(DiagnosticsProperty<double>('itemFontSize', itemFontSize,
-        defaultValue: defaultTheme.itemFontSize));
-
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'itemTextStyle', itemTextStyle,
+        defaultValue: defaultTheme.itemTextStyle));
     properties.add(DiagnosticsProperty<EdgeInsets>(
         'scrollBarPadding', scrollBarPadding,
         defaultValue: defaultTheme.scrollBarPadding));

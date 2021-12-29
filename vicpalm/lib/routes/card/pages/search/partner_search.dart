@@ -51,6 +51,10 @@ class _PartnerSearchState extends State<PartnerSearch> {
         onChange: (value) {
           _partnerSearchController.keyword = value;
         },
+        onSubmitted: (value) {
+          FocusScope.of(context).requestFocus(FocusNode());
+          _partnerSearchController.refreshController.refresh();
+        },
         // rightIcon: DSTouchable(
         //   onPress: () {
         //     Get.toNamed<dynamic>(CardPageKeys.partnerSearch);

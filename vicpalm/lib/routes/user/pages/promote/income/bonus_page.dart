@@ -44,7 +44,7 @@ class _BonusPageState extends State<BonusPage> {
       (index) {
         return DSDropdownMenuTheme.merge(
           data: DSDropdownMenuThemeData(
-            dropdownMenuBackgroundColor: Colors.transparent,
+            backgroundColor: Colors.transparent,
           ),
           child: DSDropdownMenuButton(
             // allowClick: true,

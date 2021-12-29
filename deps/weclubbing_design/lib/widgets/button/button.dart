@@ -207,50 +207,45 @@ class DSButton extends StatelessWidget {
     Color? primaryColor;
     Color? highlightColor;
     Color? backgroundColor;
-    Color? disabledColor = buttonThemeData.buttonDisabledTextColor;
+    Color? disabledColor = buttonThemeData.disabledTextColor;
     Color? fontColor;
     Color? fontHighlightColor;
-    double? fontSize;
+    TextStyle? buttonTextStyle;
     double? minHeight;
-    double? paddingVertical;
-    double? paddingHorizontal;
+    EdgeInsets? padding;
     BorderSide? borderSide;
     BorderRadiusGeometry? borderRadius;
     switch (type) {
       case DSButtonType.normal:
-        primaryColor = buttonThemeData.buttonNormalTypeTextColor;
-        highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
-        backgroundColor = buttonThemeData.buttonNormalTypeBackgroundColor;
-        fontColor = buttonThemeData.buttonNormalTypeTextColor;
-        fontHighlightColor = buttonThemeData.buttonNormalTypeHighlightTextColor;
+        primaryColor = buttonThemeData.normalTypeTextColor;
+        highlightColor = buttonThemeData.normalTypeHighlightColor;
+        backgroundColor = buttonThemeData.normalTypeBackgroundColor;
+        fontColor = buttonThemeData.normalTypeTextColor;
+        fontHighlightColor = buttonThemeData.normalTypeHighlightTextColor;
         break;
       case DSButtonType.primary:
-        primaryColor = buttonThemeData.buttonPrimaryTypeTextColor;
-        highlightColor = buttonThemeData.buttonPrimaryTypeHighlightColor;
-        backgroundColor = buttonThemeData.buttonPrimaryTypeBackgroundColor;
-        fontColor = buttonThemeData.buttonPrimaryTypeTextColor;
-        fontHighlightColor =
-            buttonThemeData.buttonPrimaryTypeHighlightTextColor;
+        primaryColor = buttonThemeData.primaryTypeTextColor;
+        highlightColor = buttonThemeData.primaryTypeHighlightColor;
+        backgroundColor = buttonThemeData.primaryTypeBackgroundColor;
+        fontColor = buttonThemeData.primaryTypeTextColor;
+        fontHighlightColor = buttonThemeData.primaryTypeHighlightTextColor;
         break;
     }
     switch (size) {
       case DSButtonSize.large:
-        fontSize = buttonThemeData.buttonLargeSizeFontSize;
-        minHeight = buttonThemeData.buttonLargeSizeHeight;
-        paddingVertical = buttonThemeData.buttonLargeSizePaddingVertical;
-        paddingHorizontal = buttonThemeData.buttonLargeSizePaddingHorizontal;
+        buttonTextStyle = buttonThemeData.largeSizeTextStyle;
+        minHeight = buttonThemeData.largeSizeHeight;
+        padding = buttonThemeData.largeSizePadding;
         break;
       case DSButtonSize.medium:
-        fontSize = buttonThemeData.buttonMediumSizeFontSize;
-        minHeight = buttonThemeData.buttonMediumSizeHeight;
-        paddingVertical = buttonThemeData.buttonMediumSizePaddingVertical;
-        paddingHorizontal = buttonThemeData.buttonMediumSizePaddingHorizontal;
+        buttonTextStyle = buttonThemeData.mediumSizeTextStyle;
+        minHeight = buttonThemeData.mediumSizeHeight;
+        padding = buttonThemeData.mediumSizePadding;
         break;
       case DSButtonSize.small:
-        fontSize = buttonThemeData.buttonSmallSizeFontSize;
-        minHeight = buttonThemeData.buttonSmallSizeHeight;
-        paddingVertical = buttonThemeData.buttonSmallSizePaddingVertical;
-        paddingHorizontal = buttonThemeData.buttonSmallSizePaddingHorizontal;
+        buttonTextStyle = buttonThemeData.smallSizeTextStyle;
+        minHeight = buttonThemeData.smallSizeHeight;
+        padding = buttonThemeData.smallSizePadding;
         break;
     }
 
@@ -260,12 +255,12 @@ class DSButton extends StatelessWidget {
 
     if (plain) {
       primaryColor = type == DSButtonType.primary
-          ? buttonThemeData.buttonPrimaryTypeBackgroundColor
-          : buttonThemeData.buttonPlainTextColor;
-      backgroundColor = buttonThemeData.buttonPlainBackgroundColor;
-      highlightColor = buttonThemeData.buttonNormalTypeHighlightColor;
-      fontColor = buttonThemeData.buttonPlainTextColor;
-      fontHighlightColor = buttonThemeData.buttonPlainHighlightTextColor;
+          ? buttonThemeData.primaryTypeBackgroundColor
+          : buttonThemeData.plainTextColor;
+      backgroundColor = buttonThemeData.plainBackgroundColor;
+      highlightColor = buttonThemeData.normalTypeHighlightColor;
+      fontColor = buttonThemeData.plainTextColor;
+      fontHighlightColor = buttonThemeData.plainHighlightTextColor;
       borderSide = primaryColor != null
           ? BorderSide(
               color: primaryColor,
@@ -275,22 +270,19 @@ class DSButton extends StatelessWidget {
     }
 
     if (!enable) {
-      disabledColor = buttonThemeData.buttonDisabledTextColor;
-      backgroundColor = buttonThemeData.buttonDisabledBackgroundColor;
-      fontColor = buttonThemeData.buttonDisabledTextColor;
+      disabledColor = buttonThemeData.disabledTextColor;
+      backgroundColor = buttonThemeData.disabledBackgroundColor;
+      fontColor = buttonThemeData.disabledTextColor;
     }
 
     final scaledPadding = padding ??
         ButtonStyleButton.scaledPadding(
-          EdgeInsets.symmetric(
-              vertical: paddingVertical ?? 0,
-              horizontal: paddingHorizontal ?? 0),
+          padding ?? EdgeInsets.zero,
           const EdgeInsets.symmetric(),
           const EdgeInsets.symmetric(),
           MediaQuery.maybeOf(context)?.textScaleFactor ?? 1,
         );
-    final _textStyle =
-        textStyle ?? TextStyle(fontSize: fontSize).adaptTextStyle;
+    final _textStyle = textStyle ?? buttonTextStyle?.adaptTextStyle;
     final buttonStyle = DSTouchable.styleFrom(
       primaryColor: primaryColor,
       hoverColor: highlightColor,
@@ -321,12 +313,11 @@ class DSButton extends StatelessWidget {
     final _touchableThemeData =
         DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
     final _loadingThemeData = DSLoadingThemeData(
-      loadingTextColor: fontColor,
-      loadingTextFontSize: fontSize,
-      loadingColor: fontColor,
-      loadingSize: fontSize,
-      loadingSpacer: buttonThemeData.buttonLoadingSpacer,
-      loadingCircularBackgroundColor: backgroundColor,
+      textStyle: _textStyle,
+      color: fontColor,
+      size: _textStyle?.fontSize,
+      padding: buttonThemeData.loadingPadding,
+      circularBackgroundColor: backgroundColor,
     ).merge(loadingThemeData);
 
     return DSTouchableTheme(
@@ -354,9 +345,10 @@ class DSButton extends StatelessWidget {
                       DSLoadingTheme(
                         data: _loadingThemeData,
                         child: DSLoading(
-                            type: loadingType,
-                            text: loadingText,
-                            textWidget: loadingTextWidget),
+                          type: loadingType,
+                          text: loadingText,
+                          textWidget: loadingTextWidget,
+                        ),
                       )
                   else if (children != null && children!.isNotEmpty)
                     ...children!

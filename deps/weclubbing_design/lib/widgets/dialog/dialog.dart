@@ -206,9 +206,9 @@ class DSDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final _dialogThemeData = DSDialogTheme.of(context);
     final _buttonThemeData = DSButtonThemeData(
-      buttonMediumSizeHeight: _dialogThemeData.buttonHeight,
-      buttonNormalTypeBackgroundColor: _dialogThemeData.backgroundColor,
-      buttonNormalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
+      mediumSizeHeight: _dialogThemeData.buttonHeight,
+      normalTypeBackgroundColor: _dialogThemeData.backgroundColor,
+      normalTypeHighlightColor: _dialogThemeData.buttonActiveColor,
     ).merge(buttonThemeData);
     final _titleTextStyle =
         titleTextStyle ?? _dialogThemeData.titleTextStyle!.adaptTextStyle;

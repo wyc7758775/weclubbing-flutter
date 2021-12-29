@@ -278,7 +278,7 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                                   DSPopoverAction(
                                     // icon: Icons.add,
                                     buttonThemeData: DSButtonThemeData(
-                                        buttonNormalTypeBackgroundColor:
+                                        normalTypeBackgroundColor:
                                             orderValue.value == "amount"
                                                 ? Colors.white
                                                 : Color(0xfff0f0f0)),
@@ -292,7 +292,7 @@ class SubbranchPage extends GetView<dynamic> with UserService {
                                   DSPopoverAction(
                                     // icon: Icons.edit,
                                     buttonThemeData: DSButtonThemeData(
-                                        buttonNormalTypeBackgroundColor:
+                                        normalTypeBackgroundColor:
                                             orderValue.value == "userCount"
                                                 ? Colors.white
                                                 : Color(0xfff0f0f0)),

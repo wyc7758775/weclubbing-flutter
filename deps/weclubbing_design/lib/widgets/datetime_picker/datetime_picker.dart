@@ -130,7 +130,7 @@ class DSDatetimePicker extends StatefulWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                color: DSPickerTheme.of(context).pickerBackgroundColor,
+                color: DSPickerTheme.of(context).backgroundColor,
                 child: SafeArea(
                   left: false,
                   top: false,
@@ -524,7 +524,7 @@ class _DSDatetimePicker extends State<DSDatetimePicker> {
       onConfirm: handleConfirm,
       onCancel: handleCancel,
       onChange: handleChange,
-      textStyle: widget.textStyle,
+      optionTextStyle: widget.textStyle,
       titleTextStyle: widget.titleTextStyle,
       cancelTextStyle: widget.cancelTextStyle,
       confirmTextStyle: widget.confirmTextStyle,

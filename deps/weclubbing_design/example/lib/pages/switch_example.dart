@@ -73,11 +73,11 @@ class _SwitchExampleState extends State<SwitchExample> {
           DSSwitchTheme(
             data: DSSwitchTheme.of(context).merge(
               DSSwitchThemeData(
-                switchSize: 36,
-                switchWidth: 80,
-                switchHeight: 40,
-                switchInactiveColor: Colors.red,
-                switchActiveColor: Colors.green,
+                size: 36,
+                width: 80,
+                height: 40,
+                inactiveColor: Colors.red,
+                activeColor: Colors.green,
               ),
             ),
             child: DSCell(
