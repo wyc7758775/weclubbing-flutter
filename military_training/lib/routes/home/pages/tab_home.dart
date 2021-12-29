@@ -9,6 +9,7 @@ import 'package:military_training/commons/styles/my_icon.dart';
 import 'package:military_training/constants/app_config.dart';
 import 'package:military_training/widgets/custom_sliver_delegate.dart';
 import 'package:military_training/widgets/ds_listview.dart';
+import 'package:military_training/widgets/loader.dart';
 import 'package:military_training/widgets/page_widget.dart';
 import 'package:get/get.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
@@ -31,14 +32,13 @@ class _TabHomeState extends State<TabHome>
 
   final msgTypeList = <String>["全部动态", "新闻资讯", "活动动态", "分类1", "分类2", "分类3"].obs;
 
-  final refreshControllerEx = EasyRefreshControllerEx();
-
   final _tabIndex = 0.obs;
+
+  final loaderController = LoaderController();
 
   @override
   void initState() {
     super.initState();
-    refreshControllerEx.loadFinish();
   }
 
   @override
@@ -90,7 +90,6 @@ class _TabHomeState extends State<TabHome>
      */
 
     return EasyRefresh.builder(
-      controller: refreshControllerEx,
       builder: (BuildContext context, ScrollPhysics physics, Widget? header,
           Widget? footer) {
         return NestedScrollView(
@@ -132,41 +131,43 @@ class _TabHomeState extends State<TabHome>
   }
 
   Widget getContent() {
-    return ExtendedNestedScrollView(
-      headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
-        return [
-          SliverPersistentHeader(
-            delegate: MerchantHeaderDelegate(
-              minHeight: MediaQueryData.fromWindow(window).padding.top + 50,
-              maxHeight: 380,
-              minWidget: getSearch(),
-              maxWidget: getHeader(),
-            ),
-            pinned: true,
-          ),
-          SliverToBoxAdapter(
-            child: getSchoolElegant(),
-          ),
-          SliverToBoxAdapter(
-            child: getExcellentEnterprise(),
-          ),
-          SliverPersistentHeader(
-            delegate: CustomSliverDelegate(
-              minHeight: 44,
-              maxHeight: 44,
-              child: getTabBar(),
-            ),
-            pinned: true,
-          ),
-          const SliverToBoxAdapter(
-            child: SizedBox(
-              height: 4,
-            ),
-          )
-        ];
-      },
-      body: getTabBarView(),
-    );
+    return Loader(
+        controller: loaderController,
+        child: ExtendedNestedScrollView(
+          headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
+            return [
+              SliverPersistentHeader(
+                delegate: MerchantHeaderDelegate(
+                  minHeight: MediaQueryData.fromWindow(window).padding.top + 50,
+                  maxHeight: 380,
+                  minWidget: getSearch(),
+                  maxWidget: getHeader(),
+                ),
+                pinned: true,
+              ),
+              SliverToBoxAdapter(
+                child: getSchoolElegant(),
+              ),
+              SliverToBoxAdapter(
+                child: getExcellentEnterprise(),
+              ),
+              SliverPersistentHeader(
+                delegate: CustomSliverDelegate(
+                  minHeight: 44,
+                  maxHeight: 44,
+                  child: getTabBar(),
+                ),
+                pinned: true,
+              ),
+              const SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 4,
+                ),
+              )
+            ];
+          },
+          body: getTabBarView(),
+        ));
   }
 
   Widget getSearch() {
