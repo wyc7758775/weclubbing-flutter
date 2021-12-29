@@ -4,7 +4,6 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///资费选择
 class ServicesSelected extends StatefulWidget {

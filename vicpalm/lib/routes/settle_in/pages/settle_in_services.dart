@@ -24,6 +24,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -131,7 +132,24 @@ class _SettleInServicesState extends State<SettleInServices> {
                                 merchantPayTypeSelect(context),
                                 merchantPayServices(context),
                                 getButtonImage(),
-                                getProtocol()
+                                getProtocol(),
+                                DSTouchable(
+                                  onPress: () {
+                                    DSDialog.show(
+                                        titleText: "注销企业",
+                                        messageText:
+                                            "注销企业不可逆，请谨慎操作，注销后企业数据、企业相关内容将被清除！"
+                                            "注意：付费入驻企业注销后入驻时间将被取消，入驻费不予退回，且不可恢复！",
+                                        onConfirm: () {
+                                          /// 直接调起支付
+                                          _controller.logoutMerchant();
+                                        });
+                                  },
+                                  child: SizedBox(
+                                      height: 36,
+                                      child: Text("企业注销",
+                                          style: context.t12.light)),
+                                ),
                               ],
                             )
                           ],

@@ -325,14 +325,14 @@ class _MerchantNewsEditState extends State<MerchantNewsEdit>
         DSFilePicker(
           column: 3,
           max: 9,
-          fileType: FileType.media,
+          fileType: FileType.image,
           fileList: threeDFileList,
           callBack: (list) async {
             for (final temp in list) {
               if (temp.state == 0 && temp.url != null) {
                 threeDFileList.add(temp.url!);
                 final _result =
-                    await _controller.convertImageInfo(url: temp.url);
+                    await _controller.convertImageInfo(url: temp.url ?? "");
                 if (_result.desUri != null) {
                   threeD = <String, Object>{
                     "type": "link",

@@ -69,4 +69,11 @@ class SettleInApi {
 
   ///编辑企业信息
   static const String merchantEditData = '/remote/biz/user/merchant/edit/data';
+
+  ///注销企业
+  static const cancelMerchant =
+      "/remote/biz/user/merchant/checkout/captcha/client";
+
+  ///注销企业
+  static const cancelConfirm = "/remote/biz/user/merchant/checkout";
 }

@@ -69,4 +69,16 @@ class AppConfig {
 
   /// 高德地图js  key
   static const aMapJsKey = "669d6c62b6d5f61c4275deadb8b43657";
+
+  static const squareImage =
+      "http://5b0988e595225.cdn.sohucs.com/images/20171020/232391a8eefd4637a68ff8b9e6e0bb6c.jpeg";
+
+  static const imageArray = [
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/f79ec9f48fe842b2bc133100648c2ac4.jpeg",
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/aee82f172ec645be86a26f985688af7a.jpeg",
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/232391a8eefd4637a68ff8b9e6e0bb6c.jpeg",
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/01a127721e744994aa42ae0999aaae7f.jpeg",
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/daf191ed084648d8af780a888d64afef.jpeg",
+    "http://5b0988e595225.cdn.sohucs.com/images/20171020/3665d014f4e24a4ead86fced51916124.jpeg",
+  ];
 }
