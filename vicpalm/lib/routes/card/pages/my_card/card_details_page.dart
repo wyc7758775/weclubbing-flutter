@@ -303,10 +303,6 @@ class _CardDetailsPageState extends State<CardDetailsPage>
 
   /// 处理弹窗
   void handleInvitePopup() {
-    if (_allCardData.value.styleType == "festival") {
-      // MusicController.pause();
-    }
-
     final role = _allCardData.value.role;
     showModalBottomSheet<Widget>(
       context: context,
@@ -377,13 +373,10 @@ class _CardDetailsPageState extends State<CardDetailsPage>
                           return Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              FestivalShareCardPage(
-                                headimg: item.headimg,
-                                bgskinUrl: item.bgskinUrl,
-                                imgUrl: item.imgUrl,
-                                name: item.name,
-                                position: item.position,
-                                merchantName: item.merchantName,
+                              Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 200,
+                                color: Colors.deepOrange,
                               ),
                             ],
                           );

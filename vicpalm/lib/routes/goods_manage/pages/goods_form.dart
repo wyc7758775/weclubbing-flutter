@@ -48,7 +48,7 @@ class GoodsForm extends GetView<dynamic> {
       }
       if (sceneType != null) {
         _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
-        if (_goodsFormController.isEventOrProductEditScene()) {
+        if (Get.arguments['code'] != null) {
           // 商品code
           _goodsFormController.editCode =
               Get.arguments['code'] as String;
@@ -74,9 +74,11 @@ class GoodsForm extends GetView<dynamic> {
           if (_goodsFormController.editCode != null) {
             if (_goodsFormController.sceneType ==
                 GoodsPublishSceneType.eventEdit) {
+              //商品编辑
               await _goodsFormController
                   .getEditEventData(_goodsFormController.editCode!);
             } else {
+              //货源编辑，货源发商品
               await _goodsFormController
                   .getEditProductData(_goodsFormController.editCode!);
             }

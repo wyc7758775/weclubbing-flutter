@@ -6,11 +6,13 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/invite_partners_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/invite_partners/invite_partners_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_invite_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -89,18 +91,19 @@ class _InvitePartnersState extends State<InvitePartners> {
   void initState() {
     super.initState();
 
-    final param = ShareCardEntity(
-      merchantCode: _invitePartnersController.merchantCode,
-      userId: _userController.userId,
+    _shareController.getShareParams(
+      model: ShareInviteEntity(
+        role: _invitePartnersController.role.toString(),
+        userId: _userController.userId,
+        merchantCode: _invitePartnersController.merchantCode,
+        clerkCode: _userController.userInfo.code,
+      ),
+      path: SharePath.mini,
+      type: ShareType.invite,
+      callBack: (ShareCallbackEntity result) {
+        print('print 16:42: ${result}');
+      },
     );
-
-    _shareController.getShareCard(
-        type: ShareType.clerk,
-        path: SharePath.mini,
-        model: param,
-        callBack: (ShareCallbackEntity result) async {
-          // shareConfig = result;
-        });
 
     if (_invitePartnersController.isShowRolesStatus == 3) {
       defaultList.addAll([
@@ -314,6 +317,7 @@ class _InvitePartnersState extends State<InvitePartners> {
             final bottomText = 15 * height / 720;
 
             final bottomQr = 70 * height / 720;
+
             return getShare(
               item: item,
               width: width,
@@ -340,6 +344,7 @@ class _InvitePartnersState extends State<InvitePartners> {
       final byteData = await image.toByteData(format: ImageByteFormat.png);
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
+
         if (index == 0) {
           /// 会话
           ShareUtil().shareImage(source: pngBytes);
@@ -375,6 +380,7 @@ class _InvitePartnersState extends State<InvitePartners> {
     double imgHead = 0,
     double qrCodeImg = 0,
     double? zoom,
+    String? qrData,
   }) {
     return SizedBox(
       width: width,
@@ -454,7 +460,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                         width: context.wbSize.s8,
                       ),
                       QrImage(
-                        data: "qrData",
+                        data: qrData ?? "",
                         version: QrVersions.auto,
                         padding: EdgeInsets.zero,
                         size: qrCodeImg,

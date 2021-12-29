@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge_type.dart';
 
 ///  会员卡服务层
 mixin MerchantCardService {
@@ -80,17 +81,20 @@ mixin MerchantCardService {
     required String storeCode,
     String? endTime,
     String? startTime,
+    String? types,
     int? limit,
     int? index,
   }) async {
     var query = <String, dynamic>{
       "index": index,
       "limit": limit ?? 20,
+      "types": types,
       "endDate": endTime,
       "userCode": userCode,
       "startDate": startTime,
       "merchantCode": storeCode,
     };
+    query.removeWhere((key, dynamic value) => value == null);
     try {
       final _result = await ApiClient().getResult<PreCharge>(
           path: MemberCardManagerApiKeys.getPreCharge, query: query);
@@ -110,13 +114,39 @@ mixin MerchantCardService {
   ///
   /// 结果：
   ///
+  /// * [List<Map<String, String>>] - 如果为null则返回空的实体
+  ///
+  Future<List<PreChargeType>> getBalanceType() async {
+    try {
+      final _result = await ApiClient().getResult<List<PreChargeType>>(
+          path: MemberCardManagerApiKeys.getBalanceType);
+      return _result.data ?? [];
+    } on Exception catch (e) {
+      // TODO
+    }
+    return [];
+  }
+
+  /// 获取优惠券列表
+  /// wzj 2021/12/29 15:25
+  ///
+  /// 参数：
+  ///
+  /// * [rootCode] 类型: [String], 必填 根节点编号
+  ///
+  /// 结果：
+  ///  我的券
   /// * [GoodsSourceSquareData] - 如果为null则返回空的实体
   ///
-  Future<void> getBalanceType() async {
+  Future<void> getMyCoupon({
+    required String storeCode,
+    required String price,
+    required String userCode,
+  }) async {
+    var query = {"storeCode": storeCode, "price": price, "userCode": userCode};
     try {
-      final _result = await ApiClient()
-          .getResult<dynamic>(path: MemberCardManagerApiKeys.getBalanceType);
-      print(_result);
+      final _result = await ApiClient().getResult<dynamic>(
+          path: MemberCardManagerApiKeys.getMyCoupon, query: query);
     } on Exception catch (e) {
       // TODO
     }
