@@ -750,7 +750,13 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
             _goodsFormController.getNeedToInputSkuMap(skuInputData: item);
         skuMap.forEach((key, dynamic value) {
           final map = value as Map;
-          if (map.containsKey("name")) {
+
+          //货源发布商品不填sku
+          bool notShowStock = _goodsFormController.sceneType ==
+                  GoodsPublishSceneType.productEventNew &&
+              key == "stock";
+
+          if (map.containsKey("name") && !notShowStock) {
             String name = map["name"] as String;
             if (map.containsKey("skuInputListType") &&
                 map.containsKey("skuInputController") &&
@@ -766,10 +772,12 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
               } else if (key == "stock") {
                 inputFormatters = [DSTextInputMaskFormatter(mask: '[999999]')];
               }
+              bool isLock = map.containsKey("isLock") && map["isLock"] as bool;
 
               final item = SKUField(
                 name,
                 type: fieldType,
+                enabled: !isLock,
                 laberText:
                     key == "rebateBonus" ? '他人购买后分享人获得佣金' : "名片商城收益 0.00",
                 isShowLaber: key == "price" &&
@@ -807,13 +815,17 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
       required List<SKUField> leftRights,
       required List<SKUField> inrewardFields}) {
     String name = '';
-    if (data.productSpecs.isNotEmpty) {
-      for (var i = 0; i < data.productSpecs.length; i++) {
-        name += data.productSpecs[i].value;
-        if (i != data.productSpecs.length - 1) {
-          name += '-';
+    if (_goodsFormController.canEditSkuProperty()) {
+      if (data.productSpecs.isNotEmpty) {
+        for (var i = 0; i < data.productSpecs.length; i++) {
+          name += data.productSpecs[i].value;
+          if (i != data.productSpecs.length - 1) {
+            name += '-';
+          }
         }
       }
+    }else {
+      name = data.name;
     }
     return FrameSeparateWidget(
         index: index,
@@ -890,20 +902,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                   height: 8,
                 ),
                 const DSDivider(),
-                //分享优惠
-                if (_goodsFormController.switchPreferentialValue &&
-                    _goodsFormController
-                        .discountPriceController.text.isNotEmpty)
-                  Column(
-                    children: [
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      Text(
-                          "分享优惠¥${_goodsFormController.discountPriceController.text}",
-                          style: context.t12.color_2e6dff(context)),
-                    ],
-                  ),
+                _buildSkuInputTopLine(context, data),
                 const SizedBox(
                   height: 8,
                 ),
@@ -926,6 +925,77 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
                   ),
               ],
             )));
+  }
+
+  ///
+  Widget _buildSkuInputTopLine(BuildContext context, SkuPriceInputListItem data) {
+    List<Widget> skuList = [];
+
+    //货源发布商品
+    if (_goodsFormController.sceneType == GoodsPublishSceneType.productEventNew){
+      if (data.suggestedPrice.text.isNotEmpty) {
+        skuList.add(
+          Text(
+              '建议零售价：¥${data.suggestedPrice.text}',
+              style: context.t12.color_2e6dff(context)),
+        );
+      }
+      skuList.add(
+        Text(
+            '出厂价：¥${data.channelPrice}',
+            style: context.t12.color_2e6dff(context)),
+      );
+      skuList.add(
+        Text(
+            '库存：${data.stock.text}',
+            style: context.t12.color_2e6dff(context)),
+      );
+    }
+
+    //分享优惠
+    if (_goodsFormController.sceneType ==
+            GoodsPublishSceneType.productEventNew &&
+        _goodsFormController.switchPreferentialValue &&
+        _goodsFormController.discountPriceController.text.isNotEmpty) {
+      skuList.add(
+        Text(
+            "分享优惠¥${_goodsFormController.discountPriceController.text}",
+            style: context.t12.color_2e6dff(context)),
+      );
+    }
+
+    //锁定零售价提示
+    bool bShowLockPrice = _goodsFormController.productEventNewIsLockPrice();
+    //锁定分佣提示
+    bool bShowLockInreward = _goodsFormController.productEventNewIsLockInreward();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          height: context.wbSize.s8,
+        ),
+        Wrap(
+          runSpacing: 5,
+          spacing: 30,
+          children: skuList,
+        ),
+        if (bShowLockPrice)
+          Padding(
+            padding: EdgeInsets.only(top: context.wbSize.s8),
+            child: Text(
+                "零售价已经被厂家锁定，不可更改",
+                style: context.t12.color_red(context)),
+          ),
+        if (bShowLockInreward)
+          Padding(
+            padding: EdgeInsets.only(top: context.wbSize.s8),
+            child: Text(
+                "总店已锁定分佣金额，如有疑问请联系总店",
+                style: context.t12.color_red(context)),
+          ),
+      ],
+    );
   }
 
   Widget _buildRebateSkusInput(BuildContext context) {

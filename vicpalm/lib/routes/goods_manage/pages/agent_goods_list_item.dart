@@ -236,7 +236,9 @@ class AgentGoodsListItem extends StatelessWidget {
           DSButton(
             text: "一键发布",
             type: DSButtonType.primary,
-            onPress: () {},
+            onPress: () => _goodsManageController.navRouters("一键发布",
+                productTypeCode: item.product?.typeCode,
+                code: item.productCode),
           ),
           const SizedBox(
             width: 8,

@@ -70,6 +70,7 @@ class DSFilePicker extends StatefulWidget {
     this.cellWidth,
     this.rowSpacing = 10,
     this.columnSpacing = 10,
+    this.showAddView = true,
     this.pickerType = PickerType.all,
     this.itemBuilder,
     this.callBack,
@@ -107,6 +108,9 @@ class DSFilePicker extends StatefulWidget {
 
   /// 方块横纵比
   final double cellRatio;
+
+  /// 是否能添加图片
+  final bool showAddView;
 
   /// 选择渠道(只有文件类型为图片或者视频时生效)
   final PickerType pickerType;
@@ -207,7 +211,11 @@ class _DSFilePickerState extends State<DSFilePicker> {
         ),
         itemBuilder: (BuildContext context, int index) {
           if (fileList.length < widget.max && index == fileList.length) {
-            return getAddView();
+            if (widget.showAddView) {
+              return getAddView();
+            }else{
+              return Container();
+            }
           } else {
             final item = fileList[index];
             return Container(
@@ -316,7 +324,7 @@ class _DSFilePickerState extends State<DSFilePicker> {
 
       if (fileList.length < widget.max) {
         if (fileList.isNotEmpty && fileList[0].type == "video") {
-        } else {
+        } else if (widget.showAddView) {
           list.add(getAddView());
         }
       }

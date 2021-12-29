@@ -295,6 +295,16 @@ class GoodsFormController extends GetxController
     _switchCommodityRoute(value);
   }
 
+  /// 货源类型： agent（代理） self_sell（自卖） hide（）
+  final _sourceType = 'agent'.obs;
+
+  ///
+  String get sourceType => _sourceType.value;
+
+  set sourceType(String value) {
+    _sourceType(value);
+  }
+
   /// 虚拟商品属性 virtual：虚拟商品 deposit：定金商品
   final _virtualProductTypeCode = 'virtual'.obs;
 
@@ -392,7 +402,24 @@ class GoodsFormController extends GetxController
 
   /// 是否能编辑（增删）sku，
   bool canEditSkuProperty() {
-    return !GoodsManageConstantsKeys.editSceneList.contains(sceneType);
+    return !(GoodsManageConstantsKeys.editSceneList.contains(sceneType) ||
+        sceneType == GoodsPublishSceneType.productEventNew);
+  }
+
+  /// 是否能编辑配送途径
+  bool canEditProductTypeCode() {
+    if (isEventOrProductEditScene()) {
+      return false;
+    }
+    if (sceneType == GoodsPublishSceneType.productEventNew) {
+      //不是自己发布的货源不能改
+      if (_signController.isSignIn &&
+          _userController.userInfo.id == editProductInfo?.store?.userId) {
+        return true;
+      }
+      return false;
+    }
+    return true;
   }
 
   /// 是否是编辑场景，
@@ -472,6 +499,34 @@ class GoodsFormController extends GetxController
   bool isShowLockInreward() {
     return isProductScene() &&
         _userController.userInfo.merchantType == SettleTypeKeys.mainStore;
+  }
+
+  /// 是否是代理货源
+  bool isAgentProduct() {
+    if (editProductInfo != null && editProductInfo!.storeCode != _userController.userInfo.merchantCode) {
+      return true;
+    }
+    return false;
+  }
+
+  /// 货源发布商品，是否锁定零售价
+  bool productEventNewIsLockPrice() {
+    if (_userController.userInfo.merchantType == SettleTypeKeys.branchStore) {
+      //分店看是否锁定分佣
+      return productEventNewIsLockInreward();
+    }else {
+      //非分店看是否锁定零售价
+      return sceneType == GoodsPublishSceneType.productEventNew &&
+          isAgentProduct() &&
+          editProductInfo?.isLockSku == 1;
+    }
+  }
+
+  /// 货源发布商品，是否锁定分佣金额
+  bool productEventNewIsLockInreward() {
+    return sceneType == GoodsPublishSceneType.productEventNew &&
+        isAgentProduct() &&
+        editProductInfo?.isLockInrewardBonus == 1;
   }
 
   /// 智能名片发布检查
@@ -1175,30 +1230,7 @@ class GoodsFormController extends GetxController
       }
 
       //视频，轮播图，长图
-      if (productInfo.fileJson != null) {
-        final fileJsonMap =
-        json.decode(productInfo.fileJson!) as Map<String, dynamic>;
-        if (fileJsonMap["illustration"] != null) {
-          final illustrationList = fileJsonMap["illustration"] as List;
-          if (illustrationList.isNotEmpty) {
-            for (var item in illustrationList) {
-              pictureList.add(item as String);
-            }
-            if (Util.isVoid(
-                illustrationList[illustrationList.length - 1] as String)) {
-              videoList
-                  .add(illustrationList[illustrationList.length - 1] as String);
-              pictureList.removeAt(illustrationList.length - 1);
-            }
-          }
-        }
-        if (fileJsonMap["longPicture"] != null) {
-          final longPictureList = fileJsonMap["longPicture"] as List;
-          for (var item in longPictureList) {
-            detailPictureList.add(item as String);
-          }
-        }
-      }
+      resetMediaUrl(productInfo);
 
       if (productInfo.typeCode != null) {
         switchCommodityRoute = productInfo.typeCode!;
@@ -1220,6 +1252,9 @@ class GoodsFormController extends GetxController
         autoFinishTimeController.text =
             productInfo.autoFinishTime.toString();
       }
+      if (productInfo.sourceType != null) {
+        sourceType = productInfo.sourceType!;
+      }
 
       //sku数组
       skuInputList.clear();
@@ -1233,8 +1268,13 @@ class GoodsFormController extends GetxController
             skuInputListItem.properties = item.properties!;
           }
           if (item.price != null) {
-            skuInputListItem.price.text =
-                Util.getPriceInFen2yuan(item.price!.toString(), sample: true);
+            if (sceneType == GoodsPublishSceneType.productEventNew && item.suggestedPrice != null) {
+              skuInputListItem.price.text =
+                  Util.getPriceInFen2yuan(item.suggestedPrice!.toString(), sample: true);
+            }else {
+              skuInputListItem.price.text =
+                  Util.getPriceInFen2yuan(item.price!.toString(), sample: true);
+            }
           }
           if (item.sharePartnerBonus != null) {
             skuInputListItem.bonus.text =
@@ -1256,6 +1296,10 @@ class GoodsFormController extends GetxController
             skuInputListItem.weight.text =
                 Util.getPriceInFen2yuan(item.weight!.toString(), sample: true);
           }
+          if (item.price != null) {
+            skuInputListItem.channelPrice =
+                Util.getPriceInFen2yuan(item.price!.toString(), sample: true);
+          }
           skuInputList.add(skuInputListItem);
         }
       }
@@ -1276,6 +1320,37 @@ class GoodsFormController extends GetxController
         }
       }
     });
+  }
+
+  /// 重置 视频，轮播图，长图
+  void resetMediaUrl(GoodsSourceEntity productInfo) {
+    if (productInfo.fileJson != null) {
+      pictureList.clear();
+      videoList.clear();
+      detailPictureList.clear();
+      final fileJsonMap =
+      json.decode(productInfo.fileJson!) as Map<String, dynamic>;
+      if (fileJsonMap["illustration"] != null) {
+        final illustrationList = fileJsonMap["illustration"] as List;
+        if (illustrationList.isNotEmpty) {
+          for (var item in illustrationList) {
+            pictureList.add(item as String);
+          }
+          if (Util.isVoid(
+              illustrationList[illustrationList.length - 1] as String)) {
+            videoList
+                .add(illustrationList[illustrationList.length - 1] as String);
+            pictureList.removeAt(illustrationList.length - 1);
+          }
+        }
+      }
+      if (fileJsonMap["longPicture"] != null) {
+        final longPictureList = fileJsonMap["longPicture"] as List;
+        for (var item in longPictureList) {
+          detailPictureList.add(item as String);
+        }
+      }
+    }
   }
 
   /// 物流模板详情
@@ -1310,6 +1385,7 @@ class GoodsFormController extends GetxController
       "symbol": "¥",
       "skuInputListType": SKUFieldType.leftRight,
       "textEditingController": priceSkuController,
+      "isLock": productEventNewIsLockPrice(),
     };
     if (skuInputData != null) {
       priceMap["skuInputController"] = skuInputData.price;
@@ -1395,6 +1471,7 @@ class GoodsFormController extends GetxController
         "symbol": "¥",
         "skuInputListType": SKUFieldType.topBottom,
         "textEditingController": bonusSkuController,
+        "isLock": productEventNewIsLockInreward(),
       };
       if (skuInputData != null) {
         bonusMap["skuInputController"] = skuInputData.bonus;
@@ -1410,6 +1487,7 @@ class GoodsFormController extends GetxController
         "symbol": "¥",
         "skuInputListType": SKUFieldType.topBottom,
         "textEditingController": managerBonusSkuController,
+        "isLock": productEventNewIsLockInreward(),
       };
       if (skuInputData != null) {
         managerBonusMap["skuInputController"] = skuInputData.managerBonus;

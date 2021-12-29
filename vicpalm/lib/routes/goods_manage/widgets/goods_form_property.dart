@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/freight/feright_ebtity.dart';
@@ -62,56 +63,54 @@ class GoodsFormProperty extends StatelessWidget {
           ),
           if (_goodsFormController.switchPreferentialValue)
             Column(
-            children: [
-              DSField(
-                title: "优惠金额",
-              ),
-              Padding(
-                padding:
-                EdgeInsets.symmetric(horizontal: context.wbSize.s12),
-                child: Row(
-                  children: [
-                    Text(
-                      "用户分享商品后购买获得的优惠",
-                      style: context.t14.color_grey3(context),
-                    ),
-                    Expanded(
-                      child: Container(),
-                    ),
-                    Text(
-                      "¥",
-                      style: context.t14.color_27292b(context),
-                    ),
-                    SizedBox(width: context.wbSize.s8),
-                    SizedBox(
-                      width: 100,
-                      child: TextField(
-                        controller:
-                        _goodsFormController.discountPriceController,
-                        keyboardType: TextInputType.number,
-                        style: context.t14.color_27292b(context),
-                        decoration: InputDecoration(
-                          fillColor: Colors.white,
-                          filled: true,
-                          hintText: "优惠金额",
-                          hintStyle: context.t14.color_grey3(context),
-                          enabledBorder: InputBorder.none,
-                          border: InputBorder.none,
-                          isDense: true,
-                          contentPadding:
-                          EdgeInsets.all(context.wbSize.s10),
-                        ),
-                        onChanged: (details) {},
-                        inputFormatters: [
-                          DSTextInputMaskFormatter(mask: '[999999].[99]')
-                        ],
-                      ),
-                    ),
-                  ],
+              children: [
+                DSField(
+                  title: "优惠金额",
                 ),
-              ),
-            ],
-          ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: context.wbSize.s12),
+                  child: Row(
+                    children: [
+                      Text(
+                        "用户分享商品后购买获得的优惠",
+                        style: context.t14.color_grey3(context),
+                      ),
+                      Expanded(
+                        child: Container(),
+                      ),
+                      Text(
+                        "¥",
+                        style: context.t14.color_27292b(context),
+                      ),
+                      SizedBox(width: context.wbSize.s8),
+                      SizedBox(
+                        width: 100,
+                        child: TextField(
+                          controller:
+                              _goodsFormController.discountPriceController,
+                          keyboardType: TextInputType.number,
+                          style: context.t14.color_27292b(context),
+                          decoration: InputDecoration(
+                            fillColor: Colors.white,
+                            filled: true,
+                            hintText: "优惠金额",
+                            hintStyle: context.t14.color_grey3(context),
+                            enabledBorder: InputBorder.none,
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.all(context.wbSize.s10),
+                          ),
+                          onChanged: (details) {},
+                          inputFormatters: [
+                            DSTextInputMaskFormatter(mask: '[999999].[99]')
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
         ],
       );
     });
@@ -119,7 +118,8 @@ class GoodsFormProperty extends StatelessWidget {
 
   /// 结束时间
   Widget _buildEndTimeContext(BuildContext context) {
-    bool showDepositTips = _goodsFormController.isVirtual && _goodsFormController.virtualProductTypeCode == "deposit";
+    bool showDepositTips = _goodsFormController.isVirtual &&
+        _goodsFormController.virtualProductTypeCode == "deposit";
 
     return Obx(() {
       return Column(
@@ -145,7 +145,8 @@ class GoodsFormProperty extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("截止时间到后将自动完成订单", style: context.t12.color_red(context)),
+                    Text("截止时间到后将自动完成订单",
+                        style: context.t12.color_red(context)),
                     const DSDivider()
                   ],
                 ),
@@ -169,11 +170,12 @@ class GoodsFormProperty extends StatelessWidget {
               title: '商品途径',
               value: _goodsFormController
                   .commodityRoutes[_goodsFormController.switchCommodityRoute],
-              showArrow: !_goodsFormController.isEventOrProductEditScene(),
-              onPress: !_goodsFormController.isEventOrProductEditScene()
+              showArrow: _goodsFormController.canEditProductTypeCode(),
+              onPress: _goodsFormController.canEditProductTypeCode()
                   ? _buildPopTypeCodeSelect
                   : null),
-          if (_goodsFormController.switchCommodityRoute == 'service' && !_goodsFormController.isVirtual)
+          if (_goodsFormController.switchCommodityRoute == 'service' &&
+              !_goodsFormController.isVirtual)
             DSCell(title: '提货地址', label: _goodsFormController.address)
           else if (_goodsFormController.switchCommodityRoute == 'logistics')
             Column(
@@ -187,21 +189,25 @@ class GoodsFormProperty extends StatelessWidget {
                             "选择运费模板",
                             style: context.t14.color_red(context),
                           ),
-                          if (_goodsFormController.logisticsTempleData.id != null)
+                          if (_goodsFormController.logisticsTempleData.id !=
+                              null)
                             DSTouchable(
                               child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: context.wbSize.s10),
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: context.wbSize.s10),
                                 child: Text(
                                   "（删除）",
                                   style: context.t14.color_red(context),
                                 ),
                               ),
-                              onPress: _goodsFormController.deleteLogisticsTemple,
+                              onPress:
+                                  _goodsFormController.deleteLogisticsTemple,
                             ),
                           Expanded(
                             child: Container(),
                           ),
-                          if (_goodsFormController.logisticsTempleData.id != null)
+                          if (_goodsFormController.logisticsTempleData.id !=
+                              null)
                             Container(
                               constraints: const BoxConstraints(
                                 maxWidth: 150,
@@ -228,15 +234,14 @@ class GoodsFormProperty extends StatelessWidget {
                       ),
                       onPress: () {
                         Get.toNamed<dynamic>(UserPageKeys.freightTemplatePage,
-                            parameters: {"model": "1"})!
+                                parameters: {"model": "1"})!
                             .then((dynamic value) {
                           if (value != null) {
                             _goodsFormController.logisticsTempleData =
-                            value as FerightEbtityList;
+                                value as FerightEbtityList;
                           }
                         });
-                      }
-                  ),
+                      }),
                 ),
                 Container(
                   padding: EdgeInsets.only(left: context.wbSize.s12),
@@ -263,7 +268,8 @@ class GoodsFormProperty extends StatelessWidget {
                       SizedBox(
                         width: 100,
                         child: TextField(
-                          controller: _goodsFormController.autoFinishTimeController,
+                          controller:
+                              _goodsFormController.autoFinishTimeController,
                           keyboardType: TextInputType.number,
                           textAlign: TextAlign.end,
                           style: context.t14.color_27292b(context),
@@ -275,8 +281,7 @@ class GoodsFormProperty extends StatelessWidget {
                             enabledBorder: InputBorder.none,
                             border: InputBorder.none,
                             isDense: true,
-                            contentPadding:
-                            EdgeInsets.all(context.wbSize.s10),
+                            contentPadding: EdgeInsets.all(context.wbSize.s10),
                           ),
                           onChanged: (value) {},
                           inputFormatters: [
@@ -292,8 +297,7 @@ class GoodsFormProperty extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding:
-                  EdgeInsets.only(left: context.wbSize.s12),
+                  padding: EdgeInsets.only(left: context.wbSize.s12),
                   child: const DSDivider(),
                 ),
               ],
@@ -307,10 +311,13 @@ class GoodsFormProperty extends StatelessWidget {
   Widget _buildReturnContext(BuildContext context) {
     return Obx(() {
       return DSCell(
-        title: "支持退款",
+        title:
+            "支持退款${_goodsFormController.sceneType == GoodsPublishSceneType.productEventNew ? "(不可修改)" : ""}",
         border: false,
         rightIconWidget: DSSwitch(
           value: _goodsFormController.switchReturnValue,
+          disabled: _goodsFormController.sceneType ==
+              GoodsPublishSceneType.productEventNew,
           onChange: ({required bool value}) {
             _goodsFormController.switchReturnValue = value;
           },

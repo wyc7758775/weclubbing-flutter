@@ -190,6 +190,13 @@ class ProductManageController extends GetxController with GoodsManageService {
         'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
             .contains(typeCode),
       });
+    } else if (key == "发布自卖" && typeCode != null && code != null) {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.productEventNew,
+        'code': code,
+        'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+            .contains(typeCode),
+      });
     }
   }
 

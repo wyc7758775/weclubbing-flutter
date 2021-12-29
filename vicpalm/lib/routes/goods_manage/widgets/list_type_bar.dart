@@ -99,14 +99,22 @@ class ListTypeBar extends StatelessWidget {
           if (curTabType == 'event') {
             EventTypesTypeList item = tabList[i] as EventTypesTypeList;
             if (item.name != null && item.code != null) {
-              childrenTab.add(_buildTagItem(context, item.name!, item.code!, i));
+              childrenTab
+                  .add(_buildTagItem(context, item.name!, item.code!, i));
             }
-          }else if (curTabType == 'agent') {
-            ProductAgentTagListEntity item = tabList[i] as ProductAgentTagListEntity;
-            childrenTab.add(_buildTagItem(context, item.name!, item.code!, i));
-          }else if (curTabType == 'product') {
+          } else if (curTabType == 'agent') {
+            ProductAgentTagListEntity item =
+                tabList[i] as ProductAgentTagListEntity;
+            if (item.name != null && item.code != null) {
+              childrenTab
+                  .add(_buildTagItem(context, item.name!, item.code!, i));
+            }
+          } else if (curTabType == 'product') {
             ProductTypeTypeList item = tabList[i] as ProductTypeTypeList;
-            childrenTab.add(_buildTagItem(context, item.name!, item.code!, i));
+            if (item.name != null && item.code != null) {
+              childrenTab
+                  .add(_buildTagItem(context, item.name!, item.code!, i));
+            }
           }
         }
       }
