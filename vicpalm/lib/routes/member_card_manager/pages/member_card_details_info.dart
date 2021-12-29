@@ -19,9 +19,9 @@ export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.merchantCardDetailsInfo,
     binding: RecordListPageBinding)
-class MerchantCardDetailsInfo extends StatelessWidget {
+class MemberCardDetailsInfo extends StatelessWidget {
   ///  构造
-  MerchantCardDetailsInfo({Key? key}) : super(key: key);
+  MemberCardDetailsInfo({Key? key}) : super(key: key);
 
   ///  控制器
   final controller = Get.find<MemberCardDetailsController>();
