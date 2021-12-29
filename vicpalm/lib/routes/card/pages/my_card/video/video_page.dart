@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -10,17 +11,14 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/placard/placard_commodity_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/customize_pop_ups_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ali_player/ali_player_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-import 'package:video_player/video_player.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
+import 'package:weclubbing_helper/weclubbing_helper.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -34,12 +32,6 @@ class VideoPage extends StatefulWidget {
 
   /// 显示模块
   final CardIconShow? show;
-
-  /// 视频控制器
-  final AliPlayerController? aliPlayerController;
-
-  /// 第一帧封面
-  final String? snapshot;
 
   /// 编辑回调
   final Function? editCallBack;
@@ -66,8 +58,6 @@ class VideoPage extends StatefulWidget {
   const VideoPage({
     this.item,
     this.show,
-    this.aliPlayerController,
-    this.snapshot,
     this.editCallBack,
     this.delCallBack,
     this.callUpCallBack,
@@ -82,14 +72,19 @@ class VideoPage extends StatefulWidget {
   _VideoPageState createState() => _VideoPageState();
 }
 
-class _VideoPageState extends State<VideoPage> {
-  VideoPlayerController? _videoPlayerController;
-
-  ///
+class _VideoPageState extends State<VideoPage>
+    with WidgetsBindingObserver, RouteAware {
+  /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
-  ///
+  /// 名片商城控制器
   final _shoppingPanelController = Get.find<ShoppingPanelController>();
+
+  /// 阿里云播放器控制器
+  AliPlayerController? _controller;
+
+  /// 第一帧封面
+  String? _snapshot;
 
   @override
   void initState() {
@@ -98,6 +93,47 @@ class _VideoPageState extends State<VideoPage> {
     Future.delayed(Duration.zero, () {
       _otherCardDetailsController.getBrowseByClerkIds();
     });
+
+    if ((widget.item?.videoUrl ?? "").isNotEmpty) {
+      _controller = AliPlayerController(
+        url: widget.item!.videoUrl!,
+        autoPlay: true,
+        looping: true,
+      );
+      _snapshot = OssHelper.snapshotVideo(_controller!.url);
+      setState(() {});
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    routerObserver.subscribe(this, ModalRoute.of(context)!);
+  }
+
+  @override
+  void didUpdateWidget(VideoPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.item?.videoUrl != null) {
+      _controller?.setUrl(widget.item!.videoUrl!);
+    }
+  }
+
+  @override
+  void didPushNext() {
+    _controller?.pause();
+  }
+
+  @override
+  void didPopNext() {
+    _controller?.play();
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    routerObserver.unsubscribe(this);
+    super.dispose();
   }
 
   /// 编辑/删除
@@ -421,9 +457,9 @@ class _VideoPageState extends State<VideoPage> {
         body: Stack(
           children: [
             Container(
-              child: widget.aliPlayerController != null
+              child: _controller != null
                   ? AliPlayer(
-                      controller: widget.aliPlayerController!,
+                      controller: _controller!,
                       allowFullScreen: false,
                       showControlsBottomBar: false,
                       deviceOrientationsOnEnterFullScreen: const [
@@ -433,7 +469,7 @@ class _VideoPageState extends State<VideoPage> {
                       deviceOrientationsAfterFullScreen: const [
                         DeviceOrientation.portraitUp,
                       ],
-                      firstFrameImage: widget.snapshot,
+                      firstFrameImage: _snapshot,
                     )
                   : Container(
                       alignment: Alignment.center,
@@ -448,12 +484,5 @@ class _VideoPageState extends State<VideoPage> {
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    _videoPlayerController?.dispose();
-
-    super.dispose();
   }
 }

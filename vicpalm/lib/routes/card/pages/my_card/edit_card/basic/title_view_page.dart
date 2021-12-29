@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -8,38 +9,35 @@ class TitleView extends StatelessWidget {
   TitleView({
     Key? key,
     this.text,
-    this.padding = const EdgeInsets.only(
-      top: 20,
-      bottom: 10,
-    ),
+    this.height = 44,
+    this.padding,
     this.onTap,
   }) : super(key: key);
 
   /// 标题
   final String? text;
 
+  /// 高
+  final double height;
+
   /// padding
   final EdgeInsetsGeometry? padding;
 
   /// 点击事件
-  Function? onTap;
+  Function()? onTap;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {
-        if (onTap != null) {
-          onTap!();
-        }
-      },
-      child: Padding(
-        padding: padding!,
+      onTap: onTap,
+      child: Container(
+        height: context.wbSize.copyWith(s2: height).s2,
+        padding: padding,
+        alignment: Alignment.centerLeft,
+        // color: CardCommon.randomColor(),
         child: Text(
           text ?? '',
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-          ),
+          style: context.t15.bold,
         ),
       ),
     );
