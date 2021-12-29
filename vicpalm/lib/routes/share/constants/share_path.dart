@@ -62,6 +62,24 @@ class SharePathKeys {
     'learning': "",
   };
 
+  ///三码合一路径
+  static final qrCodeConfig = <String, String>{
+    "shopMerchant": "https://www.vicpalm.com/codeRules/home_life/c",
+    'estateMerchant': "https://www.vicpalm.com/codeRules/home_life/c",
+    "clerk": "https://www.vicpalm.com/codeRules/card_show_life/",
+    "dynamic": "",
+    "clerkShop": "https://www.vicpalm.com/codeRules/clerk_shop_life/c",
+    "shopProduct": "",
+    'estateProduct': "",
+    "pushLive": "",
+    "pullLive": "",
+    "temporaryClerk": "https://www.vicpalm.com/codeRules/card_show_life/",
+    "invite": "https://www.vicpalm.com/codeRules/clerk_apply_life/d",
+    'preShow': "",
+    'learning': "",
+    "promoter": "https://www.vicpalm.com/codeRules/promoters_life/d"
+  };
+
   ///是否强制需要userCode,一定需要的话就一定要处理
   static final requireUserCode = <String, bool>{
     "shopMerchant": true,
