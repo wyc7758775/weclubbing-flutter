@@ -30,14 +30,11 @@ class LoadingExample extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20.0),
-        child: DSLoadingTheme(
+        child: DSLoadingTheme.merge(
           data: const DSLoadingThemeData(
-            loadingTextColor: Colors.blue,
-            loadingTextFontSize: 25,
-            loadingSize: 50,
-            loadingColor: Colors.blue,
-            loadingCircularBackgroundColor: Colors.transparent,
-            loadingSpacer: 50,
+            size: 50,
+            color: Colors.blue,
+            circularBackgroundColor: Colors.transparent,
           ),
           child: Column(
             children: const [

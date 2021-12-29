@@ -5,108 +5,107 @@ part of 'switch.dart';
 class DSSwitchThemeData with Diagnosticable {
   /// 构造
   const DSSwitchThemeData({
-    this.switchSize,
-    this.switchWidth,
-    this.switchHeight,
-    this.switchPadding,
-    this.switchActiveColor,
-    this.switchInactiveColor,
-    this.switchCircleColor,
-    this.switchDuration,
-    this.switchDisabledOpacity,
+    this.size,
+    this.width,
+    this.height,
+    this.padding,
+    this.activeColor,
+    this.inactiveColor,
+    this.circleColor,
+    this.duration,
+    this.disabledOpacity,
   });
 
   /// 亮色
   const DSSwitchThemeData.light({
-    this.switchSize = 28,
-    this.switchWidth = 54,
-    this.switchHeight = 32,
-    this.switchPadding = 2,
-    this.switchActiveColor = const Color(0xFF2E6DFF),
-    this.switchInactiveColor = const Color(0xFFF1F2F5),
-    this.switchCircleColor = const Color(0xFFFFFFFF),
-    this.switchDuration = 300,
-    this.switchDisabledOpacity = 0.5,
+    this.size = 28,
+    this.width = 54,
+    this.height = 32,
+    this.padding = 2,
+    this.activeColor = const Color(0xFF2E6DFF),
+    this.inactiveColor = const Color(0xFFF1F2F5),
+    this.circleColor = const Color(0xFFFFFFFF),
+    this.duration = 300,
+    this.disabledOpacity = 0.5,
   });
 
   /// 暗色
   const DSSwitchThemeData.dark({
-    this.switchSize = 28,
-    this.switchWidth = 54,
-    this.switchHeight = 32,
-    this.switchPadding = 2,
-    this.switchActiveColor = const Color(0xFF2E6DFF),
-    this.switchInactiveColor = const Color(0xFFF1F2F5),
-    this.switchCircleColor = const Color(0xFFFFFFFF),
-    this.switchDuration = 300,
-    this.switchDisabledOpacity = 0.5,
+    this.size = 28,
+    this.width = 54,
+    this.height = 32,
+    this.padding = 2,
+    this.activeColor = const Color(0xFF2E6DFF),
+    this.inactiveColor = const Color(0xFFF1F2F5),
+    this.circleColor = const Color(0xFFFFFFFF),
+    this.duration = 300,
+    this.disabledOpacity = 0.5,
   });
 
   /// 大小
-  final double? switchSize;
+  final double? size;
 
   /// 宽度
-  final double? switchWidth;
+  final double? width;
 
   /// 高度
-  final double? switchHeight;
+  final double? height;
 
   /// 内边距
-  final double? switchPadding;
+  final double? padding;
 
   /// 开背景颜色
-  final Color? switchActiveColor;
+  final Color? activeColor;
 
   /// 关背景颜色
-  final Color? switchInactiveColor;
+  final Color? inactiveColor;
 
   /// 圆圈背景颜色
-  final Color? switchCircleColor;
+  final Color? circleColor;
 
   /// 动画时间（毫秒）
-  final int? switchDuration;
+  final int? duration;
 
   /// 禁用透明度
-  final double? switchDisabledOpacity;
+  final double? disabledOpacity;
 
   /// 复制
   DSSwitchThemeData copyWith({
-    double? switchSize,
-    double? switchWidth,
-    double? switchHeight,
-    double? switchPadding,
-    Color? switchActiveColor,
-    Color? switchInactiveColor,
-    Color? switchCircleColor,
-    int? switchDuration,
-    double? switchDisabledOpacity,
+    double? size,
+    double? width,
+    double? height,
+    double? padding,
+    Color? activeColor,
+    Color? inactiveColor,
+    Color? circleColor,
+    int? duration,
+    double? disabledOpacity,
   }) {
     return DSSwitchThemeData(
-      switchSize: switchSize ?? this.switchSize,
-      switchWidth: switchWidth ?? this.switchWidth,
-      switchHeight: switchHeight ?? this.switchHeight,
-      switchPadding: switchPadding ?? this.switchPadding,
-      switchActiveColor: switchActiveColor ?? this.switchActiveColor,
-      switchInactiveColor: switchInactiveColor ?? this.switchInactiveColor,
-      switchCircleColor: switchCircleColor ?? this.switchCircleColor,
-      switchDuration: switchDuration ?? this.switchDuration,
-      switchDisabledOpacity:
-          switchDisabledOpacity ?? this.switchDisabledOpacity,
+      size: size ?? this.size,
+      width: width ?? this.width,
+      height: height ?? this.height,
+      padding: padding ?? this.padding,
+      activeColor: activeColor ?? this.activeColor,
+      inactiveColor: inactiveColor ?? this.inactiveColor,
+      circleColor: circleColor ?? this.circleColor,
+      duration: duration ?? this.duration,
+      disabledOpacity: disabledOpacity ?? this.disabledOpacity,
     );
   }
 
   /// 合并
   DSSwitchThemeData merge(DSSwitchThemeData? other) {
     return copyWith(
-      switchSize: other?.switchSize,
-      switchWidth: other?.switchWidth,
-      switchHeight: other?.switchHeight,
-      switchPadding: other?.switchPadding,
-      switchActiveColor: other?.switchActiveColor,
-      switchInactiveColor: other?.switchInactiveColor,
-      switchCircleColor: other?.switchCircleColor,
-      switchDuration: other?.switchDuration,
-      switchDisabledOpacity: other?.switchDisabledOpacity,
+      size: other?.size,
+      width: other?.width,
+      height: other?.height,
+      padding: other?.padding,
+      activeColor: other?.activeColor,
+      inactiveColor: other?.inactiveColor,
+      circleColor: other?.circleColor,
+      duration: other?.duration,
+      disabledOpacity: other?.disabledOpacity,
     );
   }
 
@@ -115,35 +114,30 @@ class DSSwitchThemeData with Diagnosticable {
   static DSSwitchThemeData lerp(
       DSSwitchThemeData? a, DSSwitchThemeData? b, double t) {
     return DSSwitchThemeData(
-      switchSize: lerpDouble(a?.switchSize, b?.switchSize, t),
-      switchWidth: lerpDouble(a?.switchWidth, b?.switchWidth, t),
-      switchHeight: lerpDouble(a?.switchHeight, b?.switchHeight, t),
-      switchPadding: lerpDouble(a?.switchPadding, b?.switchPadding, t),
-      switchActiveColor:
-          Color.lerp(a?.switchActiveColor, b?.switchActiveColor, t),
-      switchInactiveColor:
-          Color.lerp(a?.switchInactiveColor, b?.switchInactiveColor, t),
-      switchCircleColor:
-          Color.lerp(a?.switchCircleColor, b?.switchCircleColor, t),
-      switchDuration:
-          lerpDouble(a?.switchDuration, b?.switchDuration, t)?.toInt(),
-      switchDisabledOpacity:
-          lerpDouble(a?.switchDisabledOpacity, b?.switchDisabledOpacity, t),
+      size: lerpDouble(a?.size, b?.size, t),
+      width: lerpDouble(a?.width, b?.width, t),
+      height: lerpDouble(a?.height, b?.height, t),
+      padding: lerpDouble(a?.padding, b?.padding, t),
+      activeColor: Color.lerp(a?.activeColor, b?.activeColor, t),
+      inactiveColor: Color.lerp(a?.inactiveColor, b?.inactiveColor, t),
+      circleColor: Color.lerp(a?.circleColor, b?.circleColor, t),
+      duration: lerpDouble(a?.duration, b?.duration, t)?.toInt(),
+      disabledOpacity: lerpDouble(a?.disabledOpacity, b?.disabledOpacity, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      switchSize,
-      switchWidth,
-      switchHeight,
-      switchPadding,
-      switchActiveColor,
-      switchInactiveColor,
-      switchCircleColor,
-      switchDuration,
-      switchDisabledOpacity,
+      size,
+      width,
+      height,
+      padding,
+      activeColor,
+      inactiveColor,
+      circleColor,
+      duration,
+      disabledOpacity,
     ];
     return hashList(values);
   }
@@ -153,41 +147,38 @@ class DSSwitchThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSSwitchThemeData &&
-        other.switchSize == switchSize &&
-        other.switchWidth == switchWidth &&
-        other.switchHeight == switchHeight &&
-        other.switchPadding == switchPadding &&
-        other.switchActiveColor == switchActiveColor &&
-        other.switchInactiveColor == switchInactiveColor &&
-        other.switchCircleColor == switchCircleColor &&
-        other.switchDuration == switchDuration &&
-        other.switchDisabledOpacity == switchDisabledOpacity;
+        other.size == size &&
+        other.width == width &&
+        other.height == height &&
+        other.padding == padding &&
+        other.activeColor == activeColor &&
+        other.inactiveColor == inactiveColor &&
+        other.circleColor == circleColor &&
+        other.duration == duration &&
+        other.disabledOpacity == disabledOpacity;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<double>('switchSize', switchSize,
+    properties
+        .add(DiagnosticsProperty<double>('size', size, defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<double>('width', width, defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<double>('height', height, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('padding', padding, defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('activeColor', activeColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('switchWidth', switchWidth,
+    properties.add(DiagnosticsProperty<Color>('inactiveColor', inactiveColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('switchHeight', switchHeight,
+    properties.add(DiagnosticsProperty<Color>('circleColor', circleColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('switchPadding', switchPadding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'switchActiveColor', switchActiveColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'switchInactiveColor', switchInactiveColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'switchCircleColor', switchCircleColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<int>('switchDuration', switchDuration,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<int>('duration', duration, defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'switchDisabledOpacity', switchDisabledOpacity,
+        'disabledOpacity', disabledOpacity,
         defaultValue: null));
   }
 }

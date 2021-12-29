@@ -14,6 +14,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:weclubbing_design/widgets/cell/cell.dart';
 import 'package:weclubbing_design/widgets/cell/cell_group.dart';
 import 'package:weclubbing_design/widgets/divider/divider.dart';
+import 'package:weclubbing_design/widgets/switch/switch.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -34,6 +35,18 @@ class GoodsFormSort extends StatelessWidget {
       children: [
         DSCellGroup(
           children: [
+            if (_goodsFormController.isProductScene())
+              Obx(() {
+                return DSCell(
+                  title: '设为私密货源',
+                  rightIconWidget: DSSwitch(
+                    value: _goodsFormController.switchSecretlySource,
+                    onChange: ({required bool value}) {
+                      _goodsFormController.switchSecretlySource = value;
+                    },
+                  ),
+                );
+              }),
             if (_goodsFormController.isVirtual)
               Obx(() {
                 String productTypeCodeName =
@@ -146,8 +159,6 @@ class GoodsFormSort extends StatelessWidget {
             }),
           ],
         ),
-        // const DSDivider(),
-        SizedBox(height: context.wbSize.s8),
       ],
     );
   }

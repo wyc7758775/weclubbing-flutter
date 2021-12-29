@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_ke
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_form_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_context.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_lock_Inreward.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_media.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_property.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/goods_form_sku.dart';
@@ -47,14 +48,16 @@ class GoodsForm extends GetView<dynamic> {
       }
       if (sceneType != null) {
         _goodsFormController.sceneType = sceneType as GoodsPublishSceneType;
-        if (_goodsFormController.sceneType == GoodsPublishSceneType.eventEdit) {
+        if (_goodsFormController.isEventOrProductEditScene()) {
           // 商品code
-          _goodsFormController.editEventCode =
-              Get.arguments['eventCode'] as String;
+          _goodsFormController.editCode =
+              Get.arguments['code'] as String;
         }
       }
       if (isVirtual != null) {
         _goodsFormController.isVirtual = isVirtual as bool;
+      } else {
+        _goodsFormController.isVirtual = false;
       }
     }
   }
@@ -68,11 +71,15 @@ class GoodsForm extends GetView<dynamic> {
       ),
       body: DSLoader(
         request: () async {
-          if (_goodsFormController.sceneType ==
-                  GoodsPublishSceneType.eventEdit &&
-              _goodsFormController.editEventCode != null) {
-            await _goodsFormController
-                .getEditEventData(_goodsFormController.editEventCode!);
+          if (_goodsFormController.editCode != null) {
+            if (_goodsFormController.sceneType ==
+                GoodsPublishSceneType.eventEdit) {
+              await _goodsFormController
+                  .getEditEventData(_goodsFormController.editCode!);
+            } else {
+              await _goodsFormController
+                  .getEditProductData(_goodsFormController.editCode!);
+            }
           }
           return const DSLoaderEvent.done();
         },
@@ -88,6 +95,8 @@ class GoodsForm extends GetView<dynamic> {
               GoodsFormMedia(),
               // 规格及库存输入框，显示
               GoodsFormSku(),
+              // 货源发布，锁定分佣
+              GoodsFormLockInreward(),
               // 属性配置
               GoodsFormProperty(),
               _buildMainButton(context),
@@ -116,8 +125,16 @@ class GoodsForm extends GetView<dynamic> {
   }
 
   Widget _buildTitleBar(BuildContext context) {
-    String title =
-        GoodsManageConstantsKeys.titles[_goodsFormController.eventType] ?? "";
+    String title = "";
+    if (_goodsFormController.isEventScene()) {
+      title =
+          GoodsManageConstantsKeys.titles[_goodsFormController.eventType] ?? "";
+    } else {
+      title = _goodsFormController.sceneType == GoodsPublishSceneType.productNew
+          ? "新增货源"
+          : "编辑货源";
+    }
+
     Widget mainTitle = Text(title,
         style: const TextStyle(
             color: CustomTheme.naviBarTitleColor, //设置字体颜色
@@ -131,8 +148,10 @@ class GoodsForm extends GetView<dynamic> {
     return Column(
       children: [
         mainTitle,
-        const SizedBox(height: 2),
-        Text(subTitle, style: context.t12.color_ff6300(context)),
+        if (_goodsFormController.isEventScene())
+          const SizedBox(height: 2),
+        if (_goodsFormController.isEventScene())
+          Text(subTitle, style: context.t12.color_ff6300(context)),
       ],
     );
   }
@@ -140,6 +159,10 @@ class GoodsForm extends GetView<dynamic> {
   /// 6. 发布新建 保存草稿箱
   Widget _buildMainButton(BuildContext context) {
     final double safeBottom = MediaQuery.of(context).padding.bottom;
+
+    bool showDraftButton =
+        _goodsFormController.sceneType == GoodsPublishSceneType.productNew ||
+            _goodsFormController.sceneType == GoodsPublishSceneType.eventNew;
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: Column(
@@ -158,13 +181,14 @@ class GoodsForm extends GetView<dynamic> {
                   _goodsFormController.eventPublish(false);
                 },
               ),
-              DSButton(
-                size: DSButtonSize.large,
-                text: "保存草稿箱",
-                onPress: () {
-                  _goodsFormController.eventPublish(true);
-                },
-              )
+              if (showDraftButton)
+                DSButton(
+                  size: DSButtonSize.large,
+                  text: "保存草稿箱",
+                  onPress: () {
+                    _goodsFormController.eventPublish(true);
+                  },
+                )
             ],
           ),
           const SizedBox(

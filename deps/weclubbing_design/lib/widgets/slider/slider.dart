@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../../theme/theme.dart';
 
@@ -333,7 +334,8 @@ class _DSSliderState extends State<DSSlider> with TickerProviderStateMixin {
       valueIndicatorShape: valueIndicatorShape,
       showValueIndicator:
           sliderTheme.showValueIndicator ?? _defaultDSSliderShowValueIndicator,
-      valueIndicatorTextStyle: sliderTheme.valueIndicatorTextStyle!,
+      valueIndicatorTextStyle:
+          sliderTheme.valueIndicatorTextStyle!.adaptTextStyle,
     );
     final MouseCursor effectiveMouseCursor =
         MaterialStateProperty.resolveAs<MouseCursor>(

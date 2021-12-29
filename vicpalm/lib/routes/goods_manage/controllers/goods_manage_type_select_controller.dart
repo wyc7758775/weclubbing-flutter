@@ -28,9 +28,9 @@ class GoodsManageTypeSelectController extends GetxController
   /// 商品类型
   void eventTypeSelectNavRoutes(EventType key) {
     Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
-      'sceneType': GoodsPublishSceneType.eventNew,
+      'sceneType': sceneType,
       'eventType': key,
-      'isVirtual': true
+      'isVirtual': isVirtual
     });
   }
 }

@@ -190,12 +190,10 @@ class DSActionSheet extends StatelessWidget {
     final _actionSheetThemeData = DSActionSheetTheme.of(context);
     final _buttonThemeData = DSButtonTheme.of(context)
         .copyWith(
-          buttonMediumSizeHeight: _actionSheetThemeData.itemHeight,
-          buttonNormalTypeTextColor: _actionSheetThemeData.itemTextStyle!.color,
-          buttonNormalTypeBackgroundColor:
-              _actionSheetThemeData.itemBackgroundColor,
-          buttonNormalTypeHighlightColor:
-              _actionSheetThemeData.itemHighlightColor,
+          mediumSizeHeight: _actionSheetThemeData.itemHeight,
+          normalTypeTextColor: _actionSheetThemeData.itemTextStyle!.color,
+          normalTypeBackgroundColor: _actionSheetThemeData.itemBackgroundColor,
+          normalTypeHighlightColor: _actionSheetThemeData.itemHighlightColor,
         )
         .merge(buttonThemeData);
     final constraints = BoxConstraints(

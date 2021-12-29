@@ -5,141 +5,173 @@ part of 'picker.dart';
 class DSPickerThemeData with Diagnosticable {
   /// 构造
   const DSPickerThemeData({
-    this.pickerBackgroundColor,
-    this.pickerToolbarHeight,
-    this.pickerTitleFontSize,
-    this.pickerActionPadding,
-    this.pickerActionFontSize,
-    this.pickerConfirmActionColor,
-    this.pickerCancelActionColor,
-    this.pickerOptionFontSize,
-    this.pickerOptionTextColor,
-    this.pickerOptionDisabledOpacity,
-    this.pickerLoadingIconColor,
-    this.pickerLoadingMaskColor,
+    this.backgroundColor,
+    this.toolbarHeight,
+    this.titleTextStyle,
+    this.actionPadding,
+    this.confirmTextStyle,
+    this.cancelTextStyle,
+    this.optionTextStyle,
+    this.optionDisabledOpacity,
+    this.loadingIconColor,
+    this.loadingMaskColor,
   });
 
   /// 亮色
   const DSPickerThemeData.light({
-    this.pickerBackgroundColor = const Color(0xFFFFFFFF),
-    this.pickerToolbarHeight = 48.0,
-    this.pickerTitleFontSize = 18,
-    this.pickerActionPadding = 12,
-    this.pickerActionFontSize = 14,
-    this.pickerConfirmActionColor = const Color(0xFF2E6DFF),
-    this.pickerCancelActionColor = const Color(0xFFABB1B8),
-    this.pickerOptionFontSize = 18,
-    this.pickerOptionTextColor = const Color(0xFF27292B),
-    this.pickerOptionDisabledOpacity = 0.3,
-    this.pickerLoadingIconColor = const Color(0xFF2E6DFF),
-    this.pickerLoadingMaskColor = const Color(0xB3FFFFFF),
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.toolbarHeight = 48.0,
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.light titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
+    this.actionPadding = const EdgeInsets.all(12),
+    this.confirmTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.light confirmTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
+    this.cancelTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.light cancelTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFFABB1B8),
+    ),
+    this.optionTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.light optionTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
+    this.optionDisabledOpacity = 0.3,
+    this.loadingIconColor = const Color(0xFF2E6DFF),
+    this.loadingMaskColor = const Color(0x80FFFFFF),
   });
 
   /// 暗色
   const DSPickerThemeData.dark({
-    this.pickerBackgroundColor = const Color(0xFFFFFFFF),
-    this.pickerToolbarHeight = 48.0,
-    this.pickerTitleFontSize = 18,
-    this.pickerActionPadding = 12,
-    this.pickerActionFontSize = 14,
-    this.pickerConfirmActionColor = const Color(0xFF2E6DFF),
-    this.pickerCancelActionColor = const Color(0xFFABB1B8),
-    this.pickerOptionFontSize = 18,
-    this.pickerOptionTextColor = const Color(0xFF27292B),
-    this.pickerOptionDisabledOpacity = 0.3,
-    this.pickerLoadingIconColor = const Color(0xFF2E6DFF),
-    this.pickerLoadingMaskColor = const Color(0xB3FFFFFF),
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.toolbarHeight = 48.0,
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.dark titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
+    this.actionPadding = const EdgeInsets.all(12),
+    this.confirmTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.dark confirmTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
+    this.cancelTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.dark cancelTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFFABB1B8),
+    ),
+    this.optionTextStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.dark optionTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 18,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
+    this.optionDisabledOpacity = 0.3,
+    this.loadingIconColor = const Color(0xFF2E6DFF),
+    this.loadingMaskColor = const Color(0x80FFFFFF),
   });
 
-  ///
-  final Color? pickerBackgroundColor;
+  /// 背景颜色
+  final Color? backgroundColor;
 
-  ///
-  final double? pickerToolbarHeight;
+  /// 操作条高度
+  final double? toolbarHeight;
 
-  ///
-  final double? pickerTitleFontSize;
+  /// 操作条标题文本样式
+  final TextStyle? titleTextStyle;
 
-  ///
-  final double? pickerActionPadding;
+  /// 操作条操作按钮内边距
+  final EdgeInsets? actionPadding;
 
-  ///
-  final double? pickerActionFontSize;
+  /// 操作条确定按钮文本样式
+  final TextStyle? confirmTextStyle;
 
-  ///
-  final Color? pickerConfirmActionColor;
+  /// 操作条取消按钮文本样式
+  final TextStyle? cancelTextStyle;
 
-  ///
-  final Color? pickerCancelActionColor;
+  /// 选择器文本样式
+  final TextStyle? optionTextStyle;
 
-  ///
-  final double? pickerOptionFontSize;
+  /// 选择器禁用透明度
+  final double? optionDisabledOpacity;
 
-  ///
-  final Color? pickerOptionTextColor;
+  /// 加载颜色
+  final Color? loadingIconColor;
 
-  ///
-  final double? pickerOptionDisabledOpacity;
-
-  ///
-  final Color? pickerLoadingIconColor;
-
-  ///
-  final Color? pickerLoadingMaskColor;
+  /// 加载背景颜色
+  final Color? loadingMaskColor;
 
   /// 复制
   DSPickerThemeData copyWith({
-    Color? pickerBackgroundColor,
-    double? pickerToolbarHeight,
-    double? pickerTitleFontSize,
-    double? pickerActionPadding,
-    double? pickerActionFontSize,
-    Color? pickerConfirmActionColor,
-    Color? pickerCancelActionColor,
-    double? pickerOptionFontSize,
-    Color? pickerOptionTextColor,
-    double? pickerOptionDisabledOpacity,
-    Color? pickerLoadingIconColor,
-    Color? pickerLoadingMaskColor,
+    Color? backgroundColor,
+    double? toolbarHeight,
+    TextStyle? titleTextStyle,
+    EdgeInsets? actionPadding,
+    TextStyle? confirmTextStyle,
+    TextStyle? cancelTextStyle,
+    TextStyle? optionTextStyle,
+    double? optionDisabledOpacity,
+    Color? loadingIconColor,
+    Color? loadingMaskColor,
   }) {
     return DSPickerThemeData(
-      pickerBackgroundColor:
-          pickerBackgroundColor ?? this.pickerBackgroundColor,
-      pickerToolbarHeight: pickerToolbarHeight ?? this.pickerToolbarHeight,
-      pickerTitleFontSize: pickerTitleFontSize ?? this.pickerTitleFontSize,
-      pickerActionPadding: pickerActionPadding ?? this.pickerActionPadding,
-      pickerActionFontSize: pickerActionFontSize ?? this.pickerActionFontSize,
-      pickerConfirmActionColor:
-          pickerConfirmActionColor ?? this.pickerConfirmActionColor,
-      pickerCancelActionColor:
-          pickerCancelActionColor ?? this.pickerCancelActionColor,
-      pickerOptionFontSize: pickerOptionFontSize ?? this.pickerOptionFontSize,
-      pickerOptionTextColor:
-          pickerOptionTextColor ?? this.pickerOptionTextColor,
-      pickerOptionDisabledOpacity:
-          pickerOptionDisabledOpacity ?? this.pickerOptionDisabledOpacity,
-      pickerLoadingIconColor:
-          pickerLoadingIconColor ?? this.pickerLoadingIconColor,
-      pickerLoadingMaskColor:
-          pickerLoadingMaskColor ?? this.pickerLoadingMaskColor,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      toolbarHeight: toolbarHeight ?? this.toolbarHeight,
+      titleTextStyle: titleTextStyle ?? this.titleTextStyle,
+      actionPadding: actionPadding ?? this.actionPadding,
+      confirmTextStyle: confirmTextStyle ?? this.confirmTextStyle,
+      cancelTextStyle: cancelTextStyle ?? this.cancelTextStyle,
+      optionTextStyle: optionTextStyle ?? this.optionTextStyle,
+      optionDisabledOpacity:
+          optionDisabledOpacity ?? this.optionDisabledOpacity,
+      loadingIconColor: loadingIconColor ?? this.loadingIconColor,
+      loadingMaskColor: loadingMaskColor ?? this.loadingMaskColor,
     );
   }
 
   /// 合并
   DSPickerThemeData merge(DSPickerThemeData? other) {
     return copyWith(
-      pickerBackgroundColor: other?.pickerBackgroundColor,
-      pickerToolbarHeight: other?.pickerToolbarHeight,
-      pickerTitleFontSize: other?.pickerTitleFontSize,
-      pickerActionPadding: other?.pickerActionPadding,
-      pickerActionFontSize: other?.pickerActionFontSize,
-      pickerConfirmActionColor: other?.pickerConfirmActionColor,
-      pickerCancelActionColor: other?.pickerCancelActionColor,
-      pickerOptionFontSize: other?.pickerOptionFontSize,
-      pickerOptionTextColor: other?.pickerOptionTextColor,
-      pickerOptionDisabledOpacity: other?.pickerOptionDisabledOpacity,
-      pickerLoadingIconColor: other?.pickerLoadingIconColor,
-      pickerLoadingMaskColor: other?.pickerLoadingMaskColor,
+      backgroundColor: other?.backgroundColor,
+      toolbarHeight: other?.toolbarHeight,
+      titleTextStyle: other?.titleTextStyle,
+      actionPadding: other?.actionPadding,
+      confirmTextStyle: other?.confirmTextStyle,
+      cancelTextStyle: other?.cancelTextStyle,
+      optionTextStyle: other?.optionTextStyle,
+      optionDisabledOpacity: other?.optionDisabledOpacity,
+      loadingIconColor: other?.loadingIconColor,
+      loadingMaskColor: other?.loadingMaskColor,
     );
   }
 
@@ -148,48 +180,36 @@ class DSPickerThemeData with Diagnosticable {
   static DSPickerThemeData lerp(
       DSPickerThemeData? a, DSPickerThemeData? b, double t) {
     return DSPickerThemeData(
-      pickerBackgroundColor:
-          Color.lerp(a?.pickerBackgroundColor, b?.pickerBackgroundColor, t),
-      pickerToolbarHeight:
-          lerpDouble(a?.pickerToolbarHeight, b?.pickerToolbarHeight, t),
-      pickerTitleFontSize:
-          lerpDouble(a?.pickerTitleFontSize, b?.pickerTitleFontSize, t),
-      pickerActionPadding:
-          lerpDouble(a?.pickerActionPadding, b?.pickerActionPadding, t),
-      pickerActionFontSize:
-          lerpDouble(a?.pickerActionFontSize, b?.pickerActionFontSize, t),
-      pickerConfirmActionColor: Color.lerp(
-          a?.pickerConfirmActionColor, b?.pickerConfirmActionColor, t),
-      pickerCancelActionColor:
-          Color.lerp(a?.pickerCancelActionColor, b?.pickerCancelActionColor, t),
-      pickerOptionFontSize:
-          lerpDouble(a?.pickerOptionFontSize, b?.pickerOptionFontSize, t),
-      pickerOptionTextColor:
-          Color.lerp(a?.pickerOptionTextColor, b?.pickerOptionTextColor, t),
-      pickerOptionDisabledOpacity: lerpDouble(
-          a?.pickerOptionDisabledOpacity, b?.pickerOptionDisabledOpacity, t),
-      pickerLoadingIconColor:
-          Color.lerp(a?.pickerLoadingIconColor, b?.pickerLoadingIconColor, t),
-      pickerLoadingMaskColor:
-          Color.lerp(a?.pickerLoadingMaskColor, b?.pickerLoadingMaskColor, t),
+      backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
+      toolbarHeight: lerpDouble(a?.toolbarHeight, b?.toolbarHeight, t),
+      titleTextStyle: TextStyle.lerp(a?.titleTextStyle, b?.titleTextStyle, t),
+      actionPadding: EdgeInsets.lerp(a?.actionPadding, b?.actionPadding, t),
+      confirmTextStyle:
+          TextStyle.lerp(a?.confirmTextStyle, b?.confirmTextStyle, t),
+      cancelTextStyle:
+          TextStyle.lerp(a?.cancelTextStyle, b?.cancelTextStyle, t),
+      optionTextStyle:
+          TextStyle.lerp(a?.optionTextStyle, b?.optionTextStyle, t),
+      optionDisabledOpacity:
+          lerpDouble(a?.optionDisabledOpacity, b?.optionDisabledOpacity, t),
+      loadingIconColor: Color.lerp(a?.loadingIconColor, b?.loadingIconColor, t),
+      loadingMaskColor: Color.lerp(a?.loadingMaskColor, b?.loadingMaskColor, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      pickerBackgroundColor,
-      pickerToolbarHeight,
-      pickerTitleFontSize,
-      pickerActionPadding,
-      pickerActionFontSize,
-      pickerConfirmActionColor,
-      pickerCancelActionColor,
-      pickerOptionFontSize,
-      pickerOptionTextColor,
-      pickerOptionDisabledOpacity,
-      pickerLoadingIconColor,
-      pickerLoadingMaskColor,
+      backgroundColor,
+      toolbarHeight,
+      titleTextStyle,
+      actionPadding,
+      confirmTextStyle,
+      cancelTextStyle,
+      optionTextStyle,
+      optionDisabledOpacity,
+      loadingIconColor,
+      loadingMaskColor,
     ];
     return hashList(values);
   }
@@ -199,58 +219,49 @@ class DSPickerThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSPickerThemeData &&
-        other.pickerBackgroundColor == pickerBackgroundColor &&
-        other.pickerToolbarHeight == pickerToolbarHeight &&
-        other.pickerTitleFontSize == pickerTitleFontSize &&
-        other.pickerActionPadding == pickerActionPadding &&
-        other.pickerActionFontSize == pickerActionFontSize &&
-        other.pickerConfirmActionColor == pickerConfirmActionColor &&
-        other.pickerCancelActionColor == pickerCancelActionColor &&
-        other.pickerOptionFontSize == pickerOptionFontSize &&
-        other.pickerOptionTextColor == pickerOptionTextColor &&
-        other.pickerOptionDisabledOpacity == pickerOptionDisabledOpacity &&
-        other.pickerLoadingIconColor == pickerLoadingIconColor &&
-        other.pickerLoadingMaskColor == pickerLoadingMaskColor;
+        other.backgroundColor == backgroundColor &&
+        other.toolbarHeight == toolbarHeight &&
+        other.titleTextStyle == titleTextStyle &&
+        other.actionPadding == actionPadding &&
+        other.confirmTextStyle == confirmTextStyle &&
+        other.cancelTextStyle == cancelTextStyle &&
+        other.optionTextStyle == optionTextStyle &&
+        other.optionDisabledOpacity == optionDisabledOpacity &&
+        other.loadingIconColor == loadingIconColor &&
+        other.loadingMaskColor == loadingMaskColor;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<Color>(
-        'pickerBackgroundColor', pickerBackgroundColor,
+        'backgroundColor', backgroundColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('toolbarHeight', toolbarHeight,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'titleTextStyle', titleTextStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>(
+        'actionPadding', actionPadding,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'confirmTextStyle', confirmTextStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'cancelTextStyle', cancelTextStyle,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'optionTextStyle', optionTextStyle,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'pickerToolbarHeight', pickerToolbarHeight,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'pickerTitleFontSize', pickerTitleFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'pickerActionPadding', pickerActionPadding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'pickerActionFontSize', pickerActionFontSize,
+        'optionDisabledOpacity', optionDisabledOpacity,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'pickerConfirmActionColor', pickerConfirmActionColor,
+        'loadingIconColor', loadingIconColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'pickerCancelActionColor', pickerCancelActionColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'pickerOptionFontSize', pickerOptionFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'pickerOptionTextColor', pickerOptionTextColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'pickerOptionDisabledOpacity', pickerOptionDisabledOpacity,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'pickerLoadingIconColor', pickerLoadingIconColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'pickerLoadingMaskColor', pickerLoadingMaskColor,
+        'loadingMaskColor', loadingMaskColor,
         defaultValue: null));
   }
 }

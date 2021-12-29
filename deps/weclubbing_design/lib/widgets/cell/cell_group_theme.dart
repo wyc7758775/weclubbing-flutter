@@ -5,93 +5,85 @@ part of 'cell_group.dart';
 class DSCellGroupThemeData with Diagnosticable {
   /// 构造
   const DSCellGroupThemeData({
-    this.cellGroupBackgroundColor,
-    this.cellGroupBorderWidth,
-    this.cellGroupBorderColor,
-    this.cellGroupTitleColor,
-    this.cellGroupTitleVerticalPadding,
-    this.cellGroupTitleHorizontalPadding,
-    this.cellGroupTitleFontSize,
+    this.backgroundColor,
+    this.borderWidth,
+    this.borderColor,
+    this.titleTextStyle,
+    this.titlePadding,
   });
 
   /// 亮色
   const DSCellGroupThemeData.light({
-    this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
-    this.cellGroupBorderWidth = 0.5,
-    this.cellGroupBorderColor = const Color(0xFFF1F2F5),
-    this.cellGroupTitleColor = const Color(0xFF27292b),
-    this.cellGroupTitleVerticalPadding = 12,
-    this.cellGroupTitleHorizontalPadding = 12,
-    this.cellGroupTitleFontSize = 16,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.borderWidth = 0.5,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSCellGroupThemeData.light titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyLightColor,
+    ),
+    this.titlePadding = const EdgeInsets.all(12),
   });
 
   /// 暗色
   const DSCellGroupThemeData.dark({
-    this.cellGroupBackgroundColor = const Color(0xFFFFFFFF),
-    this.cellGroupBorderWidth = 0.5,
-    this.cellGroupBorderColor = const Color(0xFFF1F2F5),
-    this.cellGroupTitleColor = const Color(0xFF27292b),
-    this.cellGroupTitleVerticalPadding = 12,
-    this.cellGroupTitleHorizontalPadding = 12,
-    this.cellGroupTitleFontSize = 16,
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.borderWidth = 0.5,
+    this.borderColor = const Color(0xFFF1F2F5),
+    this.titleTextStyle = const TextStyle(
+      debugLabel: 'DSCellGroupThemeData.dark titleTextStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: wbTypographyDarkColor,
+    ),
+    this.titlePadding = const EdgeInsets.all(12),
   });
 
   /// 背景颜色
-  final Color? cellGroupBackgroundColor;
+  final Color? backgroundColor;
 
   /// 边框宽度
-  final double? cellGroupBorderWidth;
+  final double? borderWidth;
 
   /// 边框颜色
-  final Color? cellGroupBorderColor;
+  final Color? borderColor;
 
-  /// 标题字体颜色
-  final Color? cellGroupTitleColor;
+  /// 标题字体样式
+  final TextStyle? titleTextStyle;
 
   /// 标题纵向内边距
-  final double? cellGroupTitleVerticalPadding;
-
-  /// 标题横向内边距
-  final double? cellGroupTitleHorizontalPadding;
-
-  /// 标题字体大小
-  final double? cellGroupTitleFontSize;
+  final EdgeInsets? titlePadding;
 
   /// 复制
   DSCellGroupThemeData copyWith({
-    Color? cellGroupBackgroundColor,
-    double? cellGroupBorderWidth,
-    Color? cellGroupBorderColor,
-    Color? cellGroupTitleColor,
-    double? cellGroupTitleVerticalPadding,
-    double? cellGroupTitleHorizontalPadding,
-    double? cellGroupTitleFontSize,
+    Color? backgroundColor,
+    double? borderWidth,
+    Color? borderColor,
+    TextStyle? titleTextStyle,
+    EdgeInsets? titlePadding,
   }) {
     return DSCellGroupThemeData(
-      cellGroupBackgroundColor:
-          cellGroupBackgroundColor ?? this.cellGroupBackgroundColor,
-      cellGroupBorderWidth: cellGroupBorderWidth ?? this.cellGroupBorderWidth,
-      cellGroupBorderColor: cellGroupBorderColor ?? this.cellGroupBorderColor,
-      cellGroupTitleColor: cellGroupTitleColor ?? this.cellGroupTitleColor,
-      cellGroupTitleVerticalPadding:
-          cellGroupTitleVerticalPadding ?? this.cellGroupTitleVerticalPadding,
-      cellGroupTitleHorizontalPadding: cellGroupTitleHorizontalPadding ??
-          this.cellGroupTitleHorizontalPadding,
-      cellGroupTitleFontSize:
-          cellGroupTitleFontSize ?? this.cellGroupTitleFontSize,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      borderWidth: borderWidth ?? this.borderWidth,
+      borderColor: borderColor ?? this.borderColor,
+      titleTextStyle: titleTextStyle ?? this.titleTextStyle,
+      titlePadding: titlePadding ?? this.titlePadding,
     );
   }
 
   /// 合并
   DSCellGroupThemeData merge(DSCellGroupThemeData? other) {
     return copyWith(
-      cellGroupBackgroundColor: other?.cellGroupBackgroundColor,
-      cellGroupBorderWidth: other?.cellGroupBorderWidth,
-      cellGroupBorderColor: other?.cellGroupBorderColor,
-      cellGroupTitleColor: other?.cellGroupTitleColor,
-      cellGroupTitleVerticalPadding: other?.cellGroupTitleVerticalPadding,
-      cellGroupTitleHorizontalPadding: other?.cellGroupTitleHorizontalPadding,
-      cellGroupTitleFontSize: other?.cellGroupTitleFontSize,
+      backgroundColor: other?.backgroundColor,
+      borderWidth: other?.borderWidth,
+      borderColor: other?.borderColor,
+      titleTextStyle: other?.titleTextStyle,
+      titlePadding: other?.titlePadding,
     );
   }
 
@@ -100,37 +92,22 @@ class DSCellGroupThemeData with Diagnosticable {
   static DSCellGroupThemeData lerp(
       DSCellGroupThemeData? a, DSCellGroupThemeData? b, double t) {
     return DSCellGroupThemeData(
-      cellGroupBackgroundColor: Color.lerp(
-          a?.cellGroupBackgroundColor, b?.cellGroupBackgroundColor, t),
-      cellGroupBorderWidth:
-          lerpDouble(a?.cellGroupBorderWidth, b?.cellGroupBorderWidth, t),
-      cellGroupBorderColor:
-          Color.lerp(a?.cellGroupBorderColor, b?.cellGroupBorderColor, t),
-      cellGroupTitleColor:
-          Color.lerp(a?.cellGroupTitleColor, b?.cellGroupTitleColor, t),
-      cellGroupTitleVerticalPadding: lerpDouble(
-          a?.cellGroupTitleVerticalPadding,
-          b?.cellGroupTitleVerticalPadding,
-          t),
-      cellGroupTitleHorizontalPadding: lerpDouble(
-          a?.cellGroupTitleHorizontalPadding,
-          b?.cellGroupTitleHorizontalPadding,
-          t),
-      cellGroupTitleFontSize:
-          lerpDouble(a?.cellGroupTitleFontSize, b?.cellGroupTitleFontSize, t),
+      backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
+      borderWidth: lerpDouble(a?.borderWidth, b?.borderWidth, t),
+      borderColor: Color.lerp(a?.borderColor, b?.borderColor, t),
+      titleTextStyle: TextStyle.lerp(a?.titleTextStyle, b?.titleTextStyle, t),
+      titlePadding: EdgeInsets.lerp(a?.titlePadding, b?.titlePadding, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      cellGroupBackgroundColor,
-      cellGroupBorderWidth,
-      cellGroupBorderColor,
-      cellGroupTitleColor,
-      cellGroupTitleVerticalPadding,
-      cellGroupTitleHorizontalPadding,
-      cellGroupTitleFontSize,
+      backgroundColor,
+      borderWidth,
+      borderColor,
+      titleTextStyle,
+      titlePadding,
     ];
     return hashList(values);
   }
@@ -140,39 +117,27 @@ class DSCellGroupThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSCellGroupThemeData &&
-        other.cellGroupBackgroundColor == cellGroupBackgroundColor &&
-        other.cellGroupBorderWidth == cellGroupBorderWidth &&
-        other.cellGroupBorderColor == cellGroupBorderColor &&
-        other.cellGroupTitleColor == cellGroupTitleColor &&
-        other.cellGroupTitleVerticalPadding == cellGroupTitleVerticalPadding &&
-        other.cellGroupTitleHorizontalPadding ==
-            cellGroupTitleHorizontalPadding &&
-        other.cellGroupTitleFontSize == cellGroupTitleFontSize;
+        other.backgroundColor == backgroundColor &&
+        other.borderWidth == borderWidth &&
+        other.borderColor == borderColor &&
+        other.titleTextStyle == titleTextStyle &&
+        other.titlePadding == titlePadding;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<Color>(
-        'cellGroupBackgroundColor', cellGroupBackgroundColor,
+        'backgroundColor', backgroundColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellGroupBorderWidth', cellGroupBorderWidth,
+    properties.add(DiagnosticsProperty<double>('borderWidth', borderWidth,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'cellGroupBorderColor', cellGroupBorderColor,
+    properties.add(DiagnosticsProperty<Color>('borderColor', borderColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'cellGroupTitleColor', cellGroupTitleColor,
+    properties.add(DiagnosticsProperty<TextStyle>(
+        'titleTextStyle', titleTextStyle,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellGroupTitleVerticalPadding', cellGroupTitleVerticalPadding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellGroupTitleHorizontalPadding', cellGroupTitleHorizontalPadding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'cellGroupTitleFontSize', cellGroupTitleFontSize,
+    properties.add(DiagnosticsProperty<EdgeInsets>('titlePadding', titlePadding,
         defaultValue: null));
   }
 }

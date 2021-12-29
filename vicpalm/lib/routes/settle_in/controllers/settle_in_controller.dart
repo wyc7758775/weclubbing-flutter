@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:amap_flutter_map/amap_flutter_map.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_clerk_365_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/check_in_request.dart';
@@ -122,7 +123,15 @@ class SettleInController extends GetxController with SettleInService {
   final tagName = "".obs;
 
   ///入驻烈性
-  final checkInType = "".obs;
+  final _checkInType = "merchant".obs;
+
+  ///
+  String get checkInType => _checkInType.value;
+
+  ///
+  set checkInType(String type) {
+    _checkInType.value = type;
+  }
 
   ///推广人code
   final promoterCode = "".obs;
@@ -187,6 +196,9 @@ class SettleInController extends GetxController with SettleInService {
       _chooseItem(item);
       final defaultSelect = item.defaultSelect;
 
+      ///赋值
+      _checkInType(item.merchantType);
+
       ///初始化请求一次资费
       final array = <FeePayServicesEntity>[];
       if (defaultSelect != null) {
@@ -207,7 +219,7 @@ class SettleInController extends GetxController with SettleInService {
   ///获取资费,把页面传值传进来
   void getFeeInfo(String? promoterCode, String? ticketCode,
       List<FeePayServicesEntity>? services) async {
-    final merchantType = chooseItem.merchantType ?? "";
+    final merchantType = checkInType;
     final pCode = promoterCode ?? "";
     final tCode = ticketCode ?? "";
     final service = services ?? <FeePayServicesEntity>[];
@@ -222,7 +234,7 @@ class SettleInController extends GetxController with SettleInService {
   void setService(List<FeePayInfoServices>? services) {
     ///赋值servicesSelected
     final sers = services ?? <FeePayInfoServices>[];
-    final ndefault = <FeeItemDefaultSelect>[];
+    //final ndefault = <FeeItemDefaultSelect>[];
     final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
     for (var i = 0; i < xList.length; i++) {
       for (var j = 0; j < sers.length; j++) {
@@ -231,7 +243,8 @@ class SettleInController extends GetxController with SettleInService {
         }
       }
     }
-    servicesSelected(ndefault);
+
+    //servicesSelected(ndefault);
 
     ///把选中的赋值
     feedPayInfo.services = sers;
@@ -240,7 +253,7 @@ class SettleInController extends GetxController with SettleInService {
   ///标题
   void setSettleTitle() {
     String title = "企业入驻";
-    final type = chooseItem.merchantType ?? "";
+    final type = checkInType;
     if (type == SettleTypeKeys.channel || type == SettleTypeKeys.channelPro) {
       title = "品牌入驻";
     } else if (type == SettleTypeKeys.official) {
@@ -390,6 +403,20 @@ class SettleInController extends GetxController with SettleInService {
       return;
     }
 
+    if (_userController.userInfo.merchantCode != "") {
+      DSDialog.show(
+          titleText: "提示",
+          cancelText: null,
+          messageText: "您已经入驻，请到续费升级页面进行企业升级",
+          onConfirm: () {
+            /// 退出
+            Get.until((route) {
+              return Get.currentRoute == HomePageKeys.home;
+            });
+          });
+      return;
+    }
+
     final xList = feedPayInfo.xList ?? <FeePayInfoList>[];
     final array = <dynamic>[];
     for (int i = 0; i < xList.length; i++) {
@@ -431,7 +458,7 @@ class SettleInController extends GetxController with SettleInService {
         services: const JsonEncoder().convert(array),
         ticketCode: ticketCode.value,
         promoterCode: promoterCode.value,
-        merchantType: chooseItem.merchantType,
+        merchantType: checkInType,
         checkInType: feedPayInfo.type,
         stepType: selectPayType.value,
         nature: 0,
@@ -485,7 +512,7 @@ class SettleInController extends GetxController with SettleInService {
         lat: _quickMapAddressController.lat,
         lng: _quickMapAddressController.lng,
         addr: _quickMapAddressController.address,
-        merchantType: chooseItem.merchantType,
+        merchantType: checkInType,
         checkInType: feedPayInfo.type,
         ticketCode: ticketCode.value,
         promoterCode: promoterCode.value,
@@ -500,20 +527,32 @@ class SettleInController extends GetxController with SettleInService {
             onConfirm: () {
               /// 直接调起支付
               _payController.paySubmit(
-                  model: params, type: BuyType.checkIn, callBack: (value) {});
+                  model: params,
+                  type: BuyType.checkIn,
+                  callBack: (value) {
+                    if (value) {
+                      _userController.getUserInfo();
+                      _userController.getMerchantInfo();
+                      DSToast.show(text: '提交成功');
+                      Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+                    }
+                  });
             });
       } else {
         /// 直接调起支付
         _payController.paySubmit(
-            model: params, type: BuyType.checkIn, callBack: (value) {});
+            model: params,
+            type: BuyType.checkIn,
+            callBack: (value) {
+              if (value) {
+                _userController.getUserInfo();
+                _userController.getMerchantInfo();
+                DSToast.show(text: '提交成功');
+                Get.toNamed<dynamic>(SettlePageKeys.settleInExample);
+              }
+            });
       }
     }
-
-    ///要判断是否有未完成支付订单
-    // if (_userController.userInfo.setpInfo != null &&
-    //     _userController.userInfo.setpInfo.stepType == SettleTypeKeys.stepOnlineOnce) {
-    //
-    // }
   }
 
   ///提交支付

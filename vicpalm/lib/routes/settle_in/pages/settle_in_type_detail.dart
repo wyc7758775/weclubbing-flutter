@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/html_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
@@ -73,6 +74,14 @@ class SettleInTypeDetail extends StatelessWidget {
                           DSTouchable(onPress: () {
                             // Get.toNamed<dynamic>(SettlePageKeys.settleInSubmit,
                             //     parameters: {});
+                            String url = SettleHtmlKeys.settleInServices;
+                            final merchantType =
+                                controller.chooseItem.merchantType ?? "";
+                            if (merchantType != "") {
+                              url = url + "?merchantType=" + merchantType;
+                            }
+                            Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                                parameters: {"url": url, "title": "更多专享功能"});
                           }, child: Obx(() {
                             final merchantType =
                                 controller.chooseItem.merchantType ?? "";
@@ -99,6 +108,8 @@ class SettleInTypeDetail extends StatelessWidget {
                         padding: const EdgeInsets.only(right: 16, left: 16),
                         child: DSTouchable(onPress: () {
                           //DSToast.show(text: '去入驻');
+                          controller.chooseSettleIn(controller.touchItem);
+                          controller.setSettleTitle();
                           Get.toNamed<dynamic>(SettlePageKeys.settleInSubmit,
                               parameters: {});
                         }, child: Obx(() {

@@ -32,6 +32,7 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final _cellThemeData = DSCellTheme.of(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xff252537),
@@ -53,17 +54,18 @@ class _LiveStartPageLiveState extends State<LiveStartPageLive>
                   clipBehavior: Clip.hardEdge,
                   child: DSCellGroupTheme.merge(
                     data: DSCellGroupTheme.of(context).copyWith(
-                      cellGroupBackgroundColor: Colors.white.withOpacity(0.16),
-                      cellGroupBorderColor: Colors.white.withOpacity(0.04),
+                      backgroundColor: Colors.white.withOpacity(0.16),
+                      borderColor: Colors.white.withOpacity(0.04),
                     ),
                     child: DSCellTheme.merge(
                       data: DSCellTheme.of(context).copyWith(
-                        cellHighlightColor: Colors.white.withOpacity(0.1),
-                        cellBackgroundColor: Colors.transparent,
-                        cellTextColor: Colors.white,
-                        cellBorderColor: Colors.white.withOpacity(0.04),
-                        cellIconSize: 16,
-                        cellRightIconColor: Colors.white,
+                        highlightColor: Colors.white.withOpacity(0.1),
+                        backgroundColor: Colors.transparent,
+                        titleTextStyle: _cellThemeData.titleTextStyle!
+                            .copyWith(color: Colors.white),
+                        borderColor: Colors.white.withOpacity(0.04),
+                        iconSize: 16,
+                        rightIconColor: Colors.white,
                       ),
                       child: DSCellGroup(
                         border: false,

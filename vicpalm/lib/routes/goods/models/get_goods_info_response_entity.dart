@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/generated/json/base/json_convert_content.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
 
 ///
 class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
@@ -198,7 +199,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? tagName;
 
   ///
-  List<CategoryCodesEntity>? categoryCodes;
+  List<CategoryListItemEntity>? categoryCodes;
 
   ///
   String? url;
@@ -1391,14 +1392,4 @@ class GetGoodsInfoResponseDataProductStoreMerchantProvince
 
   ///
   int? lat;
-}
-
-///货源/商品分类实体
-class CategoryCodesEntity with JsonConvert<CategoryCodesEntity> {
-  ///
-  String? code;
-  ///
-  String? name;
-  ///
-  int? count;
 }

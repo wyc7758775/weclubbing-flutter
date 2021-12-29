@@ -358,10 +358,8 @@ class _DSRangeSliderState extends State<DSRangeSlider>
       rangeValueIndicatorShape: valueIndicatorShape,
       showValueIndicator:
           sliderTheme.showValueIndicator ?? _defaultShowValueIndicator,
-      valueIndicatorTextStyle: sliderTheme.valueIndicatorTextStyle ??
-          theme.textTheme.bodyText1!.copyWith(
-            color: theme.colorScheme.onPrimary,
-          ),
+      valueIndicatorTextStyle:
+          sliderTheme.valueIndicatorTextStyle?.adaptTextStyle,
       minThumbSeparation:
           sliderTheme.minThumbSeparation ?? _defaultMinThumbSeparation,
       thumbSelector: sliderTheme.thumbSelector ?? _defaultRangeThumbSelector,

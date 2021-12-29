@@ -5,46 +5,44 @@ part of 'dropdown_menu.dart';
 class DSDropdownMenuThemeData with Diagnosticable {
   ///
   DSDropdownMenuThemeData({
-    this.dropdownMenuBackgroundColor,
-    this.dropdownMenuMaskColor,
+    this.backgroundColor,
+    this.maskColor,
   });
 
   /// 亮色
   const DSDropdownMenuThemeData.light({
-    this.dropdownMenuBackgroundColor = const Color(0xFFFFFFFF),
-    this.dropdownMenuMaskColor = const Color(0x80000000),
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.maskColor = const Color(0x80000000),
   });
 
   /// 暗色
   const DSDropdownMenuThemeData.dark({
-    this.dropdownMenuBackgroundColor = const Color(0xFFFFFFFF),
-    this.dropdownMenuMaskColor = const Color(0x80000000),
+    this.backgroundColor = const Color(0xFFFFFFFF),
+    this.maskColor = const Color(0x80000000),
   });
 
   /// 背景颜色
-  final Color? dropdownMenuBackgroundColor;
+  final Color? backgroundColor;
 
   /// 选项字体颜色
-  final Color? dropdownMenuMaskColor;
+  final Color? maskColor;
 
   /// 复制
   DSDropdownMenuThemeData copyWith({
-    Color? dropdownMenuBackgroundColor,
-    Color? dropdownMenuMaskColor,
+    Color? backgroundColor,
+    Color? maskColor,
   }) {
     return DSDropdownMenuThemeData(
-      dropdownMenuBackgroundColor:
-          dropdownMenuBackgroundColor ?? this.dropdownMenuBackgroundColor,
-      dropdownMenuMaskColor:
-          dropdownMenuMaskColor ?? this.dropdownMenuMaskColor,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      maskColor: maskColor ?? this.maskColor,
     );
   }
 
   /// 合并
   DSDropdownMenuThemeData merge(DSDropdownMenuThemeData? other) {
     return copyWith(
-      dropdownMenuBackgroundColor: other?.dropdownMenuBackgroundColor,
-      dropdownMenuMaskColor: other?.dropdownMenuMaskColor,
+      backgroundColor: other?.backgroundColor,
+      maskColor: other?.maskColor,
     );
   }
 
@@ -53,18 +51,16 @@ class DSDropdownMenuThemeData with Diagnosticable {
   static DSDropdownMenuThemeData lerp(
       DSDropdownMenuThemeData? a, DSDropdownMenuThemeData? b, double t) {
     return DSDropdownMenuThemeData(
-      dropdownMenuBackgroundColor: Color.lerp(
-          a?.dropdownMenuBackgroundColor, b?.dropdownMenuBackgroundColor, t),
-      dropdownMenuMaskColor:
-          Color.lerp(a?.dropdownMenuMaskColor, b?.dropdownMenuMaskColor, t),
+      backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
+      maskColor: Color.lerp(a?.maskColor, b?.maskColor, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      dropdownMenuBackgroundColor,
-      dropdownMenuMaskColor,
+      backgroundColor,
+      maskColor,
     ];
     return hashList(values);
   }
@@ -74,19 +70,18 @@ class DSDropdownMenuThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSDropdownMenuThemeData &&
-        other.dropdownMenuBackgroundColor == dropdownMenuBackgroundColor &&
-        other.dropdownMenuMaskColor == dropdownMenuMaskColor;
+        other.backgroundColor == backgroundColor &&
+        other.maskColor == maskColor;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<Color>(
-        'dropdownMenuBackgroundColor', dropdownMenuBackgroundColor,
+        'backgroundColor', backgroundColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'dropdownMenuMaskColor', dropdownMenuMaskColor,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('maskColor', maskColor, defaultValue: null));
   }
 }
 

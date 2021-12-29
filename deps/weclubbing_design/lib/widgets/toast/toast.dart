@@ -238,10 +238,8 @@ class DSToast extends StatelessWidget {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         final _toastThemeData = DSToastTheme.of(context);
-        final _textStyle = TextStyle(
-          fontSize: _toastThemeData.textFontSize,
-          color: _toastThemeData.textColor,
-        ).merge(textStyle).adaptTextStyle;
+        final _textStyle =
+            textStyle ?? _toastThemeData.textStyle!.adaptTextStyle;
         final isIconType = type != DSToastType.text || icon != null;
         IconData? _icon = icon;
         Widget? _iconWidget;
@@ -255,8 +253,8 @@ class DSToast extends StatelessWidget {
               } else {
                 _iconWidget = DSLoadingTheme(
                   data: DSLoadingThemeData(
-                    loadingSize: _toastThemeData.iconSize,
-                    loadingColor: _toastThemeData.iconColor,
+                    size: _toastThemeData.iconSize,
+                    color: _toastThemeData.iconColor,
                   ),
                   child: const DSLoading(type: DSLoadingType.circular),
                 );

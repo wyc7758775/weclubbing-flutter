@@ -91,10 +91,11 @@ class DSGridItem extends StatelessWidget {
         : decoration;
 
     final _buttonThemeData = DSButtonThemeData(
-      buttonMediumSizeHeight: gridThemeData.itemHeight,
-      buttonNormalTypeTextColor: gridThemeData.itemColor,
-      buttonNormalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
-      buttonNormalTypeHighlightColor: gridThemeData.itemContentActiveColor,
+      mediumSizeHeight: gridThemeData.itemHeight,
+      normalTypeTextColor:
+          textStyle?.color ?? gridThemeData.itemTextStyle?.color,
+      normalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
+      normalTypeHighlightColor: gridThemeData.itemContentActiveColor,
     ).merge(buttonThemeData);
     final _width = _size;
     final _height = parent.square ? _size : gridThemeData.itemHeight!;
@@ -164,7 +165,7 @@ class DSGridItem extends StatelessWidget {
         icon: icon,
         iconUrl: iconUrl,
         size: parent.iconSize,
-        color: gridThemeData.itemColor,
+        color: textStyle?.color ?? gridThemeData.itemTextStyle?.color,
         dot: dot,
         badge: badge,
         badgeThemeData: badgeThemeData,
@@ -182,10 +183,8 @@ class DSGridItem extends StatelessWidget {
     }
     if (text != null) {
       final gridThemeData = DSGridTheme.of(context);
-      final _textStyle = TextStyle(
-        fontSize: gridThemeData.itemFontSize,
-        color: gridThemeData.itemColor,
-      ).merge(textStyle).adaptTextStyle;
+      final _textStyle =
+          textStyle ?? gridThemeData.itemTextStyle?.adaptTextStyle;
       return Text(text!, style: _textStyle);
     }
     return const SizedBox.shrink();
