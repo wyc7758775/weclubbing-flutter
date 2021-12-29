@@ -78,15 +78,12 @@ class BrowseItemPage extends StatelessWidget {
                             left: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.blue.withOpacity(0.2),
+                            color: context.color_primary_14,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             position ?? "",
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: DSColors.primaryColor,
-                            ),
+                            style: context.t11.color_primary(context),
                           ),
                         ),
                       ],

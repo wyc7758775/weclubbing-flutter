@@ -16,8 +16,8 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/invite_intelligen
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/tag_tree_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/pages/promote/invite_card/invite_intelligent_card_map.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_btn_item_common.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_input_item_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_btn_item_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_input_item_common.dart';
 import 'package:com_weclubbing_vicpalm/widgets/bottom_shell/bottom_shell.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
 import 'package:flutter/cupertino.dart';

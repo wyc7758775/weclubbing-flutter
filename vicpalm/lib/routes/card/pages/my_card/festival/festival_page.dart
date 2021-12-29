@@ -138,6 +138,12 @@ class _FestivalPageState extends State<FestivalPage>
     //   duration: const Duration(seconds: 5),
     // )..repeat();
 
+    if (_soundController.isInitValue.value && widget.item?.bgmUrl != null) {
+      _soundController.start(
+        remotePath: widget.item?.bgmUrl,
+      );
+    }
+
     MusicController.init();
   }
 
@@ -685,9 +691,11 @@ class _FestivalPageState extends State<FestivalPage>
                     // child: MusicPlay(
                     //   controller: _musicPlayController,
                     // ),
-                    child: PlayMusicItemPage(
-                      animating: _soundController.playing,
-                    ),
+                    child: Obx(() {
+                      return PlayMusicItemPage(
+                        animating: _soundController.playing,
+                      );
+                    }),
                   )
                 : Container(),
           ),
@@ -701,6 +709,17 @@ class _FestivalPageState extends State<FestivalPage>
     print('print 11:20: 销毁了');
     MusicController.dispose();
     // _animationController.dispose();
+    _soundController.stop();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(FestivalPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.item?.bgmUrl != widget.item?.bgmUrl) {
+      _soundController.start(
+        remotePath: widget.item?.bgmUrl,
+      );
+    }
   }
 }

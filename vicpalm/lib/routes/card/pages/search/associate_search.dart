@@ -50,6 +50,10 @@ class _AssociateSearchState extends State<AssociateSearch> {
         onChange: (value) {
           _associateSearchController.keyword = value;
         },
+        onSubmitted: (value) {
+          FocusScope.of(context).requestFocus(FocusNode());
+          _associateSearchController.refreshController.refresh();
+        },
         // rightIcon: DSTouchable(
         //   onPress: () {
         //     Get.toNamed<dynamic>(CardPageKeys.partnerSearch);
