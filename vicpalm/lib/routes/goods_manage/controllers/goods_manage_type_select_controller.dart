@@ -18,6 +18,9 @@ class GoodsManageTypeSelectController extends GetxController
   /// 是否发布虚拟商品
   bool isVirtual = false;
 
+  /// eventCode或者productCode
+  String? editCode;
+
   /// 方法初始化
   @override
   void onInit() {
@@ -27,10 +30,15 @@ class GoodsManageTypeSelectController extends GetxController
   /// 商品玩法选择路由跳转
   /// 商品类型
   void eventTypeSelectNavRoutes(EventType key) {
-    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
+    final argumentsParams = <String, dynamic>{
       'sceneType': sceneType,
       'eventType': key,
       'isVirtual': isVirtual
-    });
+    };
+    if (editCode != null) {
+      argumentsParams["code"] = editCode;
+    }
+    Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm,
+        arguments: argumentsParams);
   }
 }

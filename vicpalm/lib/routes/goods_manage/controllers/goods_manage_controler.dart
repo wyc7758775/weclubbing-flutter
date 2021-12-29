@@ -13,8 +13,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'goods_manage_type_select_controller.dart';
-
 /// 商品管理列表控制器
 class GoodsManageController extends GetxController with GoodsManageService {
   /// 构造函数初始化
@@ -25,8 +23,6 @@ class GoodsManageController extends GetxController with GoodsManageService {
 
   /// 登录控制器
   final _signController = Get.find<SignController>();
-  /// 商品玩法类型选择控制器
-  final _goodsManageTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前商品状态
   List<int> _statuses = [1];
@@ -418,6 +414,13 @@ class GoodsManageController extends GetxController with GoodsManageService {
               .contains(productTypeCode),
         });
       }
+    } else if (key == "一键发布" && productTypeCode != null && code != null) {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.productEventNew,
+        'code': code,
+        'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+            .contains(productTypeCode),
+      });
     }
   }
 
