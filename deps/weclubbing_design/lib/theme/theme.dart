@@ -11,7 +11,6 @@ import '../widgets/button/button.dart';
 import '../widgets/cell/cell.dart';
 import '../widgets/cell/cell_group.dart';
 import '../widgets/collapse/collapse_theme.dart';
-import '../widgets/color_scheme/color_scheme.dart';
 import '../widgets/dialog/dialog.dart';
 import '../widgets/divider/divider.dart';
 import '../widgets/dropdown_menu/dropdown_menu.dart';

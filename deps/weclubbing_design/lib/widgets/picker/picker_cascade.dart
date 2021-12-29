@@ -96,7 +96,7 @@ class DSPickerCascade extends StatefulWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
-                color: DSPickerTheme.of(context).pickerBackgroundColor,
+                color: DSPickerTheme.of(context).backgroundColor,
                 child: SafeArea(
                   left: false,
                   top: false,

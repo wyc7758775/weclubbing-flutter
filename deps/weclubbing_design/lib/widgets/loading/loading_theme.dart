@@ -5,81 +5,86 @@ part of 'loading.dart';
 class DSLoadingThemeData with Diagnosticable {
   /// 构造
   const DSLoadingThemeData({
-    this.loadingTextColor,
-    this.loadingTextFontSize,
-    this.loadingColor,
-    this.loadingSize,
-    this.loadingSpacer,
-    this.loadingCircularBackgroundColor,
+    this.color,
+    this.size,
+    this.padding,
+    this.circularBackgroundColor,
+    this.textStyle,
   });
 
   /// 亮色
   const DSLoadingThemeData.light({
-    this.loadingTextColor = const Color(0xFFF8F8F8),
-    this.loadingTextFontSize = 16,
-    this.loadingColor = const Color(0xFF2E6DFF),
-    this.loadingSize = 30,
-    this.loadingCircularBackgroundColor = const Color(0xFFF8F8F8),
-    this.loadingSpacer = 10,
+    this.color = const Color(0xFF2E6DFF),
+    this.size = 30,
+    this.padding = const EdgeInsets.only(left: 30),
+    this.circularBackgroundColor = const Color(0xFFF8F8F8),
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.light textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
   });
 
   /// 暗色
   const DSLoadingThemeData.dark({
-    this.loadingTextColor = const Color(0xFFF8F8F8),
-    this.loadingTextFontSize = 16,
-    this.loadingColor = const Color(0xFF2E6DFF),
-    this.loadingSize = 30,
-    this.loadingCircularBackgroundColor = const Color(0xFFF8F8F8),
-    this.loadingSpacer = 10,
+    this.color = const Color(0xFF2E6DFF),
+    this.size = 30,
+    this.padding = const EdgeInsets.only(left: 30),
+    this.circularBackgroundColor = const Color(0xFFF8F8F8),
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSPickerThemeData.dark textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFF2E6DFF),
+    ),
   });
 
-  /// 加载文字颜色
-  final Color? loadingTextColor;
-
-  /// 加载文字大小
-  final double? loadingTextFontSize;
-
   /// 加载颜色
-  final Color? loadingColor;
+  final Color? color;
 
   /// 加载大小
-  final double? loadingSize;
-
-  /// 转圈圈背景颜色
-  final Color? loadingCircularBackgroundColor;
+  final double? size;
 
   /// 加载与文字的间距
-  final double? loadingSpacer;
+  final EdgeInsets? padding;
+
+  /// 转圈圈背景颜色
+  final Color? circularBackgroundColor;
+
+  /// 加载文字样式
+  final TextStyle? textStyle;
 
   /// 复制
   DSLoadingThemeData copyWith({
-    Color? loadingTextColor,
-    double? loadingTextFontSize,
-    Color? loadingColor,
-    double? loadingSize,
-    Color? loadingCircularBackgroundColor,
-    double? loadingSpacer,
+    Color? color,
+    double? size,
+    EdgeInsets? padding,
+    Color? circularBackgroundColor,
+    TextStyle? textStyle,
   }) {
     return DSLoadingThemeData(
-      loadingTextColor: loadingTextColor ?? this.loadingTextColor,
-      loadingTextFontSize: loadingTextFontSize ?? this.loadingTextFontSize,
-      loadingColor: loadingColor ?? this.loadingColor,
-      loadingSize: loadingSize ?? this.loadingSize,
-      loadingCircularBackgroundColor:
-          loadingCircularBackgroundColor ?? this.loadingCircularBackgroundColor,
-      loadingSpacer: loadingSpacer ?? this.loadingSpacer,
+      color: color ?? this.color,
+      size: size ?? this.size,
+      padding: padding ?? this.padding,
+      circularBackgroundColor:
+          circularBackgroundColor ?? this.circularBackgroundColor,
+      textStyle: textStyle ?? this.textStyle,
     );
   }
 
   /// 合并
   DSLoadingThemeData merge(DSLoadingThemeData? other) {
     return copyWith(
-      loadingTextColor: other?.loadingTextColor,
-      loadingTextFontSize: other?.loadingTextFontSize,
-      loadingColor: other?.loadingColor,
-      loadingSize: other?.loadingSize,
-      loadingCircularBackgroundColor: other?.loadingCircularBackgroundColor,
-      loadingSpacer: other?.loadingSpacer,
+      color: other?.color,
+      size: other?.size,
+      padding: other?.padding,
+      circularBackgroundColor: other?.circularBackgroundColor,
+      textStyle: other?.textStyle,
     );
   }
 
@@ -88,28 +93,23 @@ class DSLoadingThemeData with Diagnosticable {
   static DSLoadingThemeData lerp(
       DSLoadingThemeData? a, DSLoadingThemeData? b, double t) {
     return DSLoadingThemeData(
-      loadingTextColor: Color.lerp(a?.loadingTextColor, b?.loadingTextColor, t),
-      loadingTextFontSize:
-          lerpDouble(a?.loadingTextFontSize, b?.loadingTextFontSize, t),
-      loadingColor: Color.lerp(a?.loadingColor, b?.loadingColor, t),
-      loadingSize: lerpDouble(a?.loadingSize, b?.loadingSize, t),
-      loadingCircularBackgroundColor: Color.lerp(
-          a?.loadingCircularBackgroundColor,
-          b?.loadingCircularBackgroundColor,
-          t),
-      loadingSpacer: lerpDouble(a?.loadingSpacer, b?.loadingSpacer, t),
+      color: Color.lerp(a?.color, b?.color, t),
+      size: lerpDouble(a?.size, b?.size, t),
+      padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
+      circularBackgroundColor:
+          Color.lerp(a?.circularBackgroundColor, b?.circularBackgroundColor, t),
+      textStyle: TextStyle.lerp(a?.textStyle, b?.textStyle, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      loadingTextColor,
-      loadingTextFontSize,
-      loadingColor,
-      loadingSize,
-      loadingCircularBackgroundColor,
-      loadingSpacer,
+      color,
+      size,
+      padding,
+      circularBackgroundColor,
+      textStyle,
     ];
     return hashList(values);
   }
@@ -119,32 +119,26 @@ class DSLoadingThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSLoadingThemeData &&
-        other.loadingTextColor == loadingTextColor &&
-        other.loadingTextFontSize == loadingTextFontSize &&
-        other.loadingColor == loadingColor &&
-        other.loadingSize == loadingSize &&
-        other.loadingCircularBackgroundColor ==
-            loadingCircularBackgroundColor &&
-        other.loadingSpacer == loadingSpacer;
+        other.color == color &&
+        other.size == size &&
+        other.padding == padding &&
+        other.circularBackgroundColor == circularBackgroundColor &&
+        other.textStyle == textStyle;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<Color>(
-        'loadingTextColor', loadingTextColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'loadingTextFontSize', loadingTextFontSize,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('loadingColor', loadingColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('loadingSize', loadingSize,
+    properties
+        .add(DiagnosticsProperty<Color>('color', color, defaultValue: null));
+    properties
+        .add(DiagnosticsProperty<double>('size', size, defaultValue: null));
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'loadingCircularBackgroundColor', loadingCircularBackgroundColor,
+        'circularBackgroundColor', circularBackgroundColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('loadingSpacer', loadingSpacer,
+    properties.add(DiagnosticsProperty<TextStyle>('textStyle', textStyle,
         defaultValue: null));
   }
 }

@@ -83,7 +83,12 @@ class _SearchState extends State<Search> {
           onChange: (value) {
             _homeSearchController.keyword = value;
           },
-          // textInputAction: TextInputAction.done,
+          onSubmitted: (value) {
+            if (value.isNotEmpty) {
+              _homeSearchController.search();
+              Get.toNamed<dynamic>(HomePageKeys.homeSearchPage);
+            }
+          },
           ahead: [
             DSTouchable(
                 onPress: () {

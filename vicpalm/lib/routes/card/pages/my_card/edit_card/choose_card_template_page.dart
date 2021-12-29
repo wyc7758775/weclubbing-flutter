@@ -5,7 +5,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_ke
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/edit_card_second_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -31,6 +33,9 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
   ///
   final _chooseCardTemplateController =
       Get.find<ChooseCardTemplateController>();
+
+  /// 当前下标
+  final currentIndex = 0.obs;
 
   /// 遮罩
   Widget maskView() {
@@ -91,9 +96,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "商务名片",
           onTap: () => handleJumpEdit(jumpType: CardType.business),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,
@@ -177,9 +179,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "贺卡名片",
           onTap: () => handleJumpEdit(jumpType: CardType.festival),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,
@@ -262,9 +261,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "视频名片",
           onTap: () => handleJumpEdit(jumpType: CardType.video),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         DSTouchable(
           onPress: () {
@@ -295,9 +291,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "海报名片",
           onTap: () => handleJumpEdit(jumpType: CardType.placard),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         DSTouchable(
           onPress: () {
@@ -345,20 +338,46 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
     return PageWidget(
       titleLabel: "选择名片模板",
       backgroundColor: DSColors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              businessCardView(),
-              festivalCardView(),
-              placardCardView(),
-              videoCardView(),
-            ],
-          ),
+      // resizeToAvoidBottomInset: false,
+      action: [
+        IconButton(
+          icon: const Icon(Icons.repeat),
+          onPressed: () {
+            if (currentIndex.value == 0) {
+              currentIndex(1);
+            } else if (currentIndex.value == 1) {
+              currentIndex(0);
+            }
+          },
         ),
-      ),
+        // IconButton(
+        //   icon: const Icon(Icons.repeat),
+        //   padding: EdgeInsets.zero,
+        //   onPressed: () {
+        //     Get.toNamed<dynamic>(UserPageKeys.applyPromote);
+        //   },
+        // ),
+      ],
+      body: Obx(() {
+        return currentIndex.value == 0
+            ? Container(
+                padding: EdgeInsets.only(
+                    bottom: MediaQuery.of(context).padding.bottom),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      businessCardView(),
+                      festivalCardView(),
+                      placardCardView(),
+                      videoCardView(),
+                    ],
+                  ),
+                ),
+              )
+            : const EditCardSecondPage();
+      }),
     );
   }
 }

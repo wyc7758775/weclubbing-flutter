@@ -3,8 +3,8 @@ import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/bindings/apply_promote_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/apply_promote_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_btn_item_common.dart';
-import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_input_item_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_btn_item_common.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/widgets/w_common/w_input_item_common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -78,7 +78,7 @@ class _ApplyPromoteState extends State<ApplyPromote> {
                 children: List.generate(itemList.length, (index) {
                   return Container(
                     color: context.color_ffffff,
-                    child: InputItemSecond(
+                    child: InputItemSecond.input(
                       hint: itemList[index]["hint"] as String,
                       hintText: itemList[index]["hintText"] as String,
                       controller: _controller.basisInfo[index],

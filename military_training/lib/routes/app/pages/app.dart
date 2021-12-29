@@ -4,6 +4,7 @@ import 'package:military_training/commons/get_x/get_x.dart';
 import 'package:military_training/commons/get_x_routes/routes.dart';
 import 'package:military_training/commons/l10n/l10n.dart';
 import 'package:military_training/commons/router/observer.dart';
+import 'package:military_training/commons/styles/colors.dart';
 import 'package:military_training/constants/app_config.dart';
 import 'package:military_training/constants/env.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,7 @@ class _AppState extends State<App> {
         _init = true;
       });
     });
+    DSColors().init(context);
   }
 
   @override

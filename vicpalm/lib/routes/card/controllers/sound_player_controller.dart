@@ -37,7 +37,7 @@ class CardSoundController extends GetxController
       FlutterSoundPlayer(logLevel: logger.Level.nothing);
 
   /// 播放控制器是否初始化
-  bool get isInit => _isInit.value;
+  bool get isInit => _isInit.value && _player != null;
 
   /// 播放控制器是否初始化
   Rx<bool> get isInitValue => _isInit;

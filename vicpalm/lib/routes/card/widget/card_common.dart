@@ -1,3 +1,6 @@
+import 'package:flutter/material.dart';
+import 'dart:math';
+
 /// 公共数据
 class CardCommon {
   /// 交换名片
@@ -31,4 +34,20 @@ class CardCommon {
 
   /// logo
   static const String logo = "assets/images/logo/logo.png";
+
+  /// 随机生成颜色
+  static Color randomColor({
+    int limitA = 120,
+    int limitR = 0,
+    int limitG = 0,
+    int limitB = 0,
+  }) {
+    ///
+    Random random = Random();
+    var a = limitA + random.nextInt(256 - limitA); //透明度值
+    var r = limitR + random.nextInt(256 - limitR); //红值
+    var g = limitG + random.nextInt(256 - limitG); //绿值
+    var b = limitB + random.nextInt(256 - limitB); //蓝值
+    return Color.fromARGB(a, r, g, b); //生成argb模式的颜色
+  }
 }

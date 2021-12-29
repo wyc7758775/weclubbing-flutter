@@ -5,73 +5,72 @@ part of 'image.dart';
 class DSImageThemeData with Diagnosticable {
   /// 构造
   const DSImageThemeData({
-    this.imagePlaceholderBackgroundColor,
-    this.imageLoadingIconSize,
-    this.imageLoadingIconColor,
-    this.imageErrorIconSize,
-    this.imageErrorIconColor,
+    this.placeholderBackgroundColor,
+    this.loadingIconSize,
+    this.loadingIconColor,
+    this.errorIconSize,
+    this.errorIconColor,
   });
 
   /// 亮色
   const DSImageThemeData.light({
-    this.imagePlaceholderBackgroundColor = Colors.transparent,
-    this.imageLoadingIconSize = 32,
-    this.imageLoadingIconColor = const Color(0xFFF8F8F8),
-    this.imageErrorIconSize = 32,
-    this.imageErrorIconColor = const Color(0xFFF8F8F8),
+    this.placeholderBackgroundColor = Colors.transparent,
+    this.loadingIconSize = 32,
+    this.loadingIconColor = const Color(0xFF858C96),
+    this.errorIconSize = 32,
+    this.errorIconColor = const Color(0xFF858C96),
   });
 
   /// 暗色
   const DSImageThemeData.dark({
-    this.imagePlaceholderBackgroundColor = Colors.transparent,
-    this.imageLoadingIconSize = 32,
-    this.imageLoadingIconColor = const Color(0xFFF8F8F8),
-    this.imageErrorIconSize = 32,
-    this.imageErrorIconColor = const Color(0xFFF8F8F8),
+    this.placeholderBackgroundColor = Colors.transparent,
+    this.loadingIconSize = 32,
+    this.loadingIconColor = const Color(0xFF858C96),
+    this.errorIconSize = 32,
+    this.errorIconColor = const Color(0xFF858C96),
   });
 
   /// 占位背景颜色
-  final Color? imagePlaceholderBackgroundColor;
+  final Color? placeholderBackgroundColor;
 
   /// 加载图片大小
-  final double? imageLoadingIconSize;
+  final double? loadingIconSize;
 
   /// 加载图片颜色
-  final Color? imageLoadingIconColor;
+  final Color? loadingIconColor;
 
   /// 出错图片大小
-  final double? imageErrorIconSize;
+  final double? errorIconSize;
 
   /// 加载图片颜色
-  final Color? imageErrorIconColor;
+  final Color? errorIconColor;
 
   /// 拷贝
   DSImageThemeData copyWith({
-    Color? imagePlaceholderBackgroundColor,
-    double? imageLoadingIconSize,
-    Color? imageLoadingIconColor,
-    double? imageErrorIconSize,
-    Color? imageErrorIconColor,
+    Color? placeholderBackgroundColor,
+    double? loadingIconSize,
+    Color? loadingIconColor,
+    double? errorIconSize,
+    Color? errorIconColor,
   }) {
     return DSImageThemeData(
-      imagePlaceholderBackgroundColor: imagePlaceholderBackgroundColor ??
-          this.imagePlaceholderBackgroundColor,
-      imageLoadingIconSize: imageLoadingIconSize ?? this.imageLoadingIconSize,
-      imageLoadingIconColor:
-          imageLoadingIconColor ?? this.imageLoadingIconColor,
-      imageErrorIconSize: imageErrorIconSize ?? this.imageErrorIconSize,
-      imageErrorIconColor: imageErrorIconColor ?? this.imageErrorIconColor,
+      placeholderBackgroundColor:
+          placeholderBackgroundColor ?? this.placeholderBackgroundColor,
+      loadingIconSize: loadingIconSize ?? this.loadingIconSize,
+      loadingIconColor: loadingIconColor ?? this.loadingIconColor,
+      errorIconSize: errorIconSize ?? this.errorIconSize,
+      errorIconColor: errorIconColor ?? this.errorIconColor,
     );
   }
 
   /// 合并
   DSImageThemeData merge(DSImageThemeData? other) {
     return copyWith(
-      imagePlaceholderBackgroundColor: other?.imagePlaceholderBackgroundColor,
-      imageLoadingIconSize: other?.imageLoadingIconSize,
-      imageLoadingIconColor: other?.imageLoadingIconColor,
-      imageErrorIconSize: other?.imageErrorIconSize,
-      imageErrorIconColor: other?.imageErrorIconColor,
+      placeholderBackgroundColor: other?.placeholderBackgroundColor,
+      loadingIconSize: other?.loadingIconSize,
+      loadingIconColor: other?.loadingIconColor,
+      errorIconSize: other?.errorIconSize,
+      errorIconColor: other?.errorIconColor,
     );
   }
 
@@ -80,29 +79,23 @@ class DSImageThemeData with Diagnosticable {
   static DSImageThemeData lerp(
       DSImageThemeData? a, DSImageThemeData? b, double t) {
     return DSImageThemeData(
-      imagePlaceholderBackgroundColor: Color.lerp(
-          a?.imagePlaceholderBackgroundColor,
-          b?.imagePlaceholderBackgroundColor,
-          t),
-      imageLoadingIconSize:
-          lerpDouble(a?.imageLoadingIconSize, b?.imageLoadingIconSize, t),
-      imageLoadingIconColor:
-          Color.lerp(a?.imageLoadingIconColor, b?.imageLoadingIconColor, t),
-      imageErrorIconSize:
-          lerpDouble(a?.imageErrorIconSize, b?.imageErrorIconSize, t),
-      imageErrorIconColor:
-          Color.lerp(a?.imageErrorIconColor, b?.imageErrorIconColor, t),
+      placeholderBackgroundColor: Color.lerp(
+          a?.placeholderBackgroundColor, b?.placeholderBackgroundColor, t),
+      loadingIconSize: lerpDouble(a?.loadingIconSize, b?.loadingIconSize, t),
+      loadingIconColor: Color.lerp(a?.loadingIconColor, b?.loadingIconColor, t),
+      errorIconSize: lerpDouble(a?.errorIconSize, b?.errorIconSize, t),
+      errorIconColor: Color.lerp(a?.errorIconColor, b?.errorIconColor, t),
     );
   }
 
   @override
   int get hashCode {
     final List<Object?> values = <Object?>[
-      imagePlaceholderBackgroundColor,
-      imageLoadingIconSize,
-      imageLoadingIconColor,
-      imageErrorIconSize,
-      imageErrorIconColor,
+      placeholderBackgroundColor,
+      loadingIconSize,
+      loadingIconColor,
+      errorIconSize,
+      errorIconColor,
     ];
 
     return hashList(values);
@@ -113,30 +106,27 @@ class DSImageThemeData with Diagnosticable {
     if (identical(this, other)) return true;
     if (other.runtimeType != runtimeType) return false;
     return other is DSImageThemeData &&
-        other.imagePlaceholderBackgroundColor ==
-            imagePlaceholderBackgroundColor &&
-        other.imageLoadingIconSize == imageLoadingIconSize &&
-        other.imageLoadingIconColor == imageLoadingIconColor &&
-        other.imageErrorIconSize == imageErrorIconSize &&
-        other.imageErrorIconColor == imageErrorIconColor;
+        other.placeholderBackgroundColor == placeholderBackgroundColor &&
+        other.loadingIconSize == loadingIconSize &&
+        other.loadingIconColor == loadingIconColor &&
+        other.errorIconSize == errorIconSize &&
+        other.errorIconColor == errorIconColor;
   }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     properties.add(DiagnosticsProperty<Color>(
-        'imagePlaceholderBackgroundColor', imagePlaceholderBackgroundColor,
+        'placeholderBackgroundColor', placeholderBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
-        'imageLoadingIconSize', imageLoadingIconSize,
+        'loadingIconSize', loadingIconSize,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'imageLoadingIconColor', imageLoadingIconColor,
+        'loadingIconColor', loadingIconColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>(
-        'imageErrorIconSize', imageErrorIconSize,
+    properties.add(DiagnosticsProperty<double>('errorIconSize', errorIconSize,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>(
-        'imageErrorIconColor', imageErrorIconColor,
+    properties.add(DiagnosticsProperty<Color>('errorIconColor', errorIconColor,
         defaultValue: null));
     super.debugFillProperties(properties);
   }

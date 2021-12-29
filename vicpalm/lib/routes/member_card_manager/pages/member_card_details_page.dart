@@ -99,8 +99,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                             : null,
                         onPress: () {
                           if (_hasStoreCode) {
-                            Get.toNamed<void>(
-                                MemberCardManagerKeys.ticketListPage);
+                            Get.toNamed<void>(MemberCardManagerKeys.myTicket);
                           }
                         },
                       ),

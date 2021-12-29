@@ -57,6 +57,7 @@ class DSSearch extends StatefulWidget {
     this.onChange,
     this.enable = true,
     this.textInputAction = TextInputAction.search,
+    this.onSubmitted,
   }) : super(key: key);
 
   @override
@@ -159,7 +160,7 @@ class _DSSearchState extends State<DSSearch> {
               constraints: BoxConstraints(maxWidth: maxWidth),
               child: IntrinsicWidth(
                 child: TextField(
-                  textInputAction: TextInputAction.search,
+                  textInputAction: widget.textInputAction,
                   onSubmitted:widget.onSubmitted,
                   enabled: widget.enable,
                   controller: controller,
@@ -217,6 +218,8 @@ class _DSSearchState extends State<DSSearch> {
           ),
         Expanded(
           child: TextField(
+            textInputAction: widget.textInputAction,
+            onSubmitted:widget.onSubmitted,
             enabled: widget.enable,
             controller: controller,
             decoration: InputDecoration(

@@ -5,6 +5,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_details_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/pre_charge_type.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/member_card_details_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/services/merchant_card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
@@ -24,6 +26,17 @@ class MemberCardDetailsController extends GetxController
   MemberCardDetailsEntity get memberCardDetails => _memberCardDetails.value;
   final _memberCardDetails = MemberCardDetailsEntity().obs;
 
+  ///  预充值分类
+  final _preChargeType = <PreChargeType>[].obs;
+
+  ///  预充值分类
+  List<PreChargeType> get preChargeType => _preChargeType;
+
+  ///  预充值分类
+  set preChargeType(List<PreChargeType> value) {
+    _preChargeType.addAll(value);
+  }
+
   @override
   void onInit() {
     super.onInit();
@@ -33,6 +46,15 @@ class MemberCardDetailsController extends GetxController
             .fromJson((Get.arguments as MemberCardListItem).toJson()),
       );
     }
+    initData();
+  }
+
+  ///  初始化数据
+  void initData() async {
+    preChargeType = await getBalanceType();
+    var temp = PreChargeType();
+    temp.value = "全部";
+    preChargeType.insert(0, temp);
   }
 
   /// 获取会员卡详情
@@ -70,11 +92,12 @@ class MemberCardDetailsController extends GetxController
     return getMemberCardDetails(forceRefresh: forceRefresh);
   }
 
-  ///  积分列表
+  ///  积分、成长值列表
   Future<GrowthAndIntegral> getIntegral({
     required int index,
     required int typeIndex,
     required DateTime dateTime,
+    required String type,
   }) async {
     String? historySource;
     switch (typeIndex) {
@@ -96,7 +119,7 @@ class MemberCardDetailsController extends GetxController
     return await getIntegralList(
       storeCode: memberCardDetails.storeCode ?? "",
       userCode: _userController.userInfo.code ?? "",
-      type: "integral",
+      type: type,
       historySource: historySource == null ? "" : json.encode(list),
       index: index,
       startTime: firstMonthDayOf(dateTime),
@@ -104,11 +127,20 @@ class MemberCardDetailsController extends GetxController
     );
   }
 
-  ///  成长值列表
-  ///
-
   ///  预充值列表
-  ///
+  Future<PreCharge> getPreChargeData({
+    required int index,
+    required DateTime dateTime,
+    String? type,
+  }) async {
+    return getPreCharge(
+        userCode: _userController.userInfo.code ?? "",
+        storeCode: memberCardDetails.storeCode ?? "",
+        startTime: firstMonthDayOf(dateTime),
+        endTime: lastMonthDayOf(dateTime),
+        types: type,
+        index: index);
+  }
 
   ///  月的第一天
   String firstMonthDayOf(DateTime time) =>

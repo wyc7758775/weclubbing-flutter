@@ -62,6 +62,10 @@ class _AddressBookSearchState extends State<AddressBookSearch> {
           onChange: (value) {
             _searchController.keyword = value;
           },
+          onSubmitted: (value) {
+            FocusScope.of(context).requestFocus(FocusNode());
+            _searchController.getSearchController.callRefresh();
+          },
           // rightIcon: DSTouchable(
           //   onPress: () {
           //     Get.toNamed<dynamic>(CardPageKeys.partnerSearch);

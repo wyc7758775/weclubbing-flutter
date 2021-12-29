@@ -177,10 +177,11 @@ class VideoPlazaGoodsView extends StatelessWidget {
                           children: [
                             DSButtonTheme.merge(
                               data: DSButtonThemeData(
-                                buttonPrimaryTypeBackgroundColor:
+                                primaryTypeBackgroundColor:
                                     DSColors.color_5ABDFF,
-                                buttonMediumSizePaddingHorizontal: 10,
-                                buttonMediumSizeHeight: 28,
+                                mediumSizePadding: const EdgeInsets.symmetric(
+                                    vertical: 6, horizontal: 10),
+                                mediumSizeHeight: 28,
                               ),
                               child: DSButton(
                                 type: DSButtonType.primary,
@@ -193,8 +194,9 @@ class VideoPlazaGoodsView extends StatelessWidget {
                             ),
                             DSButtonTheme.merge(
                               data: const DSButtonThemeData(
-                                buttonMediumSizePaddingHorizontal: 10,
-                                buttonMediumSizeHeight: 28,
+                                mediumSizePadding: EdgeInsets.symmetric(
+                                    vertical: 6, horizontal: 10),
+                                mediumSizeHeight: 28,
                               ),
                               child: DSButton(
                                 type: DSButtonType.primary,
