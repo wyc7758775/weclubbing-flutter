@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_r
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
+import 'package:weclubbing_design/widgets/toast/toast.dart';
 
 /// util
 class GoodsManageUtil {
@@ -317,5 +318,78 @@ class GoodsManageUtil {
       }
     }
     return strEndTime;
+  }
+
+
+  /// 检查金额是否填写正确，单位元
+  static bool checkAmount(String amount, {bool checkZero = false}) {
+    double? dAmount = double.tryParse(amount);
+    if (dAmount == null) {
+      DSToast.show(text: '金额格式不对');
+      return false;
+    }else if (dAmount < 0) {
+      DSToast.show(text: '金额不能负数');
+      return false;
+    }else if (dAmount.abs() < 0.000001 && checkZero) {
+      DSToast.show(text: '金额不能为0');
+      return false;
+    }else if (dAmount > 990000) {
+      DSToast.show(text: '输入金额不能大于99万');
+      return false;
+    }
+
+    // RegExp exp = RegExp(r"/(^[1-9]([0-9]+)?(\.[0-9]{1,2})?$)|(^(0){1}$)|(^[0-9]\.[0-9]([0-9])?$)/");
+    // RegExp exp = RegExp(r"/(^(0){1}$)/");
+    // if(!exp.hasMatch(amount)){
+    //   DSToast.show(text: '金额格式不对');
+    //   return false;
+    // }
+
+    return true;
+  }
+
+  /// 检查库存是否填写正确
+  static bool checkStock(String stock) {
+    double? dStock = double.tryParse(stock);
+    if (dStock == null) {
+      DSToast.show(text: '库存格式不对');
+      return false;
+    }else if (dStock < 0) {
+      DSToast.show(text: '库存不能负数');
+      return false;
+    }else if (dStock > 100000) {
+      DSToast.show(text: '输入库存不能大于10万');
+      return false;
+    }
+    List<String> stockList = stock.split(".");
+    if (stockList.length > 1) {
+      DSToast.show(text: "库存格式不对");
+      return false;
+    }
+    return true;
+  }
+
+  /// 检查重量是否填写正确，单位千克
+  static bool checkWeight(String weight) {
+    double? dWeight = double.tryParse(weight);
+    if (dWeight == null) {
+      DSToast.show(text: '重量格式不对');
+      return false;
+    }else if (dWeight < 0) {
+      DSToast.show(text: '重量不能负数');
+      return false;
+    }else if (dWeight.abs() < 0.000001) {
+      DSToast.show(text: '重量不能为0');
+      return false;
+    }else if (dWeight > 100000) {
+      DSToast.show(text: '输入重量不能大于10万');
+      return false;
+    }
+    List<String> weightList = weight.split(".");
+    if (weightList.length > 1 && weightList[1].length > 3) {
+      DSToast.show(text: "重量单位不能小于1克！");
+      return false;
+    }
+    return true;
   }
 }

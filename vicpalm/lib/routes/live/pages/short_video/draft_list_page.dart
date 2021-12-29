@@ -106,14 +106,11 @@ class _LiveShortVideoDraftListPageState
                             ? [
                                 DSButtonTheme.merge(
                                   data: DSButtonThemeData(
-                                    buttonNormalTypeBackgroundColor:
+                                    normalTypeBackgroundColor:
                                         Colors.transparent,
-                                    buttonNormalTypeTextColor:
-                                        context.color_primary,
-                                    buttonNormalTypeHighlightColor:
+                                    normalTypeTextColor: context.color_primary,
+                                    normalTypeHighlightColor:
                                         Colors.transparent,
-                                    buttonMediumSizeFontSize:
-                                        context.t15.fontSize,
                                   ),
                                   child: DSButton(
                                     text: _actionText,
@@ -173,10 +170,9 @@ class _LiveShortVideoDraftListPageState
                       children: [
                         DSButtonTheme.merge(
                           data: DSButtonThemeData(
-                            buttonNormalTypeBackgroundColor: Colors.transparent,
-                            buttonNormalTypeTextColor: context.color_primary,
-                            buttonNormalTypeHighlightColor: Colors.transparent,
-                            buttonMediumSizeFontSize: context.t15.fontSize,
+                            normalTypeBackgroundColor: Colors.transparent,
+                            normalTypeTextColor: context.color_primary,
+                            normalTypeHighlightColor: Colors.transparent,
                           ),
                           child: DSButton(
                             onPress: () {

@@ -11,7 +11,6 @@ import '../widgets/button/button.dart';
 import '../widgets/cell/cell.dart';
 import '../widgets/cell/cell_group.dart';
 import '../widgets/collapse/collapse_theme.dart';
-import '../widgets/color_scheme/color_scheme.dart';
 import '../widgets/dialog/dialog.dart';
 import '../widgets/divider/divider.dart';
 import '../widgets/dropdown_menu/dropdown_menu.dart';
@@ -54,9 +53,33 @@ class DSTheme extends StatelessWidget {
   /// 构造
   const DSTheme({
     Key? key,
+
+    /// [WBTheme]
+    this.wbThemedata,
+    this.design,
+    this.autoTextSize = true,
+    this.onAdapterChange,
+
+    /// [DSTheme]
     required this.data,
     required this.builder,
   }) : super(key: key);
+
+  /// [WBTheme]
+
+  /// 自定义主题数据
+  final WBThemeData? wbThemedata;
+
+  /// 设计稿尺寸(pt/dp)
+  final WBDesign? design;
+
+  /// 是否随系统字体大小
+  final bool autoTextSize;
+
+  /// 适配器变化
+  final VoidCallback? onAdapterChange;
+
+  /// [DSTheme]
 
   /// 自定义主题数据
   final DSThemeData data;
@@ -79,6 +102,10 @@ class DSTheme extends StatelessWidget {
     // 初始化遮罩
     final transitionBuilder = DSOverlayInit();
     return WBTheme(
+      data: wbThemedata,
+      design: design,
+      autoTextSize: autoTextSize,
+      onAdapterChange: onAdapterChange,
       child: _InheritedTheme(
         theme: this,
         child: builder(

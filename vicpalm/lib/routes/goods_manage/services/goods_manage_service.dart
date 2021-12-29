@@ -6,6 +6,7 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/api_constants.dart
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_info_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/get_goods_spec_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods/models/goods_source_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/category_list_entity.dart';
@@ -516,6 +517,26 @@ mixin GoodsManageService {
     } catch (error, stackTrace) {
       Logger().debug(
         'getGoodsInfoReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return null;
+  }
+
+  /// 获取货源信息
+  Future<GoodsSourceEntity?> getProductInfoReq(String productCode) async {
+    try {
+      // 获取货源信息
+      final _result = await ApiClient().getResult<GoodsSourceEntity>(
+          path: GoodsApi.productInfo,
+          query: <String, String>{"productCode": productCode});
+      if (_result.data != null) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getProductInfoReq',
         error: error,
         stackTrace: stackTrace,
       );

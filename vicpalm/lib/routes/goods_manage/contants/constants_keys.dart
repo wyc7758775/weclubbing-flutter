@@ -18,6 +18,12 @@ class GoodsManageConstantsKeys {
     GoodsPublishSceneType.eventEdit,
   ];
 
+  /// 货源发布/编辑场景 数组列举
+  static List<GoodsPublishSceneType> productSceneList = [
+    GoodsPublishSceneType.productNew,
+    GoodsPublishSceneType.productEdit,
+  ];
+
   ///
   static Map<EventType, String> titles = {
     EventType.orginal: GoodsManageCopywriting.orginalText,
@@ -59,6 +65,11 @@ class GoodsManageConstantsKeys {
     EventType.inreward: DSColors.color_FF6300
   };
 
+  /// 虚拟商品typeCode
+  static List<String> typeCodeVirtualList = [
+    "virtual",
+    "deposit",
+  ];
 }
 
 /// 列表类别

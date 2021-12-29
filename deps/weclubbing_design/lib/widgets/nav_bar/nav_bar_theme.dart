@@ -33,8 +33,6 @@ class DSNavBarThemeData with Diagnosticable {
     this.leadingIconColor = wbTypographyLightColor,
 
     /// 标题
-    /// [WBTypographyData] of [t18]
-    /// [wbTypographyLightColor] + [FontWeight.w500]
     this.titleTextStyle = const TextStyle(
       debugLabel: 'DSNavBarThemeData.light titleTextStyle',
       package: wbTypographyFontPackage,
@@ -60,8 +58,6 @@ class DSNavBarThemeData with Diagnosticable {
     this.leadingIconColor = wbTypographyDarkColor,
 
     /// 标题
-    /// [WBTypographyData] of [t18]
-    /// [wbTypographyDarkColor] + [FontWeight.w500]
     this.titleTextStyle = const TextStyle(
       debugLabel: 'DSNavBarThemeData.dark titleTextStyle',
       package: wbTypographyFontPackage,

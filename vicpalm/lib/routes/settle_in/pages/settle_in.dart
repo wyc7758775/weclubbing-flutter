@@ -2,6 +2,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/bindings/settle_in_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/settle_key.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/controllers/settle_in_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart';
 import 'package:flutter/material.dart';
@@ -67,7 +68,11 @@ class SettleIn extends StatelessWidget {
                     DSTouchable(
                         onPress: () {
                           DSToast.show(text: "公共事务");
-                          Get.toNamed<dynamic>(SettlePageKeys.settleInStepInfo);
+
+                          controller.checkInType = SettleTypeKeys.official;
+                          controller.setSettleTitle();
+                          controller.getFeeInfo("", "", []);
+                          Get.toNamed<dynamic>(SettlePageKeys.settleInSubmit);
                         },
                         child: Row(
                           children: [
@@ -99,6 +104,10 @@ class SettleIn extends StatelessWidget {
             DSTouchable(
                 onPress: () {
                   //DSToast.show(text: '去入驻');
+                  controller.chooseSettleIn(controller.touchItem);
+                  // controller.checkInType =
+                  //     controller.touchItem.merchantType ?? "";
+                  controller.setSettleTitle();
                   Get.toNamed<dynamic>(SettlePageKeys.settleInSubmit,
                       parameters: {});
                 },
@@ -151,7 +160,7 @@ class SettleIn extends StatelessWidget {
                                       onPress: () {
                                         //DSToast.show(text: '跳去web');
                                         controller.touchItem = e;
-                                        controller.chooseItem = e;
+                                        controller.chooseSettleIn(e);
                                         Get.toNamed<dynamic>(
                                             SettlePageKeys.settleInTypeDetail);
                                       },
@@ -171,13 +180,10 @@ class SettleIn extends StatelessWidget {
                                       right: 12,
                                       child: DSTouchable(
                                         onPress: () {
-                                          //controller.chooseItem = e;
+                                          controller.chooseItem = e;
                                           controller.chooseSettleIn(e);
                                         },
                                         child: Obx(() {
-                                          // final showType = e.merchantType ==
-                                          // controller
-                                          // .chooseItem.merchantType ?? ture:false;
                                           String path =
                                               "assets/images/settlein/btn_ruzhu_nochoice.png";
                                           if (e.merchantType ==
@@ -235,8 +241,7 @@ class SettleIn extends StatelessWidget {
                                     onPress: () {
                                       //DSToast.show(text: '跳去web');
                                       controller.touchItem = e;
-                                      controller.chooseItem = e;
-
+                                      controller.chooseSettleIn(e);
                                       Get.toNamed<dynamic>(
                                           SettlePageKeys.settleInTypeDetail);
                                     },
@@ -255,6 +260,7 @@ class SettleIn extends StatelessWidget {
                                       right: 12,
                                       child: DSTouchable(
                                         onPress: () {
+                                          controller.chooseItem = e;
                                           controller.chooseSettleIn(e);
                                         },
                                         child: Obx(() {

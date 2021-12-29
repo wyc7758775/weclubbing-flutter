@@ -15,8 +15,7 @@ class DSToastThemeData with Diagnosticable {
     this.iconSize,
     this.iconColor,
     this.iconTextSpacer,
-    this.textFontSize,
-    this.textColor,
+    this.textStyle,
     this.backgroundColor,
     this.borderRadius,
   });
@@ -34,8 +33,14 @@ class DSToastThemeData with Diagnosticable {
     this.iconSize = 32,
     this.iconColor = const Color(0xFFFFFFFF),
     this.iconTextSpacer = 10,
-    this.textFontSize = 13,
-    this.textColor = const Color(0xFFFFFFFF),
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSToastThemeData.light textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFFFFFFFF),
+    ),
     this.backgroundColor = const Color(0x80000000),
     this.borderRadius = 8,
   });
@@ -53,14 +58,20 @@ class DSToastThemeData with Diagnosticable {
     this.iconSize = 32,
     this.iconColor = const Color(0xFFFFFFFF),
     this.iconTextSpacer = 10,
-    this.textFontSize = 13,
-    this.textColor = const Color(0xFFFFFFFF),
+    this.textStyle = const TextStyle(
+      debugLabel: 'DSToastThemeData.dark textStyle',
+      package: wbTypographyFontPackage,
+      fontFamily: wbTypographyFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: Color(0xFFFFFFFF),
+    ),
     this.backgroundColor = const Color(0x80000000),
     this.borderRadius = 8,
   });
 
   /// 文本类型内边距
-  final EdgeInsetsGeometry? padding;
+  final EdgeInsets? padding;
 
   /// 文本类型最小宽度
   final double? textTypeMinWidth;
@@ -78,7 +89,7 @@ class DSToastThemeData with Diagnosticable {
   final double? iconTypeHeight;
 
   /// 图标类型内边距
-  final EdgeInsetsGeometry? iconTypePadding;
+  final EdgeInsets? iconTypePadding;
 
   /// 图标大小
   final double? iconSize;
@@ -89,11 +100,8 @@ class DSToastThemeData with Diagnosticable {
   /// 图标与文本间距
   final double? iconTextSpacer;
 
-  /// 文本大小
-  final double? textFontSize;
-
-  /// 文本颜色
-  final Color? textColor;
+  /// 文本样式
+  final TextStyle? textStyle;
 
   /// 背景颜色
   final Color? backgroundColor;
@@ -106,15 +114,15 @@ class DSToastThemeData with Diagnosticable {
     double? textTypeMinWidth,
     double? textTypeMinHeight,
     double? textTypeMaxWidthRatio,
-    EdgeInsetsGeometry? padding,
+    EdgeInsets? padding,
     double? iconTypeWidth,
     double? iconTypeHeight,
-    EdgeInsetsGeometry? iconTypePadding,
+    EdgeInsets? iconTypePadding,
     double? iconSize,
     Color? iconColor,
     double? iconTextSpacer,
     double? textFontSize,
-    Color? textColor,
+    TextStyle? textStyle,
     Color? backgroundColor,
     double? borderRadius,
   }) {
@@ -130,8 +138,7 @@ class DSToastThemeData with Diagnosticable {
       iconSize: iconSize ?? this.iconSize,
       iconColor: iconColor ?? this.iconColor,
       iconTextSpacer: iconTextSpacer ?? this.iconTextSpacer,
-      textFontSize: textFontSize ?? this.textFontSize,
-      textColor: textColor ?? this.textColor,
+      textStyle: textStyle ?? this.textStyle,
       backgroundColor: backgroundColor ?? this.backgroundColor,
       borderRadius: borderRadius ?? this.borderRadius,
     );
@@ -150,8 +157,7 @@ class DSToastThemeData with Diagnosticable {
       iconSize: other?.iconSize,
       iconColor: other?.iconColor,
       iconTextSpacer: other?.iconTextSpacer,
-      textFontSize: other?.textFontSize,
-      textColor: other?.textColor,
+      textStyle: other?.textStyle,
       backgroundColor: other?.backgroundColor,
       borderRadius: other?.borderRadius,
     );
@@ -167,16 +173,15 @@ class DSToastThemeData with Diagnosticable {
           lerpDouble(a?.textTypeMinHeight, b?.textTypeMinHeight, t),
       textTypeMaxWidthRatio:
           lerpDouble(a?.textTypeMaxWidthRatio, b?.textTypeMaxWidthRatio, t),
-      padding: EdgeInsetsGeometry.lerp(a?.padding, b?.padding, t),
+      padding: EdgeInsets.lerp(a?.padding, b?.padding, t),
       iconTypeWidth: lerpDouble(a?.iconTypeWidth, b?.iconTypeWidth, t),
       iconTypeHeight: lerpDouble(a?.iconTypeHeight, b?.iconTypeHeight, t),
       iconTypePadding:
-          EdgeInsetsGeometry.lerp(a?.iconTypePadding, b?.iconTypePadding, t),
+          EdgeInsets.lerp(a?.iconTypePadding, b?.iconTypePadding, t),
       iconSize: lerpDouble(a?.iconSize, b?.iconSize, t),
       iconColor: Color.lerp(a?.iconColor, b?.iconColor, t),
       iconTextSpacer: lerpDouble(a?.iconTextSpacer, b?.iconTextSpacer, t),
-      textFontSize: lerpDouble(a?.textFontSize, b?.textFontSize, t),
-      textColor: Color.lerp(a?.textColor, b?.textColor, t),
+      textStyle: TextStyle.lerp(a?.textStyle, b?.textStyle, t),
       backgroundColor: Color.lerp(a?.backgroundColor, b?.backgroundColor, t),
       borderRadius: lerpDouble(a?.borderRadius, b?.borderRadius, t),
     );
@@ -195,8 +200,7 @@ class DSToastThemeData with Diagnosticable {
       iconSize,
       iconColor,
       iconTextSpacer,
-      textFontSize,
-      textColor,
+      textStyle,
       backgroundColor,
       borderRadius,
     ];
@@ -218,8 +222,7 @@ class DSToastThemeData with Diagnosticable {
         other.iconSize == iconSize &&
         other.iconColor == iconColor &&
         other.iconTextSpacer == iconTextSpacer &&
-        other.textFontSize == textFontSize &&
-        other.textColor == textColor &&
+        other.textStyle == textStyle &&
         other.backgroundColor == backgroundColor &&
         other.borderRadius == borderRadius;
   }
@@ -236,13 +239,13 @@ class DSToastThemeData with Diagnosticable {
     properties.add(DiagnosticsProperty<double>(
         'textTypeMaxWidthRatio', textTypeMaxWidthRatio,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>('padding', padding,
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('iconTypeWidth', iconTypeWidth,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('iconTypeHeight', iconTypeHeight,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<EdgeInsetsGeometry>(
+    properties.add(DiagnosticsProperty<EdgeInsets>(
         'iconTypePadding', iconTypePadding,
         defaultValue: null));
     properties.add(
@@ -251,10 +254,8 @@ class DSToastThemeData with Diagnosticable {
         DiagnosticsProperty<Color>('iconColor', iconColor, defaultValue: null));
     properties.add(DiagnosticsProperty<double>('iconTextSpacer', iconTextSpacer,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('textFontSize', textFontSize,
+    properties.add(DiagnosticsProperty<TextStyle>('textStyle', textStyle,
         defaultValue: null));
-    properties.add(
-        DiagnosticsProperty<Color>('textColor', textColor, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'backgroundColor', backgroundColor,
         defaultValue: null));

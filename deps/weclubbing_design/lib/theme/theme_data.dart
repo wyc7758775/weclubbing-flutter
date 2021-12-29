@@ -6,7 +6,6 @@ class DSThemeData with Diagnosticable {
   /// 构造
   factory DSThemeData({
     ThemeData? systemThemeData,
-    DSColorSchemeData? colorSchemeData,
     DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
@@ -42,7 +41,6 @@ class DSThemeData with Diagnosticable {
       stepperThemeData:
           stepperThemeData ?? DSThemeData.light().stepperThemeData,
       systemThemeData: systemThemeData ?? DSThemeData.light().systemThemeData,
-      colorSchemeData: colorSchemeData ?? DSThemeData.light().colorSchemeData,
       imageThemeData: imageThemeData ?? DSThemeData.light().imageThemeData,
       touchableThemeData:
           touchableThemeData ?? DSThemeData.light().touchableThemeData,
@@ -92,7 +90,6 @@ class DSThemeData with Diagnosticable {
   const DSThemeData.raw({
     required this.stepperThemeData,
     required this.systemThemeData,
-    required this.colorSchemeData,
     required this.imageThemeData,
     required this.touchableThemeData,
     required this.buttonThemeData,
@@ -126,9 +123,6 @@ class DSThemeData with Diagnosticable {
 
   /// 系统主题
   final ThemeData systemThemeData;
-
-  /// 色系主题
-  final DSColorSchemeData colorSchemeData;
 
   /// 图片主题
   final DSImageThemeData imageThemeData;
@@ -223,7 +217,6 @@ class DSThemeData with Diagnosticable {
   /// 亮色
   factory DSThemeData.light() => DSThemeData(
         systemThemeData: ThemeData.light(),
-        colorSchemeData: const DSColorSchemeData.light(),
         imageThemeData: const DSImageThemeData.light(),
         touchableThemeData: const DSTouchableThemeData.light(),
         buttonThemeData: const DSButtonThemeData.light(),
@@ -259,7 +252,6 @@ class DSThemeData with Diagnosticable {
   /// 暗黑
   factory DSThemeData.dark() => DSThemeData(
         systemThemeData: ThemeData.dark(),
-        colorSchemeData: const DSColorSchemeData.dark(),
         imageThemeData: const DSImageThemeData.dark(),
         touchableThemeData: const DSTouchableThemeData.dark(),
         buttonThemeData: const DSButtonThemeData.dark(),
@@ -299,7 +291,6 @@ class DSThemeData with Diagnosticable {
   DSThemeData copyWith({
     Brightness? brightness,
     ThemeData? systemThemeData,
-    DSColorSchemeData? colorSchemeData,
     DSImageThemeData? imageThemeData,
     DSTouchableThemeData? touchableThemeData,
     DSButtonThemeData? buttonThemeData,
@@ -334,7 +325,6 @@ class DSThemeData with Diagnosticable {
     return DSThemeData.raw(
       stepperThemeData: stepperThemeData ?? this.stepperThemeData,
       systemThemeData: systemThemeData ?? this.systemThemeData,
-      colorSchemeData: colorSchemeData ?? this.colorSchemeData,
       imageThemeData: imageThemeData ?? this.imageThemeData,
       touchableThemeData: touchableThemeData ?? this.touchableThemeData,
       buttonThemeData: buttonThemeData ?? this.buttonThemeData,
@@ -374,8 +364,6 @@ class DSThemeData with Diagnosticable {
   static DSThemeData lerp(DSThemeData a, DSThemeData b, double t) {
     return DSThemeData.raw(
       systemThemeData: ThemeData.lerp(a.systemThemeData, b.systemThemeData, t),
-      colorSchemeData:
-          DSColorSchemeData.lerp(a.colorSchemeData, b.colorSchemeData, t),
       imageThemeData:
           DSImageThemeData.lerp(a.imageThemeData, b.imageThemeData, t),
       touchableThemeData: DSTouchableThemeData.lerp(
@@ -444,7 +432,6 @@ class DSThemeData with Diagnosticable {
     }
     return other is DSThemeData &&
         other.systemThemeData == systemThemeData &&
-        other.colorSchemeData == colorSchemeData &&
         other.imageThemeData == imageThemeData &&
         other.touchableThemeData == touchableThemeData &&
         other.buttonThemeData == buttonThemeData &&
@@ -481,7 +468,6 @@ class DSThemeData with Diagnosticable {
   int get hashCode {
     final List<Object?> values = <Object?>[
       systemThemeData,
-      colorSchemeData,
       imageThemeData,
       touchableThemeData,
       buttonThemeData,
@@ -523,10 +509,6 @@ class DSThemeData with Diagnosticable {
 //   final DSThemeData defaultData = DSThemeData.fallback();
 //   properties.add(EnumProperty<ThemeData>('systemThemeData', systemThemeData,
 //       defaultValue: defaultData.systemThemeData,
-//       level: DiagnosticLevel.debug));
-//   properties.add(EnumProperty<DSColorSchemeData>(
-//       'colorSchemeData', colorSchemeData,
-//       defaultValue: defaultData.colorSchemeData,
 //       level: DiagnosticLevel.debug));
 //   properties.add(EnumProperty<DSTextThemeData>('textThemeData', textThemeData,
 //       defaultValue: defaultData.textThemeData, level: DiagnosticLevel.debug));

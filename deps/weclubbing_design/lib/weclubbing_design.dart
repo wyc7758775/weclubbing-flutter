@@ -10,7 +10,6 @@ export 'widgets/bubble/bubble.dart';
 export 'widgets/button/button.dart';
 export 'widgets/cell/cell.dart';
 export 'widgets/cell/cell_group.dart';
-export 'widgets/color_scheme/color_scheme.dart';
 export 'widgets/count_down/count_down.dart';
 export 'widgets/datetime_picker/datetime_picker.dart';
 export 'widgets/dialog/dialog.dart';

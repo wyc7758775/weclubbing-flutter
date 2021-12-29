@@ -94,14 +94,12 @@ class DSLoading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final _loadingThemeData = DSLoadingTheme.of(context);
-    final loadingSize = size ?? _loadingThemeData.loadingSize!;
-    final loadingColor = color ?? _loadingThemeData.loadingColor;
-    final loadingCircularBackgroundColor = circularBackgroundColor ??
-        _loadingThemeData.loadingCircularBackgroundColor;
-    final _textStyle = TextStyle(
-      color: _loadingThemeData.loadingTextColor,
-      fontSize: _loadingThemeData.loadingTextFontSize,
-    ).merge(textStyle).adaptTextStyle;
+    final loadingSize = size ?? _loadingThemeData.size!;
+    final loadingColor = color ?? _loadingThemeData.color;
+    final loadingCircularBackgroundColor =
+        circularBackgroundColor ?? _loadingThemeData.circularBackgroundColor;
+    final _textStyle = textStyle ?? _loadingThemeData.textStyle?.adaptTextStyle;
+    final _padding = padding ?? _loadingThemeData.padding;
     final List<Widget> children = [];
     if (type == DSLoadingType.circular) {
       children.add(
@@ -125,9 +123,8 @@ class DSLoading extends StatelessWidget {
       children.add(textWidget!);
     } else if (text != null) {
       children.add(
-        Padding(
-          padding: padding ??
-              EdgeInsets.only(left: _loadingThemeData.loadingSpacer!),
+        Container(
+          padding: _padding,
           child: Text(text!, style: _textStyle),
         ),
       );

@@ -49,6 +49,17 @@ class GoodsFormSkuCustomController extends GetxController
     _skuPropertyList(value);
   }
 
+  /// 已选中的规格数组（商品编辑时使用）
+  final _skuPropertyListEventEdit = <GetGoodsSpecListResponseData>[].obs;
+
+  ///
+  List<GetGoodsSpecListResponseData> get skuPropertyListEventEdit =>
+      _skuPropertyListEventEdit;
+
+  set skuPropertyListEventEdit(List<GetGoodsSpecListResponseData> value) {
+    _skuPropertyListEventEdit(value);
+  }
+
   /// 正在输入的自定义sku所在的规格数组（_skuPropertyList）的索引
   int? _inputSkuPropertyListIndex;
 
@@ -91,6 +102,9 @@ class GoodsFormSkuCustomController extends GetxController
 
   /// 批量输入框（参考价）
   final referencePriceBatchSkuController = TextEditingController();
+
+  /// 批量输入框（违约金）
+  final damagePriceBatchSkuController = TextEditingController();
 
   /// 批量Sku配图
   String urlBatchSku = "";
@@ -365,6 +379,9 @@ class GoodsFormSkuCustomController extends GetxController
       if (suggestedPriceBatchSkuController.text.isNotEmpty) {
         item.suggestedPrice.text = suggestedPriceBatchSkuController.text;
       }
+      if (damagePriceBatchSkuController.text.isNotEmpty) {
+        item.damagePrice.text = damagePriceBatchSkuController.text;
+      }
       if (referencePriceBatchSkuController.text.isNotEmpty) {
         item.referencePrice.text = referencePriceBatchSkuController.text;
       }
@@ -380,23 +397,71 @@ class GoodsFormSkuCustomController extends GetxController
     bonusBatchSkuController.text = "";
     managerBonusBatchSkuController.text = "";
     suggestedPriceBatchSkuController.text = "";
+    damagePriceBatchSkuController.text = "";
     referencePriceBatchSkuController.text = "";
     weightBatchSkuController.text = "";
     urlBatchSku = "";
   }
 
-  /// 保存退出
-  void saveSkuInput() {
-    _goodsFormController.popSkuSelect.clear();
-    _goodsFormController.popSkuSelect.addAll(popSkuSelect);
+  /// 组建检查sku输入是否合法的参数
+  List<Map<String, String>> getSkuInputParams() {
+    List<Map<String, String>> skuList = [];
+    //自定义sku页面填写的sku列表
+    for (var item in skuInputList) {
+      Map<String, String> itemParams = <String, String>{};
+      itemParams["price"] = item.price.text;
+      itemParams["stock"] = item.stock.text;
+      itemParams["rebateBonus"] = rebateBonusSkuController.text;
+      itemParams["bonus"] = item.managerBonus.text;
+      itemParams["managerBonus"] = item.managerBonus.text;
+      itemParams["suggestedPrice"] = item.suggestedPrice.text;
+      itemParams["weight"] = item.weight.text;
+      itemParams["damagePrice"] = item.damagePrice.text;
+      itemParams["referencePrice"] = item.referencePrice.text;
+      if (_goodsFormController.switchPreferentialValue &&
+          _goodsFormController.discountPriceController.text.isNotEmpty) {
+        itemParams["discountPrice"] =
+            _goodsFormController.discountPriceController.text;
+      }
 
-    _goodsFormController.skuPropertyList.clear();
-    _goodsFormController.skuPropertyList.addAll(skuPropertyList);
+      skuList.add(itemParams);
+    }
+
+    return skuList;
+  }
+
+  /// 保存退出
+  bool saveSkuInput() {
+    List<Map<String, String>> skuList = getSkuInputParams();
+    if (!_goodsFormController.checkEventPublishSkuInput(skuList)) {
+      return false;
+    }
+
+    if (_goodsFormController.canEditSkuProperty()) {
+      _goodsFormController.popSkuSelect.clear();
+      _goodsFormController.popSkuSelect.addAll(popSkuSelect);
+
+      _goodsFormController.skuPropertyList.clear();
+      _goodsFormController.skuPropertyList.addAll(skuPropertyList);
+    }
 
     _goodsFormController.skuInputList.clear();
     _goodsFormController.skuInputList.addAll(skuInputList);
 
-    _goodsFormController.rebateBonusSkuController.text =
-        rebateBonusSkuController.text;
+    if (_goodsFormController.needToInputRebateSku()) {
+      _goodsFormController.rebateBonusSkuController.text =
+          rebateBonusSkuController.text;
+    }
+
+    return true;
+  }
+
+
+  /// 商品sku详情
+  Future<void> getProductSpecList(String productCode) async {
+    final skuPropertyList = await getProductSpecListReq(productCode);
+    if (skuPropertyList != null) {
+      skuPropertyListEventEdit.addAll(skuPropertyList);
+    }
   }
 }

@@ -385,7 +385,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
   }
 
   /// 路由跳转 1. key 2.params
-  void navRouters(String key, {String? typeCode, String? code}) {
+  void navRouters(String key, {String? typeCode, String? productTypeCode, String? code}) {
     final eventTypeMap = <String, EventType>{
       'inreward': EventType.inreward,
       'original': EventType.orginal,
@@ -405,13 +405,17 @@ class GoodsManageController extends GetxController with GoodsManageService {
     } else if (key == "企业货源广场") {
       Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
     } else if (key == "商品编辑") {
-      if (typeCode != null && code != null && eventTypeMap[typeCode] != null) {
+      if (typeCode != null &&
+          code != null &&
+          productTypeCode != null &&
+          eventTypeMap[typeCode] != null) {
         EventType eventType = eventTypeMap[typeCode]!;
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
           'sceneType': GoodsPublishSceneType.eventEdit,
           'eventType': eventType,
-          'eventCode': code,
-          'isVirtual': true
+          'code': code,
+          'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+              .contains(productTypeCode),
         });
       }
     }

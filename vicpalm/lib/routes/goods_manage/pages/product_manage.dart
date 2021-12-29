@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/bindings/product_manage_binding.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/goods_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/controllers/product_manage_controler.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/product_manage_reponse_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/widgets/list_search_bar.dart';
@@ -33,7 +34,6 @@ export 'package:com_weclubbing_vicpalm/routes/sign/middlewares/must_sign_in.dart
 class ProductManagePage extends GetView<dynamic> {
   /// 控制器
   final _productManageController = Get.find<ProductManageController>();
-
   ///
   ProductManagePage({Key? key}) : super(key: key);
 
@@ -113,7 +113,44 @@ class ProductManagePage extends GetView<dynamic> {
             size: DSButtonSize.large,
             text: "新建货源",
             type: DSButtonType.primary,
-            onPress: () {},
+            onPress: () {
+              late DSOverlayFutureFunc cancel;
+              cancel = DSActionSheet.show(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    DSGrid(
+                      columnNum: 2,
+                      children: [
+                        DSGridItem(
+                          text: "实体货源",
+                          iconWidget: DSImage.asset(
+                              "assets/images/goods_manage/product_e.png",
+                              width: context.wbSize.s24,
+                              height: context.wbSize.s24),
+                          onPress: () {
+                            cancel();
+                            _productManageController.navRouters('新增实体货源');
+                          },
+                        ),
+                        DSGridItem(
+                          text: "虚拟货源",
+                          iconWidget: DSImage.asset(
+                              "assets/images/goods_manage/product_v.png",
+                              width: Get.context!.wbSize.s24,
+                              height: Get.context!.wbSize.s24),
+                          onPress: () {
+                            cancel();
+                            _productManageController.navRouters('新增虚拟货源');
+                          },
+                        )
+                      ],
+                    ),
+                  ],
+                ),
+                cancelText: '取消',
+              );
+            },
           ),
         ));
   }
