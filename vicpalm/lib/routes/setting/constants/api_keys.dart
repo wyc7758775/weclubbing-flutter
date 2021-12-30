@@ -14,4 +14,11 @@ class SettingApiKeys {
 
   /// 修改支付密码
   static const changePayPassword = '/remote/personal/setPin';
+
+  /// 获取重置支付密码验证码
+  static const getResetPayPasswordPhoneCode =
+      '/remote/personal/pin/reset/captcha/client';
+
+  /// 重置支付密码
+  static const resetPayPassword = '/remote/personal/pin/reset';
 }

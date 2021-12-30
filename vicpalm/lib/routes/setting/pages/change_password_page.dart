@@ -61,7 +61,7 @@ class _SettingEditUserNicknamePageState
       ),
       body: DSCellTheme.merge(
         data: const DSCellThemeData(
-          margin: EdgeInsets.only(top: 4, bottom: 4, right: 4),
+          padding: EdgeInsets.only(top: 4, bottom: 4, right: 4),
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -70,6 +70,7 @@ class _SettingEditUserNicknamePageState
               DSCellGroup(
                 children: [
                   DSCell(
+                    border: false,
                     titleWidget: Row(
                       children: [
                         SizedBox(
@@ -147,6 +148,7 @@ class _SettingEditUserNicknamePageState
                     ),
                   ),
                   DSCell(
+                    border: false,
                     titleWidget: Row(
                       children: [
                         SizedBox(

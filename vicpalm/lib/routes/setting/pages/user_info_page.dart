@@ -124,6 +124,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                     onPress: _selectBirthday,
                   ),
                   DSCell(
+                    border: false,
                     title: '个人简介',
                     labelWidget: Container(
                       margin: const EdgeInsets.only(top: 12),
