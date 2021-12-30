@@ -270,7 +270,7 @@ class DSCell extends StatelessWidget {
   /// 右侧方向图标
   IconData? get arrowIconData {
     if (showArrow) {
-      return WBIcons.icon_forward;
+      return WBIcons.icon_forward_fill;
     }
   }
 

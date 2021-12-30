@@ -1166,7 +1166,7 @@ class _EditTemplatePageState extends State<EditTemplatePage> {
                               child: Row(
                                 children: [
                                   DSIcon(
-                                    icon: WBIcons.icon_delete,
+                                    icon: WBIcons.icon_delete_outline,
                                     color: DSColors.black9,
                                   ),
                                   const SizedBox(width: 5),

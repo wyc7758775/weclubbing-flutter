@@ -156,7 +156,8 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                           Row(
                             children: [
                               const DSIcon(
-                                  icon: WBIcons.icon_contact_number, size: 10),
+                                  icon: WBIcons.icon_contact_number_outline,
+                                  size: 10),
                               const SizedBox(width: 5),
                               Text(data.total.toString(), style: _peopleStyle),
                             ],
@@ -181,7 +182,7 @@ class ChooseGoodsPage extends GetView<MerchantNewsController> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       DSIcon(
-                        icon: WBIcons.icon_check,
+                        icon: WBIcons.icon_circle_check_outline,
                         color: DSColors.white,
                         size: 25,
                       ),
