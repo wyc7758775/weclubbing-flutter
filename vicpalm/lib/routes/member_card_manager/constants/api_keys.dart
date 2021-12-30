@@ -20,7 +20,7 @@ class MemberCardManagerApiKeys {
   static const String getBalanceType =
       "/order/merchantMemberBalance/getOperationType";
 
-  ///  获取用户可用的预充值优惠券列表
+  ///  商家/用户获取已下发的优惠券列表
   static const String getMyCoupon =
-      "/cloud/vip/system/vip/coupon/issue/checkPreChangeReturnCouponList";
+      "/cloud/vip/system/vip/coupon/issue/couponPageList";
 }

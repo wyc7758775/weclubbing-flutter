@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_details_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/member_card_list_entity.dart';
@@ -140,6 +141,29 @@ class MemberCardDetailsController extends GetxController
         endTime: lastMonthDayOf(dateTime),
         types: type,
         index: index);
+  }
+
+  ///  我的券-可用券
+  Future<CouponEntity> getCanUse(int page, int tabIndex) async {
+    //0：未生效，1：未使用，2：已使用，3：已过期，4：已失效;被禁用,示例(默认)：["0","1"]
+    var list = <String>[];
+    switch (tabIndex) {
+      case 0:
+        list = ["1"];
+        break;
+      case 1:
+        list = ["2"];
+        break;
+      case 2:
+        list = ["3", "4"];
+        break;
+    }
+    return getMyCoupon(
+      index: page,
+      storeCode: memberCardDetails.storeCode ?? "",
+      userCode: _userController.userInfo.code ?? "",
+      status: json.encode(list),
+    );
   }
 
   ///  月的第一天
