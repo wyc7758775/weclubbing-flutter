@@ -66,46 +66,6 @@ mixin SettingService {
   /// TODO should delete
   final _settingRepository = SettingRepository();
 
-  /// 设置昵称
-  Future<ApiClientResult<dynamic>> setNicNameService({
-    String nickname = "",
-  }) async {
-    try {
-      final _result =
-          await _settingRepository.setNicNameRepository(nickname: nickname);
-      if (_result.isDataValid) {
-        return _result;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return ApiClientResult<dynamic>();
-  }
-
-  /// 设置简介
-  Future<ApiClientResult<dynamic>> setPersonalIntroService({
-    String intro = "",
-  }) async {
-    try {
-      final _result =
-          await _settingRepository.setPersonalIntroRepository(intro: intro);
-      if (_result.isDataValid) {
-        return _result;
-      }
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '',
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-    return ApiClientResult<dynamic>();
-  }
-
   ///获取认证状态
   Future<ApiClientResult<PersonalAcEntity>> getPersonalCertFindService({
     String type = "",
@@ -264,38 +224,6 @@ mixin SettingService {
     return ApiClientResult<dynamic>();
   }
 
-  ///重置支付密码
-
-  Future<ApiClientResult<dynamic>> reSetPayPswWithOldPswService3(
-      {
-      // required String captcha,
-      required String oldPin,
-      required String newPin}) async {
-    try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-        DSToast.show(text: "获取加密信息失败");
-        ApiClientResult<dynamic>();
-      } else {
-        final _encryptedOldPin = rsaPK.encrypt(oldPin);
-        final _encryptedNewPin = rsaPK.encrypt(newPin);
-
-        final _result = await ApiClient().postResult<dynamic>(
-            path: "/remote/personal/setPin",
-            query: <String, String>{
-              // "key":key,
-              // "captcha":captcha,
-              "oldPin": _encryptedOldPin,
-              "newPin": _encryptedNewPin,
-            });
-        return _result;
-      }
-    } catch (e) {
-      e.printError();
-    }
-    return ApiClientResult<dynamic>();
-  }
-
   ///手机验证
   Future<ApiClientResult> phoneAcActionService({
     String captcha = "",
@@ -399,71 +327,6 @@ mixin SettingService {
     return ApiClientResult<dynamic>();
   }
 
-//修改登录密码（用旧密码）
-  Future<ApiClientResult<dynamic>> loginPswChangeService({
-    required String passwordo,
-    required String password,
-  }) async {
-    // final List<BankEntity> addressList = [];
-    try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-        DSToast.show(text: "获取加密信息失败");
-        return ApiClientResult<dynamic>();
-      } else {
-        final _encryptedPasswordo = rsaPK.encrypt(passwordo);
-        final _encryptedPassword = rsaPK.encrypt(password);
-        final _result = await ApiClient().postResult<dynamic>(
-            path: "/remote/auth/user/profile/change/password",
-            query: <String, String>{
-              "passwordo": _encryptedPasswordo,
-              "password": _encryptedPassword
-            });
-        return _result;
-      }
-
-      // addressList.addAll(_result.data ?? []);
-    } catch (e) {
-      e.printError();
-    }
-    return ApiClientResult<dynamic>();
-  }
-
-  ///修改登录密码（用验证码）
-  Future<ApiClientResult<dynamic>> loginPswChangeByCodeService({
-    // 手机号码
-    required String phone,
-    // 验证码
-    required String captcha,
-    // 密码
-    required String password,
-  }) async {
-    // final List<BankEntity> addressList = [];
-    try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-        DSToast.show(text: "获取加密信息失败");
-        return ApiClientResult<dynamic>();
-      } else {
-        final _encryptedPassword = rsaPK.encrypt(password);
-
-        final _result = await ApiClient().postResult<dynamic>(
-            path: "/remote/auth/user/profile/reset/password",
-            query: <String, String>{
-              "phone": phone,
-              "captcha": captcha,
-              "password": _encryptedPassword
-            });
-        return _result;
-      }
-
-      // addressList.addAll(_result.data ?? []);
-    } catch (e) {
-      e.printError();
-    }
-    return ApiClientResult<dynamic>();
-  }
-
   ///账户注销
   Future<ApiClientResult<dynamic>> deleteAccountService(
       {required String captcha,
@@ -484,68 +347,6 @@ mixin SettingService {
               "captcha": captcha,
               "phone": phone,
               // "pin":_encryptedPin,
-            });
-        return _result;
-      }
-    } catch (e) {
-      e.printError();
-    }
-    return ApiClientResult<dynamic>();
-  }
-
-  ///是否有支付密码
-  Future<ApiClientResult<dynamic>> personHasPinService(// {
-      //   required String captcha,
-      //   required String pin,
-      //   required String phone
-      // }
-      ) async {
-    try {
-      // final rsaPK = _appController.computedRSAPublicKey;
-      // if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-      //   DSToast.show(text:  "获取加密信息失败");
-      //   ApiClientResult<dynamic>();
-      // }else{
-      //   final _encryptedPin = rsaPK.encrypt(pin);
-
-      final _result = await ApiClient().postResult<dynamic>(
-          path: "/remote/personal/havePin",
-          query: <String, String>{
-            // "key":key,
-            // "captcha":captcha,
-            // "phone":phone,
-            // "pin":_encryptedPin,
-          });
-      return _result;
-      // }
-
-    } catch (e) {
-      e.printError();
-    }
-    return ApiClientResult<dynamic>();
-  }
-
-  ///旧支付密码是否正确
-  Future<ApiClientResult<dynamic>> personPinRightService({
-    //   required String captcha,
-    required String pin,
-    //   required String phone
-  }) async {
-    try {
-      final rsaPK = _appController.computedRSAPublicKey;
-      if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-        DSToast.show(text: "获取加密信息失败");
-        ApiClientResult<dynamic>();
-      } else {
-        final _encryptedPin = rsaPK.encrypt(pin);
-
-        final _result = await ApiClient().postResult<dynamic>(
-            path: "/remote/personal/checkPin",
-            query: <String, String>{
-              // "key":key,
-              // "captcha":captcha,
-              // "phone":phone,
-              "pin": _encryptedPin,
             });
         return _result;
       }

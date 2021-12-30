@@ -6,6 +6,12 @@ class SettingApiKeys {
   /// 修改用户简介
   static const changeUserIntro = '/remote/personal/intro';
 
-  /// 修改登录秒
+  /// 修改登录密码
   static const changePassword = '/remote/auth/user/profile/change/password';
+
+  /// 验证支付密码
+  static const checkPayPassword = '/remote/personal/checkPin';
+
+  /// 修改支付密码
+  static const changePayPassword = '/remote/personal/setPin';
 }
