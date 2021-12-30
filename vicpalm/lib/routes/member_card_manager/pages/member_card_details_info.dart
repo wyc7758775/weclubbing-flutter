@@ -19,9 +19,9 @@ export 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/page
 @GetXRouteGetPage(
     name: MemberCardManagerKeys.merchantCardDetailsInfo,
     binding: RecordListPageBinding)
-class MerchantCardDetailsInfo extends StatelessWidget {
+class MemberCardDetailsInfo extends StatelessWidget {
   ///  构造
-  MerchantCardDetailsInfo({Key? key}) : super(key: key);
+  MemberCardDetailsInfo({Key? key}) : super(key: key);
 
   ///  控制器
   final controller = Get.find<MemberCardDetailsController>();
@@ -156,7 +156,9 @@ class MerchantCardDetailsInfo extends StatelessWidget {
                 children: [
                   Obx(
                     () => Text(
-                      typeString[typeIndex],
+                      (map['title'] == "预充值记录")
+                          ? controller.preChargeType[typeIndex].value ?? ""
+                          : typeString[typeIndex],
                       style: Get.context!.t12.color_black(Get.context!),
                     ),
                   ),
@@ -177,39 +179,97 @@ class MerchantCardDetailsInfo extends StatelessWidget {
       height: 100,
       color: DSColors.white,
       child: GridView(
-        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-            childAspectRatio: 2, maxCrossAxisExtent: 100),
-        children: typeString
-            .asMap()
-            .keys
-            .map((e) => DSTouchable(
-                  onPress: () {
-                    typeIndex = e;
-                    _showType(false);
-                    map['title'] == "预充值记录"
-                        ? preChargeController.refresh()
-                        : listController.refresh();
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: typeIndex == e
-                            ? DSColors.main_color_blue
-                            : DSColors.black26,
-                        borderRadius: BorderRadius.circular(24)),
-                    child: Text(
-                      typeString[e],
-                      style: Get.context!.t13.copyWith(
-                          color:
-                              typeIndex == e ? DSColors.white : DSColors.black),
-                    ),
-                  ),
-                ))
-            .toList(),
-      ),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              childAspectRatio: 2, maxCrossAxisExtent: 100),
+          children: map['title'] == "预充值记录" ? preChargeType() : type()),
     );
+  }
+
+  ///  成长值，积分记录分类
+  List<Widget> type() {
+    return typeString
+        .asMap()
+        .keys
+        .map((e) => DSTouchable(
+              onPress: () {
+                typeIndex = e;
+                _showType(false);
+                map['title'] == "预充值记录"
+                    ? preChargeController.refresh()
+                    : listController.refresh();
+              },
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                    color: typeIndex == e
+                        ? DSColors.main_color_blue
+                        : DSColors.black26,
+                    borderRadius: BorderRadius.circular(24)),
+                child: Text(
+                  typeString[e],
+                  style: Get.context!.t13.copyWith(
+                      color: typeIndex == e ? DSColors.white : DSColors.black),
+                ),
+              ),
+            ))
+        .toList();
+  }
+
+  ///  预充值记录分类
+  List<Widget> preChargeType() {
+    if (controller.preChargeType.isNotEmpty) {
+      return controller.preChargeType
+          .asMap()
+          .keys
+          .map((e) => DSTouchable(
+                onPress: () {
+                  typeIndex = e;
+                  _showType(false);
+                  map['title'] == "预充值记录"
+                      ? preChargeController.refresh()
+                      : listController.refresh();
+                },
+                child: Container(
+                  margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      color: typeIndex == e
+                          ? DSColors.main_color_blue
+                          : DSColors.black26,
+                      borderRadius: BorderRadius.circular(24)),
+                  child: Text(
+                    controller.preChargeType[e].value.toString(),
+                    style: Get.context!.t13.copyWith(
+                        color:
+                            typeIndex == e ? DSColors.white : DSColors.black),
+                  ),
+                ),
+              ))
+          .toList();
+    } else {
+      return [
+        DSTouchable(
+          onPress: () {
+            controller.initData();
+          },
+          child: Container(
+            margin: const EdgeInsets.fromLTRB(6, 12, 6, 6),
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+                color: DSColors.main_color_blue,
+                borderRadius: BorderRadius.circular(24)),
+            child: Text(
+              "无数据点击重新加载！",
+              style: Get.context!.t13.copyWith(color: DSColors.white),
+            ),
+          ),
+        )
+      ];
+    }
   }
 
   ///  list 积分、成长值
@@ -244,8 +304,10 @@ class MerchantCardDetailsInfo extends StatelessWidget {
     return DSList<PreChargeListValue>.list(
         listController: preChargeController,
         requestNetworkData: (int index) async {
-          final result =
-              await controller.getPreChargeData(index: index, dateTime: time);
+          final result = await controller.getPreChargeData(
+              type: controller.preChargeType[typeIndex].code ?? "",
+              index: index,
+              dateTime: time);
           _recharge(
               (result.xList ?? []).isNotEmpty ? result.xList![0].recharge : 0);
           _expend(

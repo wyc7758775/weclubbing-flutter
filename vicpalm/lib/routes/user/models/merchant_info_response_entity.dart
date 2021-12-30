@@ -124,7 +124,7 @@ class MerchantInfoResponseData with JsonConvert<MerchantInfoResponseData> {
   String? liveDesc;
   int? nature;
   String? inchargeSrc;
-  dynamic merchantTypeAudit;
+  int? merchantTypeAudit;
   String? tagName;
   String? userName;
   int? inchargePhoneAudit;

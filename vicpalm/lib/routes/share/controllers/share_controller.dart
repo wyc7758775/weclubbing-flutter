@@ -176,24 +176,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -244,24 +230,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
 
     final params = await packParams(
         type: type,
@@ -315,24 +287,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
 
     if (callBack != null) {
       callBack(await packParams(
@@ -383,24 +341,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -450,24 +394,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -517,24 +447,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -564,24 +480,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = AppConfig.wxMinId;
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -631,24 +533,10 @@ class ShareController extends GetxController with ShareService {
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -697,25 +585,11 @@ class ShareController extends GetxController with ShareService {
 
     ///获取wxMinId
     final wxMinId = await getWxMinId(type: type, merchantCode: merchantCode);
+    model.key = SharePathKeys.miniPageKeys[miniShareKey];
+    model.wxMinId = wxMinId;
+    model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
+    model.higherLevelCode = userInfo.code;
 
-    switch (path) {
-      case SharePath.mini:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.poster:
-        //小程序加上路由的key
-        model.key = SharePathKeys.miniPageKeys[miniShareKey];
-        break;
-      case SharePath.h5:
-        //H5加上独立小程序的id和路径
-        model.wxMinId = wxMinId;
-        model.wxRouter = SharePathKeys.miniPath[miniShareKey]; //后续得改成网络获取的路径
-        model.higherLevelCode = userInfo.code;
-        break;
-      default:
-        break;
-    }
     if (callBack != null) {
       callBack(await packParams(
           type: type,
@@ -785,6 +659,12 @@ class ShareController extends GetxController with ShareService {
             loading: true);
         rModel.miniQrcode = qrCode;
       }
+    }
+
+    ///三码合一
+    String qrCodeConfig = SharePathKeys.qrCodeConfig[miniShareKey] ?? "";
+    if (qrCodeConfig != "") {
+      rModel.qrCode = qrCodeConfig + "?batchId=" + batchId;
     }
 
     return rModel;

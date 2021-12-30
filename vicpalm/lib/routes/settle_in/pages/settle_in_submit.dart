@@ -322,7 +322,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   ImageRightLeftRow(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_payment.png",
                     leftText: "缴费途径",
                     leftStyle: context.t16.normal,
                     rightText: payWayStr,
@@ -495,7 +495,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinPhone.png",
                     textController: _controller.phoneController,
                     leftText: "电话",
                     leftStyle: context.t16.normal,
@@ -505,7 +505,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_wx.png",
                     textController: _controller.wechatController,
                     leftText: "微信",
                     leftStyle: context.t16.normal,
@@ -514,7 +514,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_company.png",
                     textController: _controller.companyController,
                     leftText: "公司",
                     leftStyle: context.t16.normal,
@@ -523,7 +523,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_position.png",
                     textController: _controller.positionController,
                     leftText: "职位",
                     leftStyle: context.t16.normal,
@@ -532,7 +532,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftRow(
                   paddingLeft: 0,
                   paddingRight: 0,
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/icon_soft.png",
                   leftStyle: context.t16.normal,
                   rightStyle: context.t12.light,
                   leftText: "行业分类",
@@ -581,7 +581,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               children: [
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinName.png",
                     leftText: type != SettleTypeKeys.official ? "企业名称" : "名称",
                     leftStyle: context.t16.normal,
                     arrowRight: true,
@@ -607,7 +607,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 }),
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinCategory.png",
                     leftText: type != SettleTypeKeys.official ? "经营范围" : "类型",
                     leftStyle: context.t16.normal,
                     rightText: _controller.tagName.value,
@@ -633,7 +633,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   );
                 }),
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinPhone.png",
                   leftText: "联系方式",
                   textInputType: TextInputType.phone,
                   leftStyle: context.t16.normal,
@@ -657,7 +657,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
             child: Column(
               children: [
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinHead.png",
                   leftText: "负责人姓名",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
@@ -665,7 +665,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   textController: _controller.inChargeController,
                 ),
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinPhone.png",
                   leftText: "负责人电话",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,

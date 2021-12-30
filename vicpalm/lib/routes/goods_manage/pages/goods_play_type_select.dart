@@ -33,12 +33,17 @@ class GoodsPlayTypeSelect extends GetView<dynamic> {
       final dynamic sceneType = Get.arguments['sceneType'];
       // 是否是发布虚拟商品
       final dynamic isVirtual = Get.arguments['isVirtual'];
+      // eventCode或者是productCode
+      final dynamic code = Get.arguments['code'];
       if (sceneType != null) {
         _goodsManageTypeSelectController.sceneType =
             sceneType as GoodsPublishSceneType;
       }
       if (isVirtual != null) {
         _goodsManageTypeSelectController.isVirtual = isVirtual as bool;
+      }
+      if (code != null) {
+        _goodsManageTypeSelectController.editCode = code as String;
       }
     }
   }

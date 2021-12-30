@@ -9,6 +9,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/img_basic_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/video_basic_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dart';
@@ -26,7 +28,14 @@ class EditCardController extends GetxController with CardService {
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
   ///
-  final info = (Get.arguments as Map).obs;
+  final info =
+      (Get.arguments != null ? Get.arguments as Map : <dynamic, dynamic>{}).obs;
+
+  /// 图片上传
+  final ImgBasicPage imageBasePage = const ImgBasicPage();
+
+  /// 视频上传
+  final VideoBasicPage videoBasicPage = const VideoBasicPage();
 
   /// 初始化
   @override
@@ -110,6 +119,7 @@ class EditCardController extends GetxController with CardService {
   /// 设置头像-临时上传列表
   set avatarUploadInfo(FileInfo value) {
     _avatarUploadInfo(value);
+    _avatarUploadInfo.refresh();
   }
 
   /// ----------
@@ -384,7 +394,10 @@ class EditCardController extends GetxController with CardService {
   /// 提交数据(包括保存和预览)
   /// 保存: save
   /// 预览: preview
-  Future<bool> handleData({String type = "save"}) async {
+  Future<bool> handleData({
+    String type = "save",
+    String cardType = "",
+  }) async {
     // await handleOssVoiceUpload();
 
     final modelData = CardInfoResponseData();

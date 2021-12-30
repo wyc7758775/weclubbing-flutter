@@ -61,6 +61,14 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         onChange: (value) {
           _homeSearchController.keyword = value;
         },
+        onSubmitted: (value) {
+          if (value.isNotEmpty) {
+            _homeSearchController.search();
+            _homeSearchController.newsController.refresh();
+            _homeSearchController.goodsController.refresh();
+            _homeSearchController.getMerchantLists();
+          }
+        },
         ahead: [
           DSTouchable(
             onPress: () {
@@ -77,10 +85,13 @@ class _HomeSearchPageState extends State<HomeSearchPage> {
         actions: [
           DSTouchable(
             onPress: () {
-              _homeSearchController.search();
-              _homeSearchController.newsController.refresh();
-              _homeSearchController.goodsController.refresh();
-              _homeSearchController.getMerchantLists();
+              FocusScope.of(context).requestFocus(FocusNode());
+              if (_homeSearchController.keyword.isNotEmpty) {
+                _homeSearchController.search();
+                _homeSearchController.newsController.refresh();
+                _homeSearchController.goodsController.refresh();
+                _homeSearchController.getMerchantLists();
+              }
             },
             child: SizedBox(
               width: 50,

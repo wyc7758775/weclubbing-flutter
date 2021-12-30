@@ -114,7 +114,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
               color:
                   change == true ? context.color_primary : context.color_grey3,
               borderRadius: const BorderRadius.all(
-                Radius.circular(12),
+                Radius.circular(30),
               )),
           child: Row(
             children: [
@@ -165,7 +165,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
               children: [
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinName.png",
                     leftText: "企业名称",
                     leftStyle: context.t16.normal,
                     arrowRight: true,
@@ -193,7 +193,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                 }),
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinCategory.png",
                     leftText: "企业分类",
                     leftStyle: context.t16.normal,
                     rightText: _controller.tagName.value,
@@ -222,7 +222,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                   );
                 }),
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinPhone.png",
                   leftText: "联系方式",
                   textInputType: TextInputType.phone,
                   leftStyle: context.t16.normal,
@@ -234,7 +234,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                 ),
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinName.png",
                     leftText: "企业介绍",
                     leftStyle: context.t16.normal,
                     warnText: _controller.getFailDetail("intro"),
@@ -276,7 +276,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
       child: Column(
         children: [
           ImageRightLeftFill(
-            imagePath: "assets/images/settlein/icon_name.png",
+            imagePath: "assets/images/settlein/checkinHead.png",
             leftText: "负责人姓名",
             leftStyle: context.t16.normal,
             hintStyle: context.t12.light,
@@ -286,7 +286,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
             textController: _controller.inChargeController,
           ),
           ImageRightLeftFill(
-            imagePath: "assets/images/settlein/icon_name.png",
+            imagePath: "assets/images/settlein/checkinPhone.png",
             leftText: "负责人电话",
             leftStyle: context.t16.normal,
             hintStyle: context.t12.light,
@@ -320,7 +320,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
               child: Column(
                 children: [
                   ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_company.png",
                     leftText: "企业类型",
                     leftStyle: context.t16.normal,
                     rightText: typeName,
@@ -509,7 +509,7 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                 child: Column(
                   children: [
                     ImageRightLeftRow(
-                      imagePath: "assets/images/settlein/icon_name.png",
+                      imagePath: "assets/images/settlein/checkinCategory.png",
                       leftText: "企业宣传图",
                       leftStyle: context.t16.normal,
                       warnText: _controller.getFailDetail("albumBg"),
@@ -574,7 +574,8 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                 child: Column(
                   children: [
                     ImageRightLeftRow(
-                      imagePath: "assets/images/settlein/icon_name.png",
+                      imagePath:
+                          "assets/images/settlein/checkinCertificate.png",
                       leftText: typeStr,
                       leftStyle: context.t16.normal,
                       warnText: _controller.getFailDetail("docs"),
@@ -636,8 +637,10 @@ class _SettleInMerchantInfoState extends State<SettleInMerchantInfo> {
                     children: [
                       Row(
                         children: [
-                          DSImage.asset("assets/images/settlein/icon_name.png",
-                              width: 20, height: 20),
+                          DSImage.asset(
+                              "assets/images/settlein/checkinIdcard.png",
+                              width: 20,
+                              height: 20),
                           SizedBox(width: context.wbSize.s12),
                           Text(
                             "合法经营承诺书",

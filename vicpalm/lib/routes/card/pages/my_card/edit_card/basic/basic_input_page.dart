@@ -31,7 +31,7 @@ class BasicInputPage extends StatelessWidget {
   List<TextInputFormatter>? inputFormatters;
 
   /// 最大行数
-  int maxLines = 4;
+  int maxLines = 3;
 
   /// 最大长度
   int maxLength = 40;
@@ -73,7 +73,7 @@ class BasicInputPage extends StatelessWidget {
             color: Colors.black87,
           ), //文字大小、颜色
           maxLines: maxLines, //最多多少行
-          minLines: 1, //最少多少行
+          // minLines: 1, //最少多少行
           maxLength: maxLength,
           textAlign: TextAlign.start,
           // textDirection: TextDirection.rtl,

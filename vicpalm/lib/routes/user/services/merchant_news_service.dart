@@ -4,6 +4,7 @@ import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/constants/api_constants.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/constants/merchant_news_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/merchant_news/convert_image.dart';
@@ -162,14 +163,20 @@ mixin MerchantNewService {
   }
 
   ///  获取转换信息
-  Future<ConvertImage> convertImageInfo({String? url}) async {
+  Future<ConvertImage> convertImageInfo({required String url}) async {
     int i = 0;
     while (i < 6) {
       try {
-        final _result =
-            await _merchantNewsRepository.convertImageInfo(srcUri: url ?? '');
-        if (_result.result && _result.data != null) {
-          if (_result.data!.desUri != null) return _result.data!;
+        final _result = await ApiClient().getResult<ConvertImage>(
+            path: ApiProfit.imageTo3d,
+            query: <String, String>{
+              "srcUri": url,
+            });
+
+        if (_result.result) {
+          if (_result.data != null && _result.data?.desUri != null) {
+            return _result.data!;
+          }
         }
       } catch (e) {
         Logger().debug("getStorePage", error: e);
