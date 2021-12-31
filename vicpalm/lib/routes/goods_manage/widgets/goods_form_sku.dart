@@ -184,8 +184,8 @@ class GoodsFormSku extends StatelessWidget {
                   style: context.t12.color_grey4(context)),
               DSIcon(
                 icon: _goodsFormController.showAllSkuList
-                    ? WBIcons.icon_arrow_right
-                    : WBIcons.icon_arrow_left,
+                    ? WBIcons.icon_forward_fill
+                    : WBIcons.icon_back_fill,
                 color: context.color_grey4,
               ),
             ],

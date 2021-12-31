@@ -225,8 +225,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_clerk
 import 'package:com_weclubbing_vicpalm/generated/json/get_clerk_books_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/check_in/models/check_in_service_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/check_in_service_list_entity_helper.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
-import 'package:com_weclubbing_vicpalm/generated/json/personal_ac_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/daily_poster_list_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_manager/models/agent_list_model_entity.dart';
@@ -351,6 +349,8 @@ import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_auth_entity.dart'
 import 'package:com_weclubbing_vicpalm/generated/json/get_im_auth_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/dynamic/models/dynamic_news_type_model_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/dynamic_news_type_model_entity_helper.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/models/setting_get_authentication_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/generated/json/setting_get_authentication_info_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/models/my_collection_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/generated/json/my_collection_response_entity_helper.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/settlement_info_response_entity.dart';
@@ -1111,8 +1111,6 @@ class JsonConvert<T> {
 				return getClerkBooksResponseDataListFromJson(data as GetClerkBooksResponseDataList, json) as T;
 			case CheckInServiceListEntity:
 				return checkInServiceListEntityFromJson(data as CheckInServiceListEntity, json) as T;
-			case PersonalAcEntity:
-				return personalAcEntityFromJson(data as PersonalAcEntity, json) as T;
 			case DailyPosterListEntity:
 				return dailyPosterListEntityFromJson(data as DailyPosterListEntity, json) as T;
 			case AgentListModelEntity:
@@ -1469,6 +1467,8 @@ class JsonConvert<T> {
 				return getImAuthDataFromJson(data as GetImAuthData, json) as T;
 			case DynamicNewsTypeModelEntity:
 				return dynamicNewsTypeModelEntityFromJson(data as DynamicNewsTypeModelEntity, json) as T;
+			case SettingGetAuthenticationInfoData:
+				return settingGetAuthenticationInfoDataFromJson(data as SettingGetAuthenticationInfoData, json) as T;
 			case MyCollectionResponseEntity:
 				return myCollectionResponseEntityFromJson(data as MyCollectionResponseEntity, json) as T;
 			case MyCollectionResponseList:
@@ -2510,8 +2510,6 @@ class JsonConvert<T> {
 				return getClerkBooksResponseDataListToJson(data as GetClerkBooksResponseDataList);
 			case CheckInServiceListEntity:
 				return checkInServiceListEntityToJson(data as CheckInServiceListEntity);
-			case PersonalAcEntity:
-				return personalAcEntityToJson(data as PersonalAcEntity);
 			case DailyPosterListEntity:
 				return dailyPosterListEntityToJson(data as DailyPosterListEntity);
 			case AgentListModelEntity:
@@ -2868,6 +2866,8 @@ class JsonConvert<T> {
 				return getImAuthDataToJson(data as GetImAuthData);
 			case DynamicNewsTypeModelEntity:
 				return dynamicNewsTypeModelEntityToJson(data as DynamicNewsTypeModelEntity);
+			case SettingGetAuthenticationInfoData:
+				return settingGetAuthenticationInfoDataToJson(data as SettingGetAuthenticationInfoData);
 			case MyCollectionResponseEntity:
 				return myCollectionResponseEntityToJson(data as MyCollectionResponseEntity);
 			case MyCollectionResponseList:
@@ -4206,9 +4206,6 @@ class JsonConvert<T> {
 		if(type == (CheckInServiceListEntity).toString()){
 			return CheckInServiceListEntity().fromJson(json);
 		}
-		if(type == (PersonalAcEntity).toString()){
-			return PersonalAcEntity().fromJson(json);
-		}
 		if(type == (DailyPosterListEntity).toString()){
 			return DailyPosterListEntity().fromJson(json);
 		}
@@ -4742,6 +4739,9 @@ class JsonConvert<T> {
 		}
 		if(type == (DynamicNewsTypeModelEntity).toString()){
 			return DynamicNewsTypeModelEntity().fromJson(json);
+		}
+		if(type == (SettingGetAuthenticationInfoData).toString()){
+			return SettingGetAuthenticationInfoData().fromJson(json);
 		}
 		if(type == (MyCollectionResponseEntity).toString()){
 			return MyCollectionResponseEntity().fromJson(json);
@@ -6303,9 +6303,6 @@ class JsonConvert<T> {
 		if(<CheckInServiceListEntity>[] is M){
 			return data.map<CheckInServiceListEntity>((e) => CheckInServiceListEntity().fromJson(e)).toList() as M;
 		}
-		if(<PersonalAcEntity>[] is M){
-			return data.map<PersonalAcEntity>((e) => PersonalAcEntity().fromJson(e)).toList() as M;
-		}
 		if(<DailyPosterListEntity>[] is M){
 			return data.map<DailyPosterListEntity>((e) => DailyPosterListEntity().fromJson(e)).toList() as M;
 		}
@@ -6839,6 +6836,9 @@ class JsonConvert<T> {
 		}
 		if(<DynamicNewsTypeModelEntity>[] is M){
 			return data.map<DynamicNewsTypeModelEntity>((e) => DynamicNewsTypeModelEntity().fromJson(e)).toList() as M;
+		}
+		if(<SettingGetAuthenticationInfoData>[] is M){
+			return data.map<SettingGetAuthenticationInfoData>((e) => SettingGetAuthenticationInfoData().fromJson(e)).toList() as M;
 		}
 		if(<MyCollectionResponseEntity>[] is M){
 			return data.map<MyCollectionResponseEntity>((e) => MyCollectionResponseEntity().fromJson(e)).toList() as M;

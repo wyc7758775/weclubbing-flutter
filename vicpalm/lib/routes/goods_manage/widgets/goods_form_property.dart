@@ -226,7 +226,7 @@ class GoodsFormProperty extends StatelessWidget {
                             ),
                           SizedBox(width: context.wbSize.s8),
                           const DSIcon(
-                            icon: WBIcons.icon_arrow_right,
+                            icon: WBIcons.icon_forward_fill,
                             size: 12,
                             color: Color(0xFF27292b),
                           ),

@@ -62,7 +62,8 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 是否含有支付密码
-  final havePin = false.obs;
+  bool get havePin => _havePin.value;
+  final _havePin = false.obs;
 
   /// 获取用户详情
   Future<UserInfoResponseData?> getUserInfo() async {
@@ -75,7 +76,7 @@ class UserController extends GetxController with UserService, UserTabService {
       );
 
       // 是否含有支付密码结果
-      havePin(_result[1] as bool);
+      _havePin(_result[1] as bool);
 
       // 用户详情结果
       final _userInfoResult =
@@ -90,7 +91,7 @@ class UserController extends GetxController with UserService, UserTabService {
 
   /// 删除缓存登录用户信息
   void deleteCachedUserInfo() {
-    havePin(false);
+    _havePin(false);
     _userInfo(UserInfoResponseData());
     UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
   }
