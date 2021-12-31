@@ -45,8 +45,8 @@ class DSPasswordInputCursor {
         height = 0.0,
         radius = Radius.zero,
         color = Colors.black,
-        fadeOutDuration = const Duration(milliseconds: 250),
         fadeInDuration = const Duration(milliseconds: 500),
+        fadeOutDuration = const Duration(milliseconds: 250),
         fadeWaitForStartDuration = const Duration(milliseconds: 150),
         enabled = false;
 
@@ -56,8 +56,8 @@ class DSPasswordInputCursor {
     double? height,
     Radius? radius,
     Color? color,
-    Duration? fadeOutDuration,
     Duration? fadeInDuration,
+    Duration? fadeOutDuration,
     Duration? fadeWaitForStartDuration,
     bool? enabled,
   }) =>
@@ -66,8 +66,8 @@ class DSPasswordInputCursor {
         height: height ?? this.height,
         radius: radius ?? this.radius,
         color: color ?? this.color,
-        fadeOutDuration: fadeOutDuration ?? this.fadeOutDuration,
         fadeInDuration: fadeInDuration ?? this.fadeInDuration,
+        fadeOutDuration: fadeOutDuration ?? this.fadeOutDuration,
         fadeWaitForStartDuration:
             fadeWaitForStartDuration ?? this.fadeWaitForStartDuration,
         enabled: enabled ?? this.enabled,
@@ -82,8 +82,8 @@ class DSPasswordInputCursor {
           height == other.height &&
           radius == other.radius &&
           color == other.color &&
-          fadeOutDuration == other.fadeOutDuration &&
           fadeInDuration == other.fadeInDuration &&
+          fadeOutDuration == other.fadeOutDuration &&
           fadeWaitForStartDuration == other.fadeWaitForStartDuration &&
           enabled == other.enabled;
 
@@ -93,8 +93,8 @@ class DSPasswordInputCursor {
       height.hashCode ^
       radius.hashCode ^
       color.hashCode ^
-      fadeOutDuration.hashCode ^
       fadeInDuration.hashCode ^
+      fadeOutDuration.hashCode ^
       fadeWaitForStartDuration.hashCode ^
       enabled.hashCode;
 

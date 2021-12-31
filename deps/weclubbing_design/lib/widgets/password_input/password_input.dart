@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 import '../../theme/theme.dart';
 import 'password_input_builder.dart';
@@ -18,31 +20,31 @@ class DSPasswordInput extends StatefulWidget {
   /// 构造
   const DSPasswordInput({
     Key? key,
-    this.length = 6,
-    this.gutter,
+    this.gutter = 0.0,
     this.mask = true,
-    this.onSubmitted,
-    this.decoration,
-    this.inputFormatters,
-    this.keyboardType = TextInputType.phone,
+    this.cursor,
+
+    /// [TextField] props
     this.controller,
     this.focusNode,
-    this.autoFocus = false,
+    this.decoration,
+    this.keyboardType = TextInputType.phone,
     this.textInputAction = TextInputAction.done,
-    this.enabled = true,
-    this.onChanged,
     this.textCapitalization = TextCapitalization.none,
-    this.autocorrect = false,
-    this.enableInteractiveSelection = false,
     this.toolbarOptions,
+    this.autoFocus = false,
+    this.autocorrect = false,
+    this.maxLength = 6,
+    this.maxLengthEnforcement,
+    this.onChanged,
+    this.onSubmitted,
+    this.inputFormatters,
+    this.enabled = true,
     this.autofillHints,
-    this.cursor,
-  })  : assert(length > 0),
+    this.enableInteractiveSelection = false,
+  })  : assert(maxLength > 0),
         assert(gutter == null || gutter >= 0),
         super(key: key);
-
-  /// 最大长度
-  final int length;
 
   /// 输入框格子之间的间距
   final double? gutter;
@@ -50,58 +52,64 @@ class DSPasswordInput extends StatefulWidget {
   /// 是否隐藏密码内容
   final bool mask;
 
-  /// 完成回调 [TextField.onSubmitted]
-  final ValueChanged<String>? onSubmitted;
+  /// 光标
+  final DSPasswordInputCursor? cursor;
 
-  /// 装饰
-  final DSPasswordInputDecoration? decoration;
-
-  /// 输入格式化 [TextField.inputFormatters]
-  final List<TextInputFormatter>? inputFormatters;
-
-  /// 键盘类型 [TextField.keyboardType]
-  final TextInputType keyboardType;
+  /// [TextField] props
 
   /// 控制器
   final TextEditingController? controller;
 
-  /// 自动聚焦 [TextField.autoFocus]
-  final bool autoFocus;
-
   /// 聚焦节点 [TextField.focusNode]
   final FocusNode? focusNode;
+
+  /// 装饰
+  final DSPasswordInputDecoration? decoration;
+
+  /// 键盘类型 [TextField.keyboardType]
+  final TextInputType keyboardType;
 
   /// 键盘动作 [TextField.textInputAction]
   final TextInputAction textInputAction;
 
-  /// 是否开启 [TextField.enabled]
-  final bool enabled;
-
-  /// 变更回调 [TextField.onChanged]
-  final ValueChanged<String>? onChanged;
-
   /// 文字大写 [TextField.textCapitalization]
   final TextCapitalization textCapitalization;
-
-  /// 自动更正 [TextField.autocorrect]
-  final bool autocorrect;
-
-  /// 是否开启复制粘贴 [TextField.enableInteractiveSelection]
-  final bool enableInteractiveSelection;
 
   /// 工具栏选项 [TextField.toolbarOptions]
   final ToolbarOptions? toolbarOptions;
 
+  /// 自动聚焦 [TextField.autoFocus]
+  final bool autoFocus;
+
+  /// 自动更正 [TextField.autocorrect]
+  final bool autocorrect;
+
+  /// 最大长度
+  final int maxLength;
+
+  ///
+  final MaxLengthEnforcement? maxLengthEnforcement;
+
+  /// 变更回调 [TextField.onChanged]
+  final ValueChanged<String>? onChanged;
+
+  /// 完成回调 [TextField.onSubmitted]
+  final ValueChanged<String>? onSubmitted;
+
+  /// 输入格式化 [TextField.inputFormatters]
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// 是否开启 [TextField.enabled]
+  final bool enabled;
+
   /// 自动填充提示 [TextField.autofillHints]
   final Iterable<String>? autofillHints;
 
-  /// 光标
-  final DSPasswordInputCursor? cursor;
+  /// 是否开启复制粘贴 [TextField.enableInteractiveSelection]
+  final bool enableInteractiveSelection;
 
   @override
-  State createState() {
-    return _DSPasswordInputState();
-  }
+  _DSPasswordInputState createState() => _DSPasswordInputState();
 }
 
 class _DSPasswordInputState extends State<DSPasswordInput>
@@ -113,14 +121,14 @@ class _DSPasswordInputState extends State<DSPasswordInput>
   TextEditingController? _controller;
 
   /// 光标动画控制器
-  late AnimationController _cursorFadeOpacityController;
+  AnimationController? _cursorFadeOpacityController;
 
   /// 光标通知
   final ValueNotifier<bool> _cursorVisibilityNotifier =
       ValueNotifier<bool>(true);
 
   /// 光标画笔
-  late _DSPasswordInputPainter _painter;
+  _DSPasswordInputPainter? _painter;
 
   /// 光标计数器
   Timer? _cursorTimer;
@@ -133,7 +141,7 @@ class _DSPasswordInputState extends State<DSPasswordInput>
 
   /// 控制器
   TextEditingController? get _effectiveController =>
-      widget.controller ?? _controller;
+      widget.controller ?? (_controller ??= TextEditingController());
 
   /// 文本变更
   void _textChanged() {
@@ -149,75 +157,67 @@ class _DSPasswordInputState extends State<DSPasswordInput>
 
   DSPasswordInputThemeData get _themeData => DSPasswordInputTheme.of(context);
 
-  double get _gutter => widget.gutter ?? _themeData.passwordInputGutter ?? 0;
+  double get _gutter => widget.gutter ?? 0;
 
   DSPasswordInputDecoration get _decoration {
-    final mask = widget.mask
-        ? DSPasswordInputMask(
-            showMaskText: true,
-          )
-        : null;
-    final DSPasswordInputDecoration boxLooseDecoration =
-        DSPasswordInputBoxLooseDecoration(
-      textStyle: _themeData.passwordInputTextStyle,
-      strokeWidth: _themeData.passwordInputBorderWidth!,
-      radius: Radius.circular(
-        _themeData.passwordInputBorderRadius!,
-      ),
-      colorBuilder: FixedColorBuilder(
-        _themeData.passwordInputBorderColor!,
-      ),
-      backgroundColorBuilder: FixedColorBuilder(
-        _themeData.passwordInputBackgroundColor!,
-      ),
-      space: _gutter,
-      mask: mask,
-    );
-    final DSPasswordInputDecoration boxTightDecoration =
-        DSPasswordInputBoxTightDecoration(
-      textStyle: _themeData.passwordInputTextStyle,
-      strokeWidth: _themeData.passwordInputBorderWidth!,
-      radius: Radius.circular(
-        _themeData.passwordInputBorderRadius!,
-      ),
-      colorBuilder: FixedColorBuilder(
-        _themeData.passwordInputBorderColor!,
-      ),
-      backgroundColorBuilder: FixedColorBuilder(
-        _themeData.passwordInputBackgroundColor!,
-      ),
-      mask: mask,
-    );
-    final decoration = widget.decoration ??
-        (_gutter > 0 ? boxLooseDecoration : boxTightDecoration);
+    late DSPasswordInputDecoration decoration;
+    if (widget.decoration != null) {
+      decoration = widget.decoration!;
+    }
+    final mask = widget.mask ? DSPasswordInputMask(showMaskText: true) : null;
+    if (widget.decoration == null) {
+      if (_gutter > 0) {
+        decoration = DSPasswordInputBoxLooseDecoration(
+          textStyle: _themeData.textStyle,
+          strokeWidth: _themeData.borderWidth!,
+          radius: Radius.circular(_themeData.borderRadius!),
+          colorBuilder:
+              DSPasswordInputFixedColorBuilder(_themeData.borderColor!),
+          backgroundColorBuilder:
+              DSPasswordInputFixedColorBuilder(_themeData.backgroundColor!),
+          space: _gutter,
+          mask: mask,
+        );
+      } else {
+        decoration = DSPasswordInputBoxTightDecoration(
+          textStyle: _themeData.textStyle,
+          strokeWidth: _themeData.borderWidth!,
+          radius: Radius.circular(_themeData.borderRadius!),
+          colorBuilder:
+              DSPasswordInputFixedColorBuilder(_themeData.borderColor!),
+          backgroundColorBuilder:
+              DSPasswordInputFixedColorBuilder(_themeData.backgroundColor!),
+          mask: mask,
+        );
+      }
+    }
     assert(decoration.hintText == null ||
-        decoration.hintText!.length == widget.length);
+        decoration.hintText!.length == widget.maxLength);
     assert(decoration is! DSPasswordInputSupportSpace ||
         (decoration is DSPasswordInputSupportSpace &&
                 (decoration as DSPasswordInputSupportSpace).getSpaces == null ||
             (decoration as DSPasswordInputSupportSpace).getSpaces!.length ==
-                widget.length - 1));
+                widget.maxLength - 1));
     return decoration;
   }
 
   DSPasswordInputCursor get _cursor =>
       widget.cursor ??
       DSPasswordInputCursor(
-        color: _themeData.passwordInputCursorColor!,
-        width: _themeData.passwordInputCursorWidth!,
-        height: _themeData.passwordInputCursorHeight,
-        fadeInDuration: _themeData.passwordInputCursorFadeInDuration!,
-        fadeOutDuration: _themeData.passwordInputCursorFadeOutDuration!,
-        fadeWaitForStartDuration:
-            _themeData.passwordInputCursorFadeWaitForStarDuration!,
+        color: _themeData.cursorColor!,
+        width: _themeData.cursorWidth!,
+        height: _themeData.cursorHeight,
+        fadeInDuration: _themeData.cursorFadeInDuration!,
+        fadeOutDuration: _themeData.cursorFadeOutDuration!,
+        fadeWaitForStartDuration: _themeData.cursorFadeWaitForStarDuration!,
         enabled: true,
       );
 
   /// 更新文本
   void _updateText() {
-    if (_effectiveController!.text.runes.length > widget.length) {
+    if (_effectiveController!.text.runes.length > widget.maxLength) {
       _text = String.fromCharCodes(
-          _effectiveController!.text.runes.take(widget.length));
+          _effectiveController!.text.runes.take(widget.maxLength));
     } else {
       _text = _effectiveController!.text;
     }
@@ -228,67 +228,48 @@ class _DSPasswordInputState extends State<DSPasswordInput>
   @override
   void initState() {
     super.initState();
-    _cursorFadeOpacityController =
-        AnimationController(vsync: this, duration: _cursor.fadeOutDuration);
-    _cursorFadeOpacityController.addListener(_onCursorColorTick);
-    _cursorVisibilityNotifier.value = _cursor.enabled;
-    _effectiveFocusNode.addListener(_handleFocusChanged);
-    if (widget.controller == null) {
-      _controller = TextEditingController();
-    }
-    _effectiveController!.addListener(_textChanged);
-    _updateText();
-    _startOrStopCursorTimerIfNeeded();
-  }
-
-  void _onCursorColorTick() {
-    if (_cursor.enabled) {
-      _cursorColor =
-          _cursor.color.withOpacity(_cursorFadeOpacityController.value);
-      _cursorVisibilityNotifier.value = _cursorFadeOpacityController.value > 0;
-      setState(() {});
-    }
   }
 
   @override
-  void dispose() {
-    _effectiveController!.removeListener(_textChanged);
-    _cursorFadeOpacityController.removeListener(_onCursorColorTick);
-    _stopCursorTimer();
-    _effectiveFocusNode.removeListener(_handleFocusChanged);
-    super.dispose();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 初始化
+    if (mounted && _cursorFadeOpacityController == null) {
+      _cursorFadeOpacityController =
+          AnimationController(vsync: this, duration: _cursor.fadeOutDuration);
+      _cursorFadeOpacityController!.addListener(_onCursorColorTick);
+      _cursorVisibilityNotifier.value = _cursor.enabled;
+      _effectiveFocusNode.addListener(_handleFocusChanged);
+      _effectiveController!.addListener(_textChanged);
+      _updateText();
+      _startOrStopCursorTimerIfNeeded();
+    }
   }
 
   @override
   void didUpdateWidget(DSPasswordInput oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    if (widget.controller == null && oldWidget.controller != null) {
+    // 控制器改变
+    if (widget.controller != oldWidget.controller) {
       oldWidget.controller!.removeListener(_textChanged);
-      _controller =
-          TextEditingController.fromValue(oldWidget.controller!.value);
-      _controller!.addListener(_textChanged);
-    } else if (widget.controller != null && oldWidget.controller == null) {
-      _controller!.removeListener(_textChanged);
-      _controller = null;
       widget.controller!.addListener(_textChanged);
       if (_text != widget.controller!.text) {
         _textChanged();
       }
-    } else if (widget.controller != oldWidget.controller) {
-      oldWidget.controller!.removeListener(_textChanged);
-      widget.controller!.addListener(_textChanged);
     }
 
-    if (_effectiveFocusNode != oldWidget.focusNode) {
+    // 聚焦改变
+    if (widget.focusNode != oldWidget.focusNode) {
       oldWidget.focusNode?.removeListener(_handleFocusChanged);
       _effectiveFocusNode.addListener(_handleFocusChanged);
     }
 
-    if (oldWidget.length > widget.length &&
-        _text.runes.length > widget.length) {
+    // 长度改变
+    if (oldWidget.maxLength > widget.maxLength &&
+        _text.runes.length > widget.maxLength) {
       setState(() {
-        _text = _text.substring(0, widget.length);
+        _text = _text.substring(0, widget.maxLength);
         _effectiveController!.text = _text;
         _effectiveController!.selection =
             TextSelection.collapsed(offset: _text.runes.length);
@@ -299,66 +280,116 @@ class _DSPasswordInputState extends State<DSPasswordInput>
   }
 
   @override
+  void dispose() {
+    _effectiveController!.removeListener(_textChanged);
+    _controller?.dispose();
+    _controller = null;
+    _cursorFadeOpacityController!.removeListener(_onCursorColorTick);
+    _cursorFadeOpacityController = null;
+    _effectiveFocusNode.removeListener(_handleFocusChanged);
+    _focusNode?.dispose();
+    _focusNode = null;
+    _stopCursorTimer();
+    super.dispose();
+  }
+
+  void _onCursorColorTick() {
+    if (_cursor.enabled && _cursorFadeOpacityController != null) {
+      _cursorColor =
+          _cursor.color.withOpacity(_cursorFadeOpacityController!.value);
+      _cursorVisibilityNotifier.value = _cursorFadeOpacityController!.value > 0;
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     _painter = _DSPasswordInputPainter(
       text: _text,
-      length: widget.length,
+      maxLength: widget.maxLength,
       decoration: _decoration,
       themeData: Theme.of(context),
       cursor: _cursor.copyWith(color: _cursorColor),
     );
-    return Row(
-      children: [
-        Column(
-          children: [
-            CustomPaint(
-              foregroundPainter: _painter,
-              child: TextField(
-                controller: _effectiveController,
-                style: TextStyle(
-                  color: Colors.transparent,
-                  fontSize: platformMiniFontSize(),
-                ),
-                showCursor: false,
-                autofillHints: widget.autofillHints,
-                autocorrect: widget.autocorrect,
-                textAlign: TextAlign.center,
-                toolbarOptions: widget.toolbarOptions,
-                enableInteractiveSelection: widget.enableInteractiveSelection,
-                maxLength: widget.length,
-                onSubmitted: widget.onSubmitted,
-                keyboardType: widget.keyboardType,
-                inputFormatters: widget.inputFormatters,
-                focusNode: _effectiveFocusNode,
-                autofocus: widget.autoFocus,
-                textInputAction: widget.textInputAction,
-                onChanged: widget.onChanged,
-                enabled: widget.enabled,
-                textCapitalization: widget.textCapitalization,
-                decoration: InputDecoration(
-                  counterText: '',
-                  errorText: _decoration.errorText,
-                  errorStyle: _decoration.errorTextStyle,
-                  enabled: false,
-                  border: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  errorBorder: InputBorder.none,
-                  focusedErrorBorder: InputBorder.none,
-                  disabledBorder: InputBorder.none,
-                ),
-              ),
-            ),
-          ],
+    return CustomPaint(
+      size: Size.fromHeight(_themeData.height!),
+      foregroundPainter: _painter,
+      child: TextField(
+        controller: _effectiveController,
+        focusNode: _effectiveFocusNode,
+        decoration: InputDecoration(
+          counterText: '',
+          errorText: _decoration.errorText,
+          errorStyle: _decoration.errorTextStyle,
+          enabled: false,
+          border: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          errorBorder: InputBorder.none,
+          focusedErrorBorder: InputBorder.none,
+          disabledBorder: InputBorder.none,
         ),
-      ],
+        keyboardType: widget.keyboardType,
+        textInputAction: widget.textInputAction,
+        textCapitalization: widget.textCapitalization,
+        style: TextStyle(
+          color: Colors.transparent,
+          fontSize: platformMiniFontSize(),
+        ),
+        // strutStyle: widget.strutStyle,
+        textAlign: TextAlign.center,
+        // textAlignVertical: widget.TextAlignVertical,
+        // textDirection: widget.textDirection,
+        // readOnly: widget.readOnly,
+        toolbarOptions: widget.toolbarOptions,
+        showCursor: false,
+        autofocus: widget.autoFocus,
+        // obscuringCharacter: widget.obscuringCharacter,
+        // obscureText: widget.obscureText,
+        autocorrect: widget.autocorrect,
+        // smartDashesType: widget.smartDashesType,
+        // smartQuotesType: widget.smartQuotesType,
+        // enableSuggestions: widget.enableSuggestions,
+        // maxLines: widget.maxLines,
+        // minLines: widget.minLines,
+        // expands: widget.expands,
+        maxLength: widget.maxLength,
+        maxLengthEnforcement: widget.maxLengthEnforcement,
+        onChanged: widget.onChanged,
+        // onEditingComplete: widget.onEditingComplete,
+        onSubmitted: widget.onSubmitted,
+        // onAppPrivateCommand: widget.onAppPrivateCommand,
+        inputFormatters: widget.inputFormatters,
+        enabled: widget.enabled,
+        // cursorWidth: widget.cursorWidth,
+        // cursorHeight: widget.cursorHeight,
+        // cursorRadius: widget.cursorRadius,
+        // cursorColor: widget.cursorColor,
+        // selectionHeightStyle: widget.selectionHeightStyle,
+        // selectionWidthStyle: widget.selectionWidthStyle,
+        // keyboardAppearance: widget.keyboardAppearance,
+        // scrollPadding: widget.scrollPadding,
+        // dragStartBehavior: widget.dragStartBehavior,
+        enableInteractiveSelection: widget.enableInteractiveSelection,
+        // selectionControls: widget.selectionControls,
+        // onTap: widget.onTap,
+        // mouseCursor: widget.mouseCursor,
+        // buildCounter: widget.buildCounter,
+        // scrollController: widget.scrollController,
+        // scrollPhysics: widget.scrollPhysics,
+        autofillHints: widget.autofillHints,
+        // clipBehavior: widget.clipBehavior,
+        // restorationId: widget.restorationId,
+        // enableIMEPersonalizedLearning:
+        //     widget.enableIMEPersonalizedLearning,
+      ),
     );
   }
 
   void _cursorTick(Timer timer) {
     _targetCursorVisibility = !_targetCursorVisibility;
     final double targetOpacity = _targetCursorVisibility ? 1.0 : 0.0;
-    _cursorFadeOpacityController.animateTo(targetOpacity,
+    _cursorFadeOpacityController?.animateTo(targetOpacity,
         curve: Curves.easeOut);
   }
 
@@ -370,7 +401,7 @@ class _DSPasswordInputState extends State<DSPasswordInput>
 
   void _startCursorTimer() {
     _targetCursorVisibility = true;
-    _cursorFadeOpacityController.value = 1.0;
+    _cursorFadeOpacityController?.value = 1.0;
     _cursorTimer =
         Timer.periodic(_cursor.fadeWaitForStartDuration, _cursorWaitForStart);
   }
@@ -379,10 +410,12 @@ class _DSPasswordInputState extends State<DSPasswordInput>
     _cursorTimer?.cancel();
     _cursorTimer = null;
     _targetCursorVisibility = false;
-    _cursorFadeOpacityController.value = 0.0;
-    if (EditableText.debugDeterministicCursor) return;
-    _cursorFadeOpacityController.stop();
-    _cursorFadeOpacityController.value = 0.0;
+    _cursorFadeOpacityController?.value = 0.0;
+    if (EditableText.debugDeterministicCursor) {
+      return;
+    }
+    _cursorFadeOpacityController?.stop();
+    _cursorFadeOpacityController?.value = 0.0;
   }
 
   void _startOrStopCursorTimerIfNeeded() {
@@ -410,12 +443,12 @@ class DSPasswordInputForm extends FormField<String> {
     Key? key,
     this.controller,
     String? initialValue,
-    this.length = 6,
+    this.maxLength = 6,
     ValueChanged<String>? onSubmitted,
     DSPasswordInputDecoration decoration =
         const DSPasswordInputBoxLooseDecoration(
-      colorBuilder: FixedColorBuilder(Colors.blue),
-      backgroundColorBuilder: FixedColorBuilder(Colors.white),
+      colorBuilder: DSPasswordInputFixedColorBuilder(Colors.blue),
+      backgroundColorBuilder: DSPasswordInputFixedColorBuilder(Colors.white),
     ),
     List<TextInputFormatter>? inputFormatters,
     TextInputType keyboardType = TextInputType.phone,
@@ -446,7 +479,7 @@ class DSPasswordInputForm extends FormField<String> {
             enabled: enabled,
             builder: (FormFieldState<String> field) {
               return DSPasswordInput(
-                length: length,
+                maxLength: maxLength,
                 onSubmitted: onSubmitted,
                 decoration: decoration.copyWith(errorText: field.errorText),
                 inputFormatters: inputFormatters,
@@ -471,7 +504,7 @@ class DSPasswordInputForm extends FormField<String> {
   final TextEditingController? controller;
 
   /// 最大长度
-  final int length;
+  final int maxLength;
 
   @override
   _DSPasswordInputFormState createState() => _DSPasswordInputFormState();
@@ -516,10 +549,10 @@ class _DSPasswordInputFormState extends FormFieldState<String> {
       widget.controller!.addListener(_handleControllerChanged);
     }
 
-    if (oldWidget.length > widget.length &&
-        value!.runes.length > widget.length) {
+    if (oldWidget.maxLength > widget.maxLength &&
+        value!.runes.length > widget.maxLength) {
       setState(() {
-        setValue(value!.substring(0, widget.length));
+        setValue(value!.substring(0, widget.maxLength));
         _effectiveController!.text = value!;
         _effectiveController!.selection = TextSelection.collapsed(
           offset: value!.runes.length,
@@ -544,9 +577,9 @@ class _DSPasswordInputFormState extends FormFieldState<String> {
 
   @override
   void didChange(String? value) {
-    if (value!.runes.length > widget.length) {
+    if (value!.runes.length > widget.maxLength) {
       super.didChange(String.fromCharCodes(
-        value.runes.take(widget.length),
+        value.runes.take(widget.maxLength),
       ));
     } else {
       super.didChange(value);
@@ -562,7 +595,7 @@ class _DSPasswordInputFormState extends FormFieldState<String> {
 
 class _DSPasswordInputPainter extends CustomPainter {
   final String text;
-  final int length;
+  final int maxLength;
   final DSPasswordInputDecorationType type;
   final DSPasswordInputDecoration decoration;
   final ThemeData themeData;
@@ -570,7 +603,7 @@ class _DSPasswordInputPainter extends CustomPainter {
 
   _DSPasswordInputPainter({
     required this.text,
-    required this.length,
+    required this.maxLength,
     required DSPasswordInputDecoration decoration,
     this.type = DSPasswordInputDecorationType.boxTight,
     required this.themeData,
@@ -591,12 +624,12 @@ class _DSPasswordInputPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    decoration.draw(canvas, size, text, length, cursor);
+    decoration.draw(canvas, size, text, maxLength, cursor);
   }
 
   _DSPasswordInputPainter copyWith({
     String? text,
-    int? length,
+    int? maxLength,
     DSPasswordInputDecoration? decoration,
     DSPasswordInputDecorationType? type,
     ThemeData? themeData,
@@ -604,7 +637,7 @@ class _DSPasswordInputPainter extends CustomPainter {
   }) =>
       _DSPasswordInputPainter(
         text: text ?? this.text,
-        length: length ?? this.length,
+        maxLength: maxLength ?? this.maxLength,
         decoration: decoration ?? this.decoration,
         type: type ?? this.type,
         themeData: themeData ?? this.themeData,
@@ -617,7 +650,7 @@ class _DSPasswordInputPainter extends CustomPainter {
       other is _DSPasswordInputPainter &&
           runtimeType == other.runtimeType &&
           text == other.text &&
-          length == other.length &&
+          maxLength == other.maxLength &&
           type == other.type &&
           decoration == other.decoration &&
           themeData == other.themeData &&
@@ -626,7 +659,7 @@ class _DSPasswordInputPainter extends CustomPainter {
   @override
   int get hashCode =>
       text.hashCode ^
-      length.hashCode ^
+      maxLength.hashCode ^
       type.hashCode ^
       decoration.hashCode ^
       themeData.hashCode ^

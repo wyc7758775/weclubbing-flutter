@@ -91,7 +91,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
             Get.back<dynamic>();
           },
           child: DSIcon(
-            icon: WBIcons.icon_arrow_left,
+            icon: WBIcons.icon_back_fill,
             color: DSColors.black,
             size: 20,
           ),
@@ -212,7 +212,7 @@ class _BenchmarkingBusinessState extends State<BenchmarkingBusiness>
                           ),
                         ),
                         DSIcon(
-                            icon: WBIcons.icon_arrow_right,
+                            icon: WBIcons.icon_forward_fill,
                             color: DSColors.black),
                       ],
                     ),

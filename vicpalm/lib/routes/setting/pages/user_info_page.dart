@@ -124,6 +124,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                     onPress: _selectBirthday,
                   ),
                   DSCell(
+                    border: false,
                     title: '个人简介',
                     labelWidget: Container(
                       margin: const EdgeInsets.only(top: 12),
@@ -135,7 +136,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                         child: TextField(
                           controller: controller.editUserIntroTextController,
                           maxLines: 5,
-                          style: context.t15,
+                          style: context.t15.fw500,
                           maxLength: 50,
                           decoration: InputDecoration(
                             contentPadding: const EdgeInsets.all(12),
