@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/helpers/extend_theme.dart';
-import 'package:weclubbing_design/widgets/swipe/swipe_theme.dart';
 
 /// swipe外层样式
-class DSSwipeContainerStyles extends ExtendTheme<DSSwipeTheme> {
+class DSSwipeContainerStyles {
   /// 构造
   DSSwipeContainerStyles({
     this.padding,

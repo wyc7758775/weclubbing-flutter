@@ -48,8 +48,8 @@ class BankCardDetails extends GetView<BankCardController> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "修改持卡信息",
+                  Text(
+                    "修改持卡信息",
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   ),
                   Icon(
@@ -71,8 +71,8 @@ class BankCardDetails extends GetView<BankCardController> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DSText(
-                    data: "解除绑定",
+                  Text(
+                    "解除绑定",
                     style: TextStyle(color: DSColors.red, fontSize: 14),
                   ),
                   Icon(

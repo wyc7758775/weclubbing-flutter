@@ -75,8 +75,8 @@ class DSGridItem extends StatelessWidget {
     final double _size = scope.constraints.maxWidth / parent.columnNum;
 
     final _surround = parent.border && parent.gutter > 0.0;
-    final _borderColor = gridThemeData.borderColor ?? Colors.transparent;
-    final _borderWidth = gridThemeData.borderWidth ?? 0;
+    final _borderColor = gridThemeData.borderColor!;
+    final _borderWidth = gridThemeData.borderWidth!;
     final _borderSide = BorderSide(color: _borderColor, width: _borderWidth);
     final _decoration = parent.border
         ? decoration ??
@@ -92,13 +92,12 @@ class DSGridItem extends StatelessWidget {
 
     final _buttonThemeData = DSButtonThemeData(
       buttonMediumSizeHeight: gridThemeData.itemHeight,
-      buttonNormalTypeColor: gridThemeData.itemColor,
+      buttonNormalTypeTextColor: gridThemeData.itemColor,
       buttonNormalTypeBackgroundColor: gridThemeData.itemContentBackgroundColor,
       buttonNormalTypeHighlightColor: gridThemeData.itemContentActiveColor,
     ).merge(buttonThemeData);
     final _width = _size;
-    final _height =
-        (parent.square ? _size : gridThemeData.itemHeight) ?? double.infinity;
+    final _height = parent.square ? _size : gridThemeData.itemHeight!;
 
     return DSButtonTheme.merge(
       data: _buttonThemeData,
@@ -164,7 +163,7 @@ class DSGridItem extends StatelessWidget {
       _icon = DSIcon(
         icon: icon,
         iconUrl: iconUrl,
-        size: parent.iconSize ?? gridThemeData.itemIconSize,
+        size: parent.iconSize,
         color: gridThemeData.itemColor,
         dot: dot,
         badge: badge,
@@ -182,15 +181,12 @@ class DSGridItem extends StatelessWidget {
       return textWidget!;
     }
     if (text != null) {
-      final themeData = DSTheme.of(context);
       final gridThemeData = DSGridTheme.of(context);
-      final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
-          .copyWith(
-            fontSize: gridThemeData.itemFontSize,
-            color: gridThemeData.itemColor,
-          )
-          .merge(textStyle);
-      return DSText(data: text, style: _textStyle);
+      final _textStyle = TextStyle(
+        fontSize: gridThemeData.itemFontSize,
+        color: gridThemeData.itemColor,
+      ).merge(textStyle).adaptTextStyle;
+      return Text(text!, style: _textStyle);
     }
     return const SizedBox.shrink();
   }

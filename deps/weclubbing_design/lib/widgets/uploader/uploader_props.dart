@@ -10,7 +10,7 @@ class DSUploaderProps {
     this.showDeleteWhenUploading = true,
     this.showUpload = true,
     this.showUploadWhenMaxCount = true,
-    this.uploadIcon = DSIcons.plus,
+    this.uploadIcon,
     this.uploadIconWidget,
     this.uploadText = '上传',
     this.uploadTextWidget,
@@ -54,7 +54,7 @@ class DSUploaderProps {
   final bool showUploadWhenMaxCount;
 
   /// 上传区域图标
-  final IconData uploadIcon;
+  final IconData? uploadIcon;
 
   /// 上传区域图标组件
   final Widget? uploadIconWidget;
@@ -136,7 +136,6 @@ class DSUploaderProps {
     Widget? uploadWidget,
     DSGridThemeData? gridThemeData,
 
-
     /// [DSGrid]
     int? columnNum,
     double? iconSize,
@@ -154,9 +153,11 @@ class DSUploaderProps {
       value: value ?? this.value,
       disabled: disabled ?? this.disabled,
       deletable: deletable ?? this.deletable,
-      showDeleteWhenUploading: showDeleteWhenUploading ?? this.showDeleteWhenUploading,
+      showDeleteWhenUploading:
+          showDeleteWhenUploading ?? this.showDeleteWhenUploading,
       showUpload: showUpload ?? this.showUpload,
-      showUploadWhenMaxCount: showUploadWhenMaxCount ?? this.showUploadWhenMaxCount,
+      showUploadWhenMaxCount:
+          showUploadWhenMaxCount ?? this.showUploadWhenMaxCount,
       uploadIcon: uploadIcon ?? this.uploadIcon,
       uploadIconWidget: uploadIconWidget ?? this.uploadIconWidget,
       uploadText: uploadText ?? this.uploadText,
@@ -169,17 +170,17 @@ class DSUploaderProps {
       gridThemeData: gridThemeData ?? this.gridThemeData,
 
       /// [DSGrid]
-      columnNum:columnNum ?? this.columnNum,
-      iconSize:iconSize ?? this.iconSize,
-      gutter:gutter ?? this.gutter,
-      border:border ?? this.border,
-      center:center ?? this.center,
-      square:square ?? this.square,
-      clickable:clickable ?? this.clickable,
-      scrollable:scrollable ?? this.scrollable,
-      showScrollBar:showScrollBar ?? this.showScrollBar,
-      scrollableLineNum:scrollableLineNum ?? this.scrollableLineNum,
-      contentDirection:contentDirection ?? this.contentDirection,
+      columnNum: columnNum ?? this.columnNum,
+      iconSize: iconSize ?? this.iconSize,
+      gutter: gutter ?? this.gutter,
+      border: border ?? this.border,
+      center: center ?? this.center,
+      square: square ?? this.square,
+      clickable: clickable ?? this.clickable,
+      scrollable: scrollable ?? this.scrollable,
+      showScrollBar: showScrollBar ?? this.showScrollBar,
+      scrollableLineNum: scrollableLineNum ?? this.scrollableLineNum,
+      contentDirection: contentDirection ?? this.contentDirection,
     );
   }
 

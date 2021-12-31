@@ -168,12 +168,13 @@ class LiveGoodsView extends StatelessWidget {
                           width: 3,
                         ),
                         Expanded(
-                            child: DSText(
-                          data: item.name,
-                          style: context.t12.color_white(context),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        )),
+                          child: Text(
+                            item.name ?? '',
+                            style: context.t12.color_white(context),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
                       ],
                     ),
                   ],

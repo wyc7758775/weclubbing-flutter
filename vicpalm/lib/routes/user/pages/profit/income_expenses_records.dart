@@ -212,8 +212,8 @@ class IncomeExpensesRecords extends GetView<ProfitController> {
                   Obx(() {
                     return Container(
                       margin: const EdgeInsets.only(right: 13),
-                      child: DSText(
-                        data: typeList[typeIndex.value]["title"].toString(),
+                      child: Text(
+                        typeList[typeIndex.value]["title"].toString(),
                         style: TextStyle(
                             color: DSColors.primaryColor, fontSize: 14),
                       ),

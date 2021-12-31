@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/field/field.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/user/bindings/profit_binding.dart';
 export 'package:com_weclubbing_vicpalm/routes/user/constants/page_keys.dart';
@@ -48,15 +47,15 @@ class ResetPaymentPassword extends GetView<PaymentPasswordController> {
               height: 45,
               child: Row(
                 children: [
-                  DSText(
-                    data: "认证手机号",
+                  Text(
+                    "认证手机号",
                     style: TextStyle(fontSize: 14, color: DSColors.black),
                   ),
                   const SizedBox(
                     width: 14,
                   ),
-                  DSText(
-                    data: "13*******333",
+                  Text(
+                    "13*******333",
                     style: TextStyle(color: DSColors.black, fontSize: 14),
                   ),
                 ],
@@ -105,8 +104,8 @@ class ResetPaymentPassword extends GetView<PaymentPasswordController> {
                     color: DSColors.primaryColor,
                   ),
                   child: Center(
-                    child: DSText(
-                      data: "重置密码",
+                    child: Text(
+                      "重置密码",
                       style: TextStyle(color: DSColors.white, fontSize: 16),
                     ),
                   ),

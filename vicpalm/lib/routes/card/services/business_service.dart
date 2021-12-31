@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
@@ -642,6 +643,34 @@ mixin BusinessCardService {
     } catch (error) {
       Logger().debug(
         'updateExchangeClerkApply ',
+        error: error,
+      );
+    }
+  }
+
+  /// 获取合伙人销售数据
+  /// @storeCode: 企业code
+  /// @userCode: 用户信息code
+  Future<BusinessTeamPartnerInfoEntity?> getPartnerInfo({
+    required String storeCode,
+    required String userCode,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<BusinessTeamPartnerInfoEntity>(
+        path: MyCardApi.getPartnerInfo,
+        query: <String, String>{
+          'userCode': userCode,
+          'storeCode': storeCode,
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getPartnerInfo',
         error: error,
       );
     }

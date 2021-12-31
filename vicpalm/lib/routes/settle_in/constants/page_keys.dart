@@ -12,6 +12,9 @@ class SettlePageKeys {
   /// 入驻引导填写信息
   static const String settleInWebView = '/settleInWebView';
 
+  /// 分布支付
+  static const String settleInStepInfo = '/settleInStepInfo';
+
   /// 入驻提交页面
   static const String settleInSubmit = '/settleInSubmit';
 

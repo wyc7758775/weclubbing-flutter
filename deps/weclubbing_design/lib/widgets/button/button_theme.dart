@@ -19,14 +19,17 @@ class DSButtonThemeData with Diagnosticable {
     this.buttonSmallSizePaddingHorizontal,
     this.buttonNormalTypeBackgroundColor,
     this.buttonNormalTypeHighlightColor,
-    this.buttonNormalTypeColor,
+    this.buttonNormalTypeTextColor,
+    this.buttonNormalTypeHighlightTextColor,
     this.buttonPrimaryTypeBackgroundColor,
     this.buttonPrimaryTypeHighlightColor,
-    this.buttonPrimaryTypeColor,
+    this.buttonPrimaryTypeTextColor,
+    this.buttonPrimaryTypeHighlightTextColor,
     this.buttonPlainBackgroundColor,
-    this.buttonPlainColor,
+    this.buttonPlainTextColor,
+    this.buttonPlainHighlightTextColor,
     this.buttonDisabledBackgroundColor,
-    this.buttonDisabledColor,
+    this.buttonDisabledTextColor,
     this.buttonLoadingSpacer,
   });
 
@@ -40,20 +43,23 @@ class DSButtonThemeData with Diagnosticable {
     this.buttonMediumSizeFontSize = 12,
     this.buttonMediumSizePaddingVertical = 6,
     this.buttonMediumSizePaddingHorizontal = 16,
-    this.buttonSmallSizeHeight = 20,
-    this.buttonSmallSizeFontSize = 10,
+    this.buttonSmallSizeHeight = 24,
+    this.buttonSmallSizeFontSize = 12,
     this.buttonSmallSizePaddingVertical = 2,
-    this.buttonSmallSizePaddingHorizontal = 8,
+    this.buttonSmallSizePaddingHorizontal = 16,
     this.buttonNormalTypeBackgroundColor = const Color(0xFFF1F2F5),
-    this.buttonNormalTypeHighlightColor = const Color(0xFFF8F8F8),
-    this.buttonNormalTypeColor = const Color(0xFF27292B),
+    this.buttonNormalTypeHighlightColor = const Color(0xFF0651FF),
+    this.buttonNormalTypeTextColor = const Color(0xFF27292B),
+    this.buttonNormalTypeHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonPrimaryTypeBackgroundColor = const Color(0xFF2E6DFF),
-    this.buttonPrimaryTypeHighlightColor = const Color(0xFF5ABDFF),
-    this.buttonPrimaryTypeColor = const Color(0xFFFFFFFF),
+    this.buttonPrimaryTypeHighlightColor = const Color(0xFF0651FF),
+    this.buttonPrimaryTypeTextColor = const Color(0xFFFFFFFF),
+    this.buttonPrimaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonPlainBackgroundColor = const Color(0xFFFFFFFF),
-    this.buttonPlainColor = const Color(0xFF27292B),
+    this.buttonPlainTextColor = const Color(0xFF858C96),
+    this.buttonPlainHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonDisabledBackgroundColor = const Color(0xFFF8F8F8),
-    this.buttonDisabledColor = const Color(0xFFABB1B8),
+    this.buttonDisabledTextColor = const Color(0xFF767E89),
     this.buttonLoadingSpacer = 12,
   });
 
@@ -67,20 +73,23 @@ class DSButtonThemeData with Diagnosticable {
     this.buttonMediumSizeFontSize = 12,
     this.buttonMediumSizePaddingVertical = 6,
     this.buttonMediumSizePaddingHorizontal = 16,
-    this.buttonSmallSizeHeight = 20,
-    this.buttonSmallSizeFontSize = 10,
+    this.buttonSmallSizeHeight = 24,
+    this.buttonSmallSizeFontSize = 12,
     this.buttonSmallSizePaddingVertical = 2,
-    this.buttonSmallSizePaddingHorizontal = 8,
+    this.buttonSmallSizePaddingHorizontal = 16,
     this.buttonNormalTypeBackgroundColor = const Color(0xFFF1F2F5),
-    this.buttonNormalTypeHighlightColor = const Color(0xFF2E6DFF),
-    this.buttonNormalTypeColor = const Color(0xFF27292B),
+    this.buttonNormalTypeHighlightColor = const Color(0xFF0651FF),
+    this.buttonNormalTypeTextColor = const Color(0xFF27292B),
+    this.buttonNormalTypeHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonPrimaryTypeBackgroundColor = const Color(0xFF2E6DFF),
-    this.buttonPrimaryTypeHighlightColor = const Color(0xFF2E6DFF),
-    this.buttonPrimaryTypeColor = const Color(0xFFFFFFFF),
+    this.buttonPrimaryTypeHighlightColor = const Color(0xFF0651FF),
+    this.buttonPrimaryTypeTextColor = const Color(0xFFFFFFFF),
+    this.buttonPrimaryTypeHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonPlainBackgroundColor = const Color(0xFFFFFFFF),
-    this.buttonPlainColor = const Color(0xFF27292B),
+    this.buttonPlainTextColor = const Color(0xFF858C96),
+    this.buttonPlainHighlightTextColor = const Color(0xFFFFFFFF),
     this.buttonDisabledBackgroundColor = const Color(0xFFF8F8F8),
-    this.buttonDisabledColor = const Color(0xFFABB1B8),
+    this.buttonDisabledTextColor = const Color(0xFF767E89),
     this.buttonLoadingSpacer = 12,
   });
 
@@ -127,7 +136,10 @@ class DSButtonThemeData with Diagnosticable {
   final Color? buttonNormalTypeHighlightColor;
 
   /// 默认按钮字体颜色
-  final Color? buttonNormalTypeColor;
+  final Color? buttonNormalTypeTextColor;
+
+  /// 默认按钮字体高亮颜色
+  final Color? buttonNormalTypeHighlightTextColor;
 
   /// 主要按钮背景颜色
   final Color? buttonPrimaryTypeBackgroundColor;
@@ -136,19 +148,25 @@ class DSButtonThemeData with Diagnosticable {
   final Color? buttonPrimaryTypeHighlightColor;
 
   /// 主要按钮字体颜色
-  final Color? buttonPrimaryTypeColor;
+  final Color? buttonPrimaryTypeTextColor;
+
+  /// 主要按钮字体高亮颜色
+  final Color? buttonPrimaryTypeHighlightTextColor;
 
   /// 镂空按钮背景颜色
   final Color? buttonPlainBackgroundColor;
 
   /// 镂空按钮字体颜色
-  final Color? buttonPlainColor;
+  final Color? buttonPlainTextColor;
+
+  /// 镂空按钮字体高亮颜色
+  final Color? buttonPlainHighlightTextColor;
 
   /// 禁用按钮背景颜色
   final Color? buttonDisabledBackgroundColor;
 
   /// 禁用按钮字体颜色
-  final Color? buttonDisabledColor;
+  final Color? buttonDisabledTextColor;
 
   /// 加载与文字间距
   final double? buttonLoadingSpacer;
@@ -169,14 +187,17 @@ class DSButtonThemeData with Diagnosticable {
     double? buttonSmallSizePaddingHorizontal,
     Color? buttonNormalTypeBackgroundColor,
     Color? buttonNormalTypeHighlightColor,
-    Color? buttonNormalTypeColor,
+    Color? buttonNormalTypeTextColor,
+    Color? buttonNormalTypeHighlightTextColor,
     Color? buttonPrimaryTypeBackgroundColor,
     Color? buttonPrimaryTypeHighlightColor,
-    Color? buttonPrimaryTypeColor,
+    Color? buttonPrimaryTypeTextColor,
+    Color? buttonPrimaryTypeHighlightTextColor,
     Color? buttonPlainBackgroundColor,
-    Color? buttonPlainColor,
+    Color? buttonPlainTextColor,
+    Color? buttonPlainHighlightTextColor,
     Color? buttonDisabledBackgroundColor,
-    Color? buttonDisabledColor,
+    Color? buttonDisabledTextColor,
     double? buttonLoadingSpacer,
   }) {
     return DSButtonThemeData(
@@ -208,20 +229,28 @@ class DSButtonThemeData with Diagnosticable {
           this.buttonNormalTypeBackgroundColor,
       buttonNormalTypeHighlightColor:
           buttonNormalTypeHighlightColor ?? this.buttonNormalTypeHighlightColor,
-      buttonNormalTypeColor:
-          buttonNormalTypeColor ?? this.buttonNormalTypeColor,
+      buttonNormalTypeTextColor:
+          buttonNormalTypeTextColor ?? this.buttonNormalTypeTextColor,
+      buttonNormalTypeHighlightTextColor: buttonNormalTypeHighlightTextColor ??
+          this.buttonNormalTypeHighlightTextColor,
       buttonPrimaryTypeBackgroundColor: buttonPrimaryTypeBackgroundColor ??
           this.buttonPrimaryTypeBackgroundColor,
       buttonPrimaryTypeHighlightColor: buttonPrimaryTypeHighlightColor ??
           this.buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeColor:
-          buttonPrimaryTypeColor ?? this.buttonPrimaryTypeColor,
+      buttonPrimaryTypeTextColor:
+          buttonPrimaryTypeTextColor ?? this.buttonPrimaryTypeTextColor,
+      buttonPrimaryTypeHighlightTextColor:
+          buttonPrimaryTypeHighlightTextColor ??
+              this.buttonPrimaryTypeHighlightTextColor,
       buttonPlainBackgroundColor:
           buttonPlainBackgroundColor ?? this.buttonPlainBackgroundColor,
-      buttonPlainColor: buttonPlainColor ?? this.buttonPlainColor,
+      buttonPlainTextColor: buttonPlainTextColor ?? this.buttonPlainTextColor,
+      buttonPlainHighlightTextColor:
+          buttonPlainHighlightTextColor ?? this.buttonPlainHighlightTextColor,
       buttonDisabledBackgroundColor:
           buttonDisabledBackgroundColor ?? this.buttonDisabledBackgroundColor,
-      buttonDisabledColor: buttonDisabledColor ?? this.buttonDisabledColor,
+      buttonDisabledTextColor:
+          buttonDisabledTextColor ?? this.buttonDisabledTextColor,
       buttonLoadingSpacer: buttonLoadingSpacer ?? this.buttonLoadingSpacer,
     );
   }
@@ -244,14 +273,19 @@ class DSButtonThemeData with Diagnosticable {
       buttonSmallSizePaddingHorizontal: other?.buttonSmallSizePaddingHorizontal,
       buttonNormalTypeBackgroundColor: other?.buttonNormalTypeBackgroundColor,
       buttonNormalTypeHighlightColor: other?.buttonNormalTypeHighlightColor,
-      buttonNormalTypeColor: other?.buttonNormalTypeColor,
+      buttonNormalTypeTextColor: other?.buttonNormalTypeTextColor,
+      buttonNormalTypeHighlightTextColor:
+          other?.buttonNormalTypeHighlightTextColor,
       buttonPrimaryTypeBackgroundColor: other?.buttonPrimaryTypeBackgroundColor,
       buttonPrimaryTypeHighlightColor: other?.buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeColor: other?.buttonPrimaryTypeColor,
+      buttonPrimaryTypeTextColor: other?.buttonPrimaryTypeTextColor,
+      buttonPrimaryTypeHighlightTextColor:
+          other?.buttonPrimaryTypeHighlightTextColor,
       buttonPlainBackgroundColor: other?.buttonPlainBackgroundColor,
-      buttonPlainColor: other?.buttonPlainColor,
+      buttonPlainTextColor: other?.buttonPlainTextColor,
+      buttonPlainHighlightTextColor: other?.buttonPlainHighlightTextColor,
       buttonDisabledBackgroundColor: other?.buttonDisabledBackgroundColor,
-      buttonDisabledColor: other?.buttonDisabledColor,
+      buttonDisabledTextColor: other?.buttonDisabledTextColor,
       buttonLoadingSpacer: other?.buttonLoadingSpacer,
     );
   }
@@ -305,8 +339,12 @@ class DSButtonThemeData with Diagnosticable {
           a?.buttonNormalTypeHighlightColor,
           b?.buttonNormalTypeHighlightColor,
           t),
-      buttonNormalTypeColor:
-          Color.lerp(a?.buttonNormalTypeColor, b?.buttonNormalTypeColor, t),
+      buttonNormalTypeTextColor: Color.lerp(
+          a?.buttonNormalTypeTextColor, b?.buttonNormalTypeTextColor, t),
+      buttonNormalTypeHighlightTextColor: Color.lerp(
+          a?.buttonNormalTypeHighlightTextColor,
+          b?.buttonNormalTypeHighlightTextColor,
+          t),
       buttonPrimaryTypeBackgroundColor: Color.lerp(
           a?.buttonPrimaryTypeBackgroundColor,
           b?.buttonPrimaryTypeBackgroundColor,
@@ -315,17 +353,26 @@ class DSButtonThemeData with Diagnosticable {
           a?.buttonPrimaryTypeHighlightColor,
           b?.buttonPrimaryTypeHighlightColor,
           t),
-      buttonPrimaryTypeColor:
-          Color.lerp(a?.buttonPrimaryTypeColor, b?.buttonPrimaryTypeColor, t),
+      buttonPrimaryTypeTextColor: Color.lerp(
+          a?.buttonPrimaryTypeTextColor, b?.buttonPrimaryTypeTextColor, t),
+      buttonPrimaryTypeHighlightTextColor: Color.lerp(
+          a?.buttonPrimaryTypeHighlightTextColor,
+          b?.buttonPrimaryTypeHighlightTextColor,
+          t),
       buttonPlainBackgroundColor: Color.lerp(
           a?.buttonPlainBackgroundColor, b?.buttonPlainBackgroundColor, t),
-      buttonPlainColor: Color.lerp(a?.buttonPlainColor, b?.buttonPlainColor, t),
+      buttonPlainTextColor:
+          Color.lerp(a?.buttonPlainTextColor, b?.buttonPlainTextColor, t),
+      buttonPlainHighlightTextColor: Color.lerp(
+          a?.buttonPlainHighlightTextColor,
+          b?.buttonPlainHighlightTextColor,
+          t),
       buttonDisabledBackgroundColor: Color.lerp(
           a?.buttonDisabledBackgroundColor,
           b?.buttonDisabledBackgroundColor,
           t),
-      buttonDisabledColor:
-          Color.lerp(a?.buttonDisabledColor, b?.buttonDisabledColor, t),
+      buttonDisabledTextColor:
+          Color.lerp(a?.buttonDisabledTextColor, b?.buttonDisabledTextColor, t),
       buttonLoadingSpacer:
           lerpDouble(a?.buttonLoadingSpacer, b?.buttonLoadingSpacer, t),
     );
@@ -348,14 +395,17 @@ class DSButtonThemeData with Diagnosticable {
       buttonSmallSizePaddingHorizontal,
       buttonNormalTypeBackgroundColor,
       buttonNormalTypeHighlightColor,
-      buttonNormalTypeColor,
+      buttonNormalTypeTextColor,
+      buttonNormalTypeHighlightTextColor,
       buttonPrimaryTypeBackgroundColor,
       buttonPrimaryTypeHighlightColor,
-      buttonPrimaryTypeColor,
+      buttonPrimaryTypeTextColor,
+      buttonPrimaryTypeHighlightTextColor,
       buttonPlainBackgroundColor,
-      buttonPlainColor,
+      buttonPlainTextColor,
+      buttonPlainHighlightTextColor,
       buttonDisabledBackgroundColor,
-      buttonDisabledColor,
+      buttonDisabledTextColor,
       buttonLoadingSpacer,
     ];
     return hashList(values);
@@ -388,16 +438,21 @@ class DSButtonThemeData with Diagnosticable {
             buttonNormalTypeBackgroundColor &&
         other.buttonNormalTypeHighlightColor ==
             buttonNormalTypeHighlightColor &&
-        other.buttonNormalTypeColor == buttonNormalTypeColor &&
+        other.buttonNormalTypeTextColor == buttonNormalTypeTextColor &&
+        other.buttonNormalTypeHighlightTextColor ==
+            buttonNormalTypeHighlightTextColor &&
         other.buttonPrimaryTypeBackgroundColor ==
             buttonPrimaryTypeBackgroundColor &&
         other.buttonPrimaryTypeHighlightColor ==
             buttonPrimaryTypeHighlightColor &&
-        other.buttonPrimaryTypeColor == buttonPrimaryTypeColor &&
+        other.buttonPrimaryTypeTextColor == buttonPrimaryTypeTextColor &&
+        other.buttonPrimaryTypeHighlightTextColor ==
+            buttonPrimaryTypeHighlightTextColor &&
         other.buttonPlainBackgroundColor == buttonPlainBackgroundColor &&
-        other.buttonPlainColor == buttonPlainColor &&
+        other.buttonPlainTextColor == buttonPlainTextColor &&
+        other.buttonPlainHighlightTextColor == buttonPlainHighlightTextColor &&
         other.buttonDisabledBackgroundColor == buttonDisabledBackgroundColor &&
-        other.buttonDisabledColor == buttonDisabledColor &&
+        other.buttonDisabledTextColor == buttonDisabledTextColor &&
         other.buttonLoadingSpacer == buttonLoadingSpacer;
   }
 
@@ -447,7 +502,11 @@ class DSButtonThemeData with Diagnosticable {
         'buttonNormalTypeHighlightColor', buttonNormalTypeHighlightColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonNormalTypeColor', buttonNormalTypeColor,
+        'buttonNormalTypeTextColor', buttonNormalTypeTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'buttonNormalTypeHighlightTextColor',
+        buttonNormalTypeHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'buttonPrimaryTypeBackgroundColor', buttonPrimaryTypeBackgroundColor,
@@ -456,19 +515,26 @@ class DSButtonThemeData with Diagnosticable {
         'buttonPrimaryTypeHighlightColor', buttonPrimaryTypeHighlightColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPrimaryTypeColor', buttonPrimaryTypeColor,
+        'buttonPrimaryTypeTextColor', buttonPrimaryTypeTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'buttonPrimaryTypeHighlightTextColor',
+        buttonPrimaryTypeHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'buttonPlainBackgroundColor', buttonPlainBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonPlainColor', buttonPlainColor,
+        'buttonPlainTextColor', buttonPlainTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>(
+        'buttonPlainHighlightTextColor', buttonPlainHighlightTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
         'buttonDisabledBackgroundColor', buttonDisabledBackgroundColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>(
-        'buttonDisabledColor', buttonDisabledColor,
+        'buttonDisabledTextColor', buttonDisabledTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>(
         'buttonLoadingSpacer', buttonLoadingSpacer,

@@ -1,43 +1,9 @@
-import 'dart:ui';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-
-import '../../theme/theme_2.dart';
 
 import '../badge/badge.dart';
 import '../image/image.dart';
 import '../touchable/touchable.dart';
-
-part 'icon_data.dart';
-
-part 'icon_theme.dart';
-
-part 'icons.dart';
-
-/// icon
-enum DSIconSizeTypes {
-  ///
-  size12,
-
-  ///
-  size16,
-
-  ///
-  size20,
-
-  ///
-  size24,
-
-  ///
-  size32,
-
-  ///
-  size40,
-
-  ///
-  size44,
-}
 
 /// 图标组件
 class DSIcon extends StatelessWidget {
@@ -47,8 +13,7 @@ class DSIcon extends StatelessWidget {
     this.icon,
     this.iconUrl,
     this.color,
-    this.size,
-    this.sizeType = DSIconSizeTypes.size16,
+    this.size = 16.0,
     this.semanticLabel,
     this.textDirection,
     this.dot = false,
@@ -58,8 +23,7 @@ class DSIcon extends StatelessWidget {
     this.touchableThemeData,
     this.onPress,
     this.onLongPress,
-  })
-      : assert(size == null || size > 0),
+  })  : assert(size == null || size > 0),
         super(key: key);
 
   /// icon 源数据
@@ -73,9 +37,6 @@ class DSIcon extends StatelessWidget {
 
   /// 图标大小
   final double? size;
-
-  /// 图标大小类型
-  final DSIconSizeTypes sizeType;
 
   /// 无障碍
   final String? semanticLabel;
@@ -104,45 +65,13 @@ class DSIcon extends StatelessWidget {
   /// 长按
   final VoidCallback? onLongPress;
 
-  double? _getSize(BuildContext context) {
-    if (size != null) {
-      return size!;
-    }
-    final iconThemeData = DSIconTheme.of(context);
-    double? _size;
-    switch (sizeType) {
-      case DSIconSizeTypes.size12:
-        _size = iconThemeData.iconSize12;
-        break;
-      case DSIconSizeTypes.size16:
-        _size = iconThemeData.iconSize16;
-        break;
-      case DSIconSizeTypes.size20:
-        _size = iconThemeData.iconSize20;
-        break;
-      case DSIconSizeTypes.size24:
-        _size = iconThemeData.iconSize24;
-        break;
-      case DSIconSizeTypes.size32:
-        _size = iconThemeData.iconSize32;
-        break;
-      case DSIconSizeTypes.size40:
-        _size = iconThemeData.iconSize40;
-        break;
-      case DSIconSizeTypes.size44:
-        _size = iconThemeData.iconSize44;
-        break;
-    }
-    return _size;
-  }
-
   /// 构建渲染
   @override
   Widget build(BuildContext context) {
     Widget _icon = const SizedBox.shrink();
     final _theme = IconTheme.of(context);
     final _color = color ?? _theme.color;
-    final _size = _getSize(context) ?? _theme.size;
+    final _size = size;
 
     if (icon == null && iconUrl == null) {
       return _icon;
@@ -198,7 +127,6 @@ class DSIcon extends StatelessWidget {
     properties.add(DiagnosticsProperty<String>('iconUrl', iconUrl));
     properties.add(DiagnosticsProperty<Color>('color', color));
     properties.add(DiagnosticsProperty<double>('size', size));
-    properties.add(DiagnosticsProperty<DSIconSizeTypes>('sizeType', sizeType));
     properties.add(DiagnosticsProperty<String>('semanticLabel', semanticLabel));
     properties.add(
         DiagnosticsProperty<TextDirection>('textDirection', textDirection));

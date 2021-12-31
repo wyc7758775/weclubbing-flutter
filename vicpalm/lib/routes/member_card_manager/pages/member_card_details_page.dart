@@ -92,7 +92,7 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                     children: [
                       DSCell(
                         title: '我的券',
-                        arrowDirection: DSCellArrowDirection.right,
+                        showArrow: true,
                         value: _memberCardDetails.couponCount != null &&
                                 _memberCardDetails.couponCount! > 0
                             ? _memberCardDetails.couponCount!.toString()
@@ -106,14 +106,14 @@ class MemberCardDetailsPage extends GetView<MemberCardDetailsController> {
                       ),
                       DSCell(
                         title: '立即充值',
-                        arrowDirection: DSCellArrowDirection.right,
+                        showArrow: true,
                         onPress: () {
                           Get.toNamed<void>(MemberCardManagerKeys.rechargePage);
                         },
                       ),
                       DSCell(
                         title: '商家首页',
-                        arrowDirection: DSCellArrowDirection.right,
+                        showArrow: true,
                         onPress: () {
                           if (_hasStoreCode) {
                             Get.toNamed<void>(

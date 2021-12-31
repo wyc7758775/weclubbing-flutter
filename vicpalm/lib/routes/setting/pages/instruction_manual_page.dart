@@ -30,17 +30,17 @@ class SettingInstructionManualPage extends StatelessWidget {
           children: [
             DSCell(
               title: '使用协议',
-              arrowDirection: DSCellArrowDirection.right,
+              showArrow: true,
               onPress: ProtocolUrls.userProtocol.gotoSimpleWebView,
             ),
             DSCell(
               title: '关于我们',
-              arrowDirection: DSCellArrowDirection.right,
+              showArrow: true,
               onPress: ProtocolUrls.aboutUsProtocol.gotoSimpleWebView,
             ),
             DSCell(
               title: '账户注销',
-              arrowDirection: DSCellArrowDirection.right,
+              showArrow: true,
               onPress: () {
                 Get.toNamed<dynamic>(
                     SettingPageKeys.settingDeleteAccountAction);

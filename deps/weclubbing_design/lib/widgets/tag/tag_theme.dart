@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_design/theme/theme.dart';
 
 /// 设计规范-组件规范-标签规范
 class DSTagThemeData with Diagnosticable {
@@ -46,6 +46,7 @@ class DSTagThemeData with Diagnosticable {
 
   /// 最小宽度
   final double? minWidth;
+
   /// 最小高
   final double? minHeight;
 
@@ -72,7 +73,7 @@ class DSTagThemeData with Diagnosticable {
       color: color ?? this.color,
       disableColor: disableColor ?? this.disableColor,
       minWidth: minWidth ?? this.minWidth,
-        minHeight:minHeight??this.minHeight,
+      minHeight: minHeight ?? this.minHeight,
     );
   }
 
@@ -88,7 +89,7 @@ class DSTagThemeData with Diagnosticable {
       color: other?.color,
       disableColor: other?.disableColor,
       minWidth: other?.minWidth,
-        minHeight:other?.minHeight,
+      minHeight: other?.minHeight,
     );
   }
 
@@ -134,7 +135,7 @@ class DSTagThemeData with Diagnosticable {
       titleStyle: TextStyle.lerp(a?.titleStyle, b?.titleStyle, t),
       disableColor: Color.lerp(a?.disableColor, b?.disableColor, t),
       minWidth: lerpDouble(a?.minWidth, b?.minWidth, t),
-        minHeight:lerpDouble(a?.minHeight, b?.minHeight, t),
+      minHeight: lerpDouble(a?.minHeight, b?.minHeight, t),
     );
   }
 
@@ -168,8 +169,8 @@ class DSTagThemeData with Diagnosticable {
         other.borderRadius == borderRadius &&
         other.titleStyle == titleStyle &&
         other.disableColor == disableColor &&
-        other.minWidth == minWidth&&
-    other.minHeight==minHeight;
+        other.minWidth == minWidth &&
+        other.minHeight == minHeight;
   }
 
   @override
@@ -191,8 +192,8 @@ class DSTagThemeData with Diagnosticable {
         defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('disableColor', disableColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('minWidth', minWidth,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('minWidth', minWidth, defaultValue: null));
     properties.add(DiagnosticsProperty<double>('minHeight', minHeight,
         defaultValue: null));
   }

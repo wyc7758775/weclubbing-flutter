@@ -84,8 +84,8 @@ class OrderProductItem extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                              child: DSText(
-                            data: '$goodsName - 这里是测试商品名称超出两行的问题',
+                              child: Text(
+                            '$goodsName - 这里是测试商品名称超出两行的问题',
                             style: Get.context!.t14.fw500
                                 .color_27292b(context)
                                 .copyWith(height: 1.4),
@@ -95,8 +95,8 @@ class OrderProductItem extends StatelessWidget {
                           SizedBox(
                             width: context.wbSize.s12,
                           ),
-                          DSText(
-                            data: "￥$price",
+                          Text(
+                            "￥$price",
                             style: context.t12.fw500
                                 .color_27292b(context)
                                 .copyWith(height: 1.4),
@@ -110,16 +110,14 @@ class OrderProductItem extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Expanded(
-                            child: DSText(
-                                data: goodsSku,
+                            child: Text(goodsSku,
                                 overflow: TextOverflow.ellipsis,
                                 style: Get.context!.t12.color_858c96(context)),
                           ),
                           SizedBox(
                             width: context.wbSize.s12,
                           ),
-                          DSText(
-                              data: "X$num",
+                          Text("X$num",
                               style: context.t11.fw500.color_abb1b8(context)),
                         ],
                       ),

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:weclubbing_design/widgets/badge/badge.dart';
 import 'package:weclubbing_design/widgets/divider/divider.dart';
 import 'package:weclubbing_design/widgets/field/field_theme.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/text_input_formatter/text_input_formatter.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -21,8 +21,6 @@ enum SKUFieldType {
   line
 }
 
-
-
 /// sku输入框
 // ignore: must_be_immutable
 class SKUField extends StatefulWidget {
@@ -33,6 +31,7 @@ class SKUField extends StatefulWidget {
       this.type = SKUFieldType.leftRight,
       this.isShowLaber = false,
       this.laberText = '',
+      this.inputFormatters,
       this.onChanged, this.textEditingController})
       : super(key: key);
 
@@ -50,6 +49,9 @@ class SKUField extends StatefulWidget {
 
   /// 是否展示输入框西下面的内容
   bool isShowLaber;
+
+  /// 输入格式约束，默认为金额约束，库存（stock）和重量（weight）例外则传入
+  List<TextInputFormatter>? inputFormatters;
 
   ///
   final ValueChanged<String>? onChanged;
@@ -95,9 +97,11 @@ class _SKUFieldState extends State<SKUField> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.title ?? "", style: context.t13.color_27292b(context)),
+                  Text(widget.title ?? "",
+                      style: context.t13.color_27292b(context)),
                   SizedBox(height: context.wbSize.s8),
-                  Text(widget.laberText ?? "", style: context.t13.color_2e6dff(context)),
+                  Text(widget.laberText ?? "",
+                      style: context.t13.color_2e6dff(context)),
                 ],
               ),
             ),
@@ -122,9 +126,8 @@ class _SKUFieldState extends State<SKUField> {
                         contentPadding: EdgeInsets.all(context.wbSize.s10),
                       ),
                       onChanged: widget.onChanged,
-                      inputFormatters: [
-                        DSTextInputMaskFormatter(mask: '[999999].[99]')
-                      ],
+                      inputFormatters: widget.inputFormatters ??
+                          [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                     ),
                   ),
                 ],
@@ -165,19 +168,18 @@ class _SKUFieldState extends State<SKUField> {
                   keyboardType: TextInputType.number,
                   style: context.t13.color_27292b(context),
                   decoration: InputDecoration(
-                      fillColor: Colors.white,
-                      filled: true,
-                      hintText: widget.placeholdText,
-                      hintStyle: context.t13.color_grey3(context),
-                      enabledBorder: InputBorder.none,
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: EdgeInsets.all(context.wbSize.s10),
+                    fillColor: Colors.white,
+                    filled: true,
+                    hintText: widget.placeholdText,
+                    hintStyle: context.t13.color_grey3(context),
+                    enabledBorder: InputBorder.none,
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: EdgeInsets.all(context.wbSize.s10),
                   ),
                   onChanged: widget.onChanged,
-                  inputFormatters: [
-                    DSTextInputMaskFormatter(mask: '[999999].[99]')
-                  ],
+                  inputFormatters: widget.inputFormatters ??
+                      [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                 ),
               ),
             ],
@@ -235,9 +237,8 @@ class _SKUFieldState extends State<SKUField> {
                       contentPadding: EdgeInsets.all(context.wbSize.s10),
                     ),
                     onChanged: widget.onChanged,
-                    inputFormatters: [
-                      DSTextInputMaskFormatter(mask: '[999999].[99]')
-                    ],
+                    inputFormatters: widget.inputFormatters ??
+                        [DSTextInputMaskFormatter(mask: '[999999].[99]')],
                   ),
                 ),
               ],

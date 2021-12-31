@@ -4,18 +4,14 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../button/button.dart';
-import '../divider/divider.dart';
-import '../icon/icon.dart';
 import '../overlay/overlay.dart';
-import '../text/text.dart';
-
-part 'popover_theme.dart';
 
 part 'popover_action.dart';
+part 'popover_theme.dart';
 
 /// 方向
 enum DSPopoverDirection {
@@ -164,10 +160,10 @@ class _DSPopoverButton extends State<DSPopoverButton> {
     final __mark = _mark;
     final popoverThemeData = DSPopoverTheme.of(context);
     final _popoverConstraints = BoxConstraints(
-      minWidth: popoverThemeData.popoverActionWidth ?? 0,
-      maxWidth: popoverThemeData.popoverMaxWidth ?? double.infinity,
-      minHeight: popoverThemeData.popoverActionHeight ?? 0,
-      maxHeight: popoverThemeData.popoverMaxHeight ?? double.infinity,
+      minWidth: popoverThemeData.popoverActionWidth!,
+      maxWidth: popoverThemeData.popoverMaxWidth!,
+      minHeight: popoverThemeData.popoverActionHeight!,
+      maxHeight: popoverThemeData.popoverMaxHeight!,
     );
     final box = context.findRenderObject() as RenderBox?;
     final bounds = box == null ? Rect.zero : box.semanticBounds;
@@ -176,8 +172,8 @@ class _DSPopoverButton extends State<DSPopoverButton> {
         Rect.fromLTWH(offset.dx, offset.dy, bounds.width, bounds.height);
     _cancel = DSOverlay.showAnimationWidget(
       /// 请看 [DSOverlay.showAnimationWidget]
-      builder: (_) =>
-          DSPopoverScope(cancel: _cancel!, child: widget.popoverBuilder(context)),
+      builder: (_) => DSPopoverScope(
+          cancel: _cancel!, child: widget.popoverBuilder(context)),
       animationDuration: widget.animationDuration,
       animationReverseDuration: widget.animationReverseDuration,
       maskAnimation: widget.maskAnimation,
@@ -195,14 +191,13 @@ class _DSPopoverButton extends State<DSPopoverButton> {
             return _DSPopover(
               direction: widget.direction,
               constraints: _popoverConstraints,
-              arrowWidth: popoverThemeData.popoverArrowWidth ?? 0,
-              arrowHeight: popoverThemeData.popoverArrowHeight ?? 0,
-              backgroundColor:
-                  popoverThemeData.popoverBackgroundColor ?? Colors.transparent,
-              borderRadius: popoverThemeData.popoverBorderRadius ?? 0,
+              arrowWidth: popoverThemeData.popoverArrowWidth!,
+              arrowHeight: popoverThemeData.popoverArrowHeight!,
+              backgroundColor: popoverThemeData.popoverBackgroundColor!,
+              borderRadius: popoverThemeData.popoverBorderRadius!,
               attachRect: attachRect,
               animation: _animation,
-              boxShadow: widget.popoverBoxShadow,
+              boxShadow: widget.popoverBoxShadow ?? [context.wbBoxShadow],
               child: child!,
             );
           },

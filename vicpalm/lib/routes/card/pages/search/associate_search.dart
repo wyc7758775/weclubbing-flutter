@@ -254,7 +254,7 @@ class _AssociateSearchState extends State<AssociateSearch> {
                         item.type = "common";
                       }
                       _associateSearchController.refreshController
-                          .upadteAt(index, item);
+                          .updateAt(index, item);
                     },
                   );
                 },

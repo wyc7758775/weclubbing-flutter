@@ -66,8 +66,8 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
               isEdit(!isEdit.value);
             },
             child: Obx(() {
-              return DSText(
-                data: isEdit.value ? "完成" : "编辑",
+              return Text(
+                isEdit.value ? "完成" : "编辑",
                 style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
               );
             }),
@@ -88,13 +88,13 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
         const SizedBox(height: 20),
         Row(
           children: [
-            DSText(
-              data: "平台默认分类",
+            Text(
+              "平台默认分类",
               style: TextStyle(color: DSColors.black3, fontSize: 16),
             ),
             const SizedBox(width: 6),
-            DSText(
-              data: "不可编辑",
+            Text(
+              "不可编辑",
               style: TextStyle(color: DSColors.black9, fontSize: 12),
             ),
           ],
@@ -144,14 +144,14 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "自定义分类${isEdit.value ? "(长按可拖动排序)" : ""}",
+                Text(
+                  "自定义分类${isEdit.value ? "(长按可拖动排序)" : ""}",
                   style: TextStyle(fontSize: 16, color: DSColors.black3),
                 ),
                 DSTouchable(
                   onPress: showAdd,
-                  child: DSText(
-                    data: "新增",
+                  child: Text(
+                    "新增",
                     style:
                         TextStyle(fontSize: 12, color: DSColors.primaryColor),
                   ),
@@ -287,8 +287,8 @@ class _MerchantNewsTypeState extends State<MerchantNewsType> {
                     },
                   ),
                 ),
-                Obx(() => DSText(
-                      data: "${text.value.length}/4",
+                Obx(() => Text(
+                      "${text.value.length}/4",
                       style: TextStyle(color: DSColors.black12),
                     ))
               ],

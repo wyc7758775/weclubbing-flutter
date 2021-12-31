@@ -4,12 +4,10 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/theme_2.dart';
+import '../../theme/theme.dart';
 
 part 'bubble_clipper.dart';
-
 part 'bubble_painter.dart';
-
 part 'bubble_theme.dart';
 
 /// 气泡箭头方向
@@ -81,21 +79,21 @@ class DSBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bubbleThemeData = DSBubbleTheme.of(context);
-    final _color = bubbleThemeData.backgroundColor ?? Colors.transparent;
-    final _borderColor = bubbleThemeData.borderColor ?? Colors.transparent;
-    final _borderWidth = bubbleThemeData.borderWidth ?? 0;
-    final _elevation = bubbleThemeData.elevation ?? 0;
-    final _shadowColor = bubbleThemeData.shadowColor ?? Colors.transparent;
-    final _margin = bubbleThemeData.margin ?? EdgeInsets.zero;
-    final _radius = bubbleThemeData.radius ?? 5;
+    final _color = bubbleThemeData.backgroundColor!;
+    final _borderColor = bubbleThemeData.borderColor!;
+    final _borderWidth = bubbleThemeData.borderWidth!;
+    final _elevation = bubbleThemeData.elevation!;
+    final _shadowColor = bubbleThemeData.shadowColor!;
+    final _margin = bubbleThemeData.margin!;
+    final _radius = bubbleThemeData.radius!;
     final _bubbleClipper = BubbleClipper(
       radius: _radius,
       arrow: arrow,
-      arrowWidth: bubbleThemeData.arrowWidth ?? 10,
-      arrowHeight: bubbleThemeData.arrowHeight ?? 10,
-      arrowOffset: bubbleThemeData.arrowOffset ?? 0,
-      arrowRadius: bubbleThemeData.arrowRadius ?? 2,
-      padding: bubbleThemeData.padding ?? const EdgeInsets.all(10),
+      arrowWidth: bubbleThemeData.arrowWidth!,
+      arrowHeight: bubbleThemeData.arrowHeight!,
+      arrowOffset: bubbleThemeData.arrowOffset!,
+      arrowRadius: bubbleThemeData.arrowRadius!,
+      padding: bubbleThemeData.padding!,
     );
     final _painter = BubblePainter(
       clipper: _bubbleClipper,

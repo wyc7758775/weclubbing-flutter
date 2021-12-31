@@ -63,8 +63,6 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
         primary: true,
         refreshable: false,
         frameRendering: true,
-        dataToJson: (item) => item.toJson(),
-        dataFromJson: (item) => GetVideoPlazaListItem().fromJson(item),
         requestNetworkData: _controller.getVideoPlazaListByPageIndex,
         frameRenderingPlaceholderBuilder: _placeholderBuilder,
         itemBuilder: _itemBuilder,
@@ -162,7 +160,7 @@ class _HomeTagRecommendProductListState extends State<HomeTabVideoPlazaList>
           _item.merchantCode! != null &&
           _item.merchantCode == item.merchantCode) {
         _item.collect = isLike ? 1 : 0;
-        _listController.upadteAt(index, _item);
+        _listController.updateAt(index, _item);
         _shouldUpdate = true;
       }
     }

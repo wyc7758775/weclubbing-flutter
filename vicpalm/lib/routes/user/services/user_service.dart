@@ -66,7 +66,8 @@ mixin UserService {
       getMerchantInfoService() async {
     try {
       final _result = await ApiClient().getResult<MerchantInfoResponseData>(
-          path: UserApiKeys.getMerchantInfo);
+        path: UserApiKeys.getMerchantInfo,
+      );
       // 有效判断
       if (_result.isDataValid && _result.data!.id != null) {
         return _result;
@@ -78,6 +79,21 @@ mixin UserService {
         stackTrace: stackTrace,
       );
     }
+  }
+
+  /// 用户是否有支付密码
+  Future<bool> checkPersonalHavePin() async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: UserApiKeys.checkPersonalHavePin,
+      );
+      if (result.data != null) {
+        return result.data!;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
   }
 
   ///我的收藏

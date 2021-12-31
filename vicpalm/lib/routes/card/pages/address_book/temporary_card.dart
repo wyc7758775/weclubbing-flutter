@@ -73,9 +73,9 @@ class _TemporaryCardState extends State<TemporaryCard> {
               () => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  DSText(
-                    data: _temporaryCardController.filterList[index]["dataList"]
-                            [0]["value"]
+                  Text(
+                    _temporaryCardController.filterList[index]["dataList"][0]
+                            ["value"]
                         .toString(),
                     style: TextStyle(
                       color:

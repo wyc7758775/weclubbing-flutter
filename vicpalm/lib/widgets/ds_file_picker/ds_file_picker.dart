@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math';
 import 'dart:ui';
 
@@ -6,7 +5,6 @@ import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:com_weclubbing_vicpalm/commons/helpers/util.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
@@ -594,7 +592,20 @@ class _DSFilePickerState extends State<DSFilePicker> {
   ///
   void _pickerCamera() async {
     Navigator.pop(context);
-    final entity = await CameraPicker.pickFromCamera(context);
+    AssetEntity? entity;
+    if (widget.fileType == FileType.video) {
+      entity = await CameraPicker.pickFromCamera(
+        context,
+        enableRecording: true,
+        onlyEnableRecording: true,
+      );
+      if (entity?.type != AssetType.video) {
+        DSToast.show(text: "请拍摄视频");
+        return;
+      }
+    } else {
+      entity = await CameraPicker.pickFromCamera(context);
+    }
 
     if (entity != null) {
       uploadFile([entity]);

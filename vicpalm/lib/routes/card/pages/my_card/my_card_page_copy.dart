@@ -139,7 +139,7 @@
 //                     mainAxisAlignment: MainAxisAlignment.center,
 //                     children: [
 //                       Flexible(
-//                         child: DSText(
+//                         child: Text(
 //                           data: _myCardController.filterList[index]["dataList"]
 //                                   [_myCardController.filterList[index]["index"]]
 //                                   ["value"]
@@ -169,7 +169,7 @@
 //                     mainAxisAlignment: MainAxisAlignment.center,
 //                     children: [
 //                       Flexible(
-//                         child: DSText(
+//                         child: Text(
 //                           data: _myCardController.filterList[index]["dataList"]
 //                                   [_myCardController.filterList[index]["index"]]
 //                                   ["value"]
@@ -314,7 +314,7 @@
 //               child: Container(
 //                 alignment: Alignment.center,
 //                 color: DSColors.blue,
-//                 child: DSText(
+//                 child: Text(
 //                   data: "完成",
 //                   style: TextStyle(
 //                     color: DSColors.white,
@@ -520,7 +520,7 @@
 //                             color: Colors.transparent,
 //                             height: 50,
 //                             child: Center(
-//                               child: DSText(
+//                               child: Text(
 //                                 data: _myCardController.loadingState == 0
 //                                     ? "正在加载..."
 //                                     : _myCardController.loadingState == 1

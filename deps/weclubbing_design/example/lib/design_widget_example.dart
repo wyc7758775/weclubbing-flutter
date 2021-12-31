@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-
-import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:get/get.dart';
+import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import 'constants/page_keys.dart';
 import 'examples.dart';
+
+export 'constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -14,22 +15,18 @@ import 'examples.dart';
 class DesignWidgetExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final children = examples
-        .map((example) => Example(
-              example.name,
-              example.routeName,
-            ))
-        .toList();
     return Scaffold(
       appBar: const DSNavBar(
         titleText: 'DesignWidgetExample',
         showLeading: false,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: children,
-          ),
+        child: ListView.builder(
+          itemCount: examples.length,
+          itemBuilder: (BuildContext context, int index) {
+            final example = examples[index];
+            return Example(example.name, example.routeName);
+          },
         ),
       ),
     );
@@ -54,16 +51,10 @@ class Example extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget nameText = DSText(data: name);
-
-    return Column(
-      children: <Widget>[
-        ListTile(
-          title: nameText,
-          onTap: gotoRoute,
-        ),
-        const DSDivider(),
-      ],
+    return DSCell(
+      title: name,
+      showArrow: true,
+      onPress: gotoRoute,
     );
   }
 }

@@ -15,7 +15,6 @@ import 'package:keframe/size_cache_widget.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-
 /// 商品列表，货源管理
 class GoodsManageList extends StatefulWidget {
   ///
@@ -31,7 +30,6 @@ class GoodsManageList extends StatefulWidget {
 
 class _GoodsManageListState extends State<GoodsManageList>
     with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
-
   /// 控制器
   final _goodsManageController = Get.find<GoodsManageController>();
 
@@ -41,7 +39,7 @@ class _GoodsManageListState extends State<GoodsManageList>
     //获取商品分类
     if (widget.goodsListType == GoodsListType.shelf) {
       _goodsManageController.getEventTypeList("self_sell");
-    }else {
+    } else {
       _goodsManageController.getEventTypeList("agent");
     }
   }
@@ -50,7 +48,6 @@ class _GoodsManageListState extends State<GoodsManageList>
   void dispose() {
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -87,7 +84,6 @@ class _GoodsManageListState extends State<GoodsManageList>
       child: DSList<GoodsManageReponseList>.list(
         listController: _goodsManageController.shelfGoodsListController,
         frameRendering: false,
-        cacheable: false,
         requestNetworkData: (int index) =>
             _goodsManageController.getShelfGoodsList(index),
         itemBuilder: (item, index) => FrameSeparateWidget(
@@ -96,7 +92,7 @@ class _GoodsManageListState extends State<GoodsManageList>
             decoration: BoxDecoration(
                 color: DSColors.lightBlue50,
                 borderRadius: BorderRadius.circular(16)),
-                height: 226,
+            height: 226,
           ),
           child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf),
         ),
@@ -111,7 +107,6 @@ class _GoodsManageListState extends State<GoodsManageList>
         child: DSList<GoodsManageReponseList>.list(
           listController: _goodsManageController.agentGoodsListController,
           frameRendering: false,
-          cacheable: false,
           requestNetworkData: (int index) =>
               _goodsManageController.getAgentOnSaleGoodsList(index),
           itemBuilder: (item, index) => FrameSeparateWidget(
@@ -122,7 +117,10 @@ class _GoodsManageListState extends State<GoodsManageList>
                   borderRadius: BorderRadius.circular(16)),
               height: 226,
             ),
-            child: GoodsManageItem(goodsItem: item, type: GoodsItemType.shelf, isAgentGoodsTab: true),
+            child: GoodsManageItem(
+                goodsItem: item,
+                type: GoodsItemType.shelf,
+                isAgentGoodsTab: true),
           ),
         ),
       ),
@@ -130,7 +128,6 @@ class _GoodsManageListState extends State<GoodsManageList>
           child: DSList<AgentManageReponseEntityList>.list(
         listController: _goodsManageController.agentProductController,
         frameRendering: false,
-        cacheable: false,
         requestNetworkData: (int index) =>
             _goodsManageController.getAgentWaitSaleGoodsList(index),
         itemBuilder: (item, index) => FrameSeparateWidget(
@@ -141,7 +138,10 @@ class _GoodsManageListState extends State<GoodsManageList>
                 borderRadius: BorderRadius.circular(16)),
             height: 226,
           ),
-          child: GoodsManageItem(agentItem: item, type: GoodsItemType.agent, isAgentGoodsTab: true),
+          child: GoodsManageItem(
+              agentItem: item,
+              type: GoodsItemType.agent,
+              isAgentGoodsTab: true),
         ),
       ))
     };

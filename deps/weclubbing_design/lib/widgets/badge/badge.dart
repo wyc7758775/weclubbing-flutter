@@ -2,10 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../text/text.dart';
+import '../../theme/theme.dart';
 
 part 'badge_theme.dart';
 
@@ -129,9 +128,8 @@ class DSBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DSThemeData themeData = DSTheme.of(context);
     final DSBadgeThemeData badgeThemeData = DSBadgeTheme.of(context);
-    final _content = _buildBadge(themeData, badgeThemeData);
+    final _content = _buildBadge(badgeThemeData);
     if (child != null) {
       return Stack(
         alignment: _alignmentByAlign,
@@ -149,8 +147,7 @@ class DSBadge extends StatelessWidget {
   }
 
   /// 构建内容
-  Widget? _buildContent(
-      DSThemeData themeData, DSBadgeThemeData badgeThemeData) {
+  Widget? _buildContent(DSBadgeThemeData badgeThemeData) {
     if (!dot && _hasContent) {
       if (contentWidget != null) {
         return contentWidget!;
@@ -160,62 +157,55 @@ class DSBadge extends StatelessWidget {
       if (max != null && contentNumber != null && contentNumber > max!) {
         text = '$max+';
       }
-      final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
-          .copyWith(
-            color: badgeThemeData.badgeColor,
-            fontSize: badgeThemeData.badgeFontSize,
-          )
-          .merge(textStyle);
-      return DSText(data: text, textAlign: TextAlign.center, style: _textStyle);
+      final _textStyle = textStyle ?? badgeThemeData.textStyle!.adaptTextStyle;
+      return Text(text, textAlign: TextAlign.center, style: _textStyle);
     }
   }
 
   /// 构建徽标
-  Widget _buildBadge(DSThemeData themeData, DSBadgeThemeData badgeThemeData) {
+  Widget _buildBadge(DSBadgeThemeData badgeThemeData) {
     if (_hasContent || dot) {
       return UnconstrainedBox(
         child: dot
-            ? _buildDotBadge(themeData, badgeThemeData)
-            : _buildContentBadge(themeData, badgeThemeData),
+            ? _buildDotBadge(badgeThemeData)
+            : _buildContentBadge(badgeThemeData),
       );
     }
     return const SizedBox.shrink();
   }
 
   /// 构建点样式徽标
-  Widget _buildDotBadge(
-      DSThemeData themeData, DSBadgeThemeData badgeThemeData) {
+  Widget _buildDotBadge(DSBadgeThemeData badgeThemeData) {
     return Container(
-      width: badgeThemeData.badgeDotSize,
-      height: badgeThemeData.badgeDotSize,
-      padding: badgeThemeData.badgePadding,
+      width: badgeThemeData.dotSize,
+      height: badgeThemeData.dotSize,
+      padding: badgeThemeData.padding,
       decoration: BoxDecoration(
         color: color ?? badgeThemeData.badgeDotColor,
         borderRadius: BorderRadius.all(
-          Radius.circular(badgeThemeData.badgeDotSize ?? 0),
+          Radius.circular(badgeThemeData.dotSize!),
         ),
       ),
     );
   }
 
   /// 构建内容
-  Widget _buildContentBadge(
-      DSThemeData themeData, DSBadgeThemeData badgeThemeData) {
+  Widget _buildContentBadge(DSBadgeThemeData badgeThemeData) {
     return Container(
       constraints: BoxConstraints(
-        minWidth: badgeThemeData.badgeSize ?? 0,
-        minHeight: badgeThemeData.badgeSize ?? 0,
+        minWidth: badgeThemeData.size!,
+        minHeight: badgeThemeData.size!,
       ),
       alignment: Alignment.center,
       clipBehavior: Clip.hardEdge,
-      padding: badgeThemeData.badgePadding,
+      padding: badgeThemeData.padding,
       decoration: BoxDecoration(
-        color: color ?? badgeThemeData.badgeBackgroundColor,
+        color: color ?? badgeThemeData.backgroundColor,
         borderRadius: BorderRadius.all(
-          Radius.circular(badgeThemeData.badgeBorderRadius ?? 999),
+          Radius.circular(badgeThemeData.borderRadius!),
         ),
       ),
-      child: _buildContent(themeData, badgeThemeData),
+      child: _buildContent(badgeThemeData),
     );
   }
 

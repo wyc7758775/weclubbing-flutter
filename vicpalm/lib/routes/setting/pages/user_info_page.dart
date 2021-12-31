@@ -92,7 +92,7 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                 children: [
                   DSCell(
                     title: '头像',
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     valueWidget: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
@@ -108,19 +108,19 @@ class _SettingUserInfoPageState extends State<SettingUserInfoPage> {
                   DSCell(
                     title: '昵称',
                     value: _nickname,
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     onPress: _gotoEditNickname,
                   ),
                   DSCell(
                     title: '性别',
                     value: _sex,
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     onPress: _selectSex,
                   ),
                   DSCell(
                     title: '生日',
                     value: _birthday,
-                    arrowDirection: DSCellArrowDirection.right,
+                    showArrow: true,
                     onPress: _selectBirthday,
                   ),
                   DSCell(

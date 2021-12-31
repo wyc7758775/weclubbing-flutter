@@ -51,7 +51,10 @@ class OrderDetailProps {
   final OrderBelongToType orderBelongType;
 }
 
-@GetXRouteGetPage(name: OrderPageKeys.orderDetail, binding: OrderListBinding)
+@GetXRouteGetPage(
+  name: OrderPageKeys.orderDetail,
+  binding: OrderListBinding,
+)
 
 /// 订单详情
 class OrderDetails extends GetView<dynamic> {

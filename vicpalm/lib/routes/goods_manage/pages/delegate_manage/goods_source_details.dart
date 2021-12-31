@@ -103,8 +103,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             ),
             child: Row(
               children: [
-                DSText(
-                  data: "行业分类",
+                Text(
+                  "行业分类",
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
               ],
@@ -118,8 +118,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
               child: Row(
                 children: [
                   Expanded(
-                      child: DSText(
-                    data: "商品分类",
+                      child: Text(
+                    "商品分类",
                     style: TextStyle(fontSize: 14, color: DSColors.black3),
                   )),
                   Container(
@@ -130,8 +130,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
                       color: DSColors.color_F5,
                       borderRadius: BorderRadius.circular(12.5),
                     ),
-                    child: DSText(
-                      data: "未分类",
+                    child: Text(
+                      "未分类",
                       style: TextStyle(fontSize: 12, color: DSColors.black3),
                     ),
                   ),
@@ -164,8 +164,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             height: 40,
             child: Row(
               children: [
-                DSText(
-                  data: "标题",
+                Text(
+                  "标题",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
               ],
@@ -191,8 +191,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             height: 40,
             child: Row(
               children: [
-                DSText(
-                  data: "描述",
+                Text(
+                  "描述",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 ),
               ],
@@ -229,13 +229,13 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              DSText(
-                data: "视频图片",
+              Text(
+                "视频图片",
                 style: TextStyle(color: DSColors.black3, fontSize: 14),
               ),
               DSTouchable(
-                  child: DSText(
-                data: "还原删除",
+                  child: Text(
+                "还原删除",
                 style: TextStyle(color: DSColors.primaryColor, fontSize: 12),
               )),
             ],
@@ -243,8 +243,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
           const SizedBox(
             height: 8,
           ),
-          DSText(
-            data: "详情长途尺寸高度，宽度不能小于300",
+          Text(
+            "详情长途尺寸高度，宽度不能小于300",
             style: TextStyle(color: DSColors.black9, fontSize: 10),
           ),
           const SizedBox(
@@ -258,8 +258,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
           const SizedBox(
             height: 24,
           ),
-          DSText(
-            data: "视频时长需要大于5秒小于1分钟，图片最多6张",
+          Text(
+            "视频时长需要大于5秒小于1分钟，图片最多6张",
             style: TextStyle(color: DSColors.black9, fontSize: 10),
           ),
           const SizedBox(
@@ -287,12 +287,12 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             child: Row(
               children: [
                 Expanded(
-                    child: DSText(
-                  data: "规格及库存",
+                    child: Text(
+                  "规格及库存",
                   style: TextStyle(color: DSColors.black3, fontSize: 14),
                 )),
-                DSText(
-                  data: "更多规格和库存",
+                Text(
+                  "更多规格和库存",
                   style: TextStyle(color: DSColors.color_ad4043, fontSize: 10),
                 ),
                 const SizedBox(
@@ -309,8 +309,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
           const SizedBox(
             height: 18,
           ),
-          DSText(
-            data: "默认",
+          Text(
+            "默认",
             style: TextStyle(fontSize: 10, color: DSColors.black9),
           ),
           const SizedBox(
@@ -318,8 +318,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
           ),
           Row(
             children: [
-              DSText(
-                data: "零售价：￥100   出场即：￥100.00   建议零售价：￥100   库存：0",
+              Text(
+                "零售价：￥100   出场即：￥100.00   建议零售价：￥100   库存：0",
                 style: TextStyle(color: DSColors.black9, fontSize: 10),
               ),
             ],
@@ -347,8 +347,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                DSText(
-                  data: "分享优惠",
+                Text(
+                  "分享优惠",
                   style: TextStyle(fontSize: 14, color: DSColors.black3),
                 ),
                 Switch(
@@ -377,8 +377,8 @@ class _GoodsSourceDetailsState extends State<GoodsSourceDetails> {
               borderRadius: BorderRadius.circular(20),
               color: DSColors.primaryColor),
           child: Center(
-            child: DSText(
-              data: "发布商品",
+            child: Text(
+              "发布商品",
               style: TextStyle(color: DSColors.white, fontSize: 18),
             ),
           ),

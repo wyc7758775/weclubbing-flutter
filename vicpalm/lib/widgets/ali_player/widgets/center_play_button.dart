@@ -66,7 +66,7 @@ class AliPlayerCenterPlayButton extends StatelessWidget {
                         color: color, size: 24, playing: isPlaying),
                   if (text != null) ...[
                     const SizedBox(width: 4),
-                    DSText(data: text, style: TextStyle(color: color)),
+                    Text(text!, style: TextStyle(color: color)),
                     const SizedBox(width: 8),
                   ],
                 ],

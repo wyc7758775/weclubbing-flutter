@@ -131,9 +131,6 @@ class DataBase {
                     waterfallFlowCrossAxisCount: 3,
                     waterfallFlowCrossAxisSpacing: 12,
                     waterfallFlowMainAxisSpacing: 12,
-                    dataToJson: (item) => item.toJson(),
-                    dataFromJson: (item) =>
-                        LivePushGetFileListItem().fromJson(item),
                     requestNetworkData: (int index) async {
                       return controller.getFile(index: index);
                     },

@@ -1,7 +1,6 @@
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/pages/member_card_details_header.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
 
 class MyTicketCell extends StatelessWidget {
   final int index;
@@ -82,8 +81,7 @@ class MyTicketCell extends StatelessWidget {
                 padding: EdgeInsets.only(left: 16, top: 30),
                 // color: Color(0xfffcfcfc),
                 //
-                child: DSText(
-                    data: rules,
+                child: Text(rules,
                     overflow: TextOverflow.clip,
                     maxLines: 9,
                     style: TextStyle(
@@ -127,10 +125,10 @@ class MyTicketCell extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  DSText(
-                                      data: couponListModel != null &&
+                                  Text(
+                                      couponListModel != null &&
                                               couponListModel.couponName != null
-                                          ? couponListModel.couponName
+                                          ? couponListModel.couponName!
                                           : "",
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
@@ -143,8 +141,7 @@ class MyTicketCell extends StatelessWidget {
                                       )),
                                   Row(
                                     children: [
-                                      DSText(
-                                          data: "￥",
+                                      Text("￥",
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
@@ -154,8 +151,8 @@ class MyTicketCell extends StatelessWidget {
                                             //设置字体颜色
                                             fontSize: 11, //设置字体大小
                                           )),
-                                      DSText(
-                                          data: couponListModel != null &&
+                                      Text(
+                                          couponListModel != null &&
                                                   couponListModel
                                                           .cashAmountYuan !=
                                                       null
@@ -184,8 +181,8 @@ class MyTicketCell extends StatelessWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  DSText(
-                                      data: couponListModel.stime
+                                  Text(
+                                      couponListModel.stime
                                               .toString()
                                               .substring(0, 10) +
                                           " " +
@@ -209,17 +206,18 @@ class MyTicketCell extends StatelessWidget {
                                         //设置字体颜色
                                         fontSize: 10, //设置字体大小
                                       )),
-                                  DSText(
-                                      data: couponListModel.typeCodeName,
-                                      overflow: TextOverflow.clip,
-                                      maxLines: 1,
-                                      style: TextStyle(
-                                        color: cellStatus != 1
-                                            ? Color(0xffffffff)
-                                            : Color(0xffA0A0A0),
-                                        //设置字体颜色
-                                        fontSize: 10, //设置字体大小
-                                      ))
+                                  Text(
+                                    couponListModel.typeCodeName ?? '',
+                                    overflow: TextOverflow.clip,
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      color: cellStatus != 1
+                                          ? Color(0xffffffff)
+                                          : Color(0xffA0A0A0),
+                                      //设置字体颜色
+                                      fontSize: 10, //设置字体大小
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -316,8 +314,7 @@ class MyTicketCell extends StatelessWidget {
                               },
                               child: Row(
                                 children: [
-                                  DSText(
-                                      data: "使用规则",
+                                  Text("使用规则",
                                       overflow: TextOverflow.clip,
                                       maxLines: 1,
                                       style: TextStyle(
@@ -362,8 +359,7 @@ class MyTicketCell extends StatelessWidget {
                                       width: 24,
                                       height: 24,
                                       alignment: Alignment.center,
-                                      child: DSText(
-                                          data: "",
+                                      child: Text("",
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
@@ -396,8 +392,7 @@ class MyTicketCell extends StatelessWidget {
                                       width: 56,
                                       height: 24,
                                       alignment: Alignment.center,
-                                      child: DSText(
-                                          data: "去使用",
+                                      child: Text("去使用",
                                           overflow: TextOverflow.clip,
                                           maxLines: 1,
                                           style: TextStyle(
@@ -456,8 +451,7 @@ class MyTicketCell extends StatelessWidget {
                         // ]
                         ),
                     // color: Color(0xfffcfcfc),
-                    child: DSText(
-                        data: "推荐",
+                    child: Text("推荐",
                         overflow: TextOverflow.clip,
                         maxLines: 9,
                         style: TextStyle(
@@ -555,7 +549,7 @@ class MyTicketCell extends StatelessWidget {
                                   height: 104,
                                 )
 
-                                // DSText(
+                                // Text(
                                 //   data: cellStatus==2?"已使用":"已失效",
                                 //   overflow: TextOverflow.clip,
                                 //   maxLines: 1,

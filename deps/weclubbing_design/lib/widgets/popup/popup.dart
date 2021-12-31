@@ -1,10 +1,6 @@
-import 'dart:ui';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../overlay/overlay.dart';
 
 /// 弹出层
@@ -26,7 +22,7 @@ class DSPopup extends StatelessWidget {
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = false,
     bool clickClose = true,
     bool crossPage = false,

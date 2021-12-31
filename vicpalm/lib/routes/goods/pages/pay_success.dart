@@ -251,9 +251,6 @@ class _PaySuccessState extends State<PaySuccess> {
               waterfallFlowCrossAxisCount: 2,
               waterfallFlowMainAxisSpacing: 6,
               waterfallFlowCrossAxisSpacing: 6,
-              dataToJson: (item) => item.toJson(),
-              dataFromJson: (item) =>
-                  GetChatroomListResponseData().fromJson(item),
               requestNetworkData: controller.getChatroomListByPageIndex,
               itemBuilder: _itemBuilder,
             ),

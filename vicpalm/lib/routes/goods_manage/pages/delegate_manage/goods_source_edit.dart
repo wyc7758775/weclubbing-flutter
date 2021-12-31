@@ -141,8 +141,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                 width: 10,
               ),
               Expanded(
-                  child: DSText(
-                data: shopName,
+                  child: Text(
+                shopName,
                 style: TextStyle(color: DSColors.black3, fontSize: 12),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -155,8 +155,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                 size: 15,
                 color: DSColors.black9,
               ),
-              DSText(
-                data: city,
+              Text(
+                city,
                 style: TextStyle(color: DSColors.black9, fontSize: 10),
               ),
             ],
@@ -186,8 +186,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                       Row(
                         children: [
                           Expanded(
-                            child: DSText(
-                              data: title,
+                            child: Text(
+                              title ?? '',
                               style: TextStyle(
                                   color: DSColors.black,
                                   fontSize: 14,
@@ -201,8 +201,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                       Row(
                         children: [
                           Expanded(
-                            child: DSText(
-                              data: "测试自动发货活动，价格翻翻",
+                            child: Text(
+                              "测试自动发货活动，价格翻翻",
                               style: TextStyle(
                                 color: DSColors.black3,
                                 fontSize: 12,
@@ -213,15 +213,15 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                           ),
                         ],
                       ),
-                      DSText(
-                        data: "渠道价格$price",
+                      Text(
+                        "渠道价格$price",
                         style: TextStyle(
                           color: DSColors.black3,
                           fontSize: 11,
                         ),
                       ),
-                      DSText(
-                        data: "品牌厂家通过申请",
+                      Text(
+                        "品牌厂家通过申请",
                         style: TextStyle(
                           color: DSColors.color_ad4043,
                           fontSize: 11,
@@ -252,8 +252,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Center(
-                          child: DSText(
-                            data: "退出代理",
+                          child: Text(
+                            "退出代理",
                             style:
                                 TextStyle(color: DSColors.black9, fontSize: 11),
                           ),
@@ -272,8 +272,8 @@ class _GoodsSourceEditState extends State<GoodsSourceEdit> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Center(
-                          child: DSText(
-                            data: "开始编辑",
+                          child: Text(
+                            "开始编辑",
                             style: TextStyle(
                                 color: DSColors.primaryColor, fontSize: 11),
                           ),

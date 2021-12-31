@@ -7,7 +7,7 @@ import 'package:com_weclubbing_vicpalm/widgets/ds_file_picker/ds_file_picker.dar
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 
@@ -95,8 +95,8 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 20),
-                    child: DSText(
-                      data: "审核中",
+                    child: Text(
+                      "审核中",
                       style: TextStyle(
                         color: Colors.blue,
                       ),
@@ -175,8 +175,8 @@ class _LiveStartHeadWidgetsState extends State<LiveStartHeadWidgets> {
           SizedBox(
             height: 5,
           ),
-          DSText(
-            data: "图片",
+          Text(
+            "图片",
             style: TextStyle(
               color: Colors.blue,
             ),

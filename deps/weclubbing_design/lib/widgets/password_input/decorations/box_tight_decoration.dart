@@ -142,7 +142,7 @@ class DSPasswordInputBoxTightDecoration extends DSPasswordInputDecoration
     final bool obscureOn = mask != null && mask!.showMaskText;
     TextPainter textPainter;
 
-    text.runes.forEach((rune) {
+    for (var rune in text.runes) {
       String code;
       if (obscureOn) {
         code = mask!.maskText;
@@ -169,7 +169,7 @@ class DSPasswordInputBoxTightDecoration extends DSPasswordInputDecoration
           textPainter.width / 2;
       textPainter.paint(canvas, Offset(startX, startY));
       index++;
-    });
+    }
 
     if (cursor != null && cursor.enabled && index < length) {
       drawCursor(

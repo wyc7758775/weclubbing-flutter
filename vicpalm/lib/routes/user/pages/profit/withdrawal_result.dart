@@ -45,8 +45,8 @@ class WithdrawalResult extends StatelessWidget {
                             const SizedBox(
                               width: 12,
                             ),
-                            DSText(
-                              data: "提现申请已提交，等待处理",
+                            Text(
+                              "提现申请已提交，等待处理",
                               style: TextStyle(
                                   color: DSColors.primaryColor, fontSize: 16),
                             ),
@@ -68,8 +68,8 @@ class WithdrawalResult extends StatelessWidget {
                             const SizedBox(
                               width: 12,
                             ),
-                            DSText(
-                              data: DateTime.now()
+                            Text(
+                              DateTime.now()
                                   .format(format: "yyyy年MM月dd日 HH:mm:ss"),
                               style: TextStyle(color: DSColors.black9),
                             )
@@ -101,8 +101,8 @@ class WithdrawalResult extends StatelessWidget {
                             const SizedBox(
                               width: 12,
                             ),
-                            DSText(
-                              data: "预计到账(24小时内)",
+                            Text(
+                              "预计到账(24小时内)",
                               style: TextStyle(
                                   color: DSColors.primaryColor, fontSize: 16),
                             ),
@@ -123,8 +123,8 @@ class WithdrawalResult extends StatelessWidget {
                             const SizedBox(
                               width: 12,
                             ),
-                            DSText(
-                              data: "2021年08月23日 10:36前",
+                            Text(
+                              "2021年08月23日 10:36前",
                               style: TextStyle(color: DSColors.black9),
                             )
                           ],
@@ -167,8 +167,8 @@ class WithdrawalResult extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(color: DSColors.primaryColor)),
                   child: Center(
-                    child: DSText(
-                      data: "返回",
+                    child: Text(
+                      "返回",
                       style:
                           TextStyle(fontSize: 12, color: DSColors.primaryColor),
                     ),
@@ -185,12 +185,12 @@ class WithdrawalResult extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        DSText(
-          data: key,
+        Text(
+          key,
           style: TextStyle(color: DSColors.black9, fontSize: 12),
         ),
-        DSText(
-          data: value,
+        Text(
+          value,
           style: TextStyle(color: DSColors.black9, fontSize: 12),
         ),
       ],

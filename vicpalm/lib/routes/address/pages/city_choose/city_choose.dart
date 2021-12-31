@@ -48,7 +48,11 @@ class _CityChoosePageState extends State<CityChoosePage>
   Widget build(BuildContext context) {
     return PageWidget(
         showAppBar: false,
-        body: SafeArea(
+        body: Container(
+          padding: EdgeInsets.only(
+            top: MediaQuery.of(context).padding.top,
+            bottom: MediaQuery.of(context).padding.bottom,
+          ),
           child: Column(
             children: [
               getSearch(),
@@ -61,40 +65,44 @@ class _CityChoosePageState extends State<CityChoosePage>
 
   /// 搜索栏
   Widget getSearch() {
-    return DSSearchTheme(
-      data: DSSearchThemeData(
+    return Container(
+      padding: EdgeInsets.only(
+        left: context.wbSize.s12,
+        right: context.wbSize.s12,
+      ),
+      child: DSSearchTheme(
+        data: DSSearchThemeData(
           iconColor: DSColors.black9,
           padding: 0,
           actionPadding: 5,
           color: DSColors.color_F8,
-          backgroundColor: DSColors.color_EE),
-      child: DSSearch(
-        placeholder: "输入城市名称或拼音",
-        value: _addressController.cityChooseKeyword.value,
-        showClear: true,
-        onChange: (value) {
-          _addressController.cityChooseKeyword(value);
-        },
-        ahead: [
-          DSTouchable(
-            onPress: () {
-              Navigator.of(context).pop();
-            },
-            child: SizedBox(
-              width: 60,
+          backgroundColor: DSColors.color_EE,
+        ),
+        child: DSSearch(
+          placeholder: "输入城市名称或拼音",
+          value: _addressController.cityChooseKeyword.value,
+          showClear: true,
+          onChange: (value) {
+            _addressController.cityChooseKeyword(value);
+          },
+          ahead: [
+            DSTouchable(
+              onPress: () {
+                Navigator.of(context).pop();
+              },
               child: Row(
                 children: [
                   Icon(
                     Icons.keyboard_arrow_left,
-                    size: 25,
+                    size: 30,
                     color: DSColors.black3,
                   )
                 ],
               ),
             ),
-          ),
-        ],
-        showIcon: true,
+          ],
+          showIcon: true,
+        ),
       ),
     );
   }

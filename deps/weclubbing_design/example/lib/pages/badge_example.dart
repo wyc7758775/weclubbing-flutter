@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -164,7 +165,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    icon: DSIcons.success,
+                    icon: Icons.photo,
                     size: 10,
                     color: Colors.white,
                   ),
@@ -173,7 +174,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    icon: DSIcons.cross,
+                    icon: Icons.photo,
                     size: 10,
                     color: Colors.white,
                   ),
@@ -182,7 +183,7 @@ class BadgeExample extends StatelessWidget {
                 const SizedBox(width: 20),
                 DSBadge(
                   contentWidget: const DSIcon(
-                    icon: DSIcons.down,
+                    icon: Icons.photo,
                     size: 10,
                     color: Colors.white,
                   ),

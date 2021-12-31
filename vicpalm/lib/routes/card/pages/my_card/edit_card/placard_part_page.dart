@@ -52,8 +52,8 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
           const SizedBox(
             height: 5,
           ),
-          DSText(
-            data: type == "image" ? "图片" : "视频",
+          Text(
+            type == "image" ? "图片" : "视频",
             style: const TextStyle(
               color: Colors.blue,
             ),
@@ -135,7 +135,7 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
-            child: DSText(data: "图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
+            child: Text("图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
           ),
         ],
       ),

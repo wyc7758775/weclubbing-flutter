@@ -15,7 +15,7 @@ import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/widgets/button/button.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -137,8 +137,8 @@ class _OrderListPayState extends State<OrderListPay>
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         const Text('价格¥'),
-        Obx(() => DSText(
-              data: Util.getPriceInFen2yuan(
+        Obx(() => Text(
+              Util.getPriceInFen2yuan(
                   _orderBatchPayController.orderAwaitPayPrice.toString()),
             ))
       ],

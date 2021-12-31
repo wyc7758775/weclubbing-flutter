@@ -253,13 +253,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.15.0"
-  common_utils:
-    dependency: transitive
-    description:
-      name: common_utils
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.2"
   connectivity_plus:
     dependency: "direct main"
     description:
@@ -400,13 +393,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.6.6"
-  decimal:
-    dependency: transitive
-    description:
-      name: decimal
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.1.0"
   device_info_plus:
     dependency: "direct main"
     description:
@@ -561,13 +547,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "0.40.6"
-  flustars:
-    dependency: transitive
-    description:
-      name: flustars
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.1"
   flutter:
     dependency: "direct main"
     description: flutter
@@ -1052,7 +1031,7 @@ packages:
       name: path_provider_android
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "2.0.10"
+    version: "2.0.11"
   path_provider_ios:
     dependency: transitive
     description:
@@ -1214,13 +1193,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "2.3.1"
-  rational:
-    dependency: transitive
-    description:
-      name: rational
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.0"
   recase:
     dependency: transitive
     description:
@@ -1415,13 +1387,6 @@ packages:
       url: "https://pub.dartlang.org"
     source: hosted
     version: "1.8.1"
-  sp_util:
-    dependency: transitive
-    description:
-      name: sp_util
-      url: "https://pub.dartlang.org"
-    source: hosted
-    version: "2.0.3"
   sqflite:
     dependency: transitive
     description:
@@ -1771,7 +1736,7 @@ packages:
       name: wechat_camera_picker
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "2.6.2"
+    version: "2.6.3"
   weclubbing_design:
     dependency: "direct main"
     description:
@@ -1813,7 +1778,7 @@ packages:
       name: win32
       url: "https://pub.dartlang.org"
     source: hosted
-    version: "2.3.2"
+    version: "2.3.3"
   xdg_directories:
     dependency: transitive
     description:

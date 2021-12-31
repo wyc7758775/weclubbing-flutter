@@ -74,8 +74,8 @@ class _ShoppingCartState extends State<ShoppingCart> {
             setState(() {});
           },
           child: Obx(
-            () => DSText(
-              data: _shoppingCartController.status,
+            () => Text(
+              _shoppingCartController.status,
               style: TextStyle(
                   fontSize: 15,
                   color: _shoppingCartController.status == '完成'

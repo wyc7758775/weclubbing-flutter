@@ -13,9 +13,8 @@ class SignInOther extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const DSText(
-          type: DSTextType.title5,
-          data: '其它登录方式',
+        const Text(
+          '其它登录方式',
         ),
         const SizedBox(height: 20),
         Row(

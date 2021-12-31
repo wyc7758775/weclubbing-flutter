@@ -19,7 +19,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_design/widgets/text/text.dart';
+
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 订单详情 - 商品详情
@@ -92,8 +92,8 @@ class OrderDetailProduct extends StatelessWidget {
           Expanded(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: DSText(
-                data: merchantInfo['merchantName'],
+              child: Text(
+                merchantInfo['merchantName'] ?? '',
                 style: TextStyle(fontSize: 13, color: DSColors.black),
                 overflow: TextOverflow.ellipsis,
               ),

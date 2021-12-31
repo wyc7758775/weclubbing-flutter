@@ -148,12 +148,11 @@ class IMChatDeleteMemberList extends GetView<IMChatSettingController> {
 
   Widget _getTitle(EMUserInfo item) {
     return Expanded(
-      child: DSText(
-        type: DSTextType.title3,
+      child: Text(
+        item.userId.toString(),
         softWrap: false,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        data: item.userId.toString(),
       ),
     );
   }

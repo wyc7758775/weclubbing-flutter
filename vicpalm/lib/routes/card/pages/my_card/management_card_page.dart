@@ -30,8 +30,8 @@ class ManagementCardPage extends StatelessWidget {
                 size: 30,
                 color: DSColors.color_9E,
               ),
-              DSText(
-                data: "请设置您的管理名片",
+              Text(
+                "请设置您的管理名片",
                 style: TextStyle(
                   color: DSColors.color_9E,
                 ),
@@ -52,8 +52,8 @@ class ManagementCardPage extends StatelessWidget {
                         Icons.flag_outlined,
                         color: DSColors.color_9E,
                       ),
-                      DSText(
-                        data: "旗下精英(4)",
+                      Text(
+                        "旗下精英(4)",
                         style: TextStyle(
                           color: DSColors.color_9E,
                         ),
@@ -75,8 +75,8 @@ class ManagementCardPage extends StatelessWidget {
                         color: DSColors.color_9E,
                         size: 20,
                       ),
-                      DSText(
-                        data: "旗下精英",
+                      Text(
+                        "旗下精英",
                         style: TextStyle(
                           color: DSColors.color_9E,
                         ),

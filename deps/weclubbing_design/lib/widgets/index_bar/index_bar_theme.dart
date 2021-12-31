@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_design/theme/theme.dart';
 
 /// 设计规范-组件规范-搜索规范
 class DSIndexBarThemeData with Diagnosticable {
@@ -91,25 +91,25 @@ class DSIndexBarThemeData with Diagnosticable {
   });
 
   /// 复制
-DSIndexBarThemeData copyWith({
+  DSIndexBarThemeData copyWith({
     double? padding,
-  Color? headColor,
-  Color? childColor,
-  double? headSize,
-  Color? headTextColor,
-  double? childSize,
-  Color? childTextColor,
-  Color? dividerColor,
-  double? headHeight,
-  double? childHeight,
-  Color? tagCheckColor,
-  Color? tagColor,
+    Color? headColor,
+    Color? childColor,
+    double? headSize,
+    Color? headTextColor,
+    double? childSize,
+    Color? childTextColor,
+    Color? dividerColor,
+    double? headHeight,
+    double? childHeight,
+    Color? tagCheckColor,
+    Color? tagColor,
   }) {
     return DSIndexBarThemeData(
       padding: padding ?? this.padding,
       headColor: headColor ?? this.headColor,
       childColor: childColor ?? this.childColor,
-      headSize:  headSize ?? this.headSize,
+      headSize: headSize ?? this.headSize,
       headTextColor: headTextColor ?? this.headTextColor,
       childSize: childSize ?? this.childSize,
       childTextColor: childTextColor ?? this.childTextColor,
@@ -122,12 +122,12 @@ DSIndexBarThemeData copyWith({
   }
 
   /// 合并
-DSIndexBarThemeData merge(DSIndexBarThemeData? other) {
+  DSIndexBarThemeData merge(DSIndexBarThemeData? other) {
     return copyWith(
       padding: other?.padding,
       headColor: other?.headColor,
       childColor: other?.childColor,
-      headSize:  other?.headSize,
+      headSize: other?.headSize,
       headTextColor: other?.headTextColor,
       childSize: other?.childSize,
       childTextColor: other?.childTextColor,
@@ -199,23 +199,22 @@ DSIndexBarThemeData merge(DSIndexBarThemeData? other) {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<double>(
-        'padding', padding,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('headColor', headColor,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('padding', padding, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('headColor', headColor, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('childColor', childColor,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('headSize', headSize,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('headSize', headSize, defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('headTextColor', headTextColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('childSize', childSize,
         defaultValue: null));
-    properties.add(
-        DiagnosticsProperty<Color>('childTextColor', childTextColor, defaultValue: null));
-    properties.add(
-        DiagnosticsProperty<double>('headHeight', headHeight, defaultValue: null));
+    properties.add(DiagnosticsProperty<Color>('childTextColor', childTextColor,
+        defaultValue: null));
+    properties.add(DiagnosticsProperty<double>('headHeight', headHeight,
+        defaultValue: null));
     properties.add(DiagnosticsProperty<Color>('dividerColor', dividerColor,
         defaultValue: null));
     properties.add(DiagnosticsProperty<double>('childHeight', childHeight,
@@ -224,7 +223,6 @@ DSIndexBarThemeData merge(DSIndexBarThemeData? other) {
         defaultValue: null));
   }
 }
-
 
 /// 索引栏主题
 class DSIndexBarTheme extends InheritedTheme {
@@ -241,7 +239,7 @@ class DSIndexBarTheme extends InheritedTheme {
   /// 上下文主题数据
   static DSIndexBarThemeData of(BuildContext context) {
     final DSIndexBarTheme? indexBarTheme =
-    context.dependOnInheritedWidgetOfExactType<DSIndexBarTheme>();
+        context.dependOnInheritedWidgetOfExactType<DSIndexBarTheme>();
     // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
     return DSTheme.of(context).indexBarThemeData.merge(indexBarTheme?.data);
   }

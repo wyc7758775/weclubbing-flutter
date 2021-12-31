@@ -9,14 +9,11 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
-import '../../theme/theme_2.dart';
+import '../../theme/theme.dart';
 
 part 'range_slider.dart';
-
 part 'slider_shape.dart';
-
 part 'slider_theme.dart';
-
 part 'slider_types.dart';
 
 ///
@@ -295,7 +292,6 @@ class _DSSliderState extends State<DSSlider> with TickerProviderStateMixin {
   }
 
   Widget _buildSlider(BuildContext context) {
-    final DSThemeData theme = DSTheme.of(context);
     DSSliderThemeData sliderTheme = DSSliderTheme.of(context);
 
     const double _defaultTrackHeight = 5;
@@ -311,35 +307,25 @@ class _DSSliderState extends State<DSSlider> with TickerProviderStateMixin {
     final DSSliderComponentShape valueIndicatorShape =
         sliderTheme.valueIndicatorShape ?? _defaultValueIndicatorShape;
     final Color valueIndicatorColor =
-        sliderTheme.valueIndicatorColor ?? const Color(0xB3000000);
+        sliderTheme.valueIndicatorColor ?? const Color(0x80000000);
 
     sliderTheme = sliderTheme.copyWith(
       trackHeight: sliderTheme.trackHeight ?? _defaultTrackHeight,
-      activeTrackColor: widget.activeColor ??
-          sliderTheme.activeTrackColor ??
-          const Color(0xff2e6dff),
-      inactiveTrackColor: widget.inactiveColor ??
-          sliderTheme.inactiveTrackColor ??
-          const Color(0xff5abdff),
-      disabledActiveTrackColor:
-          sliderTheme.disabledActiveTrackColor ?? const Color(0xff2e6dff),
-      disabledInactiveTrackColor:
-          sliderTheme.disabledInactiveTrackColor ?? const Color(0xff5abdff),
-      activeTickMarkColor: widget.inactiveColor ??
-          sliderTheme.activeTickMarkColor ??
-          Colors.white,
-      inactiveTickMarkColor: widget.activeColor ??
-          sliderTheme.inactiveTickMarkColor ??
-          Colors.white,
-      disabledActiveTickMarkColor:
-          sliderTheme.disabledActiveTickMarkColor ?? Colors.white,
-      disabledInactiveTickMarkColor:
-          sliderTheme.disabledInactiveTickMarkColor ?? Colors.white,
-      thumbColor: widget.activeColor ?? sliderTheme.thumbColor ?? Colors.white,
-      overlappingShapeStrokeColor:
-          sliderTheme.overlappingShapeStrokeColor ?? Colors.transparent,
-      disabledThumbColor: sliderTheme.disabledThumbColor ?? Colors.white,
-      overlayColor: sliderTheme.overlayColor ?? Colors.transparent,
+      activeTrackColor: widget.activeColor ?? sliderTheme.activeTrackColor!,
+      inactiveTrackColor:
+          widget.inactiveColor ?? sliderTheme.inactiveTrackColor!,
+      disabledActiveTrackColor: sliderTheme.disabledActiveTrackColor!,
+      disabledInactiveTrackColor: sliderTheme.disabledInactiveTrackColor!,
+      activeTickMarkColor:
+          widget.inactiveColor ?? sliderTheme.activeTickMarkColor!,
+      inactiveTickMarkColor:
+          widget.activeColor ?? sliderTheme.inactiveTickMarkColor!,
+      disabledActiveTickMarkColor: sliderTheme.disabledActiveTickMarkColor!,
+      disabledInactiveTickMarkColor: sliderTheme.disabledInactiveTickMarkColor!,
+      thumbColor: widget.activeColor ?? sliderTheme.thumbColor!,
+      overlappingShapeStrokeColor: sliderTheme.overlappingShapeStrokeColor!,
+      disabledThumbColor: sliderTheme.disabledThumbColor!,
+      overlayColor: sliderTheme.overlayColor!,
       valueIndicatorColor: valueIndicatorColor,
       trackShape: sliderTheme.trackShape ?? _defaultTrackShape,
       tickMarkShape: sliderTheme.tickMarkShape ?? _defaultTickMarkShape,
@@ -347,8 +333,7 @@ class _DSSliderState extends State<DSSlider> with TickerProviderStateMixin {
       valueIndicatorShape: valueIndicatorShape,
       showValueIndicator:
           sliderTheme.showValueIndicator ?? _defaultDSSliderShowValueIndicator,
-      valueIndicatorTextStyle:
-          sliderTheme.valueIndicatorTextStyle ?? theme.textThemeData.body,
+      valueIndicatorTextStyle: sliderTheme.valueIndicatorTextStyle!,
     );
     final MouseCursor effectiveMouseCursor =
         MaterialStateProperty.resolveAs<MouseCursor>(
@@ -538,7 +523,7 @@ class _DSRenderSlider extends RenderBox
       ..team = team
       ..onTapDown = _handleTapDown
       ..onTapUp = _handleTapUp;
-      // ..onTapCancel = _endInteraction;
+    // ..onTapCancel = _endInteraction;
     _overlayAnimation = CurvedAnimation(
       parent: _state.overlayController,
       curve: Curves.fastOutSlowIn,

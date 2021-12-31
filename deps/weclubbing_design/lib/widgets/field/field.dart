@@ -250,8 +250,7 @@ class _DSFieldState extends State<DSField> {
     if (fieldHeight != 0) {
       controller.text = widget.value ?? "";
       controller.selection = TextSelection.fromPosition(TextPosition(
-          affinity: TextAffinity.downstream,
-          offset: controller.text.length));
+          affinity: TextAffinity.downstream, offset: controller.text.length));
     } else {
       Future.delayed(const Duration(microseconds: 100), () {
         setValue();
@@ -266,9 +265,11 @@ class _DSFieldState extends State<DSField> {
       return getCode(fieldThemeData);
     } else if (widget.type == DSFieldType.passwordRect ||
         widget.type == DSFieldType.passwordBorder) {
-      return LayoutBuilder(builder: (BuildContext context,BoxConstraints constraints){
-        return getPassword(fieldThemeData,constraints.maxWidth);
-      },);
+      return LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+          return getPassword(fieldThemeData, constraints.maxWidth);
+        },
+      );
     }
 
     if (title != widget.title && widget.title!.isNotEmpty) {
@@ -303,12 +304,14 @@ class _DSFieldState extends State<DSField> {
               constraints: BoxConstraints(
                   minHeight: widget.type == DSFieldType.area
                       ? 0
-                      : (widget.showMax! || widget.showError!) ? math.max(titleHeight, fieldHeight) : 0) ,
+                      : (widget.showMax! || widget.showError!)
+                          ? math.max(titleHeight, fieldHeight)
+                          : 0),
               width: fieldThemeData.titleWidth,
               child: Wrap(
                 children: [
-                  DSText(
-                    data: widget.title,
+                  Text(
+                    widget.title!,
                     style: TextStyle(
                         fontSize: fieldThemeData.titleSize,
                         color: fieldThemeData.titleColor),
@@ -325,7 +328,9 @@ class _DSFieldState extends State<DSField> {
               padding: EdgeInsets.all(widget.type == DSFieldType.area
                   ? fieldThemeData.areaPadding!
                   : 0),
-              constraints: BoxConstraints(minHeight: (widget.showMax! || widget.showError!) ? titleHeight : 0),
+              constraints: BoxConstraints(
+                  minHeight:
+                      (widget.showMax! || widget.showError!) ? titleHeight : 0),
               decoration: widget.type == DSFieldType.area
                   ? BoxDecoration(
                       color: fieldThemeData.areaColor,
@@ -341,8 +346,9 @@ class _DSFieldState extends State<DSField> {
                     children: [
                       Expanded(
                         child: TextField(
-                          textAlign: widget.textAlign??TextAlign.start,
-                          keyboardType: widget.keyboarType ?? TextInputType.text,
+                          textAlign: widget.textAlign ?? TextAlign.start,
+                          keyboardType:
+                              widget.keyboarType ?? TextInputType.text,
                           focusNode: widget.focusNode,
                           controller: controller,
                           key: fieldKey,
@@ -371,15 +377,12 @@ class _DSFieldState extends State<DSField> {
                       ),
                     ],
                   ),
-
                   Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        if(widget.showError!)
-                          showError(fieldThemeData),
-                        if(widget.showMax!)
-                          showMax(fieldThemeData)
-                      ],
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      if (widget.showError!) showError(fieldThemeData),
+                      if (widget.showMax!) showMax(fieldThemeData)
+                    ],
                   ),
                 ],
               ),
@@ -407,8 +410,8 @@ class _DSFieldState extends State<DSField> {
     Widget res = Container();
     if (error.isNotEmpty) {
       res = Container(
-        child: DSText(
-          data: error,
+        child: Text(
+          error,
           style: TextStyle(
               color: fieldThemeData.errorColor,
               fontSize: fieldThemeData.errorSize),
@@ -429,8 +432,8 @@ class _DSFieldState extends State<DSField> {
               const SizedBox(
                 width: 4,
               ),
-            DSText(
-              data: max,
+            Text(
+              max,
               style: TextStyle(
                 color: fieldThemeData.errorColor,
                 fontSize: fieldThemeData.errorSize,
@@ -445,8 +448,8 @@ class _DSFieldState extends State<DSField> {
 
   Widget showMax(DSFieldThemeData fieldThemeData) {
     return widget.showMax!
-        ? DSText(
-            data: "${controller.text.length}/${widget.maxLength}",
+        ? Text(
+            "${controller.text.length}/${widget.maxLength}",
             style: TextStyle(
                 color: (controller.text.length > widget.maxLength!)
                     ? fieldThemeData.lengthErrorColor
@@ -473,8 +476,8 @@ class _DSFieldState extends State<DSField> {
                       : 0),
               child: Wrap(
                 children: [
-                  DSText(
-                    data: widget.title,
+                  Text(
+                    widget.title!,
                     style: TextStyle(
                         fontSize: fieldThemeData.titleSize,
                         color: fieldThemeData.titleColor),
@@ -521,8 +524,8 @@ class _DSFieldState extends State<DSField> {
                 }
               }
             },
-            child: DSText(
-              data: count > 0 ? ("($count" + "s)后重新发送") : "获取验证码",
+            child: Text(
+              count > 0 ? ("($count" + "s)后重新发送") : "获取验证码",
             ),
           )
         ],
@@ -530,19 +533,24 @@ class _DSFieldState extends State<DSField> {
     );
   }
 
-  Widget getPassword(DSFieldThemeData fieldThemeData,double width) {
+  Widget getPassword(DSFieldThemeData fieldThemeData, double width) {
     List<Widget> inputList = [];
     List<String> value = (widget.value ?? "").split("");
 
-    double cellWidth = (width - (widget.maxLength! - 1) * 10)/widget.maxLength!;
+    double cellWidth =
+        (width - (widget.maxLength! - 1) * 10) / widget.maxLength!;
 
-    cellWidth = cellWidth < fieldThemeData.passwordSize! ? cellWidth:fieldThemeData.passwordSize!;
+    cellWidth = cellWidth < fieldThemeData.passwordSize!
+        ? cellWidth
+        : fieldThemeData.passwordSize!;
 
     for (int i = 0; i < widget.maxLength!; i++) {
       controllerList[i].text = i < value.length ? value[i] : "";
       inputList.add(Container(
-        width: cellWidth,//fieldThemeData.passwordSize,
-        height: cellWidth,//fieldThemeData.passwordSize,
+        width: cellWidth,
+        //fieldThemeData.passwordSize,
+        height: cellWidth,
+        //fieldThemeData.passwordSize,
         margin: EdgeInsets.only(right: i == (widget.maxLength! - 1) ? 0 : 10),
         decoration: BoxDecoration(
             borderRadius: widget.type == DSFieldType.passwordRect

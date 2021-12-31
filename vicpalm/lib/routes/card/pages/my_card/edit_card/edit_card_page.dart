@@ -442,7 +442,7 @@ class EditCardPage extends GetView<EditCardController> {
           data: DSButtonThemeData(
             buttonLargeSizeHeight: 40,
             buttonPrimaryTypeBackgroundColor: DSColors.blue,
-            buttonPrimaryTypeColor: DSColors.white,
+            buttonPrimaryTypeTextColor: DSColors.white,
           ),
           child: DSButton(
             type: DSButtonType.primary,

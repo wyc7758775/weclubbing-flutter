@@ -150,13 +150,13 @@ class _SwitchMerchantListState extends State<SwitchMerchantList> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    DSText(
-                      data: item?.name ?? '**',
+                    Text(
+                      item?.name ?? '**',
                     ),
                     if (item?.permission != 0)
-                      DSText(
+                      Text(
+                        '拥有该企业${item?.permission}项权限',
                         style: TextStyle(color: DSColors.black9),
-                        data: '拥有该企业${item?.permission}项权限',
                       )
                     else
                       const SizedBox()

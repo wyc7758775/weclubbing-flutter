@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/src/foundation/diagnostics.dart';
-import 'package:weclubbing_design/theme/theme_2.dart';
+import 'package:weclubbing_design/theme/theme.dart';
 
 /// 设计规范-组件规范-搜索规范
 class DSCollapseThemeData with Diagnosticable {
@@ -55,7 +55,9 @@ class DSCollapseThemeData with Diagnosticable {
 
   /// 亮色
   const DSCollapseThemeData.light({
-    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: 12,
+    ),
     this.headColor = Colors.white,
     this.iconColor = Colors.black,
     this.iconSize = 20,
@@ -63,7 +65,9 @@ class DSCollapseThemeData with Diagnosticable {
 
   /// 暗色
   const DSCollapseThemeData.dark({
-    this.padding = const EdgeInsets.symmetric(horizontal: 12,),
+    this.padding = const EdgeInsets.symmetric(
+      horizontal: 12,
+    ),
     this.headColor = Colors.white,
     this.iconColor = Colors.black,
     this.iconSize = 20,
@@ -104,17 +108,15 @@ class DSCollapseThemeData with Diagnosticable {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<EdgeInsets>(
-        'padding', padding,
+    properties.add(DiagnosticsProperty<EdgeInsets>('padding', padding,
         defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('headColor', headColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<Color>('iconColor', iconColor,
-        defaultValue: null));
-    properties.add(DiagnosticsProperty<double>('iconSize', iconSize,
-        defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('headColor', headColor, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<Color>('iconColor', iconColor, defaultValue: null));
+    properties.add(
+        DiagnosticsProperty<double>('iconSize', iconSize, defaultValue: null));
   }
-
 }
 
 /// 输入框主题
@@ -132,7 +134,7 @@ class DSCollapseTheme extends InheritedTheme {
   /// 上下文主题数据
   static DSCollapseThemeData of(BuildContext context) {
     final DSCollapseTheme? fieldTheme =
-    context.dependOnInheritedWidgetOfExactType<DSCollapseTheme>();
+        context.dependOnInheritedWidgetOfExactType<DSCollapseTheme>();
     // return fieldTheme?.data ?? DSTheme.of(context).fieldThemeData;
     return DSTheme.of(context).collapseThemeData.merge(fieldTheme?.data);
   }

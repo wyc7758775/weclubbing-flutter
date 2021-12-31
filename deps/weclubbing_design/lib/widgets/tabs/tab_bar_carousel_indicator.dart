@@ -4,6 +4,7 @@ part of 'tabs.dart';
 class DSTabBarCarouselIndicator extends StatelessWidget {
   /// 构造
   const DSTabBarCarouselIndicator({
+    Key? key,
     this.controller,
     this.size = const Size(20, 5),
     this.unselectedColor,
@@ -11,7 +12,7 @@ class DSTabBarCarouselIndicator extends StatelessWidget {
     this.strokeCap = StrokeCap.round,
     this.indicatorPadding = const EdgeInsets.symmetric(horizontal: 5),
     this.tapEnable = false,
-  });
+  }) : super(key: key);
 
   ///
   final TabController? controller;
@@ -51,9 +52,8 @@ class DSTabBarCarouselIndicator extends StatelessWidget {
     final DSTabBarThemeData tabBarTheme = DSTabBarTheme.of(context);
     final Color selectedColor =
         this.selectedColor ?? Theme.of(context).indicatorColor;
-    final Color unselectedColor = this.unselectedColor ??
-        tabBarTheme.unselectedLabelColor ??
-        selectedColor.withOpacity(0.3);
+    final Color unselectedColor =
+        this.unselectedColor ?? tabBarTheme.unselectedLabelColor!;
     return IntrinsicWidth(
       child: IgnorePointer(
         ignoring: !tapEnable,

@@ -8,12 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merch
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/animated_spread_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
-import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 商务名片详情中 名片卡片封面
 class BusinessCardCover extends StatelessWidget {
@@ -99,8 +95,9 @@ class BusinessCardCover extends StatelessWidget {
             height: 34,
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(12),
-                  topRight: Radius.circular(12)),
+                bottomLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
               color: _businessCardColor
                   .getNavMerchantIndexBgColor(cardDetail?.styleId ?? 'blue'),
             ),
@@ -143,11 +140,11 @@ class BusinessCardCover extends StatelessWidget {
                     child: _cardDetailController.isFollow
                         ? DSIcon(
                             size: Get.context!.wbSize.iconSize24,
-                            icon: DSIcons.musicO,
+                            icon: WBIcons.icon_arrow_left,
                             color: Colors.white)
                         : DSIcon(
                             size: Get.context!.wbSize.iconSize24,
-                            icon: DSIcons.cartCircleO,
+                            icon: WBIcons.icon_arrow_right,
                             color: Colors.white),
                   ),
                 ),
@@ -242,8 +239,8 @@ class BusinessCardCover extends StatelessWidget {
                           !_businessCardController.isShowMerchantList;
                     },
                     icon: _businessCardController.isShowMerchantList
-                        ? DSIcons.arrowDown
-                        : DSIcons.arrowUp,
+                        ? WBIcons.icon_arrow_left
+                        : WBIcons.icon_arrow_right,
                     color: mainColor,
                   )
               ],

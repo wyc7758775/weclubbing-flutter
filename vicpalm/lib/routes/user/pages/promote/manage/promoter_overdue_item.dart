@@ -37,8 +37,8 @@ class PromoterOverdueItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DSText(
-              data: item.name,
+            Text(
+              item.name ?? '',
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 fontSize: 14,
@@ -51,8 +51,8 @@ class PromoterOverdueItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(3),
                 color: DSColors.primaryColor,
               ),
-              child: DSText(
-                data: item.tagName,
+              child: Text(
+                item.tagName ?? '',
                 style: TextStyle(
                   fontSize: 12,
                   color: DSColors.white,
@@ -67,8 +67,8 @@ class PromoterOverdueItem extends StatelessWidget {
             ),
             Row(
               children: [
-                const DSText(
-                  data: "入驻始末时间",
+                const Text(
+                  "入驻始末时间",
                   style: TextStyle(
                     fontSize: 14,
                   ),
@@ -80,8 +80,8 @@ class PromoterOverdueItem extends StatelessWidget {
                     border: Border.all(color: DSColors.red),
                     borderRadius: BorderRadius.circular(2),
                   ),
-                  child: DSText(
-                    data: "免费入驻",
+                  child: Text(
+                    "免费入驻",
                     style: TextStyle(
                       fontSize: 10,
                       color: DSColors.red,
@@ -90,9 +90,8 @@ class PromoterOverdueItem extends StatelessWidget {
                 ),
               ],
             ),
-            DSText(
-              data:
-                  "${DateTime.fromMillisecondsSinceEpoch(item.checkInST!).format(format: "yyyy年MM月dd日 HH:mm:ss")} 至 ${DateTime.fromMillisecondsSinceEpoch(item.checkInET!).format(format: "yyyy年MM月dd日 HH:mm:ss")}",
+            Text(
+              "${DateTime.fromMillisecondsSinceEpoch(item.checkInST!).format(format: "yyyy年MM月dd日 HH:mm:ss")} 至 ${DateTime.fromMillisecondsSinceEpoch(item.checkInET!).format(format: "yyyy年MM月dd日 HH:mm:ss")}",
               style: const TextStyle(
                 fontSize: 12,
               ),

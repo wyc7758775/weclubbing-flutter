@@ -43,4 +43,10 @@ final Map<String, String> cardEnUSLocaleMap = {
   'cancel_exchange': 'cancel',
   'confirm_exchange': 'confirm',
   'exchange_add_label': '.....',
+
+  /// 6. 业务管理
+  'relate_product': '....',
+  'sell_count': '...',
+  'business_index': '....',
+  'go': 'go',
 };

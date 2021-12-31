@@ -84,6 +84,7 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
   }
 
   Widget _itemBuilder(LivePushPreparesList item, int index) {
+    final _cellThemeData = DSCellTheme.of(context);
     return Container(
       // color: Colors.yellow,
       child: Padding(
@@ -99,17 +100,18 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
               clipBehavior: Clip.hardEdge,
               child: DSCellGroupTheme.merge(
                 data: DSCellGroupTheme.of(context).copyWith(
-                  cellGroupBackgroundColor: Colors.white.withOpacity(0.16),
-                  cellGroupBorderColor: Colors.white.withOpacity(0.04),
+                  backgroundColor: Colors.white.withOpacity(0.16),
+                  borderColor: Colors.white.withOpacity(0.04),
                 ),
                 child: DSCellTheme.merge(
-                  data: DSCellTheme.of(context).copyWith(
-                    cellHighlightColor: Colors.white.withOpacity(0.1),
-                    cellBackgroundColor: Colors.white,
-                    cellTextColor: Colors.white,
-                    cellBorderColor: Colors.white.withOpacity(0.04),
-                    cellIconSize: 16,
-                    cellRightIconColor: Colors.white,
+                  data: _cellThemeData.copyWith(
+                    highlightColor: Colors.white.withOpacity(0.1),
+                    backgroundColor: Colors.white,
+                    titleTextStyle: _cellThemeData.titleTextStyle!
+                        .copyWith(color: Colors.white),
+                    borderColor: Colors.white.withOpacity(0.04),
+                    iconSize: 16,
+                    rightIconColor: Colors.white,
                   ),
                   child: DSCellGroup(
                     border: false,
@@ -167,23 +169,21 @@ class _LivePushPrepareManagePageState extends State<LivePushPrepareManagePage> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                DSText(
-                  type: DSTextType.title3,
+                Text(
+                  item.title ?? '',
                   softWrap: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  data: item.title ?? '',
                 ),
                 const SizedBox(
                   height: 20,
                 ),
-                DSText(
-                  type: DSTextType.title3,
+                Text(
+                  livePushPrepareTime.dateTime
+                      .format(format: 'yyyy-MM-dd HH:mm'),
                   softWrap: false,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  data: livePushPrepareTime.dateTime
-                      .format(format: 'yyyy-MM-dd HH:mm'),
                 ),
               ],
             ),

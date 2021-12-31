@@ -1,11 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
-
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 import '../constants/page_keys.dart';
+
+export '../constants/page_keys.dart';
 
 ///
 @GetXRouteGetPage(
@@ -29,8 +28,8 @@ class TouchableExample extends StatelessWidget {
           children: [
             DSTouchable(
               onPress: handlePress,
-              child: const DSText(
-                data: 'Touchable press',
+              child: const Text(
+                'Touchable press',
               ),
             ),
             DSTouchable(
@@ -40,8 +39,8 @@ class TouchableExample extends StatelessWidget {
                   Container(
                     height: 100,
                     alignment: Alignment.center,
-                    child: const DSText(
-                      data: 'Touchable press',
+                    child: const Text(
+                      'Touchable press',
                     ),
                   ),
                   DSTouchable(
@@ -49,8 +48,8 @@ class TouchableExample extends StatelessWidget {
                     child: Container(
                       height: 100,
                       alignment: Alignment.center,
-                      child: const DSText(
-                        data: 'Touchable2 press',
+                      child: const Text(
+                        'Touchable2 press',
                       ),
                     ),
                   ),

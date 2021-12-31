@@ -2,10 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../text/text.dart';
+import '../../theme/theme.dart';
 
 part 'divider_theme.dart';
 
@@ -77,14 +76,11 @@ class DSDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final DSThemeData themeData = DSTheme.of(context);
     final DSDividerThemeData dividerThemeData = DSDividerTheme.of(context);
-    final _textStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
-          color: dividerThemeData.textColor,
-          fontSize: dividerThemeData.fontSize,
-        )
-        .merge(textStyle);
+    final _textStyle = TextStyle(
+      color: dividerThemeData.textColor,
+      fontSize: dividerThemeData.fontSize,
+    ).merge(textStyle).adaptTextStyle;
     return Container(
       margin: dividerThemeData.margin,
       padding: dividerThemeData.padding,
@@ -101,9 +97,9 @@ class DSDivider extends StatelessWidget {
               if (hasContent)
                 Padding(
                   padding: EdgeInsets.symmetric(
-                      horizontal: dividerThemeData.contentPadding ?? 0),
+                      horizontal: dividerThemeData.contentPadding!),
                   child: text != null
-                      ? DSText(data: text, style: _textStyle)
+                      ? Text(text!, style: _textStyle)
                       : (child ?? const SizedBox.shrink()),
                 ),
               _buildLine(
@@ -145,8 +141,8 @@ class DSDivider extends StatelessWidget {
         dashed: dashed,
         dashWidth: dashWidth,
         dashSpace: dashSpace,
-        color: themeData.borderColor ?? Colors.transparent,
-        strokeWidth: themeData.borderWidth ?? 0,
+        color: themeData.borderColor!,
+        strokeWidth: themeData.borderWidth!,
       ),
     );
 
@@ -156,10 +152,9 @@ class DSDivider extends StatelessWidget {
 
     final ratio = full
         ? 1
-        : ((position == DSDividerContentPosition.left
-                ? themeData.contentLeftWidthRatio
-                : themeData.contentRightWidthRatio) ??
-            0);
+        : position == DSDividerContentPosition.left
+            ? themeData.contentLeftWidthRatio!
+            : themeData.contentRightWidthRatio!;
     return SizedBox(
       width: isHorizontal ? constraints.maxWidth * ratio : null,
       height: !isHorizontal ? constraints.maxHeight * ratio : null,

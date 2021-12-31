@@ -3,18 +3,15 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
+import '../../theme/theme.dart';
 import '../button/button.dart';
 import '../loading/loading.dart';
 import '../overlay/overlay.dart';
-import '../text/text.dart';
 
 part 'picker_cascade.dart';
-
 part 'picker_item.dart';
-
 part 'picker_theme.dart';
 
 ///
@@ -88,7 +85,7 @@ class DSPicker extends StatefulWidget {
     DSOverlayBackButtonBehavior backButtonBehavior =
         DSOverlayBackButtonBehavior.close,
     Duration? duration,
-    Color maskColor = const Color(0xB3000000),
+    Color maskColor = const Color(0x80000000),
     bool allowClick = false,
     bool clickClose = true,
     bool crossPage = false,
@@ -394,7 +391,6 @@ class _DSPicker extends State<DSPicker> {
 
   @override
   Widget build(BuildContext context) {
-    final _themeData = DSTheme.of(context);
     final _pickerThemeData = DSPickerTheme.of(context);
     return Stack(
       alignment: AlignmentDirectional.center,
@@ -407,7 +403,7 @@ class _DSPicker extends State<DSPicker> {
             children: [
               if (widget.showToolbar &&
                   widget.toolbarPosition == DSPickerToolbarPosition.top)
-                renderToolBar(_themeData, _pickerThemeData),
+                renderToolBar(_pickerThemeData),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
@@ -415,14 +411,13 @@ class _DSPicker extends State<DSPicker> {
                   (index) => buildPicker(
                     _data[index],
                     index,
-                    _themeData,
                     _pickerThemeData,
                   ),
                 ),
               ),
               if (widget.showToolbar &&
                   widget.toolbarPosition == DSPickerToolbarPosition.bottom)
-                renderToolBar(_themeData, _pickerThemeData),
+                renderToolBar(_pickerThemeData),
             ],
           ),
         ),
@@ -453,33 +448,34 @@ class _DSPicker extends State<DSPicker> {
     );
   }
 
-  Widget renderToolBar(
-      DSThemeData themeData, DSPickerThemeData pickerThemeData) {
-    final _cancelTextStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(
+  Widget renderToolBar(DSPickerThemeData pickerThemeData) {
+    final _cancelTextStyle = TextStyle(
             fontSize: pickerThemeData.pickerActionFontSize,
             color: pickerThemeData.pickerCancelActionColor)
-        .merge(widget.cancelTextStyle);
+        .merge(widget.cancelTextStyle)
+        .adaptTextStyle;
     final _titleTextStyle =
-        (themeData.textThemeData.title1 ?? const TextStyle())
-            .copyWith(fontSize: pickerThemeData.pickerTitleFontSize)
-            .merge(widget.titleTextStyle);
-    final _confirmTextStyle =
-        (themeData.textThemeData.body ?? const TextStyle())
-            .copyWith(
-                fontSize: pickerThemeData.pickerActionFontSize,
-                color: pickerThemeData.pickerConfirmActionColor)
-            .merge(widget.confirmTextStyle);
+        TextStyle(fontSize: pickerThemeData.pickerTitleFontSize)
+            .merge(widget.titleTextStyle)
+            .adaptTextStyle;
+    final _confirmTextStyle = TextStyle(
+            fontSize: pickerThemeData.pickerActionFontSize,
+            color: pickerThemeData.pickerConfirmActionColor)
+        .merge(widget.confirmTextStyle)
+        .adaptTextStyle;
     return DSButtonTheme(
       data: DSButtonThemeData(
         buttonMediumSizePaddingHorizontal: pickerThemeData.pickerActionPadding,
-        buttonNormalTypeColor: Colors.transparent,
+        buttonNormalTypeTextColor: Colors.transparent,
         buttonNormalTypeBackgroundColor: Colors.transparent,
         buttonNormalTypeHighlightColor: Colors.transparent,
       ).merge(widget.buttonThemeData),
-      child: SizedBox(
+      child: Container(
         height: pickerThemeData.pickerToolbarHeight,
+        alignment: Alignment.center,
         child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             DSButton(
               text: widget.cancelText,
@@ -489,7 +485,11 @@ class _DSPicker extends State<DSPicker> {
             Expanded(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [DSText(data: widget.title, style: _titleTextStyle)],
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (widget.title != null && widget.title!.isNotEmpty)
+                    Text(widget.title!, style: _titleTextStyle),
+                ],
               ),
             ),
             DSButton(
@@ -503,61 +503,8 @@ class _DSPicker extends State<DSPicker> {
     );
   }
 
-  // Widget buildPicker(List<DSPickerDataItem> items, int itemIndex) {
-  //   late Widget selectionOverlay;
-  //   if (itemIndex == 0) {
-  //     selectionOverlay = _leftSelectionOverlay;
-  //   } else if (_data.length == itemIndex + 1) {
-  //     selectionOverlay = _rightSelectionOverlay;
-  //   } else {
-  //     selectionOverlay = _centerSelectionOverlay;
-  //   }
-  //   return SizedBox(
-  //     width: double.infinity,
-  //     height: widget.visibleItemCount * widget.itemHeight,
-  //     child: NotificationListener<ScrollNotification>(
-  //       onNotification: (ScrollNotification notification) {
-  //         if (notification is ScrollStartNotification) {
-  //           _scrollingStatuses[itemIndex] = true;
-  //         } else if (notification is ScrollEndNotification) {
-  //           _scrollingStatuses[itemIndex] = false;
-  //           handleChanged();
-  //         }
-  //         return false;
-  //       },
-  //       child: CupertinoPicker(
-  //         scrollController: _scrollControllers[itemIndex],
-  //         itemExtent: widget.itemHeight,
-  //         diameterRatio: 1.1,
-  //         onSelectedItemChanged: (selectedIndex) =>
-  //             handleItemChanged(items, itemIndex, selectedIndex),
-  //         selectionOverlay: selectionOverlay,
-  //         children: buildPickerItem(items),
-  //       ),
-  //     ),
-  //   );
-  // }
-  //
-  // List<Widget> buildPickerItem(List<DSPickerDataItem> items) {
-  //   final List<Widget> widgets = [];
-  //   for (int i = 0; i < items.length; i++) {
-  //     final DSPickerDataItem item = items[i];
-  //     widgets.add(
-  //       SizedBox(
-  //         width: double.infinity,
-  //         height: widget.itemHeight,
-  //         child: Row(
-  //           mainAxisAlignment: MainAxisAlignment.center,
-  //           children: [DSText(data: item.name)],
-  //         ),
-  //       ),
-  //     );
-  //   }
-  //   return widgets;
-  // }
-
   Widget buildPicker(List<DSPickerDataItem> items, int itemIndex,
-      DSThemeData themeData, DSPickerThemeData pickerThemeData) {
+      DSPickerThemeData pickerThemeData) {
     late Widget selectionOverlay;
     if (itemIndex == 0) {
       selectionOverlay = _leftSelectionOverlay;
@@ -566,11 +513,11 @@ class _DSPicker extends State<DSPicker> {
     } else {
       selectionOverlay = _centerSelectionOverlay;
     }
-    final _textStyle = (themeData.textThemeData.title1 ?? const TextStyle())
-        .copyWith(
+    final _textStyle = TextStyle(
             fontSize: pickerThemeData.pickerOptionFontSize,
             color: pickerThemeData.pickerOptionTextColor)
-        .merge(widget.textStyle);
+        .merge(widget.textStyle)
+        .adaptTextStyle;
     return Expanded(
       child: SizedBox(
         height: widget.visibleItemCount * widget.itemHeight,
@@ -609,7 +556,7 @@ class _DSPicker extends State<DSPicker> {
       height: widget.itemHeight,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [DSText(data: item.name, style: textStyle)],
+        children: [Text(item.name, style: textStyle)],
       ),
     );
   }

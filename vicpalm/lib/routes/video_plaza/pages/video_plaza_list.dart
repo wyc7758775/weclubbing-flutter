@@ -282,7 +282,7 @@ class _HomeTagRecommendProductListState extends State<VideoPlazaListPage>
           _item.merchantCode! != null &&
           _item.merchantCode == item.merchantCode) {
         _item.collect = isLike ? 1 : 0;
-        _listController.upadteAt(index, _item);
+        _listController.updateAt(index, _item);
         _shouldUpdate = true;
       }
     }

@@ -183,8 +183,18 @@ extension WBThemeContextExtension on BuildContext {
   /// )
   Shadow get shadow => colorScheme.shadow;
 
+  /// [BoxShadow]
+  BoxShadow get boxShadow => BoxShadow(
+        color: shadow.color,
+        offset: shadow.offset,
+        blurRadius: shadow.blurRadius,
+      );
+
   ///
   Shadow get wbShadow => shadow;
+
+  ///
+  BoxShadow get wbBoxShadow => boxShadow;
 
   /// 上下文间距主题
   WBSizeData get wbSize => theme.size;
@@ -207,9 +217,39 @@ extension WBThemeNumExtension on num {
 
 /// context 扩展
 extension WBThemeTextStyleExtension on TextStyle {
+  /// 是否已适配字体样式
+  /// 若为已适配字体样式
+  /// 则在[fontFamily]包含[wbTypographyFontFamily]
+  /// 且[fontFamilyFallback]中包含[wbTypographyFontFamily]
+  bool get isAdaptedTextStyle =>
+      fontFamily != null &&
+      fontFamily!.contains(wbTypographyFontPackage) &&
+      fontFamilyFallback != null &&
+      fontFamilyFallback!.contains(wbTypographyFontFamily);
+
+  /// 适配字体样式
+  TextStyle get adaptTextStyle {
+    if (!isAdaptedTextStyle) {
+      TextStyle _style = copyWith(
+        fontFamily: wbTypographyFontFamily,
+        package: wbTypographyFontPackage,
+        fontSize: fontSize?.adaptFontSize,
+        fontFamilyFallback: [
+          wbTypographyFontFamily,
+          ...(fontFamilyFallback ?? [])
+        ],
+      );
+      if (_style.fontWeight != null) {
+        _style = _style.setFW(_style.fontWeight!);
+      }
+      return _style;
+    }
+    return this;
+  }
+
   /// 字体粗细
   TextStyle setFW(FontWeight fw) {
-    String _fontFamily = 'HarmonyOS_Sans_SC_Regular';
+    String _fontFamily = wbTypographyFontFamily;
     switch (fw) {
       case FontWeight.w100:
       case FontWeight.w200:
@@ -238,7 +278,7 @@ extension WBThemeTextStyleExtension on TextStyle {
     return merge(
       TextStyle(
         fontFamily: _fontFamily,
-        package: 'weclubbing_theme',
+        package: wbTypographyFontPackage,
       ),
     ).copyWith(fontWeight: fw);
   }
@@ -270,7 +310,7 @@ extension WBThemeTextStyleExtension on TextStyle {
   /// 字体粗细 900
   TextStyle get fw900 => setFW(FontWeight.w900);
 
-  /// 纤细体
+  /// 极细体
   TextStyle get thin => fw200;
 
   /// 细体

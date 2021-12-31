@@ -1,32 +1,14 @@
 import 'dart:ui';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_icons/weclubbing_icons.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../divider/divider.dart';
-import '../icon/icon.dart';
-import '../text/text.dart';
+import '../../theme/theme.dart';
 import '../touchable/touchable.dart';
 
 part 'cell_theme.dart';
-
-/// 单元格大小属性
-enum DSCellArrowDirection {
-  ///
-  left,
-
-  ///
-  right,
-
-  ///
-  up,
-
-  ///
-  down,
-}
 
 /// 单元格
 class DSCell extends StatelessWidget {
@@ -43,12 +25,11 @@ class DSCell extends StatelessWidget {
     this.leftIconWidget,
     this.rightIcon,
     this.rightIconWidget,
-    this.small = false,
     this.border = true,
     this.center = false,
     this.multiLine = false,
     this.maxLines = 2,
-    this.arrowDirection,
+    this.showArrow = false,
     this.focusNode,
     this.autofocus = false,
     this.clipBehavior = Clip.none,
@@ -68,7 +49,6 @@ class DSCell extends StatelessWidget {
     this.valueTextStyle,
     this.labelTextStyle,
     this.touchableThemeData,
-    this.dividerThemeData,
   }) : super(key: key);
 
   /// 左侧标题
@@ -101,9 +81,6 @@ class DSCell extends StatelessWidget {
   /// 右侧图标组件
   final Widget? rightIconWidget;
 
-  /// 是否小单元格
-  final bool small;
-
   /// 是否显示边框
   final bool border;
 
@@ -116,8 +93,8 @@ class DSCell extends StatelessWidget {
   /// 标题内容多行行数
   final int maxLines;
 
-  /// 箭头方向，可选值为 left right up down
-  final DSCellArrowDirection? arrowDirection;
+  /// 是否显示箭头
+  final bool showArrow;
 
   /// 焦点
   final FocusNode? focusNode;
@@ -176,9 +153,6 @@ class DSCell extends StatelessWidget {
   /// 触摸主题
   final DSTouchableThemeData? touchableThemeData;
 
-  /// 分割线主题
-  final DSDividerThemeData? dividerThemeData;
-
   /// 是否可点击
   bool get clickable => onPress != null || onLongPress != null;
 
@@ -193,7 +167,7 @@ class DSCell extends StatelessWidget {
 
   /// 是否含有右侧内容
   bool get hasRight =>
-      rightIconWidget != null || rightIcon != null || arrowDirection != null;
+      rightIconWidget != null || rightIcon != null || showArrow;
 
   /// 是否含有描述内容
   bool get hasLabel => labelWidget != null || label != null;
@@ -203,14 +177,13 @@ class DSCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cellThemeData = DSCellTheme.of(context);
-    final themeData = DSTheme.of(context);
     final buttonStyle = DSTouchable.styleFrom(
-      primaryColor: cellThemeData.cellTextColor,
-      hoverColor: cellThemeData.cellHighlightColor,
-      focusColor: cellThemeData.cellHighlightColor,
-      highlightColor: cellThemeData.cellHighlightColor,
-      disabledColor: cellThemeData.cellHighlightColor,
-      backgroundColor: cellThemeData.cellBackgroundColor,
+      primaryColor: cellThemeData.titleTextStyle!.color,
+      hoverColor: cellThemeData.highlightColor,
+      focusColor: cellThemeData.highlightColor,
+      highlightColor: cellThemeData.highlightColor,
+      disabledColor: cellThemeData.highlightColor,
+      backgroundColor: cellThemeData.backgroundColor,
       shadowColor: shadowColor,
       elevation: elevation,
       minimumSize: const Size(0, 0),
@@ -223,58 +196,51 @@ class DSCell extends StatelessWidget {
       alignment: Alignment.center,
       splashFactory: splashFactory,
     );
-    final _dividerThemeData = DSDividerThemeData(
-      borderColor: cellThemeData.cellBorderColor,
-    ).merge(dividerThemeData);
+    final _border = Border(
+      bottom: BorderSide(
+        width: cellThemeData.borderWidth!,
+        color: cellThemeData.borderColor!,
+      ),
+    );
     final _touchableThemeData =
-    DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
-    final _verticalPadding = (small
-        ? cellThemeData.cellSmallVerticalPadding
-        : cellThemeData.cellVerticalPadding) ??
-        0;
-    final _horizontalPadding = cellThemeData.cellHorizontalPadding ?? 0;
+        DSTouchableThemeData(style: buttonStyle).merge(touchableThemeData);
+
     return DSTouchableTheme(
       data: _touchableThemeData,
-      child: DSDividerTheme.merge(
-        data: _dividerThemeData,
-        child: DSTouchable(
-          onPress: onPress,
-          onLongPress: onLongPress,
-          focusNode: focusNode,
-          autofocus: autofocus,
-          clipBehavior: clipBehavior,
-          child: Padding(
-            padding: EdgeInsets.only(left: _horizontalPadding),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: padding ??
-                      EdgeInsets.only(
-                        top: _verticalPadding,
-                        bottom: _verticalPadding,
-                        right: _horizontalPadding,
-                      ),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          renderLeftIcon(cellThemeData),
-                          renderTitle(themeData, cellThemeData),
-                          if (hasTitle && hasValue)
-                            SizedBox(
-                                width: cellThemeData.cellTitleValueTextSpacer),
-                          renderValue(themeData, cellThemeData),
-                          renderRightIcon(cellThemeData),
-                        ],
-                      ),
-                      if (!center) renderLabel(themeData, cellThemeData),
-                    ],
-                  ),
+      child: DSTouchable(
+        onPress: onPress,
+        onLongPress: onLongPress,
+        focusNode: focusNode,
+        autofocus: autofocus,
+        clipBehavior: clipBehavior,
+        child: Container(
+          margin: cellThemeData.margin,
+          decoration: BoxDecoration(border: _border),
+          constraints: BoxConstraints(minHeight: cellThemeData.minHeight!),
+          alignment: Alignment.center,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Padding(
+                padding: padding ?? cellThemeData.padding!,
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        renderLeftIcon(cellThemeData),
+                        renderTitle(cellThemeData),
+                        if (hasTitle && hasValue)
+                          SizedBox(width: cellThemeData.titleValueTextSpacer),
+                        renderValue(cellThemeData),
+                        renderRightIcon(cellThemeData),
+                      ],
+                    ),
+                    if (!center) renderLabel(cellThemeData),
+                  ],
                 ),
-                if (border) const DSDivider(),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -286,32 +252,23 @@ class DSCell extends StatelessWidget {
     if (hasLeft) {
       return const SizedBox();
     }
-    final _size =
-    small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
+    final _size = cellThemeData.iconSize;
     return Padding(
-      padding:
-      EdgeInsets.only(right: cellThemeData.cellLeftIconPaddingRight ?? 0),
+      padding: cellThemeData.leftIconPadding!,
       child: leftIconWidget != null
           ? leftIconWidget!
-          : DSIcon(
-        icon: leftIcon,
-        size: _size,
-        color: cellThemeData.cellTextColor,
-      ),
+          : Icon(
+              leftIcon,
+              size: _size,
+              color: cellThemeData.titleTextStyle!.color,
+            ),
     );
   }
 
   /// 右侧方向图标
-  IconData get arrowIconData {
-    switch (arrowDirection!) {
-      case DSCellArrowDirection.left:
-        return DSIcons.arrowLeft;
-      case DSCellArrowDirection.right:
-        return DSIcons.arrow;
-      case DSCellArrowDirection.up:
-        return DSIcons.arrowUp;
-      case DSCellArrowDirection.down:
-        return DSIcons.arrowDown;
+  IconData? get arrowIconData {
+    if (showArrow) {
+      return WBIcons.icon_arrow_right;
     }
   }
 
@@ -320,47 +277,43 @@ class DSCell extends StatelessWidget {
     if (!hasRight) {
       return const SizedBox();
     }
-    final _size =
-    small ? cellThemeData.cellSmallIconSize : cellThemeData.cellIconSize;
+    final _size = cellThemeData.iconSize;
     late Widget _rightIcon;
     if (rightIconWidget != null) {
       _rightIcon = rightIconWidget!;
     } else if (rightIcon != null) {
-      _rightIcon = DSIcon(
-        icon: rightIcon,
+      _rightIcon = Icon(
+        rightIcon,
         size: _size,
-        color: cellThemeData.cellRightIconColor,
+        color: cellThemeData.rightIconColor,
       );
-    } else if (arrowDirection != null) {
-      _rightIcon = DSIcon(
-        icon: arrowIconData,
+    } else if (showArrow) {
+      _rightIcon = Icon(
+        arrowIconData,
         size: _size,
-        color: cellThemeData.cellRightIconColor,
+        color: cellThemeData.rightIconColor,
       );
     }
     return Padding(
-      padding:
-      EdgeInsets.only(left: cellThemeData.cellRightIconPaddingLeft ?? 0),
+      padding: cellThemeData.rightIconPadding!,
       child: _rightIcon,
     );
   }
 
   /// 单元格左侧标题
-  Widget renderTitle(DSThemeData themeData, DSCellThemeData cellThemeData) {
+  Widget renderTitle(DSCellThemeData cellThemeData) {
     if (!hasTitle) {
       return const SizedBox();
     }
-    final _fontSize =
-    small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
-    final _titleTextStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(color: cellThemeData.cellTextColor, fontSize: _fontSize)
-        .merge(titleTextStyle);
+    final _titleTextStyle =
+        titleTextStyle ?? cellThemeData.titleTextStyle!.adaptTextStyle;
+    print(_titleTextStyle);
     late Widget _title;
     if (titleWidget != null) {
       _title = titleWidget!;
     } else if (title != null) {
-      _title = DSText(
-        data: title,
+      _title = Text(
+        title!,
         style: _titleTextStyle,
         maxLines: _maxLines,
         overflow: TextOverflow.ellipsis,
@@ -371,28 +324,26 @@ class DSCell extends StatelessWidget {
       _title = Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
-        children: [_title, renderLabel(themeData, cellThemeData)],
+        children: [_title, renderLabel(cellThemeData)],
       );
     }
     return Expanded(child: _title);
   }
 
   /// 单元格右侧内容
-  Widget renderValue(DSThemeData themeData, DSCellThemeData cellThemeData) {
+  Widget renderValue(DSCellThemeData cellThemeData) {
     if (!hasValue) {
       return const SizedBox();
     }
-    final _fontSize =
-    small ? cellThemeData.cellSmallFontSize : cellThemeData.cellFontSize;
-    final _valueTextStyle = (themeData.textThemeData.body ?? const TextStyle())
-        .copyWith(color: cellThemeData.cellValueColor, fontSize: _fontSize)
-        .merge(valueTextStyle);
+    final _valueTextStyle =
+        valueTextStyle ?? cellThemeData.valueTextStyle!.adaptTextStyle;
+    print(_valueTextStyle);
     late Widget _value;
     if (valueWidget != null) {
       _value = valueWidget!;
     } else if (value != null) {
-      _value = DSText(
-        data: value,
+      _value = Text(
+        value!,
         style: _valueTextStyle,
         textAlign: TextAlign.right,
         maxLines: _maxLines,
@@ -407,22 +358,18 @@ class DSCell extends StatelessWidget {
   }
 
   /// 单元格描述信息
-  Widget renderLabel(DSThemeData themeData, DSCellThemeData cellThemeData) {
+  Widget renderLabel(DSCellThemeData cellThemeData) {
     if (!hasLabel) {
       return const SizedBox();
     }
     final _labelTextStyle =
-    (themeData.textThemeData.caption1 ?? const TextStyle())
-        .copyWith(
-        color: cellThemeData.cellLabelColor,
-        fontSize: cellThemeData.cellLabelFontSize)
-        .merge(labelTextStyle);
+        labelTextStyle ?? cellThemeData.labelTextStyle!.adaptTextStyle;
     late Widget _label;
     if (labelWidget != null) {
       _label = labelWidget!;
     } else if (label != null) {
-      _label = DSText(
-        data: label,
+      _label = Text(
+        label!,
         style: _labelTextStyle,
         softWrap: true,
       );

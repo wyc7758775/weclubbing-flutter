@@ -130,8 +130,8 @@ class MemberCardListPage extends GetView<MemberCardListController> {
                       ),
                     SizedBox(width: context.wbSize.s10),
                     Expanded(
-                      child: DSText(
-                        data: item.name,
+                      child: Text(
+                        item.name ?? '',
                         style: context.t14.copyWith(color: _textColor),
                       ),
                     ),

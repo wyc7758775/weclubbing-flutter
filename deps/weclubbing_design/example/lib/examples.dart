@@ -95,10 +95,10 @@ const List<ExampleModel> examples = [
     'Switch 开关',
     DesignWidgetExamplePageKeys.designWidgetSwitchExample,
   ),
-  // ExampleModel(
-  //   'Popup 弹出层',
-  //   DesignWidgetExamplePageKeys.designWidgetPopupExample,
-  // ),
+  ExampleModel(
+    'Popup 弹出层',
+    DesignWidgetExamplePageKeys.designWidgetPopupExample,
+  ),
   ExampleModel(
     'Uploader 文件上传',
     DesignWidgetExamplePageKeys.designWidgetUploaderExample,

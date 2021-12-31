@@ -90,8 +90,8 @@ class PaymentPasswordView extends GetView<BankCardController> {
                             color: DSColors.black3,
                           )),
                       const SizedBox(width: 8),
-                      DSText(
-                        data: "输入支付密码",
+                      Text(
+                        "输入支付密码",
                         style: TextStyle(fontSize: 12, color: DSColors.black3),
                       ),
                       const SizedBox(width: 20, height: 20),
@@ -101,15 +101,15 @@ class PaymentPasswordView extends GetView<BankCardController> {
                     height: 25,
                   ),
                   view ??
-                      DSText(
-                        data: message,
+                      Text(
+                        message ?? '',
                         style: TextStyle(fontSize: 16, color: DSColors.black),
                       ),
                   const SizedBox(
                     height: 25,
                   ),
-                  DSText(
-                    data: "请输入支付密码验证身份",
+                  Text(
+                    "请输入支付密码验证身份",
                     style: TextStyle(fontSize: 12, color: DSColors.black),
                   ),
                   const SizedBox(
@@ -145,8 +145,8 @@ class PaymentPasswordView extends GetView<BankCardController> {
                   ),
                   DSTouchable(
                     onPress: toReset,
-                    child: DSText(
-                      data: "忘记密码",
+                    child: Text(
+                      "忘记密码",
                       style: TextStyle(fontSize: 10, color: DSColors.black9),
                     ),
                   ),

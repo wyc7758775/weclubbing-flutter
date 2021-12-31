@@ -71,14 +71,14 @@ class _HomeFloatingPortBackgroundState extends State<HomeFloatingPortBackground>
                     fit: BoxFit.cover,
                   ),
                   const SizedBox(height: 35),
-                  DSText(
-                    data: '掌创无限 精彩人生',
+                  Text(
+                    '掌创无限 精彩人生',
                     style: CustomTheme.title1
                         .copyWith(fontSize: 30, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 12),
-                  DSText(
-                    data: _modeText,
+                  Text(
+                    _modeText,
                     style: CustomTheme.title2
                         .copyWith(color: const Color(0xffabb1b8)),
                   ),

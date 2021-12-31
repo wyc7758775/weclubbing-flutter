@@ -112,6 +112,9 @@ class MyCardApi {
   /// 识别照片 return解析名片信息
   static String aliyunBusinessCard = '/remote/aliyun/businessCard';
 
+  /// 旗下精英
+  static String getMerchantClerkList = '/remote/biz/user/merchant/clerk/list';
+
   /// 获取自己的所有名片
   static String getClerkListByMine =
       '/remote/biz/user/merchant/clerk/mine/list_status';
@@ -119,4 +122,7 @@ class MyCardApi {
   /// 提出交换名片
   static String updateExchangeClerkApply =
       '/remote/biz/clerkusermerchantrel/exchangeClerkApply';
+
+  /// 获取合伙人的数据
+  static String getPartnerInfo = '/order/teamManage/team/partnerInfo';
 }

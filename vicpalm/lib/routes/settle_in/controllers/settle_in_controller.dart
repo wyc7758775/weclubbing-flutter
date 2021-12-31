@@ -385,6 +385,7 @@ class SettleInController extends GetxController with SettleInService {
           messageText: "您有未完成的线上入驻支付订单",
           onConfirm: () {
             /// 直接调起支付
+            Get.toNamed<dynamic>(SettlePageKeys.settleInStepInfo);
           });
       return;
     }

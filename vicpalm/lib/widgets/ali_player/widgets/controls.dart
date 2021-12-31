@@ -85,8 +85,8 @@ class _AliPlayerControlsState extends State<AliPlayerControls>
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  DSText(
-                    data: playerController.error,
+                  Text(
+                    playerController.error,
                     style: TextStyle(color: widget.color),
                   ),
                   const SizedBox(height: 16),

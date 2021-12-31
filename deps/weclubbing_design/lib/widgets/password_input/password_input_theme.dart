@@ -1,78 +1,112 @@
-import 'package:flutter/material.dart';
+part of 'password_input.dart';
 
 /// 设计规范-组件规范-密码输入框规范
-class DSPasswordInputTheme {
+class DSPasswordInputThemeData {
   /// 构造
-  DSPasswordInputTheme({
-    required this.passwordInputHeight,
-    required this.passwordInputGutter,
-    required this.passwordInputFontSize,
-    required this.passwordInputFontColor,
-    // required this.passwordInputLineHeight,
-    required this.passwordInputBorderWidth,
-    required this.passwordInputBorderColor,
-    required this.passwordInputBorderRadius,
-    required this.passwordInputBackgroundColor,
-    required this.passwordInputCursorColor,
-    required this.passwordInputCursorWidth,
-    required this.passwordInputCursorHeight,
-    required this.passwordInputCursorFadeInDuration,
-    required this.passwordInputCursorFadeOutDuration,
-    required this.passwordInputCursorFadeWaitForStarDuration,
+  DSPasswordInputThemeData({
+    this.passwordInputHeight,
+    this.passwordInputGutter,
+    this.passwordInputTextStyle,
+    this.passwordInputBorderWidth,
+    this.passwordInputBorderColor,
+    this.passwordInputBorderRadius,
+    this.passwordInputBackgroundColor,
+    this.passwordInputCursorColor,
+    this.passwordInputCursorWidth,
+    this.passwordInputCursorHeight,
+    this.passwordInputCursorFadeInDuration,
+    this.passwordInputCursorFadeOutDuration,
+    this.passwordInputCursorFadeWaitForStarDuration,
+  });
+
+  /// 亮色
+  const DSPasswordInputThemeData.light({
+    this.passwordInputHeight = 64.0,
+    this.passwordInputGutter = 0.0,
+    this.passwordInputTextStyle = const TextStyle(
+      fontSize: 16.0,
+      color: Color(0xFF000000),
+    ),
+    this.passwordInputBorderWidth = 1.0,
+    this.passwordInputBorderColor = const Color(0xFF000000),
+    this.passwordInputBorderRadius = 8.0,
+    this.passwordInputBackgroundColor = const Color(0xFFFFFFFF),
+    this.passwordInputCursorColor = const Color(0xFF000000),
+    this.passwordInputCursorWidth = 2.0,
+    this.passwordInputCursorHeight = 16.0,
+    this.passwordInputCursorFadeInDuration = const Duration(milliseconds: 200),
+    this.passwordInputCursorFadeOutDuration = const Duration(milliseconds: 200),
+    this.passwordInputCursorFadeWaitForStarDuration =
+        const Duration(milliseconds: 200),
+  });
+
+  /// 暗色
+  const DSPasswordInputThemeData.dark({
+    this.passwordInputHeight = 64.0,
+    this.passwordInputGutter = 0.0,
+    this.passwordInputTextStyle = const TextStyle(
+      fontSize: 16.0,
+      color: Color(0xFF000000),
+    ),
+    this.passwordInputBorderWidth = 1.0,
+    this.passwordInputBorderColor = const Color(0xFF000000),
+    this.passwordInputBorderRadius = 8.0,
+    this.passwordInputBackgroundColor = const Color(0xFFFFFFFF),
+    this.passwordInputCursorColor = const Color(0xFF000000),
+    this.passwordInputCursorWidth = 2.0,
+    this.passwordInputCursorHeight = 16.0,
+    this.passwordInputCursorFadeInDuration = const Duration(milliseconds: 200),
+    this.passwordInputCursorFadeOutDuration = const Duration(milliseconds: 200),
+    this.passwordInputCursorFadeWaitForStarDuration =
+        const Duration(milliseconds: 200),
   });
 
   /// 高度
-  final double passwordInputHeight;
+  final double? passwordInputHeight;
 
   /// 间距
-  final double passwordInputGutter;
+  final double? passwordInputGutter;
 
-  /// 文本大小
-  final double passwordInputFontSize;
+  /// 文本样式
+  final TextStyle? passwordInputTextStyle;
 
-  /// 文本颜色
-  final Color passwordInputFontColor;
-
-  /// 文本行高
-  // final double passwordInputLineHeight;
+  /// 文本行
 
   /// 边框宽度
-  final double passwordInputBorderWidth;
+  final double? passwordInputBorderWidth;
 
   /// 边框颜色
-  final Color passwordInputBorderColor;
+  final Color? passwordInputBorderColor;
 
   /// 圆角
-  final double passwordInputBorderRadius;
+  final double? passwordInputBorderRadius;
 
   /// 背景颜色
-  final Color passwordInputBackgroundColor;
+  final Color? passwordInputBackgroundColor;
 
   /// 光标颜色
-  final Color passwordInputCursorColor;
+  final Color? passwordInputCursorColor;
 
   /// 光标宽度
-  final double passwordInputCursorWidth;
+  final double? passwordInputCursorWidth;
 
   /// 光标高度
-  final double passwordInputCursorHeight;
+  final double? passwordInputCursorHeight;
 
   /// 光标渐入动画时间
-  final int passwordInputCursorFadeInDuration;
+  final Duration? passwordInputCursorFadeInDuration;
 
   /// 光标渐出动画时间
-  final int passwordInputCursorFadeOutDuration;
+  final Duration? passwordInputCursorFadeOutDuration;
 
   /// 光标渐入渐出等待时间
-  final int passwordInputCursorFadeWaitForStarDuration;
+  final Duration? passwordInputCursorFadeWaitForStarDuration;
 
   /// 复制
-  DSPasswordInputTheme copyWith({
+  DSPasswordInputThemeData copyWith({
     double? passwordInputHeight,
     double? passwordInputGutter,
-    double? passwordInputFontSize,
-    Color? passwordInputFontColor,
-    // double? passwordInputLineHeight,
+    TextStyle? passwordInputTextStyle,
     double? passwordInputBorderWidth,
     Color? passwordInputBorderColor,
     double? passwordInputBorderRadius,
@@ -80,18 +114,15 @@ class DSPasswordInputTheme {
     Color? passwordInputCursorColor,
     double? passwordInputCursorWidth,
     double? passwordInputCursorHeight,
-    int? passwordInputCursorFadeInDuration,
-    int? passwordInputCursorFadeOutDuration,
-    int? passwordInputCursorFadeWaitForStarDuration,
+    Duration? passwordInputCursorFadeInDuration,
+    Duration? passwordInputCursorFadeOutDuration,
+    Duration? passwordInputCursorFadeWaitForStarDuration,
   }) {
-    return DSPasswordInputTheme(
+    return DSPasswordInputThemeData(
       passwordInputHeight: passwordInputHeight ?? this.passwordInputHeight,
       passwordInputGutter: passwordInputGutter ?? this.passwordInputGutter,
-      passwordInputFontSize:
-          passwordInputFontSize ?? this.passwordInputFontSize,
-      passwordInputFontColor:
-          passwordInputFontColor ?? this.passwordInputFontColor,
-      // passwordInputLineHeight: passwordInputLineHeight ?? this.passwordInputLineHeight,
+      passwordInputTextStyle:
+          passwordInputTextStyle ?? this.passwordInputTextStyle,
       passwordInputBorderWidth:
           passwordInputBorderWidth ?? this.passwordInputBorderWidth,
       passwordInputBorderColor:
@@ -117,13 +148,11 @@ class DSPasswordInputTheme {
   }
 
   /// 合并
-  DSPasswordInputTheme merge(DSPasswordInputTheme? other) {
+  DSPasswordInputThemeData merge(DSPasswordInputThemeData? other) {
     return copyWith(
       passwordInputHeight: other?.passwordInputHeight,
       passwordInputGutter: other?.passwordInputGutter,
-      passwordInputFontSize: other?.passwordInputFontSize,
-      passwordInputFontColor: other?.passwordInputFontColor,
-      // passwordInputLineHeight: other?.passwordInputLineHeight,
+      passwordInputTextStyle: other?.passwordInputTextStyle,
       passwordInputBorderWidth: other?.passwordInputBorderWidth,
       passwordInputBorderColor: other?.passwordInputBorderColor,
       passwordInputBorderRadius: other?.passwordInputBorderRadius,
@@ -140,6 +169,46 @@ class DSPasswordInputTheme {
     );
   }
 
+  /// 线性插值
+  // ignore: prefer_constructors_over_static_methods
+  static DSPasswordInputThemeData lerp(
+      DSPasswordInputThemeData? a, DSPasswordInputThemeData? b, double t) {
+    return DSPasswordInputThemeData(
+      passwordInputHeight:
+          lerpDouble(a?.passwordInputHeight, b?.passwordInputHeight, t),
+      passwordInputGutter:
+          lerpDouble(a?.passwordInputGutter, b?.passwordInputGutter, t),
+      passwordInputTextStyle: TextStyle.lerp(
+          a?.passwordInputTextStyle, b?.passwordInputTextStyle, t),
+      passwordInputBorderWidth: lerpDouble(
+          a?.passwordInputBorderWidth, b?.passwordInputBorderWidth, t),
+      passwordInputBorderColor: Color.lerp(
+          a?.passwordInputBorderColor, b?.passwordInputBorderColor, t),
+      passwordInputBorderRadius: lerpDouble(
+          a?.passwordInputBorderRadius, b?.passwordInputBorderRadius, t),
+      passwordInputBackgroundColor: Color.lerp(
+          a?.passwordInputBackgroundColor, b?.passwordInputBackgroundColor, t),
+      passwordInputCursorColor: Color.lerp(
+          a?.passwordInputCursorColor, b?.passwordInputCursorColor, t),
+      passwordInputCursorWidth: lerpDouble(
+          a?.passwordInputCursorWidth, b?.passwordInputCursorWidth, t),
+      passwordInputCursorHeight: lerpDouble(
+          a?.passwordInputCursorHeight, b?.passwordInputCursorHeight, t),
+      // passwordInputCursorFadeInDuration: Duration.lerp(
+      //     a?.passwordInputCursorFadeInDuration,
+      //     b?.passwordInputCursorFadeInDuration,
+      //     t),
+      // passwordInputCursorFadeOutDuration: Duration.lerp(
+      //     a?.passwordInputCursorFadeOutDuration,
+      //     b?.passwordInputCursorFadeOutDuration,
+      //     t),
+      // passwordInputCursorFadeWaitForStarDuration: Duration.lerp(
+      //     a?.passwordInputCursorFadeWaitForStarDuration,
+      //     b?.passwordInputCursorFadeWaitForStarDuration,
+      //     t),
+    );
+  }
+
   /// 属性值
   T? keyValue<T>(String key) {
     final map = toMap();
@@ -153,9 +222,7 @@ class DSPasswordInputTheme {
   Map<String, dynamic> toMap() => <String, dynamic>{
         "passwordInputHeight": passwordInputHeight,
         "passwordInputGutter": passwordInputGutter,
-        "passwordInputFontSize": passwordInputFontSize,
-        "passwordInputFontColor": passwordInputFontColor,
-        // "passwordInputLineHeight": passwordInputLineHeight,
+        "passwordInputTextStyle": passwordInputTextStyle,
         "passwordInputBorderWidth": passwordInputBorderWidth,
         "passwordInputBorderColor": passwordInputBorderColor,
         "passwordInputBorderRadius": passwordInputBorderRadius,
@@ -169,4 +236,48 @@ class DSPasswordInputTheme {
         "passwordInputCursorFadeWaitForStarDuration":
             passwordInputCursorFadeWaitForStarDuration,
       };
+}
+
+/// 导航栏主题
+class DSPasswordInputTheme extends InheritedTheme {
+  /// 构造
+  const DSPasswordInputTheme({
+    Key? key,
+    required this.data,
+    required Widget child,
+  }) : super(key: key, child: child);
+
+  /// 合并构建
+  static Widget merge({
+    Key? key,
+    DSPasswordInputThemeData? data,
+    required Widget child,
+  }) {
+    return Builder(
+      builder: (BuildContext context) {
+        final _data = DSPasswordInputTheme.of(context).merge(data);
+        return DSPasswordInputTheme(key: key, data: _data, child: child);
+      },
+    );
+  }
+
+  /// 主题数据
+  final DSPasswordInputThemeData data;
+
+  /// 上下文主题数据
+  static DSPasswordInputThemeData of(BuildContext context) {
+    final DSPasswordInputTheme? passwordInputheme =
+        context.dependOnInheritedWidgetOfExactType<DSPasswordInputTheme>();
+    return passwordInputheme?.data ??
+        DSTheme.of(context).passwordInputThemeData;
+  }
+
+  @override
+  Widget wrap(BuildContext context, Widget child) {
+    return DSPasswordInputTheme(data: data, child: child);
+  }
+
+  @override
+  bool updateShouldNotify(DSPasswordInputTheme oldWidget) =>
+      data != oldWidget.data;
 }

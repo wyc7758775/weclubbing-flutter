@@ -2,13 +2,11 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-import '../../theme/theme_2.dart';
-
-import '../icon/icon.dart';
+import '../../theme/theme.dart';
 import '../loading/loading.dart';
 import '../overlay/overlay.dart';
-import '../text/text.dart';
 
 part 'toast_theme.dart';
 
@@ -60,7 +58,7 @@ class DSToast extends StatelessWidget {
     Widget? textWidget,
     IconData? icon,
     TextAlign? textAlign,
-    bool multiline = false,
+    bool multiline = true,
     int? maxLines,
     DSOverlayBuilder? loadingBuilder,
     EdgeInsetsGeometry? padding,
@@ -195,7 +193,7 @@ class DSToast extends StatelessWidget {
     this.text,
     this.icon,
     this.textAlign,
-    this.multiline = false,
+    this.multiline = true,
     this.maxLines,
     this.loadingBuilder,
     this.padding,
@@ -239,13 +237,11 @@ class DSToast extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final _themeData = DSTheme.of(context);
         final _toastThemeData = DSToastTheme.of(context);
-        final _textStyle = (_themeData.textThemeData.body ?? const TextStyle())
-            .copyWith(
-                fontSize: _toastThemeData.textFontSize,
-                color: _toastThemeData.textColor)
-            .merge(textStyle);
+        final _textStyle = TextStyle(
+          fontSize: _toastThemeData.textFontSize,
+          color: _toastThemeData.textColor,
+        ).merge(textStyle).adaptTextStyle;
         final isIconType = type != DSToastType.text || icon != null;
         IconData? _icon = icon;
         Widget? _iconWidget;
@@ -281,8 +277,8 @@ class DSToast extends StatelessWidget {
           }
         }
         if (_icon != null) {
-          _iconWidget = DSIcon(
-            icon: _icon,
+          _iconWidget = Icon(
+            _icon,
             size: _toastThemeData.iconSize,
             color: _toastThemeData.iconColor,
           );
@@ -297,21 +293,19 @@ class DSToast extends StatelessWidget {
                   minWidth: _toastThemeData.textTypeMinWidth,
                   minHeight: _toastThemeData.textTypeMinHeight,
                   maxWidth: constraints.biggest.width *
-                      (_toastThemeData.textTypeMaxWidthRatio ?? 1),
+                      _toastThemeData.textTypeMaxWidthRatio!,
                 )
               : null,
-          padding: padding ??
-              (isIconType
-                  ? _toastThemeData.iconTypePadding
-                  : _toastThemeData.textTypePadding),
+          padding: padding ?? _toastThemeData.padding,
           decoration: BoxDecoration(
             color: _toastThemeData.backgroundColor,
-            borderRadius:
-                BorderRadius.circular(_toastThemeData.borderRadius ?? 0),
+            borderRadius: BorderRadius.circular(_toastThemeData.borderRadius!),
           ),
+          clipBehavior: Clip.hardEdge,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               if (_iconWidget != null) _iconWidget,
               if (_iconWidget != null)
@@ -320,8 +314,8 @@ class DSToast extends StatelessWidget {
                 if (textWidget != null)
                   textWidget!
                 else
-                  DSText(
-                    data: text,
+                  Text(
+                    text!,
                     style: _textStyle,
                     textAlign: textAlign ?? TextAlign.center,
                     softWrap: _maxLines > 1,
