@@ -50,13 +50,13 @@ class _BasicInfoPartPageState extends State<BasicInfoPartPage> {
         "enabled": false,
         "hintText": "请输入您的职位",
         "keyboardType": TextInputType.text,
-        "inputFormatters": TextInputType.none,
+        "inputFormatters": <TextInputFormatter>[],
         "controller": _editCardController.basisInfo[1],
       },
       {
         "hint": "手机号码",
         "hintText": "请输入手机号",
-        "keyboardType": TextInputType.text,
+        "keyboardType": TextInputType.number,
         "inputFormatters": <TextInputFormatter>[
           LengthLimitingTextInputFormatter(11),
           FilteringTextInputFormatter.digitsOnly, // 限制输入为数字
@@ -186,6 +186,8 @@ class _BasicInfoPartPageState extends State<BasicInfoPartPage> {
           enabled: itemList[index]["enabled"] != null
               ? itemList[index]["enabled"] as bool
               : null,
+          inputFormatters:
+              itemList[index]["inputFormatters"] as List<TextInputFormatter>,
           hint: itemList[index]["hint"] as String,
           hintText: itemList[index]["hintText"] as String,
           controller: itemList[index]["controller"] as TextEditingController,
