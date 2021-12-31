@@ -1,5 +1,6 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/growth_and_integral.dart';
@@ -166,5 +167,40 @@ mixin MerchantCardService {
       Logger().debug("getMyCoupon", error: e);
     }
     return CouponEntity();
+  }
+
+  /// 删除券
+  /// wzj 2021/12/29 15:25
+  ///
+  /// 参数：
+  ///
+  /// * [storeCode] 类型: [String], 必填 商家code
+  /// * [userCode] 类型: [String], 必填 用户code
+  /// * [type] 类型: [String], 必填 要删除的类型 used：删除已使用，invalid:删除已失效
+  ///
+  /// 结果：
+  ///  我的券
+  /// * [ApiClientResult] - 如果为null则返回空的实体
+  ///
+  Future<ApiClientResult> deleteTicket({
+    required String storeCode,
+    required String userCode,
+    required String type,
+  }) async {
+    var query = {
+      "storeCode": storeCode,
+      "type": type,
+      "userCode": userCode,
+    };
+    try {
+      final _result = await ApiClient().getResult<dynamic>(
+          path: MemberCardManagerApiKeys.deleteTicket,
+          query: query,
+          showLoading: true);
+      return _result;
+    } on Exception catch (e) {
+      Logger().debug("deleteTicket", error: e);
+    }
+    return const ApiClientResult<dynamic>();
   }
 }
