@@ -337,7 +337,8 @@ class ProductGoodsListItem extends StatelessWidget {
         childrenRow.add(DSButton(
           text: "发布自卖",
           type: DSButtonType.primary,
-          onPress: () {},
+          onPress: () => _productManageController.navRouters('发布自卖',
+              code: item.code, typeCode: item.typeCode),
         ));
         childrenRow.add(const SizedBox(
           width: 8,

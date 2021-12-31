@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 /// 查询索引抽象类
-abstract class PropertyIndexBuilder<T> {
+abstract class DSPasswordInputPropertyIndexBuilder<T> {
   ///
-  const PropertyIndexBuilder();
+  const DSPasswordInputPropertyIndexBuilder();
 
   /// 查询索引
   T indexProperty(int index);
@@ -13,18 +13,19 @@ abstract class PropertyIndexBuilder<T> {
 }
 
 /// 颜色查询索引抽象类
-abstract class ColorBuilder extends PropertyIndexBuilder<Color> {
+abstract class DSPasswordInputColorBuilder
+    extends DSPasswordInputPropertyIndexBuilder<Color> {
   /// 构造
-  const ColorBuilder();
+  const DSPasswordInputColorBuilder();
 }
 
 /// 固定单颜色构建
-class FixedColorBuilder extends ColorBuilder {
+class DSPasswordInputFixedColorBuilder extends DSPasswordInputColorBuilder {
   /// 颜色
   final Color color;
 
   /// 构造
-  const FixedColorBuilder(this.color);
+  const DSPasswordInputFixedColorBuilder(this.color);
 
   @override
   Color indexProperty(int index) => color;
@@ -32,7 +33,7 @@ class FixedColorBuilder extends ColorBuilder {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is FixedColorBuilder &&
+      other is DSPasswordInputFixedColorBuilder &&
           runtimeType == other.runtimeType &&
           color == other.color;
 
@@ -41,31 +42,31 @@ class FixedColorBuilder extends ColorBuilder {
 }
 
 /// 自定义单颜色集合构建
-class FixedColorListBuilder extends ColorBuilder {
+class DSPasswordInputFixedColorsBuilder extends DSPasswordInputColorBuilder {
   /// 构造
-  const FixedColorListBuilder(this.colorList);
+  const DSPasswordInputFixedColorsBuilder(this.colors);
 
   /// 颜色集合
-  final List<Color> colorList;
+  final List<Color> colors;
 
   @override
-  Color indexProperty(int index) => colorList[index];
+  Color indexProperty(int index) => colors[index];
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is FixedColorListBuilder &&
+      other is DSPasswordInputFixedColorsBuilder &&
           runtimeType == other.runtimeType &&
-          colorList == other.colorList;
+          colors == other.colors;
 
   @override
-  int get hashCode => colorList.hashCode;
+  int get hashCode => colors.hashCode;
 }
 
 /// 输入、输出颜色构建
-class ListenColorBuilder extends ColorBuilder {
+class DSPasswordInputListenColorBuilder extends DSPasswordInputColorBuilder {
   /// 构造
-  ListenColorBuilder(this.inColor, this.outColor);
+  DSPasswordInputListenColorBuilder(this.inColor, this.outColor);
 
   /// 输入颜色
   final Color inColor;
@@ -89,7 +90,7 @@ class ListenColorBuilder extends ColorBuilder {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ListenColorBuilder &&
+      other is DSPasswordInputListenColorBuilder &&
           runtimeType == other.runtimeType &&
           inColor == other.inColor &&
           outColor == other.outColor &&

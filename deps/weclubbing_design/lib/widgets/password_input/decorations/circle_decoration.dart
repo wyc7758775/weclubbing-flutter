@@ -12,8 +12,8 @@ class DSPasswordInputCirclePinDecoration extends DSPasswordInputDecoration
     TextStyle? errorTextStyle,
     String? hintText,
     TextStyle? hintTextStyle,
-    required ColorBuilder colorBuilder,
-    required ColorBuilder backgroundColorBuilder,
+    required DSPasswordInputColorBuilder colorBuilder,
+    required DSPasswordInputColorBuilder backgroundColorBuilder,
     this.strokeWidth = 1,
     this.space = 16,
     this.spaces,
@@ -26,6 +26,31 @@ class DSPasswordInputCirclePinDecoration extends DSPasswordInputDecoration
           hintTextStyle: hintTextStyle,
           colorBuilder: colorBuilder,
           backgroundColorBuilder: backgroundColorBuilder,
+        );
+
+  /// 构造
+  DSPasswordInputCirclePinDecoration.fixedColor({
+    TextStyle? textStyle,
+    DSPasswordInputMask? mask,
+    String? errorText,
+    TextStyle? errorTextStyle,
+    String? hintText,
+    TextStyle? hintTextStyle,
+    Color color = Colors.black,
+    Color backgroundColor = Colors.white,
+    this.strokeWidth = 1.0,
+    this.space = 16,
+    this.spaces,
+  }) : super(
+          textStyle: textStyle,
+          mask: mask,
+          errorText: errorText,
+          errorTextStyle: errorTextStyle,
+          hintText: hintText,
+          hintTextStyle: hintTextStyle,
+          colorBuilder: DSPasswordInputFixedColorBuilder(color),
+          backgroundColorBuilder:
+              DSPasswordInputFixedColorBuilder(backgroundColor),
         );
 
   /// 边框宽度
@@ -51,8 +76,8 @@ class DSPasswordInputCirclePinDecoration extends DSPasswordInputDecoration
     TextStyle? errorTextStyle,
     String? hintText,
     TextStyle? hintTextStyle,
-    ColorBuilder? colorBuilder,
-    ColorBuilder? backgroundColorBuilder,
+    DSPasswordInputColorBuilder? colorBuilder,
+    DSPasswordInputColorBuilder? backgroundColorBuilder,
   }) {
     return DSPasswordInputCirclePinDecoration(
       textStyle: textStyle ?? this.textStyle,

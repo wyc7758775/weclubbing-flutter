@@ -1,118 +1,72 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
-import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/models/personal_ac_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/services/setting_service.dart';
-
+import 'package:com_weclubbing_vicpalm/routes/setting/models/setting_get_authentication_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/setting/services/setting_authentication_canter_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 控制器
-class AuthenticCenterController extends GetxController with SettingService {
+class SettingAuthenticationCenterController extends GetxController
+    with SettingAuthenticationCenterService {
   /// 构造
-  AuthenticCenterController();
-  final personalPhoneAcEntity = PersonalAcEntity().obs;
+  SettingAuthenticationCenterController();
 
+  /// 用户控制器
+  final userController = Get.find<UserController>();
 
-  /// 手机认证
-  Future<ApiClientResult<PersonalAcEntity>> getPersonalPhoneCertFindAction(
-      {
-        String type="",
-      }) async {
-    try {
-      // if (index=="1"||index==1){
-      //   subbranchList.clear();
-      // }
-      final result = await getPersonalCertFindService(type:type);
-      print("手机认证"+result.toJson().toString());
-      ApiClientResult<PersonalAcEntity> model = result;
-      final PersonalAcEntity entity = model.data!;
-      personalPhoneAcEntity(entity);
-      // if (entity.xList!.length > 0){
-      //   subbranchList.addAll(entity.xList!);
-      //   print("clerkList"+subbranchList.toString());
-      // }
+  /// 手机认证信息
+  SettingGetAuthenticationInfoData get phoneAuthInfo => _phoneAuthInfo.value;
+  final _phoneAuthInfo = SettingGetAuthenticationInfoData().obs;
 
-      return result;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '手机认证',
-        error: error,
-        stackTrace: stackTrace,
-      );
+  /// 是否已认证手机
+  int get validPhone => phoneAuthInfo.status == 2 &&
+          phoneAuthInfo.url != null &&
+          phoneAuthInfo.url!.isNotEmpty &&
+          phoneAuthInfo.url == userController.userInfo.phone
+      ? 2
+      : 0;
+
+  /// 身份认证信息
+  SettingGetAuthenticationInfoData get idCardAuthInfo => _idCardAuthInfo.value;
+  final _idCardAuthInfo = SettingGetAuthenticationInfoData().obs;
+
+  /// 资质认证信息
+  SettingGetAuthenticationInfoData get licenseAuthInfo =>
+      _licenseAuthInfo.value;
+  final _licenseAuthInfo = SettingGetAuthenticationInfoData().obs;
+
+  /// 是否已认证微信
+  int get validWechat => userController.userInfo.unionid != null &&
+          userController.userInfo.unionid!.isNotEmpty
+      ? 2
+      : 0;
+
+  /// 苹果认证信息
+  SettingGetAuthenticationInfoData get appleAuthInfo => _appleAuthInfo.value;
+  final _appleAuthInfo = SettingGetAuthenticationInfoData().obs;
+
+  /// 是否推广员
+  bool get isPromoter => userController.userInfo.promoter == 1;
+
+  /// 初始化
+  Future<DSLoaderEvent> getAuthenticationInfo() async {
+    final _result = await Future.wait([
+      getAuthenticationInfoService(type: 'phone'),
+      getAuthenticationInfoService(type: 'idCard'),
+      if (isPromoter) getAuthenticationInfoService(type: 'license'),
+      if (GetPlatform.isIOS) getAuthenticationInfoService(type: 'apple'),
+    ]);
+    if (_result[0] != null && _result[0]!.isDataValid) {
+      _phoneAuthInfo(_result[0]!.data);
     }
-
-    return ApiClientResult<PersonalAcEntity>();
-  }
-
-
-
-  final personalRealNameAcEntity = PersonalAcEntity().obs;
-
-
-  /// 实名认证
-  Future<ApiClientResult<PersonalAcEntity>> getPersonalRealNameCertFindAction(
-      {
-        String type="",
-      }) async {
-    try {
-      // if (index=="1"||index==1){
-      //   subbranchList.clear();
-      // }
-      final result = await getPersonalCertFindService(type:type);
-      print("实名认证"+result.toJson().toString());
-      ApiClientResult<PersonalAcEntity> model = result;
-      final PersonalAcEntity entity = model.data!;
-      personalRealNameAcEntity(entity);
-      // if (entity.xList!.length > 0){
-      //   subbranchList.addAll(entity.xList!);
-      //   print("clerkList"+subbranchList.toString());
-      // }
-
-      return result;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '实名认证',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    if (_result[1] != null && _result[1]!.isDataValid) {
+      _idCardAuthInfo(_result[1]!.data);
     }
-
-    return ApiClientResult<PersonalAcEntity>();
-  }
-
-  final personalAppleAcEntity = PersonalAcEntity().obs;
-
-
-  /// 苹果认证
-  Future<ApiClientResult<PersonalAcEntity>> getPersonalAppleCertFindAction(
-      {
-        String type="",
-      }) async {
-    try {
-      // if (index=="1"||index==1){
-      //   subbranchList.clear();
-      // }
-      final result = await getPersonalCertFindService(type:type);
-      print("苹果认证"+result.toJson().toString());
-      ApiClientResult<PersonalAcEntity> model = result;
-      final PersonalAcEntity entity = model.data!;
-      personalAppleAcEntity(entity);
-      // if (entity.xList!.length > 0){
-      //   subbranchList.addAll(entity.xList!);
-      //   print("clerkList"+subbranchList.toString());
-      // }
-
-      return result;
-    } catch (error, stackTrace) {
-      Logger().debug(
-        '苹果认证',
-        error: error,
-        stackTrace: stackTrace,
-      );
+    if (isPromoter && _result[2] != null && _result[2]!.isDataValid) {
+      _licenseAuthInfo(_result[2]!.data);
     }
-
-    return ApiClientResult<PersonalAcEntity>();
+    if (GetPlatform.isIOS && _result[3] != null && _result[3]!.isDataValid) {
+      _appleAuthInfo(_result[3]!.data);
+    }
+    return const DSLoaderEvent.done();
   }
-
-
-
 }

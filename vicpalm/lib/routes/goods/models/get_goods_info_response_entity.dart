@@ -157,7 +157,7 @@ class GetGoodsInfoResponseData with JsonConvert<GetGoodsInfoResponseData> {
   String? rebateEventCode;
 
   ///
-  // dynamic? street;
+  String? street;
 
   ///
   String? isVipStore;
