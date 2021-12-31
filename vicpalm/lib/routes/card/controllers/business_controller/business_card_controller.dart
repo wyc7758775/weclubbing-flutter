@@ -134,6 +134,40 @@ class BusinessCardController extends GetxController
     _isShowMerchantList(value);
   }
 
+  /// 允许合伙人互看名片
+  final _switchAllowSeeValue = false.obs;
+
+  ///
+  bool get switchAllowSeeValue => _switchAllowSeeValue.value;
+
+  ///
+  set switchAllowSeeValue(bool value) {
+    _switchAllowSeeValue(value);
+    changeSwitchAllowModify(value, 'lookCard');
+  }
+
+  /// 允许申请名片不需要审核
+  final _switchAllowAuditValue = false.obs;
+
+  ///
+  bool get switchAllowAuditValue => _switchAllowAuditValue.value;
+
+  set switchAllowAuditValue(bool value) {
+    _switchAllowAuditValue(value);
+    changeSwitchAllowModify(value, 'config');
+  }
+
+  /// 允许合伙人修改职位名称
+  final _switchAllowModifyValue = false.obs;
+
+  ///
+  bool get switchAllowModifyValue => _switchAllowModifyValue.value;
+
+  set switchAllowModifyValue(bool value) {
+    _switchAllowModifyValue(value);
+    changeSwitchAllowModify(value, 'modify');
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -155,6 +189,12 @@ class BusinessCardController extends GetxController
     getCountByParentUserIdAndCode();
 
     getTheEliteMemberList(skip: 1, limit: 10000);
+    if (_userController.merchantInfo.lookEachOther != null) {
+      _switchAllowSeeValue(
+          _userController.merchantInfo.lookEachOther == 1 ? true : false);
+    }
+
+    getMenuNames();
   }
 
   /// 是否有查看联系方式的权限
@@ -871,5 +911,79 @@ class BusinessCardController extends GetxController
       Logger().debug('confirmExchangeClerk', error: error);
       DSToast.show(text: '交换名片异常，错误码404');
     }
+  }
+
+  /// 申请名片是否需要审核
+  Future<void> getMenuNames() async {
+    try {
+      // 商家是否开启名片审核，1是不需要审核，2是需要审核
+      CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+
+      final _resultSort = await getMenuSort(
+        merchantCode: cardDetail.merchantCode ?? '',
+        type: 'clerk',
+      );
+      if (_resultSort != null && _resultSort.isNotEmpty) {
+        for (final item in _resultSort) {
+          if (item.code != null && item.code == "clerk.position.edit") {
+            print(item.value);
+            _switchAllowModifyValue(item.value == '1' ? true : false);
+            break;
+          }
+        }
+      }
+
+      final _resultNeedReview = await getMenuName(
+          merchantCode: cardDetail.merchantCode ?? '',
+          type: 'applyClerkAudit',
+          code: 'apply.clerk.audit');
+      _switchAllowAuditValue(_resultNeedReview?.value == '1' ? true : false);
+    } catch (error) {
+      Logger().debug('getMenuName', error: error);
+    } finally {}
+  }
+
+  Future<void> changeSwitchAllowModify(bool value, String type) async {
+    try {
+      CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+      if (type == 'lookCard') {
+        // 允许合伙人互看名片，1允许，0不允许
+        final _resultLookCard = await postMerchantEditItem(
+          value: value ? 1 : 0,
+        );
+        if (_resultLookCard) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowSeeValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      } else if (type == 'config') {
+        // 允许合伙人互看名片，1是不需要审核，0是需要审核
+        final _resultModify = await postMerchantConfig(
+          merchantCode: cardDetail.merchantCode ?? '',
+          value: value ? 1 : 0,
+        );
+        if (_resultModify) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowAuditValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      } else if (type == 'modify') {
+        // 允许合伙人修改职位名称，1允许，0不允许
+        final _resultModify = await postMerchantConfigValueSet(
+          merchantCode: cardDetail.merchantCode ?? '',
+          value: value ? 1 : 0,
+        );
+        if (_resultModify) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowModifyValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      }
+    } catch (error) {
+      Logger().debug('changeSwitchAllowModify', error: error);
+    } finally {}
   }
 }

@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -13,9 +14,11 @@ import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: CardPageKeys.colleagueAddress)
+@GetXRouteGetPage(
+    name: CardPageKeys.colleagueAddress, binding: AllDetailsBinding)
 
 /// 企业同事/旗下精英
 class BusinessColleagueAddressPage extends StatefulWidget {
@@ -29,6 +32,7 @@ class BusinessColleagueAddressPage extends StatefulWidget {
 
 class _BusinessColleagueAddressPageState
     extends State<BusinessColleagueAddressPage> {
+  ///
   final _businessController = Get.find<BusinessCardController>();
 
   final ItemScrollController itemScrollController = ItemScrollController();
@@ -47,63 +51,68 @@ class _BusinessColleagueAddressPageState
   }
 
   Widget _getContent(BuildContext context) {
-    return Obx(() => SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: AzListView(
-                  data: _businessController.dataList,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: _businessController.dataList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    Languages model = _businessController.dataList[index];
-                    if (index == 0) {
-                      return Container(
-                        child: Column(
-                          children: [
-                            getHeader(context),
-                            getSusItem(context, model.getSuspensionTag())
-                          ],
+    return DSCellTheme.merge(
+      data: DSCellThemeData(
+        padding: DSCellTheme.of(context).padding!.copyWith(right: 36),
+      ),
+      child: Obx(() => SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: AzListView(
+                    data: _businessController.dataList,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    itemCount: _businessController.dataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      Languages model = _businessController.dataList[index];
+                      if (index == 0) {
+                        return Container(
+                          child: Column(
+                            children: [
+                              getHeader(context),
+                              getSusItem(context, model.getSuspensionTag())
+                            ],
+                          ),
+                        );
+                      }
+                      return _itemBuilder(model, index);
+                    },
+                    itemScrollController: itemScrollController,
+                    susItemBuilder: (BuildContext context, int index) {
+                      Languages model = _businessController.dataList[index];
+                      if (index == 0) {
+                        return Container();
+                      }
+                      return getSusItem(context, model.getSuspensionTag());
+                    },
+                    indexBarOptions: IndexBarOptions(
+                      needRebuild: true,
+                      selectTextStyle: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500),
+                      selectItemDecoration: const BoxDecoration(
+                          shape: BoxShape.circle, color: Color(0xFF333333)),
+                      indexHintWidth: 96,
+                      indexHintHeight: 97,
+                      indexHintDecoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(
+                              Utils.getImgPath('ic_index_bar_bubble_white')),
+                          fit: BoxFit.contain,
                         ),
-                      );
-                    }
-                    return _itemBuilder(model, index);
-                  },
-                  itemScrollController: itemScrollController,
-                  susItemBuilder: (BuildContext context, int index) {
-                    Languages model = _businessController.dataList[index];
-                    if (index == 0) {
-                      return Container();
-                    }
-                    return getSusItem(context, model.getSuspensionTag());
-                  },
-                  indexBarOptions: IndexBarOptions(
-                    needRebuild: true,
-                    selectTextStyle: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500),
-                    selectItemDecoration: const BoxDecoration(
-                        shape: BoxShape.circle, color: Color(0xFF333333)),
-                    indexHintWidth: 96,
-                    indexHintHeight: 97,
-                    indexHintDecoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(
-                            Utils.getImgPath('ic_index_bar_bubble_white')),
-                        fit: BoxFit.contain,
                       ),
+                      indexHintAlignment: Alignment.centerRight,
+                      indexHintTextStyle: const TextStyle(
+                          fontSize: 24.0, color: Colors.black87),
+                      indexHintOffset: const Offset(-30, 0),
                     ),
-                    indexHintAlignment: Alignment.centerRight,
-                    indexHintTextStyle:
-                        const TextStyle(fontSize: 24.0, color: Colors.black87),
-                    indexHintOffset: const Offset(-30, 0),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ));
+              ],
+            ),
+          )),
+    );
   }
 
   Widget getSusItem(BuildContext context, String tag, {double susHeight = 40}) {
@@ -126,9 +135,45 @@ class _BusinessColleagueAddressPageState
 
   Widget getHeader(BuildContext context) {
     return Container(
-      height: 300,
       child: Column(
-        children: [],
+        children: [
+          const SizedBox(height: 10),
+          DSCell(
+            title: "允许合伙人互看名片",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowSeeValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowSeeValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            title: "允许申请名片不需要审核",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowAuditValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowAuditValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            title: "允许合伙人修改职位名称",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowModifyValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowModifyValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            onPress: () {},
+            title: "申请列表",
+          ),
+          DSCell(
+            onPress: () {},
+            title: "邀请合伙人",
+          ),
+        ],
       ),
     );
   }
