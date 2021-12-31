@@ -57,7 +57,9 @@ class QuickMapAddressController extends GetxController
 
   ///赋值
   set provinceName(String val) {
-    _provinceName(val);
+    if (val != "null") {
+      _provinceName(val);
+    }
   }
 
   ///
@@ -79,7 +81,9 @@ class QuickMapAddressController extends GetxController
 
   ///赋值
   set cityName(String val) {
-    _cityName(val);
+    if (val != "null") {
+      _cityName(val);
+    }
   }
 
   ///
@@ -101,7 +105,9 @@ class QuickMapAddressController extends GetxController
 
   ///赋值
   set areaName(String val) {
-    _areaName(val);
+    if (val != "null") {
+      _areaName(val);
+    }
   }
 
   ///
@@ -123,7 +129,9 @@ class QuickMapAddressController extends GetxController
 
   ///赋值
   set address(String val) {
-    _address(val);
+    if (val != "null") {
+      _address(val);
+    }
   }
 
   /// 提供外部监听
