@@ -26,7 +26,7 @@ class SettingDeleteAccountActionPage extends StatelessWidget {
               children: [
                 const SizedBox(height: 37),
                 Image.asset(
-                  'assets/images/setting/zhuxiao_phone.png',
+                  'assets/images/setting/picture_warn',
                   width: 48,
                   height: 48,
                 ),

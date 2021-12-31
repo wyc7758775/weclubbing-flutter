@@ -101,11 +101,11 @@ class SettingPage extends GetView<SettingController> {
             DSCellGroup(
               border: false,
               children: [
-                DSCell(
-                  title: '清除缓存',
-                  showArrow: true,
-                  onPress: () {},
-                ),
+                // DSCell(
+                //   title: '清除缓存',
+                //   showArrow: true,
+                //   onPress: () {},
+                // ),
                 DSCell(
                   border: false,
                   title: '版本说明',

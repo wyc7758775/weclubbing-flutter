@@ -339,8 +339,9 @@ class OtherCardDetailsController extends GetxController
     try {
       final merchantCode = _cardDetails.value.merchantCode ?? '';
       final _resultSort = await getMenuSort(
-        merchantCode: merchantCode,
-      );
+          merchantCode: merchantCode,
+          type: 'merchantIndexCard',
+          code: 'merchant.index.card');
       _menuSort(_resultSort?.first.value ?? '0');
 
       final _resultProductName = await getMenuName(

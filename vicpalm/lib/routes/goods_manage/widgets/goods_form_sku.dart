@@ -86,9 +86,13 @@ class GoodsFormSku extends StatelessWidget {
       final map = value as Map;
       if (map.containsKey("name")) {
         String name = map["name"] as String;
+        //只展示，不输入
+        bool onlyShow = map.containsKey("onlyShow");
+
         if (map.containsKey("skuInputListType") &&
             map.containsKey("textEditingController") &&
-            map.containsKey("placeholderText")) {
+            map.containsKey("placeholderText") &&
+            !onlyShow) {
           //输入框类型
           SKUFieldType fieldType = map["skuInputListType"] as SKUFieldType;
           //格式限制

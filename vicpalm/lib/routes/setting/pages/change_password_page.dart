@@ -77,7 +77,7 @@ class _SettingEditUserNicknamePageState
                           width: 80,
                           child: Text(
                             '原密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(
@@ -118,7 +118,7 @@ class _SettingEditUserNicknamePageState
                           width: 80,
                           child: Text(
                             '新密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(
@@ -155,7 +155,7 @@ class _SettingEditUserNicknamePageState
                           width: 80,
                           child: Text(
                             '确认密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(
