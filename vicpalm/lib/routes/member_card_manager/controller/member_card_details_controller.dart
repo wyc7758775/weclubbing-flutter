@@ -143,7 +143,7 @@ class MemberCardDetailsController extends GetxController
         index: index);
   }
 
-  ///  我的券-可用券
+  ///  我的券-可用券、已使用、失效券
   Future<CouponEntity> getCanUse(int page, int tabIndex) async {
     //0：未生效，1：未使用，2：已使用，3：已过期，4：已失效;被禁用,示例(默认)：["0","1"]
     var list = <String>[];
@@ -164,6 +164,20 @@ class MemberCardDetailsController extends GetxController
       userCode: _userController.userInfo.code ?? "",
       status: json.encode(list),
     );
+  }
+
+  ///  删除券
+  /// * [index] 类型: [int], 必填 tabIndex
+  Future<bool> delete(int index) async {
+    var type = "";
+    index == 1 ? type = "used" : type = "invalid";
+    final result = await deleteTicket(
+      type: type,
+      userCode: _userController.userInfo.code ?? "",
+      storeCode: memberCardDetails.storeCode ?? "",
+    );
+    DSToast.show(text: result.message);
+    return result.result;
   }
 
   ///  月的第一天

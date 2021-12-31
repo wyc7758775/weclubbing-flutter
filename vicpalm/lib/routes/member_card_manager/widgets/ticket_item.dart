@@ -1,9 +1,7 @@
 import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/member_card_manager/models/coupon_entity.dart';
-import 'package:com_weclubbing_vicpalm/routes/member_card_manager/widgets/dotted_line.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 ///  票item
 class TicketItem extends StatefulWidget {
@@ -42,12 +40,22 @@ class _TicketItemState extends State<TicketItem> {
     }
 
     return Container(
-      height: 128,
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      decoration: BoxDecoration(
-          color: DSColors.white, borderRadius: BorderRadius.circular(8.0)),
       child: Stack(
         children: [
+          //背景
+          Container(
+            child: item.status == "1"
+                ? DSImage.asset(
+                    "assets/images/membercard/coupon_item_bg@3x.png",
+                    height: 128,
+                  )
+                : DSImage.asset(
+                    "assets/images/membercard/coupon_item_invalid_bg@3x.png",
+                    height: 128,
+                  ),
+          ),
+          // 内容
           Column(
             children: [
               Row(
@@ -55,8 +63,10 @@ class _TicketItemState extends State<TicketItem> {
                   Container(
                     margin: const EdgeInsets.fromLTRB(16, 24, 0, 0),
                     child: Text(
-                      widget.item.couponName ?? "",
-                      style: context.t16.color_black(context).fw600,
+                      item.couponName ?? "",
+                      style: item.status == "1"
+                          ? context.t16.color_black(context).fw600
+                          : context.t16.color_white(context).fw600,
                     ),
                   ),
                   Expanded(child: Container()),
@@ -70,12 +80,19 @@ class _TicketItemState extends State<TicketItem> {
                                 children: [
                                   Text(
                                     "${item.discountYuan}",
-                                    style:
-                                        context.t28.color_2e6dff(context).fw600,
+                                    style: item.status == "1"
+                                        ? context.t28
+                                            .color_2e6dff(context)
+                                            .fw600
+                                        : context.t28
+                                            .color_white(context)
+                                            .fw600,
                                   ),
                                   Text(
                                     "折",
-                                    style: context.t14.color_2e6dff(context),
+                                    style: item.status == "1"
+                                        ? context.t14.color_2e6dff(context)
+                                        : context.t14.color_white(context),
                                   ),
                                 ],
                               )
@@ -83,12 +100,19 @@ class _TicketItemState extends State<TicketItem> {
                                 children: [
                                   Text(
                                     "¥",
-                                    style: context.t12.color_2e6dff(context),
+                                    style: item.status == "1"
+                                        ? context.t12.color_2e6dff(context)
+                                        : context.t12.color_white(context),
                                   ),
                                   Text(
                                     count,
-                                    style:
-                                        context.t28.color_2e6dff(context).fw600,
+                                    style: item.status == "1"
+                                        ? context.t28
+                                            .color_2e6dff(context)
+                                            .fw600
+                                        : context.t28
+                                            .color_white(context)
+                                            .fw600,
                                   ),
                                 ],
                               ),
@@ -104,23 +128,27 @@ class _TicketItemState extends State<TicketItem> {
                     Container(
                       margin: const EdgeInsets.fromLTRB(16, 2, 0, 0),
                       child: Text(
-                        "${widget.item.sTime}~${widget.item.eTime}",
-                        style: context.t12.color_27292b(context),
+                        "${item.sTime}~${item.eTime}",
+                        style: item.status == "1"
+                            ? context.t12.color_27292b(context)
+                            : context.t12.color_white(context),
                       ),
                     ),
                     Expanded(child: Container()),
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 0, 16, 0),
                       child: Text(
-                        widget.item.typeCodeName ?? "",
-                        style: context.t12.color_abb1b8(context),
+                        item.typeCodeName ?? "",
+                        style: item.status == "1"
+                            ? context.t12.color_abb1b8(context)
+                            : context.t12.color_white(context),
                       ),
                     ),
                   ],
                 ),
               ),
-              DottedLine(width: 5, count: 25, color: DSColors.black12),
               Container(
+                margin: const EdgeInsets.only(top: 8, bottom: 8),
                 decoration:
                     BoxDecoration(borderRadius: BorderRadius.circular(12)),
                 child: Row(
@@ -162,11 +190,16 @@ class _TicketItemState extends State<TicketItem> {
                         padding: const EdgeInsets.symmetric(
                             vertical: 3, horizontal: 10),
                         decoration: BoxDecoration(
-                            border: Border.all(color: DSColors.main_color_blue),
+                            border: Border.all(
+                                color: item.status == "1"
+                                    ? DSColors.main_color_blue
+                                    : DSColors.color_DADEE2),
                             borderRadius: BorderRadius.circular(50)),
                         child: Text(
                           "去使用",
-                          style: context.t14.color_2e6dff(context),
+                          style: item.status == "1"
+                              ? context.t14.color_2e6dff(context)
+                              : context.t14.color_dadee2(context),
                         ),
                       ),
                     )
@@ -190,7 +223,7 @@ class _TicketItemState extends State<TicketItem> {
                           .asMap()
                           .keys
                           .map((e) => Container(
-                                margin: EdgeInsets.only(bottom: 2),
+                                margin: const EdgeInsets.only(bottom: 2),
                                 child: Text(
                                   "${e + 1}.${(widget.item.useRules ?? [])[e]}",
                                   style: context.t12.color_858c96(context),
@@ -200,18 +233,26 @@ class _TicketItemState extends State<TicketItem> {
                     )),
             ],
           ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            child: item.status == "1"
-                ? DSImage.asset(
-                    "assets/images/membercard/invalid_coupon@3x.png",
-                    height: 128,
-                  )
-                : DSImage.asset(
-                    "assets/images/membercard/invalid_used@3x.png",
-                    height: 128,
-                  ),
-          )
+          //  使用水印
+          if (item.status == "2")
+            Positioned(
+                top: 12,
+                right: 46,
+                child: DSImage.asset(
+                  "assets/images/membercard/invalid_used@3x.png",
+                  height: 104,
+                  width: 104,
+                )),
+          //  失效水印
+          if (item.status == "3" || item.status == "4")
+            Positioned(
+                top: 12,
+                right: 46,
+                child: DSImage.asset(
+                  "assets/images/membercard/invalid_coupon@3x.png",
+                  height: 104,
+                  width: 104,
+                )),
         ],
       ),
     );
