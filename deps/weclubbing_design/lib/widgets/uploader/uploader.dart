@@ -132,7 +132,7 @@ class DSUploader extends StatelessWidget {
                     DSIcon(
                       touchableThemeData:
                           const DSTouchableThemeData(style: ButtonStyle()),
-                      icon: WBIcons.icon_add_to,
+                      icon: WBIcons.icon_square_add_to_outline,
                       size: uploaderThemeData.uploaderMaskIconSize,
                       color: uploaderThemeData.uploaderMaskIconColor,
                     ),
@@ -156,7 +156,7 @@ class DSUploader extends StatelessWidget {
                   DSIcon(
                     touchableThemeData:
                         const DSTouchableThemeData(style: ButtonStyle()),
-                    icon: WBIcons.icon_ime_out,
+                    icon: WBIcons.icon_circle_close_outline,
                     size: (uploaderThemeData.uploaderMaskIconSize ?? 0) * 1.5,
                     color: uploaderThemeData.uploaderMaskIconColor,
                   ),
@@ -180,7 +180,7 @@ class DSUploader extends StatelessWidget {
                 child: DSIcon(
                   touchableThemeData:
                       const DSTouchableThemeData(style: ButtonStyle()),
-                  icon: WBIcons.icon_delete,
+                  icon: WBIcons.icon_delete_outline,
                   size: uploaderThemeData.uploaderDeleteIconSize,
                   color: uploaderThemeData.uploaderDeleteIconColor,
                   onPress: () => _handleDelete(item, index),

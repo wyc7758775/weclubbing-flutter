@@ -1,3 +1,6 @@
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/business_card_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/festival_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic_info_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/business_part_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/festival_part_page.dart';
@@ -20,12 +23,15 @@ class EditCardSecondPage extends StatefulWidget {
 }
 
 class _EditCardSecondPageState extends State<EditCardSecondPage> {
+  /// 控制器
+  final _editCardController = Get.find<EditCardController>();
+
   /// 名片类型
-  final cardTypeList = [
-    "商务名片",
-    "贺卡名片",
-    "海报名片",
-    "视频名片",
+  final cardTypeLists = [
+    {"title": "商务名片", "type": "business"},
+    {"title": "贺卡名片", "type": "festival"},
+    {"title": "海报名片", "type": "placard"},
+    {"title": "视频名片", "type": "video"},
   ];
 
   /// 按钮类型
@@ -121,6 +127,27 @@ class _EditCardSecondPageState extends State<EditCardSecondPage> {
     );
   }
 
+  /// 处理卡片显示
+  Widget handleCardShow() {
+    final type = cardTypeLists[currentIndex.value]["type"] as String;
+    if (type == "business") {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.wbSize.s16,
+        ),
+        child: BusinessCardPage(),
+      );
+    } else if (type == "festival") {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: context.wbSize.s16,
+        ),
+        child: FestivalCardPage(),
+      );
+    }
+    return Container();
+  }
+
   /// 按钮视图
   Widget btnView() {
     return Container(
@@ -169,12 +196,16 @@ class _EditCardSecondPageState extends State<EditCardSecondPage> {
 
   /// 处理预览
   void handlePreview() {
-    print('print 19:39: 处理预览}');
+    // _editCardController.handleData(type: "preview");
   }
 
   /// 处理保存
   void handleSubmit() {
-    print('print 19:39: 处理保存}');
+    // _editCardController.handleData().then((value) {
+    //   if (value) {
+    //     Get.back<dynamic>(result: "refresh");
+    //   }
+    // });
   }
 
   @override
@@ -186,14 +217,14 @@ class _EditCardSecondPageState extends State<EditCardSecondPage> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: List.generate(cardTypeList.length, (index) {
+              children: List.generate(cardTypeLists.length, (index) {
                 return Obx(() {
                   return DSTouchable(
                     onPress: () {
                       currentIndex(index);
                     },
                     child: cardTypeItem(
-                      text: cardTypeList[index],
+                      text: cardTypeLists[index]["title"] as String,
                       isShow: index == currentIndex.value,
                     ),
                   );
@@ -209,7 +240,7 @@ class _EditCardSecondPageState extends State<EditCardSecondPage> {
               }
               return IndexedStack(
                 index: currentIndex.value,
-                children: List.generate(cardTypeList.length, (index) {
+                children: List.generate(cardTypeLists.length, (index) {
                   return Column(
                     children: [
                       Expanded(
@@ -220,6 +251,7 @@ class _EditCardSecondPageState extends State<EditCardSecondPage> {
                             // color: CardCommon.randomColor(),
                             child: Column(
                               children: [
+                                handleCardShow(),
                                 const BasicInfoPartPage(),
                                 handleShowView(index: currentIndex.value),
                               ],

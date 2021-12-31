@@ -59,18 +59,18 @@ class SignResetPasswordController extends GetxController
   /// 设置确认密码
   set signResetPassword2(String value) => _signResetPassword2(value);
 
-  /// 密码
+  /// 是否显示密码
   bool get signResetPasswordVisible => _signResetPasswordVisible.value;
   final _signResetPasswordVisible = false.obs;
 
-  /// 设置密码
+  /// 设置是否显示密码
   set signResetPasswordVisible(bool value) => _signResetPasswordVisible(value);
 
-  /// 确认密码
+  /// 是否显示确认密码
   bool get signResetPassword2Visible => _signResetPassword2Visible.value;
   final _signResetPassword2Visible = false.obs;
 
-  /// 设置确认密码
+  /// 设置是否显示确认密码
   set signResetPassword2Visible(bool value) =>
       _signResetPassword2Visible(value);
 

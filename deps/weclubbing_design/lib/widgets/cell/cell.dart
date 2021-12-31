@@ -215,10 +215,8 @@ class DSCell extends StatelessWidget {
         clipBehavior: clipBehavior,
         child: Container(
           margin: cellThemeData.margin,
-          decoration: BoxDecoration(border: _border),
-          constraints: border
-              ? BoxConstraints(minHeight: cellThemeData.minHeight!)
-              : null,
+          decoration: border ? BoxDecoration(border: _border) : null,
+          constraints: BoxConstraints(minHeight: cellThemeData.minHeight!),
           alignment: Alignment.center,
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -270,7 +268,7 @@ class DSCell extends StatelessWidget {
   /// 右侧方向图标
   IconData? get arrowIconData {
     if (showArrow) {
-      return WBIcons.icon_forward;
+      return WBIcons.icon_forward_fill;
     }
   }
 

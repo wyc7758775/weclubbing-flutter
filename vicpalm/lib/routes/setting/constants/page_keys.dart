@@ -23,19 +23,19 @@ class SettingPageKeys {
       '/settingAuthenticationCenter';
 
   /// 手机认证页面
-  static const String settingPhoneAuthentication =
+  static const String settingAuthenticationPhone =
       '/settingPhoneAuthentication';
 
   /// 手机认证修改页面
-  static const String settingPhoneAuthenticationAction =
+  static const String settingAuthenticationPhoneChange =
       '/settingPhoneAuthenticationAction';
 
   /// 微信认证页面
-  static const String settingWechatAuthentication =
+  static const String settingAuthenticationWechat =
       '/settingWechatAuthentication';
 
   /// 苹果认证页面
-  static const String settingAppleAuthentication =
+  static const String settingAuthenticationApple =
       '/settingAppleAuthentication';
 
   /// 使用手册页面

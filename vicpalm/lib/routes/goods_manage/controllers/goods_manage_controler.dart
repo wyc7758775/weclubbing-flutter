@@ -404,7 +404,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
       if (typeCode != null &&
           code != null &&
           productTypeCode != null &&
-          eventTypeMap[typeCode] != null) {
+          eventTypeMap.containsKey(typeCode)) {
         EventType eventType = eventTypeMap[typeCode]!;
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
           'sceneType': GoodsPublishSceneType.eventEdit,

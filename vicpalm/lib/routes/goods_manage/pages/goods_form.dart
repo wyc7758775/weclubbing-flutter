@@ -180,7 +180,7 @@ class GoodsForm extends GetView<dynamic> {
                 text: "发布新建",
                 type: DSButtonType.primary,
                 onPress: () {
-                  _goodsFormController.eventPublish(false);
+                  _goodsFormController.publish(draft: false);
                 },
               ),
               if (showDraftButton)
@@ -188,7 +188,7 @@ class GoodsForm extends GetView<dynamic> {
                   size: DSButtonSize.large,
                   text: "保存草稿箱",
                   onPress: () {
-                    _goodsFormController.eventPublish(true);
+                    _goodsFormController.publish(draft: true);
                   },
                 )
             ],
