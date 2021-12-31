@@ -1,23 +1,18 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/constants/protocol_urls.dart';
-import 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
-export 'package:com_weclubbing_vicpalm/routes/setting/bindings/instruction_manual_bindings.dart';
+export 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
 
 /// 使用手册
-@GetXRouteGetPage(
-  name: SettingPageKeys.settingInstructionManual,
-  binding: InstructionManualBinding,
-)
-class SettingInstructionManualPage extends StatelessWidget {
+@GetXRouteGetPage(name: SettingPageKeys.settingInstructionManual)
+class SettingManualPage extends StatelessWidget {
   /// 构造
-  const SettingInstructionManualPage({Key? key}) : super(key: key);
+  const SettingManualPage({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +37,7 @@ class SettingInstructionManualPage extends StatelessWidget {
               title: '账户注销',
               showArrow: true,
               onPress: () {
-                Get.toNamed<dynamic>(
-                    SettingPageKeys.settingDeleteAccountAction);
+                Get.toNamed<void>(SettingPageKeys.settingDeleteAccountAction);
               },
             ),
           ],

@@ -1,10 +1,14 @@
 /// 接口字段集
 class SettingApiKeys {
+  /// 用户信息///////////////////////////////////////////////////////////////////
+
   /// 修改用户信息
   static const changeUserProfile = '/remote/auth/user/profile/edit';
 
   /// 修改用户简介
   static const changeUserIntro = '/remote/personal/intro';
+
+  /// 用户密码///////////////////////////////////////////////////////////////////
 
   /// 修改登录密码
   static const changePassword = '/remote/auth/user/profile/change/password';
@@ -21,4 +25,9 @@ class SettingApiKeys {
 
   /// 重置支付密码
   static const resetPayPassword = '/remote/personal/pin/reset';
+
+  /// 认证中心///////////////////////////////////////////////////////////////////
+
+  /// 获取认证信息
+  static const getAuthenticationInfo = '/remote/personal/cert/find';
 }

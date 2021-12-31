@@ -5,7 +5,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_ke
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/shopping_panel_controller.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/controllers/sound_player_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show.dart';
@@ -47,9 +46,6 @@ class CardDetailsPage extends StatefulWidget {
 
 class _CardDetailsPageState extends State<CardDetailsPage>
     with WidgetsBindingObserver, RouteAware {
-  /// 音乐播放控制器
-  final _soundController = Get.find<CardSoundController>();
-
   /// 名片详情控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
 
@@ -537,9 +533,6 @@ class _CardDetailsPageState extends State<CardDetailsPage>
 
   @override
   Widget build(BuildContext context) {
-    // 路由监听绑定，仅调用一次
-    _soundController.subscribeRouter(context);
-
     return PageWidget(
       showAppBar: false,
       body: DSLoader(
