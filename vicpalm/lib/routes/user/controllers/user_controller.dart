@@ -55,6 +55,11 @@ class UserController extends GetxController with UserService, UserTabService {
           UserInfoResponseData())
       .obs;
 
+  /// 设置登录用户详情
+  set userInfo(UserInfoResponseData value) {
+    _userInfo(value);
+  }
+
   /// 用户 id
   String? get userId {
     final _id = userInfo.id ?? _signController.userId;
@@ -102,6 +107,11 @@ class UserController extends GetxController with UserService, UserTabService {
               .dataFromCache(cacheKey: UserCacheKeys.merchantInfoCacheKey) ??
           MerchantInfoResponseData())
       .obs;
+
+  /// 设置登录用户企业详情
+  set merchantInfo(MerchantInfoResponseData value) {
+    _merchantInfo(value);
+  }
 
   /// 登录用户企业代码
   String? get merchantCode => _merchantInfo.value.code;
