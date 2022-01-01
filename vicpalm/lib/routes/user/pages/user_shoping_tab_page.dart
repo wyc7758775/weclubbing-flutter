@@ -113,7 +113,7 @@ class _UserShoppingTabPageState extends State<UserShoppingTabPage> {
                 DSTouchable(
                   onPress: toSetting,
                   child: Icon(
-                    WBIcons.icon_set_up,
+                    WBIcons.icon_setup_outline,
                     color: DSColors.white,
                     size: 20,
                   ),

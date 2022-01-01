@@ -53,4 +53,25 @@ class GoodsManageApiKeys {
 
   /// 获取规格清单
   static const String specList = '/order/spec/list';
+
+  /// 编辑商品信息
+  static const String updateEventInfo = '/order/productevent/updateEventInfo';
+
+  /// 原价，编辑商品sku,商品货源一起改
+  static const String originalUpdatePriceEventProduct = '/order/originalevent/updatePriceEventProduct';
+
+  /// 全民赚佣，编辑商品sku,商品货源一起改
+  static const String rebateUpdatePriceEventProduct = '/order/rebateevent/updatePriceEventProduct';
+
+  /// 名片商城，编辑商品sku,商品货源一起改
+  static const String internalUpdatePriceEventProduct = '/order/internalrewardevent/updatePriceEventProduct';
+
+  /// 原价，编辑商品sku
+  static const String originalUpdatePrice = '/order/originalevent/updatePrice';
+
+  /// 全民赚佣，编辑商品sku
+  static const String rebateUpdatePrice = '/order/rebateevent/updatePrice';
+
+  /// 名片商城，编辑商品sku
+  static const String internalUpdatePrice = '/order/internalrewardevent/updatePrice';
 }

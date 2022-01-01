@@ -24,7 +24,8 @@ class SkuPriceInputListItem {
   String url = "";
   ///
   List<ProductSpecsItem> productSpecs = [];
-
+  /// 出厂价，货源发布商品时使用
+  String channelPrice = "";
   /// 商品编辑时使用
   String name = "";
   /// 商品编辑时使用

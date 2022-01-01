@@ -6,11 +6,8 @@ import 'password_input_mask.dart';
 import 'password_input_util.dart';
 
 part 'decorations/box_loose_decoration.dart';
-
 part 'decorations/box_tight_decoration.dart';
-
 part 'decorations/circle_decoration.dart';
-
 part 'decorations/underline_decoration.dart';
 
 /// 装饰类型
@@ -73,10 +70,10 @@ abstract class DSPasswordInputDecoration {
   final TextStyle? hintTextStyle;
 
   ///
-  final ColorBuilder colorBuilder;
+  final DSPasswordInputColorBuilder colorBuilder;
 
   ///
-  final ColorBuilder backgroundColorBuilder;
+  final DSPasswordInputColorBuilder backgroundColorBuilder;
 
   /// 装饰类型
   DSPasswordInputDecorationType get decorationType;
@@ -101,7 +98,7 @@ abstract class DSPasswordInputDecoration {
     TextStyle? errorTextStyle,
     String? hintText,
     TextStyle? hintTextStyle,
-    ColorBuilder? backgroundColorBuilder,
+    DSPasswordInputColorBuilder? backgroundColorBuilder,
   });
 
   @override

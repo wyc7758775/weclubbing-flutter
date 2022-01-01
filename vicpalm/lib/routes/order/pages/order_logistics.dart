@@ -100,7 +100,7 @@ class OrderLogistics extends StatelessWidget {
                                 children: [
                                   const SizedBox(height: 10),
                                   DSIcon(
-                                    icon: WBIcons.icon_add_to,
+                                    icon: WBIcons.icon_square_add_to_outline,
                                     size: 4,
                                     color: DSColors.black12,
                                   ),

@@ -10,6 +10,7 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_can_servi
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_renew_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/cancel_merchant.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/check_right_left_bg.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_fill.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/widges/image_right_left_row.dart';
@@ -24,6 +25,7 @@ import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
@@ -131,7 +133,8 @@ class _SettleInServicesState extends State<SettleInServices> {
                                 merchantPayTypeSelect(context),
                                 merchantPayServices(context),
                                 getButtonImage(),
-                                getProtocol()
+                                getProtocol(),
+                                const CancerMerchant(),
                               ],
                             )
                           ],

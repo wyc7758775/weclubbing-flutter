@@ -114,7 +114,7 @@ class _QuickMapAddressState extends State<QuickMapAddress> {
             children: [
               Row(
                 children: [
-                  DSImage.asset("assets/images/settlein/icon_name.png",
+                  DSImage.asset("assets/images/settlein/checkinLocation.png",
                       width: 20, height: 20),
                   SizedBox(width: context.wbSize.s12),
                 ],
