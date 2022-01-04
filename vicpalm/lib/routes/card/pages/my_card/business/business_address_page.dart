@@ -1,6 +1,7 @@
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 
@@ -13,6 +14,8 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+
+import '../card_details_common_page.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
@@ -170,7 +173,7 @@ class _BusinessColleagueAddressPageState
             title: "申请列表",
           ),
           DSCell(
-            onPress: () {},
+            onPress: _businessController.handleCardDetailsCommon,
             title: "邀请合伙人",
           ),
         ],
