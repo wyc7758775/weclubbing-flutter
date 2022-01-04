@@ -1,7 +1,10 @@
 import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/dc/dc.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_item.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_info_entity.dart';
@@ -9,10 +12,16 @@ import 'package:com_weclubbing_vicpalm/routes/settle_in/models/fee_pay_services_
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/merchant_edit_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/settle_merchant_info_audit_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/settle_in/models/step_pay_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/api_keys.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 数据层服务
 mixin SettleInService {
+  /// app控制器
+  final _appController = Get.find<AppController>();
+
   /// 获取资费列表
   /// wzj 2021/11/9 19:15
   ///
@@ -106,7 +115,7 @@ mixin SettleInService {
           query: request,
           path: SettleInApi.merchantEditData,
           showLoading: true);
-      if (result.resultCode == "200") {
+      if (result.result) {
         return true;
       }
     } catch (e) {
@@ -138,8 +147,8 @@ mixin SettleInService {
   ///取消支付
   Future<bool> canCelPayStepInfo() async {
     try {
-      final result = await ApiClient()
-          .getResult<dynamic>(path: SettleInApi.batchCancel, showLoading: true);
+      final result = await ApiClient().postResult<dynamic>(
+          path: SettleInApi.batchCancel, showLoading: true);
       if (result.result) {
         return true;
       }
@@ -147,6 +156,55 @@ mixin SettleInService {
       Logger().debug(
         'getInfoAuditEvent',
         error: e,
+      );
+    }
+    return false;
+  }
+
+  ///企业注销
+  Future<bool> cancelMerchant() async {
+    final _url =
+        '${Urls.apiUrl}/remote/biz/user/merchant/checkout/captcha/client';
+
+    try {
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaEncryptedSalt16 == null) {
+        return false;
+      }
+      // 加密
+      final _encryptedUrl = _appController.salt16EncryptorEncrypt(_url);
+      // 获取手机验证码秘钥
+      final _result = await ApiClient().postResult<String>(
+        path: SignApiKeys.getCaptchaSecret,
+        query: <String, dynamic>{
+          'url': _encryptedUrl,
+          'key': _rsaEncryptedSalt16,
+        },
+      );
+      // 有效判断
+      if (!_result.isDataValid) {
+        return false;
+      }
+      // 解密
+      final _secret = _result.data!;
+      final _decryptedSecret = _appController.salt16EncryptorDecrypt(_secret);
+      // 取消入驻
+      final _result2 = await ApiClient().postResult<String>(
+        path: SettleInApi.cancelMerchant,
+        query: <String, dynamic>{
+          'captcha': _decryptedSecret,
+        },
+      );
+      // 有效判断, 成功与否 data 为空，所以这里使用 success
+      if (!_result2.success) {
+        return true;
+      }
+      return false;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'cancelMerchant',
+        error: error,
+        stackTrace: stackTrace,
       );
     }
     return false;

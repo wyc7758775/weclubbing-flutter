@@ -3,6 +3,7 @@ import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/constants/business_button_icon_colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
@@ -135,6 +136,49 @@ class BusinessCardController extends GetxController
     _isShowMerchantList(value);
   }
 
+  /// 允许合伙人互看名片
+  final _switchAllowSeeValue = false.obs;
+
+  ///
+  bool get switchAllowSeeValue => _switchAllowSeeValue.value;
+
+  ///
+  set switchAllowSeeValue(bool value) {
+    _switchAllowSeeValue(value);
+    changeSwitchAllowModify(value, 'lookCard');
+  }
+
+  /// 允许申请名片不需要审核
+  final _switchAllowAuditValue = false.obs;
+
+  ///
+  bool get switchAllowAuditValue => _switchAllowAuditValue.value;
+
+  set switchAllowAuditValue(bool value) {
+    _switchAllowAuditValue(value);
+    changeSwitchAllowModify(value, 'config');
+  }
+
+  /// 允许合伙人修改职位名称
+  final _switchAllowModifyValue = false.obs;
+
+  ///
+  bool get switchAllowModifyValue => _switchAllowModifyValue.value;
+
+  set switchAllowModifyValue(bool value) {
+    _switchAllowModifyValue(value);
+    changeSwitchAllowModify(value, 'modify');
+  }
+
+  final _iconColors = <String, int>{}.obs;
+
+  ///
+  Map<String, int> get iconColors => _iconColors;
+
+  set iconColors(Map<String, int> value) {
+    _iconColors(value);
+  }
+
   /// 初始化
   @override
   void onInit() {
@@ -154,7 +198,22 @@ class BusinessCardController extends GetxController
     _cardWx(tempWx);
     _cardDetailController.signContextLast = signContextDefault();
     getCountByParentUserIdAndCode();
+
     getTheEliteMemberList(skip: 1, limit: 10000);
+    if (_userController.merchantInfo.lookEachOther != null) {
+      _switchAllowSeeValue(
+          _userController.merchantInfo.lookEachOther == 1 ? true : false);
+    }
+
+    getMenuNames();
+
+    _iconColors(BusinessIconColors.getColors(cardDetail.styleId ?? ''));
+    _cardDetailController.iconColorByInvite = {
+      'bgColor':
+          BusinessIconColors.getColors(cardDetail.styleId ?? '')['bgColor']
+              as int,
+      'fontColor': 0xffffffff,
+    };
   }
 
   /// 是否有查看联系方式的权限
@@ -258,63 +317,63 @@ class BusinessCardController extends GetxController
     List<Map<String, dynamic>> tempWidgets = [
       <String, dynamic>{
         'text': BusinessFunctions.jumpMiniProgram.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_crm_outline,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.clerkEdit.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_edit_fill,
         'isShow':
             (_cardDetailController.clerkStatusText == ClerkStatusText.ojbk) &&
                 _cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.poster.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_image_fill,
         'isShow': true,
         'router': BusinessCardRouteKeys.dailyPoster,
       },
       <String, dynamic>{
         'text': BusinessFunctions.share.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_share_arrow_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.market.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_commodity_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.takeClerk.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_photograph_fill,
         'isShow': _cardDetailController.isMind,
         'router': BusinessCardRouteKeys.takeClerk,
       },
       <String, dynamic>{
         'text': BusinessFunctions.linkPhone.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_phone_fill,
         'isShow': true,
       },
       <String, dynamic>{
         'text': BusinessFunctions.exchange.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_exchange_fill,
         'isShow': !_cardDetailController.isMind,
       },
       <String, dynamic>{
         'text': BusinessFunctions.teamIm.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_square_comunite_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.teamIm,
       },
       <String, dynamic>{
         'text': BusinessFunctions.myTeam.tr,
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_shared_partner_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.myTeam,
       },
       <String, dynamic>{
         'text': teamText(),
-        'icon': 'assets/images/user/user_tab_page/icon_position.png',
+        'icon': WBIcons.icon_team_fill,
         'isShow': hasTeamAuth(),
         'router': BusinessCardRouteKeys.colleagueAddressList,
       },
@@ -540,14 +599,16 @@ class BusinessCardController extends GetxController
             final String tag = PinyinHelper.getFirstWordPinyin(model.name)
                 .substring(0, 1)
                 .toUpperCase();
-            model.id = v.id as int?;
-            model.headimg = v.headimg;
-            model.merchantCode = v.merchantCode;
-            model.userId = v.userId;
-            if (RegExp("[A-Z]").hasMatch(tag)) {
-              model.tagIndex = tag;
-            } else {
-              model.tagIndex = "#";
+            if (v.id != null) {
+              model.id = int.parse(v.id!);
+              model.headimg = v.headimg;
+              model.merchantCode = v.merchantCode;
+              model.userId = v.userId;
+              if (RegExp("[A-Z]").hasMatch(tag)) {
+                model.tagIndex = tag;
+              } else {
+                model.tagIndex = "#";
+              }
             }
             return model;
           }).toList());
@@ -876,5 +937,79 @@ class BusinessCardController extends GetxController
       Logger().debug('confirmExchangeClerk', error: error);
       DSToast.show(text: '交换名片异常，错误码404');
     }
+  }
+
+  /// 申请名片是否需要审核
+  Future<void> getMenuNames() async {
+    try {
+      // 商家是否开启名片审核，1是不需要审核，2是需要审核
+      CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+
+      final _resultSort = await getMenuSort(
+        merchantCode: cardDetail.merchantCode ?? '',
+        type: 'clerk',
+      );
+      if (_resultSort != null && _resultSort.isNotEmpty) {
+        for (final item in _resultSort) {
+          if (item.code != null && item.code == "clerk.position.edit") {
+            print(item.value);
+            _switchAllowModifyValue(item.value == '1' ? true : false);
+            break;
+          }
+        }
+      }
+
+      final _resultNeedReview = await getMenuName(
+          merchantCode: cardDetail.merchantCode ?? '',
+          type: 'applyClerkAudit',
+          code: 'apply.clerk.audit');
+      _switchAllowAuditValue(_resultNeedReview?.value == '1' ? true : false);
+    } catch (error) {
+      Logger().debug('getMenuName', error: error);
+    } finally {}
+  }
+
+  Future<void> changeSwitchAllowModify(bool value, String type) async {
+    try {
+      CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+      if (type == 'lookCard') {
+        // 允许合伙人互看名片，1允许，0不允许
+        final _resultLookCard = await postMerchantEditItem(
+          value: value ? 1 : 0,
+        );
+        if (_resultLookCard) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowSeeValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      } else if (type == 'config') {
+        // 允许合伙人互看名片，1是不需要审核，0是需要审核
+        final _resultModify = await postMerchantConfig(
+          merchantCode: cardDetail.merchantCode ?? '',
+          value: value ? 1 : 0,
+        );
+        if (_resultModify) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowAuditValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      } else if (type == 'modify') {
+        // 允许合伙人修改职位名称，1允许，0不允许
+        final _resultModify = await postMerchantConfigValueSet(
+          merchantCode: cardDetail.merchantCode ?? '',
+          value: value ? 1 : 0,
+        );
+        if (_resultModify) {
+          DSToast.show(text: '修改成功');
+        } else {
+          _switchAllowModifyValue(!value);
+          DSToast.show(text: '修改失败');
+        }
+      }
+    } catch (error) {
+      Logger().debug('changeSwitchAllowModify', error: error);
+    } finally {}
   }
 }

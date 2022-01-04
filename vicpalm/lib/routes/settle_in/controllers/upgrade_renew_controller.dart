@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:core';
 
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/routes/home/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/controllers/pay_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/renew_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/payment/models/buy_type_all/service_request.dart';
@@ -423,6 +424,22 @@ class UpgradeRenewController extends GetxController with UpgradeRenewService {
       entity.text = item.timeText;
       entity.name = item.name;
       feeServicesMap.add(entity);
+    }
+  }
+
+  ///注销企业
+  void logoutMerchant() async {
+    final result = await cancelMerchant();
+    if (result) {
+      DSToast.show(text: '企业注销成功');
+      _userController.refresh();
+
+      /// 退出
+      Get.until((route) {
+        return Get.currentRoute == HomePageKeys.home;
+      });
+    } else {
+      DSToast.show(text: '企业注销失败');
     }
   }
 }

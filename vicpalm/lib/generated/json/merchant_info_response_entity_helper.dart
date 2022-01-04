@@ -471,7 +471,9 @@ merchantInfoResponseDataFromJson(MerchantInfoResponseData data, Map<String, dyna
 		data.inchargeSrc = json['inchargeSrc'].toString();
 	}
 	if (json['merchantTypeAudit'] != null) {
-		data.merchantTypeAudit = json['merchantTypeAudit'];
+		data.merchantTypeAudit = json['merchantTypeAudit'] is String
+				? int.tryParse(json['merchantTypeAudit'])
+				: json['merchantTypeAudit'].toInt();
 	}
 	if (json['tagName'] != null) {
 		data.tagName = json['tagName'].toString();

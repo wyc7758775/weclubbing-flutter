@@ -62,6 +62,10 @@ class _CardSearchState extends State<CardSearch> {
           onChange: (value) {
             _cardSearchController.keyword = value;
           },
+          onSubmitted: (value) {
+            FocusScope.of(context).requestFocus(FocusNode());
+            _cardSearchController.getMyCardDsListController.refresh();
+          },
           rightIcon: DSTouchable(
             onPress: () {
               Scan.show();

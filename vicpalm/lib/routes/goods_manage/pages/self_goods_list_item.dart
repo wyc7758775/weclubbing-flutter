@@ -51,7 +51,7 @@ class SelfGoodsListItem extends StatelessWidget {
   /// 编辑商品
   void onPressEdit() {
     _goodsManageController.navRouters("商品编辑",
-        typeCode: item.typeCode, code: item.code);
+        typeCode: item.typeCode, code: item.code, productTypeCode: item.product?.typeCode);
   }
 
   /// 删除商品

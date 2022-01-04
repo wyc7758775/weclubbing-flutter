@@ -215,7 +215,7 @@ class DSCell extends StatelessWidget {
         clipBehavior: clipBehavior,
         child: Container(
           margin: cellThemeData.margin,
-          decoration: BoxDecoration(border: _border),
+          decoration: border ? BoxDecoration(border: _border) : null,
           constraints: BoxConstraints(minHeight: cellThemeData.minHeight!),
           alignment: Alignment.center,
           child: Column(
@@ -268,7 +268,7 @@ class DSCell extends StatelessWidget {
   /// 右侧方向图标
   IconData? get arrowIconData {
     if (showArrow) {
-      return WBIcons.icon_arrow_right;
+      return WBIcons.icon_forward_fill;
     }
   }
 
@@ -307,7 +307,6 @@ class DSCell extends StatelessWidget {
     }
     final _titleTextStyle =
         titleTextStyle ?? cellThemeData.titleTextStyle!.adaptTextStyle;
-    print(_titleTextStyle);
     late Widget _title;
     if (titleWidget != null) {
       _title = titleWidget!;
@@ -337,7 +336,6 @@ class DSCell extends StatelessWidget {
     }
     final _valueTextStyle =
         valueTextStyle ?? cellThemeData.valueTextStyle!.adaptTextStyle;
-    print(_valueTextStyle);
     late Widget _value;
     if (valueWidget != null) {
       _value = valueWidget!;

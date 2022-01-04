@@ -4,7 +4,10 @@ import 'package:com_weclubbing_vicpalm/routes/card/bindings/edit_card_bindings.d
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/business_card_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/festival_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/edit_card_second_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
@@ -31,28 +34,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
   ///
   final _chooseCardTemplateController =
       Get.find<ChooseCardTemplateController>();
-
-  /// 遮罩
-  Widget maskView() {
-    return Container(
-      color: Colors.black.withAlpha(80),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(100),
-            ),
-            child: const Icon(
-              Icons.check,
-              color: Colors.white,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   /// 上传模板
   Widget uploadTemplateView({IconData? icon = Icons.add, String? text}) {
@@ -83,177 +64,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
     );
   }
 
-  /// 商务名片
-  Widget businessCardView() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TitleView(
-          text: "商务名片",
-          onTap: () => handleJumpEdit(jumpType: CardType.business),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
-        ),
-        SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: Obx(() {
-            return Wrap(
-              runSpacing: 16,
-              alignment: WrapAlignment.spaceBetween,
-              children: (_chooseCardTemplateController
-                              .businessAndFestivalBgImg["businessBg"] ??
-                          [])
-                      .isNotEmpty
-                  ? _chooseCardTemplateController
-                      .businessAndFestivalBgImg["businessBg"]!
-                      .asMap()
-                      .keys
-                      .map((index) {
-                      return ClipRRect(
-                        borderRadius: BorderRadius.circular(5),
-                        child: Stack(
-                          children: [
-                            // Image.network(
-                            //   _chooseCardTemplateController
-                            //           .businessAndFestivalBgImg['businessBg']![
-                            //       index]["clerkskin"]!,
-                            //   width:
-                            //       (MediaQuery.of(context).size.width - 16 * 3) /
-                            //           2,
-                            //   height: 100,
-                            //   fit: BoxFit.fill,
-                            // ),
-                            DSImage.network(
-                              _chooseCardTemplateController
-                                      .businessAndFestivalBgImg['businessBg']![
-                                  index]["clerkskin"]!,
-                              width:
-                                  (MediaQuery.of(context).size.width - 16 * 3) /
-                                      2,
-                              height: 100,
-                              fit: BoxFit.fill,
-                              borderRadius: BorderRadius.circular(100),
-                            ),
-                            Positioned(
-                              top: 0,
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              child: GestureDetector(
-                                onTap: () {
-                                  _chooseCardTemplateController
-                                      .handleBgTap([0, index]);
-                                },
-                                child: _chooseCardTemplateController
-                                        .currentIndex
-                                        .toString()
-                                        .contains([0, index].toString())
-                                    ? maskView()
-                                    : Container(
-                                        color: Colors.white.withAlpha(0),
-                                      ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }).toList()
-                  : [
-                      Container(),
-                    ],
-            );
-          }),
-        ),
-      ],
-    );
-  }
-
-  /// 贺卡名片
-  Widget festivalCardView() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TitleView(
-          text: "贺卡名片",
-          onTap: () => handleJumpEdit(jumpType: CardType.festival),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
-        ),
-        SizedBox(
-          width: MediaQuery.of(context).size.width,
-          child: Obx(() {
-            return Wrap(
-              runSpacing: 16,
-              alignment: WrapAlignment.spaceBetween,
-              children: (_chooseCardTemplateController
-                              .businessAndFestivalBgImg["festivalBg"] ??
-                          [])
-                      .isNotEmpty
-                  ? _chooseCardTemplateController
-                      .businessAndFestivalBgImg["festivalBg"]!
-                      .asMap()
-                      .keys
-                      .map((index) {
-                      return Stack(
-                        children: [
-                          // Image.network(
-                          //   _chooseCardTemplateController
-                          //           .businessAndFestivalBgImg['festivalBg']![
-                          //       index]["imgUrl"]!,
-                          //   width:
-                          //       (MediaQuery.of(context).size.width - 16 * 3) /
-                          //           3,
-                          //   height:
-                          //       (MediaQuery.of(context).size.width - 16 * 3) /
-                          //           3,
-                          //   fit: BoxFit.fill,
-                          // ),
-                          DSImage.network(
-                            _chooseCardTemplateController
-                                    .businessAndFestivalBgImg['festivalBg']![
-                                index]["imgUrl"]!,
-                            width:
-                                (MediaQuery.of(context).size.width - 16 * 3) /
-                                    3,
-                            height:
-                                (MediaQuery.of(context).size.width - 16 * 3) /
-                                    3,
-                            fit: BoxFit.fill,
-                          ),
-                          Positioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            child: GestureDetector(
-                              onTap: () {
-                                _chooseCardTemplateController
-                                    .handleBgTap([1, index]);
-                              },
-                              child: _chooseCardTemplateController.currentIndex
-                                      .toString()
-                                      .contains([1, index].toString())
-                                  ? maskView()
-                                  : Container(
-                                      color: Colors.white.withAlpha(0),
-                                    ),
-                            ),
-                          ),
-                        ],
-                      );
-                    }).toList()
-                  : [
-                      Container(),
-                    ],
-            );
-          }),
-        ),
-      ],
-    );
-  }
-
   /// 视频名片
   Widget videoCardView() {
     return Column(
@@ -262,9 +72,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "视频名片",
           onTap: () => handleJumpEdit(jumpType: CardType.video),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         DSTouchable(
           onPress: () {
@@ -295,9 +102,6 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
         TitleView(
           text: "海报名片",
           onTap: () => handleJumpEdit(jumpType: CardType.placard),
-          padding: const EdgeInsets.symmetric(
-            vertical: 16,
-          ),
         ),
         DSTouchable(
           onPress: () {
@@ -345,20 +149,62 @@ class _ChooseCardTemplatePageState extends State<ChooseCardTemplatePage> {
     return PageWidget(
       titleLabel: "选择名片模板",
       backgroundColor: DSColors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              businessCardView(),
-              festivalCardView(),
-              placardCardView(),
-              videoCardView(),
-            ],
-          ),
+      // resizeToAvoidBottomInset: false,
+      action: [
+        IconButton(
+          icon: const Icon(Icons.repeat),
+          onPressed: () {
+            if (_chooseCardTemplateController.versionIndex.value == 0) {
+              _chooseCardTemplateController.versionIndex(1);
+            } else if (_chooseCardTemplateController.versionIndex.value == 1) {
+              _chooseCardTemplateController.versionIndex(0);
+            }
+          },
         ),
-      ),
+      ],
+      body: Obx(() {
+        final versionIndex = _chooseCardTemplateController.versionIndex.value;
+        if (versionIndex == 0) {
+          return Container(
+            padding:
+                EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  BusinessCardPage(),
+                  FestivalCardPage(),
+                  placardCardView(),
+                  videoCardView(),
+                ],
+              ),
+            ),
+          );
+        } else if (versionIndex == 1) {
+          return const EditCardSecondPage();
+        }
+
+        return Text(versionIndex.toString());
+        // return _chooseCardTemplateController.versionIndex.value == 0
+        //     ? Container(
+        //         padding: EdgeInsets.only(
+        //             bottom: MediaQuery.of(context).padding.bottom),
+        //         child: SingleChildScrollView(
+        //           padding: const EdgeInsets.symmetric(horizontal: 16),
+        //           child: Column(
+        //             crossAxisAlignment: CrossAxisAlignment.start,
+        //             children: [
+        //               BusinessCardPage(),
+        //               FestivalCardPage(),
+        //               placardCardView(),
+        //               videoCardView(),
+        //             ],
+        //           ),
+        //         ),
+        //       )
+        //     : const EditCardSecondPage();
+      }),
     );
   }
 }

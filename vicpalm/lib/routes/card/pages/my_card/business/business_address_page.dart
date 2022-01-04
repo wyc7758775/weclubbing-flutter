@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
@@ -13,9 +14,11 @@ import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
+export 'package:com_weclubbing_vicpalm/routes/card/bindings/all_details_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 
-@GetXRouteGetPage(name: CardPageKeys.colleagueAddress)
+@GetXRouteGetPage(
+    name: CardPageKeys.colleagueAddress, binding: AllDetailsBinding)
 
 /// 企业同事/旗下精英
 class BusinessColleagueAddressPage extends StatefulWidget {
@@ -29,9 +32,18 @@ class BusinessColleagueAddressPage extends StatefulWidget {
 
 class _BusinessColleagueAddressPageState
     extends State<BusinessColleagueAddressPage> {
+  ///
   final _businessController = Get.find<BusinessCardController>();
 
   final ItemScrollController itemScrollController = ItemScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    initData();
+  }
+
+  void initData() async {}
 
   @override
   Widget build(BuildContext context) {
@@ -39,51 +51,68 @@ class _BusinessColleagueAddressPageState
   }
 
   Widget _getContent(BuildContext context) {
-    return Obx(() => SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: AzListView(
-                  data: _businessController.dataList,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  itemCount: _businessController.dataList.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    Languages model = _businessController.dataList[index];
-                    return _itemBuilder(model, index);
-                  },
-                  itemScrollController: itemScrollController,
-                  susItemBuilder: (BuildContext context, int index) {
-                    Languages model = _businessController.dataList[index];
-                    return getSusItem(context, model.getSuspensionTag());
-                  },
-                  indexBarOptions: IndexBarOptions(
-                    needRebuild: true,
-                    selectTextStyle: const TextStyle(
-                        fontSize: 12,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500),
-                    selectItemDecoration: const BoxDecoration(
-                        shape: BoxShape.circle, color: Color(0xFF333333)),
-                    indexHintWidth: 96,
-                    indexHintHeight: 97,
-                    indexHintDecoration: BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(
-                            Utils.getImgPath('ic_index_bar_bubble_white')),
-                        fit: BoxFit.contain,
+    return DSCellTheme.merge(
+      data: DSCellThemeData(
+        padding: DSCellTheme.of(context).padding!.copyWith(right: 36),
+      ),
+      child: Obx(() => SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: AzListView(
+                    data: _businessController.dataList,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    itemCount: _businessController.dataList.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      Languages model = _businessController.dataList[index];
+                      if (index == 0) {
+                        return Container(
+                          child: Column(
+                            children: [
+                              getHeader(context),
+                              getSusItem(context, model.getSuspensionTag())
+                            ],
+                          ),
+                        );
+                      }
+                      return _itemBuilder(model, index);
+                    },
+                    itemScrollController: itemScrollController,
+                    susItemBuilder: (BuildContext context, int index) {
+                      Languages model = _businessController.dataList[index];
+                      if (index == 0) {
+                        return Container();
+                      }
+                      return getSusItem(context, model.getSuspensionTag());
+                    },
+                    indexBarOptions: IndexBarOptions(
+                      needRebuild: true,
+                      selectTextStyle: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500),
+                      selectItemDecoration: const BoxDecoration(
+                          shape: BoxShape.circle, color: Color(0xFF333333)),
+                      indexHintWidth: 96,
+                      indexHintHeight: 97,
+                      indexHintDecoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(
+                              Utils.getImgPath('ic_index_bar_bubble_white')),
+                          fit: BoxFit.contain,
+                        ),
                       ),
+                      indexHintAlignment: Alignment.centerRight,
+                      indexHintTextStyle: const TextStyle(
+                          fontSize: 24.0, color: Colors.black87),
+                      indexHintOffset: const Offset(-30, 0),
                     ),
-                    indexHintAlignment: Alignment.centerRight,
-                    indexHintTextStyle:
-                        const TextStyle(fontSize: 24.0, color: Colors.black87),
-                    indexHintOffset: const Offset(-30, 0),
                   ),
                 ),
-              ),
-              _allSelectedButtom(),
-            ],
-          ),
-        ));
+              ],
+            ),
+          )),
+    );
   }
 
   Widget getSusItem(BuildContext context, String tag, {double susHeight = 40}) {
@@ -104,6 +133,51 @@ class _BusinessColleagueAddressPageState
     );
   }
 
+  Widget getHeader(BuildContext context) {
+    return Container(
+      child: Column(
+        children: [
+          const SizedBox(height: 10),
+          DSCell(
+            title: "允许合伙人互看名片",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowSeeValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowSeeValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            title: "允许申请名片不需要审核",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowAuditValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowAuditValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            title: "允许合伙人修改职位名称",
+            rightIconWidget: DSSwitch(
+              value: _businessController.switchAllowModifyValue,
+              onChange: ({required bool value}) {
+                _businessController.switchAllowModifyValue = value;
+              },
+            ),
+          ),
+          DSCell(
+            onPress: () {},
+            title: "申请列表",
+          ),
+          DSCell(
+            onPress: () {},
+            title: "邀请合伙人",
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget getListItem(BuildContext context, Languages model,
       {double susHeight = 40}) {
     return ListTile(
@@ -119,7 +193,7 @@ class _BusinessColleagueAddressPageState
     return Column(
       children: <Widget>[
         DSCell(
-          leftIconWidget: _selectBox(item),
+          leftIconWidget: _imageLeft(item),
           titleWidget: _titleContent(item),
           onPress: () => _handlePress(item, index),
         ),
@@ -182,8 +256,6 @@ class _BusinessColleagueAddressPageState
         children: [
           Row(
             children: [
-              _imageLeft(item),
-              const SizedBox(width: 12),
               _getTitle(item),
             ],
           ),
@@ -202,54 +274,6 @@ class _BusinessColleagueAddressPageState
       ),
     );
   }
-
-  Widget _allSelectedButtom() {
-    return Container(
-      height: 50,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Row(
-            children: [
-              // Expanded(),
-              const SizedBox(
-                width: 12,
-              ),
-              const SizedBox(
-                width: 12,
-              ),
-              // DSText(
-              //   data: '共计' + _memberController.selectCount.toString() + '人',
-              //   style: TextStyle(color: DSColors.black, fontSize: 14),
-              //   textAlign: TextAlign.left,
-              // ),
-              Expanded(child: Container()),
-              SizedBox(
-                  height: 40,
-                  width: 120,
-                  child: DSButton(
-                    // size: DSButtonSize.large,
-                    // mainAxisSize: MainAxisSize.max,
-                    type: DSButtonType.primary,
-                    onPress: _sureAdd,
-                    child: Text(
-                      '确认添加',
-                      style: TextStyle(color: DSColors.white, fontSize: 14),
-                      textAlign: TextAlign.left,
-                    ),
-                  )),
-              const SizedBox(
-                width: 12,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _sureAdd() {}
 
   void _handlePress(Languages item, int index) {
     if (item.id != null) {

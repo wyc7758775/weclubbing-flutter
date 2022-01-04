@@ -93,9 +93,13 @@ class ApiProfit {
   static const String getStatistics = "/order/statistics/getStatistics";
 
   /// 获取个人企业功能
-  static const String personalMerchantFunction = '/remote/personal/info/detail/merchant';
+  static const String personalMerchantFunction =
+      '/remote/personal/info/detail/merchant';
 
   /// 商家雷达-总店详情概况
-  static const String merchantRadarMainStoreSas = '/remote/radar/merchant/mainStoreSas';
+  static const String merchantRadarMainStoreSas =
+      '/remote/radar/merchant/mainStoreSas';
 
+  /// 图片转换3D全景图
+  static const String imageTo3d = '/remote/convert/image/info';
 }

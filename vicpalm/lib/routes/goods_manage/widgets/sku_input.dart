@@ -32,6 +32,7 @@ class SKUField extends StatefulWidget {
       this.isShowLaber = false,
       this.laberText = '',
       this.inputFormatters,
+      this.enabled = true,
       this.onChanged, this.textEditingController})
       : super(key: key);
 
@@ -46,6 +47,9 @@ class SKUField extends StatefulWidget {
 
   /// laberText 输入框下面的文本 包含零售价当前收益的情况和参考价的字条介绍
   String? laberText;
+
+  /// 是否禁用
+  bool enabled;
 
   /// 是否展示输入框西下面的内容
   bool isShowLaber;
@@ -115,6 +119,7 @@ class _SKUFieldState extends State<SKUField> {
                       controller: widget.textEditingController,
                       keyboardType: TextInputType.number,
                       style: context.t13.color_27292b(context),
+                      enabled: widget.enabled,
                       decoration: InputDecoration(
                         fillColor: Colors.white,
                         filled: true,
@@ -167,6 +172,7 @@ class _SKUFieldState extends State<SKUField> {
                   controller: widget.textEditingController,
                   keyboardType: TextInputType.number,
                   style: context.t13.color_27292b(context),
+                  enabled: widget.enabled,
                   decoration: InputDecoration(
                     fillColor: Colors.white,
                     filled: true,
@@ -226,6 +232,7 @@ class _SKUFieldState extends State<SKUField> {
                     controller: widget.textEditingController,
                     keyboardType: TextInputType.number,
                     style: context.t13.color_27292b(context),
+                    enabled: widget.enabled,
                     decoration: InputDecoration(
                       fillColor: Colors.white,
                       filled: true,

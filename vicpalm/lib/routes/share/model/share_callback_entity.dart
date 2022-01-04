@@ -14,4 +14,7 @@ class ShareCallbackEntity {
 
   ///暂存一个id
   String? batchId;
+
+  ///三码合一二维码
+  String? qrCode;
 }

@@ -11,13 +11,9 @@ import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dar
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
+
 export 'package:com_weclubbing_vicpalm/routes/card/bindings/self_team_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
-
-@GetXRouteGetPage(
-  name: CardPageKeys.selfTeam,
-  binding: SelfTeamBindings,
-)
 
 ///
 class SelfTeamPageProps {
@@ -37,6 +33,11 @@ class SelfTeamPageProps {
   ///
   final String merchantName;
 }
+
+@GetXRouteGetPage(
+  name: CardPageKeys.selfTeam,
+  binding: SelfTeamBindings,
+)
 
 ///
 class SelfTeamPage extends StatefulWidget {
@@ -191,7 +192,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
           Row(
             children: [
               DSIcon(
-                icon: WBIcons.icon_arrow_right,
+                icon: WBIcons.icon_add_people_fill,
                 size: context.wbSize.iconSize12,
                 color: context.color_primary,
               ),
@@ -212,7 +213,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
                 style: fontStyles,
               ),
               DSIcon(
-                icon: WBIcons.icon_arrow_right,
+                icon: WBIcons.icon_add_people_fill,
                 size: context.wbSize.iconSize12,
                 color: context.color_27292b,
               ),
@@ -231,7 +232,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
         Row(
           children: [
             DSIcon(
-              icon: WBIcons.icon_arrow_right,
+              icon: WBIcons.icon_add_people_fill,
               size: context.wbSize.iconSize12,
               color: context.color_27292b,
             ),
@@ -260,7 +261,7 @@ class _SelfTeamPageState extends State<SelfTeamPage>
           child: Row(
             children: [
               DSIcon(
-                icon: WBIcons.icon_arrow_right,
+                icon: WBIcons.icon_add_people_fill,
                 size: context.wbSize.iconSize12,
                 color: context.color_27292b,
               ),

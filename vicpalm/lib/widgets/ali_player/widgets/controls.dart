@@ -92,7 +92,7 @@ class _AliPlayerControlsState extends State<AliPlayerControls>
                   const SizedBox(height: 16),
                   DSButtonTheme.merge(
                     data: DSButtonThemeData(
-                      buttonNormalTypeBackgroundColor: widget.color,
+                      normalTypeBackgroundColor: widget.color,
                     ),
                     child: DSButton(
                       text: '重试',
@@ -134,8 +134,7 @@ class _AliPlayerControlsState extends State<AliPlayerControls>
                     child: Center(
                       child: playerController.isLoading
                           ? DSLoadingTheme.merge(
-                              data: DSLoadingThemeData(
-                                  loadingColor: widget.color),
+                              data: DSLoadingThemeData(color: widget.color),
                               child: const DSLoading(),
                             )
                           : _buildHitArea(),

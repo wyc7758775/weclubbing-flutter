@@ -30,4 +30,7 @@ class MemberCardManagerKeys {
 
   /// page3
   static const String page3 = '/Page3';
+
+  ///  新的我的卷页面
+  static const String myTicket = '/myTicket';
 }

@@ -1,4 +1,6 @@
 import 'package:back_to_desktop/back_to_desktop.dart';
+import 'package:military_training/commons/styles/colors.dart';
+import 'package:military_training/commons/styles/my_icon.dart';
 import 'package:military_training/routes/home/bindings/home_binding.dart';
 import 'package:military_training/routes/home/constants/page_keys.dart';
 import 'package:flutter/material.dart';
@@ -30,10 +32,22 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   TabController? _tabController;
 
   final titles = [
-    {"title": "首页", "icon": Icons.home_outlined},
-    {"title": "消息", "icon": Icons.library_books},
-    {"title": "学习", "icon": Icons.menu_book_outlined},
-    {"title": "我的", "icon": Icons.person_outlined},
+    {
+      "title": "首页",
+      "icon": MyIcon.icon_home_outline,
+      "icon_p": MyIcon.icon_home
+    },
+    {"title": "消息", "icon": MyIcon.icon_msg_outline, "icon_p": MyIcon.icon_msg},
+    {
+      "title": "学习",
+      "icon": MyIcon.icon_learn_outline,
+      "icon_p": MyIcon.icon_learn
+    },
+    {
+      "title": "我的",
+      "icon": MyIcon.icon_mine_outline,
+      "icon_p": MyIcon.icon_mine
+    },
   ];
 
   final views = [
@@ -47,6 +61,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _tabController = TabController(length: titles.length, vsync: this);
+    _tabController!.addListener(() {
+      _currentIndex(_tabController!.index);
+    });
     setState(() {});
   }
 
@@ -57,6 +74,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    context.color_white;
     return WillPopScope(
       onWillPop: _handlePop,
       child: Scaffold(
@@ -76,20 +94,27 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Widget getBottomNavigationBar() {
     return Obx(() {
       return BottomNavigationBar(
+        showUnselectedLabels: true,
+        unselectedItemColor:
+            Theme.of(context).textTheme.bodyText1?.color, //DSColors.title,
+        selectedItemColor: DSColors.primaryColor,
         items: titles.asMap().keys.map((index) {
           return BottomNavigationBarItem(
-            icon: Icon(
-              titles[index]["icon"] as IconData,
-              color: context.color_black_40,
-            ),
+            icon: _currentIndex.value == index
+                ? Icon(
+                    titles[index]["icon_p"] as IconData,
+                  )
+                : Icon(
+                    titles[index]["icon"] as IconData,
+                  ),
             label: titles[index]["title"].toString(),
           );
         }).toList(),
         currentIndex: _currentIndex.value,
-        fixedColor: context.color_primary,
         onTap: (int index) {
           setState(() {
             _currentIndex(index);
+            _tabController!.index = index;
           });
         },
       );

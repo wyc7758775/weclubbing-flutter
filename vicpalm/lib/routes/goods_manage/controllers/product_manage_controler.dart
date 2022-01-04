@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/models/event_types_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/constants_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/contants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/agent_manage_reponse_entity_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods_manage/models/goods_manage_reponse_entity.dart';
@@ -176,15 +177,26 @@ class ProductManageController extends GetxController with GoodsManageService {
   }
 
   /// 路由跳转 1. key 2.params
-  void navRouters(String key) {
-    if (key == "新增实体商品") {
-      // _goodsManageTypeSelectController.eventNewNavRoutes(false);
-    }else if (key == "新增虚拟商品") {
-      // _goodsManageTypeSelectController.eventNewNavRoutes(true);
-    }else if (key == "从货源中新建") {
-
-    }else if (key == "企业货源广场") {
-      Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
+  void navRouters(String key, {String? typeCode, String? code}) {
+    if (key == "新增实体货源" || key == "新增虚拟货源") {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
+        'sceneType': GoodsPublishSceneType.productNew,
+        'isVirtual': key == "新增虚拟货源",
+      });
+    } else if (key == "编辑货源" && typeCode != null && code != null) {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
+        'sceneType': GoodsPublishSceneType.productEdit,
+        'code': code,
+        'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+            .contains(typeCode),
+      });
+    } else if (key == "发布自卖" && typeCode != null && code != null) {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.productEventNew,
+        'code': code,
+        'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+            .contains(typeCode),
+      });
     }
   }
 

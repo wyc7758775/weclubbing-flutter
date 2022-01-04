@@ -177,14 +177,12 @@ mixin BusinessCardService {
   /// @type: 'merchantIndexCard'
   /// @code: 'merchant.index.card'
   Future<List<BusinessSortResponseEntity>?> getMenuSort(
-      {required String merchantCode,
-      String type = 'merchantIndexCard',
-      String code = 'merchant.index.card'}) async {
+      {required String merchantCode, String? type, String? code}) async {
     try {
       final result = await ApiClient()
           .getResult<List<BusinessSortResponseEntity>>(
               path: MyCardApi.getMenuSort,
-              query: <String, String>{
+              query: <String, dynamic>{
                 'merchantCode': merchantCode,
                 'type': type,
                 'code': code
@@ -674,5 +672,82 @@ mixin BusinessCardService {
         error: error,
       );
     }
+  }
+
+  /// 是否允许合伙人互看名片
+  /// * [value] 类型: [int], 1=允许，0=不允许
+  Future<bool> postMerchantEditItem({
+    required int value,
+  }) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: MyCardApi.postMerchantEditItem,
+        query: <String, dynamic>{
+          'value': value,
+          'item': 'lookEachOther',
+        },
+      );
+
+      if (result.result) {
+        return result.result;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
+  }
+
+  /// 设置是否允许不通过审核
+  /// * [merchantCode] 类型: [String], 商家code
+  /// * [value] 类型: [int], 1=允许，0=不允许
+  Future<bool> postMerchantConfig({
+    required String merchantCode,
+    required int value,
+  }) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: MyCardApi.postMerchantConfigValueSet,
+        query: <String, dynamic>{
+          'merchantCode': merchantCode,
+          'value': value,
+          'type': 'applyClerkAudit',
+          'code': 'apply.clerk.audit',
+        },
+      );
+
+      if (result.result) {
+        return result.result;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
+  }
+
+  /// 是否允许合伙人修改职位名称
+  /// * [merchantCode] 类型: [String], 商家code
+  /// * [value] 类型: [int], 1=允许，0=不允许
+  Future<bool> postMerchantConfigValueSet({
+    required String merchantCode,
+    required int value,
+  }) async {
+    try {
+      final result = await ApiClient().postResult<bool>(
+        path: MyCardApi.postMerchantConfigValueSet,
+        query: <String, dynamic>{
+          'merchantCode': merchantCode,
+          'value': value,
+          'type': 'clerk',
+          'code': 'clerk.position.edit',
+        },
+      );
+
+      if (result.result) {
+        return result.result;
+      }
+    } catch (e) {
+      Logger().debug(e);
+    }
+    return false;
   }
 }

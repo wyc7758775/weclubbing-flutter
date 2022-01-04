@@ -77,10 +77,7 @@ class DSDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final DSDividerThemeData dividerThemeData = DSDividerTheme.of(context);
-    final _textStyle = TextStyle(
-      color: dividerThemeData.textColor,
-      fontSize: dividerThemeData.fontSize,
-    ).merge(textStyle).adaptTextStyle;
+    final _textStyle = textStyle ?? dividerThemeData.textStyle!.adaptTextStyle;
     return Container(
       margin: dividerThemeData.margin,
       padding: dividerThemeData.padding,

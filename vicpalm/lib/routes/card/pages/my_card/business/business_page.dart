@@ -142,8 +142,8 @@ class _BusinessPageState extends State<BusinessPage>
   Widget buildDsPopoverButtonView(double shrinkOffset) {
     return DSButtonTheme.merge(
       data: const DSButtonThemeData(
-        buttonNormalTypeBackgroundColor: Colors.transparent,
-        buttonNormalTypeHighlightColor: Colors.transparent,
+        normalTypeBackgroundColor: Colors.transparent,
+        normalTypeHighlightColor: Colors.transparent,
       ),
       child: DSPopoverButton(
         popoverBoxShadow: const [

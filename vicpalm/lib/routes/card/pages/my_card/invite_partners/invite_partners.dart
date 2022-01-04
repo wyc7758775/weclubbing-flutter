@@ -6,11 +6,13 @@ import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/invite_partners_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/invite_partners/invite_partners_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/model/share_card_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_invite_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -46,6 +48,7 @@ class _InvitePartnersState extends State<InvitePartners> {
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
+  /// 分享控制器
   final _shareController = Get.find<ShareController>();
 
   final page = 0.obs;
@@ -85,22 +88,49 @@ class _InvitePartnersState extends State<InvitePartners> {
 
   final dataList = <Map<String, dynamic>>[];
 
+  /// role = 0
+  var qrDataStr0 = "";
+
+  /// role = 1
+  var qrDataStr1 = "";
+
   @override
   void initState() {
     super.initState();
 
-    final param = ShareCardEntity(
-      merchantCode: _invitePartnersController.merchantCode,
-      userId: _userController.userId,
+    _shareController.getShareParams(
+      model: ShareInviteEntity(
+        role: "0",
+        userId: _userController.userId,
+        merchantCode: _invitePartnersController.merchantCode,
+        clerkCode: _userController.userInfo.code,
+      ),
+      path: SharePath.mini,
+      type: ShareType.invite,
+      callBack: (ShareCallbackEntity result) {
+        if (result.qrCode != null) {
+          qrDataStr0 = result.qrCode!;
+          setState(() {});
+        }
+      },
     );
 
-    _shareController.getShareCard(
-        type: ShareType.clerk,
-        path: SharePath.mini,
-        model: param,
-        callBack: (ShareCallbackEntity result) async {
-          // shareConfig = result;
-        });
+    _shareController.getShareParams(
+      model: ShareInviteEntity(
+        role: "1",
+        userId: _userController.userId,
+        merchantCode: _invitePartnersController.merchantCode,
+        clerkCode: _userController.userInfo.code,
+      ),
+      path: SharePath.mini,
+      type: ShareType.invite,
+      callBack: (ShareCallbackEntity result) {
+        if (result.qrCode != null) {
+          qrDataStr1 = result.qrCode!;
+          setState(() {});
+        }
+      },
+    );
 
     if (_invitePartnersController.isShowRolesStatus == 3) {
       defaultList.addAll([
@@ -109,24 +139,28 @@ class _InvitePartnersState extends State<InvitePartners> {
           "hint": "事业合伙人",
           "size": Size.zero,
           "color": const Color(0xFFf9a62d),
+          "role": 1,
         },
         {
           "img": sourceManager2,
           "hint": "事业合伙人",
           "size": Size.zero,
           "color": const Color(0xFFFF59A1),
+          "role": 1,
         },
         {
           "img": sourceSalesman1,
           "hint": "共享合伙人",
           "size": Size.zero,
           "color": const Color(0xFF2E6DFF),
+          "role": 0,
         },
         {
           "img": sourceSalesman2,
           "hint": "共享合伙人",
           "size": Size.zero,
           "color": const Color(0xFF6030D1),
+          "role": 0,
         },
       ]);
     } else if (_invitePartnersController.isShowRolesStatus == 1) {
@@ -136,12 +170,14 @@ class _InvitePartnersState extends State<InvitePartners> {
           "hint": "共享合伙人",
           "size": Size.zero,
           "color": const Color(0xFF2E6DFF),
+          "role": 0,
         },
         {
           "img": sourceSalesman2,
           "hint": "共享合伙人",
           "size": Size.zero,
           "color": const Color(0xFF6030D1),
+          "role": 0,
         },
       ]);
     } else {
@@ -151,12 +187,14 @@ class _InvitePartnersState extends State<InvitePartners> {
           "hint": "事业合伙人",
           "size": Size.zero,
           "color": const Color(0xFFf9a62d),
+          "role": 1,
         },
         {
           "img": sourceManager2,
           "hint": "事业合伙人",
           "size": Size.zero,
           "color": const Color(0xFFFF59A1),
+          "role": 1,
         },
       ]);
     }
@@ -302,6 +340,9 @@ class _InvitePartnersState extends State<InvitePartners> {
         child: IndexedStack(
           children: dataList.map((item) {
             final size = item["size"] as Size;
+
+            final roles = item["role"] != null ? item["role"] as int : -1;
+
             final width = MediaQuery.of(context).size.width;
             final height = width * size.height / size.width;
 
@@ -314,6 +355,7 @@ class _InvitePartnersState extends State<InvitePartners> {
             final bottomText = 15 * height / 720;
 
             final bottomQr = 70 * height / 720;
+
             return getShare(
               item: item,
               width: width,
@@ -323,6 +365,7 @@ class _InvitePartnersState extends State<InvitePartners> {
               bottomQr: bottomQr,
               imgHead: imgHead,
               qrCodeImg: qrCodeImg,
+              role: roles,
             );
           }).toList(),
           index: page.value,
@@ -340,6 +383,7 @@ class _InvitePartnersState extends State<InvitePartners> {
       final byteData = await image.toByteData(format: ImageByteFormat.png);
       if (byteData != null) {
         Uint8List pngBytes = byteData.buffer.asUint8List();
+
         if (index == 0) {
           /// 会话
           ShareUtil().shareImage(source: pngBytes);
@@ -375,6 +419,7 @@ class _InvitePartnersState extends State<InvitePartners> {
     double imgHead = 0,
     double qrCodeImg = 0,
     double? zoom,
+    int? role,
   }) {
     return SizedBox(
       width: width,
@@ -453,13 +498,14 @@ class _InvitePartnersState extends State<InvitePartners> {
                       SizedBox(
                         width: context.wbSize.s8,
                       ),
-                      QrImage(
-                        data: "qrData",
-                        version: QrVersions.auto,
-                        padding: EdgeInsets.zero,
-                        size: qrCodeImg,
-                        gapless: false,
-                      ),
+                      if (qrDataStr0.isNotEmpty || qrDataStr1.isNotEmpty)
+                        QrImage(
+                          data: role == 0 ? qrDataStr0 : qrDataStr1,
+                          version: QrVersions.auto,
+                          padding: EdgeInsets.zero,
+                          size: qrCodeImg,
+                          gapless: false,
+                        ),
                     ],
                   ),
                 ],
@@ -514,6 +560,9 @@ class _InvitePartnersState extends State<InvitePartners> {
                         ) {
                           final size = item["size"] as Size;
 
+                          final roles =
+                              item["role"] != null ? item["role"] as int : -1;
+
                           final height = constraints.maxHeight;
 
                           final width = height * size.width / size.height;
@@ -541,6 +590,7 @@ class _InvitePartnersState extends State<InvitePartners> {
                             imgHead: imgHead,
                             qrCodeImg: qrCodeImg,
                             zoom: zoom,
+                            role: roles,
                           );
                         },
                       );

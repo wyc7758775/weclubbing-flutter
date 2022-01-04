@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:military_training/commons/styles/colors.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -117,12 +118,10 @@ class PageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    mContext = context;
-
     return WillPopScope(
       onWillPop: (onWillPop == null) ? null : willPop,
       child: Scaffold(
-        backgroundColor: backgroundColor ?? context.color_f8f8f8,
+        backgroundColor: backgroundColor ?? DSColors.f8,
         resizeToAvoidBottomInset: resizeToAvoidBottomInset,
         appBar: appBar ?? getAppBar(context),
         body: GestureDetector(
@@ -157,7 +156,7 @@ class PageWidget extends StatelessWidget {
     return AppBar(
       elevation: elevation,
       automaticallyImplyLeading: showLeading,
-      backgroundColor: appBarColor ?? context.color_white,
+      backgroundColor: appBarColor ?? DSColors.white,
       brightness: brightness ??
           ((Theme.of(context).brightness != Brightness.dark)
               ? Brightness.light
@@ -170,17 +169,20 @@ class PageWidget extends StatelessWidget {
             style: TextStyle(
                     fontWeight: FontWeight.normal,
                     fontSize: 17,
-                    color: context.color_grey3)
+                    color: DSColors.title)
                 .merge(titleStyle),
           ),
       leadingWidth: leadingWidth,
-      leading: leading ??
-          DSTouchable(
-              onPress: willPop,
-              child: Icon(
-                Icons.arrow_back_ios,
-                color: leadingColor ?? context.color_grey3,
-              )),
+      leading: showLeading
+          ? leading ??
+              DSTouchable(
+                onPress: willPop,
+                child: Icon(
+                  Icons.arrow_back_ios,
+                  color: leadingColor ?? DSColors.title,
+                ),
+              )
+          : null,
       iconTheme: IconThemeData(color: leadingColor),
       actions: temp,
     );

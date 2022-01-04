@@ -212,7 +212,7 @@ class DSNavBar extends StatelessWidget implements PreferredSizeWidget {
         height: navBarThemeData.leadingIconSize,
         padding: navBarThemeData.leadingIconPadding,
         child: Icon(
-          WBIcons.icon_arrow_left,
+          WBIcons.icon_back_fill,
           size: navBarThemeData.leadingIconSize,
           color: navBarThemeData.leadingIconColor,
         ),

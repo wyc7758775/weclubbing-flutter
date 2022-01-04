@@ -102,4 +102,174 @@ mixin GoodsPublishService {
     }
     return false;
   }
+
+  /// 编辑商品信息
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> updateEventInfoReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.updateEventInfo,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'updateEventInfoReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+
+  /// 自卖，原价商品，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> selfSellUpdateOriginalEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.originalUpdatePriceEventProduct,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'selfSellUpdateOriginalEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+  /// 全民赚佣，原价商品，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> selfSellUpdateRebateEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.rebateUpdatePriceEventProduct,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'selfSellUpdateRebateEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+  /// 自卖，名片商城，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> selfSellUpdateInternalEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.internalUpdatePriceEventProduct,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'selfSellUpdateInternalEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+  /// 代理，原价商品，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> agentUpdateOriginalEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.originalUpdatePrice,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'agentUpdateOriginalEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+  /// 代理，全民赚佣，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> agentUpdateRebateEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.rebateUpdatePrice,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'agentUpdateRebateEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
+  /// 代理，名片商城，编辑商品sku
+  /// * 参数
+  /// 返回值 是否发布成功
+  Future<bool> agentUpdateInternalEventSkuReq(Map<String, dynamic> params) async {
+    try {
+      final _result = await ApiClient().postResult<dynamic>(
+        path: GoodsManageApiKeys.internalUpdatePrice,
+        query: params,
+        showErrorToast: true,
+        showLoading: true,
+      );
+      if (_result.message != null && _result.message!.isNotEmpty) {
+        DSToast.show(text: _result.message);
+      }
+      return _result.result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'agentUpdateInternalEventSkuReq',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return false;
+  }
 }

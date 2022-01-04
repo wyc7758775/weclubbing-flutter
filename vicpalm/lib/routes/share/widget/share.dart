@@ -935,7 +935,8 @@ class _ShareDialogState extends State<ShareDialog> {
         if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
           RenderRepaintBoundary boundary = repaintKey.currentContext!
               .findRenderObject() as RenderRepaintBoundary;
-          var image = await boundary.toImage(pixelRatio: 1.0);
+          var image = await boundary.toImage(
+              pixelRatio: (250 / MediaQuery.of(context).size.width * 3));
           final byteData = await image.toByteData(format: ImageByteFormat.png);
           ShareUtil().shareMiniProgram(
             webPageUrl: shareConfig.webPageUrl!,

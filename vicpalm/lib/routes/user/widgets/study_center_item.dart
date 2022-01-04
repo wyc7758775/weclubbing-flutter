@@ -51,7 +51,7 @@ class StudyCenterItem extends StatelessWidget {
                 const Positioned(
                   right: 5,
                   top: 5,
-                  child: DSIcon(icon: WBIcons.icon_ime_out),
+                  child: DSIcon(icon: WBIcons.icon_play_outline),
                 ),
             ],
           ),
@@ -93,7 +93,7 @@ class StudyCenterItem extends StatelessWidget {
                 children: [
                   Text('播放 . ${dataList?.reading ?? ''}', style: _playStyle),
                   Expanded(child: Container()),
-                  const DSIcon(icon: WBIcons.icon_share),
+                  const DSIcon(icon: WBIcons.icon_share_outline),
                   Text('分享', style: _playStyle),
                   const SizedBox(width: 10),
                 ],

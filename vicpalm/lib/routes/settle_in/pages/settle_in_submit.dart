@@ -58,7 +58,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
   @override
   Widget build(BuildContext context) {
     final title = _controller.settleTitle;
-    final merchantType = _controller.chooseItem.merchantType ?? "merchant";
+    final merchantType = _controller.checkInType;
     final widget = merchantType == SettleTypeKeys.personal365
         ? get365()
         : getMerchant(merchantType);
@@ -87,14 +87,19 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                         const SizedBox(
                           height: 12,
                         ),
-                        getPayType(),
+                        getPayType(merchantType),
                         const SizedBox(
                           height: 12,
                         ),
-                        getPayCount(),
-                        const SizedBox(
-                          height: 12,
-                        ),
+                        if (merchantType != SettleTypeKeys.official)
+                          Column(
+                            children: [
+                              getPayCount(),
+                              const SizedBox(
+                                height: 12,
+                              ),
+                            ],
+                          ),
                         getButtonImage(),
                       ],
                     ),
@@ -108,7 +113,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
 
   ///入驻图片
   Widget getTitleImage() {
-    final merchantType = _controller.chooseItem.merchantType ?? "";
+    final merchantType = _controller.checkInType;
     return Container(
         padding: EdgeInsets.zero,
         child: Row(
@@ -126,7 +131,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
 
   ///按钮图片
   Widget getButtonImage() {
-    final merchantType = _controller.chooseItem.merchantType ?? "";
+    final merchantType = _controller.checkInType;
     return Container(
         padding: const EdgeInsets.only(left: 8, right: 8),
         child: Column(
@@ -267,12 +272,13 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
             leftText: "总计",
             rightText: "￥${Util.getPriceInFen2yuan(total.toString())}",
           ));
+
           return Column(children: widgetArray);
         }));
   }
 
   /// 支付方式
-  Widget getPayType() {
+  Widget getPayType(String merchantType) {
     return Container(
       padding: const EdgeInsets.only(left: 16, right: 16),
       decoration: BoxDecoration(
@@ -295,47 +301,50 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                     val, _controller.ticketCode.value, _controller.couponArray);
               },
               hintText: "您的推邀请码"),
-          Obx(() {
-            String payWayStr = "";
-            if (_controller.selectPayType.value != "") {
-              if (_controller.selectPayType.value == 'stepOnlineOnce') {
-                payWayStr = '单次缴纳';
-              } else if (_controller.selectPayType.value == 'stepOnlineMore') {
-                payWayStr = '分次缴纳';
-              } else if (_controller.selectPayType.value == 'stepOfflineOnce') {
-                payWayStr = '对公转账';
-              } else if (_controller.selectPayType.value == 'stepDeposit') {
-                payWayStr = '优先定金';
+          if (merchantType != SettleTypeKeys.official)
+            Obx(() {
+              String payWayStr = "";
+              if (_controller.selectPayType.value != "") {
+                if (_controller.selectPayType.value == 'stepOnlineOnce') {
+                  payWayStr = '单次缴纳';
+                } else if (_controller.selectPayType.value ==
+                    'stepOnlineMore') {
+                  payWayStr = '分次缴纳';
+                } else if (_controller.selectPayType.value ==
+                    'stepOfflineOnce') {
+                  payWayStr = '对公转账';
+                } else if (_controller.selectPayType.value == 'stepDeposit') {
+                  payWayStr = '优先定金';
+                }
               }
-            }
-            return Column(
-              children: [
-                ImageRightLeftRow(
-                  paddingLeft: 0,
-                  paddingRight: 0,
-                  imagePath: "assets/images/settlein/icon_name.png",
-                  leftText: "缴费途径",
-                  leftStyle: context.t16.normal,
-                  rightText: payWayStr,
-                  rightStyle: context.t12.light,
-                  arrowRight: true,
-                  arrowPress: () {
-                    showPayWay();
-                  },
-                ),
-                if (_controller.selectPayType.value == 'stepOnlineOnce' ||
-                    _controller.selectPayType.value == 'stepOnlineMore')
-                  const ThirdPartyPayPopups(),
-                if (_controller.selectPayType.value == 'stepOfflineOnce' ||
-                    _controller.selectPayType.value == 'stepDeposit')
-                  SizedBox(
-                    height: 26,
-                    child: Text("请在7日内完成转账",
-                        style: context.t12.color_red(context)),
-                  )
-              ],
-            );
-          })
+              return Column(
+                children: [
+                  ImageRightLeftRow(
+                    paddingLeft: 0,
+                    paddingRight: 0,
+                    imagePath: "assets/images/settlein/icon_payment.png",
+                    leftText: "缴费途径",
+                    leftStyle: context.t16.normal,
+                    rightText: payWayStr,
+                    rightStyle: context.t12.light,
+                    arrowRight: true,
+                    arrowPress: () {
+                      showPayWay();
+                    },
+                  ),
+                  if (_controller.selectPayType.value == 'stepOnlineOnce' ||
+                      _controller.selectPayType.value == 'stepOnlineMore')
+                    const ThirdPartyPayPopups(),
+                  if (_controller.selectPayType.value == 'stepOfflineOnce' ||
+                      _controller.selectPayType.value == 'stepDeposit')
+                    SizedBox(
+                      height: 26,
+                      child: Text("请在7日内完成转账",
+                          style: context.t12.color_red(context)),
+                    )
+                ],
+              );
+            }),
         ],
       ),
     );
@@ -486,7 +495,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/checkinPhone.png",
                     textController: _controller.phoneController,
                     leftText: "电话",
                     leftStyle: context.t16.normal,
@@ -496,7 +505,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_wx.png",
                     textController: _controller.wechatController,
                     leftText: "微信",
                     leftStyle: context.t16.normal,
@@ -505,7 +514,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_company.png",
                     textController: _controller.companyController,
                     leftText: "公司",
                     leftStyle: context.t16.normal,
@@ -514,7 +523,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftFill(
                     paddingLeft: 0,
                     paddingRight: 0,
-                    imagePath: "assets/images/settlein/icon_name.png",
+                    imagePath: "assets/images/settlein/icon_position.png",
                     textController: _controller.positionController,
                     leftText: "职位",
                     leftStyle: context.t16.normal,
@@ -523,7 +532,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 ImageRightLeftRow(
                   paddingLeft: 0,
                   paddingRight: 0,
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/icon_soft.png",
                   leftStyle: context.t16.normal,
                   rightStyle: context.t12.light,
                   leftText: "行业分类",
@@ -572,8 +581,8 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
               children: [
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
-                    leftText: "企业名称",
+                    imagePath: "assets/images/settlein/checkinName.png",
+                    leftText: type != SettleTypeKeys.official ? "企业名称" : "名称",
                     leftStyle: context.t16.normal,
                     arrowRight: true,
                     rightText: _controller.merchantName.value,
@@ -598,8 +607,8 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                 }),
                 Obx(() {
                   return ImageRightLeftRow(
-                    imagePath: "assets/images/settlein/icon_name.png",
-                    leftText: "经营范围",
+                    imagePath: "assets/images/settlein/checkinCategory.png",
+                    leftText: type != SettleTypeKeys.official ? "经营范围" : "类型",
                     leftStyle: context.t16.normal,
                     rightText: _controller.tagName.value,
                     rightStyle: context.t12.light,
@@ -624,7 +633,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   );
                 }),
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinPhone.png",
                   leftText: "联系方式",
                   textInputType: TextInputType.phone,
                   leftStyle: context.t16.normal,
@@ -648,7 +657,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
             child: Column(
               children: [
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinHead.png",
                   leftText: "负责人姓名",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
@@ -656,7 +665,7 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
                   textController: _controller.inChargeController,
                 ),
                 ImageRightLeftFill(
-                  imagePath: "assets/images/settlein/icon_name.png",
+                  imagePath: "assets/images/settlein/checkinPhone.png",
                   leftText: "负责人电话",
                   leftStyle: context.t16.normal,
                   hintStyle: context.t12.light,
@@ -695,46 +704,59 @@ class _SettleInSubmitState extends State<SettleInSubmit> {
           onPress: () {
             _controller.agreement(!choose);
           },
-          child: Row(
+          child: Column(
             children: [
-              const SizedBox(height: 50),
-              if (choose)
-                DSImage.asset(
-                  "assets/images/settlein/icon_checkbox.png",
-                  width: 18,
-                  height: 18,
-                ),
-              if (!choose)
-                DSImage.asset(
-                  "assets/images/settlein/icon_checkbox_e.png",
-                  width: 18,
-                  height: 18,
-                ),
-              const SizedBox(width: 8),
-              Text("同意", style: context.t12.color_primary(context)),
-              if (services)
-                DSTouchable(
-                  onPress: () {
-                    Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
-                        parameters: {
-                          "url": SettleHtmlKeys.merchantServices,
-                          "title": "掌创人生工具包服务协议"
-                        });
-                  },
-                  child: Text("《掌创人生工具包服务协议》、",
-                      style: context.t12.color_primary(context)),
-                ),
-              DSTouchable(
-                  onPress: () {
-                    Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
-                        parameters: {
-                          "url": SettleHtmlKeys.merchantServices,
-                          "title": "企业入驻协议"
-                        });
-                  },
-                  child: Text("《企业入驻协议》",
-                      style: context.t12.color_primary(context))),
-              if (protocol != "")
+              Row(
+                children: [
+                  const SizedBox(height: 50),
+                  if (choose)
+                    DSImage.asset(
+                      "assets/images/settlein/icon_checkbox.png",
+                      width: 18,
+                      height: 18,
+                    ),
+                  if (!choose)
+                    DSImage.asset(
+                      "assets/images/settlein/icon_checkbox_e.png",
+                      width: 18,
+                      height: 18,
+                    ),
+                  const SizedBox(width: 8),
+                  Text("同意", style: context.t12.light),
+                  if (services)
+                    DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                            parameters: {
+                              "url": SettleHtmlKeys.merchantServices,
+                              "title": "掌创人生工具包服务协议"
+                            });
+                      },
+                      child: Text("《掌创人生工具包服务协议》、",
+                          style: context.t12.color_primary(context)),
+                    ),
+                  DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                            parameters: {
+                              "url": SettleHtmlKeys.merchantServices,
+                              "title": "企业入驻协议"
+                            });
+                      },
+                      child: Text("《企业入驻协议》",
+                          style: context.t12.color_primary(context))),
+                  if (protocol != "" && !services)
+                    DSTouchable(
+                      onPress: () {
+                        Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,
+                            parameters: {"url": protocol, "title": "购买合同协议"});
+                      },
+                      child: Text("、《购买合同协议》",
+                          style: context.t12.color_primary(context)),
+                    ),
+                ],
+              ),
+              if (protocol != "" && services)
                 DSTouchable(
                   onPress: () {
                     Get.toNamed<dynamic>(SettlePageKeys.settleInWebView,

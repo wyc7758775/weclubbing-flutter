@@ -7,7 +7,6 @@ import 'package:com_weclubbing_vicpalm/widgets/auto_hide_keyboard/auto_hide_keyb
 import 'package:flutter/material.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 export 'package:com_weclubbing_vicpalm/routes/setting/bindings/setting_bindings.dart';
 export 'package:com_weclubbing_vicpalm/routes/setting/constants/page_keys.dart';
@@ -62,7 +61,7 @@ class _SettingEditUserNicknamePageState
       ),
       body: DSCellTheme.merge(
         data: const DSCellThemeData(
-          margin: EdgeInsets.only(top: 4, bottom: 4, right: 4),
+          padding: EdgeInsets.only(top: 4, bottom: 4, right: 4),
         ),
         child: SingleChildScrollView(
           child: Column(
@@ -71,13 +70,14 @@ class _SettingEditUserNicknamePageState
               DSCellGroup(
                 children: [
                   DSCell(
+                    border: false,
                     titleWidget: Row(
                       children: [
                         SizedBox(
                           width: 80,
                           child: Text(
                             '原密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(
@@ -118,7 +118,7 @@ class _SettingEditUserNicknamePageState
                           width: 80,
                           child: Text(
                             '新密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(
@@ -148,13 +148,14 @@ class _SettingEditUserNicknamePageState
                     ),
                   ),
                   DSCell(
+                    border: false,
                     titleWidget: Row(
                       children: [
                         SizedBox(
                           width: 80,
                           child: Text(
                             '确认密码',
-                            style: context.t15,
+                            style: context.t15.fw500,
                           ),
                         ),
                         Expanded(

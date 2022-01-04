@@ -298,8 +298,7 @@ class LearningField extends GetView<StudyController> {
   /// 筛选标签
   Widget getDropDownMenu() {
     return DSDropdownMenuTheme.merge(
-      data: DSDropdownMenuThemeData(
-          dropdownMenuBackgroundColor: Colors.transparent),
+      data: DSDropdownMenuThemeData(backgroundColor: Colors.transparent),
       child: DSDropdownMenuButton(
         dropdownMenuBuilder:
             (BuildContext context, Future<void> Function() action) {

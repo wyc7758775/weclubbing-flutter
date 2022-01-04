@@ -231,8 +231,19 @@ class OtherCardDetailsController extends GetxController
   /// 滑动构造函数实例化
   final scrollController = ScrollController();
 
-  // /// 滑动控制器
-  // ScrollController get scrollController => _scrollController;
+  /// 邀请icon颜色
+  final _iconColorByInvite = <String, int>{
+    'bgColor': 0xFF5ABDFF,
+    'fontColor': 0xfff0ffff,
+  }.obs;
+
+  ///
+  Map<String, int> get iconColorByInvite => _iconColorByInvite;
+
+  ///
+  set iconColorByInvite(Map<String, int> value) {
+    _iconColorByInvite(value);
+  }
 
   /// 初始化
   @override
@@ -339,8 +350,9 @@ class OtherCardDetailsController extends GetxController
     try {
       final merchantCode = _cardDetails.value.merchantCode ?? '';
       final _resultSort = await getMenuSort(
-        merchantCode: merchantCode,
-      );
+          merchantCode: merchantCode,
+          type: 'merchantIndexCard',
+          code: 'merchant.index.card');
       _menuSort(_resultSort?.first.value ?? '0');
 
       final _resultProductName = await getMenuName(

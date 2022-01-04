@@ -13,8 +13,6 @@ import 'package:com_weclubbing_vicpalm/routes/sign/controllers/sign_controller.d
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
-import 'goods_manage_type_select_controller.dart';
-
 /// 商品管理列表控制器
 class GoodsManageController extends GetxController with GoodsManageService {
   /// 构造函数初始化
@@ -25,8 +23,6 @@ class GoodsManageController extends GetxController with GoodsManageService {
 
   /// 登录控制器
   final _signController = Get.find<SignController>();
-  /// 商品玩法类型选择控制器
-  final _goodsManageTypeSelectController = Get.find<GoodsManageTypeSelectController>();
 
   /// 当前商品状态
   List<int> _statuses = [1];
@@ -385,7 +381,7 @@ class GoodsManageController extends GetxController with GoodsManageService {
   }
 
   /// 路由跳转 1. key 2.params
-  void navRouters(String key, {String? typeCode, String? code}) {
+  void navRouters(String key, {String? typeCode, String? productTypeCode, String? code}) {
     final eventTypeMap = <String, EventType>{
       'inreward': EventType.inreward,
       'original': EventType.orginal,
@@ -405,22 +401,26 @@ class GoodsManageController extends GetxController with GoodsManageService {
     } else if (key == "企业货源广场") {
       Get.toNamed<dynamic>(GoodsPageKeys.goodsSourceSquare);
     } else if (key == "商品编辑") {
-      if (typeCode != null && code != null && eventTypeMap[typeCode] != null) {
+      if (typeCode != null &&
+          code != null &&
+          productTypeCode != null &&
+          eventTypeMap.containsKey(typeCode)) {
         EventType eventType = eventTypeMap[typeCode]!;
         Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
           'sceneType': GoodsPublishSceneType.eventEdit,
           'eventType': eventType,
-          'eventCode': code,
-          'isVirtual': true
+          'code': code,
+          'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+              .contains(productTypeCode),
         });
       }
-    } else if (key == "新增实体货源" || key == "新增虚拟货源") {
-      if (typeCode != null && code != null && eventTypeMap[typeCode] != null) {
-        Get.toNamed<dynamic>(GoodsManagePageKeys.goodsForm, arguments: {
-          'sceneType': GoodsPublishSceneType.productNew,
-          'isVirtual': key == "新增虚拟货源",
-        });
-      }
+    } else if (key == "一键发布" && productTypeCode != null && code != null) {
+      Get.toNamed<dynamic>(GoodsManagePageKeys.goodsPlayTypeSelect, arguments: {
+        'sceneType': GoodsPublishSceneType.productEventNew,
+        'code': code,
+        'isVirtual': GoodsManageConstantsKeys.typeCodeVirtualList
+            .contains(productTypeCode),
+      });
     }
   }
 

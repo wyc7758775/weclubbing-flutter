@@ -3,6 +3,7 @@ import 'package:com_weclubbing_vicpalm/commons/styles/common.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/placard_part_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/basic_input_page.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/img_basic_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/split_line_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/edit_card/basic/title_view_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
@@ -17,7 +18,9 @@ import 'package:weclubbing_design/widgets/field/field_theme.dart';
 /// 说明: 海报名片部分item
 class PlacardPartPage extends StatefulWidget {
   /// 构造函数
-  const PlacardPartPage({Key? key}) : super(key: key);
+  const PlacardPartPage({
+    Key? key,
+  }) : super(key: key);
 
   @override
   _PlacardPartPageState createState() => _PlacardPartPageState();
@@ -66,80 +69,84 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
   /// 图片相册
   Widget pictureAlbumView() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 16,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Container(
-          //   padding: const EdgeInsets.symmetric(
-          //     vertical: 10,
-          //   ),
-          //   width: MediaQuery.of(context).size.width,
-          //   child: Wrap(
-          //     runSpacing: 16,
-          //     alignment: WrapAlignment.spaceBetween,
-          //     children: List.generate(6, (index) {
-          //       return Image.network(
-          //         CardCommon.imgUrlOne,
-          //         width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-          //         height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
-          //         fit: BoxFit.cover,
-          //       );
-          //     }).toList(),
-          //   ),
-          // ),
-          // AliyunOssUploader(
-          //   controller: _editCardController.controller[1],
-          //   props: DSUploaderProps(
-          //     // gutter: 0,
-          //     columnNum: 3,
-          //     showUploadWhenMaxCount: false,
-          //     value: [],
-          //     maxCount: 6,
-          //     uploadWidget: imageOrVideoPlaceholderView(),
-          //     gridThemeData: const DSGridThemeData(
-          //       itemHeight: 100,
-          //       itemContentSpacer: 10,
-          //     ),
-          //   ),
-          //   onRemove: (value, item) {},
-          //   onChangeItem: (value, index) {},
-          // ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              vertical: 10,
-            ),
-            child: DSFilePicker(
-              fileType: FileType.image,
-              cellWidth: 100,
-              max: 6,
-              addBuilder: (BuildContext context, Size size, Function action) {
-                return DSTouchable(
-                  onPress: () {
-                    action();
-                  },
-                  child: imageOrVideoPlaceholderView(),
-                );
-              },
-              fileList: _editCardController.albumUrlList.isEmpty
-                  ? []
-                  : _editCardController.albumUrlList,
-              callBack: (value) {
-                _editCardController.albumUrlUploadList = value;
-                // _editCardController.albumUrlList = value;
-                // print('print 19:45: ${value}');
-              },
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 10),
-            child: Text("图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
-          ),
-        ],
-      ),
+      padding: EdgeInsets.symmetric(horizontal: context.wbSize.s16),
+      child: _editCardController.imageBasePage,
     );
+    // return Padding(
+    //   padding: const EdgeInsets.symmetric(
+    //     horizontal: 16,
+    //   ),
+    //   child: Column(
+    //     crossAxisAlignment: CrossAxisAlignment.center,
+    //     children: [
+    //       // Container(
+    //       //   padding: const EdgeInsets.symmetric(
+    //       //     vertical: 10,
+    //       //   ),
+    //       //   width: MediaQuery.of(context).size.width,
+    //       //   child: Wrap(
+    //       //     runSpacing: 16,
+    //       //     alignment: WrapAlignment.spaceBetween,
+    //       //     children: List.generate(6, (index) {
+    //       //       return Image.network(
+    //       //         CardCommon.imgUrlOne,
+    //       //         width: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+    //       //         height: (MediaQuery.of(context).size.width - 16 * 4) / 3,
+    //       //         fit: BoxFit.cover,
+    //       //       );
+    //       //     }).toList(),
+    //       //   ),
+    //       // ),
+    //       // AliyunOssUploader(
+    //       //   controller: _editCardController.controller[1],
+    //       //   props: DSUploaderProps(
+    //       //     // gutter: 0,
+    //       //     columnNum: 3,
+    //       //     showUploadWhenMaxCount: false,
+    //       //     value: [],
+    //       //     maxCount: 6,
+    //       //     uploadWidget: imageOrVideoPlaceholderView(),
+    //       //     gridThemeData: const DSGridThemeData(
+    //       //       itemHeight: 100,
+    //       //       itemContentSpacer: 10,
+    //       //     ),
+    //       //   ),
+    //       //   onRemove: (value, item) {},
+    //       //   onChangeItem: (value, index) {},
+    //       // ),
+    //       Padding(
+    //         padding: const EdgeInsets.symmetric(
+    //           vertical: 10,
+    //         ),
+    //         child: DSFilePicker(
+    //           fileType: FileType.image,
+    //           cellWidth: 100,
+    //           max: 6,
+    //           addBuilder: (BuildContext context, Size size, Function action) {
+    //             return DSTouchable(
+    //               onPress: () {
+    //                 action();
+    //               },
+    //               child: imageOrVideoPlaceholderView(),
+    //             );
+    //           },
+    //           fileList: _editCardController.albumUrlList.isEmpty
+    //               ? []
+    //               : _editCardController.albumUrlList,
+    //           callBack: (value) {
+    //             _editCardController.albumUrlUploadList = value;
+    //             // _editCardController.albumUrlList = value;
+    //             // print('print 19:45: ${value}');
+    //           },
+    //         ),
+    //       ),
+    //       const Padding(
+    //         padding: EdgeInsets.symmetric(vertical: 10),
+    //         child: Text("图片尺寸不能大于5M,最多仅能上传6张 (图片规范)"),
+    //       ),
+    //     ],
+    //   ),
+    // );
   }
 
   /// 私人定制
@@ -168,6 +175,7 @@ class _PlacardPartPageState extends State<PlacardPartPage> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        const SplitLinePage(),
         pictureAlbumView(),
         const SplitLinePage(),
         privateCustomView(),

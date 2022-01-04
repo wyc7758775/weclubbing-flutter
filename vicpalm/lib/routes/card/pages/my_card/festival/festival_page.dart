@@ -14,11 +14,11 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/card_icon_show
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/music_play.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/play_music_item_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/festival/translate_container_page.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/widget/card_common.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_x_route_annotation/get_x_route_annotation.dart';
+import 'package:random_string/random_string.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
@@ -83,8 +83,10 @@ class FestivalPage extends StatefulWidget {
 
 class _FestivalPageState extends State<FestivalPage>
     with SingleTickerProviderStateMixin {
+  final _soundControllerTag = randomNumeric(10);
+
   /// 控制器
-  final _soundController = Get.find<CardSoundController>();
+  late CardSoundController _soundController;
 
   /// 控制器
   final _otherCardDetailsController = Get.find<OtherCardDetailsController>();
@@ -118,6 +120,10 @@ class _FestivalPageState extends State<FestivalPage>
   @override
   void initState() {
     super.initState();
+    _soundController = Get.put<CardSoundController>(
+      CardSoundController(),
+      tag: _soundControllerTag,
+    );
     // _cardDetails(widget.item);
     // type(Get.arguments["type"]! as CardJumpType);
     //
@@ -137,6 +143,13 @@ class _FestivalPageState extends State<FestivalPage>
     //   vsync: this,
     //   duration: const Duration(seconds: 5),
     // )..repeat();
+    once<bool>(_soundController.isInitValue, (value) {
+      if (value && widget.item?.bgmUrl != null) {
+        _soundController.start(
+          remotePath: widget.item?.bgmUrl,
+        );
+      }
+    });
 
     MusicController.init();
   }
@@ -589,6 +602,8 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   Widget build(BuildContext context) {
+    // 路由监听绑定，仅调用一次
+    _soundController.subscribeRouter(context);
     return Scaffold(
       body: Stack(
         children: [
@@ -685,9 +700,11 @@ class _FestivalPageState extends State<FestivalPage>
                     // child: MusicPlay(
                     //   controller: _musicPlayController,
                     // ),
-                    child: PlayMusicItemPage(
-                      animating: _soundController.playing,
-                    ),
+                    child: Obx(() {
+                      return PlayMusicItemPage(
+                        animating: _soundController.playing,
+                      );
+                    }),
                   )
                 : Container(),
           ),
@@ -698,9 +715,21 @@ class _FestivalPageState extends State<FestivalPage>
 
   @override
   void dispose() {
+    Get.delete<CardSoundController>(tag: _soundControllerTag, force: true);
     print('print 11:20: 销毁了');
     MusicController.dispose();
     // _animationController.dispose();
+    _soundController.stop();
     super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(FestivalPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.item?.bgmUrl != widget.item?.bgmUrl) {
+      _soundController.start(
+        remotePath: widget.item?.bgmUrl,
+      );
+    }
   }
 }

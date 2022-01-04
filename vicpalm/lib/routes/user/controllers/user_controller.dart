@@ -55,6 +55,11 @@ class UserController extends GetxController with UserService, UserTabService {
           UserInfoResponseData())
       .obs;
 
+  /// 设置登录用户详情
+  set userInfo(UserInfoResponseData value) {
+    _userInfo(value);
+  }
+
   /// 用户 id
   String? get userId {
     final _id = userInfo.id ?? _signController.userId;
@@ -62,7 +67,8 @@ class UserController extends GetxController with UserService, UserTabService {
   }
 
   /// 是否含有支付密码
-  final havePin = false.obs;
+  bool get havePin => _havePin.value;
+  final _havePin = false.obs;
 
   /// 获取用户详情
   Future<UserInfoResponseData?> getUserInfo() async {
@@ -75,7 +81,7 @@ class UserController extends GetxController with UserService, UserTabService {
       );
 
       // 是否含有支付密码结果
-      havePin(_result[1] as bool);
+      _havePin(_result[1] as bool);
 
       // 用户详情结果
       final _userInfoResult =
@@ -90,7 +96,7 @@ class UserController extends GetxController with UserService, UserTabService {
 
   /// 删除缓存登录用户信息
   void deleteCachedUserInfo() {
-    havePin(false);
+    _havePin(false);
     _userInfo(UserInfoResponseData());
     UserCacheKeys.userInfoCacheKey.cacheKeyRemoveCache;
   }
@@ -101,6 +107,11 @@ class UserController extends GetxController with UserService, UserTabService {
               .dataFromCache(cacheKey: UserCacheKeys.merchantInfoCacheKey) ??
           MerchantInfoResponseData())
       .obs;
+
+  /// 设置登录用户企业详情
+  set merchantInfo(MerchantInfoResponseData value) {
+    _merchantInfo(value);
+  }
 
   /// 登录用户企业代码
   String? get merchantCode => _merchantInfo.value.code;
@@ -291,6 +302,7 @@ class UserController extends GetxController with UserService, UserTabService {
       getUserStatistics();
       getUserMerchantFunction();
       getUserMoney();
+      getUserInfo();
       //刷新了没有赋值，用户数据不变，改成getUserInfo
       //getUserInfoByIdService(userId: userId!);
       getMerchantInfo();

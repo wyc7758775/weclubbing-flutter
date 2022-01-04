@@ -106,9 +106,8 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
             ),
             child: DSButtonTheme.merge(
               data: const DSButtonThemeData(
-                buttonNormalTypeBackgroundColor: Colors.transparent,
-                buttonMediumSizePaddingHorizontal: 0,
-                buttonMediumSizePaddingVertical: 0,
+                normalTypeBackgroundColor: Colors.transparent,
+                mediumSizePadding: EdgeInsets.zero,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -120,7 +119,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                       height: 32,
                       child: DSIcon(
                         size: 30,
-                        icon: WBIcons.icon_chat_share,
+                        icon: WBIcons.icon_share_outline,
                       ),
                     ),
                   ),
@@ -148,7 +147,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                       height: 36,
                       child: DSIcon(
                         size: 30,
-                        icon: WBIcons.icon_emoji_pack,
+                        icon: WBIcons.icon_circle_emoji_pack_outline,
                       ),
                     ),
                   ),
@@ -161,7 +160,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                         height: 32,
                         child: DSIcon(
                           size: 30,
-                          icon: WBIcons.icon_add_to,
+                          icon: WBIcons.icon_square_add_to_outline,
                         ),
                       ),
                     ),
@@ -170,8 +169,8 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                     offstage: !_sendVisible || _voiceVisible,
                     child: DSButtonTheme.merge(
                       data: const DSButtonThemeData(
-                        buttonMediumSizePaddingHorizontal: 12,
-                        buttonMediumSizePaddingVertical: 4,
+                        mediumSizePadding:
+                            EdgeInsets.symmetric(vertical: 4, horizontal: 12),
                       ),
                       child: DSButton(
                         shape: RoundedRectangleBorder(
@@ -315,9 +314,8 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
           ),
           DSButtonTheme.merge(
             data: const DSButtonThemeData(
-              buttonNormalTypeBackgroundColor: CustomTheme.white,
-              buttonMediumSizePaddingHorizontal: 0,
-              buttonMediumSizePaddingVertical: 0,
+              normalTypeBackgroundColor: CustomTheme.white,
+              mediumSizePadding: EdgeInsets.zero,
             ),
             child: DSButton(
               round: false,
@@ -328,7 +326,7 @@ class IMChatSendWidgetState extends State<IMChatSendWidget>
                 width: _columnSize,
                 height: _columnSize,
                 child: DSIcon(
-                  icon: WBIcons.icon_delete,
+                  icon: WBIcons.icon_circle_close_outline,
                   size: _columnSize - 12,
                   color: CustomTheme.secondary,
                 ),
