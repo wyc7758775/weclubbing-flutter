@@ -1,12 +1,20 @@
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
+import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
 import 'package:com_weclubbing_vicpalm/commons/models/api_client_result.dart';
+import 'package:com_weclubbing_vicpalm/constants/urls.dart';
+import 'package:com_weclubbing_vicpalm/routes/app/controllers/app_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/setting/constants/api_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/sign/constants/api_keys.dart';
+import 'package:random_string/random_string.dart';
 
 /// 数据层服务
 mixin SettingService {
   /// app控制器
-  // final _appController = Get.find<AppController>();
+  final _appController = Get.find<AppController>();
+
+  /// 统一的四位随机数
+  final _getDeleteAccountPhoneCodeCaptchaKey = randomNumeric(4);
 
   /// 修改用户信息
   Future<ApiClientResult<void>?> changeUserProfileService({
@@ -58,160 +66,88 @@ mixin SettingService {
     }
   }
 
-// /// TODO should delete
-// final _settingRepository = SettingRepository();
-//
-// ///获取验证码（账户注销）
-//
-// Future<ApiClientResult> getDeleteAccountcaptchaService({
-//   required String key,
-//   required String captcha,
-//   required String phone,
-// }) async {
-//   try {
-//     final _result = await ApiClient().postResult<dynamic>(
-//         path: "/remote/personal/profile/delete/apply/phone/captcha/client",
-//         query: <String, String>{
-//           "key": key,
-//           "captcha": captcha,
-//           "phone": phone,
-//         });
-//     return _result;
-//   } catch (e) {
-//     e.printError();
-//   }
-//   return ApiClientResult<dynamic>();
-// }
-//
-// ///手机验证
-// Future<ApiClientResult> phoneAcActionService({
-//   String captcha = "",
-//   String phone = "",
-// }) async {
-//   try {
-//     final _result = await _settingRepository.phoneAcActionRepository(
-//         phone: phone, captcha: captcha);
-//     return _result;
-//   } catch (error, stackTrace) {
-//     Logger().debug(
-//       '',
-//       error: error,
-//       stackTrace: stackTrace,
-//     );
-//   }
-//   return ApiClientResult<dynamic>();
-// }
-//
-// ///实名认证
-// Future<ApiClientResult<dynamic>> realNameAcService({
-//   String name = "",
-//   String url = "",
-//   String urls = "",
-//   String validST = "",
-//   String validET = "",
-// }) async {
-//   try {
-//     final _result = await _settingRepository.realNameAcActionRepository(
-//         name: name, url: url, urls: urls, validST: validST, validET: validET);
-//     if (_result.isDataValid) {
-//       return _result;
-//     }
-//   } catch (error, stackTrace) {
-//     Logger().debug(
-//       '',
-//       error: error,
-//       stackTrace: stackTrace,
-//     );
-//   }
-//   return ApiClientResult<dynamic>();
-// }
-//
-// ///绑定
-// Future<ApiClientResult<dynamic>> wechatAcActionService({
-//   String code = "",
-// }) async {
-//   try {
-//     // final _result = await _settingRepository.wechatAcActionRepository(code: code);
-//     // // if (_result.isDataValid) {
-//     //   return _result;
-//     // // }
-//     final _result = await ApiClient().postResult<ApiClientResult<dynamic>>(
-//         path: "/remote/personal/profile/login/binding/wechat",
-//         query: <String, String>{
-//           "code": code,
-//           // "captcha":captcha,
-//           // "phone":phone,
-//           // "pin":_encryptedPin,
-//         });
-//     return _result;
-//   } catch (error, stackTrace) {
-//     Logger().debug(
-//       '',
-//       error: error,
-//       stackTrace: stackTrace,
-//     );
-//   }
-//   return ApiClientResult<dynamic>();
-// }
-//
-// ///解绑
-// Future<ApiClientResult<dynamic>> wechatAcUnBindingActionService({
-//   required String code,
-//   required String appId,
-// }) async {
-//   try {
-//     // final _result = await _settingRepository.wechatAcUnBindingActionRepository(code: code);
-//     // // if (_result.isDataValid) {
-//     //   return _result;
-//     // // }
-//
-//     final _result = await ApiClient().postResult<dynamic>(
-//         path: "/remote/personal/profile/login/unbinding/wechat",
-//         query: <String, String>{
-//           "code": code,
-//           "appId": appId,
-//           // "captcha":captcha,
-//           // "phone":phone,
-//           // "pin":_encryptedPin,
-//         });
-//
-//     return _result;
-//   } catch (error, stackTrace) {
-//     Logger().debug(
-//       '解绑',
-//       error: error,
-//       stackTrace: stackTrace,
-//     );
-//   }
-//   return ApiClientResult<dynamic>();
-// }
-//
-// ///账户注销
-// Future<ApiClientResult<dynamic>> deleteAccountService(
-//     {required String captcha,
-//     required String pin,
-//     required String phone}) async {
-//   try {
-//     final rsaPK = _appController.computedRSAPublicKey;
-//     if (rsaPK == null || _appController.rsaEncryptedSalt16 == null) {
-//       DSToast.show(text: "获取加密信息失败");
-//       ApiClientResult<dynamic>();
-//     } else {
-//       final _encryptedPin = rsaPK.encrypt(pin);
-//
-//       final _result = await ApiClient().postResult<dynamic>(
-//           path: "/remote/personal/profile/delete/apply",
-//           query: <String, String>{
-//             // "key":key,
-//             "captcha": captcha,
-//             "phone": phone,
-//             // "pin":_encryptedPin,
-//           });
-//       return _result;
-//     }
-//   } catch (e) {
-//     e.printError();
-//   }
-//   return ApiClientResult<dynamic>();
-// }
+  /// 获取修改手机验证码
+  Future<ApiClientResult<void>> getDeleteAccountPhoneCodeService(
+      {required String phone}) async {
+    final _url = '${Urls.apiUrl}${SettingApiKeys.getDeleteAccountPhoneCode}';
+    try {
+      final _rsaEncryptedSalt16 = await _appController.rsaEncryptedSalt16Async;
+      if (_rsaEncryptedSalt16 == null) {
+        return const ApiClientResult<void>(message: '获取加密信息失败');
+      }
+      // 加密
+      final _encryptedUrl = _appController.salt16EncryptorEncrypt(_url);
+      // 获取手机验证码秘钥
+      final _result = await ApiClient().postResult<String>(
+        path: SignApiKeys.getCaptchaSecret,
+        query: <String, dynamic>{
+          'url': _encryptedUrl,
+          'key': _rsaEncryptedSalt16,
+        },
+      );
+      // 有效判断
+      if (!_result.isDataValid) {
+        return ApiClientResult<void>(
+          message: _result.message ?? '获取验证码秘钥失败',
+        );
+      }
+      // 解密
+      final _secret = _result.data!;
+      final _decryptedSecret = _appController.salt16EncryptorDecrypt(_secret);
+      // 获取手机验证码
+      final _result2 = await ApiClient().postResult<String>(
+        path: SettingApiKeys.getDeleteAccountPhoneCode,
+        query: <String, dynamic>{
+          'phone': phone,
+          'captcha': _decryptedSecret,
+          'key': _getDeleteAccountPhoneCodeCaptchaKey,
+        },
+      );
+      // 有效判断, 成功与否 data 为空，所以这里使用 success
+      if (!_result2.success) {
+        return ApiClientResult<void>(
+          message: _result2.message ?? '获取验证码失败',
+        );
+      }
+      return ApiClientResult(
+        result: _result2.result,
+        resultCode: _result2.resultCode,
+        message: _result2.message,
+      );
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getDeleteAccountPhoneCodeService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    return const ApiClientResult<void>(message: '获取验证码失败');
+  }
+
+  /// 注销账户
+  Future<ApiClientResult<void>?> deleteAccountService({
+    required String captcha,
+  }) async {
+    try {
+      // 注销申请
+      final _result = await ApiClient().postResult<void>(
+        path: SettingApiKeys.deleteAccountApply,
+        query: <String, dynamic>{'captcha': captcha},
+      );
+      if (_result.success) {
+        // 注销提交
+        final _result2 = await ApiClient().delete<Map<String, dynamic>>(
+          SettingApiKeys.deleteAccount,
+        );
+        return ApiClientResult<void>.fromJson(_result2.data);
+      }
+      return _result;
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'deleteAccountService',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+  }
 }
