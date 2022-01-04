@@ -953,6 +953,9 @@ class BusinessCardController extends GetxController
         );
         if (_resultLookCard) {
           DSToast.show(text: '修改成功');
+          final merchantInfo = _userController.merchantInfo;
+          merchantInfo.lookEachOther = value ? 1 : 0;
+          _userController.merchantInfo = merchantInfo;
         } else {
           _switchAllowSeeValue(!value);
           DSToast.show(text: '修改失败');
