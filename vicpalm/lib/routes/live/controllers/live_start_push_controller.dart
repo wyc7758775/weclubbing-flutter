@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recordi
 import 'package:com_weclubbing_vicpalm/routes/live/pages/live_push_child/live_push_products_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/services/live_start_push_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
@@ -27,7 +28,28 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   final _chatroomData = PostCreateChatroomEntity().obs;
 
   ///  直播间详情
-  // final _chatroomInfo = ChatroomInfo().obs;
+  final _chatroomInfo = ChatroomInfo().obs;
+
+  ///  直播间详情
+  ChatroomInfo get chatroomInfo => _chatroomInfo.value;
+
+  ///  直播间详情
+  set chatroomInfo(ChatroomInfo val) {
+    _chatroomInfo(val);
+    _chatroomInfo.refresh();
+  }
+
+  ///  商家信息
+  final _merchantInfo = MerchantInfo().obs;
+
+  ///  商家信息
+  MerchantInfo get merchantInfo => _merchantInfo.value;
+
+  ///  商家信息
+  set merchantInfo(MerchantInfo val) {
+    _merchantInfo(val);
+    _merchantInfo.refresh();
+  }
 
   /// 直播间ID
   final _chatroomId = ''.obs;
@@ -257,6 +279,9 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     // 获取录播模板
     getRecordingTemplateList();
 
+    // _merchantInfo(_userController.merchantInfo as MerchantInfo);
+    initMerchantInfo(code: _userController.userInfo.merchantCode.toString());
+
     return const DSLoaderEvent.done();
   }
 
@@ -318,7 +343,7 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
   Future<void> initChatroomInfo({required String id}) async {
     final _data = await getChatroomInfo(id: id);
     if (_data.id != null) {
-      // _chatroomInfo(_data);
+      _chatroomInfo(_data);
     }
   }
 
@@ -432,5 +457,14 @@ class LiveStartPushController extends GetxController with LiveStartPushService {
     if (_result != null) {
       _recordingTemplateList(_result.data!);
     }
+  }
+
+  /// 获取商家信息
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 企业code
+  Future<void> initMerchantInfo({required String code}) async {
+    merchantInfo = await getMerchantInfo(code: code);
   }
 }

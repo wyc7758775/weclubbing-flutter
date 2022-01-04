@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/live/constants/api_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/chatroom_info.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/models/live_start_get_recording_template_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/models/company_info_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/real_estate/models/merchant_info.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 import 'package:weclubbing_design/widgets/toast/toast.dart';
 
@@ -211,5 +212,24 @@ mixin LiveStartPushService {
       );
     }
     return false;
+  }
+
+  /// 企业详情
+  ///
+  /// 参数：
+  ///
+  /// * [code] 类型: [String], 企业code
+  ///
+  Future<MerchantInfo> getMerchantInfo({String? code}) async {
+    try {
+      final _result = await ApiClient().getResult<MerchantInfo>(
+        path: LiveApiKeys.merchantInfo,
+        query: <String, String>{'merchantCode': code ?? ''},
+      );
+      return _result.data != null ? _result.data! : MerchantInfo();
+    } catch (e) {
+      Logger().debug("getMerchantInfo", error: e);
+    }
+    return MerchantInfo();
   }
 }

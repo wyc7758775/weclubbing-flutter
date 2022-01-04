@@ -5,6 +5,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:weclubbing_design/widgets/list/list.dart';
 import 'package:weclubbing_design/widgets/loader/loader.dart';
@@ -98,5 +99,13 @@ class BusinessDaliyPosterController extends GetxController
     }
 
     return const DSLoaderEvent.done();
+  }
+
+  /// 分享
+  void shareDetailPost() {
+    Share.shareImage(
+      types: [ShareTypes.wechat, ShareTypes.moments],
+      imageUrl: posterUrl,
+    );
   }
 }

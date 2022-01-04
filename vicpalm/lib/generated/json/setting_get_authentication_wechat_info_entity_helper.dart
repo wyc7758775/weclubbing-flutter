@@ -28,7 +28,7 @@ settingGetAuthenticationWechatInfoEntityFromJson(
     data.headimgurl = json['headimgurl'].toString();
   }
   if (json['phone'] != null) {
-    data.phone = json['phone'];
+    data.phone = json['phone'].toString();
   }
   return data;
 }
