@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui';
 import 'dart:ui' as ui;
 
@@ -25,8 +26,9 @@ import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.d
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:get/get.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 
 /// 分享
 enum ShareTypes {
@@ -374,7 +376,7 @@ class _ShareDialogState extends State<ShareDialog> {
               ),
               // if (action == 3) //这里多一个名片海报，与名片的会话长得不同
               //   Positioned(left: 0, child: getCardPoster()),
-              Positioned(right: 400, child: getShareView()),
+              Positioned(right: 1000, child: getShareView()),
             ],
           ),
         ),
@@ -457,14 +459,35 @@ class _ShareDialogState extends State<ShareDialog> {
 
   /// 读取图片信息
   void loadImage(String url, Function loadBack) {
-    final Image image = Image.network(url);
+    final Image image = Image.network(
+      url,
+    );
     image.image
         .resolve(const ImageConfiguration())
         .addListener(ImageStreamListener(
-      (ImageInfo info, bool _) {
-        loadBack(info);
+      (ImageInfo info, bool _) async {
+        final scale = 150 / info.image.width;
+        final byteData =
+            await info.image.toByteData(format: ImageByteFormat.png);
+        if (byteData != null) {
+          final image = await loadImageByUint8List(
+              byteData.buffer.asUint8List(),
+              150,
+              info.image.height * scale.toInt());
+          temp(info.image.width);
+
+          loadBack(image);
+        }
       },
     ));
+  }
+
+  Future<ui.Image> loadImageByUint8List(
+      Uint8List list, int width, int height) async {
+    ui.Codec codec = await ui.instantiateImageCodec(list,
+        targetHeight: height, targetWidth: width);
+    ui.FrameInfo frame = await codec.getNextFrame();
+    return frame.image;
   }
 
   /// 获取商品分享内容
@@ -523,202 +546,153 @@ class _ShareDialogState extends State<ShareDialog> {
       }
     }
 
-    return SizedBox(
-        width: 240,
-        child: RepaintBoundary(
-          key: repaintKey,
-          child: Container(
-            padding: const EdgeInsets.only(bottom: 12),
-            color: Colors.white,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "￥",
-                      style: TextStyle(fontSize: 12, color: Colors.red),
-                      // style: context.t11.color_red(context),
-                    ),
-                    Text(
-                      _price,
-                      style: context.t16.color_red(context),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      _addressTypeStr,
-                      style: context.t12
-                          .color_black(context)
-                          .copyWith(fontSize: 10),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Image.network(
-                  Commons.getGoodsPoster(widget.goodsData?.fileJson),
-                  fit: BoxFit.fitHeight,
-                  height: 200,
-                )
-              ],
-            ),
-          ),
-        ));
+    loadImage(Commons.getGoodsPoster(widget.goodsData?.fileJson),
+        (ui.Image image) {
+      temp(image.width);
+      bg = image;
+    });
+
+    return RepaintBoundary(
+      key: repaintKey,
+      child: Obx(() {
+        if (temp.value == 0) {
+          return Container();
+        }
+        return CustomPaint(
+          size: const Size(150, 120),
+          painter: GoodsPaint(_price, _addressTypeStr, bg),
+        );
+      }),
+    );
+
+    /*
+    return RepaintBoundary(
+      key: repaintKey,
+      child: Container(
+          width: 250,
+          height: 200,
+          color: Colors.white,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                      child: Text("哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈"))
+                ],
+              )
+              // Row(
+              //   mainAxisSize: MainAxisSize.min,
+              //   crossAxisAlignment: CrossAxisAlignment.center,
+              //   children: [
+              //     const Text(
+              //       "￥",
+              //       style: TextStyle(fontSize: 12, color: Colors.red),
+              //       // style: context.t11.color_red(context),
+              //     ),
+              //     Text(
+              //       _price,
+              //       style: context.t16.color_red(context),
+              //     ),
+              //     const SizedBox(width: 4),
+              //     Text(
+              //       _addressTypeStr,
+              //       style:
+              //           context.t12.color_black(context).copyWith(fontSize: 10),
+              //     )
+              //   ],
+              // ),
+              // Container(
+              //   child: DSImage.network(
+              //     Commons.getGoodsPoster(widget.goodsData?.fileJson),
+              //     // "https://img2.baidu.com/it/u=413000896,573867553&fm=26&fmt=auto",
+              //     fit: BoxFit.cover,
+              //     height: 90,
+              //     width: 230,
+              //   ),
+              // )
+            ],
+          )),
+    );
+
+     */
   }
 
   /// 获取企业分享内容
   Widget getShareMerchantView() {
-    final headImage = (widget.merchantData?.merchant?.bgUrls ?? []).isNotEmpty
+    String headImage = (widget.merchantData?.merchant?.bgUrls ?? []).isNotEmpty
         ? widget.merchantData!.merchant!.bgUrls![0]
         : "";
-
-    loadImage(headImage, (ImageInfo info) {
-      temp(info.image.width);
-      bg = info.image;
+    loadImage(headImage, (ui.Image image) async {
+      bg = image;
+      temp(image.width);
     });
 
-    return SizedBox(
-      width: 240,
-      child: RepaintBoundary(
-        key: repaintKey,
-        child: Obx(() {
-          if (temp.value == 0) {
-            return Container();
-          }
-          return Container(
-            width: 240,
-            child: AspectRatio(
-              aspectRatio: 1.2,
-              child: CustomPaint(
-                painter: MerchantPaintView(
-                    bg,
-                    widget.merchantData?.merchant?.name ?? "",
-                    "${widget.merchantData?.merchant?.tagName ?? ""} | 热度${widget.merchantData?.merchant?.hot ?? 0}",
-                    widget.merchantData?.merchant?.addr ?? ""),
-              ),
-            ),
-          );
-        }),
-        /*
-        child: Stack(
-          alignment: Alignment.bottomLeft,
-          children: [
-            AspectRatio(
-              aspectRatio: 1.2,
-              child: DSImage.network(
-                headImage,
-                fit: BoxFit.fill,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 5, bottom: 5),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    merchantData?.merchant?.name ?? "",
-                    style: context.t14.color_white(context),
-                  ),
-                  Text(
-                    "${merchantData?.merchant?.tagName ?? ""} | 热度${merchantData?.merchant?.hot ?? 0}",
-                    style: context.t12
-                        .color_white(context)
-                        .copyWith(fontSize: 10),
-                  ),
-                  Row(
-                    children: [
-                      Flexible(
-                          child: Text(
-                        merchantData?.merchant?.addr ?? "",
-                        style: context.t12
-                            .color_white(context)
-                            .copyWith(fontSize: 10),
-                      ))
-                    ],
-                  )
-                ],
-              ),
-            ),
-          ],
-        ),
+    return RepaintBoundary(
+      key: repaintKey,
+      child: Obx(() {
+        if (temp.value == 0) {
+          return Container();
+        }
+        return CustomPaint(
+          size: const Size(150, 120),
+          painter: MerchantPaintView(
+              bg,
+              widget.merchantData?.merchant?.name ?? "",
+              "${widget.merchantData?.merchant?.tagName ?? ""} | 热度${widget.merchantData?.merchant?.hot ?? 0}",
+              widget.merchantData?.merchant?.addr ?? ""),
+        );
+      }),
 
-         */
-      ),
+      // child: RepaintBoundary(
+      //   key: repaintKey,
+      //   child: Transform.scale(
+      //     scale: 0.5,
+      //     child: Stack(
+      //       alignment: Alignment.bottomLeft,
+      //       children: [
+      //         DSImage.network(
+      //           headImage,
+      //           fit: BoxFit.cover,
+      //           width: 250,
+      //           height: 200,
+      //         ),
+      //         Padding(
+      //           padding: const EdgeInsets.only(left: 5, bottom: 5),
+      //           child: Column(
+      //             mainAxisSize: MainAxisSize.min,
+      //             crossAxisAlignment: CrossAxisAlignment.start,
+      //             children: [
+      //               Text(
+      //                 widget.merchantData?.merchant?.name ?? "",
+      //                 style: context.t14.color_white(context),
+      //               ),
+      //               Text(
+      //                 "${widget.merchantData?.merchant?.tagName ?? ""} | 热度${widget.merchantData?.merchant?.hot ?? 0}",
+      //                 style: context.t12
+      //                     .color_white(context)
+      //                     .copyWith(fontSize: 10),
+      //               ),
+      //               Row(
+      //                 children: [
+      //                   Flexible(
+      //                       child: Text(
+      //                     widget.merchantData?.merchant?.addr ?? "",
+      //                     style: context.t12
+      //                         .color_white(context)
+      //                         .copyWith(fontSize: 10),
+      //                   ))
+      //                 ],
+      //               )
+      //             ],
+      //           ),
+      //         ),
+      //       ],
+      //     ),
+      //   ),
+      // ),
     );
   }
-
-  /*
-  /// 直播间分享内容
-  Widget getShareLiveView() {
-    final headImage = (merchantData?.merchant?.bgUrls ?? []).isNotEmpty
-        ? merchantData!.merchant!.bgUrls![0]
-        : "";
-
-    loadImage(headImage, (ImageInfo info) {
-      temp(info.image.width);
-      bg = info.image;
-    });
-
-    return SizedBox(
-      width: 240,
-      child: RepaintBoundary(
-        key: repaintKey,
-        child: Obx(() {
-          if (temp.value == 0) {
-            return Container();
-          }
-          return SizedBox(
-            width: 240,
-            child: AspectRatio(
-              aspectRatio: 1.2,
-              child: DSImage.network(
-                headImage,
-                fit: BoxFit.fill,
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-
-  ///
-  Widget getShareCardView() {
-    final headImage = (merchantData?.merchant?.bgUrls ?? []).isNotEmpty
-        ? merchantData!.merchant!.bgUrls![0]
-        : "";
-
-    loadImage(headImage, (ImageInfo info) {
-      temp(info.image.width);
-      bg = info.image;
-    });
-
-    return SizedBox(
-      width: 240,
-      child: RepaintBoundary(
-        key: repaintKey,
-        child: Obx(() {
-          if (temp.value == 0) {
-            return Container();
-          }
-          return SizedBox(
-            width: 240,
-            child: AspectRatio(
-              aspectRatio: 1.2,
-              child: DSImage.network(
-                headImage,
-                fit: BoxFit.fill,
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-
-   */
 
   /// 获取商品分享数据
   void getGoodsShareData() {
@@ -917,9 +891,13 @@ class _ShareDialogState extends State<ShareDialog> {
         if (shareConfig.webPageUrl != null && shareConfig.userName != null) {
           RenderRepaintBoundary boundary = repaintKey.currentContext!
               .findRenderObject() as RenderRepaintBoundary;
-          var image = await boundary.toImage(
-              pixelRatio: (250 / MediaQuery.of(context).size.width * 3));
+          double dpr = 250 / MediaQuery.of(context).size.width * 3;
+          dpr = window.devicePixelRatio;
+          var image = await boundary.toImage(pixelRatio: dpr);
           final byteData = await image.toByteData(format: ImageByteFormat.png);
+
+          // await ImageGallerySaver.saveImage(byteData!.buffer.asUint8List());
+
           ShareUtil().shareMiniProgram(
             webPageUrl: shareConfig.webPageUrl!,
             userName: shareConfig.userName!,
@@ -981,10 +959,18 @@ class _ShareDialogState extends State<ShareDialog> {
         break;
       case 3:
         ShareUtil().shareLink(
-          link: shareConfig.webPageUrl!,
+          link: shareConfig.link!,
           title: widget.cardInfoResponseData?.blessing ??
               "${widget.cardInfoResponseData?.merchantName} ${widget.cardInfoResponseData?.name ?? ""}的名片，请惠存",
           image: widget.cardInfoResponseData?.headimg ?? "",
+          scene: WXScene.TIMELINE,
+        );
+        break;
+      case 4:
+        ShareUtil().shareLink(
+          link: shareConfig.link ?? "",
+          title: widget.news?.introduce ?? "",
+          image: widget.news?.poster ?? widget.news?.merchant?.headimg ?? "",
           scene: WXScene.TIMELINE,
         );
         break;
@@ -1023,6 +1009,13 @@ class _ShareDialogState extends State<ShareDialog> {
           image: widget.cardInfoResponseData?.headimg ?? "",
         );
         break;
+      case 4:
+        ShareUtil().shareLink(
+          link: shareConfig.link ?? "",
+          title: widget.news?.introduce ?? "",
+          image: widget.news?.poster ?? widget.news?.merchant?.headimg ?? "",
+        );
+        break;
     }
   }
 
@@ -1055,14 +1048,19 @@ class MerchantPaintView extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rect = Rect.fromCenter(
-        center: Offset(size.width / 2, size.height / 2),
-        width: size.width,
-        height: size.height);
+    canvas.drawRect(
+        Rect.fromPoints(Offset.zero, Offset(size.width, size.height)),
+        Paint()..color = Colors.black);
+
+    final rect = Rect.fromPoints(Offset.zero, Offset(size.width, size.height));
+
     canvas.drawImageRect(
         image,
-        Rect.fromPoints(Offset.zero,
-            Offset(image.width.toDouble(), image.height.toDouble())),
+        Rect.fromPoints(
+          Offset.zero,
+          Offset(image.width.toDouble(), image.height.toDouble()),
+          // Offset(size.width, size.height),
+        ),
         rect,
         Paint());
 
@@ -1070,18 +1068,68 @@ class MerchantPaintView extends CustomPainter {
       text: TextSpan(children: [
         TextSpan(
             text: txt1 + "\n",
-            style: const TextStyle(color: Colors.white, fontSize: 12)),
+            style: const TextStyle(color: Colors.white, fontSize: 8)),
         TextSpan(
             text: txt2 + "\n",
-            style: const TextStyle(color: Colors.white, fontSize: 10)),
+            style: const TextStyle(color: Colors.white, fontSize: 6)),
         TextSpan(
             text: txt3,
-            style: const TextStyle(color: Colors.white, fontSize: 10)),
+            style: const TextStyle(color: Colors.white, fontSize: 6)),
       ]),
       textDirection: TextDirection.ltr,
       textWidthBasis: TextWidthBasis.longestLine,
     )..layout(minWidth: size.width, maxWidth: size.width);
-    textPainter.paint(canvas, Offset(0, size.height - textPainter.height));
+    textPainter.paint(canvas, Offset(5, size.height - textPainter.height - 5));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return true;
+  }
+}
+
+///
+class GoodsPaint extends CustomPainter {
+  ///
+  GoodsPaint(this.price, this.tag, this.image);
+
+  final String price;
+  final String tag;
+  final ui.Image image;
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(
+        Rect.fromPoints(Offset.zero, Offset(size.width, size.height)),
+        Paint()..color = Colors.white);
+
+    var textPainter = TextPainter(
+      text: TextSpan(children: [
+        TextSpan(
+            text: "￥$price  ",
+            style: const TextStyle(color: Colors.red, fontSize: 10)),
+        TextSpan(
+            text: tag,
+            style: const TextStyle(color: Colors.black, fontSize: 8)),
+      ]),
+      textDirection: TextDirection.ltr,
+      textWidthBasis: TextWidthBasis.longestLine,
+    )..layout(minWidth: size.width, maxWidth: size.width);
+    textPainter.paint(canvas, Offset.zero);
+
+    Rect rect = Rect.fromCenter(
+        center: Offset(size.width / 2, (size.height - textPainter.height) / 2),
+        width: size.width,
+        height: size.height - textPainter.height);
+
+    rect = Rect.fromPoints(
+        Offset(0, textPainter.height), Offset(size.width, size.height));
+
+    canvas.drawImageRect(
+        image,
+        Rect.fromPoints(Offset.zero,
+            Offset(image.width.toDouble(), image.height.toDouble())),
+        rect,
+        Paint());
   }
 
   @override
