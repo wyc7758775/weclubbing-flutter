@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:com_weclubbing_vicpalm/commons/api_client/api_client.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
+import 'package:com_weclubbing_vicpalm/routes/business_team/models/business_team_partner_info_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/my_card_api.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_detail_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/daily_poster/daily_poster_list_entity.dart';
@@ -645,9 +646,39 @@ mixin BusinessCardService {
     }
   }
 
+  /// 获取合伙人销售数据
+  /// @storeCode: 企业code
+  /// @userCode: 用户信息code
+  Future<BusinessTeamPartnerInfoEntity?> getPartnerInfo({
+    required String storeCode,
+    required String userCode,
+  }) async {
+    try {
+      final _result =
+          await ApiClient().getResult<BusinessTeamPartnerInfoEntity>(
+        path: MyCardApi.getPartnerInfo,
+        query: <String, String>{
+          'userCode': userCode,
+          'storeCode': storeCode,
+        },
+        showLoading: true,
+      );
+      if (_result.data != null) {
+        return _result.data!;
+      }
+    } catch (error) {
+      Logger().debug(
+        'getPartnerInfo',
+        error: error,
+      );
+    }
+  }
+
   /// 是否允许合伙人互看名片
   /// * [value] 类型: [int], 1=允许，0=不允许
-  Future<bool> postMerchantEditItem({required int value}) async {
+  Future<bool> postMerchantEditItem({
+    required int value,
+  }) async {
     try {
       final result = await ApiClient().postResult<bool>(
         path: MyCardApi.postMerchantEditItem,
@@ -669,8 +700,10 @@ mixin BusinessCardService {
   /// 设置是否允许不通过审核
   /// * [merchantCode] 类型: [String], 商家code
   /// * [value] 类型: [int], 1=允许，0=不允许
-  Future<bool> postMerchantConfig(
-      {required String merchantCode, required int value}) async {
+  Future<bool> postMerchantConfig({
+    required String merchantCode,
+    required int value,
+  }) async {
     try {
       final result = await ApiClient().postResult<bool>(
         path: MyCardApi.postMerchantConfigValueSet,
@@ -694,8 +727,10 @@ mixin BusinessCardService {
   /// 是否允许合伙人修改职位名称
   /// * [merchantCode] 类型: [String], 商家code
   /// * [value] 类型: [int], 1=允许，0=不允许
-  Future<bool> postMerchantConfigValueSet(
-      {required String merchantCode, required int value}) async {
+  Future<bool> postMerchantConfigValueSet({
+    required String merchantCode,
+    required int value,
+  }) async {
     try {
       final result = await ApiClient().postResult<bool>(
         path: MyCardApi.postMerchantConfigValueSet,

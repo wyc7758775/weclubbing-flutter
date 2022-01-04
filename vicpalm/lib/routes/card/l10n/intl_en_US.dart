@@ -36,10 +36,17 @@ final Map<String, String> cardEnUSLocaleMap = {
   'save_address_list': 'save to Address list',
   'no_permissions_share': 'uncanale share',
   'success_save_address_list': 'save address list success',
+  'wechat_exchange_clerk': '______',
 
   /// 5. 交换名片
   'exchange_title': '....',
   'cancel_exchange': 'cancel',
   'confirm_exchange': 'confirm',
   'exchange_add_label': '.....',
+
+  /// 6. 业务管理
+  'relate_product': '....',
+  'sell_count': '...',
+  'business_index': '....',
+  'go': 'go',
 };

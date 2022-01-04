@@ -429,24 +429,44 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   Widget handleInviteView() {
     const imgWidth = 44.0;
 
+    final fontStyle = context.t12.color_ffffff(context).copyWith(
+          decorationStyle: TextDecorationStyle.dashed,
+          fontStyle: FontStyle.italic,
+          color: Color(
+            _otherCardDetailsController.iconColorByInvite['fontColor'] ??
+                0xffffffff,
+          ),
+        );
     final icon = Container(
       width: imgWidth,
       height: imgWidth,
       decoration: BoxDecoration(
-        color: context.color_primary2,
+        color: Color(_otherCardDetailsController.iconColorByInvite['bgColor'] ??
+            0xFF5ABDFF),
         borderRadius: BorderRadius.circular(100),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            Icons.person,
-            color: context.color_ffffff,
-          ),
-          Text(
-            "邀请合伙人",
-            style: context.t12.copyWith(fontSize: 8).color_ffffff(context),
+        boxShadow: [
+          BoxShadow(
+            color: context.color_858c96,
+            offset: const Offset(1.0, 3.0),
+            blurRadius: 10,
+            spreadRadius: 0,
           ),
         ],
+      ),
+      child: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              '邀请',
+              style: fontStyle,
+            ),
+            Text(
+              "合伙人",
+              style: fontStyle,
+            ),
+          ],
+        ),
       ),
     );
 
