@@ -65,6 +65,13 @@ class GoodsManageConstantsKeys {
     EventType.inreward: DSColors.color_FF6300
   };
 
+  /// 实体商品typeCode
+  static List<String> typeCodeEntityList = [
+    'logistics',
+    'service',
+    'baking'
+  ];
+
   /// 虚拟商品typeCode
   static List<String> typeCodeVirtualList = [
     "virtual",

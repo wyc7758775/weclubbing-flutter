@@ -8,10 +8,10 @@ import 'package:military_training/commons/styles/colors.dart';
 import 'package:military_training/commons/styles/my_icon.dart';
 import 'package:military_training/constants/app_config.dart';
 import 'package:military_training/widgets/custom_sliver_delegate.dart';
-import 'package:military_training/widgets/ds_listview.dart';
 import 'package:military_training/widgets/loader.dart';
 import 'package:military_training/widgets/page_widget.dart';
 import 'package:get/get.dart';
+import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 消息
@@ -44,6 +44,16 @@ class _TabHomeState extends State<TabHome>
   @override
   Widget build(BuildContext context) {
     return PageWidget(showAppBar: false, body: getContent());
+  }
+
+  Future<void> _refresh() async {
+    await _getData(isRefresh: true);
+  }
+
+  Future<void> _getData({bool isRefresh = false}) async {
+    await Future<dynamic>.delayed(const Duration(seconds: 2));
+    loaderController.loadFinish();
+    return;
   }
 
   Widget getTemp() {
@@ -133,6 +143,7 @@ class _TabHomeState extends State<TabHome>
   Widget getContent() {
     return Loader(
         controller: loaderController,
+        onRefresh: _refresh,
         child: ExtendedNestedScrollView(
           headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) {
             return [
@@ -597,12 +608,13 @@ class NewsView extends StatefulWidget {
 }
 
 class _NewsViewState extends State<NewsView> with KeepAliveParentDataMixin {
-  ///
-  final refreshControllerEx = EasyRefreshControllerEx();
-
   final dataList = <String>[].obs;
 
+  final loaderController = LoaderController();
+
   Future<void> getData({bool isRefresh = false}) async {
+    await Future<dynamic>.delayed(const Duration(seconds: 10));
+
     final list = <String>[];
     for (int i = 0; i < 15; i++) {
       list.add(i.toString());
@@ -611,6 +623,8 @@ class _NewsViewState extends State<NewsView> with KeepAliveParentDataMixin {
       dataList.clear();
     }
     dataList.addAll(list);
+
+    loaderController.loadFinish(data: dataList, noMore: dataList.length > 30);
   }
 
   Future<void> refresh() async {
@@ -629,14 +643,20 @@ class _NewsViewState extends State<NewsView> with KeepAliveParentDataMixin {
       context: context,
       removeTop: true,
       removeBottom: true,
-      child: ListView.builder(
-          itemCount: dataList.length,
-          itemBuilder: (BuildContext context, int index) {
-            return InkWell(
-              onTap: () {},
-              child: getItem(index),
-            );
-          }),
+      child: Loader(
+        controller: loaderController,
+        onLoad: getData,
+        child: Obx(() {
+          return ListView.builder(
+              itemCount: dataList.length,
+              itemBuilder: (BuildContext context, int index) {
+                return InkWell(
+                  onTap: () {},
+                  child: getItem(index),
+                );
+              });
+        }),
+      ),
     );
   }
 

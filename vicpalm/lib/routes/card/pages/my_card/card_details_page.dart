@@ -1,4 +1,5 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
+import 'package:com_weclubbing_vicpalm/commons/helpers/share_util.dart';
 import 'package:com_weclubbing_vicpalm/commons/router/observer.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/bindings/card_details_bindings.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
@@ -18,6 +19,9 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/share_card_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/widget/page_widget.dart';
 import 'package:com_weclubbing_vicpalm/routes/merchant/constants/page_keys.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/controllers/share_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_callback_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/model/share_invite_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
 import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +59,9 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   /// 用户控制器
   final _userController = Get.find<UserController>();
 
+  /// 分享控制器
+  final _shareController = Get.find<ShareController>();
+
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
 
@@ -63,6 +70,9 @@ class _CardDetailsPageState extends State<CardDetailsPage>
 
   /// 邀请合伙人坐标
   final offsetA = const Offset(15, kToolbarHeight + 100).obs;
+
+  /// 分享参数
+  final _shareCallback = ShareCallbackEntity().obs;
 
   @override
   void didChangeDependencies() {
@@ -109,11 +119,32 @@ class _CardDetailsPageState extends State<CardDetailsPage>
       _allCardData(result);
 
       _otherCardDetailsController.cardDetails = result;
+
+      /// 请求分享参数
+      handleShareData();
+
       if (result.styleType == 'business') {
         _otherCardDetailsController.initDate();
         _otherCardDetailsController.initService();
       }
     }
+  }
+
+  /// 处理分享参数
+  void handleShareData() {
+    _shareController.getShareParams(
+      model: ShareInviteEntity(
+        role: "0",
+        userId: _userController.userId,
+        merchantCode: _allCardData.value.merchantCode,
+        clerkCode: _userController.userInfo.code,
+      ),
+      path: SharePath.mini,
+      type: ShareType.invite,
+      callBack: (ShareCallbackEntity result) {
+        _shareCallback(result);
+      },
+    );
   }
 
   /// 处理编辑
@@ -158,6 +189,9 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   void handleShare() {
     Share.shareCard(cardData: _allCardData.value);
   }
+
+  /// 处理邀请合伙人
+  void handleInvitePartners() {}
 
   /// 处理卡片分享
   void handleCardShare() {
@@ -356,28 +390,15 @@ class _CardDetailsPageState extends State<CardDetailsPage>
                     InvitePopupItem(
                       text: "邀请事业合伙人",
                       url: "assets/images/share/IMBusinessManager.png",
-                      onTap: () {},
+                      onTap: () {
+                        // ShareUtil().shareMiniProgram(source: pngBytes);
+                      },
                     ),
                   InvitePopupItem(
                     text: "邀请共享合伙人",
                     url: "assets/images/share/IMsalesman.png",
                     onTap: () {
-                      final item = _allCardData.value;
-                      showModalBottomSheet<Widget>(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: MediaQuery.of(context).size.width,
-                                height: 200,
-                                color: Colors.deepOrange,
-                              ),
-                            ],
-                          );
-                        },
-                      );
+                      // ShareUtil().shareMiniProgram(source: pngBytes);
                     },
                   ),
                 ],

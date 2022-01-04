@@ -496,28 +496,33 @@ mixin CardService {
   Future<List<GetStyleAllResponseData>?> getStyleAll({
     bool? loading,
   }) async {
-    // try {
-    //   final _result = await _myCardRepository.getStyleAll();
-    //
-    //   if (_result.isDataValid) {
-    //     return _result.data;
-    //   }
-    // } catch (error, stackTrace) {
-    //   Logger().debug(
-    //     'getStyleAll',
-    //     error: error,
-    //     stackTrace: stackTrace,
-    //   );
-    // }
+    try {
+      final _result =
+          await ApiClient().getResult<List<GetStyleAllResponseData>>(
+        path: MyCardApi.getStyleAll,
+        showLoading: loading ?? false,
+        showErrorToast: true,
+      );
 
-    final _result = await HttpControl().get<List<GetStyleAllResponseData>>(
-      MyCardApi.getStyleAll,
-      loading: loading,
-    );
-
-    if (_result != null) {
-      return _result;
+      if (_result.isDataValid) {
+        return _result.data;
+      }
+    } catch (error, stackTrace) {
+      Logger().debug(
+        'getStyleAll',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
+
+    // final _result = await HttpControl().get<List<GetStyleAllResponseData>>(
+    //   MyCardApi.getStyleAll,
+    //   loading: loading,
+    // );
+    //
+    // if (_result != null) {
+    //   return _result;
+    // }
 
     return null;
   }

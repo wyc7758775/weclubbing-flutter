@@ -758,9 +758,13 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
 
           if (map.containsKey("name") && !notShowStock) {
             String name = map["name"] as String;
+            //只展示，不输入
+            bool onlyShow = map.containsKey("onlyShow");
+
             if (map.containsKey("skuInputListType") &&
                 map.containsKey("skuInputController") &&
-                map.containsKey("placeholderText")) {
+                map.containsKey("placeholderText") &&
+                !onlyShow) {
               //输入框类型
               SKUFieldType fieldType = map["skuInputListType"] as SKUFieldType;
               //格式限制
@@ -967,7 +971,7 @@ class GoodsFormSkuCustom extends GetView<dynamic> {
     //锁定零售价提示
     bool bShowLockPrice = _goodsFormController.productEventNewIsLockPrice();
     //锁定分佣提示
-    bool bShowLockInreward = _goodsFormController.productEventNewIsLockInreward();
+    bool bShowLockInreward = _goodsFormController.isShowLockInreward();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

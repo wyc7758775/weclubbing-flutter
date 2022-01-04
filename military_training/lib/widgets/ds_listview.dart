@@ -115,7 +115,7 @@ class _DSListViewState extends State<DSListView> {
   Widget getLoadingView() {
     return Center(
       child: Image.asset(
-        "assets/images/icon_loadings.gif",
+        "assets/images/icon_loading.png",
         width: 100,
       ),
     );
@@ -134,7 +134,7 @@ class _DSListViewState extends State<DSListView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              "assets/images/ic_load_no_data.gif",
+              "assets/images/icon_no_data.png",
               width: 200,
             ),
             const SizedBox(
@@ -163,7 +163,7 @@ class _DSListViewState extends State<DSListView> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              "assets/images/ic_load_error.gif",
+              "assets/images/icon_error.png",
               width: 200,
             ),
             const SizedBox(

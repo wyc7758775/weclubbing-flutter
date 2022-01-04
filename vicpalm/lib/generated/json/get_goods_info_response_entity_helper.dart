@@ -171,6 +171,9 @@ getGoodsInfoResponseDataFromJson(GetGoodsInfoResponseData data, Map<String, dyna
 	if (json['rebateEventCode'] != null) {
 		data.rebateEventCode = json['rebateEventCode'].toString();
 	}
+	if (json['street'] != null) {
+		data.street = json['street'].toString();
+	}
 	if (json['isVipStore'] != null) {
 		data.isVipStore = json['isVipStore'].toString();
 	}
@@ -315,6 +318,7 @@ Map<String, dynamic> getGoodsInfoResponseDataToJson(GetGoodsInfoResponseData ent
 	data['favoritesUserId'] = entity.favoritesUserId;
 	data['cityName'] = entity.cityName;
 	data['rebateEventCode'] = entity.rebateEventCode;
+	data['street'] = entity.street;
 	data['isVipStore'] = entity.isVipStore;
 	data['startTime'] = entity.startTime;
 	data['fileJsonObj'] = entity.fileJsonObj?.toJson();

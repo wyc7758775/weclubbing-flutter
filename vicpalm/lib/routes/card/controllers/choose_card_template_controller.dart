@@ -37,9 +37,33 @@ class ChooseCardTemplateController extends GetxController with CardService {
     'card_365'
   ];
 
+  /// 版本切换
+  final versionIndex = 1.obs;
+
   /// 商务名片和贺卡名片选择
-  // final currentIndex = [0, 0].obs;
   final currentIndex = [0, -1].obs;
+
+  /// 商务名片下标
+  final _businessIndex = 0.obs;
+
+  /// 获取商务名片下标
+  int get businessIndex => _businessIndex.value;
+
+  /// 设置商务名片下标
+  set businessIndex(int value) {
+    _businessIndex(value);
+  }
+
+  /// 贺卡名片下标
+  final _festivalIndex = 0.obs;
+
+  /// 获取贺卡名片下标
+  int get festivalIndex => _festivalIndex.value;
+
+  /// 设置贺卡名片下标
+  set festivalIndex(int value) {
+    _festivalIndex(value);
+  }
 
   // ///
   // List<int> get currentIndex => _currentIndex;
@@ -161,7 +185,7 @@ class ChooseCardTemplateController extends GetxController with CardService {
     final businessTemp = <Map<String, String>>[];
 
     try {
-      final result = await getStyleAll();
+      final result = await getStyleAll(loading: true);
 
       if (result != null) {
         _styleAllList(result);
