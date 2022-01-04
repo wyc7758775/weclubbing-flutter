@@ -123,6 +123,9 @@ class MyCardApi {
   static String updateExchangeClerkApply =
       '/remote/biz/clerkusermerchantrel/exchangeClerkApply';
 
+  /// 获取合伙人的数据
+  static String getPartnerInfo = '/order/teamManage/team/partnerInfo';
+
   /// 允许合伙人互看名片
   static String postMerchantEditItem = '/remote/biz/user/merchant/edit/item';
 

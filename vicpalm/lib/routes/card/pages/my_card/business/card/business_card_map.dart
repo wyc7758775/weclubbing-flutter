@@ -96,7 +96,7 @@ class _BusinessCardMapState extends State<BusinessCardMap> {
             dataList: merchantMapData.value.xList!,
             width: MediaQuery.of(context).size.width - 48,
             height: MediaQuery.of(context).size.width - 48 - 30,
-            mainPoint: const Point(108.0, 102.0),
+            mainPoint: const Point(116.371786, 39.936846),
           ),
         );
       },

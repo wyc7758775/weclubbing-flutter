@@ -38,7 +38,7 @@ class ChooseCardTemplateController extends GetxController with CardService {
   ];
 
   /// 版本切换
-  final versionIndex = 1.obs;
+  final versionIndex = 0.obs;
 
   /// 商务名片和贺卡名片选择
   final currentIndex = [0, -1].obs;

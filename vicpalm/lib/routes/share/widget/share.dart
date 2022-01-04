@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'dart:ui';
 import 'dart:ui' as ui;
 
@@ -68,6 +67,7 @@ class Share {
     CardInfoResponseData? cardInfoResponseData,
     CompanyNewsList? news,
     String? merchantCode,
+    String? imageUrl,
   }) {
     types ??= [
       ShareTypes.post,
@@ -86,6 +86,7 @@ class Share {
       cardInfoResponseData: cardInfoResponseData,
       merchantCode: merchantCode,
       news: news,
+      imageUrl: imageUrl,
     ));
   }
 
@@ -152,7 +153,16 @@ class Share {
   }
 
   /// 分享图片
-  static void shareImage() {}
+  static void shareImage({
+    required List<ShareTypes> types,
+    required String imageUrl,
+  }) {
+    show(
+      action: 5,
+      types: types,
+      imageUrl: imageUrl,
+    );
+  }
 }
 
 ///
@@ -167,6 +177,7 @@ class ShareDialog extends StatefulWidget {
     this.cardInfoResponseData,
     this.merchantCode,
     this.news,
+    this.imageUrl,
     required this.action,
     required this.types,
   }) : super(key: key);
@@ -197,6 +208,9 @@ class ShareDialog extends StatefulWidget {
 
   /// 动态数据
   final CompanyNewsList? news;
+
+  /// 直接分享的图片
+  final String? imageUrl;
 
   @override
   _ShareDialogState createState() => _ShareDialogState();
@@ -276,6 +290,9 @@ class _ShareDialogState extends State<ShareDialog> {
         break;
       case 4:
         getNewsShareData();
+        break;
+      case 5:
+        print('我要分享图片');
         break;
     }
 
@@ -930,6 +947,11 @@ class _ShareDialogState extends State<ShareDialog> {
           image: image,
         );
         break;
+      case 5:
+        ShareUtil().shareImage(
+          image: widget.imageUrl,
+        );
+        break;
     }
   }
 
@@ -971,6 +993,12 @@ class _ShareDialogState extends State<ShareDialog> {
           link: shareConfig.link ?? "",
           title: widget.news?.introduce ?? "",
           image: widget.news?.poster ?? widget.news?.merchant?.headimg ?? "",
+          scene: WXScene.TIMELINE,
+        );
+        break;
+      case 5:
+        ShareUtil().shareImage(
+          image: widget.imageUrl,
           scene: WXScene.TIMELINE,
         );
         break;

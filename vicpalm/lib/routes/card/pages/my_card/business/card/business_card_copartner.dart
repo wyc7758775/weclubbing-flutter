@@ -3,11 +3,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/widget/business_card_box.dart
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 名片详情 - 旗下精英
 class BusinessCardCopartner extends StatelessWidget {
@@ -39,9 +35,12 @@ class BusinessCardCopartner extends StatelessWidget {
       children: [
         Row(
           children: [
-            DSImage.asset('assets/images/user/user_tab_page/icon_position.png',
-                width: Get.context!.wbSize.s24,
-                height: Get.context!.wbSize.s24),
+            Obx(
+              () => Icon(
+                WBIcons.icon_elites_fill,
+                color: Color(_businessCardController.iconColors['bgColor']!),
+              ),
+            ),
             SizedBox(
               width: Get.context!.wbSize.s10,
             ),
@@ -54,29 +53,37 @@ class BusinessCardCopartner extends StatelessWidget {
   }
 
   Widget _buildNumber() {
-    return Obx(() {
-      return Stack(
-        children: [
-          Text.rich(TextSpan(children: [
-            TextSpan(
-              text: _businessCardController.countByParent.toString(),
-              style: Get.context!.t18.fw700,
-            ),
-            WidgetSpan(
-              child: SizedBox(
-                width: Get.context!.wbSize.s4,
+    return Obx(
+      () {
+        return Stack(
+          children: [
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: _businessCardController.countByParent.toString(),
+                    style: Get.context!.t18.fw700,
+                  ),
+                  WidgetSpan(
+                    child: SizedBox(
+                      width: Get.context!.wbSize.s4,
+                    ),
+                  ),
+                  TextSpan(text: '人', style: Get.context!.t12),
+                ],
               ),
             ),
-            TextSpan(text: '人', style: Get.context!.t12),
-          ])),
-          Positioned(
+            Positioned(
               bottom: 0,
               child: Container(
-                  width: 20,
-                  height: 10,
-                  color: Get.context!.color_primary.withAlpha(70)))
-        ],
-      );
-    });
+                width: 20,
+                height: 10,
+                color: Get.context!.color_primary.withAlpha(70),
+              ),
+            )
+          ],
+        );
+      },
+    );
   }
 }
