@@ -44,7 +44,6 @@ dependencies:
   flutter_sound_lite: ^8.4.2
   flutter_svg: ^1.0.0
   fluwx: ^3.6.1+4
-  flutter_image_compress: ^1.1.0
   gallery_saver:
     path: ../deps/gallery_saver
   get: ^4.6.1
