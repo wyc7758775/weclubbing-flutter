@@ -29,21 +29,26 @@ class FestivalCardPage extends StatelessWidget {
 
     final versionIndex = _chooseCardTemplateController.versionIndex.value;
 
-    if (versionIndex == 0) {
-      isShow = _chooseCardTemplateController.currentIndex
-          .toString()
-          .contains([1, index].toString());
-    } else if (versionIndex == 1) {
-      isShow = _chooseCardTemplateController.festivalIndex == index;
-    }
+    isShow = _chooseCardTemplateController.currentIndex
+        .toString()
+        .contains([1, index].toString());
+
+    // if (versionIndex == 0) {
+    //   isShow = _chooseCardTemplateController.currentIndex
+    //       .toString()
+    //       .contains([1, index].toString());
+    // } else if (versionIndex == 1) {
+    //   isShow = _chooseCardTemplateController.festivalIndex == index;
+    // }
 
     return GestureDetector(
       onTap: () {
-        if (versionIndex == 0) {
-          _chooseCardTemplateController.handleBgTap([1, index]);
-        } else if (versionIndex == 1) {
-          _chooseCardTemplateController.festivalIndex = index;
-        }
+        _chooseCardTemplateController.handleBgTap([1, index]);
+        // if (versionIndex == 0) {
+        //   _chooseCardTemplateController.handleBgTap([1, index]);
+        // } else if (versionIndex == 1) {
+        //   _chooseCardTemplateController.festivalIndex = index;
+        // }
       },
       child: isShow
           ? const MaskPage()
@@ -60,7 +65,6 @@ class FestivalCardPage extends StatelessWidget {
       children: [
         TitleView(
           text: title ?? "贺卡名片",
-          // onTap: () => handleJumpEdit(jumpType: CardType.festival),
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,

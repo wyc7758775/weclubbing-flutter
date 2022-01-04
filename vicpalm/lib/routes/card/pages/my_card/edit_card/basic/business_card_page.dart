@@ -29,21 +29,26 @@ class BusinessCardPage extends StatelessWidget {
 
     final versionIndex = _chooseCardTemplateController.versionIndex.value;
 
-    if (versionIndex == 0) {
-      isShow = _chooseCardTemplateController.currentIndex
-          .toString()
-          .contains([0, index].toString());
-    } else if (versionIndex == 1) {
-      isShow = _chooseCardTemplateController.businessIndex == index;
-    }
+    isShow = _chooseCardTemplateController.currentIndex
+        .toString()
+        .contains([0, index].toString());
+
+    // if (versionIndex == 0) {
+    //   isShow = _chooseCardTemplateController.currentIndex
+    //       .toString()
+    //       .contains([0, index].toString());
+    // } else if (versionIndex == 1) {
+    //   isShow = _chooseCardTemplateController.businessIndex == index;
+    // }
 
     return GestureDetector(
       onTap: () {
-        if (versionIndex == 0) {
-          _chooseCardTemplateController.handleBgTap([0, index]);
-        } else if (versionIndex == 1) {
-          _chooseCardTemplateController.businessIndex = index;
-        }
+        _chooseCardTemplateController.handleBgTap([0, index]);
+        // if (versionIndex == 0) {
+        //   _chooseCardTemplateController.handleBgTap([0, index]);
+        // } else if (versionIndex == 1) {
+        //   _chooseCardTemplateController.businessIndex = index;
+        // }
       },
       child: isShow
           ? const MaskPage()
@@ -60,7 +65,6 @@ class BusinessCardPage extends StatelessWidget {
       children: [
         TitleView(
           text: title ?? "商务名片",
-          // onTap: () => handleJumpEdit(jumpType: CardType.business),
         ),
         SizedBox(
           width: MediaQuery.of(context).size.width,

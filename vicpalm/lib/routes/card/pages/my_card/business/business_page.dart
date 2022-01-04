@@ -7,6 +7,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route
 import 'package:com_weclubbing_vicpalm/routes/card/constants/card_common_type_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/business_controller/business_card_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/controllers/choose_card_template_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/edit_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/other_card_details_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/address_book/get_temporary_clerk_response_entity.dart';
@@ -89,6 +90,10 @@ class _BusinessPageState extends State<BusinessPage>
 
   /// 商务名片 控制器
   final _businessCardController = Get.put(BusinessCardController());
+
+  ///
+  final _chooseCardTemplateController =
+      Get.find<ChooseCardTemplateController>();
 
   ///  页面类型,card,名片详情,edit,编辑
   final type = CardJumpType.card.obs;
@@ -227,13 +232,24 @@ class _BusinessPageState extends State<BusinessPage>
               Expanded(
                 child: GestureDetector(
                   onTap: () async {
-                    Get.put(EditCardController()).handleData().then((value) {
-                      if (value) {
-                        Get.back<dynamic>();
-                        Get.back<dynamic>();
-                        Get.back<dynamic>(result: "refresh");
-                      }
-                    });
+                    final versionIndex =
+                        _chooseCardTemplateController.versionIndex.value;
+                    if (versionIndex == 0) {
+                      Get.put(EditCardController()).handleData().then((value) {
+                        if (value) {
+                          Get.back<dynamic>();
+                          Get.back<dynamic>();
+                          Get.back<dynamic>(result: "refresh");
+                        }
+                      });
+                    } else if (versionIndex == 1) {
+                      Get.put(EditCardController()).handleData().then((value) {
+                        if (value) {
+                          Get.back<dynamic>();
+                          Get.back<dynamic>(result: "refresh");
+                        }
+                      });
+                    }
                   },
                   child: Container(
                     height: 45,
