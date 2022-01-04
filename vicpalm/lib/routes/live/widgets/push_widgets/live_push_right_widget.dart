@@ -1,6 +1,9 @@
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/styles/theme.dart';
 import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/live/controllers/live_start_push_controller.dart';
+import 'package:com_weclubbing_vicpalm/routes/share/widget/share.dart';
+import 'package:com_weclubbing_vicpalm/routes/user/controllers/user_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/widgets/image/image.dart';
 import 'package:weclubbing_design/widgets/touchable/touchable.dart';
@@ -18,7 +21,12 @@ final List<Map<String, String>> _controlsArr = [
 ///
 class LivePushRightWidget extends GetView<LivePushController> {
   ///
-  const LivePushRightWidget({Key? key}) : super(key: key);
+  LivePushRightWidget({Key? key}) : super(key: key);
+
+  /// 用户信息控制器
+  final _userController = Get.find<UserController>();
+
+  final _liveStartController = Get.find<LiveStartPushController>();
 
   ///
   @override
@@ -95,9 +103,11 @@ class LivePushRightWidget extends GetView<LivePushController> {
           break;
         // 分享
         case 2:
-          // Share.shareLive(
-          //     liveMerchantInfo: controller.merchantInfo,
-          //     chatroomInfo: controller.chatroomInfo);
+          Share.shareLive(
+            liveMerchantInfo: _liveStartController.merchantInfo,
+            chatroomInfo: _liveStartController.chatroomInfo,
+            merchantCode: _userController.userInfo.merchantCode ?? '',
+          );
           break;
         // 更多功能
         case 3:

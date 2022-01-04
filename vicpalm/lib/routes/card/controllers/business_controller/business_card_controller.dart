@@ -11,6 +11,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/models/invite_partners/invite_partners_request.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colleague_card_item_entity.dart';
 
@@ -18,6 +19,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_
 
 import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
+import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_details_common_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/business_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/services/card_service.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
@@ -988,5 +990,27 @@ class BusinessCardController extends GetxController
     } catch (error) {
       Logger().debug('changeSwitchAllowModify', error: error);
     } finally {}
+  }
+
+  void handleCardDetailsCommon() {
+    print('lallalalalalal+++++++++++++++++++++++++');
+    CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
+    if (cardDetail != null) {
+      final role = cardDetail.role;
+      final merchantCode = cardDetail.merchantCode;
+      final title = "${cardDetail.merchantName}, 诚邀您的加入!";
+      final image = cardDetail.merchantBgUrls != null
+          ? cardDetail.merchantBgUrls![0]
+          : "";
+
+      CardDetailsCommonPage.inviteShow(
+        data: InvitePartnersRequest(
+          role: role,
+          merchantCode: merchantCode,
+          title: title,
+          image: image,
+        ),
+      );
+    }
   }
 }
