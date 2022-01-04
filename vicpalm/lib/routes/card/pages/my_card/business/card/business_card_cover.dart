@@ -8,12 +8,8 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_merch
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/animated_spread_widget.dart';
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
-import 'package:extended_text/extended_text.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 
 /// 商务名片详情中 名片卡片封面
 class BusinessCardCover extends StatelessWidget {
@@ -53,9 +49,10 @@ class BusinessCardCover extends StatelessWidget {
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(context.wbSize.radius12),
                     bottom: Radius.circular(
-                        !_businessCardController.isShowMerchantList
-                            ? context.wbSize.radius12
-                            : 0),
+                      !_businessCardController.isShowMerchantList
+                          ? context.wbSize.radius12
+                          : 0,
+                    ),
                   ),
                   image: DecorationImage(
                     image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
@@ -99,15 +96,34 @@ class BusinessCardCover extends StatelessWidget {
             height: 34,
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(12),
-                  topRight: Radius.circular(12)),
+                bottomLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              ),
               color: _businessCardColor
                   .getNavMerchantIndexBgColor(cardDetail?.styleId ?? 'blue'),
             ),
             child: Center(
-              child: Text(
-                'go_to_merchant_index'.tr,
-                style: Get.context!.t12.fw400.color_white(Get.context!),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Icon(
+                    WBIcons.icon_real_estate_outline,
+                    size: Get.context!.wbSize.iconSize16,
+                    color: const Color(0xffE6C3A0),
+                  ),
+                  SizedBox(
+                    width: Get.context!.wbSize.s4,
+                  ),
+                  Text(
+                    'go_to_merchant_index'.tr,
+                    style: Get.context!.t12.fw400
+                        .color_white(Get.context!)
+                        .copyWith(
+                          color: const Color(0xffE6C3A0),
+                        ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -144,11 +160,13 @@ class BusinessCardCover extends StatelessWidget {
                         ? DSIcon(
                             size: Get.context!.wbSize.iconSize24,
                             icon: WBIcons.icon_back_fill,
-                            color: Colors.white)
+                            color: Colors.white,
+                          )
                         : DSIcon(
                             size: Get.context!.wbSize.iconSize24,
                             icon: WBIcons.icon_forward_fill,
-                            color: Colors.white),
+                            color: Colors.white,
+                          ),
                   ),
                 ),
               )
@@ -173,27 +191,30 @@ class BusinessCardCover extends StatelessWidget {
   }
 
   Widget _buildProfile() {
-    return Obx(() => Row(
-          children: [
-            const SizedBox(width: 12),
-            Container(
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                      color: _businessCardColor.getMainColor(
-                          _cardDetailController.cardDetails.styleId ?? 'blue'),
-                      width: 1,
-                      style: BorderStyle.solid)),
-              child: AvatarPreview(
-                src: cardDetail?.headimg ?? '',
-                width: 66,
-                height: 66,
-              ),
+    return Obx(
+      () => Row(
+        children: [
+          const SizedBox(width: 12),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                  color: _businessCardColor.getMainColor(
+                      _cardDetailController.cardDetails.styleId ?? 'blue'),
+                  width: 1,
+                  style: BorderStyle.solid),
             ),
-            const SizedBox(width: 12),
-            _buildLinkInfo()
-          ],
-        ));
+            child: AvatarPreview(
+              src: cardDetail?.headimg ?? '',
+              width: 66,
+              height: 66,
+            ),
+          ),
+          const SizedBox(width: 12),
+          _buildLinkInfo()
+        ],
+      ),
+    );
   }
 
   /// todo: 展开关联企业列表的按钮可点击区域太小了
@@ -231,7 +252,7 @@ class BusinessCardCover extends StatelessWidget {
                   style: fontStyles,
                 ),
                 if (_cardDetailController.merchantListBindClerk.isEmpty)
-                  Container()
+                  const SizedBox()
                 else
                   DSIcon(
                     onPress: () {
@@ -239,8 +260,8 @@ class BusinessCardCover extends StatelessWidget {
                           !_businessCardController.isShowMerchantList;
                     },
                     icon: _businessCardController.isShowMerchantList
-                        ? WBIcons.icon_back_fill
-                        : WBIcons.icon_forward_fill,
+                        ? WBIcons.icon_triangle_pullup_fill
+                        : WBIcons.icon_triangle_pulldown_fill,
                     color: mainColor,
                   )
               ],
@@ -336,7 +357,7 @@ class BusinessCardCover extends StatelessWidget {
           width: 12,
         ),
         SizedBox(
-          width: 260,
+          width: 280,
           child: Row(
             children: [
               Expanded(

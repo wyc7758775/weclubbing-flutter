@@ -85,7 +85,7 @@ class SharePost extends StatelessWidget {
                       children: [
                         const SizedBox(height: 8),
                         Text(
-                          "分享${action == 0 ? "商品" : action == 1 ? "企业" : "直播"}海报",
+                          "分享商品海报",
                           style:
                               TextStyle(color: DSColors.black3, fontSize: 14),
                         ),
@@ -401,14 +401,12 @@ class SharePost extends StatelessWidget {
                               Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Obx(() {
-                                    return DSImage.network(
-                                      // codeImageUrl.value,
-                                      shareData.miniQrcode ?? "",
-                                      width: codeImage,
-                                      height: codeImage,
-                                    );
-                                  }),
+                                  DSImage.network(
+                                    // codeImageUrl.value,
+                                    shareData.miniQrcode ?? "",
+                                    width: codeImage,
+                                    height: codeImage,
+                                  ),
                                   const SizedBox(
                                     height: 12,
                                   ),

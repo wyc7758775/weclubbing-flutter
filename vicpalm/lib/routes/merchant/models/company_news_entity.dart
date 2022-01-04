@@ -81,6 +81,9 @@ class CompanyNewsList with JsonConvert<CompanyNewsList> {
 
   /// 第一张图，可为空，分享专用
   String? poster;
+
+  /// 动态内容
+  String? introduce;
 }
 
 class CompanyNewsListEventList with JsonConvert<CompanyNewsListEventList> {

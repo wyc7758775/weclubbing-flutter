@@ -1,3 +1,4 @@
+import 'package:com_weclubbing_vicpalm/commons/styles/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
@@ -32,11 +33,14 @@ class ShowMoney extends StatelessWidget {
         ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 20),
-          child: DSImage.asset(
-            "assets/images/membercard/line@3x.png",
-            width: 1,
-            height: 40,
-          ),
+          width: 1,
+          height: 30,
+          color: DSColors.black26,
+          // child: DSImage.asset(
+          //   "assets/images/membercard/line@3x.png",
+          //   width: 1,
+          //   height: 40,
+          // ),
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
