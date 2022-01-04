@@ -9,7 +9,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/a
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
-import 'package:path/path.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 商务名片详情中 名片卡片封面

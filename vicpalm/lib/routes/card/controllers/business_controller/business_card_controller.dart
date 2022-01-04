@@ -2,13 +2,11 @@ import 'package:aliyun_oss/aliyun_oss.dart';
 import 'package:azlistview/azlistview.dart';
 import 'package:com_weclubbing_vicpalm/commons/get_x/get_x.dart';
 import 'package:com_weclubbing_vicpalm/commons/logger/logger.dart';
-import 'package:com_weclubbing_vicpalm/routes/business_team/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_button_icon_colors.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_merchant_logo.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_card_route_kyes.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/business_functions_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/constants/clerk_status_key.dart';
-import 'package:com_weclubbing_vicpalm/routes/card/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/controllers/address_book/edit_temporary_card_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/card_details_response_entity.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/models/get_card_mall_goods_list_response_entity.dart';
@@ -18,7 +16,6 @@ import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_colle
 
 import 'package:com_weclubbing_vicpalm/routes/card/models/my_card/business_card_exchange_list_entity.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/card/pages/address_book/edit_temporary_card.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/business_card_exchange.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/self_team/self_team_page.dart';
 import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/card_details_common_page.dart';
@@ -28,7 +25,6 @@ import 'package:com_weclubbing_vicpalm/routes/goods/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/aliyun_controller.dart';
 import 'package:com_weclubbing_vicpalm/routes/goods/controllers/common.dart';
 
-import 'package:com_weclubbing_vicpalm/routes/im/constants/page_keys.dart';
 import 'package:com_weclubbing_vicpalm/routes/im/models/get_im_member_list_entity.dart';
 
 import 'package:com_weclubbing_vicpalm/routes/im/pages/chat_detail.dart';
@@ -51,7 +47,6 @@ import 'package:wechat_camera_picker/wechat_camera_picker.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 import 'package:weclubbing_helper/weclubbing_helper.dart';
 
-import 'package:weclubbing_theme/weclubbing_theme.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../other_card_details_controller.dart';
@@ -579,8 +574,13 @@ class BusinessCardController extends GetxController
     }
   }
 
+  ///
   final ItemScrollController itemScrollController = ItemScrollController();
+
+  ///
   final originList = <Languages>[].obs;
+
+  ///
   final dataList = <Languages>[].obs;
 
   /// 获取旗下精英列表
@@ -596,7 +596,7 @@ class BusinessCardController extends GetxController
           limit: limit,
           merchantCode: cardDetail.merchantCode ?? '',
           filter: filter);
-      if (_result != null && _result.data != null) {
+      if (_result.data != null) {
         if (_result.data!.isNotEmpty) {
           List<BusinessColleagueCardItemData> groupsClerks = _result.data ?? [];
           originList.assignAll(groupsClerks.map((v) {
@@ -957,7 +957,6 @@ class BusinessCardController extends GetxController
       if (_resultSort != null && _resultSort.isNotEmpty) {
         for (final item in _resultSort) {
           if (item.code != null && item.code == "clerk.position.edit") {
-            print(item.value);
             _switchAllowModifyValue(item.value == '1' ? true : false);
             break;
           }
@@ -974,6 +973,7 @@ class BusinessCardController extends GetxController
     } finally {}
   }
 
+  ///
   Future<void> changeSwitchAllowModify(bool value, String type) async {
     try {
       CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
@@ -1021,25 +1021,22 @@ class BusinessCardController extends GetxController
     } finally {}
   }
 
+  ///
   void handleCardDetailsCommon() {
-    print('lallalalalalal+++++++++++++++++++++++++');
     CardInfoResponseData cardDetail = _cardDetailController.cardDetails;
-    if (cardDetail != null) {
-      final role = cardDetail.role;
-      final merchantCode = cardDetail.merchantCode;
-      final title = "${cardDetail.merchantName}, 诚邀您的加入!";
-      final image = cardDetail.merchantBgUrls != null
-          ? cardDetail.merchantBgUrls![0]
-          : "";
+    final role = cardDetail.role;
+    final merchantCode = cardDetail.merchantCode;
+    final title = "${cardDetail.merchantName}, 诚邀您的加入!";
+    final image =
+        cardDetail.merchantBgUrls != null ? cardDetail.merchantBgUrls![0] : "";
 
-      CardDetailsCommonPage.inviteShow(
-        data: InvitePartnersRequest(
-          role: role,
-          merchantCode: merchantCode,
-          title: title,
-          image: image,
-        ),
-      );
-    }
+    CardDetailsCommonPage.inviteShow(
+      data: InvitePartnersRequest(
+        role: role,
+        merchantCode: merchantCode,
+        title: title,
+        image: image,
+      ),
+    );
   }
 }
