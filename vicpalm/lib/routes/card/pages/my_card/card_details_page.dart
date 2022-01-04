@@ -334,80 +334,95 @@ class _CardDetailsPageState extends State<CardDetailsPage>
   /// 处理弹窗
   void handleInvitePopup() {
     final role = _allCardData.value.role;
-    showModalBottomSheet<Widget>(
-      context: context,
-      enableDrag: false,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+    final merchantCode = _allCardData.value.merchantCode;
+    final title = "${_allCardData.value.merchantName}, 诚邀您的加入!";
+    final image = _allCardData.value.merchantBgUrls != null
+        ? _allCardData.value.merchantBgUrls![0]
+        : "";
+
+    CardDetailsCommonPage.inviteShow(
+      data: InvitePartnersRequest(
+        role: role,
+        merchantCode: merchantCode,
+        title: title,
+        image: image,
       ),
-      builder: (BuildContext context) {
-        return Container(
-          padding: EdgeInsets.only(
-            top: context.wbSize.s20,
-            bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  if (role == 2 || role == 3)
-                    InvitePopupItem(
-                      text: "事业合伙人海报",
-                      url: "assets/images/share/sharePoster@3x.png",
-                      onTap: () {
-                        Get.back<dynamic>();
-                        Get.toNamed<dynamic>(
-                          CardPageKeys.invitePartners,
-                          arguments: {
-                            "item": InvitePartnersRequest(
-                              role: 1,
-                              merchantCode: _allCardData.value.merchantCode,
-                              isShowRolesStatus: 2,
-                            ),
-                          },
-                        );
-                      },
-                    ),
-                  InvitePopupItem(
-                    text: "共享合伙人海报",
-                    url: "assets/images/share/sharePoster@3x.png",
-                    onTap: () {
-                      Get.back<dynamic>();
-                      Get.toNamed<dynamic>(
-                        CardPageKeys.invitePartners,
-                        arguments: {
-                          "item": InvitePartnersRequest(
-                            role: 0,
-                            merchantCode: _allCardData.value.merchantCode,
-                            isShowRolesStatus: 1,
-                          ),
-                        },
-                      );
-                    },
-                  ),
-                  if (role == 2 || role == 3)
-                    InvitePopupItem(
-                      text: "邀请事业合伙人",
-                      url: "assets/images/share/IMBusinessManager.png",
-                      onTap: () {
-                        // ShareUtil().shareMiniProgram(source: pngBytes);
-                      },
-                    ),
-                  InvitePopupItem(
-                    text: "邀请共享合伙人",
-                    url: "assets/images/share/IMsalesman.png",
-                    onTap: () {
-                      // ShareUtil().shareMiniProgram(source: pngBytes);
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
     );
+
+    // showModalBottomSheet<Widget>(
+    //   context: context,
+    //   enableDrag: false,
+    //   shape: RoundedRectangleBorder(
+    //     borderRadius: BorderRadius.circular(12),
+    //   ),
+    //   builder: (BuildContext context) {
+    //     return Container(
+    //       padding: EdgeInsets.only(
+    //         top: context.wbSize.s20,
+    //         bottom: MediaQuery.of(context).padding.bottom + context.wbSize.s24,
+    //       ),
+    //       child: Column(
+    //         mainAxisSize: MainAxisSize.min,
+    //         children: [
+    //           Row(
+    //             children: [
+    //               if (role == 2 || role == 3)
+    //                 InvitePopupItem(
+    //                   text: "事业合伙人海报",
+    //                   url: "assets/images/share/sharePoster@3x.png",
+    //                   onTap: () {
+    //                     Get.back<dynamic>();
+    //                     Get.toNamed<dynamic>(
+    //                       CardPageKeys.invitePartners,
+    //                       arguments: {
+    //                         "item": InvitePartnersRequest(
+    //                           role: 1,
+    //                           merchantCode: _allCardData.value.merchantCode,
+    //                           isShowRolesStatus: 2,
+    //                         ),
+    //                       },
+    //                     );
+    //                   },
+    //                 ),
+    //               InvitePopupItem(
+    //                 text: "共享合伙人海报",
+    //                 url: "assets/images/share/sharePoster@3x.png",
+    //                 onTap: () {
+    //                   Get.back<dynamic>();
+    //                   Get.toNamed<dynamic>(
+    //                     CardPageKeys.invitePartners,
+    //                     arguments: {
+    //                       "item": InvitePartnersRequest(
+    //                         role: 0,
+    //                         merchantCode: _allCardData.value.merchantCode,
+    //                         isShowRolesStatus: 1,
+    //                       ),
+    //                     },
+    //                   );
+    //                 },
+    //               ),
+    //               if (role == 2 || role == 3)
+    //                 InvitePopupItem(
+    //                   text: "邀请事业合伙人",
+    //                   url: "assets/images/share/IMBusinessManager.png",
+    //                   onTap: () {
+    //                     // ShareUtil().shareMiniProgram(source: pngBytes);
+    //                   },
+    //                 ),
+    //               InvitePopupItem(
+    //                 text: "邀请共享合伙人",
+    //                 url: "assets/images/share/IMsalesman.png",
+    //                 onTap: () {
+    //                   // ShareUtil().shareMiniProgram(source: pngBytes);
+    //                 },
+    //               ),
+    //             ],
+    //           ),
+    //         ],
+    //       ),
+    //     );
+    //   },
+    // );
   }
 
   /// 处理邀请
