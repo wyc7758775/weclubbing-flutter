@@ -69,6 +69,8 @@ class BusinessCardFunctions extends StatelessWidget {
           child: DSGridTheme.merge(
             data: DSGridThemeData(
               itemContentSpacer: context.wbSize.s4,
+              scrollBarIndicatorColor:
+                  Color(_businessCardController.iconColors['bgColor']!),
             ),
             child: DSGrid(
               scrollable: true,

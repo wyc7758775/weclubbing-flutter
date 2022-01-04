@@ -9,6 +9,7 @@ import 'package:com_weclubbing_vicpalm/routes/card/pages/my_card/business/card/a
 import 'package:com_weclubbing_vicpalm/widgets/avatar_preview/avatar_preview.dart';
 import 'package:dash_painter/dash_decoration.dart';
 import 'package:flutter/material.dart';
+import 'package:path/path.dart';
 import 'package:weclubbing_design/weclubbing_design.dart';
 
 /// 商务名片详情中 名片卡片封面
@@ -49,9 +50,10 @@ class BusinessCardCover extends StatelessWidget {
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(context.wbSize.radius12),
                     bottom: Radius.circular(
-                        !_businessCardController.isShowMerchantList
-                            ? context.wbSize.radius12
-                            : 0),
+                      !_businessCardController.isShowMerchantList
+                          ? context.wbSize.radius12
+                          : 0,
+                    ),
                   ),
                   image: DecorationImage(
                     image: NetworkImage(cardDetail?.clerkskinUrl ?? ''),
@@ -102,9 +104,27 @@ class BusinessCardCover extends StatelessWidget {
                   .getNavMerchantIndexBgColor(cardDetail?.styleId ?? 'blue'),
             ),
             child: Center(
-              child: Text(
-                'go_to_merchant_index'.tr,
-                style: Get.context!.t12.fw400.color_white(Get.context!),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Icon(
+                    WBIcons.icon_real_estate_outline,
+                    size: Get.context!.wbSize.iconSize16,
+                    color: const Color(0xffE6C3A0),
+                  ),
+                  SizedBox(
+                    width: Get.context!.wbSize.s4,
+                  ),
+                  Text(
+                    'go_to_merchant_index'.tr,
+                    style: Get.context!.t12.fw400
+                        .color_white(Get.context!)
+                        .copyWith(
+                          color: const Color(0xffE6C3A0),
+                        ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -141,11 +161,13 @@ class BusinessCardCover extends StatelessWidget {
                         ? DSIcon(
                             size: Get.context!.wbSize.iconSize24,
                             icon: WBIcons.icon_back_fill,
-                            color: Colors.white)
+                            color: Colors.white,
+                          )
                         : DSIcon(
                             size: Get.context!.wbSize.iconSize24,
                             icon: WBIcons.icon_forward_fill,
-                            color: Colors.white),
+                            color: Colors.white,
+                          ),
                   ),
                 ),
               )
@@ -231,7 +253,7 @@ class BusinessCardCover extends StatelessWidget {
                   style: fontStyles,
                 ),
                 if (_cardDetailController.merchantListBindClerk.isEmpty)
-                  Container()
+                  const SizedBox()
                 else
                   DSIcon(
                     onPress: () {
@@ -239,8 +261,8 @@ class BusinessCardCover extends StatelessWidget {
                           !_businessCardController.isShowMerchantList;
                     },
                     icon: _businessCardController.isShowMerchantList
-                        ? WBIcons.icon_back_fill
-                        : WBIcons.icon_forward_fill,
+                        ? WBIcons.icon_triangle_pullup_fill
+                        : WBIcons.icon_triangle_pulldown_fill,
                     color: mainColor,
                   )
               ],

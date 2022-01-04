@@ -429,6 +429,14 @@ class _CardDetailsPageState extends State<CardDetailsPage>
         color: Color(_otherCardDetailsController.iconColorByInvite['bgColor'] ??
             0xFF5ABDFF),
         borderRadius: BorderRadius.circular(100),
+        boxShadow: [
+          BoxShadow(
+            color: context.color_858c96,
+            offset: const Offset(1.0, 3.0),
+            blurRadius: 10,
+            spreadRadius: 0,
+          ),
+        ],
       ),
       child: Center(
         child: Column(

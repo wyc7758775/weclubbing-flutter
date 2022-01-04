@@ -170,7 +170,10 @@ class BusinessCardController extends GetxController
     changeSwitchAllowModify(value, 'modify');
   }
 
-  final _iconColors = <String, int>{}.obs;
+  final _iconColors = <String, int>{
+    'bgColor': 0xff45A2F4,
+    'iconColor': 0xffffffff,
+  }.obs;
 
   ///
   Map<String, int> get iconColors => _iconColors;
