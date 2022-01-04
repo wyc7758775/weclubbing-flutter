@@ -167,6 +167,10 @@ class SettingDeleteAccountActionPage extends GetView<SettingController> {
   }
 
   void _commitDeleteAccount() {
-    controller.commitDeleteAccount();
+    DSDialog.show(
+      titleText: '注销账号',
+      messageText: '是否确定注销账号，注销不可逆，请谨慎操作',
+      onConfirm: controller.commitDeleteAccount,
+    );
   }
 }
